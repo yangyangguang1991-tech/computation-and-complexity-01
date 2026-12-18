@@ -1,4 +1,4 @@
-# Computation and Complexity, Vol. 1 · v1.0.0
+# Computation and Complexity, Volume I · v1.0.0
 
 [Information and Computation: Classical and Quantum](https://github.com/yangyangguang1991-tech/information-and-computation-classical-and-quantum) · **CC-01** · [Research index](https://yangyangguang1991-tech.github.io/information-and-computation-classical-and-quantum/)
 

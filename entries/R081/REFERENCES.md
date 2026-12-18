@@ -15,7 +15,7 @@ A citation identifies a source, a comparison or a question. The inclusion of a s
 
 ## Related result in this volume
 
-Yang-Guang Yang. [R075 · Finite public seeds and dictionaries for overlap estimation](https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R075). *Computation and Complexity, Vol. 1*, v1.0.0.
+Yang-Guang Yang. [R075 · Finite public seeds and dictionaries for overlap estimation](https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R075). *Computation and Complexity, Volume I*, v1.0.0.
 
 ## Channel assumptions in state certification
 

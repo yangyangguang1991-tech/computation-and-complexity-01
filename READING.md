@@ -1,4 +1,4 @@
-# Computation and Complexity, Vol. 1 · Reading list
+# Computation and Complexity, Volume I · Reading list
 
 [Contents](README.md) · [Full catalog](CATALOG.md) · [PDF guide](Guide.pdf)
 

@@ -1,6 +1,6 @@
 # CC-01-R083 · Evidence and page map
 
-[CC-01-R083](README.md) · Computation and Complexity, Vol. 1
+[CC-01-R083](README.md) · Computation and Complexity, Volume I
 
 Open the [primary argument](R083.pdf#page=2). Page numbers in the table count from the start of the [complete reading copy](R083.pdf). Each source retains its own page numbering.
 

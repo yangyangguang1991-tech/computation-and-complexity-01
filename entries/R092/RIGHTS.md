@@ -1,6 +1,6 @@
 # Rights and scope
 
-[CC-01-R092](README.md) · Computation and Complexity, Vol. 1
+[CC-01-R092](README.md) · Computation and Complexity, Volume I
 
 Copyright © 2026 Yang-Guang Yang. This English edition applies separate terms to the written work and to the software. The file-level inventory is [PROVENANCE.json](PROVENANCE.json).
 

@@ -1,6 +1,6 @@
 # CC-01-R070 · Seven and eight inputs and the price of symmetry
 
-Information and Computation: Classical and Quantum · **Computation and Complexity, Vol. 1 · v1.0.0**
+Information and Computation: Classical and Quantum · **Computation and Complexity, Volume I · v1.0.0**
 
 **Yang-Guang Yang** · [ORCID 0000-0001-9236-7544](https://orcid.org/0000-0001-9236-7544) · First edition
 
@@ -24,6 +24,6 @@ Run `python -B verify.py` in this directory for file checks. Use `python -B comp
 
 ## Citation and rights
 
-Yang-Guang Yang. *Seven and eight inputs and the price of symmetry*. Computation and Complexity, Vol. 1, CC-01-R070, first edition v1.0.0. [Repository entry](https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R070) · [Citation metadata](CITATION.cff).
+Yang-Guang Yang. *Seven and eight inputs and the price of symmetry*. Computation and Complexity, Volume I, CC-01-R070, first edition v1.0.0. [Repository entry](https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R070) · [Citation metadata](CITATION.cff).
 
 [CC BY 4.0](LICENSES/CC-BY-4.0.txt) covers the original manuscript and data. [MIT](LICENSES/MIT.txt) covers the code. See [rights and disclosures](RIGHTS.md) and [external notices](THIRD_PARTY.md).

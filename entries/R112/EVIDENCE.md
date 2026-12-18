@@ -1,6 +1,6 @@
 # CC-01-R112 · Evidence and page map
 
-[CC-01-R112](README.md) · Computation and Complexity, Vol. 1
+[CC-01-R112](README.md) · Computation and Complexity, Volume I
 
 Open the [primary argument](R112.pdf#page=3). Page numbers in the table count from the start of the [complete reading copy](R112.pdf). Each source retains its own page numbering.
 

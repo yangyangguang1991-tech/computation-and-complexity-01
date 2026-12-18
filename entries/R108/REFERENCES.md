@@ -25,4 +25,4 @@ Related work bounds generalized covering radii for specified BCH families. A cov
 
 ## Related result in this volume
 
-Yang-Guang Yang. [R112 · Small maximal distance-six through distance-eight codes](https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R112). *Computation and Complexity, Vol. 1*, v1.0.0.
+Yang-Guang Yang. [R112 · Small maximal distance-six through distance-eight codes](https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R112). *Computation and Complexity, Volume I*, v1.0.0.

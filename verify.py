@@ -1,4 +1,4 @@
-"""Offline integrity checks for Computation and Complexity, Vol. 1, using the Python standard library."""
+"""Offline integrity checks for Computation and Complexity, Volume I, using the Python standard library."""
 from pathlib import Path
 import hashlib
 import importlib.util
@@ -42,7 +42,7 @@ def main():
     require(ids == sorted(set(ids)) and len(ids) == 125, 'Unexpected catalog')
     for item in catalog:
         require(item['global_id'] == 'CC-01-' + item['id'], 'Wrong global identifier')
-        require(item['collection'] == 'Computation and Complexity, Vol. 1', 'Wrong volume')
+        require(item['collection'] == 'Computation and Complexity, Volume I', 'Wrong volume')
     sample = ROOT / 'entries' / ids[0] / 'verify.py'
     spec = importlib.util.spec_from_file_location('entry_verifier', sample)
     check = importlib.util.module_from_spec(spec)

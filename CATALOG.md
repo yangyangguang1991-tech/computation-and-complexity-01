@@ -1,4 +1,4 @@
-# Computation and Complexity, Vol. 1 · Catalog
+# Computation and Complexity, Volume I · Catalog
 
 [Volume](README.md) · [PDF guide](Guide.pdf) · [Offline search](index.html) · [Verification](CHECKS.md)
 

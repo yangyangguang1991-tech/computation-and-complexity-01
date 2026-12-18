@@ -1,6 +1,6 @@
 # Third-party materials
 
-[CC-01-R066](README.md) · Computation and Complexity, Vol. 1
+[CC-01-R066](README.md) · Computation and Complexity, Volume I
 
 The project licenses apply only to material for which the project can grant rights. This repository includes links, comparison notes, compact reproduction inputs and original calculations.
 

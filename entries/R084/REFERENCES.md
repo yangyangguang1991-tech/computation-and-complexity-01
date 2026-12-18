@@ -16,4 +16,4 @@ Han gives the one-way value and a two-way protocol for the regular tetrahedron w
 
 ## Related result in this volume
 
-Yang-Guang Yang. [R085 · Unequal priors, guesses and geometric constraints](https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R085). *Computation and Complexity, Vol. 1*, v1.0.0.
+Yang-Guang Yang. [R085 · Unequal priors, guesses and geometric constraints](https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R085). *Computation and Complexity, Volume I*, v1.0.0.

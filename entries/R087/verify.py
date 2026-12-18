@@ -22,7 +22,7 @@ def inspect_record(manifest,files,get):
     gid = 'CC-01-' + index['id']
     need(index['global_id'] == gid and index['collection_id'] == 'CC-01', 'Identifier')
     need(read('README.md').startswith('# '+gid+' '), 'Title identifier')
-    need(index['collection'] == 'Computation and Complexity, Vol. 1', 'Volume')
+    need(index['collection'] == 'Computation and Complexity, Volume I', 'Volume')
     need(index['version'] == '1.0.0' and gid in read('CITATION.cff'), 'Citation')
     need(index['source_sha256'] == manifest[index['primary']], 'Primary evidence hash')
     need(index['statement'] and index['references'],'Claim or sources missing')

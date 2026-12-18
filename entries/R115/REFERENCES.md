@@ -12,4 +12,4 @@ A citation identifies a source, a comparison or a question. The inclusion of a s
 
 ## Related result in this volume
 
-Yang-Guang Yang. [R118 · Uniform bounds under a pair budget](https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R118). *Computation and Complexity, Vol. 1*, v1.0.0.
+Yang-Guang Yang. [R118 · Uniform bounds under a pair budget](https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R118). *Computation and Complexity, Volume I*, v1.0.0.
