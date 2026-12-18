@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R014. Odd subdivisions and a sharp weighted increment},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R014}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Pauli graphs and coloring\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R014}{R014}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Odd subdivisions and a sharp weighted increment\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+Replacing an edge by a path of three edges adds one to the unweighted independence number and at most one to the quantum bound. Iteration gives odd path lengths.
+\end{abstract}
+\noindent\textbf{Keywords.} pauli graphs and coloring, subdividing an edge.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Odd subdivisions of edges do not increase the unweighted quantum–classical gap}
+Let \(G\) be a finite simple graph. Replace an edge uv by a path \(u-a-b-v,\allowbreak\) where a and \(b\) are new degree-two vertices, and call the resulting graph \(G' \). Then \(\alpha (G' )=\alpha (G)+1\) and \(\beta (G' )\le \beta (G)+1.\) In particular the unweighted gap \(\beta -\alpha\) cannot increase. Iteration proves that equality \(\beta =\alpha\) is preserved under replacement of edges by paths of odd length. The argument allows mixed states on any number of qubits.\par
+\subsection*{\raggedright\color{ink}Precise Statement and Meaning}
+Each vertex of the graph corresponds to a Hermitian Pauli string, where edges correspond to anticommute, and non-adjacent pairs correspond to commutation. \(\beta (G,\allowbreak w)\) is the supremum of all such implementations and \(\sum_{i}w_{i}\langle S_{i}\rangle ^{2}\) on quantum states; \(\alpha (G,\allowbreak w)\) is the value of the maximum weighted independent set. When \(w\) is not written, all weights are 1. Definitions and existing theories are provided in Xu–Schwonnek–Winter, PRX Quantum 2024. Measurement observables for any independent set can be taken as common eigenstates, so \(\beta \ge \alpha\) always holds.\par
+\textbf{Theorem A (weighted subdivision).} For \(uv\in E(G)\) and fresh vertices \(a,b\), let \(V(G^\prime)=V(G)\cup\{a,b\}\) and \(E(G^\prime)=(E(G)\setminus\{uv\})\cup\{ua,ab,bv\}\).\par
+The original vertex weight \(w\ge 0\) remains unchanged; both new vertices are assigned a weight of \(t\ge \min (w_{u},\allowbreak w_{v}).\)\par
+\par\smallskip{\centering\noindent Then: \(\alpha (G' ,\allowbreak w' )=t+\alpha (G,\allowbreak w),\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\beta (G' ,\allowbreak w' )\le t+\beta (G,\allowbreak w).\)\par}\smallskip
+\par\smallskip{\centering\noindent Let \(w\equiv 1\) and \(t=1:\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(0 \le \beta (G' )-\alpha (G' ) \le \beta (G)-\alpha (G).\)\par}\smallskip
+By repeating this process, each selected edge can be replaced by any odd-length path. If a total of 2s additional vertices are added, then there are \(\alpha (H)=\alpha (G)+s\) and \(\beta (H)\le \beta (G)+s.\) It provides a reusable quantum upper bound and eliminates a whole family of unweighted counterexamples. When the general weight does not satisfy the above condition, no conclusion can be drawn; in particular, it cannot be used to claim that \(\hbar\)-perfectness holds for the subdivision of any edge.\par
+\paragraph{Exact change in the classical independence number.}
+After exchanging \(u\) and \(v,\allowbreak w_{v}\le w_{u}\) can be defined, and thus \(t\ge w_{v}.\) Select an independent set from \(G:\allowbreak\) it does not contain both \(u\) and \(v\) at the same time; one of a or \(b\) can always be added to maintain independence, increasing the weight \(t,\allowbreak\) resulting in a lower bound.\par
+Conversely, take any independent set in \(G' \). If it does not contain \(u\) and \(v,\allowbreak\) after removing a and \(b,\allowbreak\) it becomes an independent set in \(G,\allowbreak\) and these two new vertices are adjacent, contributing at most \(t\). If it contains both \(u\) and \(v,\allowbreak\) it cannot contain a and \(b;\allowbreak\) further removing \(v\) yields an independent set in \(G,\allowbreak\) and the lost weight is \(w_{v}\le t.\)\par
+This gives the same upper bound, proving \(\alpha (G' ,\allowbreak w' )=t+\alpha (G,\allowbreak w).\) Zero weights are also included in this argument.\par
+\subsection*{\raggedright\color{ink}A local two-body inequality}
+First, on the state \(\rho\) of the auxiliary qubit A and any system \(B,\allowbreak\) take a Hermitian involution \(Q\), with \(Q^2=I\), for \(B,\allowbreak\) and define the following real numbers. Here, the tensor product order is written as A and \(B\).\par
+\par\smallskip{\centering\noindent \(a=\langle Z\otimes I\rangle ,\allowbreak b=\langle X\otimes I\rangle ,\allowbreak q=\langle I\otimes Q\rangle ,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(v=\langle Z\otimes Q\rangle ,\allowbreak c=\langle X\otimes Q\rangle ,\allowbreak y=\langle Y\otimes I\rangle ,\allowbreak d=\langle Y\otimes Q\rangle .\)\par}\smallskip
+{\small\noindent\hspace*{1em}Required local inequality: \(a^{2}+b^{2}+v^{2} \le 1+q^{2}.\allowbreak (L)\)\par}
+Let \(\Pi \pm =(I\pm Q)/\allowbreak 2,\allowbreak\) and let \(\tau \pm =\)TrB\([(I\otimes \Pi \pm )\rho (I\otimes \Pi \pm )].\) These are two unnormalized positive semidefinite \(2\times 2\) matrices, whose trace is \((1\pm q)/\allowbreak 2,\allowbreak\) and whose \(X,\allowbreak Y,\allowbreak Z\) coordinates are respectively \((b\pm c)/\allowbreak 2,\allowbreak (y\pm d)/\allowbreak 2,\allowbreak (a\pm v)/\allowbreak 2.\) Using the determinant formula for the \(2\times 2\) matrix, a precise identity can be directly derived:\par
+\par\smallskip{\centering\noindent \(1+q^{2}-a^{2}-b^{2}-v^{2} = c^{2}+y^{2}+d^{2}+8(\operatorname{det}\allowbreak \tau _{+}+\operatorname{det}\allowbreak \tau _{-}) \ge 0.\)\par}\smallskip
+\phantomsection\label{sec:argument-2}
+Each item on the right side is non-negative, which proves \((L).\) This proof allows mixed states, any \(B\) dimension, and also allows the probability of a certain projection to be zero. There is also \(a^{2}+b^{2}\le 1,\allowbreak i.e.,\allowbreak\) the Bloch sphere constraint for a single qubit.\par
+\subsection*{\raggedright\color{ink}The standard form for the implementation of arbitrary subdivision graphs}
+Consider any Pauli implementation of \(G' \). The operators of the new vertices a and \(b\) are anticommute, and by conjugating with Clifford, they become \(Z\otimes I\) and \(X\otimes I.\) This standardization requires no additional assumptions: first convert the Pauli string of a into \(Z\) on the first qubit; the first factor of \(b\) must be \(X\) or \(Y,\allowbreak\) and after converting it into \(X\) using the phase gate that preserves \(Z,\allowbreak\) then \(b=X\otimes T.\) The controlled Pauli gate \(|0\rangle \langle 0|\otimes I+|1\rangle \langle 1|\otimes T\) maintains \(Z,\allowbreak\) and converts \(X\otimes T\) into \(X\otimes I.\) This gate conjugates the Pauli operator into the Pauli operator.\par
+The observables at old vertices other than \(u,v\) commute with both new observables and therefore have identity on the first factor. Among the two new observables, \(u\) anticommutes only with \(a\) and \(v\) only with \(b\). Up to Pauli signs this gives the following representation.\par
+\par\smallskip{\centering\noindent a \(\mapsto\allowbreak Z\otimes I,\allowbreak b\allowbreak \mapsto\allowbreak X\otimes I,\allowbreak u\allowbreak \mapsto\allowbreak X\otimes P,\allowbreak v\allowbreak \mapsto\allowbreak Z\otimes Q,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent The remaining original vertices \(i\allowbreak \mapsto\allowbreak I\otimes R_{i}.\)\par}\smallskip
+\(u\) and \(v\) in \(G'\) are not adjacent, so \(X\otimes P\) commutes with \(Z\otimes Q;\allowbreak\allowbreak X\) anticommutes with \(Z,\allowbreak\) and thus \(P\) anticommutes with \(Q\). The relationships between \(P,\allowbreak Q\) and each \(R_{i},\allowbreak\) as well as between \(R_{i},\allowbreak\) exactly restore \(G\). In other words, \(\{P,\allowbreak Q,\allowbreak R_{i}\}\) is indeed a set of Pauli implementations of the original graph \(G\).\par
+\subsection*{\raggedright\color{ink}Conditional measurement provides a global upper bound}
+When an auxiliary qubit is measured as \(X,\allowbreak\) the result is \(s\in \{+1,\allowbreak -1\}\) with a probability of \(p_{s},\allowbreak\) and the conditional state of \(B\) is \(\sigma _{s}.\) Subbranches with zero probability are omitted directly. Let \(\eta _{s}=\operatorname{Tr}(P\sigma _{s}),\allowbreak \zeta _{s}=\operatorname{Tr}(Q\sigma _{s}),\allowbreak\) and \(r_{is}=\operatorname{Tr}(R_{i}\sigma _{s}),\allowbreak\) and denote \(u_{0}=\langle X\otimes P\rangle\) and \(r_{i}=\langle I\otimes R_{i}\rangle .\) Then:\par
+\par\smallskip{\centering\noindent \(\sum_{s}p_{s}s\eta _{s}=u_{0},\allowbreak \sum_{s}p_{s}\zeta _{s}=q,\allowbreak \sum_{s}p_{s}r_{is}=r_{i}.\)\par}\smallskip
+Due to the convexity of the square function:\par
+\par\smallskip{\centering\noindent \(\sum_{s}p_{s}\eta _{s}^{2} \ge u_{0}^{2},\allowbreak \sum_{s}p_{s}\zeta _{s}^{2} \ge q^{2},\allowbreak \sum_{s}p_{s}r_{is}^{2} \ge r_{i}^{2}.\)\par}\smallskip
+Write \(\lambda =w_{v}=\min (w_{u},\allowbreak w_{v})\le t.\) From \((L)\) and \(a^{2}+b^{2}\le 1,\allowbreak\) there is \(\lambda v^{2}+t(a^{2}+b^{2})\le \lambda (1+q^{2})+(t-\lambda )=t+\lambda q^{2}.\) Therefore, the weighted target value of \(G'\) on any \(\rho\) satisfies:\par
+{\small\noindent\hspace*{1em}\(F' (\rho ) = w_{u}u_{0}^{2}+\lambda v^{2}+\sum_{i}w_{i}r_{i}^{2}+t(a^{2}+b^{2})\)\par}
+{\small\noindent\hspace*{1em}\(\le\allowbreak t+w_{u}u_{0}^{2}+\lambda q^{2}+\sum_{i}w_{i}r_{i}^{2}\)\par}
+{\small\noindent\hspace*{1em}\(\le\allowbreak t+\sum_{s}p_{s}[w_{u}\eta _{s}^{2}+\lambda \zeta _{s}^{2}+\sum_{i}w_{i}r_{is}^{2}]\)\par}
+{\small\noindent\hspace*{1em}\(\le\allowbreak t+\beta (G,\allowbreak w).\)\par}
+In the last step, apply the definition of the original image \(G\) one by one. Take the supremum over all implementations and all states, yielding Theorem A. Combining with Section 2 and \(\beta \ge \alpha ,\allowbreak\) all conclusions are established. The constant 1 cannot be reduced: after \(K_{2}\) is divided into a four-point path \(P_{4},\allowbreak \alpha =\beta\) changes from 1 to 2.\par
+\subsection*{\raggedright\color{ink}An exact solution for an infinite graph family with three colors}
+Take \(K_{3t};\allowbreak\) divide the core vertices into three groups, each containing \(t\) vertices. Each edge within a group is replaced by a path of length 3, while the edges between groups remain unchanged. The resulting graph is \(H_{t}\). A total of \(s=3t(t-1)/\allowbreak 2\) edges are subdivided, resulting in a total of \(3t^{2}\) vertices. The vertices within the same group are colored with the same color, and the two internal vertices of each new path are colored with two different colors. Thus, \(H_{t}\) is the three-coloring.\par
+A complete graph corresponds to a measurement that is pairwise anticommuting. If \(r_{i}=\langle S_{i}\rangle ,\allowbreak\) then \((\sum_{i}r_{i}S_{i})^{2}=(\sum_{i}r_{i}^{2})I,\allowbreak\) and thus \(\sum_{i}r_{i}^{2}\le 1;\allowbreak\) take any eigenstate of \(S_{i}\) to obtain 1. Therefore \(\beta (K_{3t})=\alpha (K_{3t})=1.\) This theorem provides:\par
+\par\smallskip{\centering\noindent \(\alpha (H_{t})=\beta (H_{t})=1+3t(t-1)/\allowbreak 2,\allowbreak\) applicable to all integers \(t\ge 2.\)\par}\smallskip
+Let \(h\) be the relaxation defined by non-negative constraints, all clique constraints, and all odd cycles constraints. Given the core vertex coordinates 1/3, a new vertex coordinate 1/2 is added. This is a feasible point for \(h\) relaxation: there are at most 3 vertices in the core clique; the clique containing internal vertices consists of at most one edge. Any compressed odd cycle path after addition becomes an odd cycle in the core; if it contains \(k\) core vertices and 2j internal vertices, then \(k\ge 3\) is odd, and the coordinates are \(k/\allowbreak 3+j\le (k-1)/\allowbreak 2+j.\)\par
+hence:\par
+\(h\) relaxation optimal value \(\ge\allowbreak t+s,\allowbreak h\) relaxation optimal value \(-\allowbreak \beta (H_{t}) \ge t-1\allowbreak \to\allowbreak \infty .\)\par
+\phantomsection\label{sec:argument-3}
+This strictly proves a graph family with arbitrarily large additive relaxation error, and its unweighted quantum optimal value has a closed-form solution. It cannot automatically determine the \(\hbar\)-perfect property of the family under weighted weights.\par
+Selection family parameter \(t\)\par
+\par\smallskip{\centering\noindent \(2\)\par}\smallskip
+\par\smallskip{\centering\noindent \(3\)\par}\smallskip
+\par\smallskip{\centering\noindent \(4\)\par}\smallskip
+\par\smallskip{\centering\noindent \(5\)\par}\smallskip
+\par\smallskip{\centering\noindent \(6\)\par}\smallskip
+At \(t=2\) the graph has twelve vertices, \(\alpha=\beta=4\), and \(h=5\). The points above give the lower bound. Of the 36 five-cycles, use only the twelve chordless ones. Each consists of one subdivided path and a vertex outside its group. Give their inequalities weight \(1/6\) each and the three internal edge inequalities weight \(1/3\) each. Every vertex then has coefficient one and the combined right side is \(12(2/6)+3(1/3)=5\).\par
+\subsection*{\raggedright\color{ink}Review, applicable boundaries and sources}
+The independent exact verifier checks 3 symbolic polynomial identities, 5,325 edge subdivisions over all graphs on at most 5 vertices, and 38,830 weighted cases. It also checks 396 Gaussian integer density matrices including 6 measurement branches of zero probability. The 41 nonempty cliques, 92 odd cycles and relaxed dual certificate of the 12-vertex example all pass. No floating-point optimizer is used. Conclusions for any scale arise from the above analytical proof; finite tests are not a substitute proof for this universal proposition.\par
+All items have been checked for standardization, remaining Pauli relationships, conditional probability normalization, zero branches, non-negative weights, and complete independent set classification.\par
+The relevant graph operations and edge-deletion statements appear in the cited papers. In the list of six closure operations, copying or splitting refers to a vertex operation. The distinction matters when applying those results to an edge operation.\par
+Analysis and finite data certificates \(\cdot ;\allowbreak\) precise verification results \(\cdot ;\allowbreak\) counting index and the exact equivalence of the three-color conjecture \(\cdot ;\allowbreak\) reproduction explanation\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}The sharp universal increment for arbitrary weights}
+Proven result: If the edge \(u-v\) in any graph is replaced by \(u-A-B-v,\allowbreak\) and the weights of the old endpoints are \(p\) and \(q,\allowbreak\) while the weights of the new endpoints are a and \(b,\allowbreak\) then for all non-negative weights, the optimal graph-independent increment is\par
+\par\smallskip{\centering\noindent \(C(p,\allowbreak q,\allowbreak a,\allowbreak b) =\) max\{a, \(b,\allowbreak \min (p,\allowbreak q)\},\allowbreak \beta (G' ,\allowbreak w' ) \le \beta (G,\allowbreak w) +\allowbreak C(p,\allowbreak q,\allowbreak a,\allowbreak b).\)\par}\smallskip
+" "Best" means: given only \(p,\allowbreak q,\allowbreak\) a, and \(b,\allowbreak\) and without restricting the graph and the weights of the remaining old points, no smaller constant can generally hold true.\par
+A stronger proposal —— that odd edge subdivision preserves \(\hbar\)-perfect —— is false. We give a positive-weight counterexample on nine vertices built from the known complement-of-seven-cycle obstruction. This example supplies neither a new minimal obstruction nor a refutation of the original three-coloring conjecture.\par
+\subsection*{\raggedright\color{ink}Definition and Operation}
+All graphs are finite simple graphs with non-negative weights. \(\alpha (G,\allowbreak w)\) is the maximum total weight of an independent set. \(\beta (G,\allowbreak w)\) is the supremum of \(\sum_{i}w_{i}\langle S_{i}\rangle ^{2}\) over all states \(\rho\) on all finite qubit Pauli configurations; the edges connect precisely when \(S_{i}\) and \(S_{j}\) anticommute. \(\hbar\)-perfect refers to each non-negative \(w\) having \(\beta =\alpha .\)\par
+The operator of the independent set commutes; taking the common eigenstate yields \(\beta \ge \alpha .\)\par
+Replace the edge \(uv\) by \(uA,AB,Bv\). The new vertices have no other neighbors. All other old edges and weights remain unchanged.\par
+\subsection*{\raggedright\color{ink}Complete Proof: Optimal Universal Constant}
+upper bound\par
+Let \(T=\max \{a,\allowbreak b,\allowbreak \min (p,\allowbreak q)\}.\) Both weights of the two new points are increased to \(T\). The monotonicity of the weight of \(\beta\) yields \(\beta (G' ,\allowbreak w' )\le \beta (G' ,\allowbreak w' _{T}).\) The preceding proof shows that when the internal weights are both \(T\) and \(T\ge \min (p,\allowbreak q),\allowbreak\) then \(\le \beta (G,\allowbreak w)+T.\) Thus, the upper bound holds.\par
+Here is a restatement of the quantum lemma for independent reading. After exchanging the endpoints, let \(q=\min (p,\allowbreak q)\le T\) be defined. The adjacent operators anticommute and can be reduced to \(A=Z\otimes I\) and \(B=X\otimes I\) via Clifford; the old endpoints become \(U=X\otimes P\) and \(V=Z\otimes Q,\allowbreak\) and the remaining old operators are \(I\otimes R_{i}.\allowbreak U\) and \(V\) commute, which forces \(P\) and \(Q\) to anticommute, thus \(P,\allowbreak Q,\allowbreak\) and \(R_{i}\) yield the original \(G\). The normalized construction is included in the result of complete proof.\par
+Let \(z=\langle \mathrm{ZI}\rangle ,\allowbreak x=\langle \mathrm{XI}\rangle ,\allowbreak h=\langle \mathrm{IQ}\rangle ,\allowbreak v=\langle \mathrm{ZQ}\rangle ,\allowbreak c=\langle \mathrm{XQ}\rangle ,\allowbreak y=\langle \mathrm{YI}\rangle ,\allowbreak d=\langle \mathrm{YQ}\rangle .\) Let \(\tau \pm\) be the \(\pm 1\) subspace where \(Q\) is first projected and then the two unnormalized ancilla qubit states of the system are traced out. Due to its positive semidefinite property and direct expansion,\par
+\par\smallskip{\centering\noindent \(1+h^{2}-z^{2}-x^{2}-v^{2} = c^{2}+y^{2}+d^{2}+8(\operatorname{det}\allowbreak \tau _{+}+\operatorname{det}\allowbreak \tau _{-}) \ge 0.\)\par}\smallskip
+Again \(z^{2}+x^{2}\le 1,\allowbreak\) so \(qv^{2}+T(z^{2}+x^{2})\le T+qh^{2}.\) Measuring the ancilla qubit \(X\) yields the conditional state \(\sigma _{s}\) that satisfies \(\sum_{s}p_{s}s\langle P\rangle _{\sigma _{s}}=\langle X\otimes P\rangle ;\allowbreak\)\par
+The average ordinary condition of \(Q\) and \(R_{i}\) is the average of \(h\) and the old expectation. The square convexity limits the remaining weighted objective bound to the average of the target on the original graph \(G,\allowbreak\) at most \(\beta (G,\allowbreak w).\) Thus, the total objective is \(\le T+\beta (G,\allowbreak w).\) The zero-probability branch is omitted, and the argument applies to mixed states and any number of qubits.\par
+optimality\par
+If \(\min (p,\allowbreak q)\ge \max (a,\allowbreak b):\allowbreak\) take \(G=K_{2}\). The expected square of the two anticommute operators is \(\le 1,\allowbreak\) hence \(\beta (G,\allowbreak w)=\max (p,\allowbreak q).\) Upon further analysis, the old endpoint is an independent set, yielding \(\beta (G' ,\allowbreak w' )\ge p+q.\) The difference is at least \(\min (p,\allowbreak q)=C.\)\par
+If \(\max(a,b)\ge\min(p,q)\), take a triangle and give its third vertex weight \(M=p+q+a+b+1\). Pairwise anticommutation gives \(\beta(G,w)=M\). After subdivision the third vertex is nonadjacent to each new vertex, while the new vertices are adjacent to one another. Taking the third vertex with the heavier new vertex gives an increase of at least \(\max(a,b)=C\). This attains the upper bound, including ties and zero weights.\par
+\phantomsection\label{sec:argument-5}
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.94\linewidth,height=.55\textheight,keepaspectratio]{figure-01.png}}\par\medskip
+The same \(C\) is also the optimal graph-independent increment for \(\alpha :\allowbreak\) increase the weight of the new point and use the classic equation from the preceding argument. The part of classical combinatorial theory is not referred to as a new algorithm.\par
+Change the four local weights\par
+The local weights are those of the original endpoints \(p,\allowbreak q\) and the new vertices \(a,\allowbreak b.\) The proof uses exact inequalities.\par
+\subsection*{\raggedright\color{ink}Counterexample with positive weights}
+\(A_{7}\) is the seven-cycle \(C_{7}\) complement graph. Let \(G=A_{7}+01\) be such that its complement graph is the path 0—6—5—4—3—2—1; therefore \(G\) is a perfect graph, and consequently \(\hbar -\)\par
+\par\smallskip{\centering\noindent perfect.\par}\smallskip
+Replace edge 01 with path 0—7—8—1 to obtain \(F;\allowbreak\) the old seven points induce \(A_{7}\). The weight of the original vertexs is 20, and the weight of the new points is 1.\par
+\(G\) has 7 points and 15 edges; \(F\) has 9 points and 17 edges. The orange line represents the new path.\par
+\subsection*{\raggedright\color{ink}Proof of all weights of the original figure}
+One can also check this directly. \(H=\overline{G}\) is bipartite, with parts \(L=\{0,\allowbreak 1,\allowbreak 3,\allowbreak 5\}\) and \(R=\{2,\allowbreak 4,\allowbreak 6\}\) forming two cliques of \(G\). For any quantum state put \(z_{i}=\langle S_{i}\rangle ^{2}.\) Each clique \(K\) satisfies \(\sum_{K}z_{i}\le 1.\) Indeed let \(D=\sum_{K}\langle S_{i}\rangle S_{i}.\) Then \(D^{2}=(\sum_{K}z_{i})I,\allowbreak\) which together with \(\langle D\rangle ^{2}\le \langle D^{2}\rangle\) gives.\par
+On \(H,\allowbreak\) assign capacity \(z_{i}\) to the vertices. The maximum bipartite matching flow value is denoted as \(m\). The minimum cut for the maximum flow yields \(m=\min _{S\subseteq L}[z(L\setminus S)+z(N_{H}(S))],\allowbreak\) hence \(z(L)+z(R)-m=\max _{S\subseteq L}[z(S)+z(R\setminus N_{H}(S))]\le 1.\) Finally, the set is the clique of \(G\). The edge flow is treated as the probability of an independent set of two points, the remaining capacity as the probability of a single point, and the empty set completes the total probability 1, yielding the marginal independent set distribution \(z\). Thus, \(\Sigma w_{i}z_{i}\le \alpha (G,\allowbreak w)\) holds for all non-negative \(w\). Combining with \(\beta \ge \alpha ,\allowbreak\) the proof is established.\par
+\phantomsection\label{sec:argument-6}
+Classic optimal value and equal-weight boundary\par
+The old seven points can be chosen at most two, while the new points can be chosen at most one, hence \(\alpha (F,\allowbreak w)\le 41;\allowbreak\) \{1,2,7\} reaches 41. Under equal weight, the same applies to \(\alpha (F,\allowbreak 1)=3.\allowbreak G\) has equal weight with \(\beta =\alpha =2,\allowbreak\) by the preceding argument's segmentation theorem \(\beta (F,\allowbreak 1)\le 3,\allowbreak\) combined with the lower bound, \(\beta (F,\allowbreak 1)=\alpha (F,\allowbreak 1)=3.\)\par
+Four-bit integer certificate\par
+Pauli – the first letter of the string acts on the least significant bit:\par
+{\small\noindent\hspace*{1em}Vertex \(0\allowbreak 1\allowbreak 2\allowbreak 3\allowbreak 4\allowbreak 5\allowbreak 6\allowbreak 7\allowbreak 8\)\par}
+Pauli XIIZ IXII ZIII ZZII YYXI YZZI XZYI IIIX ZZXY\par
+According to the computational basis \(0,\allowbreak \ldots ,\allowbreak 15,\allowbreak\) take the integer vector Gaussian\par
+\((41+41i,\allowbreak\) 24i, \(-17-17i,\allowbreak -24,\allowbreak\) 57, \(17-17i,\allowbreak -24,\allowbreak -17-17i,\allowbreak\) 0, 0, 0, 0, 0, 0, 0, 0).\par
+The norm square is 10073. After normalization, the common denominator for the nine expectations is 10073, and the numerators are\par
+\par\smallskip{\centering\noindent \((5538,\allowbreak -5524,\allowbreak 5457,\allowbreak 5457,\allowbreak 5524,\allowbreak 5538,\allowbreak -5524,\allowbreak 0,\allowbreak 0).\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\sum_{i}w_{i}\langle S_{i}\rangle ^{2} = 4{,}248{,}806{,}280/\allowbreak 101465329 = 41+88727791/\allowbreak 101465329 > 41.\)\par}\smallskip
+Therefore, \(F\) is not \(\hbar\)-perfect, while \(G\) is; this strictly negates the proposed unconditional closure proposition. No zero weight is used, and there is no need to know the global exact value of \(\beta (F,\allowbreak w).\)\par
+Continuous positive weight family\par
+If the weight of the original vertex is \(r>0,\allowbreak\) and the new point is \(t>0,\allowbreak\) then \(\alpha (F,\allowbreak w)=2r+t.\) The strict violation condition for the same state is\par
+\par\smallskip{\centering\noindent \(t/\allowbreak r < 9509656/\allowbreak 101465329.\)\par}\smallskip
+If \(t\ge r,\allowbreak\) then the previous theorem yields \(\beta =\alpha =2r+t.\) The intermediate interval has not been fully resolved yet. Using small positive weights to extend known obstacles is a standard approach; the meaning of this counterexample is to clarify the closure boundary.\par
+\subsection*{\raggedright\color{ink}Verified and Pending Parts}
+Finite consistency tests include 625 extremal examples, 205 subdivisions on 71 small graphs, 142,965 integral weighted instances, 81 ordered Pauli pairs, all 2,187 assignments of three colors to the complement of a seven-cycle, and 169 cases in the specified weight family. The complement of the seven-cycle is not three-colorable. Hence the obstruction does not decide the conjecture for three-colorable graphs.\par
+For a fixed graph \(F\), the floating-point program tests 14 choices of the interior weight \(t\), with 32 starts per value and 448 runs in total. These searches yield only lower-bound evidence. Their agreement with \(\max\{2+t,(9+4\sqrt{2})/7\}\) proves neither equality nor a phase diagram for the full continuous parameter range.\par
+\subsection*{\raggedright\color{ink}Attribution and open questions}
+Xu, Schwonnek, Winter (2024) describe the \(\beta\) parameters and the obstruction from the complement of the seven-cycle; Xu, etc. (2025) study the \(\hbar\)-perfect graph and the three-coloring problem. The aforementioned old results are not considered as discoveries.\par
+The enhancement of polyhedra with classical subdivisions has been studied extensively in the past. Barahona–Mahjoub (1994) Section 4 provides edge-subdivided faces and \(K_{4}\) subdivisions, which can serve as a basis for further testing the quantum enhancement coefficients. It has not yet been proven that all \(K_{4}\) subdivisions are \(\hbar\)-perfect.\par
+\phantomsection\label{sec:argument-7}
+The proposition leaves open whether all three-colorable graphs are \(\hbar\)-perfect.\par
+Analysis of vulnerability reviews\par
+1. The two new subdivision vertices have exactly the neighbors specified by the path. The rest of the initial graph is arbitrary.\par
+The two new Paulis anticommute and can be put into standard form by a Clifford. The old endpoints have first factors \(X\) and \(Z,\allowbreak\) respectively, and all other old first factors are I. Commutation of the endpoints in the subdivided graph forces the reduced operators \(P\) and \(Q\) to anticommute, recovering the old graph.\par
+For the two-dimensional compression associated with \(Q\), positivity gives the determinant inequality. Equivalently, bound the lengths of the two unnormalized conditional Bloch vectors and add the resulting inequalities.\par
+4. After an \(X\) measurement of the ancillary qubit, the signed average of the conditional expectations of \(P\) is the original expectation of \(X\otimes P.\) Ordinary averaging preserves the means of \(Q\) and every remaining \(R\). Convexity of the square then applies with nonnegative weights.\par
+Branches with probability zero may be omitted. Conditional probabilities are used only on branches of positive probability.\par
+6. Both interior vertices must have the same weight \(t,\allowbreak\) at least the smaller endpoint weight. Label the lighter endpoint \(v\). Then \(t-w_{v}\ge 0.\) The proof gives no closure statement for arbitrary weights.\par
+7. For the classical upper bound separate the cases according to whether both endpoints are chosen. Conversely every initial independent set can be augmented by an interior vertex. This includes zero weights.\par
+Each contracted path has internal degree two. An odd cycle that traverses such a path uses the entire path, and the replacement preserves parity. The path alone contains no cycle. \(h:\allowbreak\) The slack points and 12: the vertex dual certificates are reviewed separately.\par
+Counting reduction review\par
+The 15 edges of \(G_{8}\) are read from the geometry of the cited drawing. The graph and its weighted violation are prior results.\par
+10. \(H(3,\allowbreak 1..3)\) and \(H(4,\allowbreak 0..4)\) have been fully verified by division, G8 has no three-coloration. \(H(3,\allowbreak 0)\) is the only remaining three-group type.\par
+For \(\hbar\)-perfection use the explicit extension by ancillas to prove heredity. For bipartite graphs decompose the edge relaxation by a random threshold.\par
+12. ABT is a clearly cited external theorem. It maps class parameters 2 and 3 to 1/2 and 2/3, and the chromatic number of the graph itself should not be confused with the class parameters.\par
+\(13.\)’s conditional inference on the original "3/4" only indicates the correct condition values, and does not claim to deny a possibly true vacant value when the three-colored proposition is unknown. The contrapositive of the strict chain of (16) is independently valid.\par
+\phantomsection\label{sec:argument-8}
+The finite test distinguishes the thirteen valid examples from ten deliberately invalid certificates.\par
+\phantomsection\label{sec:argument-9}
+MIP each input has a duration of 15 seconds; floating-point solving and machine speed affect the feasible solutions at shutdown; it is not possible to require bit-by-bit reproduction.\par
+The precise certificate procedure does not invoke the aforementioned exploration procedure. The upper bound of any graph of quantum \(\beta\) is given by an analytical proof, and finite numerical results cannot replace it.\par
+\phantomsection\label{sec:argument-10}
+Theorem on Subdivision of Odd Edge and Complete Proof: For the subdivision of the length 3 of an edge in \(G' =G\) into \(\alpha (G' )=\alpha (G)+1\) and \(\beta (G' )\le \beta (G)+1,\allowbreak\) the proof is achieved through a precise determinant \(2\times 2\) identity and conditional measurement, applicable to any graph, any number of qubits, and any mixed state, with a weighted extension under specific conditions.\par
+The infinite family \(H_{t}\) has \(3t^{2}\) vertices, all colored in three colors, \(\alpha (H_{t})=\beta (H_{t})=1+3t(t-1)/\allowbreak 2;\allowbreak\) the classical \(h\) is at least higher than \(t-1\). The minimal exhibit instance has 12 vertices, and both quantum and classical values are 4, \(h;\allowbreak\) the relaxation value is exactly 5.\par
+The counting exponent of \(\hbar\)-perfect graphs is \(2/3\) if and only if every three-colorable graph is \(\hbar\)-perfect. Otherwise the exponent is \(1/2\). The proof extracts the partition obstructions from the known eight-vertex graph \(G_8\). The integer certificate gives \(1327/441>3\), since \(1327-3\cdot441=4\).\par
+The classical perfect and h-perfect graph classes both have counting exponent 1/2, contradicting the first strict inequality in equation (16). The eight-vertex obstruction \(G_{8}\) is due to prior work.\par
+Which problems remain unsolved?\par
+The question for all three-colorable graphs and all weights is open. It determines whether the counting exponent is 1/2 or 2/3. The subdivision result preserves unweighted \(\beta =\alpha\) and a weighted analogue under additional hypotheses. Unrestricted closure under all weights does not follow.\par
+The Difference Between Verification and Exploration\par
+{\small\noindent\hspace*{1em}Project \(\mid\) Results and scope of evidence\par}
+General segmentation theorem \(\mid :\allowbreak\) complete analytical proof; 3: exact symbolic identities; 5,325: classical segmentation examples, 38,830: weighted examples, and 396: exact density matrix checks.\par
+{\small\noindent\hspace*{1em}Eight-vertex counting obstacle \(\mid\) Strict violation of integers; precise verification of all finite sets, colorings, partitions, and the operator relations of \(64\).\par}
+\phantomsection\label{sec:argument-11}
+{\small\noindent\hspace*{1em}\(8\) candidates with odd fractional division \(\mid\allowbreak 384\) floating-point origins serve only as clues for discovery; they have now been fully explained by general solutions.\par}
+Detailed precise results \(\cdot\) counting obstacles precise results \(\cdot\) all exploration records and constraints \(\cdot\) reproduction commands\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Zhen-Peng Xu, Jie Wang, Qi Ye, Gereon Koßmann, René Schwonnek, Andreas Winter. \emph{Simultaneous variances of Pauli strings, weighted independence numbers, and a new kind of perfection of graphs}. \url{https://arxiv.org/abs/2511.13531}
+\item Lluis Eriksson. \emph{Edmonds-Majorana hbar-Perfection, Symplectic Sym\textsuperscript{2} Conservation Laws, Clifford-Square Self-Duality, and Exact Forbidden-Subgraph Anatomy for Pauli Frustration Graphs}. \url{https://airr.science/papers/ARR-2026-22QX3K79HR8H0V3H/versions/v1/}
+\item Zhen-Peng Xu, Jie Wang, Qi Ye, Gereon Koßmann, René Schwonnek, Andreas Winter. \emph{Simultaneous variances of Pauli strings, weighted independence numbers, and a new kind of perfection of graphs}. \url{https://arxiv.org/abs/2511.13531v1}
+\item \emph{Zenodo record 24731581}. \url{https://doi.org/10.5281/zenodo.24731581}
+\end{enumerate}\endgroup
+\end{document}

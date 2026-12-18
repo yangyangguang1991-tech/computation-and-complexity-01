@@ -1,0 +1,826 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R007. When amplitude damping improves discrimination},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R007}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Channel discrimination\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R007}{R007}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}When amplitude damping improves discrimination\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+With survival \(q\) and axial displacement \(t,\allowbreak 0\le q\le 1\) and \(|t|\le 1-q\). Some pair of unital channels benefits at zero temperature exactly for \(q>2/\allowbreak 5.\)
+\end{abstract}
+\noindent\textbf{Keywords.} channel discrimination, the zero-temperature boundary.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Single-use channel discrimination with an amplitude-damped quantum memory}
+For each survival probability \(q\), we maximize the discrimination advantage over all pairs of distinct unital qubit channels, all two-qubit probes and all joint measurements. Some pair admits a strict advantage precisely when \(q>2/5\).\par
+\subsection*{\raggedright\color{ink}Model and Conclusions}
+Let \(E\) and \(F\) be distinct unital qubit channels, chosen with equal prior probabilities. The unknown channel acts once on system A. A single ancillary qubit \(B\) passes through the known independent amplitude damping channel \(\mathrm{AD}_{q}.\) An arbitrary joint probe and a final joint measurement are allowed. There is no additional noiseless memory, encoding, repeated invocation or free postselection.\par
+Write \(q\) for the survival probability and \(\gamma =1-q\) for the damping probability. Define\par
+{\small\noindent\hspace*{1em}\(K_{0} = |0\rangle \langle 0| +\allowbreak \sqrt{q}\allowbreak |1\rangle \langle 1|,\allowbreak K_{1} = \sqrt{1-q}\allowbreak |0\rangle \langle 1|,\allowbreak 0\le q\le 1\)\par}
+{\small\noindent\hspace*{1em}\(\mathrm{AD}_{q}(X) = K_{0}\allowbreak X\allowbreak K_{0}^{\dagger} +\allowbreak K_{1}\allowbreak X\allowbreak K_{1}^{\dagger}\)\par}
+{\small\noindent\hspace*{1em}\(B_{0}(E,\allowbreak F) = \operatorname{sup}_{\sigma}\allowbreak ||(E-F)(\sigma )||_{1}\)\par}
+{\small\noindent\hspace*{1em}\(R_{\mathrm{AD}}(q) = \operatorname{sup}_{E\ne F,\allowbreak \rho _{\mathrm{AB}}}\allowbreak ||((E-F)\otimes \mathrm{AD}_{q})(\rho _{\mathrm{AB}})||_{1}\allowbreak / B_{0}(E,\allowbreak F)\)\par}
+\par\medskip\noindent\textbf{Theorem.}\enspace Optimizing over all probe orientations and all such channel pairs gives\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+\(R_{\mathrm{AD}}(q) = G(q) = 1\) & for \(0\le q\le 2/\allowbreak 5\)\\
+\(=\allowbreak q/\allowbreak 2 +\allowbreak q\sqrt{(q+2)/\allowbreak (4q-1)}\) & for \(2/\allowbreak 5<q\le 1.\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+\par\smallskip{\centering\noindent The pair \(E=id\) and \(F=D_{0}\) attains the bound, where \(D_{0}(X)=\operatorname{Tr}(X)I/\allowbreak 2.\)\par}\smallskip
+\par\smallskip{\centering\noindent An optimal input is \(|\psi _{x}\rangle =\sqrt{(1+x)/\allowbreak 2}|00\rangle +\sqrt{(1-x)/\allowbreak 2}|11\rangle ,\allowbreak\) with\par}\smallskip
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+\(x = 1\) & for \(q\le 2/\allowbreak 5\)\\
+\(x = 2(1-q)/\allowbreak \sqrt{(4q-1)(q+2)}\) & for \(q>2/\allowbreak 5.\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Thus the ancillary qubit gives a strict advantage for some unital qubit pair exactly when \(q>2/\allowbreak 5,\allowbreak\) equivalently \(\gamma <3/\allowbreak 5.\) The gain depends on the channel pair. For equal priors the success probability is \(1/\allowbreak 2+B/\allowbreak 4,\allowbreak\) so \(R\) compares biases. For id and \(D_{0}\) the optimal success probability is \(1/\allowbreak 2+G(q)/\allowbreak 4.\)\par
+\subsection*{\raggedright\color{ink}Reduction to a single trace-annihilating map}
+Let \(L=\mathrm{id}-D_0\). In Bloch coordinates \(E-F\) acts on the traceless component by a real matrix \(D\), and \(B_0=\lVert D\rVert_{\mathrm{op}}>0\). A signed singular value decomposition with left and right rotations in \(\mathrm{SO}(3)\) reduces \(D/B_0\) to \(\operatorname{diag}(\mu_1,\mu_2,\mu_3)\) with \(|\mu_i|\le 1\). These rotations correspond to unitary changes of input and output bases and preserve the optimum.\par
+The diagonal lies in the convex hull of the eight sign matrices. Each sign matrix is a rotation or the negative of a rotation. Thus each vertex acts as \(\pm\operatorname{Ad}_U\circ L\), where \(\operatorname{Ad}_U(X)=UXU^\dagger\). Convexity of the trace norm bounds the ratio by its value for \(L\). The pair \((\mathrm{id},D_0)\) attains this bound since \(B_0(\mathrm{id},D_0)=1\). For every ancillary channel \(\Lambda\) we obtain
+\[ R(\Lambda)=\sup_{\rho}\lVert(L\otimes\Lambda)(\rho)\rVert_1=\lVert L\otimes\Lambda\rVert_{1,\mathrm H}.\]
+
+
+
+
+\phantomsection\label{sec:argument-2}
+The last norm is induced by the trace norm on Hermitian inputs. Indeed, for a Hermitian \(X=X_+-X_-\) of trace norm one, the traces of the two positive parts sum to one. Apply the triangle inequality to the normalized nonzero parts. Here \(L(X)=X-\operatorname{Tr}(X)I/2\), which differs from the reduction map \(\operatorname{Tr}(X)I-X\).\par
+\subsection*{\raggedright\color{ink}The three nontrivial ranks of the Helstrom projection}
+Set \(T=L\otimes\mathrm{AD}_q\) and \(H=T(\rho)\). This traceless Hermitian matrix of order four satisfies
+\[\lVert H\rVert_1=\max_{P=P^2=P^\dagger}2\operatorname{Tr}(PH).\]
+The projector onto the positive spectral subspace attains the maximum. Ranks zero and four give zero. It suffices to bound ranks one, two and three separately. Convexity in \(\rho\) allows us to use pure inputs.\par
+\subsection*{\raggedright\color{ink}Rank one and the characteristic polynomial}
+The map \(L\) is unitarily covariant and \(\mathrm{AD}_q\) is covariant under rotations about the \(z\)-axis. In the Schmidt decomposition we may therefore choose the basis of the first qubit freely, absorb phases into that basis and use a real rotation on the second qubit. Every output spectrum is attained by a probe of the following form, with \(0\le x\le 1\) and \(0\le\theta\le\pi\).\par
+
+
+
+
+
+
+\[\begin{aligned}\lvert\psi(x,\theta)\rangle={}&\sqrt{\frac{1+x}{2}}\lvert0\rangle\left(\cos\frac\theta2\lvert0\rangle+\sin\frac\theta2\lvert1\rangle\right)\\
+&+\sqrt{\frac{1-x}{2}}\lvert1\rangle\left(-\sin\frac\theta2\lvert0\rangle+\cos\frac\theta2\lvert1\rangle\right).\end{aligned}\]
+\[z=\cos\theta,\qquad n=\sin\theta,\qquad s=\sqrt{1-x^2},\qquad r=\sqrt q,\qquad t=\gamma x+qz.\]
+\[K=4H=\begin{pmatrix}
+x+t&rn&-sqn&sr(z+1)\\
+rn&x-t&sr(z-1)&sqn\\
+-sqn&sr(z-1)&-x-t&-rn\\
+sr(z+1)&sqn&-rn&-x+t\end{pmatrix}.\]
+Put \(d=1-x^2\) and \(h=1-xz\), so \(1-x\le h\le 1+x\). The characteristic polynomial is
+\[\begin{aligned}
+p(\lambda,h)&=\det(\lambda I-K)\\
+&=\lambda^4-[4-(4-6q)d-2q\gamma h^2]\lambda^2\\
+&\quad-8qd(1-\gamma h)\lambda+q^2(\gamma h^2-d)(\gamma h^2+3d).
+\end{aligned}\]
+Indeed, \(\operatorname{Tr}K=0\). Direct multiplication gives \(\operatorname{Tr}(K^2)/2=4-(4-6q)d-2q\gamma h^2\) and \(\operatorname{Tr}(K^3)/3=8qd(1-\gamma h)\). Expansion of \(\det K\) gives the constant term. The accompanying polynomial calculation checks the determinant identity coefficient by coefficient. For \(\lambda\ge 0\),
+\[\partial_h p=4q\gamma\bigl[h\lambda^2+2d\lambda+qh(\gamma h^2+d)\bigr]\ge 0.\]
+At \(h_0=1-x\) take \(\theta=0\) and write \(A=q+\gamma x\), \(B=\sqrt{4q+(1-4q)x^2}\). The two diagonal blocks after reordering the basis give eigenvalues \(A+B,A-B,x-A,-x-A\). Since \(A\ge x\ge0\), the largest is \(A+B\). For every \(\lambda>A+B\) all four factors \(\lambda-\lambda_j\) at \(h_0\) are positive. Hence \(p(\lambda,h)\ge p(\lambda,h_0)>0\) throughout that half-line. This excludes any larger root and proves
+\[2\lambda_{\max}(H)=\tfrac12\lambda_{\max}(K)\le f_q(x)=\frac{q+\gamma x+\sqrt{4q+(1-4q)x^2}}{2}.\]
+This controls the largest eigenvalue. Two eigenvalues can be positive for other orientations, so the trace-norm bound also needs the rank-two argument.\par
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection*{\raggedright\color{ink}Rank two and optimization over the ancillary basis}
+\phantomsection\label{sec:argument-3}
+For a rank-two projection \(P\), let \(U=2P-I\). Then \(U=U^\dagger\), \(U^2=I\) and \(\operatorname{Tr}U=0\). After local changes of basis,
+\[\begin{aligned}
+U&=\alpha Z\otimes I+\beta I\otimes Z+t_1X\otimes X+t_2Y\otimes Y,\\
+\alpha\beta&=t_1t_2,\qquad \alpha^2+\beta^2+t_1^2+t_2^2=1.
+\end{aligned}\]
+To see this, diagonalize the Pauli correlation matrix by two proper rotations, recording the signed singular values \(t_1,t_2,t_3\). Denote the local vectors by \(a,b\). Comparing Pauli coefficients of \(U^2=I\) gives \(t_i a_i=t_i b_i=0\), \(a_i b_j=0\) for \(i\ne j\), and \(a_i b_i=t_jt_k\) for distinct \(i,j,k\). Three nonzero singular values would force \(a=b=0\) and hence \(t_jt_k=0\), a contradiction. With two nonzero values both vectors lie on the remaining axis. With at most one nonzero value, \(ab^\top=0\). Rotate the null spaces to place any remaining local vector on the third axis. The identity coefficient gives the normalization.\par
+Covariance absorbs the first basis change. Write \(e_1,e_2\) for orthonormal directions on the second qubit. For \(M=\operatorname{diag}(\sqrt q,\sqrt q,q)\), set \(m_i=\gamma(e_i)_z\), \(u=Me_1\) and \(v=Me_2\). The adjoint damping map sends \(\sigma_e\) to \(\gamma e_z I+(Me)\cdot\sigma\). Since \(L(I)=0\), the \(\beta\) term drops out. Relabel the axes so that \(r=|t_1|\ge s=|t_2|\), and put
+\[A_1=r^2,\quad A_2=s^2,\quad a=(e_1)_z^2,\quad b=(e_2)_z^2,\quad \zeta=A_1a+A_2b.\]
+Here \(a,b\) now denote scalars with \(a,b\ge0\) and \(a+b\le1\). Pauli multiplication gives
+\[\begin{aligned}
+J=T^\dagger(U)&=\alpha Z\otimes I+t_1X\otimes(m_1I+u\cdot\sigma)+t_2Y\otimes(m_2I+v\cdot\sigma),\\
+J^2&=CI+2I\otimes(w\cdot\sigma)-2t_1t_2 Z\otimes((u\times v)\cdot\sigma),\\
+C&=\alpha^2+q(A_1+A_2)+\gamma(1-2q)\zeta,\qquad w=A_1m_1u+A_2m_2v .
+\end{aligned}\]
+Since \(w\perp u\times v\), the two blocks of \(J^2\) in the \(Z\) basis have the same spectrum. Thus
+\[\begin{aligned}
+\lVert J\rVert_{\mathrm{op}}^2&=C+2\sqrt{\lVert w\rVert^2+A_1A_2\lVert u\times v\rVert^2},\\
+\lVert w\rVert^2+A_1A_2\lVert u\times v\rVert^2
+&=q\bigl[\gamma^2(A_1+A_2)\zeta-\gamma^3\zeta^2\\
+&\hspace{2em}+A_1A_2q-A_1A_2\gamma(a+b)\bigr].
+\end{aligned}\]
+If \(r=0\), then \(J=\alpha Z\otimes I\). Otherwise fix \(\zeta\). The expression under the radical is nonincreasing in \(a+b\), whose smallest possible value is \(\zeta/A_1\). This value is attained by \(b=0\) and \(a=\zeta/A_1\), since \(e_2\) can be chosen horizontal and perpendicular to \(e_1\). Writing \(h=a\) for this step gives
+\[\max_{\mathrm{orientation}}\lVert J\rVert_{\mathrm{op}}^2
+=\alpha^2+\max_{0\le h\le1}\left[r\sqrt{q(1-\gamma h)}+\sqrt{qs^2+\gamma^2r^2h}\right]^2.\]
+For \(0<q<1\) the sum of square roots is concave in \(w=\gamma h\) on \([0,\gamma]\). Its maximum occurs at \(w=\max\{0,\gamma-q^2s^2/(\gamma r^2)\}\), as follows by equating the derivatives in magnitude and checking the endpoints. Substitution yields
+
+
+
+
+
+
+
+
+
+
+
+
+\[\max_{\mathrm{orientation}}\lVert J\rVert_{\mathrm{op}}^2=\begin{cases}
+\alpha^2+r^2+(q/\gamma)s^2,&\gamma r\ge qs,\\
+\alpha^2+q(r+s)^2,&\gamma r<qs.\end{cases}\]
+Take the endpoints \(q=0,1\) by continuity. The normalization and \(2rs=2|\alpha\beta|\le\alpha^2+\beta^2\) imply \(r+s\le1\). For \(q\le1/2\) the first branch applies and equals \(1-\beta^2+(2q-1)s^2/\gamma\le1\). For \(1/2<q<1\) the first branch requires \(r\ge qs/\gamma\), so \(s\le\gamma\). The value is at most \(1+(2q-1)\gamma\le2q\). In the second branch, \((r+s)^2\le 2(r^2+s^2)\) gives the bound \(1+(2q-1)(r^2+s^2)\le2q\). Consequently,
+\[\sup_{\rho,\,\operatorname{rank} P=2}2\operatorname{Tr}(PT(\rho))=\sup_{U}\lambda_{\max}(T^\dagger(U))\le\max\{1,\sqrt{2q}\}.\]
+Here \(U\) ranges over traceless Hermitian involutions. This bound suffices even if rank two does not attain it.\par
+\subsection*{\raggedright\color{ink}Rank three and the optimal input}
+Let \(\sigma=(\mathrm{id}\otimes\mathrm{AD}_q)(\rho)\) and \(\tau=\operatorname{Tr}_A\sigma\). Since \(\sigma\ge0\) and \(0\le\tau\le I\), we have \(H=\sigma-I\otimes\tau/2\ge-I/2\). Thus the rank-three contribution is \(-2\lambda_{\min}(H)\le1\). This argument holds for every ancillary qubit channel.\par
+For \(q\le1/4\) both variable terms in \(f_q\) are nondecreasing. For \(q>1/4\) the radical is strictly concave and \(f'_q(1)=(2-5q)/2\). Hence \(x=1\) maximizes \(f_q\) for \(q\le2/5\), giving one. For \(2/5<q<1\) the unique interior maximum is at \(x=2(1-q)/\sqrt{(4q-1)(q+2)}\), which gives \(G(q)\). At \(q=1\) the Bell input \(x=0\) gives \(3/2\).\par
+For \(q\le1/2\) the rank-two bound is at most \(G(q)\). For \(q\ge1/2\), squaring the inequality \(q\sqrt{(q+2)/(4q-1)}\ge\sqrt{2q}-q/2\) reduces it to \(4(4q-1)\sqrt{2q}\ge23q-8\). Both sides are positive, so it suffices to show
+
+
+
+
+
+
+
+
+\phantomsection\label{sec:argument-4}
+\par\smallskip{\centering\noindent \(P(q)=512q^{3}-785q^{2}+400q-64\ge 0.\)\par}\smallskip
+Indeed, setting \(t=2q-1\in[0,1]\) gives\par
+\par\smallskip{\centering\noindent \(4P(q)=15(1-t)^{3}+43t(1-t)^{2}+24t^{2}(1-t)+252t^{3}>0.\)\par}\smallskip
+All three ranks therefore give at most \(G(q)\). For \(\theta=0\), the identity \(B^2-A^2=q(1-x)[(4-q)+(2+q)x]\ge0\) and the inequality \(x-A=-q(1-x)\le0\) show that only \(A+B\) can be positive. Thus \(\lVert H\rVert_1=(A+B)/2\), and the maximizing \(x\) attains \(G(q)\).\par
+\subsection*{\raggedright\color{ink}A separation between Bell and partially entangled inputs}
+For a fixed Bell input the value \(f_{q}(0) = \sqrt{q} +\allowbreak q/\allowbreak 2\) exceeds one exactly for \(q > 4-2\sqrt{3},\allowbreak\) approximately 0.535898. Allowing partial entanglement lowers the threshold to 2/5. For example, with \(q =\) 9/20 and \(x =\) 11/14 the input \(\sqrt{25/\allowbreak 28}|00\rangle +\allowbreak \sqrt{3/\allowbreak 28}|11\rangle\) gives \(R =\) 81/80 \(>\) 1.\par
+At this \(q\) the Bell value is below one.\par
+\(\mathrm{AD}_{q}\) fails to be entanglement breaking for every \(q>0\). The partial transpose of its Choi state has eigenvalue \(-q/\allowbreak 2.\) Thus failure of EB alone does not guarantee an advantage in this discrimination task. Prior work gives the CHSH-breaking threshold \(q\le 1/\allowbreak 2\) for AD. Our theorem thus gives the full interval at \(2/\allowbreak 5<q\le 1/\allowbreak 2\) where assistance by CHSH-breaking still yields this discrimination gain. The CHSH threshold is a prior result.\par
+\subsection*{\raggedright\color{ink}Verification, literature boundaries, and reproducibility}
+The verification includes: an equality test for integer polynomials with a complete determinant of four times; equality for 201 \(q;\allowbreak\) input with 20100 arbitrary orientations; 20000 random complex pure states; 50000 rank-2 parameter points. The maximum equality error is \(6.7\times 10^{-16};\allowbreak\) the numerical part is not a global proof, and the complete upper bound is the above analytical derivation.\par
+King–Koldan, New multiplicativity results for qubit maps, Eq. (2) define the maximum output Schatten norm; Theorem 1 / Eq. (4) requires positive and trace-preserving mappings, and \(p=2\) or \(p\ge 4.\) Our \(L\) is non-positive, trace-annihilating; the target is \(p=1\). Therefore, this theorem cannot be directly derived from this formula.\par
+Rexiti–Mancini, Discriminating qubit amplitude damping channels, \(\text{\S{}}\mathrm{II}.B,\allowbreak\) and Eqs. (17)–(19) are tensor representations of \(\mathrm{AD}_{\eta}0\) and \(\mathrm{AD}_{\eta}1\) acting on the system to be tested, representing an optimal entangled probe optimization with an ideal auxiliary that is unaffected by noise. Here, unital refers to unknown channels, while AD is fixed and acts only on the auxiliary; the two tensor mappings are different.\par
+Pereira–Pirandola, Bounds on amplitude damping channel discrimination, \(\text{\S{}}\mathrm{II}.D,\allowbreak\) Eqs. (39)–(43) determine the exact diamond distance for the two AD channels to be identified, and provide the SDP dual certificate; the auxiliary is the identity channel. Its two branch values are \(2|\eta X-\eta Y|\) or \(2|\sqrt{\eta}X-\sqrt{\eta}Y|/\allowbreak (2-\sqrt{\eta}X-\sqrt{\eta}Y),\allowbreak\) with no fixed AD auxiliary input constraints.\par
+Sacchi–Rexiti–Mancini, Entanglement-Assisted Timing Optimization for Discriminating Amplitude-\par
+The optimization of Damping Dynamics, \S{}IV, Lemma 1, and Eqs. (34)–(39) remains an unidentifiable AD dynamic difference tensor identity auxiliary, with additional optimization of time. Eq. (34) explicitly states \(||(I\otimes \Delta t)(\Psi )||_{1}=||\Delta t||\diamond ;\allowbreak\) its phase-covariant diamond SDP symmetry cannot be directly applied to the fixed noisy-memory convex maximization in this problem.\par
+Batin and, Ancilla-assisted nondestructive discrimination of distributed GHZ-class states, \(\text{\S{}}\mathrm{III}.C,\allowbreak\) Eqs. (26)–(28) indeed consider the ancilla qubit AD, but two fixed n-qubit GHZ resources are used for distributed strict non-destructive state identification; the success rate is the product of the two resources fidelity. It does not account for single ancilla qubits, arbitrary probes, and all combined Helstrom measurements to determine the optimal value of the model.\par
+Zhang, Channel Activation of CHSH Nonlocality, Appendix \(B,\allowbreak\) Eqs. \((B.4)-(B.5)\) give the CHSH-breaking condition \(q\le 1/\allowbreak 2\) for AD; these are the existing thresholds for different tasks, and this paper merely provides a comparison.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}The two-parameter optimum for a generalized amplitude-damping ancilla}
+\(R=\max \{1,\allowbreak C,\allowbreak Q0\}:\allowbreak\) The principal axis probe can reach global optimality; there is a matching upper bound for all orientations and all measurement branches. \(q\le 2/\allowbreak 5\) has no advantage, while \(q>1/\allowbreak 2\) does have an advantage. The intermediate range is determined by the translation amount.\par
+The analytic upper bound and the attainable construction agree throughout the physical parameter domain.\par
+\subsection*{\raggedright\color{ink}Model and exact closed form}
+Unknown channels \(E\) and \(F\) are any two distinct unital qubit CPTP channels, identical in prior, called only once. An ancilla qubit passes through an independent, known generalized amplitude damping (GAD) channel:\par
+\par\smallskip{\centering\noindent \(\Lambda (q,\allowbreak t):\allowbreak\) (rx,ry,rz) \(\mapsto\allowbreak (\sqrt{q}\) rx, \(\sqrt{q}\) ry, \(q\allowbreak rz+t),\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(0\le q\le 1,\allowbreak |t|\le 1-q;\allowbreak\) let \(\tau =|t|,\allowbreak \gamma =1-q.\)\par}\smallskip
+Allow any two-qubit input for the final joint measurement, without adding ideal quantum memory, encoding, multiple calls, or free post-selection. \(q\) is the survival parameter; \(\tau\) is the Bloch translation amount, which cannot be arbitrarily set as \(\gamma\) in the derivation. Positive and negative \(t\) are exchanged by the \(X\) conjugate of \(B,\allowbreak\) so the optimal value depends only on\par
+\par\smallskip{\centering\noindent \(\tau .\)\par}\smallskip
+\(B0(E,\allowbreak F)=\operatorname{sup}_{\sigma}\allowbreak ||(E-F)(\sigma )||_{1},\allowbreak R(q,\allowbreak t)=\operatorname{sup}_{E\ne F,\allowbreak \rho}\allowbreak ||((E-F)\otimes \Lambda (q,\allowbreak t))(\rho )||_{1}\allowbreak / B0(E,\allowbreak F).\)\par
+Exact Theorem:\par
+\par\smallskip{\centering\noindent \(q\le 2/\allowbreak 5:\allowbreak\allowbreak R(q,\allowbreak t)=1.\)\par}\smallskip
+\par\smallskip{\centering\noindent \(q>2/\allowbreak 5:\allowbreak\allowbreak R(q,\allowbreak t)=\max \{1,\allowbreak C(q,\allowbreak \tau ),\allowbreak Q0(q)\},\allowbreak\) where\par}\smallskip
+\par\smallskip{\centering\noindent \(C(q,\allowbreak \tau )=q/\allowbreak 2+\sqrt{q(1+\tau ^{2}/\allowbreak (4q-1))},\allowbreak\)\par}\smallskip
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+\(Q0(q)=1\) & When \(q\le 1/\allowbreak 2;\allowbreak\)\\
+\(2q/\allowbreak \sqrt{4q-1}\) & When \(q>1/\allowbreak 2.\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+For equal priors, \(R\) is a gain in trace-norm bias. A pair attaining the bound with unassisted norm \(B_0\) has success probability \(1/2+B_0R/4\). The pair \(\operatorname{id},D_0\), where \(D_0(X)=\operatorname{Tr}(X)I/2\), has \(B_0=1\). Replacing the first channel by \((1-\lambda)D_0+\lambda\operatorname{id}\) scales both norms by \(\lambda\) for \(0<\lambda\le1\), where the replacement is a convex combination. For \(q=1\), the unscaled assisted norm on an input with Schmidt probabilities \(p,1-p\) is \(1/2+\sqrt{1/4+3p(1-p)}\le3/2\), by diagonalizing the two output blocks. Convexity and unitary covariance allow this reduction. Thus \(\lambda=1/2\) gives \(11/16\).\par
+\subsection*{\raggedright\color{ink}Exact Optimal Probe and Three-Plate Phase Diagram}
+The optimal probe can always take the aligned Schmidt form along the energy principal axis of GAD. For \(t\ge 0,\allowbreak\) let\par
+Take \(\lvert\psi_x\rangle=\sqrt{(1+x)/2}\lvert00\rangle+\sqrt{(1-x)/2}\lvert11\rangle\) for \(0\le x\le1\). Put \(B(x)=\sqrt{4q+(1-4q)x^2}\) and \(A(x)=q+\tau x\).\par
+\[\left\lVert(L\otimes\Lambda)(\lvert\psi_x\rangle\langle\psi_x\rvert)\right\rVert_1
+=\frac{B(x)+\max\{A(x),x\}}{2},\qquad L=\operatorname{id}-D_0.\]
+This formula directly shows two non-trivial branches: maximizing \([B+A]/\allowbreak 2\) yields \(C,\allowbreak\) and maximizing \([B+x]/\allowbreak 2\) yields Q0. The winning branch can be selected accordingly:\par
+\phantomsection\label{sec:argument-6}
+\par\smallskip{\centering\noindent Product branch \(1:\allowbreak\allowbreak x=1\).\par}\smallskip
+\par\smallskip{\centering\noindent \(C\) branch: \(xC=2\tau \sqrt{q}\allowbreak / \sqrt{(4q-1)(4q-1+\tau ^{2})},\allowbreak q>2/\allowbreak 5.\)\par}\smallskip
+\par\smallskip{\centering\noindent \(Q0\) branch: \(xQ=1/\allowbreak \sqrt{4q-1},\allowbreak q>1/\allowbreak 2.\)\par}\smallskip
+At a tie, the probes associated with maximizing branches are optimal. For example, if \(C=Q_0>1\), the product probe is suboptimal. When \(t<0,\allowbreak X\) is applied to \(B\)’s input (the output \(X\) does not change the trace norm). When \(q=1,\allowbreak t=0;\allowbreak\allowbreak xC=0\) is the Bell state; when \(\tau =0,\allowbreak C\) equals the Bell branch \(\sqrt{q}+q/\allowbreak 2.\)\par
+The complete advantage boundary is:\par
+\par\smallskip{\centering\noindent \(0\le q\le 2/\allowbreak 5:\allowbreak\) All allowed ts have no advantage.\par}\smallskip
+\(q>1/\allowbreak 2:\allowbreak\) All allowed ts have a strict advantage.\par
+\par\smallskip{\centering\noindent \(2/\allowbreak 5<q\le 1/\allowbreak 2:\allowbreak\) having an advantage \(\Leftrightarrow\allowbreak \tau ^{2}>(4q-1)(q^{2}-8q+4)/\allowbreak (4q).\)\par}\smallskip
+For \(q>1/2\), the switching equation is
+\(C=Q0\allowbreak \Leftrightarrow\allowbreak \tau ^{2}=H(q),\allowbreak H(q)=1+q^{2}-q/\allowbreak 4-2q\sqrt{4q-1}.\)\par
+If \(H<0\), then \(C>Q_0\) for every admissible shift. For example, at \(q=1\), \(C=3/2>2/\sqrt3=Q_0\). If \(H\ge0\), the \(Q_0\) branch dominates for \(\tau^2<H\), the \(C\) branch for \(\tau^2>H\), with equality at the switch. Always impose \(\tau\le1-q\). For \(q\le1/2\) use the preceding threshold with \(Q_0=1\). At \(q=1/2\) strict advantage requires \(\tau^2>1/8\).\par
+rank-2 branch cannot be completely replaced by rank-1 branch. For example, in cases of \(q=51/\allowbreak 100\) and \(t=0,\allowbreak Q0=51/\allowbreak (10\sqrt{26}),\allowbreak Q0^{2}=2601/\allowbreak 2600>1,\allowbreak\) and \(C=\sqrt{51}/\allowbreak 10+51/\allowbreak 200<1.\) The value \(\sqrt{q}+q/\allowbreak 2\) input by Bell has no relation to \(t\) throughout the entire GAD family, while some entangled probes can be strictly better.\par
+3. channel is used for reduction, Helstrom decomposition, and Bloch matrix representing the difference between \(q\) interval and unital channel is transformed into \(D,\allowbreak B0=||D||op.\) SO(3) symbolic singular value decomposition, along with input and output unitary transformations, converts \(D/\allowbreak B0\) into diagonal vectors in \([-1,\allowbreak 1]^{3}.\) Each symbolic vertex corresponds to \(\pm Ad_{U}\circ L;\allowbreak\) the trace norm convexity provides.\par
+\par\smallskip{\centering\noindent \(R(\Lambda )=\operatorname{sup}_{\rho}\allowbreak ||(L\otimes \Lambda )(\rho )||_{1}=||L\otimes \Lambda ||_{1,\allowbreak H}.\)\par}\smallskip
+The upper bound is achieved by \(E=id,\allowbreak F=D0,\allowbreak\) so the reduction is equality, and it holds for any auxiliary CPTP channel. The Jordan decomposition of Hermitian input reduces induced norm to a state; the convex decomposition of the state further allows restriction to pure input.\par
+Let \(T=L\otimes \Lambda ,\allowbreak H=T\rho ,\allowbreak H\) traceless, \(||H||_{1}=\max _{P}\) 2Tr(PH). Only consider the rank 1, 2, 3 of the orthogonal projection \(P\). The general bound for the rank 3 is \(H=\sigma -I\otimes \sigma B/\allowbreak 2\ge -I/\allowbreak 2,\allowbreak\) so \(-2\lambda_{\min} (H)\le 1.\)\par
+For \(q<1\), generalized amplitude damping is a convex combination of ordinary amplitude damping \(\mathrm{AD}_q\) and \(\operatorname{Ad}_X\circ\mathrm{AD}_q\circ\operatorname{Ad}_X\), with weights \((1+t/\gamma)/2\) and \((1-t/\gamma)/2\). For \(q\le2/5\), the ordinary channel has \(R=1\) by the preceding proof. Conjugation by \(X\) preserves the optimum, and convexity gives \(R\le1\) for the mixture. A product input attains one. Thus it remains to analyze \(q>2/5\).\par
+\subsection*{\raggedright\color{ink}Rank 1: The concavity of the quartic polynomial with respect to the new variable}
+By unitary covariance on the first qubit and phase covariance on the second, it suffices to consider \(x\in[0,1]\) and \(\theta\in[0,\pi]\). Write \(z=\cos\theta\), \(n=\sin\theta\), \(s=\sqrt{1-x^2}\), \(r=\sqrt q\) and \(a=\tau x+qz\). Generalized amplitude damping allows the translation parameter \(\tau\) to vary within its admissible range.\par
+\[\begin{aligned}\lvert\psi(x,\theta)\rangle={}&\sqrt{\frac{1+x}{2}}\lvert0\rangle\left(\cos\frac\theta2\lvert0\rangle+\sin\frac\theta2\lvert1\rangle\right)\\
+&+\sqrt{\frac{1-x}{2}}\lvert1\rangle\left(-\sin\frac\theta2\lvert0\rangle+\cos\frac\theta2\lvert1\rangle\right).\end{aligned}\]
+\[K=4H=\begin{pmatrix}
+x+a&rn&-sqn&sr(z+1)\\
+rn&x-a&sr(z-1)&sqn\\
+-sqn&sr(z-1)&-x-a&-rn\\
+sr(z+1)&sqn&-rn&-x+a\end{pmatrix}.\]
+Define \(u=xz\) and \(v=x^{2},\allowbreak\) and the parameter domain is exactly \(u^{2}\le v\le 1;\allowbreak\) then let \(\delta =\gamma ^{2}-\tau ^{2}\ge 0.\) The characteristic polynomial is\par
+\phantomsection\label{sec:argument-7}
+{\small\noindent\hspace*{1em}\(p(\lambda ;\allowbreak u,\allowbreak v)=\operatorname{det}(\lambda I-K)=\lambda ^{4}-C2\allowbreak \lambda ^{2}-C3\allowbreak \lambda +A2\allowbreak v^{2}+B2\allowbreak v+D2,\allowbreak\)\par}
+{\small\noindent\hspace*{1em}\(C2=4q+2q^{2}+(4-6q-2\delta )v+4q\tau u-2q\gamma u^{2},\allowbreak\)\par}
+{\small\noindent\hspace*{1em}\(C3=8q(1-v)(q+\tau u),\allowbreak\)\par}
+{\small\noindent\hspace*{1em}\(A2=(\delta -q)(\delta +3q),\allowbreak\)\par}
+{\small\noindent\hspace*{1em}\(B2=2q^{2}(2+q-\delta )+4q\tau (q-\delta )u-2q[q\gamma +(1+q)\delta ]u^{2},\allowbreak\)\par}
+{\small\noindent\hspace*{1em}\(D2=q^{2}\gamma ^{2}u^{4}-4q^{2}\gamma \tau u^{3}\)\par}
+{\small\noindent\hspace*{1em}\(+2q\gamma [2(1-\tau ^{2})-q^{2}]u^{2}-4q^{2}\tau (2-q)u+q^{3}(q-4).\)\par}
+When \(\lambda ,\allowbreak u\) is fixed, C2 and C3 are linear in \(v,\allowbreak\) so the quadratic coefficient of \(p\) with respect to \(v\) is A2. When \(q\ge 2/\allowbreak 5,\allowbreak 0\le \delta \le \gamma ^{2}<q,\allowbreak A2<0,\allowbreak\) and \(p\) are on \([u^{2},\allowbreak 1],\allowbreak\) they are concave.\par
+Both endpoints have a common upper bound. \(v=u^{2}\) corresponds to \(\theta =0\) or \(\pi ;\allowbreak\) the eigenvalue of \(\theta =0\) with \(K\) is \(A+B,\allowbreak A-B,\allowbreak x-A,\allowbreak\) and \(-x-A,\allowbreak\) where \(A=q+\tau x\ge 0\) and \(B=\sqrt{4q+(1-4q)x^{2}}\ge x\) also participate, thus the maximum eigenvalue is \(A+B\). For \(\theta =\pi ,\allowbreak\) both blocks give \(q-\tau x\pm B\) and \(-q+\tau x\pm x;\allowbreak\) neither exceeds \(q+\tau x+B,\allowbreak\) due to \(B\ge x\) and \(q\ge 0.\allowbreak v=1\) represents product input; \(H=(\rho A-I/\allowbreak 2)\otimes \Lambda (\rho B),\allowbreak\) hence \(\lambda_{\max} (K)\le 2.\)\par
+When \(q>2/\allowbreak 5\) and \(\tau \le \gamma <4q-1\) are directly optimized for \(g(x)=(q+\tau x+B)/\allowbreak 2,\allowbreak\) max \(g=C(q,\allowbreak \tau )\) and Section 2 yield xC \((\tau =0\) gives \(xC=0).\) Now take any \(\lambda >2\max \{1,\allowbreak C\}.\) At the two endpoints, \(\lambda\) exceeds all real eigenvalues of \(K,\allowbreak\) hence \(p>0\). The concave function is not lower than the linear interpolation at the endpoints inside the interval, so \(p>0\) also exists throughout the interior. Therefore, no larger root can arise in any direction, and this is rigorously established\par
+\par\smallskip{\centering\noindent \(\operatorname{sup}_{\rho}\allowbreak 2\lambda_{\max} (T\rho ) \le \max \{1,\allowbreak C(q,\allowbreak \tau )\}.\)\par}\smallskip
+This argument does not require "fixing the maximum positive root of \(x\) on the principal axis". The stronger claim is actually false: when \(\tau =0,\allowbreak x=1,\allowbreak\) the contribution of rank-1 in the equatorial direction is \((1+\sqrt{q})/\allowbreak 2,\allowbreak\) which is greater than \((1+q)/\allowbreak 2\allowbreak (0<q<1)\) on the principal axis. Note that this is not a counterexample to the trace norm in general: the trace norm of the product input is equal to 1 in both directions.\par
+\subsection*{\raggedright\color{ink}Rank two and the translation parameter}
+Let \(U=2P-I,\allowbreak\) rank \(P=2\). It satisfies \(U^{\dagger} =U,\allowbreak U^{2}=I,\allowbreak\) Tr \(U=0\). The complete local canonical form is\par
+\[
+U=\alpha Z\otimes I+\beta I\otimes Z+t_1 X\otimes X+t_2 Y\otimes Y,\qquad
+\alpha\beta=t_1t_2,\quad\alpha^2+\beta^2+t_1^2+t_2^2=1.
+\]
+A signed singular value decomposition also covers degenerate cases. For distinct \(i,j,k\), comparing coefficients in \(U^2=I\) gives \(t_i a_i=t_i b_i=0\), \(a_i b_j=0\) and \(a_i b_i=t_jt_k\). Three nonzero \(t_i\) would force both local vectors to vanish and hence contradict the last identity. With two nonzero \(t_i\), both local vectors lie on the remaining axis. With at most one, their outer product vanishes, so at least one local vector vanishes. Rotations in the remaining plane give the asserted form.\par
+For \(q=0\) the auxiliary channel is constant. Tracing out its input leaves the unassisted optimum \(R=1\). Take \(q>0\) and choose orthonormal directions \(e_1,e_2\) for the two correlations on \(B\). Put \(M=\operatorname{diag}(\sqrt q,\sqrt q,q)\), \(u_i=Me_i\) and \(m_i=\tau(e_i)_z\). Then \(\Lambda^\dagger(\sigma_{e_i})=m_i I+u_i\cdot\sigma\). The map \(L\) eliminates the term in \(\beta\). Set \(r=|t_1|\ge s=|t_2|\), \(a=(e_1)_z^2\), \(b=(e_2)_z^2\) and \(\zeta=r^2a+s^2b\). If \(r=0\), then \(s=0\) and \(J=\alpha Z\otimes I\) independently of the axes. We may therefore assume \(r>0\) in the orientation optimization.\par
+\[
+\begin{aligned}
+J=T^\dagger(U)&=\alpha Z\otimes I + t_1 X\otimes(m_1 I+u_1\cdot\sigma)
+   +t_2Y\otimes(m_2 I+u_2\cdot\sigma),\\
+J^2&=C_0 I+2I\otimes(w\cdot\sigma)-2t_1t_2Z\otimes((u_1\times u_2)\cdot\sigma),\\
+C_0&=\alpha^2+q(r^2+s^2)+(\tau^2-q\gamma)\zeta,\quad
+ w=r^2m_1u_1+s^2m_2u_2.
+\end{aligned}
+\]
+\[
+\begin{aligned}
+ \|J\|_{\rm op}^2&=C_0+2\sqrt W,\\
+ W&=q\big[\tau^2(r^2+s^2)\zeta-\tau^2\gamma\zeta^2+r^2s^2q
+ -r^2s^2(\tau^2+q\gamma)(a+b)\big].
+\end{aligned}
+\]
+The vectors \(w\) and \(u_1\times u_2\) are orthogonal. Hence the two traceless terms in \(J^2\) anticommute and their squared coefficients add. For fixed \(\zeta\), maximizing \(W\) reduces to minimizing \(a+b\). Since \(\zeta\le r^2(a+b)\), equality is attainable with \(b=0\) and \(a=\zeta/r^2\in[0,1]\). Thus\par
+\[\max_{\mathrm{orientation}}\lVert J\rVert_{\mathrm{op}}^2=\alpha^2+\max_{0\le h\le1}\left[r\sqrt{q(1-\gamma h)}+\sqrt{qs^2+\tau^2r^2h}\right]^2.\]
+\(q=1\) or \(\tau =0\) are processed using direct methods or continuity. For \(0<q<1\) and \(\tau >0,\allowbreak\) set \(\kappa =\tau ^{2}/\allowbreak \gamma \le \gamma\) and \(w=\gamma h.\) The stationary point is\par
+\phantomsection\label{sec:argument-8}
+\[w_*=\frac{\kappa^2r^2-q^2s^2}{\kappa r^2(q+\kappa)},\qquad w_*\le\frac{\kappa}{q+\kappa}\le\gamma.\]
+Therefore, the \(h=1\) endpoint is not omitted. The stationary point is non-negative if and only if \(\kappa r\ge qs;\allowbreak\) the exact envelope becomes\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+\(\alpha ^{2}+(q+\kappa )r^{2}+q(q+\kappa )s^{2}/\allowbreak \kappa ,\allowbreak\) & \(\kappa r\ge qs;\allowbreak\)\\
+\(\alpha ^{2}+q(r+s)^{2},\allowbreak\) & \(\kappa r<qs.\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+When \(q\le 1/\allowbreak 2,\allowbreak\) the envelope remains non-decreasing with the increase of \(\tau ,\allowbreak\) thus not exceeding the ordinary AD rank-2 bound 1 of \(\tau =\gamma\) (as previously proven). Now let \(q>1/\allowbreak 2,\allowbreak\) then \(\kappa \le \gamma <q.\)\par
+The first branch cannot produce a new maximum value for the second branch and the product value. Using \(\alpha \beta =\pm rs,\allowbreak\) the normalized coefficient matrix after taking absolute values can be written in a rank-1 form, with parameters\par
+\par\smallskip{\centering\noindent \(\alpha =\cos \theta\allowbreak \cos \varphi ,\allowbreak r=\cos \theta\allowbreak \sin \varphi ,\allowbreak s=\sin \theta\allowbreak \cos \varphi ,\allowbreak |\beta |=\sin \theta\allowbreak \sin \varphi .\)\par}\smallskip
+\par\smallskip{\centering\noindent \(u=\cos ^{2}\theta ,\allowbreak v=\cos ^{2}\varphi ;\allowbreak\allowbreak P=q+\kappa ,\allowbreak Q=q(q+\kappa )/\allowbreak \kappa .\)\par}\smallskip
+First branch \(F(u,\allowbreak v)=uv+P\allowbreak u(1-v)+Q(1-u)v,\allowbreak\) feasible region \(\kappa ^{2}u(1-v)\ge q^{2}(1-u)v,\allowbreak 0\le u,\allowbreak v\le 1.\)\par
+Its mixed second derivative is \(1-P-Q=1-(q+\kappa )^{2}/\allowbreak \kappa <0,\allowbreak\) and Hessian is indeterminate; therefore, no local maximum can occur within the feasible region. On the coordinate boundaries, there are only \(s=0\) or degenerate points, \(F\le 1,\allowbreak\) due to \(P\le 1.\) The remaining curved edge is \(\kappa r=qs,\allowbreak\) and the two branches are exactly equal here. Thus, the global upper bound rank-2 merely requires maximizing \(\alpha ^{2}+q(r+s)^{2}.\)\par
+Let \(m=r+s\) and \(n=r-s\). For a given \(m,\allowbreak\) the maximum value of \(\alpha ^{2}\) is \([\sqrt{1-n^{2}}+\sqrt{1-m^{2}}]^{2}/\allowbreak 4,\allowbreak\) which does not increase as \(n^{2}\) increases; therefore, \(n=0\) and \(r=s\) are optimal. Then let \(z=\sqrt{1-m^{2}},\allowbreak\) and we obtain\par
+\par\smallskip{\centering\noindent \(\alpha ^{2}+q(r+s)^{2} \le q+1/\allowbreak 4+z/\allowbreak 2+(1/\allowbreak 4-q)z^{2}.\)\par}\smallskip
+For \(q>1/\allowbreak 2\) the maximizer is \(z=1/\allowbreak (4q-1)\) and the maximum is \(4q^{2}/\allowbreak (4q-1).\) For \(q\le 1/\allowbreak 2\) the maximum is 1. Choose the \(B\) correlation direction to be \(X,\allowbreak Y\) so that the translation term vanishes, and take \(r=s\) and \(\alpha =(1+z)/\allowbreak 2.\) One positive eigenvalue of \(J\) is then exactly Q0. This attains the bound:\par
+\(\operatorname{sup}_{\rho ,\allowbreak \operatorname{rank} P=2}\allowbreak 2\operatorname{Tr}(P\allowbreak T\rho )=Q0(q),\allowbreak\) which has nothing to do with \(t\).\par
+\subsection*{\raggedright\color{ink}Upper and lower bounds matching and verification of optimal input}
+The upper bound of rank 1 is \(\max \{1,\allowbreak C\},\allowbreak\) the exact value of rank 2 is Q0, and the upper bound of rank 3 is 1. These together form the upper bound of the theorem. On the other hand, the spectrum of \(K\) input by principal axes is \(A\pm B,\allowbreak x-A,\allowbreak\) and \(-x-A\). Due to \(0\le \tau \le \gamma\) and \(B\ge q+\gamma x\ge A,\allowbreak\) the sum of the absolute values of the spectrum yields the exact trace norm of Section 2.\par
+Maximizing \((B+A)/\allowbreak 2\) yields \(C,\allowbreak\) maximizing \((B+x)/\allowbreak 2\) yields Q0, and the product state gives 1. Specifically, the interior optimum of the latter function is \(xQ=1/\allowbreak \sqrt{4q-1}\) when \(q>1/\allowbreak 2,\allowbreak\) otherwise at \(x=1\). Thus, all three lower bounds can be achieved, equal to the upper bounds for all orientations and all projection ranks. The theorem fully covers the two-dimensional physical parameter domain, leaving no residual orientation or rank-2 optimization.\par
+For ordinary amplitude damping, \(\tau=\gamma\), the optimum equals 1 on \(0\le q\le 2/5\) and \(q/2+q\sqrt{(q+2)/(4q-1)}\) on \(2/5<q\le1\). For \(\tau=0\) the unital case has \(a=b=\sqrt q,\ c=q\) and \(R=\max\{1,\sqrt q+q/2,Q_0(q)\}\).\par
+7.\par
+The argument combines the quartic and concavity for rank one with the orientation envelope for rank two, then optimizes the two branches.\par
+Precise symbol verification: \(\operatorname{det}(\lambda I-K)\) minus the listed polynomial yields strictly zero integer coefficients. Numerical checks include 504 noise parameters, 653184 input orientations, 20000 complex pure states; additionally, 20000 independent rank-2 orientations and 4221 optimal principal components\par
+\phantomsection\label{sec:argument-9}
+Axis construction and equality of 201 rank-2. The maximum construction error is approximately \(6.7\times 10^{-16};\allowbreak\) no samples exceeding the closed form have been observed. The values are used for error checking, and the global property comes from analytical proofs.\par
+\subsection*{\raggedright\color{ink}Comparison with prior bounds}
+The sources of Hermitian induced norm, Hall, CHSH, AD diamond norm, etc. provided earlier remain valid; the argument does not reclassify these frameworks or thresholds as original.\par
+Borderieux, Coatanhay and Khenchaf, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC9268969/}{\emph{Estimation of the influence of a noisy environment on the binary decision strategy in a quantum illumination radar}}, study a fixed Bell probe.\par
+In Sections~2.2 and 2.3, equations~(4)--(6), generalized amplitude damping acts on the signal while the stored idler is ideal.\par
+Section~4, equation~(20), concerns the output difference in the Lloyd model and the associated signal-to-noise ratio. The location of the noise, allowed probes and objective differ from those defining \(R(q,t)\).\par
+Sacchi, Rexiti and Mancini, \href{https://arxiv.org/abs/2607.03757}{\emph{Entanglement-assisted timing optimization for discriminating amplitude-damping dynamics}}, Section~IV, Lemma~1, equations~(34)--(39), reduce a phase-covariant diamond-norm problem to one Schmidt parameter.\par
+Their equation~(34) uses \(\operatorname{id}\otimes\Delta_t\) with ideal auxiliary storage. In the present model the map is \(L\otimes\Lambda\) with fixed generalized amplitude damping on the auxiliary system. The symmetry argument for their semidefinite program does not directly establish the bound here.\par
+Ohst et al., \href{https://arxiv.org/abs/2411.08110}{\emph{Characterising memory in quantum channel discrimination via constrained separability problems}}, equations~(21)--(25) and Theorem~9, provide a general approximation framework. Grouping \(E\otimes\Lambda\) and \(F\otimes\Lambda\) into two larger channels permits the use of a memoryless tester. Convergence of this hierarchy alone does not supply the closed forms for the present model.\par
+\phantomsection\label{sec:argument-10}
+The formulas below apply to amplitude damping on a single ancillary qubit. We compare the hypotheses and objectives of related results separately.\par
+Fix one known qubit memory \(\Lambda ,\allowbreak\) allow one unknown unital qubit channel, any two-qubit input, and joint measurement. The optimal deviation gain for all unknown channels pairs is accurately reduced to\par
+\(R(\Lambda )=\operatorname{sup}_{\rho}\allowbreak ||[(id-D0)\otimes \Lambda ]\allowbreak (\rho )||_{1} =||(id-D0)\otimes \Lambda ||_{1,\allowbreak H}.\allowbreak D0(X)=\operatorname{Tr}(X)I/\allowbreak 2.\)\par
+Here is Hermitian induced trace norm; the input can be limited to a pure state. The norm definition is not original to this study.\par
+\(L=id-D0\) is not reduction map Rred\(=\operatorname{Tr}(X)I-X;\allowbreak\) on qubit, Rred\(=Y\allowbreak X^{T}Y,\allowbreak\) and \(L=(id-\)Rred\()/\allowbreak 2.\) Mixing them together will replace 3/2 in Bell with 2, which is a fundamental error.\par
+For a unital channel \(\Lambda\) the formula is \(R=\max \{1,\allowbreak (a+b+c)/\allowbreak 2,\allowbreak Q(a,\allowbreak b)\}.\) Two related norm formulations differ in the set of input operators or in the optimization over channel pairs. These distinctions matter for the term \(Q(a,\allowbreak b).\)\par
+\subsection*{\raggedright\color{ink}Maximum output norm and partial trace norm contraction: formal verification}
+King–Koldan (2006), New multiplicativity results for qubit maps. Original text; PDF page 2 Eq. (2) defines \(\nu p(\Phi )=\operatorname{sup}_{\rho}||\Phi (\rho )||p.\) This definition covers our state optimization form. However, the subsequent Theorem 1 / Eq. (4) requires that \(\Phi\) be positive and trace-preserving qubit map, \(\Omega\) be CP, and only \(p=2\) or \(p\ge 4\) is proven. In this paper, \(L\) is non-positive, trace-annihilating, the target \(p=1,\allowbreak\) and the three premises are different. PDF page 3 also clearly shows that when \(p<2\) occurs, the transpose of \(\otimes id\) loses multiplication property. The block Schatten norm inequality for Theorem 2 / Eq. (5) also falls within the same \(p\) range, and cannot serve as a ready-certified proof of our \(p=1\) upper bound.\par
+Siudzińska–Chakraborty–Chruściński (2021), Interpolating between Positive and Completely\par
+Positive Maps: A New Hierarchy of Entangled States. Full original text. Proposition 1 / Eq. (6) equates Hermitian trace contraction with positivity, provided that the trace is preserved. The Definition 1 / Eq. \((7)\)’s k-partial contractivity quantifies the \(id\otimes \Phi\) contraction on the arbitrary linear space \(\mathrm{BH}\otimes \operatorname{span}\{\rho 1,\allowbreak \ldots ,\allowbreak \rho k\};\allowbreak\) it is not a function that maximizes \(L\) on the image set \(\{(id\otimes \Lambda )\rho \}\) of a fixed physical memory. Example 2 / Eqs. (24)–(26) uses the trace-preserving reduction/depolarizing family \(\Lambda _{a}(X)=[\operatorname{Tr}(X)I-aX]/\allowbreak (2-a),\allowbreak a\in [0,\allowbreak 1],\allowbreak\) and is also different from \(L\). This paper provides a relevant framework; it does not specify the direct special cases of the complete \(Q\) formula.\par
+Do not elevate "the above theorem does not directly apply" to "there is no equivalent result in the entire literature".\par
+\phantomsection\label{sec:argument-11}
+The ancillary channel now has the amplitude damping law $\mathrm{AD}_q$, where $q$ denotes the excited-state survival probability. The displacement of its Bloch ellipsoid is essential to the comparison with unital noise.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+\(R_{\mathrm{AD}}(q)=1\) & \((0\le q\le 2/\allowbreak 5),\allowbreak\)\\
+\(q/\allowbreak 2+q\sqrt{(q+2)/\allowbreak (4q-1)}\) & \((2/\allowbreak 5<q\le 1).\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The identity and complete depolarization attain the extremal ratio over pairs of unital channels. An optimal probe is \(\sqrt{(1+x)/2}\lvert00\rangle+\sqrt{(1-x)/2}\lvert11\rangle\), where \(x=1\) for \(q\le2/5\) and \(x=2(1-q)/\sqrt{(4q-1)(q+2)}\) for \(q>2/5\).\par
+The closed points of the proof are three independent upper bounds: the quartic characteristic polynomial of the rank 1 Helstrom branch is monotonic on \(h=1-x\allowbreak \cos \theta ,\allowbreak\) excluding any direction toward a larger positive root; the complete local canonical form of the rank 2 projection and orientation optimization give \(\le \max \{1,\allowbreak \sqrt{2q}\};\allowbreak\) rank 3 is universally controlled by \(H\ge -I/\allowbreak 2.\) Finally, Bernstein provides a positive coefficient certificate proving that rank 2 bounds \(\le\) as the above attainable value. It cannot be asserted that the entire trace norm for each fixed entanglement degree \(x\) lies on the principal axes; this proof does not require this stronger claim.\par
+Subtracting the compact quartic from the full determinant gives the zero polynomial. Numerical checks cover 201 equality cases, 20,100 orientations, 20,000 complex states and 50,000 rank-two parameter choices. The analytic upper bound uses the trace invariants, quartic monotonicity, the orientation bound and the Bernstein comparison.\par
+\subsection*{\raggedright\color{ink}AD Neighbor Results: Original Model and Specific Equations}
+Rexiti and Mancini, \href{https://arxiv.org/abs/2009.01000}{\emph{Discriminating qubit amplitude damping channels}}, Section~II.B, equations~(17)--(19), optimize the probe entanglement with an ideal idler. Their dilation acts on the tested system. Here the same channel \(\mathrm{AD}_q\) acts on the ancillary qubit under both hypotheses. Exchanging the tensor factors does not turn \(\operatorname{id}\otimes(\mathrm{AD}_{\eta_0}-\mathrm{AD}_{\eta_1})\) into \((\operatorname{id}-D_0)\otimes\mathrm{AD}_q\).\par
+Pereira–Pirandola (2021). Bounds on amplitude damping channel discrimination, \(\text{\S{}}\mathrm{II}.D,\allowbreak\) including the cover PDF page 6, Eqs. (34)–(43). Equation (34) uses an ideal signal–idler-parameter probe; equation (39)–(40) gives the distances diamond between the two AD channels, which are \(2|\eta X-\eta Y|\) and \(2|\sqrt{\eta}X-\sqrt{\eta}Y|/\allowbreak (2-\sqrt{\eta}X-\sqrt{\eta}Y)\) respectively. Equation (41)–(43) is the matching SDP counterpart certificate. This is more comprehensive than discussing only a single probe, but it calculates \(||\mathrm{AD}_{\eta}X-\mathrm{AD}_{\eta}Y||\diamond\) without any fixed noisy idler constraints, and \(G(q)\) cannot be directly derived.\par
+Sacchi–Rexiti–Mancini (2026). Entanglement-Assisted Timing Optimization for Discriminating\par
+Amplitude-Damping Dynamics, \S{}IV, Lemma 1, PDF page 5, Eqs. (34)–(39). Equation (34) explicitly states Dent\((t)=\max \Psi ||(I\otimes \Delta t)(\Psi )||_{1}=||\Delta t||\diamond ;\allowbreak\) equation (35)–(38) transforms the diamond of the unknown dynamics of phase-covariant into one dimension; the representation of Choi in equation (39) and the subsequent symmetry of SDP provide justification. This is the closest verifiable match to the new paper, but idler is an identity and also optimized in time. The SDP average argument cannot be directly applied to the convex function maximization of fixed noisy-memory in this problem. No invalid twirling was used, and another proof of the upper bound is quartic.\par
+Batin–Chand–Sk–Panigrahi (2026). Ancilla-assisted nondestructive discrimination of distributed\par
+GHZ-class states, \(\text{\S{}}\mathrm{III}.C,\allowbreak\) PDF; page 13–14; Eqs. (26)–(28), Appendix \(B\)’s Eqs. (B8)–(B18). The original text indeed involves an auxiliary experience AD, so it cannot be excluded as "no noisy ancilla". It fixes two copies of n-qubit GHZ resources, each auxiliary qubit is independent of AD, and the identifiable GHZ state must be strictly preserved. The \(F_{\mathrm{AD}}=[1+\gamma ^{n}+(1-\gamma )^{n}+2(1-\gamma )^{n/\allowbreak 2}]/\allowbreak 4\) in equation (26), and equation (27)–(28) determine the success rate \(F_{\mathrm{AD}}(\gamma 1)F_{\mathrm{AD}}(\gamma 2)\) of this protocol. The goal is not to directly cover the channel difference norm for a single auxiliary qubit, any input, and any joint Helstrom measurement, thus there is no direct coverage of \(G(q).\)\par
+In Channel Activation of CHSH Nonlocality, Appendix \(B,\allowbreak\) equations \((B.4)\) and \((B.5),\allowbreak\) Zhang and collaborators use \(p\) for the parameter denoted here by \(q\). The Bloch parameters are \((\sqrt{p},\allowbreak \sqrt{p},\allowbreak p;\allowbreak 1-p).\) The channel is CHSH-breaking precisely when \(p\le 1/\allowbreak 2.\) The discrimination advantage on \(2/\allowbreak 5<q\le 1/\allowbreak 2\) concerns a different operational test.\par
+\phantomsection\label{sec:argument-12}
+Dumitrescu–Humble \((2015)\)’s true noisy-ancilla model. Direct Characterization of Quantum Dynamics with Noisy Ancilla, \(\text{\S{}}\mathrm{II}.B,\allowbreak\) PDF on page 3–4, Eq. (8) provides a six-ancilla qubit probe for the [[6,0,2]] code, and Table I along with subsequent text filters ancilla errors using the first two bits of syndrome. Eqs. (4)–(6) recovers matrix elements \(\chi\) from the syndrome frequency obtained through multiple samples. There is indeed noise in the ancilla, but using additional encoding ancilla qubits and tomography targets for error data discard, not a single ancilla qubit in this paper, not a post-selection binary Helstrom deviation optimization.\par
+Ohst et al., Characterising memory in quantum channel discrimination via constrained separability problems, give a general constrained optimization framework. Section 3.2, Definition 6 and equations (15)–(16) restrict the auxiliary dimension \(d_{E}\). Remark 8 tensors each candidate channel with the identity on \(E\). Theorem 9 and equation (25) give a convergent sequence of semidefinite outer approximations. Ideal storage with a dimension bound differs from a fixed noise channel \(\Lambda .\) One can instead use \(E\otimes \Lambda\) and \(F\otimes \Lambda\) as the two channels on a four-dimensional system and impose a memoryless tester. Equations (21)–(25) then give a route to convergent upper bounds. The general framework does not supply the closed expressions for \(Q\) and \(G\) derived here.\par
+\subsection*{\raggedright\color{ink}Scope of the bounds}
+It can be claimed that: under explicit resource constraints, we have provided and internally verified the unital-assisted complete form, as well as the self-contained proof for a family of one-parameterized complete forms without unital AD assistance; all \(q,\allowbreak\) all orientations, all two-qubit inputs, and all final POVM are covered. No claims can be made: the first publication, solving all cases for the general noisy-memory channel, fixed channels achieving the same gain for all cases, or solving the major open problem in quantum computing.\par
+The next truly open boundary is the general affine qubit memory \((e.g.,\allowbreak\) a nonzero temperature generalized amplitude damping, or any Bloch translation that is not unital CPTP); the old unital singular value formula does not include translation, while the argument AD utilizes its specific \(\gamma =1-q\) relationship. the argument does not treat this new boundary as a solved result.\par
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}An independent derivation for an amplitude-damped ancilla}
+\subsection*{\raggedright\color{ink}Full Scope and Channel Reduction}
+The range is indeed a priori, for a single use, two different unital qubit CPTP channels, an auxiliary qubit with a fixed independent \(\mathrm{AD}_{q},\allowbreak\) any input state, and any final combined measurement. It does not cover unknown channels other than unital, additional ideal auxiliaries, multiple calls, encoding resources, or free post-selection.\par
+The difference of the channels acts on Bloch vectors by a real matrix \(D\). The unassisted trace-norm benchmark \(B_{0}\) equals its largest singular value. A signed singular value decomposition uses rotations in SO(3), which can be absorbed into input and output qubit unitaries. The normalized diagonal vector belongs to \([-1,\allowbreak 1]^{3}.\) Every vertex corresponds to \(\pm Ad_{U}\) composed with \(L\). The vertex map need not itself be a difference of channels for convexity of the norm to give an upper bound. The identity and the completely depolarizing channel \(D_{0}\) are an admissible pair with \(B_{0} = 1\) and attain the reduction bound.\par
+\(L=id-D0\) is self-adjoint, trace-annihilating. Hermitian induced 1-norm can be decomposed and reduced to a positive trace-one input using Jordan; this point does not require \(L\) to be a positive mapping. Any pure input is sufficient, because the output trace norm is convex with respect to the input, and all mixed states can be decomposed into pure state convex combinations.\par
+\subsection*{\raggedright\color{ink}Helstrom branch is complete}
+For \(H=(L\otimes\mathrm{AD}_q)(\rho)\) we have \(\operatorname{Tr}H=0\), hence \(\lVert H\rVert_1=\max_P 2\operatorname{Tr}(PH)\). Ranks zero and four vanish. For rank two put \(U=2P-I\). The maximum of \(\operatorname{Tr}(UT(\rho))\) over input states equals \(\lambda_{\max}(T^\dagger(U))\), which is bounded above by the operator norm. Equality with that norm is unnecessary.\par
+\subsection*{\raggedright\color{ink}Arbitrary rank-2 projection's local canonical form is indeed complete}
+Expand \(U=a\cdot \sigma \otimes I+I\otimes b\cdot \sigma +\sum_{i}\allowbreak t_{i}\allowbreak \sigma _{i}\otimes \sigma _{i},\allowbreak\) where the relevant matrix has been transformed by SO(3) with a sign from SVD. The non-identity coefficients of \(U^{2}=I\) give:\par
+\par\smallskip{\centering\noindent \(t_{i}\allowbreak a_{i}=t_{i}\allowbreak b_{i}=0;\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(a_{i}\allowbreak b_{j}=0\allowbreak (i\ne j);\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(a_{i}\allowbreak b_{i}=t_{j}\allowbreak t_{k}\allowbreak (i,\allowbreak j,\allowbreak k\) are distinct ).\par}\smallskip
+Rank three of the correlation matrix contradicts these equations. At rank two, the local vectors lie on the axis of the zero singular value. At rank one or zero, \(ab^\top=0\), so at least one vector vanishes. Rotate in the null spaces to align any remaining vector with the third axis. In the resulting expression \(U=\alpha ZI+\beta IZ+t_1XX+t_2YY\), the coefficients obey \(\alpha\beta=t_1t_2\) and \(\alpha^2+\beta^2+t_1^2+t_2^2=1\). Choose \(r=|t_1|\ge s=|t_2|\). Then \(2rs=2|\alpha\beta|\le\alpha^2+\beta^2\), whence \((r+s)^2\le_{1}\).\par
+For \(0<q<1\) write \(\gamma=1-q\), and take orthonormal ancillary directions \(e_1,e_2\). Put \(m_i=\gamma(e_i)_z\), \(u=Me_1\) and \(v=Me_2\), where \(M=\operatorname{diag}(\sqrt q,\sqrt q,q)\). Then\par
+\par\smallskip{\centering\noindent \(J=\alpha \mathrm{ZI}+t_{1}X\otimes (m_{1}I+u\cdot \sigma )+t_{2}Y\otimes (m_{2}I+v\cdot \sigma ).\)\par}\smallskip
+The term \(\alpha Z\otimes I\) anticommutes with the other two terms, so both corresponding cross terms vanish. Squaring gives\par
+\par\smallskip{\centering\noindent \(J^{2}=C\allowbreak I+2I\otimes w\cdot \sigma -2t_{1}t_{2}\allowbreak Z\otimes (u\times v)\cdot \sigma ,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(C=\alpha ^{2}+q(A_{1}+A_{2})+\gamma (1-2q)\zeta ,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(w=A_{1}m_{1}u+A_{2}m_{2}v,\allowbreak A_{1}=r^{2},\allowbreak A_{2}=s^{2},\allowbreak \zeta =A_{1}a+A_{2}b,\allowbreak\)\par}\smallskip
+\[a=(e_1)_z^2,\quad b=(e_2)_z^2,\qquad a,b\ge0,\quad a+b\le1.\]
+\(w\) lies within \(\operatorname{span}(u,\allowbreak v),\allowbreak\) hence it is orthogonal to \(u\times v.\) Divided into the eigenspace of \(Z\) according to A, the maximum eigenvalue of \(J^{2}\) is indeed\par
+\phantomsection\label{sec:argument-14}
+\par\smallskip{\centering\noindent \(\lVert J\rVert_{\mathrm{op}}^{2}=C+2\sqrt{|w|^{2}+A_{1}A_{2}|u\times v|^{2}}.\)\par}\smallskip
+Expanding independently gives \(\lVert u\rVert^2=q(1-\gamma a)\), \(\lVert v\rVert^2=q(1-\gamma b)\) and \(u\cdot v=-q\gamma(e_1)_z(e_2)_z\). Hence\par
+\par\smallskip{\centering\noindent \(|w|^{2}=q\gamma ^{2}[A_{1}^{2}a+A_{2}^{2}b-\gamma \zeta ^{2}],\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(|u\times v|^{2}=q^{2}[1-\gamma (a+b)].\)\par}\smallskip
+Using \(A_{1}^{2}a+A_{2}^{2}b=(A_{1}+A_{2})\zeta -A_{1}A_{2}(a+b),\allowbreak\) the sum of the two equations equals the cited paper exactly\par
+\par\smallskip{\centering\noindent \(q[\gamma ^{2}(A_{1}+A_{2})\zeta -\gamma ^{3}\zeta ^{2}+A_{1}A_{2}q-A_{1}A_{2}\gamma (a+b)].\)\par}\smallskip
+When \(\zeta\) is fixed, \(C\) remains unchanged, and the root interior expression does not increase with \(a+b\). For \(r>0,\allowbreak a+b\ge \zeta /\allowbreak A_{1}\) holds, and \(0\le \zeta \le A_{1}\) also holds. Thus, \(b=0\) and \(a=\zeta /\allowbreak A_{1}\) are feasible and reach the upper bound. This can be actually achieved using \(e_{1}=(\sqrt{1-a},\allowbreak 0,\allowbreak \sqrt{a})\) and \(e_{2}=(0,\allowbreak 1,\allowbreak 0),\allowbreak\) not merely through algebraic relaxation. For \(r=0,\allowbreak s=0\) holds, which must be handled separately according to \(J=\alpha \mathrm{ZI};\allowbreak\) the cited paper already indicates this.\par
+Take \(h=a,\allowbreak\) then the optimization becomes exact\par
+\par\smallskip{\centering\noindent \(\alpha ^{2}+\max _{0\le h\le 1}[r\sqrt{q(1-\gamma h)}+\sqrt{qs^{2}+\gamma ^{2}r^{2}h}]^{2}.\)\par}\smallskip
+Set \(w=\gamma h\). The expression inside the square brackets is concave in \(w\). Its stationary point \(w_*=\gamma-q^2s^2/(\gamma r^2)\) never exceeds \(\gamma\) and is nonnegative if and only if \(\gamma r\ge qs\). Otherwise the maximum occurs at \(w=0\). Substitution gives\par
+\[\begin{cases}\alpha^2+r^2+(q/\gamma)s^2,&\gamma r\ge qs,\\\alpha^2+q(r+s)^2,&\gamma r<qs.\end{cases}\]
+The two expressions on the equality boundary are consistent. \(q=0\) and 1 can be handled via continuity, and there is no gap at the degenerate point of \(r=s=0\).\par
+When \(q\le 1/\allowbreak 2,\allowbreak\) it must belong to the first branch, and its value is \(=1-\beta ^{2}+(2q-1)s^{2}/\allowbreak \gamma \le 1.\)\par
+When \(q>1/\allowbreak 2\) belongs to the first branch, \(s\le \gamma\) is obtained from \(r\ge qs/\allowbreak \gamma\) and \(r+s\le 1;\allowbreak\) thus, the value is \(\le 1+(2q-1)\gamma \le 2q.\)\par
+The second branch can only occur at \(q>1/\allowbreak 2,\allowbreak\) and the value is \(\le \alpha ^{2}+2q(r^{2}+s^{2})=1-\beta ^{2}+(2q-1)(r^{2}+s^{2})\le 2q.\)\par
+Therefore, any projection of rank-2 and any direction of \(B\) satisfy the contribution \(\le \max \{1,\allowbreak \sqrt{2q}\}.\) This upper bound is only used for merging branches, and it is not necessary to claim that the rank-2 branch necessarily reaches it.\par
+\subsection*{\raggedright\color{ink}Rank-1 orientation monotonicity and the upper bound of rank-3}
+The Schmidt decomposition of the pure state, the SU(2) covariance of \(L,\allowbreak\) and the \(z\) axis phase covariance of AD allow for the elimination of two phases in A local unitary and \(B\) rotation, leaving only \(x\in [0,\allowbreak 1]\) and \(\theta \in [0,\allowbreak \pi ].\) I recover them from the Pauli expansion of the pure state\par
+\par\smallskip{\centering\noindent \(4H=\)xZI\(+(\gamma x+qz)\mathrm{ZZ}+\sqrt{q}\allowbreak n\allowbreak \mathrm{ZX}+s\sqrt{q}\allowbreak z\) XX-sq \(n\allowbreak \mathrm{XZ}-s\sqrt{q}\) YY,\par}\smallskip
+The resulting \(K\) agrees entry by entry with the matrix in the derivation. The determinant identity is an integer polynomial identity. The coefficients of Tr \(K^{2}\) and the formula for \(\partial p/\allowbreak \partial h\ge 0\) can also be obtained directly.\par
+The derivative of the characteristic polynomial with respect to \(h\) is indeed non-negative at \(\lambda \ge 0,\allowbreak h\ge 0,\allowbreak\) and \(d\ge 0.\) For \(h\ge h_0=1-x,\allowbreak\) the largest eigenvalue at h0 is \(A+B\ge 0.\) For the entire half-line \(\lambda >A+B,\allowbreak p(\lambda ,\allowbreak h_0)>0,\allowbreak\) and \(p(\lambda ,\allowbreak h)\ge p(\lambda ,\allowbreak h_0)>0,\allowbreak\) no larger real roots are present. This argument is valid; it does not misinterpret the sign of the determinant at a single point as a boundary for the entire spectrum. rank-1 contributes \(\le f_{q}(x),\allowbreak\) and this holds.\par
+rank-3, where \(\sigma =(id\otimes \mathrm{AD})(\rho )\ge 0\) and \(\tau =\operatorname{Tr}_{A}\sigma\) are density matrices, and \(H=\sigma -I\otimes \tau /\allowbreak 2\ge -I/\allowbreak 2,\allowbreak\) thus contributing \(-2\lambda_{\min} (H)\le 1.\) No assumption on the input direction or purity is required.\par
+The maximum value of 6. \(f,\allowbreak\) branch comparison, and attainability\par
+\(q\le 1/\allowbreak 4\) implies \(f_{q}(x)\) is non-decreasing. For \(q>1/\allowbreak 4,\allowbreak\) the square root term is strictly concave. For \(f'_{q}(1)=(2-5q)/\allowbreak 2.\) Hence, the maximum value of \(q\le 2/\allowbreak 5\) is 1; \(2/\allowbreak 5<q<1\) has a unique internal stationary point\par
+\par\smallskip{\centering\noindent \(x*=2(1-q)/\allowbreak \sqrt{(4q-1)(q+2)}.\)\par}\smallskip
+\(q=1\) when \(x*=0,\allowbreak\) which is an endpoint of the interval. Substituting back yields \(G(q)=q/\allowbreak 2+q\sqrt{(q+2)/\allowbreak (4q-1)},\allowbreak\) and \(q=2/\allowbreak 5\) is continuously connected to 1.\par
+When \(q\ge 1/\allowbreak 2\) and \(G\ge \sqrt{2q}\) are squared, they are indeed equivalent: the first squaring yields \(\sqrt{2/\allowbreak q}-1/\allowbreak 2>0\) on the right side; after moving terms, the second squaring gives \((23q-8)/\allowbreak (4q(4q-1))>0\) on the right side. The resulting polynomial is precisely \(512q^{3}-785q^{2}+400q-64.\) In the \(t=2q-1\) form, the coefficients of the four non-negative basis functions are all positive, so the polynomial is strictly positive on the closed interval. \(q\le 1/\allowbreak 2\) ranges from rank-2 to \(\le 1\le G.\)\par
+\phantomsection\label{sec:argument-15}
+On the optimal input \(\theta =0,\allowbreak\) with \(B^{2}-A^{2}=q(1-x)[(4-q)+(2+q)x]\ge 0\) and \(x-A=-q(1-x)\le 0,\allowbreak\) all eigenvalues except \(A+B\) are non-positive. The trace norm is indeed equal to the rank-1 branch \(f_{q}(x),\allowbreak\) achieving the final upper bound. Here, the maximum eigenvalue is not mistaken for the trace norm in general cases.\par
+\subsection*{\raggedright\color{ink}Independent numerical checks and their scope}
+The independent check \nolinkurl{ad_independent_review_check.cjs} uses complex Gram–Schmidt to construct two orthonormal columns \(u\) and \(v\). It forms \(P=|u\rangle \langle u|+|v\rangle \langle v|\) and \(U=2P-I\) directly, avoiding the rank-two parametrization. It applies \(\mathrm{AD}^{\dagger}\) and \(L\) to the matrices and computes the spectrum by Jacobi diagonalization.\par
+5000 general complex rank-2 projections, 3000 general complex pure inputs, and 501 analytic optimal input points all pass. Maximum construction equality error 6.66e-16; no samples exceeding the rank-2 boundary or \(G\) were found. \(q=0,\allowbreak\) 1, 2/5, 1/2 and adjacent points are included.\par
+Endpoint convention\par
+For \(q>2/\allowbreak 5\) the maximizer \(x*\) is unique. It is an interior stationary point for \(2/\allowbreak 5<q<1.\) At \(q=1\) the maximum is attained at the endpoint \(x=0\).\par
+This convention applies to the canonical rank-two form, the bound over all orientations, the rank-one root argument and rank-three estimate. The two branches agree at the threshold. Check \(q=0,\allowbreak\) 2/5 and 1 separately.\par
+\phantomsection\label{sec:argument-16}
+The auxiliary channel has Bloch matrix \(\operatorname{diag}(\sqrt q,\sqrt q,q)\) and translation \(\tau e_z\), where \(0\le q\le1\), \(\gamma=1-q\) and \(|\tau|\le\gamma\). Conjugating both input and output by \(X\) changes the sign of the translation, so we take \(0\le\tau\le\gamma\).\par
+\subsection*{\raggedright\color{ink}The best orientation can depend on the Schmidt coefficients}
+For \(\tau=0\) and a product input (\(x=1\)), an axial Bloch vector on the auxiliary qubit gives \(2\lambda_{\max}(H)=(1+q)/2\). An equatorial vector gives \((1+\sqrt q)/2\), strictly larger when \(0<q<1\).\par
+Both values are at most one. To prove the gain formula it suffices to bound the global rank-one contribution by \(\max\{1,C(q,\tau)\}\). This argument allows the maximizing orientation at each fixed \(x\) to vary.\par
+\subsection*{\raggedright\color{ink}Characteristic polynomial at arbitrary orientation}
+After the Schmidt and covariance reductions, let \(0\le x\le1\), \(0\le\theta\le\pi\), \(z=\cos\theta\), \(n=\sin\theta\), \(s=\sqrt{1-x^2}\), \(r=\sqrt q\) and \(T=\tau x+qz\). In the computational basis,\par
+\[K=4(L\otimes\Lambda)(\rho)=\begin{pmatrix}x+T&rn&-sqn&sr(z+1)\\rn&x-T&sr(z-1)&sqn\\-sqn&sr(z-1)&-x-T&-rn\\sr(z+1)&sqn&-rn&-x+T\end{pmatrix}.\]
+Put \(u=xz\), \(v=x^2\) and \(\delta=\gamma^2-\tau^2\). The physical domain is \(-1\le u\le1\), \(u^2\le v\le1\). For \(v>0\), take \(x=\sqrt v\) and \(z=u/\sqrt v\). At \(u=v=0\) the determinant is independent of \(z\). Direct expansion gives\par
+\[p(\lambda;u,v)=\det(\lambda I-K)=\lambda^4-C_2\lambda^2-C_3\lambda+Av^2+B_v v+D_0,\]
+\[\begin{aligned}C_2&=4q+2q^2+(4-6q-2\delta)v+4q\tau u-2q\gamma u^2,\\C_3&=8q(1-v)(q+\tau u),\\A&=(\delta-q)(\delta+3q),\\B_v&=2q^2(2+q-\delta)+4q\tau(q-\delta)u-2q[q\gamma+(1+q)\delta]u^2,\\D_0&=q^2\gamma^2u^4-4q^2\gamma\tau u^3+2q\gamma[2(1-\tau^2)-q^2]u^2\\&\quad-4q^2\tau(2-q)u+q^3(q-4).\end{aligned}\]
+
+
+
+
+
+
+
+
+Here \(B_v\) denotes the coefficient of \(v\), independent of \(v\).\par
+The polynomial comparison in \nolinkurl{verify_gad_rank1_concavity.cjs} reduces both expressions using \(s^2=1-x^2\), \(n^2=1-z^2\) and \(r^2=q\). The field \texttt{differenceTerms} in \nolinkurl{gad_rank1_concavity_certificate.json} records zero remaining terms.\par
+\textbf{Concavity in \(v\).} For \(q\ge2/5\) we have \(0\le\delta\le\gamma^2\le9/25<2/5\le q\), whence \(A<0\). For fixed \(\lambda,u\), the polynomial is concave in \(v\) on \([u^2,1]\). Strict positivity at both endpoints implies strict positivity throughout.\par
+The endpoint \(v=1\) corresponds to the product input of \(x=1\). At this point, \(H=L(|a><a|)\otimes \Lambda (|b><b|),\allowbreak\) thus \(\lambda_{\max} (H)\le 1/\allowbreak 2,\allowbreak\) and \(\lambda_{\max} (K)\le 2;\allowbreak\) this holds for any direction.\par
+The endpoints \(v=u^{2}\) correspond to inputs parallel or antiparallel to the axis of \(z=\pm 1.\) Set \(y=|u|,\allowbreak D=\sqrt{4q+(1-4q)y^{2}},\allowbreak A_{+}=q+\tau y\) and \(A_{-}=q-\tau y.\) At \(z=+1\) the spectrum is \(A_{+}\pm D,\allowbreak y-A_{+}\) and \(-y-A_{+}\). Since \(D\ge y\) and \(A_{+}\ge 0\) the largest root is \(A_{+}+D\). The spectrum of \(z=-1\) similarly replaces \(A_{+}\) by \(A_{-}\). We have \(A_{-}+D\le A_{+}+D\) and \(y-A_{-}\le A_{+}+D\) because \(D\ge y\) and \(A_{-}+A_{+}=2q\ge 0.\) The other roots are no larger. Thus both axial endpoints are bounded by\par
+\phantomsection\label{sec:argument-17}
+\par\smallskip{\centering\noindent \(\max _{y}\allowbreak [q+\tau y+\sqrt{4q+(1-4q)y^{2}}] = 2\allowbreak \max _{y}\allowbreak g_{q,\allowbreak \tau}(y)\)\par}\smallskip
+Control.\par
+Now take any \(\lambda >2\allowbreak \max \{1,\allowbreak \max _{y}\allowbreak g(y)\}.\) At both endpoints \(\lambda ,\allowbreak\) it is strictly greater than all characteristic roots, hence the fourth-order characteristic polynomial \(p>0\). The concavity applies to the entire \(v\) interval \(p>0,\allowbreak\) excluding larger real characteristic roots. Therefore, for all \(x,\allowbreak z,\allowbreak\)\par
+\par\smallskip{\centering\noindent \(2\lambda_{\max} (H)\le \max \{1,\allowbreak \max _{y}\allowbreak g_{q,\allowbreak \tau}(y)\}.\)\par}\smallskip
+This is the root exclusion on a half-line, and it is certainly not merely checking the determinant sign of candidate points. It also clearly explains why there is no need to align individually with \(x\).\par
+\(q\ge 2/\allowbreak 5\) when \(\tau \le \gamma \le 4q-1,\allowbreak\) thus performing one-dimensional optimization on the axial direction \(g\) to obtain\par
+\par\smallskip{\centering\noindent \(C(q,\allowbreak \tau )=q/\allowbreak 2+\sqrt{q(1+\tau ^{2}/\allowbreak (4q-1))},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(y*=2\sqrt{q}\allowbreak \tau\allowbreak /\allowbreak \sqrt{(4q-1)(4q-1+\tau ^{2})}.\)\par}\smallskip
+For \(\tau =0\) we have \(y*=0\). For \(q=2/\allowbreak 5\) and \(\tau =\gamma\) we have \(y*=1\). The formula extends continuously to every other degenerate boundary. The final global bound for rank-1 is \(\max \{1,\allowbreak C(q,\allowbreak \tau )\}.\)\par
+For \(q\le 2/\allowbreak 5\) concavity is unnecessary. The channel \(\Lambda _{q,\allowbreak \tau}\) is a convex combination of \(\mathrm{AD}_{q}\) and its conjugate by \(X\) at the input and output, which has translation \(-\gamma .\) The first weight is \((1+\tau /\allowbreak \gamma )/\allowbreak 2.\) The amplitude-damping result gives gain 1 for both components throughout this interval. Convexity of the trace norm bounds the output norm by 1, and a product state attains equality.\par
+The optimum in the rank-two problem is independent of \(\tau\), as the following calculation shows. In the normal form \(U=\alpha ZI+\beta IZ+t_1XX+t_2YY\) we have \(\alpha\beta=t_1t_2\) and \(\alpha^2+\beta^2+t_1^2+t_2^2=1\). Write \(r=|t_1|\ge s=|t_2|\), so \(r+s\le1\). For the orthonormal axes \(e_1,e_2\) on the second qubit, put \(a=(e_1\cdot e_z)^2\), \(b=(e_2\cdot e_z)^2\) and \(\zeta=r^2a+s^2b\).\par
+Consistent with the pure AD derivation, the expression inside the square root of \(J=T^{\dagger} U\) becomes\par
+\par\smallskip{\centering\noindent \(q[\tau ^{2}(r^{2}+s^{2})\zeta -\tau ^{2}\gamma \zeta ^{2}+r^{2}s^{2}q-r^{2}s^{2}(\tau ^{2}+q\gamma )(a+b)].\)\par}\smallskip
+For \(r>0\), fixing \(\zeta\) gives \(a+b\ge\zeta/r^2\). Equality is feasible at \(a=\zeta/r^2\), \(b=0\) and maximizes the radicand. Assume \(0<q<1\), put \(\kappa=\tau^2/\gamma\) and \(w=\gamma a\). The norm squared is \(\alpha^2\) plus the square of the following expression, to be maximized over \(w\).\par
+\par\smallskip{\centering\noindent \(r\sqrt{q}\sqrt{1-w}+\sqrt{qs^{2}+\kappa r^{2}w},\allowbreak 0\le w\le \gamma .\)\par}\smallskip
+For \(\kappa>0\) this expression is concave. Its derivative at zero is nonnegative precisely when \(\kappa r\ge qs\), with the right derivative interpreted as infinite when \(s=0\). In that case the maximum occurs at \(w_*=(\kappa^2r^2-q^2s^2)/[\kappa r^2(q+\kappa)]\). Since \(\kappa\le\gamma\), we have \(w_*\le\kappa/(q+\kappa)\le\gamma\). Otherwise the maximum occurs at zero. The resulting squared norms are\par
+\par\smallskip{\centering\noindent \(\alpha ^{2}+(q+\kappa )r^{2}+q(q+\kappa )s^{2}/\allowbreak \kappa ,\allowbreak \kappa r\ge qs;\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\alpha ^{2}+q(r+s)^{2},\allowbreak \kappa r<qs.\)\par}\smallskip
+If \(\kappa=0\), the maximum occurs at zero. If \(r=0\), both correlation coefficients vanish. The endpoint values at \(q=0,1\) follow by continuity of the maximum over a compact domain.\par
+When \(q\le1/2\), both extreme amplitude-damping channels have rank-two bound one. By convexity the same upper bound holds for their mixture, and \(U=ZI\) attains it.\par
+Suppose \(q>1/2\), so \(\kappa\le\gamma<q\). The matrix with rows \((|\alpha|,r)\) and \((s,|\beta|)\) is nonnegative of rank one and unit Frobenius norm. Thus \( |\alpha|=\cos\theta\cos\varphi\), \(r=\cos\theta\sin\varphi\), \(s=\sin\theta\cos\varphi\), and \( |\beta|=\sin\theta\sin\varphi\), with both angles in \([0,\pi/2]\). In the first branch set \(a=\cos^2\theta\) and \(b=\cos^2\varphi\), reusing the letters for these two new variables. The squared optimum for the fixed coefficients becomes\par
+\par\smallskip{\centering\noindent \(F=P\allowbreak a+Q\allowbreak b+(1-P-Q)ab,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(P=q+\kappa \le 1,\allowbreak Q=q(q+\kappa )/\allowbreak \kappa ,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent Feasible region \(\kappa ^{2}a(1-b)\ge q^{2}(1-a)b.\)\par}\smallskip
+The first domain automatically ensures \(r\ge s.\) The two eigenvalues of Hessian are opposite in sign due to \(1-P-Q=1-(q+\kappa )^{2}/\allowbreak \kappa <0,\allowbreak\) so there is no internal local maximum. Only \(\le 1\) is restricted by coordinate boundaries; the curved edge \(\kappa r=qs\) meets the second branch completely. Therefore, only global control is required for the second branch.\par
+Let \(m=r+s\) and \(n=r-s\). When \(m\) is fixed, \(\alpha ^{2}\) is maximum at \(n=0,\allowbreak\) that is, \(r=s\). Let \(z=\sqrt{1-m^{2}};\allowbreak\) then the second branch is maximized\par
+\[\max_{0\le z\le1}\left[q+\tfrac14+\tfrac z2+\bigl(\tfrac14-q\bigr)z^2\right]\]
+\par\smallskip{\centering\noindent \(=4q^{2}/\allowbreak (4q-1),\allowbreak z*=1/\allowbreak (4q-1).\)\par}\smallskip
+Therefore, rank-2 contributes exactly \(Q0(q)=2q/\allowbreak \sqrt{4q-1}\allowbreak (q>1/\allowbreak 2),\allowbreak\) and is independent of \(\tau .\) Attainability is not merely the negative eigenvalues of operator norm: take two related axes as the equatorial axes \(X,\allowbreak Y,\allowbreak r=s,\allowbreak \alpha =(1+z*)/\allowbreak 2,\allowbreak \beta =(1-z*)/\allowbreak 2;\allowbreak\allowbreak J\) has a genuine eigenvalue \(+Q0\) in the \(\lvert01\rangle ,\allowbreak \lvert10\rangle \) subblock, and selecting its eigen-input can achieve this Helstrom contribution.\par
+\phantomsection\label{sec:argument-18}
+\subsection*{\raggedright\color{ink}The correct branches required for global integration}
+The rank-three contribution is at most 1 because \(H\ge -I/\allowbreak 2.\) Combining the three branches and their attaining constructions gives 1 for \(q\le 2/\allowbreak 5\) and \(\max \{1,\allowbreak C(q,\allowbreak \tau ),\allowbreak Q_{0}(q)\}\) for \(q>2/\allowbreak 5.\) Here \(Q_{0}(q)=1\) for \(q\le 1/\allowbreak 2\) and \(Q_{0}(q)=2q/\allowbreak \sqrt{4q-1}\) for \(q>1/\allowbreak 2.\)\par
+Q0 branch cannot be ignored: for example, when \(\tau =0\) and \(q=0.51,\allowbreak\) it is \(C<1,\allowbreak\) and \(Q0>1\). The previous intuition that \("\tau =0\) only returns to the Bell branch" is incorrect and has been corrected clearly in the collaboration; this also shows that the projection rank of any Helstrom must be retained.\par
+This record focuses on the correctness of the analysis, but does not constitute a first-ever publication without verification. Limited numerical values should not be treated as a proof of all parameters.\par
+\phantomsection\label{sec:argument-19}
+\subsection*{\raggedright\color{ink}A quartic certificate for the orientation bound with an amplitude-damped ancilla}
+Upper bound on the orientation of \# AD ancilla qubit: independent quartic certificate\par
+Let \(q\in [0,\allowbreak 1]\) be the amplitude-damping survival rate, \(\gamma =1-q\) and \(x\in [0,\allowbreak 1]\) be the length of input Schmidt Bloch, and \(z=\cos \allowbreak \theta \in [-1,\allowbreak 1].\) Let \(s=\sqrt{1-x^{2}},\allowbreak n=\sqrt{1-z^{2}},\allowbreak r=\sqrt{q},\allowbreak t=\gamma x+qz.\) The \(H=((id-D0)\otimes \mathrm{AD}_{q})(|\psi ><\psi |)\) after quantum group reduction satisfies \(K=4H\)\par
+\par\smallskip{\centering\noindent [ \(x+t,\allowbreak\) rn, \(-\)sqn, \(sr(z+1)\) ]\par}\smallskip
+\par\smallskip{\centering\noindent [ rn, \(x-t,\allowbreak sr(z-1),\allowbreak\) sqn ]\par}\smallskip
+\par\smallskip{\centering\noindent [ \(-\)sqn, \(sr(z-1),\allowbreak -x-t,\allowbreak -rn\) ]\par}\smallskip
+\par\smallskip{\centering\noindent [ \(sr(z+1),\allowbreak\)sqn, \(-rn,\allowbreak -x+t\) ].\par}\smallskip
+Let \(d=1-x^{2},\allowbreak h=1-xz.\) When \(x\) is fixed, \(h\in [1-x,\allowbreak 1+x].\) Its characteristic polynomial is exactly\par
+\par\smallskip{\centering\noindent \(p(\lambda ,\allowbreak h) = \lambda ^{4}\allowbreak -\allowbreak [4-(4-6q)d-2q\gamma h^{2}]\lambda ^{2}\)\par}\smallskip
+\par\smallskip{\centering\noindent \(-8qd(1-\gamma h)\lambda\)\par}\smallskip
+\par\smallskip{\centering\noindent \(+q^{2}(\gamma h^{2}-d)(\gamma h^{2}+3d).\allowbreak (1)\)\par}\smallskip
+A separate coefficient calculation expands \(\operatorname{det}(\lambda I-K)\) in a polynomial ring. Reducing by \(s^{2}=1-x^{2},\allowbreak n^{2}=1-z^{2}\) and \(r^{2}=q,\allowbreak\) then subtracting (1), leaves zero nonzero coefficients. This verifies the identity exactly.\par
+The most crucial derivative is\par
+\par\smallskip{\centering\noindent \(\partial p/\allowbreak \partial h = 4q\gamma\allowbreak [h\lambda ^{2}+2d\lambda +qh(\gamma h^{2}+d)] \ge 0\allowbreak (2)\)\par}\smallskip
+It holds for all \(\lambda \ge 0.\) Let \(h_0=1-x,\allowbreak\) and \(\lambda 0\) be the largest eigenvalue of \(K(h_0).\allowbreak K(h_0)\) Hermitian; thus, we have \(p(\lambda ,\allowbreak h_0)>0\) for all \(\lambda >\lambda 0.\) By (2), for each \(h\ge h_0,\allowbreak p(\lambda ,\allowbreak h)\ge p(\lambda ,\allowbreak h_0)>0,\allowbreak\) it is impossible for \(K(h)\) to have eigenvalues at \(\lambda 0.\) Therefore\par
+\par\smallskip{\centering\noindent \(\lambda_{\max} \allowbreak K(x,\allowbreak z) \le \lambda_{\max} \allowbreak K(x,\allowbreak 1).\allowbreak (3)\)\par}\smallskip
+This "for all \(\lambda >\lambda 0"\) argument avoids the problem of possible misjudgment of the characteristic root positions when only \(p(\lambda 0,\allowbreak h)\ge 0\) is checked.\par
+\par\smallskip{\centering\noindent At \(z=1\) season\par}\smallskip
+\par\smallskip{\centering\noindent \(A=q+\gamma x,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(B=\sqrt{4q+(1-4q)x^{2}}.\)\par}\smallskip
+The four eigenvalues are \(A+B,\allowbreak A-B,\allowbreak x-A,\allowbreak -x-A.\) Because\par
+\par\smallskip{\centering\noindent \(B^{2}-A^{2} = q(1-x)[(2+q)x+4-q] \ge 0,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(x-A = -q(1-x) \le 0,\allowbreak\)\par}\smallskip
+The largest eigenvalue is \(A+B,\allowbreak\) and the other three are non-positive. Therefore, the Helstrom rank-1 branch in any direction satisfies\par
+\par\smallskip{\centering\noindent \(2\lambda_{\max} (H) \le (A+B)/\allowbreak 2.\)\par}\smallskip
+Degenerate cases such as \(q=0,\allowbreak q=1,\allowbreak x=0,\allowbreak x=1,\allowbreak\) etc. are already included in the non-strict inequalities.\par
+Furthermore, the rank-3 branch has a completely independent universal upper bound. Let \(\sigma =(id\otimes \mathrm{AD}_{q})(\rho )\) and \(\tau =\operatorname{Tr}_{A}\sigma\) be.\par
+\par\smallskip{\centering\noindent \(H=\sigma -I_{A}\otimes \tau /\allowbreak 2 \ge -I_{A}\otimes \tau /\allowbreak 2 \ge -I_{4}/\allowbreak 2,\allowbreak\)\par}\smallskip
+So \(-2\lambda_{\min} (H)\le 1.\) This step holds for any CPTP auxiliary noise and any input state.\par
+Note: (3) alone does not prove that the entire trace norm with fixed \(x\) also reaches the principal axis, as there may be two positive eigenvalues in the general direction. The complete theorem must also control the rank-2 Helstrom branch. The quantum group provides a global \(\le \max \{1,\allowbreak \sqrt{2q}\}\) for this branch and proves that it is covered by candidate values optimized on the principal axes; this record is solely responsible for the above three steps of quartic/rank-1/rank-3.\par
+\phantomsection\label{sec:argument-20}
+\subsection*{\raggedright\color{ink}Exact single-use discrimination with an amplitude-damped quantum memory}
+Amplitude damping quantum memory: a complete and accurate phase diagram for single-channel identification\par
+State: This paper provides an analytical proof for full parameters, any two-qubit inputs, and any joint measurements; it has been verified through independent algebraic checks and symbol equivalence tests.\par
+\subsection*{\raggedright\color{ink}Model and Conclusions}
+Unknown channels \(E\) and \(F\) are two distinct unital qubit CPTP channels, preselected and invoked only once. System A passes through the unknown channels, while a single ancilla qubit \(B\) passes through known, independent amplitude damping \(\mathrm{AD}_{q}.\) Any two-qubit input can be prepared and finally measured jointly. No additional noise-free quantum memory, encoding, multiple invocations, or free post-selection is required.\par
+\(q\) is the survival probability of the excited state, not the damping probability; \(\gamma =1-q.\) Definition\par
+
+\[K_0=\lvert0\rangle\langle0\rvert+\sqrt q\,\lvert1\rangle\langle1\rvert,\qquad K_1=\sqrt{1-q}\,\lvert0\rangle\langle1\rvert,\qquad 0\le q\le1.\]
+\par\smallskip{\centering\noindent \(\mathrm{AD}_{q}(X)=K0\allowbreak X\allowbreak K_0^\dagger +K1\allowbreak X\allowbreak K_1^\dagger .\)\par}\smallskip
+\par\smallskip{\centering\noindent \(B0(E,\allowbreak F)=\operatorname{sup}_{\sigma}\allowbreak ||(E-F)(\sigma )||_{1}.\)\par}\smallskip
+\par\smallskip{\centering\noindent \(R_{\mathrm{AD}}(q)=\operatorname{sup}_{E\ne F,\allowbreak \rho _{\mathrm{AB}}}\allowbreak ||((E-F)\otimes \mathrm{AD}_{q})(\rho _{\mathrm{AB}})||_{1}\allowbreak / B0(E,\allowbreak F).\)\par}\smallskip
+\par\medskip\noindent\textbf{Theorem.}\enspace When all input directions of and all the aforementioned channels are used for optimization, exactly\par
+
+\par\smallskip{\centering\noindent \(R_{\mathrm{AD}}(q) = G(q) = 1,\allowbreak 0\le q\le 2/\allowbreak 5;\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(q/\allowbreak 2 +\allowbreak q\sqrt{(q+2)/\allowbreak (4q-1)},\allowbreak 2/\allowbreak 5<q\le 1.\)\par}\smallskip
+\par\smallskip{\centering\noindent Optimal channel pairs: \(E=id,\allowbreak F=D0,\allowbreak D0(X)=\operatorname{Tr}(X)I/\allowbreak 2.\)\par}\smallskip
+An optimal input is \(\lvert\psi_x\rangle=\sqrt{(1+x)/2}\lvert00\rangle+\sqrt{(1-x)/2}\lvert11\rangle\), where \(x=1\) for \(q\le2/5\) and\par
+\[x=\frac{2(1-q)}{\sqrt{(4q-1)(q+2)}}\qquad(q>2/5).\]
+An amplitude-damped ancilla gives a strict advantage in discriminating some pair of unital qubit channels if and only if \(q>2/5\), equivalently \(\gamma<3/5\). This is an optimization over channel pairs. Individual pairs can give different gains. With success probability \(1/2+B/4\), the ratio \(R\) compares biases. For the extremal pair \(\mathrm{id},D_0\), the optimal success probability is \(1/2+G(q)/4\).\par
+\subsection*{\raggedright\color{ink}Any pair of channels is reduced to a fixed mapping}
+
+\par\smallskip{\centering\noindent \(R(\Lambda )=\operatorname{sup}_{\rho}\allowbreak ||(L\otimes \Lambda )(\rho )||_{1}\)\par}\smallskip
+\(=||L\otimes \Lambda ||_{1,\allowbreak H},\allowbreak\) holds for any auxiliary CPTP channel \(\Lambda .\)\par
+\phantomsection\label{sec:argument-21}
+\subsection*{\raggedright\color{ink}Helstrom projection's three rank branches}
+Let \(T=L\otimes \mathrm{AD}_{q},\allowbreak H=T(\rho ).\allowbreak H\) is the \(4\times 4\) traceless Hermitian matrix, therefore\par
+
+\par\smallskip{\centering\noindent \(||H||_{1} = \max _{P}\allowbreak 2\) Tr(PH),\par}\smallskip
+4. rank 1. Monotonicity of the quartic characteristic polynomial rules out all other orientations. \(L\) is covariant under arbitrary unitaries on A, and \(\mathrm{AD}_{q}\) is covariant under phase rotations about the \(z\) axis on \(B\). After the Schmidt decomposition the trace norm and spectrum for any pure input reduce to \(x\in [0,\allowbreak 1]\) and \(\theta \in [0,\allowbreak \pi ]:\allowbreak\)\par
+
+\[\begin{aligned}\lvert\psi(x,\theta)\rangle={}&\sqrt{\frac{1+x}{2}}\lvert0\rangle\left(\cos\frac\theta2\lvert0\rangle+\sin\frac\theta2\lvert1\rangle\right)\\
+&+\sqrt{\frac{1-x}{2}}\lvert1\rangle\left(-\sin\frac\theta2\lvert0\rangle+\cos\frac\theta2\lvert1\rangle\right).\end{aligned}\]
+\[z=\cos\theta,\qquad n=\sin\theta,\qquad s=\sqrt{1-x^2},\qquad r=\sqrt q,\qquad t=\gamma x+qz.\]
+\[K=4H=\begin{pmatrix}
+x+t&rn&-sqn&sr(z+1)\\
+rn&x-t&sr(z-1)&sqn\\
+-sqn&sr(z-1)&-x-t&-rn\\
+sr(z+1)&sqn&-rn&-x+t\end{pmatrix}.\]
+Let \(d=1-x^{2},\allowbreak h=1-xz,\allowbreak\) then \(h\in [1-x,\allowbreak 1+x].\) Expand the characteristic polynomial directly to obtain\par
+
+\par\smallskip{\centering\noindent \(p(\lambda ,\allowbreak h)=\operatorname{det}(\lambda I-K)\)\par}\smallskip
+\par\smallskip{\centering\noindent \(=\lambda ^{4}-[4-(4-6q)d-2q\gamma h^{2}]\lambda ^{2}\)\par}\smallskip
+\par\smallskip{\centering\noindent \(-8qd(1-\gamma h)\lambda\)\par}\smallskip
+\par\smallskip{\centering\noindent \(+q^{2}(\gamma h^{2}-d)(\gamma h^{2}+3d).\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\partial p/\allowbreak \partial h =4q\gamma [h\lambda ^{2}+2d\lambda +qh(\gamma h^{2}+d)] \ge 0\) when \(\lambda \ge 0.\)\par}\smallskip
+\par\smallskip{\centering\noindent At \(h_0=1-x\allowbreak (\theta =0),\allowbreak\) let \(A=q+\gamma x\) and \(B=\sqrt{4q+(1-4q)x^{2}}.\) The eigenvalue of \(K\) is\par}\smallskip
+
+\par\smallskip{\centering\noindent \(A+B,\allowbreak A-B,\allowbreak x-A,\allowbreak -x-A.\)\par}\smallskip
+\phantomsection\label{sec:argument-22}
+The rank-one contribution therefore satisfies the bound\par
+
+\par\smallskip{\centering\noindent \(2\allowbreak \lambda_{\max} (H)=\lambda_{\max} (K)/\allowbreak 2 \le f_{q}(x)\)\par}\smallskip
+\par\smallskip{\centering\noindent \(f_{q}(x)=[q+\gamma x+\sqrt{4q+(1-4q)x^{2}}]/\allowbreak 2,\allowbreak x\in [0,\allowbreak 1].\)\par}\smallskip
+For a rank-two orthogonal projector \(P\), the involution \(U=2P-I\) is Hermitian and traceless. In suitable local bases the normal form proved above reads\par
+
+\par\smallskip{\centering\noindent \(U = \alpha\allowbreak Z\otimes I +\allowbreak \beta\allowbreak I\otimes Z +\allowbreak t_{1}\allowbreak X\otimes X +\allowbreak t_{2}\allowbreak Y\otimes Y,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\alpha \beta =t_{1}t_{2},\allowbreak \alpha ^{2}+\beta ^{2}+t_{1}^{2}+t_{2}^{2}=1.\)\par}\smallskip
+
+\par\smallskip{\centering\noindent \(J=T^{\dagger} (U)=\alpha\allowbreak \mathrm{ZI}+t_{1}\allowbreak X\otimes (m_{1}I+u\cdot \sigma )+t_{2}\allowbreak Y\otimes (m_{2}I+v\cdot \sigma ).\)\par}\smallskip
+\[ J^2=CI+2I\otimes(w\cdot\sigma)-2t_1t_2 Z\otimes((u\times v)\cdot\sigma),\]
+\par\smallskip{\centering\noindent \(C=\alpha ^{2}+q(A_{1}+A_{2})+\gamma (1-2q)\zeta ,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(w=A_{1}\allowbreak m_{1}\allowbreak u+A_{2}\allowbreak m_{2}\allowbreak v\).\par}\smallskip
+\par\smallskip{\centering\noindent \(w\) and \(u\times v\) are orthogonal, therefore\par}\smallskip
+
+\par\smallskip{\centering\noindent \(\lVert J\rVert_{\mathrm{op}}^{2}=C+2\sqrt{|w|^{2}+A_{1}A_{2}|u\times v|^{2}},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(|w|^{2}+A_{1}A_{2}|u\times v|^{2}\)\par}\smallskip
+\par\smallskip{\centering\noindent \(=q[\gamma ^{2}(A_{1}+A_{2})\zeta -\gamma ^{3}\zeta ^{2}+A_{1}A_{2}\allowbreak q-A_{1}A_{2}\allowbreak \gamma (a+b)].\)\par}\smallskip
+
+\par\smallskip{\centering\noindent \(\alpha ^{2}+\allowbreak \max _{0\le h\le 1}\allowbreak [r\sqrt{q(1-\gamma h)}+\sqrt{qs^{2}+\gamma ^{2}r^{2}h}]^{2}.\)\par}\smallskip
+\phantomsection\label{sec:argument-23}
+
+\[\max_{\mathrm{orientation}}\lVert J\rVert_{\mathrm{op}}^2=\begin{cases}
+\alpha^2+r^2+(q/\gamma)s^2,&\gamma r\ge qs,\\
+\alpha^2+q(r+s)^2,&\gamma r<qs.\end{cases}\]
+When \(q\le 1/\allowbreak 2,\allowbreak\) then \(\gamma \ge q;\allowbreak\) it belongs to the first branch, with a value of \(1-\beta ^{2}+(2q-1)s^{2}/\allowbreak \gamma \le 1.\) When \(q>1/\allowbreak 2\) and it belongs to the first branch, then \(r\ge qs/\allowbreak \gamma ;\allowbreak\) combined with \(r+s\le 1,\allowbreak\) it gives \(s\le \gamma ,\allowbreak\) and the value does not exceed \(1+(2q-1)\gamma \le 2q.\) The second branch uses \(2rs\le r^{2}+s^{2},\allowbreak\) and the value does not exceed \(1+(2q-1)(r^{2}+s^{2})\le 2q.\) Therefore\par
+
+\par\smallskip{\centering\noindent \(\operatorname{sup}_{\rho ,\allowbreak \operatorname{rank}(P)=2}\allowbreak 2\operatorname{Tr}(P\allowbreak T\rho )\)\par}\smallskip
+\par\smallskip{\centering\noindent \(=\operatorname{sup}_{U}\allowbreak \lambda_{\max} (T^{\dagger} U) \le \max \{1,\allowbreak \sqrt{2q}\}.\)\par}\smallskip
+\subsection*{\raggedright\color{ink}Rank 3 general bounds, and one-dimensional optimization}
+
+\par\smallskip{\centering\noindent \(P(q)=512q^{3}-785q^{2}+400q-64\ge 0.\)\par}\smallskip
+\par\smallskip{\centering\noindent Let \(t=2q-1\in [0,\allowbreak 1],\allowbreak\) then\par}\smallskip
+\par\smallskip{\centering\noindent \(4P(q)=15(1-t)^{3}+43t(1-t)^{2}+24t^{2}(1-t)+252t^{3}>0.\)\par}\smallskip
+Therefore, none of the three rank branches exceed \(G(q).\) For the optimal input at \(\theta =0,\allowbreak K\) is non-positive except for \(A+B;\allowbreak\) for example, \(B^{2}-A^{2}=q(1-x)\allowbreak [(4-q)+(2+q)x]\ge 0,\allowbreak\) and \(x-A=-q(1-x)\le 0.\) Thus, \(||H||_{1}=(A+B)/\allowbreak 2=G(q).\) The upper bound matches the reachable construction, completing the full-parameter proof.\par
+\paragraph{Separable examples and their implications.}
+For a fixed Bell input the value \(f_{q}(0) = \sqrt{q} +\allowbreak q/\allowbreak 2\) exceeds one exactly for \(q > 4-2\sqrt{3},\allowbreak\) approximately 0.535898. Allowing partial entanglement lowers the threshold to 2/5. For example, with \(q =\) 9/20 and \(x =\) 11/14 the input \(\sqrt{25/\allowbreak 28}|00\rangle +\allowbreak \sqrt{3/\allowbreak 28}|11\rangle\) gives \(R =\) 81/80 \(>\) 1. At this \(q\) the Bell value is below one.\par
+\par\smallskip{\centering\noindent \(1\).\par}\smallskip
+Verification in the text includes: equality test for integer polynomials with a complete determinant of four times; equality of 201 \(q;\allowbreak\) input with 20100 arbitrary orientations; 20000 random complex pure states; 50000 rank-2 parameter points. Maximum equality error \(6.7\times 10^{-16};\allowbreak\) the numerical part is not a global proof, complete\par
+\phantomsection\label{sec:argument-24}
+The upper bound is obtained through the above analytical derivation.\par
+King and Koldan, \href{https://arxiv.org/abs/quant-ph/0512185}{\emph{New multiplicativity results for qubit maps}}, equation~(2), define \(\nu_p(\Phi)=\sup_\rho\lVert\Phi(\rho)\rVert_p\). Their Theorem~1, equation~(4), assumes a positive trace-preserving qubit map, a completely positive second map and either \(p=2\) or \(p\ge4\).\par
+Here \(L\) annihilates the trace and fails positivity. The objective is the trace norm, with \(p=1\). These hypotheses preclude applying that theorem directly.\par
+Rexiti and Mancini, \href{https://arxiv.org/abs/2009.01000}{\emph{Discriminating qubit amplitude damping channels}}, Section~II.B, equations~(17)--(19), optimize the entanglement of the input with an ideal reference.\par
+The two candidate damping channels act on the tested system. Here the unknown channels are unital, with the same known damping on the ancillary qubit.\par
+Pereira and Pirandola, \href{https://arxiv.org/abs/2009.04783}{\emph{Bounds on amplitude damping channel discrimination}}, Section~II.D, equations~(34)--(43), evaluate the diamond distance for a pair of unknown amplitude-damping channels.\par
+Their two branches are \(2|\eta_X-\eta_Y|\) and \(2|\sqrt{\eta_X}-\sqrt{\eta_Y}|/(2-\sqrt{\eta_X}-\sqrt{\eta_Y})\) in the corresponding parameter ranges. The semidefinite certificate allows an ideal idler.\par
+Sacchi, Rexiti and Mancini, \href{https://arxiv.org/abs/2607.03757}{\emph{Entanglement-assisted timing optimization for discriminating amplitude-damping dynamics}}, Section~IV, Lemma~1, also optimize the interaction time.\par
+Their equations~(34)--(39) treat \(\operatorname{id}\otimes\Delta_t\) with an ideal ancilla. The additional noisy-memory constraint changes the optimization.\par
+Batin, Chand, Sk and Panigrahi, \href{https://arxiv.org/abs/2609.07084}{\emph{Ancilla-assisted nondestructive discrimination of distributed GHZ-class states}}, Section~III.C, equations~(26)--(28), consider two distributed ancillary resources under amplitude damping and require preservation of the tested GHZ state.\par
+Zhang et al., \href{https://arxiv.org/abs/1911.06349}{\emph{Channel activation of CHSH nonlocality}}, Appendix~B, equations~(B.4)--(B.5), give the CHSH-breaking threshold \(q\le1/2\) in the survival-probability convention.\par
+\phantomsection\label{sec:argument-25}
+
+\par\smallskip{\centering\noindent \(R(\Lambda )=\operatorname{sup}_{\rho}\allowbreak ||[(id-D0)\otimes \Lambda ]\allowbreak (\rho )||_{1} =||(id-D0)\otimes \Lambda ||_{1,\allowbreak H}.\)\par}\smallskip
+\par\smallskip{\centering\noindent \(D0(X)=\operatorname{Tr}(X)I/\allowbreak 2.\)\par}\smallskip
+Here is Hermitian induced trace norm; the input can be restricted to a pure state. The norm definition is not original to this study. \(L=id-D0\) is not reduction map Rred\(=\operatorname{Tr}(X)I-X;\allowbreak\) on qubit there is Rred\(=Y\allowbreak X^{T}Y,\allowbreak\) and \(L=(id-\)Rred\()/\allowbreak 2.\) Mixing them together will replace 3/2 of Bell with 2, which is a fundamental error.\par
+For unital \(\Lambda\), the formula under consideration is \(R=\max\{1,(a+b+c)/2,Q(a,b)\}\). The comparison below identifies two related norm formulations and distinguishes the input optimization and parameter ranges in each. No priority claim is made for the complete reduction.\par
+\subsection*{\raggedright\color{ink}Maximum output norm and partial trace norm contraction: formal verification}
+King and Koldan, \href{https://arxiv.org/abs/quant-ph/0512185}{\emph{New multiplicativity results for qubit maps}}, equation~(2), define \(\nu_p(\Phi)=\sup_\rho\lVert\Phi(\rho)\rVert_p\). Their Theorem~1, equation~(4), assumes a positive trace-preserving qubit map, a completely positive second map and either \(p=2\) or \(p\ge4\).\par
+In particular, the discussion of transposition for \(p<2\) illustrates the obstacle to a general multiplicativity argument. Here we need \(p=1\) for the trace-annihilating map \(L\), which is not positive.\par
+Siudzińska, Chakraborty and Chruściński, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC8157235/}{\emph{Interpolating between positive and completely positive maps. A new hierarchy of entangled states}}, consider trace contraction and positivity.\par
+
+Proposition~1, equation~(6), relates positivity and trace contraction on Hermitian inputs for trace-preserving maps. Definition~1, equation~(7), formulates \(k\)-partial contractivity on spaces of the form \(\mathcal B_H\otimes\operatorname{span}\{\rho_1,\ldots,\rho_k\}\). Example~2, equations~(24)--(26), uses the trace-preserving family \(\Lambda_a(X)=[\operatorname{Tr}(X)I-aX]/(2-a)\), \(a\in[0,1]\). Our objective instead optimizes the action of \(L\) over the physical image of a specified noisy memory.\par
+
+\par\smallskip{\centering\noindent \(R_{\mathrm{AD}}(q)=1\allowbreak (0\le q\le 2/\allowbreak 5),\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(q/\allowbreak 2+q\sqrt{(q+2)/\allowbreak (4q-1)}\allowbreak (2/\allowbreak 5<q\le 1).\)\par}\smallskip
+\phantomsection\label{sec:argument-26}
+The identity channel and \(D_{0}\) attain the worst ratio over unknown unital pairs. An optimal probe is \(\sqrt{(1+x)/\allowbreak 2}|00\rangle +\sqrt{(1-x)/\allowbreak 2}|11\rangle ,\allowbreak\) with \(x=1\) for \(q\le 2/\allowbreak 5\) and \(x=2(1-q)/\allowbreak \sqrt{(4q-1)(q+2)}\) otherwise.\par
+Three independent bounds suffice. For the rank-one Helstrom branch, monotonicity of the characteristic quartic in \(h=1-x\) cos \(\theta\) rules out any larger positive root from another orientation. The rank-two local canonical form and orientation optimization give at most \(\max \{1,\allowbreak \sqrt{2q}\}.\) For rank three, use \(H\ge -I/\allowbreak 2.\) A positive Bernstein certificate bounds the rank-two value by the attainable value. This argument makes no claim that a principal axis maximizes the full trace norm at every fixed \(x\).\par
+\subsection*{\raggedright\color{ink}AD Neighbor Results: Original Model and Specific Equations}
+Rexiti and Mancini, \href{https://arxiv.org/abs/2009.01000}{\emph{Discriminating qubit amplitude damping channels}}, Section~II.B, equations~(17)--(19), optimize the entanglement of the input with an ideal reference.\par
+With damping dilation \(U_{\eta_i}\), the tested state in equation~(17) has the form \(\operatorname{Tr}_E[(I\otimes U_{\eta_i})(|\Psi\rangle\langle\Psi|\otimes|0\rangle\langle0|)(I\otimes U_{\eta_i})^\dagger]\). Equation~(19) optimizes a Schmidt parameter. Swapping the tensor factors cannot turn \(\operatorname{id}\otimes(\mathrm{AD}_{\eta_0}-\mathrm{AD}_{\eta_1})\) into \((\operatorname{id}-D_0)\otimes\mathrm{AD}_q\).\par
+Pereira and Pirandola, \href{https://arxiv.org/abs/2009.04783}{\emph{Bounds on amplitude damping channel discrimination}}, Section~II.D, equations~(34)--(43), evaluate the diamond distance for a pair of unknown amplitude-damping channels.\par
+Equation~(34) uses a signal--idler probe with ideal idler. Equations~(39)--(40) give the respective branches \(2|\eta_X-\eta_Y|\) and \(2|\sqrt{\eta_X}-\sqrt{\eta_Y}|/(2-\sqrt{\eta_X}-\sqrt{\eta_Y})\). The primal and dual certificates in equations~(41)--(43) apply to the diamond distance between the two damped channels. They do not yield \(G(q)\) with a noisy idler.\par
+Sacchi, Rexiti and Mancini, \href{https://arxiv.org/abs/2607.03757}{\emph{Entanglement-assisted timing optimization for discriminating amplitude-damping dynamics}}, Section~IV, Lemma~1, also optimize the interaction time.\par
+Equation~(34) gives \(\max_\Psi\lVert(\operatorname{id}\otimes\Delta_t)(\Psi)\rVert_1=\lVert\Delta_t\rVert_\diamond\). Equations~(35)--(39) reduce the phase-covariant problem to one parameter using the Choi matrix and a semidefinite symmetry argument. Averaging the inputs of a convex maximization problem with fixed memory noise would require a separate justification. The quartic bound above avoids that step.\par
+Batin, Chand, Sk and Panigrahi, \href{https://arxiv.org/abs/2609.07084}{\emph{Ancilla-assisted nondestructive discrimination of distributed GHZ-class states}}, Section~III.C, equations~(26)--(28) and Appendix~B, equations~(B8)--(B18), treat a related noisy-ancilla setting.\par
+Their two independent \(n\)-qubit resources give success probability \(F_{\rm AD}(\gamma_1)F_{\rm AD}(\gamma_2)\), where \(F_{\rm AD}(\gamma)=[1+\gamma^n+(1-\gamma)^n+2(1-\gamma)^{n/2}]/4\). They require nondestructive state discrimination. Here one optimizes a channel difference over arbitrary inputs using a single ancillary qubit and a joint Helstrom measurement.\par
+Appendix \(B\) of Channel Activation of CHSH Nonlocality gives the CHSH-breaking threshold \(p\le 1/\allowbreak 2.\) With their \(p\) identified with \(q,\allowbreak\) the discrimination advantage persists throughout \(2/\allowbreak 5<q\le 1/\allowbreak 2.\)\par
+Dumitrescu and Humble, \href{https://arxiv.org/abs/1508.03053}{\emph{Direct characterization of quantum dynamics with noisy ancilla}}, Section~II.B, equation~(8), use a six-qubit probe in the \([[6,0,2]]\) code. In Table~I the first two syndrome bits flag ancilla errors. Equations~(4)--(6) estimate process matrix elements from repeated syndrome measurements. This use of encoding and postselection in tomography differs from a one-use discrimination experiment.\par
+Ohst et al., \href{https://arxiv.org/abs/2411.08110}{\emph{Characterising memory in quantum channel discrimination via constrained separability problems}}, Section~3.2, Definition~6, discuss memory dimension constraints.\par
+Equations~(15)--(16) restrict the dimension \(d_E\). Remark~8 tensors the candidate channel with \(\operatorname{id}_E\), an ideal memory.\par
+\phantomsection\label{sec:argument-27}
+Theorem~9 and equation~(25) give a convergent outer approximation by semidefinite programs. One may apply the memoryless formulation to the composite channels \(E\otimes\Lambda\) and \(F\otimes\Lambda\). This yields a general method for bounding the objective. Dimension-limited ideal memory and a specified noisy channel impose different restrictions.\par
+\subsection*{\raggedright\color{ink}Scope of the estimates}
+\phantomsection\label{sec:argument-28}
+\subsection*{\raggedright\color{ink}Optimal assistance under generalized amplitude damping}
+Generalized Amplitude Damping Assistance: Complete Two-Parameter Optimal Theorem\par
+\subsection*{\raggedright\color{ink}Model and exact closed form}
+
+\par\smallskip{\centering\noindent \(\Lambda (q,\allowbreak t):\allowbreak\) (rx,ry,rz) \(\mapsto\allowbreak (\sqrt{q}\) rx, \(\sqrt{q}\) ry, \(q\allowbreak rz+t),\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(0\le q\le 1,\allowbreak |t|\le 1-q;\allowbreak\) let \(\tau =|t|,\allowbreak \gamma =1-q.\)\par}\smallskip
+Allow any two-qubit input for the final joint measurement, without adding ideal quantum memory, encoding, multiple calls, or free post-selection. \(q\) is the survival parameter; \(\tau\) is the Bloch translation amount, which cannot be arbitrarily set as \(\gamma\) in the derivation. Positive and negative \(t\) are exchanged via the \(X\) conjugate of \(B,\allowbreak\) so the optimal value depends only on \(\tau .\)\par
+
+\par\smallskip{\centering\noindent \(B0(E,\allowbreak F)=\operatorname{sup}_{\sigma}\allowbreak ||(E-F)(\sigma )||_{1},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(R(q,\allowbreak t)=\operatorname{sup}_{E\ne F,\allowbreak \rho}\allowbreak ||((E-F)\otimes \Lambda (q,\allowbreak t))(\rho )||_{1}\allowbreak / B0(E,\allowbreak F).\)\par}\smallskip
+Exact Theorem:\par
+\par\smallskip{\centering\noindent \(q\le 2/\allowbreak 5:\allowbreak\allowbreak R(q,\allowbreak t)=1.\)\par}\smallskip
+\par\smallskip{\centering\noindent \(q>2/\allowbreak 5:\allowbreak\allowbreak R(q,\allowbreak t)=\max \{1,\allowbreak C(q,\allowbreak \tau ),\allowbreak Q0(q)\},\allowbreak\) where\par}\smallskip
+\par\smallskip{\centering\noindent \(C(q,\allowbreak \tau )=q/\allowbreak 2+\sqrt{q(1+\tau ^{2}/\allowbreak (4q-1))},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(Q0(q)=1\) when \(q\le 1/\allowbreak 2;\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(2q/\allowbreak \sqrt{4q-1}\) when \(q>1/\allowbreak 2.\)\par}\smallskip
+\subsection*{\raggedright\color{ink}Exact Optimal Probe and Three-Plate Phase Diagram}
+
+\[\lvert\psi_x\rangle=\sqrt{\frac{1+x}{2}}\lvert00\rangle+\sqrt{\frac{1-x}{2}}\lvert11\rangle,\qquad 0\le x\le1.\]This formula uses \(t\ge0\). For \(t<0\) first apply \(X\) to the auxiliary input. Conjugating its output by \(X\) then reverses the displacement and leaves the trace norm unchanged. The expressions with \(|t|\) below refer to this choice of probe.\par
+\[B(x)=\sqrt{4q+(1-4q)x^2},\qquad A(x)=q+\tau x.\]
+\[\left\lVert(L\otimes\Lambda)(\lvert\psi_x\rangle\langle\psi_x\rvert)\right\rVert_1
+=\frac{B(x)+\max\{A(x),x\}}{2},\qquad L=\operatorname{id}-D_0.\]
+
+\par\smallskip{\centering\noindent Product branch \(1:\allowbreak\allowbreak x=1\).\par}\smallskip
+\phantomsection\label{sec:argument-29}
+\par\smallskip{\centering\noindent \(C\) branch: \(xC=2\tau \sqrt{q}\allowbreak / \sqrt{(4q-1)(4q-1+\tau ^{2})},\allowbreak q>2/\allowbreak 5.\)\par}\smallskip
+\par\smallskip{\centering\noindent \(Q0\) branch: \(xQ=1/\allowbreak \sqrt{4q-1},\allowbreak q>1/\allowbreak 2.\)\par}\smallskip
+The complete advantage boundary is:\par
+
+\par\smallskip{\centering\noindent \(0\le q\le 2/\allowbreak 5:\allowbreak\) All allowed ts have no advantage.\par}\smallskip
+\(q>1/\allowbreak 2:\allowbreak\) All allowed ts have a strict advantage.\par
+\par\smallskip{\centering\noindent \(2/\allowbreak 5<q\le 1/\allowbreak 2:\allowbreak\) having an advantage \(\Leftrightarrow\allowbreak \tau ^{2}>(4q-1)(q^{2}-8q+4)/\allowbreak (4q).\)\par}\smallskip
+\par\smallskip{\centering\noindent When the switching curves of \(q>1/\allowbreak 2,\allowbreak C,\allowbreak\) and \(Q0\) are\par}\smallskip
+
+\par\smallskip{\centering\noindent \(C=Q0\allowbreak \Leftrightarrow\allowbreak \tau ^{2}=H(q),\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(H(q)=1+q^{2}-q/\allowbreak 4-2q\sqrt{4q-1}.\)\par}\smallskip
+Reduction to channel pairs and Helstrom decomposition at low \(q\). Let \(D\) be the Bloch matrix of the difference of two unital channels and let \(B_{0}\) be its operator norm. A signed singular value decomposition using SO(3), implemented by input and output unitaries, puts \(D/\allowbreak B_{0}\) into diagonal form with entries in \([-1,\allowbreak 1].\) Each sign vertex represents \(\pm Ad_{U}\circ L.\) By convexity of the trace norm,\par
+
+\par\smallskip{\centering\noindent \(R(\Lambda )=\operatorname{sup}_{\rho}\allowbreak ||(L\otimes \Lambda )(\rho )||_{1}=||L\otimes \Lambda ||_{1,\allowbreak H}.\)\par}\smallskip
+\subsection*{\raggedright\color{ink}Rank one and the quartic polynomial}
+Use the following parametrization.\par
+\[\begin{aligned}\lvert\psi(x,\theta)\rangle={}&\sqrt{\frac{1+x}{2}}\lvert0\rangle\left(\cos\frac\theta2\lvert0\rangle+\sin\frac\theta2\lvert1\rangle\right)\\
+\phantomsection\label{sec:argument-30}
+&+\sqrt{\frac{1-x}{2}}\lvert1\rangle\left(-\sin\frac\theta2\lvert0\rangle+\cos\frac\theta2\lvert1\rangle\right).\end{aligned}\]
+\[K=4H=\begin{pmatrix}
+x+a&rn&-sqn&sr(z+1)\\
+rn&x-a&sr(z-1)&sqn\\
+-sqn&sr(z-1)&-x-a&-rn\\
+sr(z+1)&sqn&-rn&-x+a\end{pmatrix}.\]
+
+\par\smallskip{\centering\noindent \(p(\lambda ;\allowbreak u,\allowbreak v)=\operatorname{det}(\lambda I-K)=\lambda ^{4}-C2\allowbreak \lambda ^{2}-C3\allowbreak \lambda +A2\allowbreak v^{2}+B2\allowbreak v+D2,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(C2=4q+2q^{2}+(4-6q-2\delta )v+4q\tau u-2q\gamma u^{2},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(C3=8q(1-v)(q+\tau u),\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(A2=(\delta -q)(\delta +3q),\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(B2=2q^{2}(2+q-\delta )+4q\tau (q-\delta )u-2q[q\gamma +(1+q)\delta ]u^{2},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(D2=q^{2}\gamma ^{2}u^{4}-4q^{2}\gamma \tau u^{3}\)\par}\smallskip
+\par\smallskip{\centering\noindent \(+2q\gamma [2(1-\tau ^{2})-q^{2}]u^{2}-4q^{2}\tau (2-q)u+q^{3}(q-4).\)\par}\smallskip
+
+\par\smallskip{\centering\noindent \(\operatorname{sup}_{\rho}\allowbreak 2\lambda_{\max} (T\rho ) \le \max \{1,\allowbreak C(q,\allowbreak \tau )\}.\)\par}\smallskip
+\subsection*{\raggedright\color{ink}The rank-two optimization in canonical coordinates}
+Let \(U=2P-I,\allowbreak\) rank \(P=2\). It satisfies \(U^{\dagger} =U,\allowbreak U^{2}=I,\allowbreak\) Tr \(U=0\). The complete local canonical form is\par
+
+\[
+U=\alpha Z\otimes I+\beta I\otimes Z+t_1 X\otimes X+t_2 Y\otimes Y,\qquad
+\alpha\beta=t_1t_2,\quad\alpha^2+\beta^2+t_1^2+t_2^2=1.
+\]
+\phantomsection\label{sec:argument-31}
+
+For \(q=0\) the auxiliary channel is constant. Tracing out its input leaves the unassisted optimum \(R=1\). Take \(q>0\) and choose orthonormal directions \(e_1,e_2\) for the two correlations on \(B\). Put \(M=\operatorname{diag}(\sqrt q,\sqrt q,q)\), \(u_i=Me_i\) and \(m_i=\tau(e_i)_z\). Then \(\Lambda^\dagger(\sigma_{e_i})=m_i I+u_i\cdot\sigma\). The map \(L\) eliminates the term in \(\beta\). Set \(r=|t_1|\ge s=|t_2|\), \(a=(e_1)_z^2\), \(b=(e_2)_z^2\) and \(\zeta=r^2a+s^2b\). If \(r=0\), then \(s=0\) and \(J=\alpha Z\otimes I\) independently of the axes. We may therefore assume \(r>0\) in the orientation optimization.\par
+\[
+\begin{aligned}
+J=T^\dagger(U)&=\alpha Z\otimes I + t_1 X\otimes(m_1 I+u_1\cdot\sigma)
+   +t_2Y\otimes(m_2 I+u_2\cdot\sigma),\\
+J^2&=C_0 I+2I\otimes(w\cdot\sigma)-2t_1t_2Z\otimes((u_1\times u_2)\cdot\sigma),\\
+C_0&=\alpha^2+q(r^2+s^2)+(\tau^2-q\gamma)\zeta,\quad
+ w=r^2m_1u_1+s^2m_2u_2.
+\end{aligned}
+\]
+\[
+\begin{aligned}
+ \|J\|_{\rm op}^2&=C_0+2\sqrt W,\\
+ W&=q\big[\tau^2(r^2+s^2)\zeta-\tau^2\gamma\zeta^2+r^2s^2q
+ -r^2s^2(\tau^2+q\gamma)(a+b)\big].
+\end{aligned}
+\]
+The vectors \(w\) and \(u_1\times u_2\) are orthogonal. Hence the two traceless terms in \(J^2\) anticommute and their squared coefficients add. For fixed \(\zeta\), maximizing \(W\) reduces to minimizing \(a+b\). Since \(\zeta\le r^2(a+b)\), equality is attainable with \(b=0\) and \(a=\zeta/r^2\in[0,1]\). Thus\par
+\[\max_{\mathrm{orientation}}\lVert J\rVert_{\mathrm{op}}^2=\alpha^2+\max_{0\le h\le1}\left[r\sqrt{q(1-\gamma h)}+\sqrt{qs^2+\tau^2r^2h}\right]^2.\]
+
+
+For \(0<q<1,\ \tau>0\), set \(\kappa=\tau^2/\gamma\) and \(w=\gamma h\). Then \[w_*=\frac{\kappa^2r^2-q^2s^2}{\kappa r^2(q+\kappa)},\qquad w_*\le\frac{\kappa}{q+\kappa}\le\gamma.\] The boundary cases follow by continuity.
+
+
+\par\smallskip{\centering\noindent \(\alpha ^{2}+(q+\kappa )r^{2}+q(q+\kappa )s^{2}/\allowbreak \kappa ,\allowbreak \kappa r\ge qs;\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\alpha ^{2}+q(r+s)^{2},\allowbreak \kappa r<qs.\)\par}\smallskip
+When \(q\le 1/\allowbreak 2,\allowbreak\) the envelope remains non-decreasing with the increase of \(\tau ,\allowbreak\) thus not exceeding the ordinary AD rank-2 bound 1 of \(\tau =\gamma\) (as proven earlier). Now let \(q>1/\allowbreak 2,\allowbreak\) then\par
+\par\smallskip{\centering\noindent \(\kappa \le \gamma <q.\)\par}\smallskip
+
+\par\smallskip{\centering\noindent \(\alpha =\cos \theta\allowbreak \cos \varphi ,\allowbreak r=\cos \theta\allowbreak \sin \varphi ,\allowbreak s=\sin \theta\allowbreak \cos \varphi ,\allowbreak |\beta |=\sin \theta\allowbreak \sin \varphi .\)\par}\smallskip
+\par\smallskip{\centering\noindent \(u=\cos ^{2}\theta ,\allowbreak v=\cos ^{2}\varphi ;\allowbreak\allowbreak P=q+\kappa ,\allowbreak Q=q(q+\kappa )/\allowbreak \kappa .\)\par}\smallskip
+First branch \(F(u,\allowbreak v)=uv+P\allowbreak u(1-v)+Q(1-u)v,\allowbreak\) feasible region \(\kappa ^{2}u(1-v)\ge q^{2}(1-u)v,\allowbreak 0\le u,\allowbreak v\le 1.\)\par
+\phantomsection\label{sec:argument-32}
+
+\par\smallskip{\centering\noindent \(\alpha ^{2}+q(r+s)^{2} \le q+1/\allowbreak 4+z/\allowbreak 2+(1/\allowbreak 4-q)z^{2}.\)\par}\smallskip
+
+\(\operatorname{sup}_{\rho ,\allowbreak \operatorname{rank} P=2}\allowbreak 2\operatorname{Tr}(P\allowbreak T\rho )=Q0(q),\allowbreak\) which has nothing to do with \(t\).\par
+\subsection*{\raggedright\color{ink}Upper and lower bounds matching and verification of optimal input}
+Exact symbolic verification. After subtracting the listed polynomial from \(\operatorname{det}(\lambda I-K)\) all integer coefficients vanish exactly. Numerical checks include 504 noise parameter sets, 653184 input orientations and 20000 complex pure states, along with 20000 independent checks of rank-2 orientations, 4221 optimal principal-axis constructions and 201 equality constructions for rank-2. The largest construction error was about \(6.7\times 10^{-16}.\) No sample exceeded the closed form. Numerical tests help detect errors, and the analytical proof establishes global optimality.\par
+\subsection*{\raggedright\color{ink}Comparison with related bounds}
+Borderieux, Coatanhay and Khenchaf, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC9268969/}{\emph{Estimation of the influence of a noisy environment on the binary decision strategy in a quantum illumination radar}}, study a fixed Bell probe.\par
+
+In Sections~2.2 and 2.3, equations~(4)--(6), generalized amplitude damping acts on the signal while the stored idler is ideal.\par
+Section~4, equation~(20), concerns the output difference in the Lloyd model and the associated signal-to-noise ratio. The location of the noise, allowed probes and objective differ from those defining \(R(q,t)\).\par
+Sacchi, Rexiti and Mancini, \href{https://arxiv.org/abs/2607.03757}{\emph{Entanglement-assisted timing optimization for discriminating amplitude-damping dynamics}}, Section~IV, Lemma~1, equations~(34)--(39), reduce a phase-covariant diamond-norm problem to one Schmidt parameter.\par
+
+\phantomsection\label{sec:argument-33}
+Their equation~(34) uses \(\operatorname{id}\otimes\Delta_t\) with ideal auxiliary storage. In the present model the map is \(L\otimes\Lambda\) with fixed generalized amplitude damping on the auxiliary system. The symmetry argument for their semidefinite program does not directly establish the bound here.\par
+Ohst et al., \href{https://arxiv.org/abs/2411.08110}{\emph{Characterising memory in quantum channel discrimination via constrained separability problems}}, equations~(21)--(25) and Theorem~9, provide a general approximation framework. Grouping \(E\otimes\Lambda\) and \(F\otimes\Lambda\) into two larger channels permits the use of a memoryless tester. Convergence of this hierarchy alone does not supply the closed forms for the present model.\par
+\phantomsection\label{sec:argument-34}
+1. quantum: The exact advantage threshold of ancilla qubit memory for amplitude damping is 2/5. Research question: When a unknown single-qubit channel is called only once and an ancilla qubit with amplitude damping is used, what additional discrimination advantage can be obtained? The unknown channel varies unital qubit CPTP channels over \(E,\allowbreak F,\allowbreak\) with no prior knowledge, allowing any two-qubit input and final joint measurement; there is no additional noise-free memory, encoding, or free post-selection. \(q\) is the survival probability of the ancilla qubit in an excited state.\par
+\(B_{0}(E,\allowbreak F) = \operatorname{sup}\sigma\allowbreak \Vert (E-F)(\sigma )\Vert _{1},\allowbreak R_{\mathrm{AD}}(q) =\) supE\(\ne F,\allowbreak \rho\allowbreak \Vert ((E-F)\otimes \mathrm{AD}_{q})(\rho )\Vert _{1}\allowbreak / B_{0}(E,\allowbreak F).\)\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+\(R_{\mathrm{AD}}(q) = 1,\allowbreak\) & \(0 \le q \le 2/\allowbreak 5;\allowbreak\)\\
+\(q/\allowbreak 2 +\allowbreak q\sqrt{(q+2)/\allowbreak (4q-1)},\allowbreak\) & \(2/\allowbreak 5 < q \le 1.\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+This is the deviation gain with a success rate exceeding 1/2, not the ratio of success rates. The identity channel and the fully depolarized channel reach their upper bounds. The optimal probe is \(\sqrt{(1+x)/\allowbreak 2}|00\rangle +\sqrt{(1-x)/\allowbreak 2}|11\rangle ;\allowbreak\allowbreak x=1\) when below the threshold, and \(x=2(1-q)/\allowbreak \sqrt{(4q-1)(q+2)}\) when above the threshold. For example, \(q=9/\allowbreak 20\) and \(x=11/\allowbreak 14,\allowbreak\) with an exact gain of 81/80; fixing the Bell probe at this point offers no advantage.\par
+The proof first reduces any unital channel pair to \(L=id-D_{0},\allowbreak\) and then divides it into three branches based on the Helstrom projection rank. The rank 1 branch uses a quartic characteristic polynomial to eliminate all misaligned probes for the orientation variable; the rank 2 branch handles any projection normal form and auxiliary orientation analysis\par
+\phantomsection\label{sec:argument-35}
+Transformation; the rank 3 branch has a universal upper bound 1. The upper bounds of these three are fully consistent with the explicit probes. These comprehensive steps ensure that the conclusions go beyond numerical search or merely optimize the Schmidt coefficients.\par
+The closest verified original texts include Rexiti–Mancini, Pereira–Pirandola, and Sacchi–Rexiti–Mancini. The differences in definitions are listed below, but they are still insufficient to confirm that this formula is truly novel globally.\par
+\phantomsection\label{sec:argument-36}
+\subsection*{\raggedright\color{ink}Quantum: A complete two-parameter formula for generalized amplitude damping assistance}
+Generalized amplitude damping at finite temperature acts on a Bloch vector by \((r_x,r_y,r_z)\mapsto(\sqrt q\,r_x,\sqrt q\,r_y,qr_z+t)\), where \(0\le q\le1\) and \(|t|\le1-q\). The unknown channel is one of two distinct unital qubit channels with equal priors. The probe may be any two-qubit state and the measurement may be joint. Only one noisy ancillary qubit is available, with no additional ideal memory.\par
+Put \(\tau=|t|\). For each channel pair compare the optimal success probabilities with and without the noisy ancilla. Let \(R\) be the supremum over pairs of \((p_{\rm aux}-1/2)/(p_{\rm bare}-1/2)\). At \(q=1\) the identity and completely depolarizing channels give \(p_{\rm bare}=3/4\) and \(p_{\rm aux}=7/8\), hence ratio \(3/2\). The general formula is\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+\(R(q,\allowbreak t)=1,\allowbreak\) & \(q\le 2/\allowbreak 5;\allowbreak\)\\
+\(R(q,\allowbreak t)=\max \{1,\allowbreak C(q,\allowbreak \tau ),\allowbreak Q_{0}(q)\},\allowbreak\) & \(q>2/\allowbreak 5.\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+\par\smallskip{\centering\noindent \(C(q,\allowbreak \tau )=q/\allowbreak 2+\sqrt{q(1+\tau ^{2}/\allowbreak (4q-1))};\allowbreak\)\par}\smallskip
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+\(Q_{0}(q)=1\) & When \(q\le 1/\allowbreak 2,\allowbreak\)\\
+\(2q/\allowbreak \sqrt{4q-1}\) & When \(q>1/\allowbreak 2.\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+This is not the ratio of success rates themselves. The optimal ratio is achieved between the identity channel and the full depolarization channel; their success rates are \(1/\allowbreak 2+R/\allowbreak 4.\)\par\par At \(q=1/2\), a strict gain requires \(t^2>1/8\). Equality is a threshold case.
+At \(q\le 2/\allowbreak 5,\allowbreak\) none of the temperatures are advantageous; at \(q>1/\allowbreak 2,\allowbreak\) all temperatures are advantageous; the exact conditions for the intermediate region are\par
+\par\smallskip{\centering\noindent \(2/\allowbreak 5<q\le 1/\allowbreak 2:\allowbreak\allowbreak R>1\allowbreak \Leftrightarrow\allowbreak \tau ^{2}>(4q-1)(q^{2}-8q+4)/\allowbreak (4q).\)\par}\smallskip
+\phantomsection\label{sec:argument-37}
+The \(Q_{0}\) branch must be retained. For \(q=51/\allowbreak 100\) and \(t=0,\allowbreak\) the Bell branch becomes \(C<1,\allowbreak\) but for \(Q_{0}^{2}=2601/\allowbreak 2600>1,\allowbreak\) the partial entangled probes are strictly beneficial. The optimal probe can take the Schmidt form corresponding to the energy axis, and its parameters, branch switching curves, and all boundaries have been listed.\par
+Prove that it covers all input orientations: the quartic characteristic polynomial is concave in \(v=x^{2},\allowbreak\) and the largest positive characteristic root is reduced to the product state and axial boundary; the rank 2 projection, through a complete canonical form and direction optimization, yields \(Q_{0}\) that is exact and independent of \(t;\allowbreak\) the rank 3 has a universal upper bound 1. After matching with an explicit probe, the two-dimensional physical domain is fully closed. The assumption that the total positive root along the principal axis remains constant at a fixed entanglement degree, which failed in GAD, is not applied anymore.\par
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Rajarshi Pal, Sibasish Ghosh. \emph{Non-locality breaking qubit channels}. \href{https://arxiv.org/abs/1306.3151}{arXiv:1306.3151}.
+\item Michael J. W. Hall. \emph{Correlation Distance and Bounds for Mutual Information}. \href{https://arxiv.org/abs/1307.2697}{arXiv:1307.2697}.
+\item Yujie Zhang, Rodrigo Araiza Bravo, Virginia O. Lorenz, Eric Chitambar. \emph{Channel Activation of CHSH Nonlocality}. \href{https://arxiv.org/abs/1911.06349}{arXiv:1911.06349}\enspace \href{https://arxiv.org/pdf/1911.06349}{Alternate link}.
+\item Massimiliano F. Sacchi, Milajiguli Rexiti, Stefano Mancini. \emph{Entanglement-Assisted Timing Optimization for Discriminating Amplitude-Damping Dynamics}. \href{https://arxiv.org/abs/2607.03757}{arXiv:2607.03757}.
+\item Ties-A. Ohst, Shijun Zhang, Hai Chau Nguyen, Martin Plávala, Marco Túlio Quintino. \emph{Characterising memory in quantum channel discrimination via constrained separability problems}. \href{https://arxiv.org/abs/2411.08110}{arXiv:2411.08110}.
+\end{enumerate}\endgroup
+\end{document}

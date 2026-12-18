@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R023. Two-axis capacity and concentration of Bell pairs},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R023}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Readout and schedules \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Two-axis capacity and concentration of Bell pairs\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Family A requests \(X\) and \(Z\) on each site and XX, XZ and ZX on each pair. Family \(S\) adds all ZZ requests. For at least three sites this costs exactly one additional setting in the hardware model.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} readout and schedules, restriction of a schedule.}\par
+\section{Hypotheses and scope}
+The exchange preserves site count, row count and feasibility on the hardware. It can change individual rows. The unrestricted common-eigenbasis version uses the middle binomial coefficients of \(k\) and \(k-1\).
+\section{Mathematical argument}
+The pairing operations can be concentrated in one prescribed row. For \(k=2r+2\) rows the capacity is \(\binom{k}{r+2}+\max_{0\le b\le B}(b-\sigma_r(b))\), where \(B=\min\{\mu,\binom{k-1}{r}\}\), \(\mu\) is the maximum matching size and \(\sigma_r(b)\) is the size of the lower shadow of the initial colex segment of length \(b\).
+\paragraph{Restriction of a schedule.} Deleting the ZZ requests turns every feasible schedule for the larger family into one for the smaller family. In the other direction a single row measuring \(Z\) on every site covers all missing pairs simultaneously. The two optimal row counts therefore differ by zero or one. Proving a positive difference requires the capacity bound as well.
+\clearpage
+\section{Evidence and reproducibility}
+Compare the capacity at zero matching budget with the product measurement value. At each jump, verify the existence of a matching of the required size in the hardware graph.
+\par\noindent The full proofs appear in \texttt{R023.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kiara Hansenne, Rui Qu, Lisa T. Weinbrenner, Carlos de Gois, Haifei Wang, Yang Ming, Zhengning Yang, Paweł Horodecki, Weibo Gao, Otfried Gühne. \emph{Optimal Overlapping Tomography}. \href{https://arxiv.org/abs/2408.05730}{arXiv:2408.05730}.
+\item Ikko Hamamura, Takashi Imamichi. \emph{Efficient evaluation of quantum observables using entangled measurements}. \href{https://arxiv.org/abs/1909.09119}{arXiv:1909.09119}. \item Oriol Serra and Lluís Vena. \emph{Extremal families for the Kruskal--Katona theorem}. \href{https://arxiv.org/abs/2304.05145}{arXiv:2304.05145}. \item Alex Scott and Elizabeth Wilmer. \emph{Combinatorics in the exterior algebra and the Bollobás Two Families Theorem}. \href{https://arxiv.org/abs/1907.06019}{arXiv:1907.06019}.
+\end{enumerate}\endgroup
+
+\end{document}

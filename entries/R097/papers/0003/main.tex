@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={The lattice of pair counts in even binary codes}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Pair counts in even binary codes}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\B}{\mathbf b}
+\newcommand{\ep}{\boldsymbol\epsilon}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Span}{\operatorname{span}}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\sffamily COMPUTATION AND COMPLEXITY}\\[10pt]
+{\LARGE\bfseries\color{ink} The lattice of pair counts in even binary codes}\\[7pt]
+{\large When linear congruences help distance-distribution methods}\\[6pt]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+For fixed code size, integrality of unordered pair counts already implies the proposed modulo-eight character constraints of Tseng and Yu for even codes. We give intervals of code sizes for which \emph{every} affine congruence is redundant. In particular, at length $n=2^t\ge8$ and minimum distance four, the pair-count lattice is full up to $2^{n-1}/n-n/2$ words. This endpoint is sharp at length eight. At size thirteen the count at distance six is divisible by four. Two integral points pass every valid linear inequality on the histogram and fail this congruence. We prove the classification by a Gram matrix argument and give independent finite checks.
+\end{abstract}
+
+\section{The question at a fixed size}
+Let $E_n$ be the even-weight subspace of $\F_2^n$. Throughout, a code is any subset $C\subseteq E_n$ of size $M\ge2$ with pairwise Hamming distances at least an even integer $d$, $2\le d\le n$. The largest possible size equals the unrestricted binary maximum $A=A(n,d)$. Indeed, puncture any one coordinate of an unrestricted code and append a parity bit. The puncturing is injective and each positive distance, still at least $d-1$, becomes even and hence at least $d$. This argument preserves the size but can change the histogram.
+
+Write $\dd=\{d,d+2,\ldots,2\lfloor n/2\rfloor\}$. Let $\B(C)=(b_i)_{i\in\dd}$ count \emph{unordered} distinct pairs. Thus $\sum b_i=\binom M2$, and the usual normalized distance distribution has $x_0=1$ and $Mx_i=2b_i$ for $i>0$, taking missing counts to be zero. For $0\le k\le n$ put
+\begin{align*}
+ K_k(i)&=\sum_{h=0}^k(-1)^h\binom ih\binom{n-i}{k-h},\\
+ Y_k&=\sum_{\wt(a)=k}\left(\sum_{x\in C}(-1)^{a\cdot x}\right)^2
+    =M\binom nk+2\sum_{i\in\dd}b_i K_k(i).
+\end{align*}
+Expanding the squares proves the last identity. Its right side defines $Y_k$ also on formal pair counts.
+
+Tseng and Yu \cite[Sec.~VI(ii)]{TY} ask how much is gained by adding integer pair counts and odd-size congruences for $Y_k$ to their linear inequalities. We separate three questions. Which congruences follow automatically? Can stronger congruences eliminate integer histograms even after all linear cuts? Does this exclude an entire code size? We give results on the first two. The last requires ruling out \emph{every} histogram at the size in question.
+
+\section{Automatic congruences and a test for all moduli}
+\begin{theorem}\label{th:mod}
+For any formal integer counts supported on even distances with sum $\binom M2$,
+\[
+              Y_k\equiv M^2\binom nk \pmod 8\quad(0\le k\le n).
+\]
+In particular, when $M$ is odd, imposing $Y_k\equiv\binom nk\pmod8$ removes no such vector.
+\end{theorem}
+\begin{proof}
+Fix a set $I$ of size $i$. The number of $k$-subsets meeting $I$ oddly is congruent modulo two to the sum of their intersection sizes over all $k$-subsets. That sum is $i\binom{n-1}{k-1}$, which is even for even $i$. The case $k=0$ is immediate. Since $K_k(i)$ subtracts twice this odd-intersection count from $\binom nk$, the claim follows from $M+2\sum b_i=M^2$.
+\end{proof}
+
+For the rest of the paper take $M\le A$. Let $\ee_i$ denote the unit vector of the distance coordinate $i$. Define
+\[
+ L=\Span_{\Z}\{\B(C)-\B(C')\},\qquad
+ L_0=\{z\in\Z^{\dd}:\textstyle\sum_i z_i=0\},
+\]
+where $C,C'$ range independently over all admissible codes of the given size. Call the lattice \emph{full} when $L=L_0$.
+\begin{lemma}\label{le:all}
+The lattice is full exactly when, for every modulus $q\ge2$, every valid congruence $\sum a_i b_i\equiv c\pmod q$ with integer coefficients follows from the sum equation alone.
+\end{lemma}
+\begin{proof}
+A valid coefficient row annihilates $L$ modulo $q$. If $L=L_0$, its entries are all equal modulo $q$ by testing $\ee_i-\ee_j$. Conversely, if $L_0/L$ is nonzero, its finite generation gives a nonzero homomorphism to some finite cyclic group by the structure theorem for finitely generated abelian groups. Lift to $L_0$ and extend to $\Z^{\dd}$ by setting the value on one coordinate vector to zero. The resulting coefficients give a constant on all actual codes but a nonconstant function on the integer sum hyperplane.
+\end{proof}
+
+\section{General intervals of fullness}
+The following method cancels all pair contributions except those between two distinguished words. Set
+\[
+              V=\sum_{0\le 2i\le d-2}\binom n{2i},\qquad
+              R=V+\binom{n-2}{d-2}.
+\]
+\begin{theorem}\label{th:interval}
+The lattice is full at $M=2$ and whenever
+\[
+             2\le M\le A+2-\left\lfloor\frac{2AR}{2^{n-1}}\right\rfloor.
+\]
+For $d=4$ it is also full whenever $2\le M\le A-2\lfloor n/2\rfloor+1$.
+\end{theorem}
+\begin{proof}
+It suffices to produce $\ee_{j+2}-\ee_j$ for adjacent $j,j+2\in\dd$. There is nothing to prove for a single possible distance. Let $u_0$ be zero and $u_1$ have support $\{1,2\}$. Choose $v_1$ of weight $j$ avoiding these two positions. Replace one position of $v_1$ by position $1$ to get $v_0$. Then the cross distances, in row order $u_0,u_1$ and column order $v_0,v_1$, are
+\[
+                     \begin{pmatrix}j&j\\j&j+2\end{pmatrix}.
+\]
+Suppose a common code $B$ of size $M-2$ avoids the four even balls of radius $d-2$ about these words. Write $\B_{ab}=\B(B\cup\{u_a,v_b\})$. Each is valid. The difference
+\begin{equation}\label{eq:mixed}
+              \B_{11}-\B_{10}-\B_{01}+\B_{00}=\ee_{j+2}-\ee_j
+\end{equation}
+is in $L$. This works with $B$ empty for $M=2$.
+
+Each pair of centers at distance two has ball union of size $R$. Indeed a new word in the second ball must be at distance $d-2$ from its center, with neither changed position used. The four forbidden balls thus have union of size at most $2R$. Translate an optimal even code uniformly in $E_n$. The expected number in that union is at most $2AR/2^{n-1}$. In one translate at most its floor must be removed, leaving enough words to choose $B$ in the stated interval.
+
+For $d=4$ the second interval, when nonempty, implies $A\ge3$. Choose two non-antipodal words in an optimal even code and translate them to $u_0=0$ and $v_0$ of weight $s$ with $4\le s<n$. Take $u_1$ supported on one coordinate of $v_0$ and one outside it, and $v_1$ of weight $j$ avoiding both. The first column is now $(s,s)^\top$, which still cancels in \eqref{eq:mixed}. An even ball of radius two contains at most $\lfloor n/2\rfloor$ codewords. If it contains its center there is only one, and otherwise all the two-position differences must be disjoint. Remove the two balls at $u_1,v_1$ from the code and also remove $v_0$. This removes $u_0$ as well and leaves at least $A-2\lfloor n/2\rfloor-1$ compatible words.
+\end{proof}
+
+For example, when $d=2$ and $n\ge4$, $A=2^{n-1}$ and Theorem~\ref{th:interval} gives fullness through $A-2$. At $A-1$ all one-word deletions are translates of each other, so $L=0$ and the endpoint is exact.
+
+\section{Extended Hamming lengths}
+\begin{theorem}\label{th:ham}
+Let $n=2^t$, $t\ge3$, and $d=4$. Then $A=2^{n-1}/n$ and
+\[
+                   L=L_0\qquad(2\le M\le A-n/2).
+\]
+\end{theorem}
+\begin{proof}
+Label coordinates by $\F_2^t$. Let $H$ consist of even subsets with vector sum zero. The parity and $t$ label checks have rank $t+1$ by using the zero label and the standard basis labels. The code contains the all-ones word and has no word of weight two. Thus $|H|=2^{n-1}/n$ is optimal, since the $n$ odd neighbors of every codeword are disjoint from those of every other codeword.
+
+\smallskip\noindent\textbf{Distances inside $H$.}
+For even $j$, the number of words of weight $j$ in $H$ is
+\[
+            \frac{1}{n}\left(\binom nj+(n-1)(-1)^{j/2}\binom{n/2}{j/2}\right).
+\]
+To impose zero sum, average all linear characters of the label group on the sum. Every nontrivial character has equally many positive and negative labels and contributes the coefficient of $z^j$ in $(1-z^2)^{n/2}$. The ratio $\binom nj/\binom{n/2}{j/2}$ equals $n-1$ at $j=2$, is symmetric about $n/2$, and on advancing by two is multiplied by $(n-j-1)/(j+1)$. Hence every even distance from $4$ through $n-4$ occurs. So does $n$, and $n-2$ is missing.
+
+\smallskip\noindent\textbf{Identifying the existing distance coordinates.}
+Work modulo $L$ in $\Z^{\dd}$. For any distinct $x,y,z,w\in H$, choose $M-2$ other common words in $H$, possible since $M\le A-2$. The mixed difference as in \eqref{eq:mixed} gives
+\[
+  \ee_{\dist(x,z)}-\ee_{\dist(y,z)}
+       =\ee_{\dist(x,w)}-\ee_{\dist(y,w)}\pmod L.
+\]
+If $\dist(x,y)=4$, translate $x$ to zero. The four labels of the translated $y$ form an affine plane. A line in the plane and a parallel line disjoint from the plane form a word of $H$ at distance four from both words. Such a line outside exists since $t\ge3$. Take that word, translated back, as $w$. The right side vanishes. If $z=w$ the equality of the two coordinates is immediate.
+
+The graph on $H$ joining words at distance four is connected. In any nonzero word take three distinct labels and their sum as the fourth. Toggling those four labels preserves membership and strictly decreases weight. The graph stays connected on deleting any one vertex. Indeed a spanning tree has a leaf whose deletion leaves it connected, and translations are transitive. Thus for fixed $z$ we can move $x$ along paths avoiding $z$. All coordinates corresponding to positive distances of $H$ agree modulo $L$.
+
+\smallskip\noindent\textbf{Introducing distance $n-2$.}
+Take a word $v$ of weight two and let $T$ be the words of $H$ at distance two from it. The label sum $\sigma$ of $v$ is nonzero. The two-label corrections with this sum are the $n/2$ pairs $\{a,a+\sigma\}$, so $|T|=n/2$. The code
+\begin{equation}\label{eq:switch}
+                  G=(H\setminus T)\cup\{v\}
+\end{equation}
+has size $A-n/2+1$. Its distance-$(n-2)$ pairs are exactly those from $v$ to the complements $\overline T$ of $T$. These words remain in $H\setminus T$, since $n-2>2$.
+Choose $p\in\overline T$ and $q\in H\setminus(T\cup\overline T)$, possible since $A>n$. Compare two size-$M$ subsets of $G$ containing $v$ and respectively $p$ or $q$ with the same $M-2$ other words. This is possible precisely up to $|G|-1$ for this comparison. The difference has coefficient one at $n-2$ and total sum zero. All other coordinate classes already agree. Hence the last one agrees too, proving fullness.
+\end{proof}
+
+\section{The first failure at length eight}
+\begin{theorem}\label{th:eight}
+For even length-eight codes of minimum distance at least four the lattice is full for $2\le M\le12$. For $M\ge13$ the complete list of histograms is
+\[
+\begin{array}{cl}
+\toprule
+M & (b_4,b_6,b_8)\\
+\midrule
+13 & (70,4,4),\quad (73,0,5),\quad (72,0,6)\\
+14 & (85,0,6),\quad (84,0,7)\\
+15 & (98,0,7)\\
+16 & (112,0,8)\\
+\bottomrule
+\end{array}
+\]
+At $M=13$ the lattice consists exactly of those $z\in L_0$ with $z_6\equiv0\pmod4$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{th:ham} proves the first assertion and $A=16$. Represent each word $x$ by its sign vector $((-1)^{x_i})_i/\sqrt8$. Inner products at distances $4,6,8$ are respectively $0,-1/2,-1$. Let $p=b_8$. Each antipodal pair gives a line orthogonal to all other words, since distance six to one of the pair would give distance two to the opposite word. If there are no sixes, there are $M-p\le8$ mutually orthogonal lines. All values $M-8\le p\le\lfloor M/2\rfloor$ occur by choosing $p$ whole pairs and $M-2p$ singletons on different remaining lines of $H$.
+
+\smallskip\noindent\textbf{Thirteen words with a six.}
+Remove the $p$ antipodal pairs. On the $\ell=13-2p$ remaining words make a graph $D$ of distance-six pairs with adjacency matrix $B$. Its Gram matrix is $I-B/2$, so each component has spectral radius at most two. By Perron--Frobenius, the nullity is the number $c$ of components of radius two. Triangles are impossible since three pairwise distances sum to at most $16$, by counting each coordinate. Hence each component counted by $c$ has at least four vertices. The rank bound gives
+\[
+       p+\ell-c\le8,\qquad 5-p\le c\le(13-2p)/4.
+\]
+Thus $p\ge4$, and an edge requires $p\le5$.
+
+Any eight selected words have Gram determinant $(\det V/8^4)^2$ for an integer sign matrix $V$. In particular it is a rational square. For $p=5$ there are three remaining vertices, with one edge or a path of two edges. Choosing all three and one representative of each antipodal pair gives determinant $3/4$ or $1/2$, both impossible.
+
+For $p=4$ there are five remaining vertices and $c\ge1$. A connected component with a cycle must equal that cycle, since any proper connected extension strictly increases its spectral radius above two. This strictness follows by extending a positive eigenvector by zeros and using the Rayleigh quotient, with strict improvement for an additional internal edge or failure of the eigenvector equation at a new neighbor. Thus a cyclic graph would be $C_4$ and an isolated vertex, or $C_5$. Delete one cycle vertex. The four remaining vertices and the four antipode representatives have Gram determinant $1/2$ or $5/16$, again impossible. These determinants also follow from the path recurrence $D_r=D_{r-1}-D_{r-2}/4$ with $D_0=D_1=1$.
+
+Among trees on four or five vertices, paths have spectral radius less than two, and the four-vertex star has radius $\sqrt3$. The tree with degrees $3,2,1,1,1$ has characteristic polynomial $x^5-4x^3+2x$, nonzero at two. The only remaining possibility is the five-vertex star $K_{1,4}$. Consequently $b_6=4$ and the histogram is $(70,4,4)$. The switched code \eqref{eq:switch} realizes it.
+
+\smallskip\noindent\textbf{Larger sizes.}
+If any code of size at least fourteen contains a six, retain a fourteen-word subset with such an edge. Select thirteen vertices retaining the edge. Their distance-six graph is the star just found plus isolates. Replacing any leaf by the fourteenth vertex preserves three edges at the center, so the new vertex must also be adjacent to that center. Five such neighbors are impossible. They would differ from the complement of the center in five pairwise disjoint two-element sets on eight coordinates.
+
+Finally, the differences at $M=13$ generate $(1,0,-1)$ and $(-2,4,-2)$, a basis of the claimed lattice.
+\end{proof}
+
+\begin{corollary}\label{cor:hull}
+Even with \emph{every} valid linear inequality on $\B$ at fixed $(n,d,M)$, adding integrality and the modulo-eight constraints need not characterize realizability. For $(8,4,13)$ the single additional condition $b_6\equiv0\pmod4$ makes the integer points of the true convex hull exact.
+\end{corollary}
+\begin{proof}
+Indeed
+\[
+       (72,1,5)=\tfrac14\big((70,4,4)+2(73,0,5)+(72,0,6)\big).
+\]
+The three summands with their indicated multiplicities are realizable. Thus all linear inequalities valid at this size hold at the displayed integer point. Theorem~\ref{th:mod} gives the modulo-eight tests, but Theorem~\ref{th:eight} excludes it. At $b_8=4,5,6$ the hull allows respectively $b_6=4$, $0\le b_6\le2$, and $b_6=0$. These are the only possible integer slices. The second spurious point is $(71,2,5)$, also excluded by the congruence.
+\end{proof}
+
+\smallskip\noindent\textbf{Explicit witnesses.}
+With bit positions numbered $0,\ldots,7$, view a subset as the integer with those bits set. The extended Hamming code above is
+\[
+    H=\{0,15,51,60,85,90,102,105,150,153,165,170,195,204,240,255\}.
+\]
+Take $v=3$ in \eqref{eq:switch}. The three witnesses, in the order of the convex combination, are
+\[
+ \begin{array}{lc}
+ \toprule
+ \text{code}&(b_4,b_6,b_8)\\
+ \midrule
+ (H\setminus\{0,15,51,195\})\cup\{3\}&(70,4,4)\\
+ H\setminus\{0,15,51\}&(73,0,5)\\
+ H\setminus\{0,255,15\}&(72,0,6)\\
+ \bottomrule
+ \end{array}
+\]
+In particular the certificate for passing all valid linear cuts needs only the three lists and their pair counts.
+
+\smallskip\noindent\textbf{A restriction at the boundary for general $t$.}
+At $M=A-n/2+1$ the first part of the proof of Theorem~\ref{th:ham} still works because $M\le A-2$. Thus $L_0/L$ is cyclic, generated by the class of $\ee_{n-2}-\ee_4$. Comparing $G$ itself with a size-$M$ subset of $H$ shows that $n/2$ times this generator vanishes. More precisely, its order is the gcd of the values of $b_{n-2}$ at that size. Indeed projection onto $b_{n-2}$ maps $L_0$ onto $\Z$ with kernel contained in $L$, and the value zero occurs. Hence an additional congruence exists here if and only if every code at this size has even $b_{n-2}$, since $n/2$ is a power of two.
+
+\newpage
+\section{Reproducible checks and scope}
+The proofs above are independent of computation. Two Python programs in the accompanying archive test the small case in different ways.
+
+\smallskip\noindent\textbf{Direct enumeration.}
+Any ordered pair at distance six can be moved to $0,63$ in binary integer notation by translation and coordinate permutation. The program \texttt{hamming\_enum.py} constructs the graph of all other compatible even words and lists each clique extending this pair to size at least twelve once, in increasing order. It prunes only if even taking every remaining candidate would give fewer than twelve words. The counts are
+\[
+\begin{array}{crrrrr}
+\toprule
+(b_4,b_6,b_8)&(56,8,2)&(58,4,4)&(59,3,4)&(59,4,3)&(70,4,4)\\
+\midrule
+\text{sets with fixed pair}&180&90&180&480&60\\
+\bottomrule
+\end{array}
+\]
+These are counts with the fixed pair, without taking orbits. The report also gives explicit codes for the convex combination in Corollary~\ref{cor:hull}.
+
+\smallskip\noindent\textbf{Dual and lattice checks.}
+For $(72,1,5)$ the vector $(Y_0,\ldots,Y_8)$ is
+\[
+             (169,16,76,176,2454,176,76,16,169).
+\]
+The program \texttt{hamming\_projections.py} generates all $417\,198$ nonzero subspaces of $\F_2^8$ in reduced row echelon form. For each dimension $t$ the count is checked against the Gaussian binomial coefficient. For each weight profile $w_k$ of its nonzero words it verifies the permutation-averaged inequality of \cite{TY} in character form
+\[
+        \sum_{k=1}^8 w_k\,Y_k/\binom8k\ \ge\ r(2^t-r),\qquad r=13\bmod 2^t.
+\]
+Here are the exact minima and required lower bounds.
+\[
+\begin{array}{crrrrrrrr}
+\toprule
+t&1&2&3&4&5&6&7&8\\
+\midrule
+\text{minimum}&2&47/7&121/7&2517/35&247&663&1495&3159\\
+\text{required}&1&3&15&39&247&663&1495&3159\\
+\bottomrule
+\end{array}
+\]
+For $s=1,2,3$ fixed coordinates the mean number of ordered pairs agreeing there, including the diagonal, is $171/2,615/14,163/7$, respectively. The corresponding maxima from cell capacities $8,4,2$ are $89,49,25$. These capacities follow by summing pairwise distances in each shortened code of length $8-s$ and size $m$, giving $4\binom m2\le(8-s)\lfloor m^2/4\rfloor$, and are attained by shortening $H$.
+
+Finally, for all subcodes of $H$ and $G$ the program takes the gcd of two-row minors of histogram differences projected onto $(b_6,b_8)$. These generators alone give indices one at sizes two through twelve, and four at thirteen.
+
+\smallskip\noindent\textbf{Open ends.}
+Theorem~\ref{th:ham} does not determine the first failure at larger Hamming lengths. Fullness says nothing about nonlinear congruences, extra variables, or the strength of requiring integer variables in the first place. No improved bound on $A(n,d)$ or priority claim is made here.
+
+\begin{thebibliography}{1}
+\bibitem{TY} P.-C. Tseng and W.-H. Yu.
+\emph{Integer projections and capacity: new upper bounds for binary codes}.
+\href{https://arxiv.org/abs/2612.18146v1}{arXiv:2612.18146v1}.
+See in particular \href{https://arxiv.org/pdf/2612.18146\#page=5}{Section VI(ii)}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R001. Worst coordinate variance with noisy readout},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R001}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Measurements and circuits\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R001}{R001}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Worst coordinate variance with noisy readout\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For \(N\) copies and estimators unbiased at every state, the minimax weighted variance is \(1/(N\tau)\). In the example it equals \(3/N\) when the same product law is repeated at every trial and \(5/(2N)\) for general designs. Varying the product law between trials need not preserve the first benchmark.
+\end{abstract}
+\noindent\textbf{Keywords.} measurements and circuits, the score bound.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}The finite-sample minimax theorem}
+\subsection*{\raggedright\color{ink}Statistical model}
+Let \(\rho\) be any n-qubit density operator. Fix a nonempty finite family \(S\subseteq \{X,\allowbreak Y,\allowbreak Z\}^{n}\) of settings and a nonempty set \(T\) of distinct unsigned nonidentity Pauli strings. The target coordinates are \(\theta _{P}=\operatorname{Tr}(\rho P)\) with weights \(w_{P}>0\). We observe a fixed number \(N\ge 1\) of independent copies of \(\rho .\)\par
+The setting \(s\) at each trial may be drawn from any state-independent random rule conditional on the entire classical past. Write \(x\in \{-1,\allowbreak +1\}^{n}\) for the ideal outcomes and \(y=x\odot e\) for the readout, with coordinatewise multiplication. Conditional on \(s\) the error vector \(e\) has a known law \(\nu _{s}\) independent of \(\rho ,\allowbreak x\) and all previous trials.\par
+Errors on different bits of the same copy may be arbitrarily correlated. The measurement on each copy must be one of the specified settings. Joint measurements across copies are excluded.\par
+Require finite second moments and \(E_{\rho}[\widehat{\theta }_{P}]=\theta _{P}\) for every state. Define risk as the largest weighted coordinate variance in the worst state.\par
+\[R=\sup_\rho\max_{P\in T}w_P\operatorname{Var}_\rho(\widehat\theta_P).\]
+Let \(h_{sP}\) be one when \(s\) agrees with \(P\) at every nonidentity position of \(P\) and zero otherwise. Define the parity character, its noise attenuation, the information in a setting and its design average by\par
+\[\chi_P(y)=\prod_{j\in\operatorname{supp}(P)} y_j,\qquad r_{sP}=\mathbb E_{e\sim\nu_s}\chi_P(e),\]
+\[a_{sP}=h_{sP}r_{sP}^2,\qquad d_P(q)=\sum_{s\in S}q_sa_{sP}.\]
+
+
+\[\tau=\max_{q\in\Delta(S)}\min_{P\in T}\frac{d_P(q)}{w_P}.\]
+Here \(\Delta\) denotes the probability simplex. Can adaptive setting choices improve on a single randomized design?\par
+\par\medskip\noindent\textbf{Theorem 1.}\enspace If every \(P\) has some setting with \(a_{sP}>0,\allowbreak\) then \(\tau >0\) and the infimum of \(R\) over all admissible adaptive protocols is \(1/\allowbreak (N\tau ).\) A protocol with independent identically distributed settings attains the infimum. If a target has zero information in every setting, unbiased estimation over all states is impossible.\par
+\subsection*{\raggedright\color{ink}Proof of Theorem 1}
+\textbf{Achievability.} Compactness and continuity give an optimizer \(q^\star\). Draw settings independently from \(q^\star\). For each target, average the following variable over all \(N\) trials,\par
+\[X_P(s,y)=\frac{h_{sP}r_{sP}\chi_P(y)}{d_P(q^\star)}.\]
+When \(h_{sP}=1\) the conditional expectation of \(\chi _{P}(y)\) given \(s\) is \(r_{sP}\allowbreak \theta _{P}.\) Hence \(E_{\rho}\allowbreak X_{P}=\theta _{P}.\) Squaring and using \(\chi _{P}^{2}=1\) and \(h_{sP}^{2}=h_{sP}\) gives\par
+\[\mathbb E_\rho X_P^2=\frac{\sum_s q_s^\star h_{sP}r_{sP}^2}{d_P(q^\star)^2}=\frac1{d_P(q^\star)}.\]
+\[\operatorname{Var}_\rho(\widehat\theta_P)=\frac1N\left[\frac1{d_P(q^\star)}-\theta_P^2\right].\]
+At the maximally mixed state \(\rho_0=I/2^n\) all nonidentity targets vanish simultaneously. Thus the risk is exactly \(\max_P w_P/[Nd_P(q^\star)]=1/(N\tau)\). The sign of the response \(r_{sP}\) must be retained in the estimator, including when it is negative.\par
+\subsection*{\raggedright\color{ink}Converse for adaptive protocols}
+For any admissible protocol and any \(P,\allowbreak\) consider the physical one-parameter submodel \(\rho _{t}=(I+tP)/\allowbreak 2^{n}\) for \(|t|<1\). Conditional on \(s,\allowbreak\) the exact readout law is\par
+\[\Pr_t(y\mid s)=2^{-n}\bigl[1+t h_{sP}r_{sP}\chi_P(y)\bigr].\]
+Indeed, Born probabilities in a product Pauli basis have a linear term in \(t\) only when \(s\) covers \(P\). Averaging the character of the product \(x\odot e\) multiplies its coefficient by \(r_{sP}\). Let \(H\) be the entire record of settings and outcomes. The setting kernels depend on past observations but have no explicit dependence on \(t\). Thus the log-likelihood derivative at zero is\par
+\[S_P(H)=\sum_{i=1}^N h_{s_i P}r_{s_i P}\chi_P(y_i).\]
+\phantomsection\label{sec:argument-2}
+At the common reference state \(\rho _{0}\) the conditional readout is uniform. Since \(P\) is nonidentity, the increments have conditional mean zero. Cross terms between different trials vanish by conditioning on the later past. The average design \(\bar{q}\) therefore satisfies\par
+\[\bar q_s=\frac1N\sum_{i=1}^N\Pr_0(s_i=s),\qquad \mathbb E_0 S_P^2=\sum_{i=1}^N\mathbb E_0 a_{s_i P}=N d_P(\bar q).\]
+The same probability vector \(\bar{q}\) works for all coordinates, even when the protocol is adaptive. This is what permits a single design bound.\par
+Unbiasedness on the submodel gives \(\mathbb E_t\widehat\theta_P=t\). There are finitely many transcripts and the probability of each is polynomial in \(t\). Conditioning the estimator on the transcript removes terminal randomness without increasing the variance. This conditioning is independent of \(t\), because for a fixed transcript all state-dependent likelihood factors are common to the compatible random seeds. Differentiating at zero gives \(\mathbb E_0[\widehat\theta_P S_P]=1\), with \(\mathbb E_0\widehat\theta_P=0\). Cauchy--Schwarz implies\par
+\[1\le\operatorname{Var}_0(\widehat\theta_P)\,\mathbb E_0 S_P^2,\qquad \operatorname{Var}_0(\widehat\theta_P)\ge \frac{1}{N d_P(\bar q)}.\]
+\[R\ge\max_P\frac{w_P}{N d_P(\bar q)}\ge\frac{1}{N\tau}.\]
+This matches the upper bound without imposing linearity or additivity on the estimator.\par
+\subsection*{\raggedright\color{ink}Identifiability}
+With informative coverage of every target, any full-support design makes all \(d_{P}\) positive. Conversely, if \(\tau =0\) there must be a \(P\) with \(a_{sP}=0\) for every setting \(s\). Along \(\rho _{t}\) each conditional observation law is then independent of \(t\). Induction over the record shows that its entire distribution is independent of \(t\). This contradicts \(E_{t}\allowbreak \widehat{\theta }_{P}=t\) and finishes the proof.\par
+\subsection*{\raggedright\color{ink}A linear program and its dual}
+Maximize \(\tau\) subject to \(\sum_{s}\allowbreak q_{s}\allowbreak a_{sP}\ge \tau\allowbreak w_{P}\) for every \(P,\allowbreak\) with\par
+\par\smallskip{\centering\noindent \(q_{s}\ge 0,\allowbreak \sum_{s}\allowbreak q_{s}=1\).\par}\smallskip
+\par\smallskip{\centering\noindent \(\tau = \min _{\lambda \in \Delta (T)}\allowbreak \max _{s}\allowbreak \sum_{P}\allowbreak \lambda _{P}\allowbreak a_{sP}/\allowbreak w_{P}.\)\par}\smallskip
+Finite minimax duality gives the last identity. Matching values at feasible \(q\) and \(\lambda\) certify optimality. The explicit program is polynomial in \(|S|\) and \(|T|,\allowbreak\) which may themselves grow exponentially in \(n\). The sample budget does not include calibration of \(\nu .\)\par
+\subsection*{\raggedright\color{ink}Classical parity estimation}
+Each trial now gives an independent \(x\in \{\pm 1\}^{n}\) from an unknown distribution. A setting observes a subset \(J_{s}\) through known, state-independent correlated sign flips. For nonempty A let \(\theta _{A}=E\prod _{j\in A}x_{j}\) and \(h_{sA}=1\{A\subseteq J_{s}\}.\) The construction is unchanged. Use \(p_{t}(x)=2^{-n}(1+t\chi _{A}(x))\) in the converse. The identical score calculation proves the same finite-sample minimax risk.\par
+\subsection*{\raggedright\color{ink}An exact two-qubit design}
+Order the unit-weight targets as XI, IX, XX and the settings as XX, XY, YX, YY. Both bits flip together with probability 1/4 under XX. The other settings are noiseless. The joint flip attenuates single-bit signals while preserving their parity. The information matrix has rows indexed by settings.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Setting & XI & IX & XX\\
+XX & \(1/\allowbreak 4\) & \(1/\allowbreak 4\) & \(1\)\\
+XY & \(1\) & \(0\) & \(0\)\\
+YX & \(0\) & \(1\) & \(0\)\\
+YY & \(0\) & \(0\) & \(0\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+\phantomsection\label{sec:argument-3}
+\[q^\star=(2/5,3/10,3/10,0),\qquad d(q^\star)=(2/5,2/5,2/5),\]
+\[\lambda^\star=(2/5,2/5,1/5),\qquad A\lambda^\star=(2/5,2/5,2/5,0)^{\mathsf T}.\]
+The two feasible designs certify the same objective, giving \(\tau=2/5\) and risk \(5/(2N)\). Here \(A\) is the displayed matrix and \(\lambda^\star\) acts as a column vector.\par
+Now require the same static product distribution on every trial. Independently choose \(X\) on the two qubits with probabilities \(p\) and \(q\) respectively, and \(Y\) otherwise. The three information values are\par
+\[d_{XI}=p(1-3q/4),\qquad d_{IX}=q(1-3p/4),\qquad d_{XX}=pq.\]
+By symmetry take \(p\le q.\) Then \(d_{\mathrm{XI}}\le d_{\mathrm{IX}},\allowbreak\) so the objective is \(p\allowbreak \min (1-3q/\allowbreak 4,\allowbreak q).\) For fixed \(q\) it is nondecreasing in \(p\). Set \(p=q=x\). On [0,4/7] the objective is \(x^{2},\allowbreak\) increasing up to 16/49. On [4/7,1] it is \(x-3x^{2}/\allowbreak 4 = 1/\allowbreak 3-3(x-2/\allowbreak 3)^{2}/\allowbreak 4,\allowbreak\) with maximum 1/3 at \(x=2/\allowbreak 3.\) Thus \(\tau =1/\allowbreak 3\) for the best static product design. A correlated design reduces the risk from \(3/\allowbreak N\) to 5/(2N), a relative reduction of 1/6, or approximately 16.67\%.\par
+The comparison uses a single product distribution for all trials. Shared randomness or a schedule of different product settings can produce a correlated average design, to which the restricted lower bound need not apply.\par
+\subsection*{\raggedright\color{ink}Limits of the conclusion}
+Unbiasedness matters. With \(N=1\) and a noiseless single Pauli observation \(Y\in \{\pm 1\}\) of mean \(\theta ,\allowbreak\) the unbiased estimate \(Y\) has worst mean squared error one. The biased estimate \(Y/\allowbreak 2\) has mean squared error 1/4 at every \(\theta \in [-1,\allowbreak 1].\) Thus the lower bound need not hold with bias.\par
+The maximum of the coordinate mean squared errors differs from the expectation of the largest squared error. Simultaneous confidence guarantees are a further distinct loss criterion.\par
+The noise is known, multiplicative and independent of ideal outcomes. General asymmetric confusion, state-dependent readout, drift, finite calibration error and unknown noise need separate analyses.\par
+The fixed-budget argument excludes data-dependent stopping, collective measurements across copies, arbitrary POVMs and state families restricted by purity or a prior.\par
+Estimating an energy \(H=\sum_{P}\allowbreak c_{P}\allowbreak P\) also requires the covariances between coordinates. The objective here is the largest weighted coordinate variance.\par
+\subsection*{\raggedright\color{ink}Finite checks}
+The two-qubit example admits exact integer checks of both primal and dual feasibility. There are \(4\cdot 4^{4} = 1{,}024\) deterministic two-trial policies, because the second setting can depend on four possible first outcomes. The score identity can be tested on each policy. Further finite checks evaluate the first two moments of the explicit estimator on 202 physical states and compare the product optimum with a two-dimensional grid. The proof for arbitrary \(N\) is analytic.\par
+\subsection*{\raggedright\color{ink}Related work}
+\phantomsection\label{sec:argument-4}
+\href{https://arxiv.org/abs/2006.15788}{Hadfield et al., \emph{Measurements of quantum Hamiltonians with locally-biased classical shadows}}, study local bias and variance optimization.\par
+\href{https://arxiv.org/abs/2011.09636}{Chen et al., \emph{Robust shadow estimation}}, treat calibration and estimation with noisy measurements.\par
+\href{https://arxiv.org/abs/2404.19105}{Chen, Gong and Ye, \emph{Optimal tradeoffs for estimating Pauli observables}}, establish sample complexity bounds for general families of Pauli measurements and observable subsets.\par
+\href{https://arxiv.org/abs/2602.04952}{Chen, Gong and Zhou, \emph{Instance-optimal high-precision shadow tomography with few-copy measurements}}, study information bounds for adaptive high-precision estimation.\par
+\href{https://arxiv.org/abs/2605.01438}{Cha and Lee, \emph{Spectral minimax direct fidelity estimation for generic target states}}, give a spectral optimization for nonadaptive unbiased linear estimators.\par
+\href{https://arxiv.org/abs/2608.08429}{Xu et al., \emph{Optimal strategies for shadow tomography with limited resources}}, relate measurement design to graph parameters and resource constraints.\par
+\href{https://arxiv.org/abs/2610.04621}{Nie et al., \emph{Exact Clifford optimality for two-sided locally randomized classical shadows}}, Appendix~A.2, use the maximally mixed state and Cauchy--Schwarz for the single-shot fixed-design minimax problem. The common average design in Theorem~1 supplies the step needed for adaptive finite-sample protocols.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Extension to stabilizer measurements}
+The same reasoning applies to a finite set of stabilizer bases, each generated by \(n\) independent commuting Paulis. If the stabilizer group contains the target up to a known sign, its ideal outcome is the corresponding signed parity character. Include this sign in the estimator and in the score. The information remains \(r^{2}\). A target outside the group gives zero information on the one-coordinate submodel. The analogous classical model observes a subspace of linear parities of the unknown bit string.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}Classical parity estimation under correlated errors}
+Let \(X\) be a sign vector. For a nonempty coordinate set \(P\) write \(\chi _{P}(X)\) for the product of its coordinates in \(P\). On one trial a setting \(s\) reveals coordinates \(S_{s}\) multiplied by an independent noise vector \(Z_{s}\). Dependence among the signs of \(Z_{s}\) is allowed. Define \(b_{sP} = E\chi _{P}(Z_{s})\) if \(P\) is contained in \(S_{s}\) and zero otherwise. Under a uniform input let the setting depend on past data and private randomness, but not on the unknown law.\par
+Perturb the uniform mass function by the factor \(1+t\chi _{P},\allowbreak\) with \(|t|<1\). Summation over a missing coordinate cancels the perturbation. If all coordinates in \(P\) are observed, convolution with the noise replaces \(\chi _{P}\) by \(b_{sP}\chi _{P}.\) At \(t=0\) the conditional score is consequently either zero or \(b_{sP}\chi _{P}(Y),\allowbreak\) where \(Y\) denotes the observed signs. Its conditional mean vanishes and its conditional second moment is \(b_{sP}^{2}\). The score of the entire experiment is a sum of orthogonal increments because the setting kernel at any fixed history is independent of \(t\).\par
+Let \(q_{s}\) denote the expected proportion of trials at setting \(s\) under the uniform law and set \(d_{P} = \sum _{s}\allowbreak q_{s}\allowbreak b_{sP}^{2}\). Differentiating the unbiasedness identity at zero gives unit covariance with the total score. Indeed the likelihood ratio is a product of \(N\) bounded affine factors, so differentiation commutes with expectation for any integrable estimator. Cauchy–Schwarz gives variance at least \(1/\allowbreak (N\allowbreak d_{P}).\) If \(d_{P}=0,\allowbreak\) unbiasedness in this direction is impossible. The same distribution \(q\) works for every \(P\). Conversely, use independent settings with law \(q\) and average \(b_{sP}\chi _{P}(Y)/\allowbreak d_{P},\allowbreak\) taking the summand to be zero when a coordinate is missing. Its expectation is the target parity and its second moment is \(1/\allowbreak d_{P}.\) At the uniform law all the means vanish, so this bound is attained simultaneously.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Signed response and the worst-case variance}
+The estimator must retain the sign of the noise parity \(r_{sP}\). Replacing it by its absolute value can change the expectation. With independent draws from the optimal design, its variance at coordinate \(P\) is \((1/\allowbreak d_{P}-\theta _{P}^{2})/\allowbreak N.\) In the two-qubit example, take targets XI, IX and XX. A joint flip with probability 1/4 at setting XX attenuates each singleton by 1/2 and preserves the pair. In the order XX, XY, YX, YY the distribution (2/5,3/10,3/10,0) gives all three squared sensitivities 2/5. Weighting the three targets by (2/5,2/5,1/5) gives setting values (2/5,2/5,2/5,0). These feasible primal and dual certificates agree. The risk is 5/(2N) and is attained at the maximally mixed state.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Zhen-Peng Xu, Qi Ye, Jie Wang, Gereon Koßmann, Andreas Winter, René Schwonnek. \emph{Optimal strategies for shadow tomography with limited resources}. \url{https://arxiv.org/abs/2608.08429}
+\item Xiaotian Nie, Tao Zhang, Yadong Wu, Linghui Chen. \emph{Exact Clifford Optimality for Two-Sided Locally Randomized Classical Shadows}. \url{https://arxiv.org/pdf/2610.04621}
+\item Zhen-Peng Xu, Qi Ye, Jie Wang, Gereon Koßmann, Andreas Winter, René Schwonnek. \emph{Optimal strategies for shadow tomography with limited resources}. \url{https://arxiv.org/pdf/2608.08429}
+\item Senrui Chen, Weiyuan Gong, Sisi Zhou. \emph{Instance-optimal high-precision shadow tomography with few-copy measurements: A metrological approach}. \url{https://arxiv.org/pdf/2602.04952}
+\end{enumerate}\endgroup
+\end{document}

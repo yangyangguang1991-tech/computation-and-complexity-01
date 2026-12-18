@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={A Gaussian dual certificate for exact exchange}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A Gaussian dual certificate for exact exchange}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\newcommand{\He}{\operatorname{He}}
+\newcommand{\dd}{\,\mathrm d}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}A Gaussian dual certificate for exact exchange}\\[.6em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\section{An explicit upper bound}
+Let $\mu$ be standard Gaussian measure, with density $\varphi$ and distribution function $\Phi$. Write $P_n=\He_n/\sqrt{n!}$ for the orthonormal probabilists' Hermite polynomials. For real $f\in L^2(\mu)$ put $f_n=\langle P_n,f\rangle$. Define $r_*$ as the supremum of those $r$ admitting such an $f$ supported on $[r,\infty)$ with $f_0=1$ and $|f_n|<1$ for every $n\ge1$.
+
+\begin{theorem}
+One has $r_*<259/200=1.295$.
+\end{theorem}
+\begin{proof}
+Take the sixty pairs $(m_i,a_i)$ on page two. Define
+\[
+ s_i=m_i/1000,\qquad c_i=a_i/10^8,\qquad
+ g(x)=\sum_i c_i(s_i-x)_+^2 .
+\]
+This real function is in $L^2(\mu)$ and vanishes above $259/200$. The certificate below proves
+\begin{equation}\label{eq:gap}
+ g_0>1,\qquad \sum_{n\ge1}|g_n|<0.999326.
+\end{equation}
+Any admissible $f$ with $r\ge259/200$ would satisfy
+$0=\langle f,g\rangle\ge g_0-\sum_{n\ge1}|g_n|>0$. To obtain strictness, translate $g$ to $g(\cdot+t)$ for small $t>0$. Both the function and its second weak derivative converge in $L^2(\mu)$ to their originals by dominated convergence. For the difference $h$ the estimate
+\[
+ \sum_{n\ge0}|h_n|\le\sqrt{2}\|h\|_2+\|h''\|_2
+\]
+follows from the derivative bound below. Thus the positive gap persists, and the same argument excludes every $r\ge259/200-t$.
+\end{proof}
+
+\paragraph{Tail bound.}
+Integration by parts twice gives $\sqrt{n(n-1)}g_n=\langle P_{n-2},g''\rangle$ for $n\ge2$. Here $g''=2\sum_i c_i\mathbf1_{\{x<s_i\}}$, with no point masses since $g'$ is continuous. Hence
+\[
+ V=\|g''\|_2^2=4\sum_{i,j}c_ic_j\Phi(\min(s_i,s_j)).
+\]
+Bessel's inequality and $\sum_{n>N}(n(n-1))^{-1}=1/N$ give, for $N\ge1$,
+\begin{equation}\label{eq:tail}
+ \sum_{n>N}|g_n|
+ \le\left(\frac{V-\sum_{n=2}^N n(n-1)|g_n|^2}{N}\right)^{1/2}.
+\end{equation}
+At $N=8000$, outward rounding gives the following bounds. The last column is an upper bound on the entire series excluding the constant coefficient.
+\[
+ \begin{array}{cccc}
+ g_0 & \sum_{n=1}^N |g_n| & \text{right side of \eqref{eq:tail}} & \sum_{n\ge1}|g_n|\\ \hline
+ >1.000000024 & <0.993069632 & <0.006255529 & <0.999325161
+ \end{array}
+\]
+
+\newpage
+\section{Rational data and verification}
+The sixty integer pairs are listed in three columns of twenty pairs each. A floating point linear program suggested the coefficients. The proof uses just these integers and rational interval arithmetic.
+\begin{center}\small
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rr}
+$m_i$&$a_i$&$m_i$&$a_i$&$m_i$&$a_i$\\\hline
+1295&1216789994 & -102&3543037 & -2425&-38969678 \\
+1291&-608526288 & -191&1358237 & -2559&-33245984 \\
+1281&-185382484 & -281&2224516 & -2695&-31602986 \\
+1267&-95626454 & -374&3586137 & -2833&-37896947 \\
+1249&-129267451 & -470&366399 & -2973&-39044863 \\
+1226&-34337430 & -667&-3459319 & -3114&-12938149 \\
+1201&-48204963 & -769&2838150 & -3404&184517259 \\
+1172&-18159694 & -874&-5020077 & -3552&417721940 \\
+1139&-40388198 & -980&6250948 & -3702&1341074211 \\
+1023&-40523424 & -1089&-28158279 & -3854&-2843187742 \\
+880&-12360749 & -1200&39246948 & -4007&866097812 \\
+826&-9451830 & -1313&-37602281 & -4163&78820424 \\
+712&-5168348 & -1428&33668306 & -4480&209202975 \\
+650&-3201714 & -1545&-9305742 & -4804&-37220727 \\
+520&-3402428 & -1665&2277756 & -4970&-1448593989 \\
+451&-1953080 & -1786&-4115562 & -5137&-1524737716 \\
+379&-2263 & -1910&-203074 & -5306&-1769788149 \\
+228&4565 & -2036&-13528427 & -5476&-6548607425 \\
+68&2601723 & -2163&-20122844 & -5824&-19947116032 \\
+-16&4010625 & -2293&-20765139 & -6000&25662164428 \\
+\end{tabular}
+\end{center}
+
+\paragraph{Coefficient formulas.}
+Write $M_0(s)=\Phi(s)$, $M_1(s)=s\Phi(s)+\varphi(s)$ and $M_2(s)=sM_1(s)+\Phi(s)$. These are the integrals of $(s-x)^j$ over $x<s$ for $j=0,1,2$. Differentiating the Gaussian density and integrating by parts gives
+\[
+ \sqrt{n!}\,g_n=
+ \begin{cases}
+ (-1)^n \dfrac{2}{(2-n)!}\sum_i c_i M_{2-n}(s_i), &0\le n\le 2,\\[5pt]
+ -2\sum_i c_i\varphi(s_i)\He_{n-3}(s_i),&n\ge3 .
+ \end{cases}
+\]
+To compute the latter expression exactly up to the density enclosures, the integers
+$H_j=1000^j\He_j(m/1000)$ satisfy
+\[
+ H_0=1,\qquad H_1=m,\qquad H_{j+1}=mH_j-10^6 j H_{j-1}.
+\]
+
+\paragraph{Reproduction.}
+Run \texttt{python -I -B optics\_cross\_dual\_check.py} next to the script. The standard-library calculation gives the bounds in \texttt{optics\_cross\_dual\_check.json}. The Machin identity for $\pi$ and alternating arctangent sums bound $(2\pi)^{-1/2}$. The Taylor sums through indices $128$ and $129$ for $e^{-s^2/2}$ bound both the density and, after integration, the distribution function. The alternating tails decrease since $s^2/2\le18$. Integer square roots and directed rounding at scale $10^{24}$ enclose the factorial normalizations. In \eqref{eq:tail} the energy $V$ is rounded up and the subtracted terms down. No asymptotic estimate or sampling step enters the certificate.
+
+The numerical bound concerns the Gaussian variational problem. The transfer to the coherent-state exchange cost uses the separate argument of the main manuscript.
+\end{document}

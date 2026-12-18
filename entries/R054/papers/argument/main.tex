@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R054. Rows for vanishing average miss probability},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R054}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Covering and coding\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R054}{R054}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Rows for vanishing average miss probability\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For fixed \(0<\omega<3/4\), let \(w=\lfloor\omega n\rfloor.\) Under the uniform distribution on Pauli strings of weight at most \(w,\allowbreak\) the minimum number of product measurements for mean miss probability at most \(\delta\) is \(\Theta (3^{w}\allowbreak \log (1/\allowbreak \delta ))\) when \(\delta\) tends to zero and \(\delta \ge n^{-C}\) for a fixed \(C > 0\).
+\end{abstract}
+\noindent\textbf{Keywords.} covering and coding, from the top layer to the mean.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}The cost of near-complete coverage}
+\par\medskip\noindent\textbf{Theorem 9.}\enspace Consider an arbitrary \(K\) by \(n\) array on \(q \ge 2\) symbols. Let \(F_{j}\) be the mean fraction of the \(q^{j}\) words seen on a uniformly random j-subset of columns. For \(2 \le j \le n\) put \(H = n-j+2\). Then\par
+\par\smallskip{\centering\noindent \(1\allowbreak -\allowbreak F_{j} \ge [H\allowbreak \cdot\allowbreak 2^{-2qK/\allowbreak q^{j}}\allowbreak -\allowbreak 1]\allowbreak / [q^{2}(H\allowbreak -\allowbreak 1)].\)\par}\smallskip
+\par\medskip\noindent\textbf{Proof.}\enspace Fix \(j-2\) columns and an assignment to them. Retain the \(s\) rows that realize the assignment. Make the \(H\) remaining columns the vertices of a graph. Two columns are adjacent when all \(q^{2}\) ordered pairs occur in the retained rows. In each column choose its two smallest symbol classes and fix an order for them, breaking ties arbitrarily.\par
+Randomly permute the retained rows. The event that all members of the first class precede all members of the second has probability \(1/\allowbreak C(a+b,\allowbreak a)\) for class sizes a and \(b\). Since \(a+b \le 2s/\allowbreak q,\allowbreak\) this probability is at least \(2^{-2s/\allowbreak q},\allowbreak\) including when a class is empty.\par
+The events for adjacent columns are disjoint. Rows in the two opposite off-diagonal cells would have to precede one another. Thus a clique has size at most \(2^{2s/\allowbreak q}.\) Turán’s bound implies that the fraction of nonedges is at least \((H\allowbreak \cdot\allowbreak 2^{-2s/\allowbreak q}-1)/\allowbreak (H-1).\) Each nonedge misses at least one pair. Average over prefixes and their assignments. Since the mean of \(s\) is \(K/\allowbreak q^{j-2},\allowbreak\) convexity of the exponential gives the stated inequality. Every j-set has the same number of choices of its last pair, so this average is exactly the one defining \(F_{j}\).\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}The order of growth for bounded weights}
+Consider ternary arrays of product measurement bases. Choose a Pauli string uniformly among all strings of weight at most \(w=\lfloor\omega n\rfloor,\allowbreak\) for fixed \(0<\omega<3/4\). A row covers a string if it agrees at every nonidentity coordinate.\par
+Suppose \(\delta _{n}\) tends to zero and \(\delta _{n} \ge n^{-C}\) for a fixed \(C > 0\). The minimum number of rows needed for mean miss probability at most \(\delta _{n}\) satisfies\par
+\par\smallskip{\centering\noindent \(K_{\min } = \Theta (3^{w}\allowbreak \log (1/\allowbreak \delta _{n})).\)\par}\smallskip
+\par\medskip\noindent\textbf{Proof.}\enspace The mass of layer \(j\) is proportional to \(C(n,\allowbreak j)3^{j}.\) Each downward ratio is at most \(w/\allowbreak [3(n-w+1)],\allowbreak\) eventually bounded above by a constant strictly less than one. The top layer therefore has mass bounded away from zero. Substituting \(1-F_{w} = O(\delta _{n})\) into Theorem 9 gives a lower bound of order \(3^{w}\allowbreak \log (1/\allowbreak (\delta _{n}+1/\allowbreak n)).\) In the stated window the two logarithms are comparable, with constants allowed to depend on \(C\).\par
+For the upper bound, choose rows independently and uniformly. The miss probability for any fixed word of weight \(j \le w\) is \((1-3^{-j})^{K} \le \exp (-K/\allowbreak 3^{w}).\) Averaging proves existence. One may also fix the entries successively, choosing each symbol to minimize the conditional expected miss probability. This procedure never increases the expectation. No assertion about the exact zero-error optimum is needed.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \url{https://arxiv.org/abs/2611.23827}
+\item Kaushik Sarkar, Charles J. Colbourn, Annalisa De Bonis, Ugo Vaccaro. \emph{Partial Covering Arrays: Algorithms and Asymptotics}. \url{https://arxiv.org/abs/1605.02131}
+\end{enumerate}\endgroup
+\end{document}

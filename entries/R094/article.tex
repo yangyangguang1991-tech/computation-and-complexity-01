@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R094. Minority labels on at most thirteen weight layers},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.15pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R094}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-1.8ex plus -.4ex minus -.2ex}{.7ex plus .14ex}%
+ {\normalfont\large\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+ {1.5ex plus .2ex minus .1ex}{-.9em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlist[enumerate]{itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Quantum queries \hfill Mathematical result\par}
+\vspace{4pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Minority labels on at most thirteen weight layers\par}
+\vspace{4pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+On 2N bits let the minority label occupy \(m+1\le 13\) weights with \(m<N\). The proposed exact N-query cases have weights \(N-m,\allowbreak N-m+2,\allowbreak ...,\allowbreak N+m.\) Each different fixed offset set can attain equality at most at 2m lengths.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} quantum queries, counting the minority weights.}\par
+\enlargethispage{0.65\baselineskip}
+\section{Hypotheses and scope}
+The sufficiency construction comes from the earlier proof included with this entry. The full set of exclusions through \(m=12\) has not received an independent replay here. Both labels may be interchanged consistently.
+\section{Mathematical argument}
+For 40 bits and \(m=12\) the weights are 8,10,...,32. Replacing 10 and 30 by 9 and 31 preserves symmetry but loses the progression. The finite-difference exclusions give necessary filters.\par Here \(m\) is one less than the number of minority weight layers and satisfies \(m\le12\), \(m<N\). A nonzero polynomial of degree at most \(2m\) bounds the number of candidate lengths for fixed offsets. The finite certificate is needed to exclude them.
+\paragraph{Counting the minority weights.} The progression from \(N-m\) to \(N+m\) in steps of two has \(m+1\) members and is invariant under \(w\) \(\mapsto\) \(2N-w\). For 2N \(=\) 40 and \(m = 12\) the endpoints are 8 and 32. Replacing 10 and 30 by 9 and 31 preserves reflection symmetry but breaks the common parity of the progression. Clearing denominators gives a polynomial in the number of backward steps already taken and the nonnegative number of additional steps remaining. Separately, in the \(m=4\) certificate of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R094/papers/0007/main.pdf}{the five-layer analysis}, direct expansion from the factors has 804, 776, 748 and 15 nonzero power-basis terms in the four indicated cases. The coefficient checks convert the binomial-basis certificate back to the power basis. The synthesis calculation propagates the polynomial Gram matrix.
+\section{Evidence and reproducibility}
+Count the layers in the arithmetic progression, then repeat the finite-difference tests after the symmetric swap. Identify which restrictions go beyond reflection symmetry.
+\par\noindent\small For proofs see \texttt{R094.pdf}. \texttt{EVIDENCE.md} lists sources and pages. \texttt{REPRODUCE.md} describes the checks.
+\par\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\normalsize\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item Zekun Ye, Yunqi Huang, Lvzhou Li, Shenggen Zheng. \emph{A tight lower bound on exact quantum query complexity for symmetric Boolean functions}. \href{https://arxiv.org/abs/2612.12924}{arXiv:2612.12924}.
+\item Guoliang Xu, Songyao Xue, Haoran Zhang, Mengfan Wu. \emph{Estimating Exact Quantum Query Complexity: Bounds and NP-Hardness}. \href{https://arxiv.org/abs/2612.09507}{arXiv:2612.09507}.
+\item Daowen Qiu and Shenggen Zheng. \emph{Characterizations of symmetrically partial Boolean functions with exact quantum query complexity}. \href{https://arxiv.org/abs/1603.06505}{arXiv:1603.06505}. The generalized Deutsch--Jozsa family provides an exact promise-problem benchmark.
+\end{enumerate}\endgroup
+
+\end{document}

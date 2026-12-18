@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R010. Simultaneous replacement of arbitrary Pauli rotations},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R010}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Measurements and circuits \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Simultaneous replacement of arbitrary Pauli rotations\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Three arbitrary-angle rotations always permit one Clifford probability law for all squared Pauli transfers. Four may fail on two or more qubits. Weights are nonnegative and sum to one.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} measurements and circuits, separation of paths.}\par
+\section{Hypotheses and scope}
+A single qubit always permits replacement. This is a fixed-angle statement. \(T\) counts, angle averages and endpoint minors are separate questions. Drury gives a general obstruction. Priority for a minimal construction is unassigned.
+\paragraph{Prior work and scope.} The general obstruction to a common distribution for minor probabilities predates this work. The question considered here concerns the number and angles of the rotations.
+\section{Mathematical argument}
+Independent axes separate paths. Rank one combines rotations. A nondegenerate plane reduces to a logical qubit, while a commuting plane has at most two active distinct axes per input. For IZ, XY, ZX, YI at equal angles the feasible values of \(\cos ^{2}(2\) \(\theta )\) form [0,1/3] together with 1/2 and 1.
+\paragraph{Separation of paths.} Label Pauli operators modulo phase by binary vectors. Branches differing on a nonempty set of linearly independent axes have distinct final labels, since the sum of the axes in their symmetric difference cannot vanish. Thus squaring the amplitudes adds probabilities without interference. Dependence of the axes removes this implication.
+\clearpage
+\section{Evidence and reproducibility}
+Classify the axes by their binary rank and the restriction of the symplectic form. Check that one distribution of replacements must work for all Pauli inputs simultaneously.
+\par\noindent The full proofs appear in \texttt{R010.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Xiaotian Nie, Tao Zhang, Yadong Wu, Linghui Chen. \emph{Exact Clifford Optimality for Two-Sided Locally Randomized Classical Shadows}. \href{https://arxiv.org/abs/2610.04621}{arXiv:2610.04621}\enspace \href{https://arxiv.org/pdf/2610.04621}{Alternate link}.
+\item S. W. Drury. \emph{A counterexample to a question of Merikoski and Virtanen on the compounds of unitary matrices}. \href{https://www.sciencedirect.com/science/article/pii/002437959290296M}{Full text}\enspace \href{https://doi.org/10.1016/0024-3795(92)90296-M}{doi:10.1016/0024-3795(92)90296-M}.
+\end{enumerate}\endgroup
+
+\end{document}

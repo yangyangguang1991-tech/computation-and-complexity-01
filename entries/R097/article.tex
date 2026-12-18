@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R097. Redundant distance congruences and a nonlinear obstruction},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R097}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Covering and coding \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Redundant distance congruences and a nonlinear obstruction\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For integral unordered even-distance counts with the specified total, the designated modulo-eight condition is automatic. For even binary codes of length eight, size thirteen and minimum distance at least four, only three of the five candidate profiles occur.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} covering and coding, the unordered-pair convention.}\par
+\section{Hypotheses and scope}
+A genuine code has the additional \(b_6\) obstruction. A redundancy for this congruence alone does not exhaust the proposed all-length lattice statement.
+\section{Mathematical argument}
+Let \(b_i\) count unordered pairs of distinct codewords at distance \(i\). With \(K_k\) the binary Krawtchouk polynomial, \(Y_k=M\binom nk+2\sum_i b_iK_k(i)\). For the specified integral even-distance profiles, \(Y_k\equiv M^2\binom nk\pmod8\). At \(n=8,M=13\), a realizable profile also has \(b_6\equiv0\pmod4\). Linear feasibility of a convex combination does not imply realization by a code.\par Direct pairwise XOR counts give (70,4,4), (73,0,5) and (72,0,6), each totaling 78. Their 1:2:1 barycenter (72,1,5) is integral but unavailable.
+\paragraph{The unordered-pair convention.} Each of the triples (70,4,4), (73,0,5) and (72,0,6) sums to \(78 = C(13,\allowbreak 2).\) Ordered distinct pairs would total 156. These values exclude the diagonal, which contributes thirteen further terms if the distance enumerator counts all ordered pairs.\par A congruence is only a necessary condition. Combining the three profiles in the stated order with weights \(1/4,1/2,1/4\) gives the integral point \((72,1,5)\), which has no code realization.
+\section{Evidence and reproducibility}
+Sum the distance counts in each row and compute the weighted average coordinatewise. Then test whether the integral average is realized by any admissible code.
+\par\noindent The full proofs appear in \texttt{R097.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Pin-Chieh Tseng, Wei-Hsuan Yu. \emph{Integer projections and capacity: new upper bounds for binary codes}. \href{https://arxiv.org/abs/2612.18146}{arXiv:2612.18146}.
+\end{enumerate}\endgroup
+
+\end{document}

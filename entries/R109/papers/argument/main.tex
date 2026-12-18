@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R109. Exactly five missing syndromes at fixed length},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R109}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Quantum error correction\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R109}{R109}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Exactly five missing syndromes at fixed length\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+Let \(m\ge 11\) and \(N=2^{m-1}\). For \(N\) physical qubits and detection through weight six, the claimed maximum number of nonzero m-subspace targets hit by one or two errors is \(N-5\).
+\end{abstract}
+\noindent\textbf{Keywords.} quantum error correction, a finite consistency check.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}How many syndromes can 1,024 qubits reach?}
+We allow changes at one or two positions and require detection of every nonzero error on one through six positions.\par
+Choose an 11-dimensional binary subspace of syndrome space. It has \(2^{11}-1=2047\) nonzero targets. With no length restriction the bound is \(2^{10}=1024\) hits. For 1024 physical qubits the exact maximum is 1019. Thus the deficit of five is measured relative to 1024, and 1028 nonzero targets remain unhit.\par\textbf{Excluding a 1020th hit.}\par
+
+
+
+
+Represent a weight-two error hitting a target by an edge between the two affected sites. In the path and cycle argument, the syndrome obtained by summing three consecutive edges must be a missing target. For a deficit of at most four, two finite enumerations give the same allowable component patterns. The length bound, charging one extra vertex for each retained path component and none for a cycle, is at least \(1048>1024\).\par\par In particular \(17(1020)/16-145/4=1047.5\), so integrality forces at least \(1048\) sites. At deficit five the template uses \(1023\) vertices for \(1019\) edges. One additional site gives length \(1024\).
+For a deficit of five the explicit construction uses 84 cycles of length twelve, one triangle, four paths with two edges each and one additional site. These use \(84\cdot12+3+4\cdot3+1=1024\) sites. The construction attains 1019 hits.\par
+\paragraph{Length in the two alphabets.} A binary site admits one nonzero error. Overlap of representatives is restricted by detection through weight six and by the bound on the number of targets. For 1019 hits the binary minimum is \(2\cdot1019-1=2037\) positions. The check rank is free in both models.
+\begin{center}\small
+\begin{tabular}{@{}lrl@{}}\toprule
+Model & Sites & Interpretation\\\midrule
+Full Pauli & 1024 & Length of the explicit example\\
+Binary flips & 2037 & Minimum length\\\bottomrule
+\end{tabular}
+\end{center}
+For \(m\ge11\) put \(N=2^{m-1}\). On exactly \(N\) physical qubits the maximum number of nonzero targets hit by Pauli errors of weight at most two is \(N-5\).\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Minimum length at a prescribed deficit}
+Let \(L_w(m,d)\) be the shortest length giving at least \(N-d\) hits, with \(w=1\) for binary flips and \(w=2\) for Pauli errors. The two middle columns give the limits of \(L_w(m,d)/N\) as \(m\) grows with \(d\) fixed. The last column gives unpadded Pauli constructions at \(m=11\).
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+Deficit \(d\) & Pauli limit & Binary limit & Pauli sites at \(m=11\)\\\midrule
+0 & \(3/2\)&2&1536\\
+1 & \(4/3\)&2&1363\\
+2 & \(5/4\)&2&1282\\
+3 & \(7/6\)&2&1192\\
+4 & \(17/16\)&2&1140\\
+5 & \(1\)&2&1023\\\bottomrule
+\end{tabular}
+\end{center}
+For \(0\le d\le5\), \(L_1(m,d)=2(N-d)-1\). The first two Pauli lengths are exact minima, with \(L_2(m,0)=3N/2\). For \(d=1\), the minimum is \(4(N-1)/3-1\) if \(m\) is odd, and \((4(N-1)+2)/3\) if \(m\) is even. For \(2\le d\le5\) the asymptotic estimate has an additive \(O(1)\) remainder.\par
+\paragraph{Checking the 1024-site matrix.}
+The matrix has 375 independent commuting checks and encodes 649 logical qubits. The first 364 checks form seven groups. The final eleven give the target coordinates. Distinct syndromes for all labels of weight through three rule out a nonzero kernel element of weight at most six, since such a label could be split into two labels of weight at most three. The verifier examines \(97\,711\,111\) local labels and combines component data by exact weight to include errors crossing groups. The nonzero target syndromes hit through weight two are precisely the integers \(1029,\ldots,2047\), a total of \(1019\).\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Isaac Barouch Essayag, Aryeh Lev Zabokritskiy (Yohananov). \emph{The Exact Second Generalized Covering Radius of Binary Primitive Triple-Error-Correcting BCH Codes}. \url{https://arxiv.org/abs/2608.07215}
+\item Alexander A. Davydov, Stefano Marcugini, Fernanda Pambianco, Stephen Wu. \emph{Further results on binary linear covering codes and saturating sets in projective spaces}. \url{https://arxiv.org/abs/2609.16078}
+\end{enumerate}\endgroup
+\end{document}

@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R028. Whole-row erasures and commutation tables},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R028}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Distributed computation \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Whole-row erasures and commutation tables\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Surviving \(\lambda -1\) row losses requires each ordered axis pair at least \(\lambda\) times. For two internally commuting lists the minimum physical qubit count for a cross-commutation table A is its binary rank.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} distributed computation, factorization of the cross table.}\par
+\section{Hypotheses and scope}
+The square test is necessary. General capacity remains open. Repeated labels and zero-qubit identity are allowed. An all-ones table has rank one and constant communication cost zero. Deterministic communication upper bounds are separate.
+\section{Mathematical argument}
+Adding complements gives an antipodal code of distance at least 2 \(\lambda .\) At 4 \(\lambda +1\) rows the equality Gram matrix is 4 \(\lambda\) I \(+\) \(J,\allowbreak\) forcing 8 \(\lambda +1\) to be a square. For A the alternating block matrix has twice its rank. A binary factorization supplies pure \(X\) and \(Z\) lists.
+\paragraph{Factorization of the cross table.} Let \(U\) and \(V\) be the binary spans of the two commuting lists. The first is isotropic in the 2m-dimensional Pauli label space, hence has dimension at most \(m\). The cross pairing has rank at most dim \(U\). Conversely, factor the table as BC with inner dimension \(r\) equal to its rank. \(X\) labels from the rows of \(B\) and \(Z\) labels from the columns of \(C\) realize the two lists on \(r\) qubits.
+\clearpage
+\section{Evidence and reproducibility}
+Delete any permitted set of rows and retest every required axis pair. In the equality case, check both the Gram matrix and the arithmetic obstruction obtained from it.
+\par\noindent The full proofs appear in \texttt{R028.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item OpenAI. \emph{Ten advances in mathematics and theoretical computer science}. \href{https://openai.com/index/ten-advances-in-mathematics/}{Online text}.
+\item Mason R. Calbert, Ryan E. Dougherty. \emph{Upper Bounds for Covering Arrays of Higher Index}. \href{https://arxiv.org/abs/2211.01209}{arXiv:2211.01209}.
+\item Lane G. Gunderman, Andrew J. Jena, Luca Dellantonio. \emph{Minimal qubit representations of Hamiltonians via conserved charges}. \href{https://arxiv.org/abs/2308.01986}{arXiv:2308.01986}.
+\item OpenAI. \emph{Ten Advances in Mathematics and Theoretical Computer Science}. \href{https://cdn.openai.com/pdf/ten-proofs-oai.pdf}{Online text}.
+\item Google Research, Cogentic. \emph{Breaking the Square-Root Barrier for the Log-Rank Conjecture}. \href{https://github.com/google-research/google-research/blob/master/cogentic_research_papers/logrank_conjecture/paper.pdf}{Repository}.
+\end{enumerate}\endgroup
+
+\end{document}

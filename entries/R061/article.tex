@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R061. Affine projections and strength-three covering arrays},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R061}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Finite fields and tensors \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Affine projections and strength-three covering arrays\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For \(s,m\ge2\), in the stated extension-field projection class at least \(s(m-1)+1\) maps are required to preserve every affine basis somewhere. Equality in this class requires and suffices that \(q\ge s(m-1).\)
+\end{abstract}
+\noindent{\small\textbf{Keywords.} finite fields and tensors, a spanning obstruction.}\par
+\section{Hypotheses and scope}
+The comparison is with the specified table, without a current record claim. Checking every triple and every word in a generated design is stronger than comparing dimensions. The field-size necessity is restricted to the projection model.
+\section{Mathematical argument}
+At \(q=11\) the reported design has 14,763 columns and 7,941 rows. Deleting 121 columns matches the 14,642-column comparison with 9,311 rows, saving 1,370. Deleting columns preserves strength three.
+\paragraph{A spanning obstruction.} For a family of linear maps on a fixed space, a nonzero vector killed by every map can be extended to a basis. The resulting affine basis containing zero and that vector collapses under every map. Thus the joint kernel must be trivial. This necessary condition is weaker than preserving every affine basis in some single projection.\par The necessity argument concerns this affine projection class. Evaluation at infinity extracts the coefficient of degree \(m-1\), including when that coefficient vanishes.
+\section{Evidence and reproducibility}
+Use three-column checks on actual arrays, independently of row-count comparisons. Shokri table 1 is the comparison at 14,642 columns. The IRSI near-arc table has different parameters.
+\par\noindent The full proofs appear in \texttt{R061.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kianoosh Shokri, Lucia Moura, Brett Stevens. \emph{Covering Perfect Hash Families from a Generalization of Bush's Orthogonal Array Construction}. \href{https://arxiv.org/abs/2612.15106}{arXiv:2612.15106}.
+\item IRSI. \emph{Strength-3 covering arrays}. \href{https://irsi.ai/notes/ca-strength3-note/}{Online text}.
+\end{enumerate}\endgroup
+
+\end{document}

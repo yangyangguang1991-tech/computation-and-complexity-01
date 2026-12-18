@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R050. Odd message counts and erasure-dependent optima},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R050}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Covering and coding\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R050}{R050}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Odd message counts and erasure-dependent optima\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For \(M=2k+1\ge7\) equiprobable messages and blocklength a positive multiple of \(\binom{M}{k}\), no binary code minimizes the decoding error at every erasure probability. We establish the exact two-coordinate projection bound and construct a code that improves on the fair weak flip code at high erasure probabilities.
+\end{abstract}
+\noindent\textbf{Keywords.} Binary erasure channel, weak flip codes, extremal set theory, two-coordinate projections.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Optimal decoding on a binary erasure channel}
+Let \(M\) messages be equiprobable. A binary \(M\times n\) array \(T\) assigns a row to each message. The channel independently erases each coordinate with probability \(\varepsilon\). The receiver knows the set \(S\) of retained coordinates. Let \(D_T(S)\) denote the number of distinct projections of the rows onto \(S\). Under optimal decoding, one message in each class of identical projections can be recovered. Thus\par
+\[P_{\rm e}(T,\varepsilon)=1-\frac{1}{M}\sum_{S\subseteq[n]}(1-\varepsilon)^{|S|}\varepsilon^{n-|S|}D_T(S).\]
+\textbf{Main theorem.} Let \(M=2k+1\), \(k\ge3\), and \(n=m\binom{M}{k}\), where \(m\) is a positive integer. A fair weak flip code is strictly suboptimal for \(\varepsilon<1\) sufficiently close to \(1\). Moreover, no fixed code minimizes \(P_{\rm e}\) for every \(0<\varepsilon<1\). The first assertion contradicts Conjecture~30 of Chen, Lin and Moser [1] on this family of blocklengths. The second assertion requires a separate argument at low erasure probabilities.\par
+A single comparison conditional on \(|S|=2\) need not settle an unconditional optimization problem. Here it gives the leading difference near \(\varepsilon=1\) because the two arrays have identical performance for \(|S|\le1\).\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Relation to the five- and six-message problems}
+A column is balanced if the numbers of zeros and ones differ by at most one. Columns are identified up to complementation. A fair weak flip array uses all balanced types equally often. When \(M\) is odd, a balanced type corresponds to the set of rows on its smaller side, a \(k\)-subset of \([M]\). This fixes the orientation unambiguously.\par
+Theorem~29 of [1] and Theorem~55 of the 2014 report [3] concern five or six messages at lengths divisible by ten. The journal article [2] distinguishes these lengths in Conjecture~54 from the remaining lengths in Conjecture~55. Conjecture~30 of [1] concerns the extension to arbitrary message counts.\par
+The bound after (223) on p.~43 of [3] subtracts a sum of ten positive numbers of fixed product. Equal terms minimize that sum and therefore maximize the lower bound. Replacing two of ten copies of \(2\) by \(1\) and \(4\) leaves the product fixed but reduces the lower bound by one. Optimizing this expression alone cannot give the claimed minimization.\par
+The \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R049}{companion article on six-message codes} gives the length-17 counterexample to the journal conjecture. Its proposed all-length classification is independent of the odd-message proof here.\par
+The following description of the proposed small-message arrays fixes the comparison convention. The proof of the main theorem begins with the two-coordinate problem and uses none of those proposed optimality statements.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Comparison designs for small message sets}
+Write \(n=10\tau+r\), where \(n\ge3\) and \(0\le r<10\). The proposed classification predicts a single optimum for all erasure probabilities when \(M=5\) or when \(M=6\) and \(r\ne7\). At \(r=0\) it predicts that, for \(0<\varepsilon<1\), the fair balanced array is unique up to row and column permutations and independent column complements.\par
+For \(M=6\) and \(r=7\), let class \(B\) contain the all-balanced arrays and let class \(A\) contain the arrays with no constant column and at least one unbalanced column. The proposed rule favors a class-\(A\) design for \(\tau=0\). For \(\tau\ge1\) it predicts one switch in the open interval, from class \(A\) at low erasure probability to class \(B\) at high erasure probability.\par
+Both distinct-row designs are optimal at \(\varepsilon=0\) and \(\varepsilon=1\).
+For the five-message example, complement columns to make the first row zero. Read each column from top to bottom as a binary integer with its most significant bit first.
+The stronger assertion of optimality within a class at each fixed value of \(|S|\) would imply the corresponding comparison after averaging over \(|S|\). We use only the exact two-coordinate argument below.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Five-message column multiplicities}
+Index the following column labels from 0 through 9 in the order shown. Start with \(\tau\) copies of each column and make the adjustments in the table.\par
+A minus sign deletes one occurrence of the immediately following index. Every other digit denotes the addition of one column of that index.\par
+\par\smallskip{\centering\noindent \(3,\allowbreak 5,\allowbreak 6,\allowbreak 7,\allowbreak 9,\allowbreak 10,\allowbreak 11,\allowbreak 12,\allowbreak 13,\allowbreak 14.\)\par}\smallskip
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+\(r\) & Additional indices & \(r\) & Additional indices\\
+\(0\) & none & \(5\) & \(01245\)\\
+\(1\) & \(0\) & \(6\) & \(012457\)\\
+\(2\) & \(012-3\) & \(7\) & \(0124589\)\\
+\(3\) & \(014\) & \(8\) & \(00124589\)\\
+\(4\) & \(0149\) & \(9\) & \(012345678\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+For \(n=12\) start with the ten distinct columns. Add columns 3, 5 and 6 and remove column 7. Since \(n\ge 3\) the case requiring a deletion never occurs with \(\tau =0.\) For \(r=8\) add index 0 twice.\par
+The table follows the convention in (139) of [2]. Its role here is to illustrate the distinction between column labels and their indices. No uniqueness claim for nonzero residues is needed.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}The two-coordinate extremum}
+Allow repeated rows for this auxiliary problem. For \(n\ge2\), put \(E(T)=\sum_{i<j}(4-D_T(\{i,j\}))\). A uniformly chosen pair of coordinates permits an average of \(4-E(T)/\binom n2\) correctly decoded messages. We call \(E\) the total deficit.\par
+\textbf{Two-coordinate theorem.} Suppose \(M=4\) or \(M\ge6\). Put \(k=\lfloor M/2\rfloor\), \(L=\binom{M-1}{k-1}\), and write \(n=La+b\), \(0\le b<L\). Then
+\[\min_T E(T)=2\left[(L-b)\binom a2+b\binom{a+1}2\right].\]
+\textit{Construction.} Use the \(L\) subsets of size \(k\) containing a fixed element as the supports of the columns. Repeat \(b\) of these types \(a+1\) times and the rest \(a\) times. We call this family a star.\par
+Distinct supports intersect, neither contains the other, and their union misses at least one element. All four binary patterns therefore occur. Each pair of equal types misses two patterns, giving the displayed value. When all rows must be distinct, this argument establishes attainability whenever the indicated array separates the rows.\par
+For \(M=1,2\), the respective minima are \(3\binom n2\) and \(2\binom n2\). For \(M=3\), distribute the columns as evenly as possible among the three singleton types. Each pair contributes one, plus one if the types coincide. Convexity minimizes the number of equal-type pairs. The exceptional case \(M=5\) is treated separately below.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}Random cyclic orders and conflicts}
+We may replace a constant column with a nonconstant one, since refining a projection cannot decrease its number of distinct patterns. For each column choose its smaller side, breaking ties in favor of the side containing row one. Arrange the rows uniformly on a labelled circle. If a chosen side of size \(s\) forms an interval, activate the column with probability \(\binom Ms/\binom Mk\), independently given the arrangement. Record the start of its interval. There are \(M\) possible intervals of length \(s\), so the marginal activation probability is \(p=M/\binom Mk\).\par
+Two active columns conflict if their starts coincide or differ by \(\pm k\) modulo \(M\). Coincidence implies nesting, and separation by \(k\) implies disjointness. Identical types have deficit two and conflict probability at most \(p\). For strictly nested sides of sizes \(s<t\), condition on the smaller side occupying a given interval. The larger one has the same start with probability at most \(1/\binom{M-s}{t-s}\le1/2\).\par
+For disjoint sides, fix the interval of the first side of size \(s\). The second side of size \(t\) is uniform on the remaining positions. If \(M\) is odd, at most two starts qualify. The bound \(2/\binom{M-s}{t}\le1/2\) follows from \(M-s\ge k+1\ge4\) and \(1\le t\le k\). For even \(M\) only one start qualifies, and the denominator is at least two since complementary halves represent the same type. Each such distinct pair has deficit at least one. Extra independent thinning cannot increase the probability, so the expected number of conflicts is at most \(pE/2\).\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}A sharp integer lower bound}
+Join positions on the circle at distance \(k\). This graph is a matching for \(M=2k\) and a cycle of odd length for \(M=2k+1\), since \(\gcd(k,2k+1)=1\). Its independence number is \(k\). Equal starts also conflict. Thus at most \(k\) active columns can be pairwise free of conflicts.\par
+Let \(f\) linearly interpolate the values \(f(j)=\binom j2\) at nonnegative integers. If \(U\) columns are active, the graph of nonconflicting pairs has no clique of size \(k+1\). Turán’s theorem gives at least \(k f(U/k)\) missing edges. Since \(f\) is convex and \(\mathbb E U=pn\),
+\[\frac{p E}{2}\ \ge\ \mathbb E[kf(U/k)]\ \ge\ kf(pn/k),\qquad \frac{k}{p}=L.\]
+This gives the asserted bound. For completeness, among extremal graphs without a \((k+1)\)-clique choose one maximizing the sum of squared degrees. Nonadjacent vertices have equal degrees, since copying the larger neighborhood onto the vertex of smaller degree would add edges. If their neighborhoods differ, the mean sum of squared degrees after copying in either direction strictly increases. Indeed, each vertex in the symmetric difference contributes an average increment of one. Thus equality or nonadjacency partitions the vertices into independent classes. All edges between classes occur, and balancing up to \(k\) classes maximizes the edge count.\par
+\paragraph{Five messages.} A singleton type contributes a deficit of at least one with every other nonconstant column. Replacing it by a uniformly random two-set gives expected deficit one against a singleton and \((2+3)/10=1/2\) against another two-set. Thus some replacement does not increase \(E\). Iterate until all types are two-sets. Let \(x\) be their multiplicity vector and \(A\) the disjointness matrix. Then \(2E=x^{\mathsf T}(2I+A)x-2n\). If \(B\) is the point-versus-pair incidence matrix and \(J\) denotes an all-ones matrix of the indicated size, then \(2I+A=3I+J-B^{\mathsf T}B\) and \(BB^{\mathsf T}=3I+J\). Hence \(2I+A\) is positive semidefinite on the orthogonal complement of the constants and has row sum five. The constant component gives \(E\ge\lceil n^2/4\rceil-n\). For \(n\not\equiv2\pmod 4\), nearly equal multiplicities on a four-edge star attain this integer bound by direct substitution. For \(n\equiv2\pmod4\) and \(n\ge6\), take the six edges on four points and add \((n-6)/4\) copies of a fixed four-edge star. The two incidence vectors are mapped by \(2I+A\) to the constant vectors with entries three and two, respectively. This gives equality. For \(n=2\) use two distinct intersecting edges, giving zero.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Counterexamples to Conjecture 30 of Chen, Lin and Moser}
+Let \(M=2k+1\), \(k\ge3\), and \(N=\binom Mk\). At length \(N\) the fair array \(F\) uses every \(k\)-set once. Each has \(k+1\) disjoint partners. Each disjoint pair misses precisely one pattern. Thus \(E(F)=(k+1)N/2\).\par
+For the star array \(T\), take two copies of each of the \(L=kN/(2k+1)\) types and one additional copy of \(N-2L=N/(2k+1)\) distinct types. Counting identical pairs gives
+\[E(T)=2(L+2(N-2L))=\frac{2(k+2)N}{2k+1}<\frac{(k+1)N}{2}.\]
+Both arrays separate all rows. For a star the center occurs in every support, and any two other points can be distinguished by a support containing just one of them. With \(u=1-\varepsilon\), the difference \(P_{\rm e}(F,\varepsilon)-P_{\rm e}(T,\varepsilon)\) equals \(u^2(E(F)-E(T))/M+O(u^3)\). The zero- and one-coordinate contributions cancel. Repeating every column \(m\) times changes each deficit to \(m^2 E+2N\binom m2\), preserving the strict inequality for every positive integer \(m\).\par
+\paragraph{Seven messages.} Use each seven-bit mask of weight three twice if its least significant bit is one and omit it otherwise. Append \(7,13,25,49,35\). The resulting length is \(35\). The fair and star deficits are \(70\) and \(50\), respectively. At \(\varepsilon=29/30\), the error probability of the fair array exceeds that of the star by approximately \(0.000102845\). The file \texttt{seven-check.json} gives the exact rational difference.\par
+For an independent computation, let \(c_T(B)\) count the coordinates that vary across a nonempty set \(B\) of rows. All rows in \(B\) have the same projection with probability \(\varepsilon^{c_T(B)}\). Applying inclusion--exclusion within each projection class gives \(1-P_{\rm e}=M^{-1}\sum_{\varnothing\ne B\subseteq[M]}(-1)^{|B|+1}\varepsilon^{c_T(B)}\).\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}Necessary conditions at the two endpoints}
+Suppose a single array were optimal for every erasure probability at length \(n=mN\). If its minimum distance is \(d\), then \(P_{\rm e}\ge \varepsilon^d/M\) by considering a closest pair, and \(P_{\rm e}\le\binom M2\varepsilon^d\) by a union bound. The fair array has equal pair distances and maximizes the sum of those distances, since a column with \(j\) ones contributes \(j(M-j)\le k(k+1)\). As \(\varepsilon\downarrow0\), a universal optimum must attain at least the fair minimum distance. It must therefore have all columns balanced and all distances equal.\par
+Orient each column by its smaller side and let \(r_i\) count occurrences of point \(i\). The sum of distances from row \(i\) is \(nk+r_i\), so the \(r_i\) are equal. At the other endpoint, comparison with the optimal two-coordinate construction forces the array to minimize \(E\), as all its columns are nonconstant and \(n\ge2L\) ensures that the star construction separates the rows.\par
+For \(k\ge4\) the conditional conflict bound for disjoint \(k\)-sets is \(2/(k+1)<1/2\). Such a pair would force strict inequality in the expectation bound. Hence the distinct supports form an intersecting family \(\mathcal F\). With one copy of each support, all active columns are conflict-free, so \(p|\mathcal F|\le k\) and \(|\mathcal F|\le L\). If fewer than \(L\) types occur, pad their multiplicity list with zeros. Moving one copy from a repeated type to an empty slot strictly decreases the sum of the binomial pair counts. Thus the deficit would exceed its minimum, and \(|\mathcal F|=L\).\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}Excluding regularity without a uniqueness theorem}
+Let \(A\) now be the adjacency matrix of disjointness on the \(k\)-subsets of \([2k+1]\). Let \(U_i\) be spanned by the functions \(h_I(S)=\mathbf1_{\{I\subseteq S\}}\), \(|I|=i\). The spaces are nested, since summing over all one-point extensions multiplies \(h_I\) by \(k-i\) for \(i<k\). They range from constants to the full space. We have \(Ah_I(S)=(k+1-i)\mathbf1_{\{I\cap S=\varnothing\}}\). Inclusion--exclusion gives \(Ah_I\equiv(-1)^i(k+1-i)h_I\pmod{U_{i-1}}\) for \(i\ge1\).\par
+Symmetry makes each \(U_i\cap U_{i-1}^{\perp}\) invariant. Consequently the least eigenvalue is \(-k\) and its eigenspace lies in \(U_1\). Write \(v=\mathbf1_{\mathcal F}\) and \(\alpha=L/N=k/(2k+1)\). Since \(v^{\mathsf T}Av=0\) and the degree is \(k+1\), the Rayleigh quotient of \(v-\alpha\mathbf1\) is \(-(k+1)\alpha/(1-\alpha)=-k\).\par
+Therefore \(v\) is a constant plus a linear combination of the individual point indicators.\par
+Choose a support according to its column multiplicity. Equal \(r_i\) give the same one-point marginals \(k/(2k+1)\) as the uniform distribution on all \(k\)-sets. The expected value of \(v\) would have to agree under the two distributions. It is one under the first and \(\alpha<1\) under the second. This contradicts regularity.\par
+\paragraph{The case \(k=3\).} Each point occurs \(15m\) times. Equal distances \(20m\) imply that each pair occurs \(5m\) times. For a triple \(S\) of multiplicity \(b_S\), inclusion--exclusion gives \(35m-3(15m)+3(5m)-b_S=5m-b_S\) disjoint columns. Thus \(E=\sum_S[b_S(b_S-1)+b_S(5m-b_S)/2]\). With \(\sum_S b_S=35m\) fixed, this strictly convex sum is minimized by \(b_S=m\) for all \(S\). Even that fair value is strictly larger than the deficit of the replicated star. This proves the second assertion of the main theorem.\hfill\(\square\)\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}Dependence on the erasure rate}
+Conditioning on the number of retained coordinates separates the error into layers with binomial weights. A two-coordinate optimum alone need not optimize the weighted sum. The two limiting comparisons here prove the absence of a common optimum without classifying the optima at every intermediate probability.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item P.-N. Chen, H.-Y. Lin and S. M. Moser. \emph{Weak Flip Codes and Applications to Optimal Code Design on the Binary Erasure Channel}. \href{https://moser-isi.ethz.ch/docs/papers/chen-lin-smos-2012-12.pdf\#page=7}{Allerton Conference, Conjecture 30, p.~7}.
+\item H.-Y. Lin, S. M. Moser and P.-N. Chen. \emph{Weak Flip Codes and their Optimality on the Binary Erasure Channel}. \href{https://moser-isi.ethz.ch/docs/papers/lin-smos-chen-2018-4.pdf\#page=18}{Journal version, Conjectures 54 and 55}.
+\item P.-N. Chen, H.-Y. Lin and S. M. Moser. \href{https://moser-isi.ethz.ch/docs/papers/chen-lin-smos-2014-6.pdf\#page=29}{Final report, Theorem 55, p.~29}. See also the discussion of (223) on p.~43.
+\end{enumerate}\endgroup
+\end{document}

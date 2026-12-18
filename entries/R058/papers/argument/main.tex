@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R058. A proposed sub-bit approximation for E27},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R058}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Nonlocal stabilizer entropy\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R058}{R058}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}A proposed sub-bit approximation for E27\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For arbitrary bipartite qubit registers and Schmidt spectra the claimed entropy loss of sorted computational pairing is at most \(\log _{2}(500/\allowbreak 251),\allowbreak\) approximately 0.994241 bits.
+\end{abstract}
+\noindent\textbf{Keywords.} nonlocal stabilizer entropy, from coefficient inequalities to entropy.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}The full-dimensional error of E27 is less than one bit}
+Let \(\psi\) be an arbitrary bipartite pure state on qubit registers. Let \(F(\psi )\) be the sum of the fourth powers of the expectation values of all phase-free Pauli strings divided by the total dimension. The entropy of the second-order stabilizer Rényi is \(-\log _{2}F.\) Let \(F_{*}\) be the maximum purity after local unitary operation, and \(F_{\mathrm{CB}}\) be the purity arranged in the same binary computational basis labels in descending order of Schmidt amplitude.\par
+For all spectra, ranks, register sizes, and unitary complex localities,\par
+\par\smallskip{\centering\noindent \(F_{\mathrm{CB}} \le F_{*} \le (500/\allowbreak 251)F_{\mathrm{CB}},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(0 \le M_{2}(\psi _{\mathrm{CB}})-M_{\mathrm{NL}}(\psi ) \le \log _{2}(500/\allowbreak 251) < 0.995.\)\par}\smallskip
+The public problem E27 requires reducing this gap to zero. The page also lists a intermediate goal: achieving \(\log _{2}(7/\allowbreak 3)\) derived from the comparison of Donahue with twenty rank boundaries, as well as an approximate value of 1.2011 obtained through precise calculations.\par
+These twenty bounds alone are not sufficient to derive the theorem of this section. For example, when all eight ranks take 43, their minimum value is \(43^{4},\allowbreak\) while the counting base in the following calculation is 1,487,389; the ratio between them is greater than 500/251. The new proof utilizes additional constraints on quantum states when the middle six ranks are close.\par
+
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Transform the objective into a comparison of any eight projections}
+Append as many zero-state qubits to the smaller register as the difference in the qubit counts, making both dimensions equal to \(D\). The local operations before addition can be performed on the enlarged system, and the computational basis value remains unchanged; therefore, only an upper bound needs to be proven in the enlarged space.\par
+Let \(W=D^{-2}\sum_P P^{\otimes 4}\). Choose eight orthogonal projections \(E_0,\ldots,E_7\) on a \(D\)-dimensional space. Their ranges need not be mutually orthogonal, and the projections need not commute. Denote their ranks by \(r_0,\ldots,r_7\), and set\par
+\[Q=D^2\operatorname{Tr}\bigl[W(E_0\otimes\cdots\otimes E_3)W(E_4\otimes\cdots\otimes E_7)\bigr].\]
+Sierant Lemma 1 and the relation (30) to (33) indicate that \(F_{*}\) can be maximized in the pair of unitary bases that are complex conjugates of each other. The unitary conjugate of the amplitude diagonal matrix is expressed as a sum of truncated projections of the first \(r\) dimensions, with weights being the non-negative differences between adjacent amplitudes, and zeros are appended after the last term. Substituting into the polynomial yields the non-negative weighted sum of \(Q\). For the computational basis case, the same weights are used.\par
+In the binary vector space, XOR is represented by a plus sign. Let \(N(r)\) be the number of tuples \((x,\allowbreak u,\allowbreak v,\allowbreak w)\) that are less than the corresponding rank for each of the following eight values,\par
+\par\smallskip{\centering\noindent \((x,\allowbreak x+u,\allowbreak x+v,\allowbreak x+u+v,\allowbreak w,\allowbreak w+u,\allowbreak w+v,\allowbreak w+u+v).\)\par}\smallskip
+Using the original forms (A6) and (A7), the \(Q\) of the truncated projection of the basis is exactly equal to \(N\). The following proof establishes the individual bounds \(251Q\le 500N.\) When the rank is zero, both sides are zero; thus, only the positive rank needs to be considered.\par
+Sierant, Spectral geometry of nonlocal stabilizer entropy\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Choosing four independent positions}
+Label the eight positions by points of \(\mathbb F_2^3\). The vertex values of an affine cube are linear forms in the offset and the three directions. Four distinct forms are independent exactly when the bitwise sum of their four labels is nonzero. For any such choice, \(Q\) is at most the product of the four corresponding ranks.\par
+This follows from Sierant's bounds (A3) and (A5). Put \(i\) and \(i+4\) in column \(i\), for \(0\le i<4\). If four independent positions occupy three columns, one column contributes two positions and the others one each. Apply (A3) and relax the two minima to the selected ranks. If they occupy all four columns, the two rows contribute three positions and one position, in some order. Apply (A5). Occupying only two columns would force the four labels to sum to zero.\par
+Select independent positions greedily in nondecreasing order of rank. The first three distinct positions are independent. The fourth has minimum rank outside the plane they span. Write the selected ranks as \(a\le b\le c\le d\), so \(Q\le abcd\). Relabel the cube by an affine bijection sending these four positions to \(0,1,2,4\), in that order. Relabeling preserves the count \(N\). We use it only in the counting argument and require no invariance of \(Q\).\par
+The ranks in the new order are \((a,b,c,e,d,f,g,h)\), where \(e\ge c\) and \(f,g,h\ge d\).\par
+Treat widely separated and nearby ranks separately. Let \(H\) be the largest power of two at most \(d\). In the central case all six middle ranks lie in [292H/256,448H/256]. The smallest and largest ranks need not lie in this interval.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Discrete concavity of a single rank}
+\par\medskip\noindent\textbf{Lemma.}\enspace Fix the remaining seven ranks; \(N\) is non-decreasing and discrete concave with respect to \(r_{i},\allowbreak\) while \(N/\allowbreak r_{i}\) is non-increasing with respect to \(r_{i}\). The first point follows directly from the definition. To prove the second point, set the corresponding positions as free variables \(x,\allowbreak\) and also take three additional independent free variables. It can be shown that under the other seven conditions, fixing the number of completions of \(x\) with respect to \(x\) being non-increasing also suffices.\par
+Take \(x' <x,\allowbreak\) let \(v=x+x' ,\allowbreak\) and the highest differing bit in \(x'\) be zero. The other three free variables are divided into binary cosets along the direction \(v,\allowbreak\) and the representative element with a zero bit is chosen. After fixing the three cosets, each output lies in one such binary coset, distinguished by the highest differing bit between the two values. The truncation condition is either always true, always false, or requires that the bit be zero.\par
+At \(x' ,\allowbreak\) when the constant false value does not occur, the required three-choice set satisfies the homogeneous bilinear system. At \(x,\allowbreak\) the coefficient matrix remains unchanged, while the right-hand side may change, hence the number of solutions is at most the same. Summing over the conjugacy classes yields a completion number that is non-increasing with respect to \(x\). This completion number is the forward difference of \(N\) with respect to the rank, so \(N\) is discrete and concave; moreover, since it is zero when the rank is zero, \(N/\allowbreak r_{i}\) is non-increasing.\par
+Multiply each of the eight ranks by two simultaneously: \(N\) by sixteen. Each of the four free variables gains one independent lower bit. Adding sufficient leading zeros does not change the count, as setting the highest bit of all four independent vertices to zero forces the highest bits of the other vertices to also be zero. Therefore, \(N\) can be extended to a binary rational number with quartic homogeneity; after removing the common denominator, integer counting is used.\par
+When a rank is changed individually, \(N\) is at least a spline interpolation between any two endpoint values; simply remove the denominators of both the endpoints and the midpoint, and apply discrete concavity. By changing the ranks one by one, a multilinear interpolation lower bound for any-dimensional rectangular array is obtained.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Cancel two ranks and handle the spaced scales}
+\par\smallskip{\centering\noindent \(G(c,\allowbreak d)=N(c,\allowbreak c,\allowbreak c,\allowbreak c,\allowbreak d,\allowbreak d,\allowbreak d,\allowbreak d)/\allowbreak (c^{3}d).\)\par}\smallskip
+By the lemma, moving \(a,\allowbreak b\) to \(c,\allowbreak\) and then reducing \(e,\allowbreak f,\allowbreak g,\allowbreak h\) to \(c,\allowbreak d,\allowbreak d,\allowbreak d,\allowbreak\) we obtain N/(abcd\()\ge G(c,\allowbreak d).\) Next, \(251Q\le 500N\) is required; thus, the proof of this set is complete as long as \(G\ge 251/\allowbreak 500\) is provided.\par
+Process \(c\le H/\allowbreak 4\) first. Let \(M(c)\) be the number of ordered quadruples composed of four labels that are less than \(c\) and have XOR zero. There always exists\par
+\par\smallskip{\centering\noindent \(M(c)\ge (7/\allowbreak 10)c^{3}.\)\par}\smallskip
+If \(c\) is a power of two, then \(M(c)=c^{3}.\) Otherwise, write \(c=K+s\). \(K\) is the largest power of two not exceeding \(c,\allowbreak\) and \(0<s<K\). By grouping the digits with zero, two, and four into the most significant nonzero digit, we obtain \(M(c)=K^{3}+6Ks^{2}+M(s).\)\par
+After induction, only \(3-21t+39t^{2}\ge 0\) and \(t=s/\allowbreak K\) need to be checked; the discriminant is negative.\par
+For each plane that satisfies the first four constraints, both difference vectors are less than \(H/\allowbreak 4.\) Thus, when \(w\) lies within any complete segment of length \(H/\allowbreak 4\) in \([0,\allowbreak d),\allowbreak\) the last four constraints are also satisfied. Due to \(d\ge H,\allowbreak\) the complete segment covers at least the region of 4/5 in that interval. Therefore\par
+\par\smallskip{\centering\noindent \(G(c,\allowbreak d)\ge (7/\allowbreak 10)(4/\allowbreak 5)=14/\allowbreak 25>251/\allowbreak 500.\)\par}\smallskip
+The remaining \(H/\allowbreak 4\le c\le d\) and \(H\le d<2H\) form a two-dimensional bounded region. Below, an integer recurrence is used to cover each block individually.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}Three types of counting at the outer side}
+Let \(A=292H/\allowbreak 256\) and \(R=448H/\allowbreak 256.\) First consider \(b\le A.\) Using the single-rank lemma, move \(a,\allowbreak b\) to \(t=\min (c,\allowbreak A)\) simultaneously, and reduce the non-base four-rank to \(c,\allowbreak d,\allowbreak d,\allowbreak d,\allowbreak\) thus obtaining\par
+\par\smallskip{\centering\noindent N/(abcd) \(\ge\allowbreak N(t,\allowbreak t,\allowbreak c,\allowbreak c,\allowbreak d,\allowbreak d,\allowbreak d,\allowbreak d)/\allowbreak (t^{2}cd).\)\par}\smallskip
+Now suppose at least two of the eight ranks are at least \(R\). Then at least two of the four nonbasis ranks \(e,\allowbreak f,\allowbreak g,\allowbreak h\) reach \(R\). If \(d\ge R\) then all of \(f,\allowbreak g,\allowbreak h\) reach \(R\). If \(d<R\) then all basis ranks are less than \(R\). Write \(s=\max (c,\allowbreak R)\) and \(u=\max (d,\allowbreak R).\) According to whether the two selected nonbasis positions include \(e,\allowbreak\) we obtain\par
+\par\smallskip{\centering\noindent N/(abcd) \(\ge\allowbreak N(c,\allowbreak c,\allowbreak c,\allowbreak s,\allowbreak d,\allowbreak d,\allowbreak d,\allowbreak u)/\allowbreak (c^{3}d),\allowbreak\) or\par}\smallskip
+\par\smallskip{\centering\noindent N/(abcd) \(\ge\allowbreak N(c,\allowbreak c,\allowbreak c,\allowbreak c,\allowbreak d,\allowbreak d,\allowbreak u,\allowbreak u)/\allowbreak (c^{3}d).\)\par}\smallskip
+First move \(a,b\) to \(c\), then reduce the nonbase ranks. The first plane has three entries \(c\) and one possibly exceptional entry \(s\) at position \(e\). Put the distinguished position of the second plane at the origin. For \(A\in\mathrm{GL}_2(\mathbb F_2)\) apply \((x,t)\mapsto(Ax+(1-t)(e-Ae),t)\). This fixes \(e\) on \(t=0\) and the origin on \(t=1\), and realizes every permutation of the remaining three positions on \(t=1\). It preserves the count even if \(s\ne c\).\par
+the calculation below presents the integer coverage, proving that the three aforementioned counts ensure N/(abcd\()\ge 251/\allowbreak 500\) under the corresponding conditions. Hence, the required conclusion follows from \(Q\le\)abcd. In the remaining cases, the second smallest rank is greater than A, and the second largest rank is less than \(R\).\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Integer coverage of the outer counting}
+Use \(H\) as the binary scale, and scale up or down \(c,\allowbreak d\) and the threshold by the same ratio. For the integer set \(i\le j,\allowbreak\) the coverage region \(i\le c\le i+1\) and \(j\le d\le j+1\) include the sorted parts. All counting numerators are calculated in the lower-left corner, and all positive denominators are calculated in the upper-corner, since \(N\) and the listed rank expressions are non-decreasing. The comparison is valid for whole cells.\par
+Starting scale: \(H=4;\allowbreak\) take \(1\le i\le j\le 7,\allowbreak j\ge 4;\allowbreak\) a total of twenty-two intervals. First, attempt a direct comparison with \(G\). If unsuccessful and it is \(H\ge 64,\allowbreak\) then check the first pattern above; if \(i+1>A,\allowbreak\) then check the other two patterns. The remaining uncompleted intervals are divided along each edge. After doubling the scale, use \((2i+p,\allowbreak 2j+q)\) as the new index; \(p,\allowbreak q\) is set to zero or one. Keep the subintervals that remain ordered, and these subintervals also cover the common boundaries.\par
+Use an ambient space of size \(K\), a power of two. Suppose \(r\le4\) ranks \(s_1,\ldots,s_r\) are strictly below \(K\), and the corresponding linear forms are independent. Each admissible output has \(K^{4-r}\) preimages, so \(N=K^{4-r}\prod_{i=1}^{r}s_i\). If the four constrained positions form a plane, \(N\) is \(K\) times the number of quadruples in the four intervals whose bitwise XOR is zero. Otherwise enumerate the sixteen affine functions for the leading bit and recurse on the remaining bits. For the quadruple recurrence it suffices to enumerate the eight leading-bit choices of even parity.\par
+The program verified 2,629 cells in total. Among them, 1,058 cells are directly accessed via \(G,\allowbreak\) 903 cells are accessed via external counting, and 668 cells are binary. The maximum scale is \(512\), reached by seven doublings from four.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}The fourth moment under stabilizer state overlap restriction}
+In the qubit space with total dimension \(L,\allowbreak\) take any unit vector \(\xi .\) Write it as \(x_{P}=\langle \xi |P|\xi \rangle ^{2},\allowbreak\) then \(\sum x_{P}=L.\)\par
+All \(x_{P}>1/\allowbreak 2\) commute with Pauli pairwise, as the anticommute \(P,\allowbreak Q\) satisfies \(x_{P}+x_{Q}\le 1,\allowbreak\) which can be immediately derived from the operator norm of any real linear combination as the length of the coefficient vector.\par
+Ignoring phase, extend these Pauli to a maximal commuting subgroup \(S\) of size \(L\). This is possible by extending the corresponding totally isotropic subspace to a maximal one in the binary symplectic space. Choose independent generators. Their joint eigenstates form a stabilizer basis. Denote the probabilities of \(\xi\) in this basis by \(p_{i},\allowbreak\) with \(m=\max \allowbreak p_{i}\). By character orthogonality,\par
+\par\smallskip{\centering\noindent \(y=L^{-1}\allowbreak \sum _{P\in S}\allowbreak x_{P}=\sum\allowbreak p_{i}^{2}\).\par}\smallskip
+There is \(x_{P}^{2}\le x_{P}/\allowbreak 2\) outside \(S,\allowbreak\) and \(x_{P}^{2}\le x_{P}\) inside \(S\). If \(m\le 1/\allowbreak 2,\allowbreak\) then \(y\le 1/\allowbreak 2.\) Therefore\par
+\par\smallskip{\centering\noindent \(F(\xi )\le (1+y)/\allowbreak 2\le 3/\allowbreak 4.\)\par}\smallskip
+If \(m>1/\allowbreak 2,\allowbreak\) let \(\delta =(2m-1)^{2}.\) The absolute value of each element in the group is at least \(2m-1,\allowbreak\) hence \(x_{P}^{2}\le (1+\delta )x_{P}-\delta .\) Also \(y\le m^{2}+(1-m)^{2}=(1+\delta )/\allowbreak 2.\) Thus\par
+\par\smallskip{\centering\noindent \(F(\xi ) \le 1/\allowbreak 2+(1/\allowbreak 2+\delta )y-\delta\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\le\allowbreak 3/\allowbreak 4-\delta /\allowbreak 4+\delta ^{2}/\allowbreak 2.\)\par}\smallskip
+Therefore, if the overlap square of \(\xi\) with each stabilizer state does not exceed a certain \(\lambda \in [1/\allowbreak 2,\allowbreak 1],\allowbreak\) then let \(z=2\lambda -1.\) Due to the convexity of the latter quadratic function at \(0\le \delta \le z^{2},\allowbreak\) we obtain\par
+\par\smallskip{\centering\noindent \(F(\xi ) \le \max (3/\allowbreak 4,\allowbreak 3/\allowbreak 4-z^{2}/\allowbreak 4+z^{4}/\allowbreak 2).\)\par}\smallskip
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}Convert the projection into a flat spectrum bimodal form}
+Let \(\xi _{i}\) be the vectorization of matrix \(E_{i}\) divided by \(\sqrt{r_{i}}.\) It has \(r_i\) nonzero Schmidt amplitudes, each \(1/\sqrt{r_i}\), whose squared sum is one.\par
+Within each pure stabilizer state all positive Schmidt amplitudes are equal, and the count \(k\) is a power of two. In fact, by averaging over the stabilizer group and taking the partial trace, the remaining local stabilizer subgroups yield a sum multiplied by a constant, thus the reduced state is proportional to the joint projection of that subgroup, and its rank is a power of two.\par
+By the singular value inequality of the matrix trace, the squared overlap at two states is at most \(\min (k,\allowbreak r_{i})/\allowbreak \max (k,\allowbreak r_{i}).\) Let \(x_{i}=256r_{i}/\allowbreak H.\) For the rank of \(292\le x_{i}\le 448,\allowbreak\) after taking all powers of \(k,\allowbreak\) the squared overlap is at most\par
+\par\smallskip{\centering\noindent \(\lambda =\max (H/\allowbreak r_{i},\allowbreak r_{i}/\allowbreak (2H))=\max (256/\allowbreak x_{i},\allowbreak x_{i}/\allowbreak 512).\)\par}\smallskip
+\par\smallskip{\centering\noindent Let \(z_{1}(x)=512/\allowbreak x-1,\allowbreak z_{2}(x)=x/\allowbreak 256-1,\allowbreak P(z)=3/\allowbreak 4-z^{2}/\allowbreak 4+z^{4}/\allowbreak 2.\) As derived above\par}\smallskip
+\par\smallskip{\centering\noindent \(F_{i}=F(\xi _{i})\le J(x_{i}),\allowbreak J(x)=\max (3/\allowbreak 4,\allowbreak P(z_{1}(x)),\allowbreak P(z_{2}(x))).\)\par}\smallskip
+This argument uses only the overlap estimate for flat spectra. It does not require a general optimization of stabilizer fidelity.\par
+Sierant, Exact quantification of nonlocal magic\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}Boundary of the mixed moments of the eight projection}
+For any two L-dimensional qubit unit vectors \(\xi ,\allowbreak \zeta ,\allowbreak\) let \(x_{P}(\xi )=\langle \xi |P|\xi \rangle ^{2}.\) Due to the orthogonality of Pauli,\par
+\par\smallskip{\centering\noindent \(L^{-1}\allowbreak \sum _{P}\allowbreak |\langle \xi |P|\zeta \rangle |^{4}\)\par}\smallskip
+\par\smallskip{\centering\noindent \(=\allowbreak L^{-1}\allowbreak \sum _{P}\allowbreak x_{P}(\xi )x_{P}(\zeta ) \le \sqrt{F(\xi) F(\zeta)}.\)\par}\smallskip
+Specifically, by expanding \(|\zeta \rangle \langle \zeta |,\allowbreak\) we obtain that \(|\langle \xi |P|\zeta \rangle |^{2}\) is the pointwise product of two Pauli expectations transformed by a \(L^{-1}-\)Simons character matrix. The normalized symplectic character matrix is orthogonal by character orthogonality. It preserves the Euclidean norm, so the equality follows by summing the squared transformed coordinates.\par
+Expand \(W\) to get\par
+\par\smallskip{\centering\noindent \(Q=D^{-2}\sum _{P,\allowbreak U}\allowbreak \prod _{i=0}^{3}\allowbreak \operatorname{Tr}(P\allowbreak E_{i}\allowbreak U\allowbreak E_{i+4}).\)\par}\smallskip
+After dividing each trace by \(\sqrt{r_i r_{i+4}},\allowbreak\) it becomes a Pauli matrix element between two vectorized states, with one side being transposed, introducing at most a sign. Let \(L=D^{2},\allowbreak\) take the absolute values of the four factors and use the Hölder inequality and the above mixed moment equation to obtain\par
+\par\smallskip{\centering\noindent \(Q \le \sqrt{\prod_i r_i}\allowbreak \prod F(\xi _{i})^{1/\allowbreak 8}.\)\par}\smallskip
+When all eight factors are within [292H/256,392H/256], the bounds from the preceding argument can be applied to each factor. Therefore, to prove \(251Q\le 500N,\allowbreak\) it suffices to multiply all eight factors by \(256/\allowbreak H\) to obtain \(x_{i},\allowbreak\) and then verify\par
+\par\smallskip{\centering\noindent \(500N(x) \ge 251\allowbreak \prod [\sqrt{x_{i}}\allowbreak J(x_{i})^{1/\allowbreak 8}].\)\par}\smallskip
+If one of the ranks is maximal, the right-hand side will increase accordingly. Next, using the affine symmetry of the cube, the maximal and minimal ranks are placed in the same column.\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}Transposition allows any two positions to be paired}
+Let \(C\) be the affine cube composed of all eight labels, that is, all eight-tuples without rank restrictions in \(N\). By Sierant, (28), (29), or expanding Pauli, and,\par
+\par\smallskip{\centering\noindent \(W_{\alpha ,\allowbreak \beta}=D^{-1}\allowbreak 1_{(\alpha ,\allowbreak \beta )\in C},\allowbreak\) where \(\alpha ,\allowbreak \beta\) is a tetrad.\par}\smallskip
+In the trace of \(Q,\allowbreak\) index the row and column of the first \(W\) by \(\alpha ,\allowbreak \beta\) and those of the second by \(\gamma ,\allowbreak \delta .\) Take the matrix element \((\beta ,\allowbreak \gamma )\) for the first set of projections and \((\delta ,\allowbreak \alpha )\) for the second. Observe that \((\beta ,\allowbreak \alpha )\) and \((\gamma ,\allowbreak \delta )\) each range over \(C\). Thus\par
+\par\smallskip{\centering\noindent \(Q=\sum _{L,\allowbreak M\in C}\allowbreak \prod _{i=0}^{7}\allowbreak B_{i}[L_{i},\allowbreak M_{i}],\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(B_{i}=E_{i}\allowbreak (i<4),\allowbreak B_{i}=E_{i}^{T}\allowbreak (i\ge 4).\)\par}\smallskip
+By simultaneously re-labeling the two cubes using the same invertible affine transformation, \(Q\) remains unchanged. The transformed \(B_{i}\) is then recovered as \(E_{i}\) using the preceding identity, which merely performs a transpose on the projection across the upper and lower groups. The transpose preserves the rank of the orthogonal projection and its vectorization purity, which can also be observed by exchanging the vectors after vectorization.\par
+The affine transformation can send any two distinct positions to 0 and 4 in sequence. Simply translate the first point, and then apply an invertible linear transformation to the nonzero difference vector between the two points. Therefore, when estimating \(Q,\allowbreak\) the minimum and maximum ranks can always be paired into a column.\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}Individually estimate the six intermediate ranks}
+Let the smallest rank be moved to 0, and the largest rank be moved to 4. At this point, for all Pauli strings \(P,\allowbreak U,\allowbreak\) it is\par
+\par\smallskip{\centering\noindent \(|\operatorname{Tr}(P\allowbreak E_{0}\allowbreak U\allowbreak E_{4})| \le \Vert P\allowbreak E_{0}\allowbreak U\Vert _{1}\allowbreak \Vert E_{4}\Vert _{op} \le\) a.\par}\smallskip
+For the projection \(E,\allowbreak Y\) of the other column, let the rank be \(r,\allowbreak s\) and the vectorization purity be \(F_{E},\allowbreak F_{Y}.\) Let \(t=\operatorname{Tr}(P\allowbreak E\allowbreak U\allowbreak Y)\) be denoted as well. Due to the orthogonality of Pauli and the mixed fourth moment bound,\par
+\par\smallskip{\centering\noindent \(D^{-2}\sum _{P,\allowbreak U}|t|^{2}=rs,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(D^{-2}\sum _{P,\allowbreak U}|t|^{4}\le (rs)^{2}\sqrt{F_E F_Y}.\)\par}\smallskip
+The first step can also involve summing \(P\) to obtain \(D\allowbreak \operatorname{Tr}(Y\allowbreak U^{\dagger}\allowbreak E\allowbreak U\allowbreak Y),\allowbreak\) and then using \(\sum _{U}\allowbreak U^{\dagger}\allowbreak E\allowbreak U=D\allowbreak r\) I. The Cauchy inequality controls the third-order moment,\par
+\par\smallskip{\centering\noindent \(D^{-2}\sum _{P,\allowbreak U}|t|^{3} \le (rs)^{3/\allowbreak 2}\allowbreak (F_{E}\allowbreak F_{Y})^{1/\allowbreak 4}.\)\par}\smallskip
+Use the Hölder inequality with an exponent of three for the remaining three columns. If the six intermediate actual ranks are \(m_{0}\le \ldots \le m_{5},\allowbreak\) and each lies in \([A,\allowbreak R],\allowbreak\) then\par
+\par\smallskip{\centering\noindent \(Q \le\) a \(\prod _{i=0}^{5}\allowbreak [\sqrt{m_{i}}\allowbreak J(256m_{i}/\allowbreak H)^{1/\allowbreak 12}].\)\par}\smallskip
+It will be used with \(Q\le\)abcd in different small cells. Hereinafter, all ranks will be denoted by \(H/\allowbreak 256.\allowbreak Q\) and \(N\) are both expressed in terms of a quartic homogeneous quantity.\par
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}Integer certificates for the two piecewise linear curves}
+Use node \(292,\allowbreak 300,\allowbreak 324,\allowbreak 348,\allowbreak 372,\allowbreak 392,\allowbreak 412,\allowbreak 432,\allowbreak 448.\) The curve \(U\) is defined only up to the sixth node, while the curve \(V\) is defined over the entire interval. The values of the following nodes must be divided by 100,000.\par
+\par\smallskip{\centering\noindent \(U\allowbreak 1654984\allowbreak 1672210\allowbreak 1737811\allowbreak 1801025\allowbreak 1862094\allowbreak 1911495\)\par}\smallskip
+\par\smallskip{\centering\noindent \(V\allowbreak 1673178\allowbreak 1692375\allowbreak 1758767\allowbreak 1822743\allowbreak 1884549\)\par}\smallskip
+\par\smallskip{\centering\noindent \(1934545\allowbreak 1983282\allowbreak 2030849\allowbreak 2072112\)\par}\smallskip
+Both satisfy \(U(x)^{8}\ge x^{4}\allowbreak J(x)\) and \(V(x)^{12}\ge x^{6}\allowbreak J(x)\) respectively. To verify them, each pair of adjacent nodes is divided into sixteen subintervals. On subinterval \([l,\allowbreak r],\allowbreak\) set \(x=(l+rt)/\allowbreak (1+t)\) and \(t\ge 0.\) The piecewise linear value \(y\) is a combination of the values at the two endpoints.\par
+\par\smallskip{\centering\noindent Respectively for \((p,\allowbreak q)=(8,\allowbreak 4),\allowbreak (12,\allowbreak 6),\allowbreak\) compare \(4y^{p}\) with\par}\smallskip
+\par\smallskip{\centering\noindent \(3x^{q},\allowbreak x^{q}\allowbreak [3-z_{1}(x)^{2}+2z_{1}(x)^{4}],\allowbreak x^{q}\allowbreak [3-z_{2}(x)^{2}+2z_{2}(x)^{4}].\)\par}\smallskip
+After simplifying the negative power of \(x\) and multiplying by \((1+t)^{p},\allowbreak\) the integer denominators are removed. Each coefficient in the difference is non-negative, and due to continuity, it also covers the right endpoint. Two polylines check a total of \(16\times 3\times (5\times 9+8\times 13)=7,\allowbreak 152\) coefficients. The second polyline in the program is denoted as \(W,\allowbreak\) and has no relation to the sign of quantum projection.\par
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}Coverage of the central eight decades and the intermediate six decades}
+If all eight ranks lie in the interval \([292,392]\), then only proof is required\par
+\par\smallskip{\centering\noindent \(500N(r) \ge 251\allowbreak \prod U(r_{i}).\)\par}\smallskip
+The right end is multilinear within each node cell, and the left end is at least the multilinear interpolation of the node values. Therefore, only the case of eight ranks with six types of nodes needs to be verified. First, apply an affine transformation on the nodes to re-label the greedy basis as 0,1,2,4, since \(N\) remains unchanged and the right end is symmetric. A total of 9,792 labeled node configurations need to be checked.\par
+In the remaining cases, it is known that \(m_{0},\allowbreak \ldots ,\allowbreak m_{5}\) lies within [292,448]. Let the minimum rank be a and the maximum rank be \(z\). Take the adjacent node intervals \([l_{i},\allowbreak u_{i}]\) to which each \(m_{i}\) belongs, with the index order non-decreasing. There are \(C(13,\allowbreak 6)=1,\allowbreak 716\) combinations of these six intervals. Then, consider the following two cases, which can overlap.\par
+\par\smallskip{\centering\noindent If \(a\le 292,\allowbreak\) equals \(\alpha =292,\allowbreak \zeta =l_{5}.\)\par}\smallskip
+\par\smallskip{\centering\noindent If \(z\ge 392,\allowbreak\) equals \(\alpha =u_{0},\allowbreak \zeta =\max (392,\allowbreak l_{5}).\)\par}\smallskip
+In both cases, there are \(a\le \alpha\) and \(z\ge \zeta .\) By the single-rank lemma, a is moved to \(\alpha ,\allowbreak\) and \(z\) is reduced to \(\zeta ,\allowbreak\) resulting in the corresponding count \(N' \). Then \(N/\allowbreak a\ge N' /\allowbreak \alpha .\) This transformation does not require the new ranks to maintain the original order.\par
+\phantomsection\label{sec:argument-15}
+\subsection*{\raggedright\color{ink}Thirty positions for the six groups in the middle row}
+Place \(a,\allowbreak m_{0},\allowbreak m_{1}\) after 0,1,2 in a greedy order. Choose one from \(m_{2},\allowbreak m_{3},\allowbreak m_{4},\allowbreak m_{5},\allowbreak z\) as the fourth point 3 of the plane. The smallest of the remaining four is the fourth basis rank \(d=m_{t},\allowbreak\) and \(t\) is either 2 or 3. Place \(d\) at position 4, and the other three can be arranged in any order at 5,6,7. When ranks are equal, they can be arbitrarily broken apart, so five multiplied by six arrangements are sufficient.\par
+In each arrangement, \(Q\le a\allowbreak m_{0}m_{1}m_{t}\) should be used preferentially. To verify\par
+\par\smallskip{\centering\noindent \(500N' \ge 251\allowbreak \alpha\allowbreak m_{0}m_{1}m_{t},\allowbreak\)\par}\smallskip
+Just push these three basis ranks to their upper endpoints, and the remaining three intermediate ranks to their lower endpoints. Since \(N'\) divided by any basis rank is not increasing, and for the other non-basis ranks it is not decreasing. Change only one coordinate each time.\par
+If the preceding identity fails to hold, then use the third-order moment estimate of the intermediate six ranks to verify\par
+\par\smallskip{\centering\noindent \(500N' \ge 251\allowbreak \alpha\allowbreak \prod _{i=0}^{5}\allowbreak V(m_{i}).\)\par}\smallskip
+Among the two ends, the left side is a coordinate-wise concave function, while the right side is multilinear within the current rectangular box. \(\alpha ,\allowbreak \zeta\) remains constant at each grid point. Therefore, checking all sixty-four vertices is sufficient. As long as any comparison holds,\par
+\par\smallskip{\centering\noindent \(500N\ge 251Q.\)\par}\smallskip
+If neither condition is satisfied, divide one edge into two segments at the midpoint of the integer, and then use the order of coordinates to shorten the adjacent intervals. The lower segment restricts the upper endpoints of earlier ranks to within the midpoint. The upper segment restricts the lower endpoints of later ranks to above the midpoint. The subgrids are redefined with respect to \(\alpha ,\allowbreak \zeta .\)\par
+\phantomsection\label{sec:argument-16}
+The coverage of the middle six ranks begins at the \(1,\allowbreak 716\times 2\times 30=102,\allowbreak 960\) grid. During the binary division, the lengths of the first and last coordinates are doubled, and the edge with the longest weight is selected. In case of a tie, the earlier one is chosen, and the midpoint is rounded down. Finally, the total is represented at the 106,896 grid, where the 96,352 grid uses independent rank boundaries, the 8,576 grid uses six-rank interpolation, and the 1,968 grid continues binary division. The maximum recursion depth is 8.\par
+The accompanying program also performs independent comparison with \(N\) for each of the 65,536 octets, where each rank lies between 1 and 4, by directly enumerating the four free variables and using multi-dimensional prefix sums. All comparisons are performed using integers. When the curves are valued at the subdivided integer coordinates, the common denominator can be \(240\times 100,\allowbreak 000,\allowbreak\) since the spacing of every adjacent pair divides 240.\par
+Based on the proof of the outer, central, and middle six ranks, the itemwise theorem \(251Q\le 500N\) for any eight projection is obtained. Multiply the non-negative expansion coefficients of the backscattering spectrum and sum them up\par
+\par\smallskip{\centering\noindent \(F_{*}\le (500/\allowbreak 251)F_{\mathrm{CB}},\allowbreak \log _{2}(F_{*}/\allowbreak F_{\mathrm{CB}})\le \log _{2}(500/\allowbreak 251)<1.\)\par}\smallskip
+This section addresses the unified upper bound improvement problem listed as E27. Whether \(F_{*}\) equals \(F_{\mathrm{CB}}\) for all spectra remains to be determined.\par
+Full-dimensional constant integer verification procedure\par
+\phantomsection\label{sec:argument-17}
+\subsection*{\raggedright\color{ink}Verify projection transpose and independent coverage}
+To check the transpose across rows, use Gaussian integers to form a rational four-dimensional example of eight noncommuting projections. Expand the 65,536 combinations of the two affine cubes term by term, then compare them with the direct computation of 256 on Pauli. All 1,344 invertible affine permutations agree when the corresponding transpose is included. Deliberately omitting it produces 1,152 failures. This tests the hypotheses required for the symmetry.\par
+Another independent program uses a tightly constrained binary automaton to compute \(N,\allowbreak\) and checks the coefficients of each segment via forward difference tests. The central region does not rely on the compression provided by 9,792 representatives, but instead checks \(6^{8}=1,\allowbreak 679,\allowbreak 616\) configurations item by item. Additionally, 61,776 groups are cross-verified using independent bit masks. The number of branches, depth, and the main program for the outer 2,629 cells and the middle 106,896 cells are consistent.\par
+The upper bound of 0.995 bits in the first section can also be obtained through integer comparisons. Expanding \((251/\allowbreak 250)^{200},\allowbreak\) the sum of the first three terms is already \(1+200/\allowbreak 250+19900/\allowbreak 62500>2.\)\par
+Independent global counts and line tests\par
+Complex matrices and affine permutation tests\par
+Transpose comparison results\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Open Quantum Problems. \emph{E27 · Computational-basis optimality of nonlocal stabilizer entropy}. \url{https://openquantumproblems.com/p/E27}
+\item Piotr Sierant. \emph{Spectral geometry of nonlocal stabilizer entropy}. \url{https://arxiv.org/abs/2609.13106}
+\end{enumerate}\endgroup
+\end{document}

@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R064. Five- and six-input products over F4},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R064}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Finite fields and tensors\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R064}{R064}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Five- and six-input products over F4\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+The proposed nonsymmetric ranks over F2 are 15 and 24, respectively. These count pure terms of a multilinear map.
+\end{abstract}
+\noindent\textbf{Keywords.} finite fields and tensors, adding the trace coordinate.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Five classes of minimum supports of size 24 at order seven}
+First, exclude the length 23 using the method from the preceding argument. If the number of occurrences of three different letters at a certain coordinate in 24 is not equal, that coordinate must be reduced to at most 15, hence it must be 15. The sizes of the three groups can only be (15,15,18) or (15,16,17). The number of \(G\) orbits obtained by concatenation is respectively 2 and 1. If all coordinates are balanced, the sizes of the three groups are (16,16,16), and an intersection of size 8 must be found among the 804 orbits in the sixth order.\par
+Let the two sets be \(X,\allowbreak Y,\allowbreak H=X\cap Y.\) Fix any suffix position and a single letter, and denote its frequency in \(X,\allowbreak Y,\allowbreak H\) as a, \(b,\allowbreak g.\) The seven-order balance yields \(a+b-g=8\). \(X,\allowbreak Y,\allowbreak\) and the symmetric difference each consist of sixteen items, with the single letter appearing at most 7 times; otherwise, some five-order contractions have fewer than nine items\par
+\par\smallskip{\centering\noindent \(1\le g<a,\allowbreak b=8-a+g.\)\par}\smallskip
+Each \(X\) represents the enumeration of all eight-element subsets \(H\). The above conditions apply to all six sums and three letters; the remaining 6991502 and \((X,\allowbreak H)\) are also subject to these conditions. These conditions are applicable only in the fully balanced case. Even when non-balanced subsets are combined more extensively, the final merge orbits can eliminate duplicates.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Six-input multiplication in a binary quadratic extension field}
+Advance the multi-input multiplication of \(F_{4}\) by one order. Using the asymmetric tensor rank pricing method, denote it as \(M_{n}=R_{n}(2,\allowbreak 2).\) The conclusion is\par
+\par\smallskip{\centering\noindent \(M_{6}=r_{7}=24\).\par}\smallskip
+Furthermore, the shortest fifteen-term decompositions of the order-six trace tensor \(T_{6,\allowbreak 0}\) have exactly 14580 distinct unordered supports. These form one orbit under coordinate permutations and label translations with sum zero. This classification reduces the order-seven minimality test to 14580 set comparisons.\par
+Bshouty's theorem 1 relates the multilinear multiplication algorithm to the corresponding test set. The definitions of Ballet and Rolland, as well as 1.2 and 1.3, are also counted in terms of pure terms; an upper bound is studied as the degree of the extension field increases. Here, \(F_{4}\) is fixed, and we consider the growth of the number of inputs, allowing each input to use a different binary linear functional. A recurrence applicable to all input numbers is provided below.\par
+Bshouty, 2013 reported Ballet and Rolland; 2022 conference proceedings\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}How the contracted branch set is exhaustive}
+Recall \(T_{d,\allowbreak h}=\operatorname{Tr}(\omega ^{-h}\prod x_{j}),\allowbreak \omega ^{2}+\omega +1=0.\) Non-zero inputs are denoted as \(x_j=\omega^{a_j},\allowbreak\) and the target equals the indicator of \(\sum a_{j}\ne h\) modulo three. The label \(b\) represents the product \(\prod_j f_{b_j}(x_j)\), where \(f_{b_j}(x_j)=\operatorname{Tr}(\omega^{-b_j}x_j)\). Only the fixed phase \(h=0\) is needed; other phases are obtained via additive translation.\par
+If the decomposition of \(k\) contains two characters that differ by only one position, they can be combined into a third character. For subsets that are exactly one more element long than the shortest one, this combination cannot coincide with any existing character; otherwise, it would cancel out and result in a length less than the shortest. Therefore, all such supports containing a distance-one pair can be obtained by expanding one of the characters in the shortest decomposition along a specific position.\par
+Consider a support with no such pair. For first input \(\omega ^{u},\allowbreak\) remove the first position of each surviving word. This gives a duplicate-free suffix set \(X_{u}\) representing \(T_{d-1,\allowbreak -u}.\) Write the three sizes in increasing order as \(a,\allowbreak b,\allowbreak c.\) Then\par
+\par\smallskip{\centering\noindent \(r_{d-1}\le a\le b\le c,\allowbreak a+b+c=2k.\)\par}\smallskip
+Each suffix appears exactly twice, and episode 3 is the symmetric difference of the first two episodes. The input index where a suffix is absent corresponds to the first character of that word. This provides the only rule for recovering the entire set from two subsets.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}The symbols that must be restored during reduction must be added back}
+If the input indices of the two groups are sequentially \(u,\allowbreak v,\allowbreak\) they can be renumbered as 0,1. Let \(\varepsilon =(v-u)^{-1}\) be modulo three; the first coordinate is rewritten as \(t\mapsto \varepsilon (t-u),\allowbreak\) all subsequent coordinates are multiplied by \(\varepsilon ,\allowbreak\) and an additional \(\varepsilon u\) is added to one of them. The input and labels are transformed synchronously, while the unequal relationships remain unchanged. The sum of coordinates is multiplied by \(\varepsilon ,\allowbreak\) ensuring the target phase is zero.\par
+Let \(G_{d}\) be the group generated by a permutation of \(d\) coordinates and a translation with zero coordinate sum. After normalization, keeping the first element unchanged and applying the same transformation of \(G_{d-1}\) to the suffix can transform \(X_{0}\) into a orbit representative. Therefore, only the representative of \(X_{0}\) needs to be taken; \(X_{1}\) must iterate over all branches of phase two. After generation, the branch set obtained by simultaneously negating all labels of each branch is also included, and then the closure of \(G_{d}\) is computed. In this way, even if \(\varepsilon =-1\) was used earlier, the reverse transformation will not be missed.\par
+The program uses adjacent permutation and the first two shifts \((+1,\allowbreak -1)\) to obtain closure. Conjugation yields reverse shifts at any two positions, generating all zero and shift operations. Closure involves a sequential traversal of the discrete finite set, without the need for assuming equal size of each orbit.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Calculation certificates from order three to seven}
+At order three enumerate subsets of sizes 3, 4 and 5 among the 27 labels and check them directly on every input combination from basis \(\{1,\allowbreak \omega \}.\) At each higher order enumerate \(a,\allowbreak b\) as above and set \(c=2k-a-b\). Try \(k=5,\allowbreak 6,\allowbreak 7\) at order four, \(k=9,\allowbreak 10\) at order five, \(k=14,\allowbreak 15\) at order six and \(k=23\) at order seven. For 7 terms at order four and 10 terms at order five include the supports obtained by expansion. We give the numbers of phase-zero \(G_{d}\) orbits and the total numbers of supports.\par
+Third-order 3, 4, 5 terms (1,3) (4,72) (11,369)\par
+Fourth-order terms 5, 6, 7: (0,0) (9,1080) (72,27675)\par
+Fiveth-order 9 and 10 terms: (2,675) (114,551610)\par
+Sixth-order 14 and 15 terms (0,0) (1,14580)\par
+The contraction lower bound gives \(r_{7}\ge \lceil 3\cdot 15/\allowbreak 2\rceil =23.\) If 23 is taken, both groups are 15, and the third group can only be 16.\par
+Fix a sixth-order representative, and compared with the other phase sets, the symmetric difference consists only of 18, 24, 26, 28, 30, with frequencies in order of 2, 116, 390, 3180, 10892. Therefore, 23 is not feasible, and the symmetric difference of 18 yields 24.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}Twenty-four testimonies}
+The following support sets directly decompose into \(T_{7,\allowbreak 0}.\) Each seven-digit word represents a pure term, and the terms are combined via binary addition.\par
+\par\smallskip{\centering\noindent \(0001122\allowbreak 0010011\allowbreak 0021101\allowbreak 0100200\)\par}\smallskip
+\par\smallskip{\centering\noindent \(0102212\allowbreak 0122121\allowbreak 0210020\allowbreak 0212202\)\par}\smallskip
+\par\smallskip{\centering\noindent \(0221010\allowbreak 1011210\allowbreak 1021201\allowbreak 1022022\)\par}\smallskip
+\par\smallskip{\centering\noindent \(1101021\allowbreak 1102012\allowbreak 1110102\allowbreak 1202100\)\par}\smallskip
+\par\smallskip{\centering\noindent \(1210120\allowbreak 1220211\allowbreak 2002221\allowbreak 2020110\)\par}\smallskip
+\par\smallskip{\centering\noindent \(2112000\allowbreak 2121222\allowbreak 2200002\allowbreak 2211111\)\par}\smallskip
+The verifier independently checks \(4^{7}\) inputs using binary polynomial arithmetic. If the first bit is the output, this functional equation is removed and multiplied by the constant \(\omega ^{-b_{1}},\allowbreak\) resulting in a six-input multiplication operation. Similarly, if the last bit is the output, the program verifies the \(4^{6}\) inputs of both algorithms.\par
+There is another classic explanation. Restricting each input to the basis \(\{1,\allowbreak \omega \},\allowbreak\) encoding it into 0 and 1, the goal is to obtain a signal where the Hamming weight is not divisible by three. The three functionals become the variable, its complement, and the constant function 1, so the shortest XOR product expression for the seven-variable Boolean function has exactly 24 terms, allowing an empty product. The reverse holds because all values on the basis vectors uniquely determine the multilinear mapping.\par
+Exhaustion of contraction orbits and input-by-input verification\par
+Complete set count and witness\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Leave three pairs of characters as linear mappings}
+With the first position as the output, keep the fifth position as input \(x\). Group the remaining five identical characters together to obtain 18 individual items and the following three pairs.\par
+0021101 and 1021201\par
+0102212 and 1102012\par
+0210020 and 1210120\par
+The two words in each pair differ in positions 1 and 5 only. Thus, after removing the common five functional operators, only the invertible binary linear mapping \(x\mapsto \sum \omega ^{-b_{1}}\allowbreak f_{b_{5}}(x)\) remains, as the two coefficients and the two functional operators form a basis.\par
+Let \(M_{0}=1,\allowbreak M_{1}=2.\) For \(n\ge 6,\allowbreak\) the multiplication of the first six inputs is grouped accordingly, and then multiplied by the remaining \(n-6\) inputs. Each single-item group requires at most \(M_{n-6}\) terms, and each double-item group uses the linear image of \(x\) as an additional input, requiring at most \(M_{n-5}\) terms. The linear mapping can be directly incorporated into the functional. Therefore\par
+\par\smallskip{\centering\noindent \(M_{n}\le 18\allowbreak M_{n-6}+3\allowbreak M_{n-5}\).\par}\smallskip
+This recurrence holds when \(n=6\) is equal, and it provides a construction for all input values. For example, when there are twelve inputs, it first yields \(M_{7}\le 45,\allowbreak\) and then \(M_{12}\le 567;\allowbreak\) this is lower than the 576 obtained by the two independent six-input algorithms.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Five-input multiplication in a binary quadratic extension field}
+Using tensor rank without symmetry requirements, the minimum number of terms required for the product of five \(F_{4}\) elements is exactly\par
+\par\smallskip{\centering\noindent \(R_{5}(2,\allowbreak 2)=15.\)\par}\smallskip
+Each gate count applies a binary linear functional to five inputs, multiplies the five bits, multiplies by a fixed \(F_{4}\) coefficient, and finally sums the results. If two gate counts are measured, or if intermediate results are allowed to be shared across gates, additional analysis is required.\par
+Take \(F_{4}=F_{2}[\omega ],\allowbreak \omega ^{2}+\omega +1=0,\allowbreak \operatorname{Tr}(x)=x+x^{2}.\) Add one input and consider the d-order binary tensor\par
+\par\smallskip{\centering\noindent \(T_{d,\allowbreak h}(x)=\operatorname{Tr}(\omega ^{-h}\prod _{j} x_{j}),\allowbreak h\in Z/\allowbreak 3.\)\par}\smallskip
+The non-degenerate trace pairing corresponds the output coefficients with the linear functions of the last digit; thus, the rank of \(T_{d,\allowbreak 0}\) is equal to that of \(R_{d-1}(2,\allowbreak 2).\) Adjusting a nonzero multiple of an input changes \(h,\allowbreak\) and the rank is independent of \(h,\allowbreak\) denoted as \(r_{d}\).\par
+When all inputs are nonzero, write \(x_j=\omega^{a_j}.\) The target truth value is exactly \(\sum a_{j}\ne h\) modulo 3. All nonzero linear functionals are \(f_{b}(x)=\operatorname{Tr}(\omega ^{-b}x),\allowbreak\) and on these three inputs, it is the indicator function of \(a\ne b.\) Therefore, each nonzero pure tensor can be uniquely labeled by a ternary word \(b,\allowbreak\) representing the product of pointwise functionals.\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}The three reduced subsets}
+In the shortest decomposition, the same character cannot appear twice, otherwise they cancel each other. Two characters also cannot differ by only one position, because the remaining identical factors can be identified, combining the two different functionals into a third one. Therefore, after fixing \(\omega ^{u}\) as the first input, each suffix obtained by removing the first character appears at most once. Let the set of remaining suffixes be \(X_{u}\). It represents \(T_{d-1,\allowbreak h-u}.\) Each original character leaves exactly two remains after the threefold contraction, so\par
+\par\smallskip{\centering\noindent \(\sum _{u}\allowbreak |X_{u}|=2r_{d},\allowbreak X_{0}\allowbreak \triangle\allowbreak X_{1}=X_{2}\).\par}\smallskip
+Conversely, any two sets determine the third set, and each occurrence of a suffix belongs to two of these sets, while the prefix corresponds to the absent index. Thus, the shortest decomposition to be checked can be fully restored from the smallest two sets of contraction subsets. The contraction subsets themselves may not be the shortest; therefore, the necessary non-shortest decomposition must be retained.\par
+These equations start with \(r_{d}\ge \lceil 3r_{d-1}/\allowbreak 2\rceil .\) The rank of the second-order trace pair is two. For the third order, we need to enumerate all ternary and quartic subsets among 27 labels, XOR each with the truth table of pure tensors, and obtain 3 and 72 decompositions for each \(h\). In particular, \(r_{3}=3\).\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}The lower bound from the fourth complete set to the sixth order}
+If the fourth-order rank is 5, the size of the three sets of subsets can only be (3,3,4). Filter the nine pairs of supports at phases 0 and 2 for symmetric difference of size 4. All nine have size 6, so no pair survives. When testing 6, only (3,3,6), (3,4,5), and (4,4,4) remain, and the two subsets are still available in the list. Enumerating all pairs of set sizes and input indices, restoring and deduplicating, each \(h\) yields 1080 decompositions, hence \(r_{4}=6\).\par
+The fifth-order rank is at least nine. Equality requires each of the three groups to have size six. For each of the inputs \(u=0,1\), choose a shortest fourth-order decomposition. Test all \(1080^2\) ordered pairs and retain those whose symmetric difference has size six. For each \(h\) this gives exactly \(675\) decompositions. Every word \(b\) in such a decomposition satisfies\par
+\[\sum_j b_j\equiv h\pmod 3.\]
+Checking each word gives this additional property. Thus the order-six rank is at least 14. At equality 14 the only possible three groups are (9,9,10). The two 9-term decompositions have different phases, so the preceding identity forces them to be disjoint. Their symmetric difference therefore has size 18, contradicting 10. This proves \(r_{6}\ge 15.\) The accompanying program performs the finite exhaustion without relying on a solver's infeasibility verdict.\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}Fifteen witnesses}
+Take the following fifteen six-digit numbers. The number \(b\) represents \(\prod _{j}\allowbreak f_{b_{j}}(x_{j}).\) Their sum is \(T_{6,\allowbreak 0}.\)\par
+\par\smallskip{\centering\noindent \(000010\allowbreak 010202\allowbreak 020100\allowbreak 021001\allowbreak 022220\)\par}\smallskip
+\par\smallskip{\centering\noindent \(101000\allowbreak 101211\allowbreak 102121\allowbreak 111112\allowbreak 120011\)\par}\smallskip
+\par\smallskip{\centering\noindent \(202112\allowbreak 211121\allowbreak 212022\allowbreak 212200\allowbreak 220222\)\par}\smallskip
+The upper bound only requires checking \(3^{6}\) nonzero input combinations, while the remaining combinations are automatically zero on both sides. The program also independently uses modulo-2 polynomial multiplication and checks each of the \(4^{6}\) terms individually using \(\omega ^{2}=\omega +1.\) By removing the functional operator at the end of each term and multiplying by the coefficient \(\omega ^{-b_{6}},\allowbreak\) the five-input algorithm is obtained. Combining the lower bound can determine \(r_{2},\allowbreak \ldots ,\allowbreak r_{6}\) as 2, 3, and 6,\par
+\par\smallskip{\centering\noindent \(9,\allowbreak 15.\)\par}\smallskip
+Invertible changes of basis preserve rank, so every isomorphic copy of the trace tensor also has rank fifteen. The maximum over arbitrary tensors of the same dimensions is a different question. The fifteen terms provide neither a complete enumeration in every order nor a strict upper bound of eighteen for the order-six maximum.\par
+
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Hugues Randriambololona. \emph{Bilinear complexity of algebras and the Chudnovsky-Chudnovsky interpolation method}. \url{https://arxiv.org/abs/1107.0336}
+\item Chengu Wang. \emph{Automated Lower Bounds for Bilinear Complexity over Finite Fields}. \url{https://arxiv.org/abs/2603.07280}
+\item Stéphane Ballet, Robert Rolland. \emph{Chaining Multiplications in Finite Fields with Chudnovsky-type Algorithms and Tensor Rank of the k-multiplication}. \url{https://arxiv.org/abs/2410.12383}
+\end{enumerate}\endgroup
+\end{document}

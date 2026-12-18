@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R057. A fourth moment for one operator and exterior projections},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R057}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Nonlocal stabilizer entropy \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent A fourth moment for one operator and exterior projections\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For nonnegative spectra with descents only at powers of two or one below them, sorted computational order is proposed to maximize the one-operator fourth moment. A rank \(b=2^{k}-1\) projector satisfies \(F\le b(b^{2}-b+1).\)
+\end{abstract}
+\noindent{\small\textbf{Keywords.} nonlocal stabilizer entropy, a fourth-moment normalization.}\par
+\section{Hypotheses and scope}
+The separate seven-vector statement assumes \(B_{01}\) and \(B_{02}\) at most two. A projection bound alone does not establish bipartite entropy optimization.
+\section{Mathematical argument}
+The Pauli fourth-power sum uses normalization \(1/\allowbreak d.\) At \(d=4\) take the projection complementary to one computational vector. Identity and three diagonal Paulis contribute \((3^{4}+3)/\allowbreak 4=21,\allowbreak\) attaining the \(b=3\) formula.
+\paragraph{A fourth-moment normalization.} For a computational basis vector on \(k\) qubits, exactly \(2^{k}\) phase-free Pauli labels have nonzero expectation. Each of these expectations is \(\pm 1.\) The sum of fourth powers divided by \(d = 2^{k}\) is consequently one. Permuting the basis vector leaves this value unchanged.
+\section{Evidence and reproducibility}
+For the rank-three diagonal projector enumerate the four nonzero Pauli traces. Divide their fourth-power sum by the ambient dimension before comparing it with the bound.
+\par\noindent The full proofs appear in \texttt{R057.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Piotr Sierant. \emph{Spectral geometry of nonlocal stabilizer entropy}. \href{https://arxiv.org/abs/2609.13106}{arXiv:2609.13106}.
+\item Open Quantum Problems. \emph{E27 · Computational-basis optimality of nonlocal stabilizer entropy}. \href{https://openquantumproblems.com/p/E27}{Online text}.
+\end{enumerate}\endgroup
+
+\end{document}

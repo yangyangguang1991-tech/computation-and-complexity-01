@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Resource cuts in heterogeneous quantum closeness testing}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Heterogeneous closeness testing}
+\fancyhead[R]{\small\color{ink}CC-01 \quad v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dt}{d_{\rm tr}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\newcommand{\HS}{\mathrm F}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\I}{I}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\Prob}{\mathbb P}
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\emergencystretch=2em
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity \quad / \quad Vol. 1}}\\[1.3em]
+{\LARGE\bfseries\color{ink}Resource cuts in heterogeneous\\[.18em]quantum closeness testing}\\[.9em]
+{\small Yang-Guang Yang \qquad CC-01 \quad v1.0.0}
+\end{center}
+
+
+\begin{abstract}
+We disprove a natural extension of the sample criterion for two homogeneous groups of quantum senders. Even when all three pairwise capacity sums exceed their separate thresholds by polynomial factors, two unknown states can be impossible to compare. A shared Gaussian background in the input prior gives a converse in terms of the parallel sum of two regularized information matrices. We derive a cut inequality and matching thresholds for any bounded number of capacity types at trace-norm gaps at most a sufficiently small constant times $D^{-1/2}$. The converse allows unlimited public randomness and collective decoding.
+\end{abstract}
+
+\section{A conjecture and its failure}
+In the simultaneous model of \cite{CDSW} a list $A$ of senders each gets a fresh copy of $\rho$ on $\mathbb C^D$, and a list $B$ gets copies of $\sigma$. Each sender $i$ can transmit one of $k_i$ classical labels and a $q_i$-dimensional quantum register to a joint decoder. We allow an input-independent public seed and independent local randomness, with no feedback, prior entanglement or inter-sender communication. The task is to distinguish $\rho=\sigma$ from $\|\rho-\sigma\|_1\ge\eps$ with probability at least $2/3$ on every promised input. We use the full trace norm, $D\ge2$ and $0<\eps\le1/16384$. Delete senders with $k_iq_i=1$. Put
+\begin{align*}
+ U_i&=\min(q_i,D),& V_i&=\min(k_iq_i,D),& K_i&=U_i V_i,\\
+ M_{ij}&=\min(U_i,U_j)\min(V_i,V_j),&
+ W(X,Y)&=\sum_{i\in X,j\in Y}M_{ij},& T&=D^4/\eps^4 .
+\end{align*}
+Count all ordered pairs including the diagonal. For classical comparisons see the asymmetric problem of Canonne and Singh \cite{CS} and the heterogeneous Gaussian problem of Canonne and Nimitt \cite{CN}.
+
+For two homogeneous lists, \cite{Two} gives the necessary and sufficient condition, up to absolute constants,
+\begin{equation}\label{eq:three}
+ \min\{W(A,A),W(B,B),W(A,B)\}\gtrsim T .
+\end{equation}
+Necessity for arbitrary lists follows from the separate certification converses of \cite{Het} and the correlation converse of \cite{Asym}. Sufficiency holds for identical lists by \cite{Het}. We ask whether it holds for arbitrary lists. This is our own extension question.
+
+\begin{theorem}\label{th:cut}
+There are absolute $c_0,c_1>0$ such that if $\eps\le c_0/\sqrt D$ and a test succeeds, then for every $A_0\subseteq A$ and $B_0\subseteq B$,
+\begin{equation}\label{eq:cut}
+ W(A_0,A_0)+W(B_0,B_0)+W(A\setminus A_0,B\setminus B_0)
+ \ \ge\ c_1 T .
+\end{equation}
+For every $\eps$ in the standing range the left side plus $D^6$ is at least an absolute positive constant times $T$.
+\end{theorem}
+\paragraph{Counterexample.}
+Let $D=t^{20}$ for integers $t$ tending to infinity, and set $\eps=D^{-1}$. List $A$ has a group $A_1$ of $t^{29}/\eps^2$ senders each with $D$ classical labels and no quantum register, and a group $A_2$ of $t^{31}/\eps^2$ senders each with one label and a quantum register of dimension $\sqrt D$. List $B$ has $t^{33}/\eps^2$ senders all with $D$ classical labels and no quantum register. Thus every $K_i=D$, same-type overlaps are $D$ and crossed overlaps are $\sqrt D$. Dividing the three sums in \eqref{eq:three} by $T$ gives ratios at least $t^2,t^6,t^2$ respectively. But $A_0=A_1$ and $B_0=\varnothing$ give
+\[
+ \frac{W(A_1,A_1)+W(A_2,B)}{T}=t^{-2}+t^{-6}.
+\]
+This tends to zero. Hence the proposed sufficiency fails even with two types on one side and one on the other. The example uses a vanishing gap.
+
+\begin{corollary}\label{cor:pairs}
+Suppose there are at most $r$ distinct pairs $(k,q)$ on each side. For a group $A_i$ of $n_i$ senders of one type and a group $B_j$ of $m_j$ senders of one type write
+\[
+ L_{ij}=\min\{n_i^2 K_i,\ m_j^2 K_j,\ n_im_j M_{ij}\},
+\]
+using representatives for the type indices. For $\eps\le c_0/\sqrt D$, success requires $\max_{ij}L_{ij}\ge c_2 T/r^2$ for an absolute $c_2>0$. Conversely $\max_{ij}L_{ij}\ge C T$ suffices for an absolute $C$, with $O(\log D)$ public random bits. The bounds match up to constants for bounded $r$.
+\end{corollary}
+\begin{proof}
+Take $h=\max L_{ij}$. Put in $A_0$ all types with $n_i^2K_i\le h$, and use the corresponding rule on side $B$. Since $M_{ij}\le\sqrt{K_iK_j}$, each within-list sum in \eqref{eq:cut} is at most $r^2h$. Every surviving cross pair of types contributes at most $h$. Apply Theorem~\ref{th:cut}. Empty lists cannot solve the task. Conversely take a maximizing pair and use \cite[Theorem 1.1]{Two}.
+\end{proof}
+
+For arbitrary lists, round $q$ down to the power of two $u$ at most $\min(D,q)$ and $k$ down to the largest power of two $l$ at most $\min(k,\lfloor D/u\rfloor)$. Then $u\ge U/2$, $lu\ge V/4$ and $lu\ge2$. Each rounded sum is at least one eighth of the corresponding original sum. Apply the necessary cut inequality to the original senders grouped by rounded types. There are $O(\log^2(2D))$ such types. Thus the best rounded pair has $L_{ij}\gtrsim T/\log^4(2D)$ whenever the original instance is feasible in this small-gap regime. Using that pair after multiplying all list multiplicities by $O(\log^2(2D))$ suffices.
+
+\section{A common-background converse}
+Write $H(x)$ for the traceless Hermitian matrix with coordinates $x\in\mathbb R^d$ in a basis orthonormal for $\tr(HH')/D$, where $d=D^2-1$. At a fixed seed, for each channel $\Lambda_i$ put $\omega_i=\Lambda_i(I/D)$ and $B_i=\Lambda_i(H(x)/D)$. Set
+\[
+ x^\top F_i x=\tr(\omega_i^{-1/2}B_i\omega_i^{-1/2}B_i),
+ \qquad G=\sum_{i\in A}F_i,\qquad J=\sum_{j\in B}F_j ,
+\]
+using inverses on supports. By \cite[Section 2]{Het}, $F_i\succeq0$ and $\tr(F_iF_j)\le M_{ij}$. Define
+\[
+ G_+=G+dI,\qquad J_+=J+dI,\qquad K=(G_+^{-1}+J_+^{-1})^{-1}.
+\]
+The matrix $K$ is the parallel sum of the two regularized Grams. The extra identity terms account for derivatives falling on the prior.
+
+\begin{theorem}\label{th:parallel}
+Every successful protocol in the standing range satisfies
+\[
+ \E_{\rm seed}\|K\|_{\HS}\gtrsim d/\eps^2 .
+\]
+\end{theorem}
+
+The priors used below are independent of the realized seed. Only the way we bound their distinguishability depends on it. Put
+\[
+ L=(G_++J_+)^{-1}G_+,\qquad R=\binom{I-L}{-L}.
+\]
+Completing the square gives
+\begin{equation}\label{eq:balance}
+ R^\top\diag(G_+,J_+)R=G_+-G_+(G_++J_+)^{-1}G_+=K .
+\end{equation}
+Here $\diag$ is block diagonal concatenation. The second equality follows by writing the difference as $G_+(G_++J_+)^{-1}J_+$ and inverting. In particular $R^\top R\preceq K/d$, $L^\top L\preceq K/d$ and $K\preceq G_+,J_+$. We do not require commuting Grams.
+
+\subsection{Physical priors}
+Put $A_x=H(x)/\sqrt d$, $\beta=1/128$, and $\rho_x=(I+\beta A_x)/D$. Take a $1/4$-net $\mathcal N$ of the complex unit sphere of size at most $9^{2D}$. Define
+\[
+ r(x)=D^{-1}\log\sum_{u\in\mathcal N,\,s=\pm1}
+             \exp(Ds\,u^* A_x u).
+\]
+Then $\|A_x\|_{\op}/2\le r(x)\le\|A_x\|_{\op}+5$. Compose $r$ with a fixed smooth function taking values in $[0,1]$, equal to one up to $21$ and zero from $32$ onward, to obtain $\chi$. On its support $\rho_x\succeq I/(2D)$, and $\chi=1$ if $\|A_x\|_{\op}\le16$. The forms $s\,u^* A_x u$ have gradient norm at most $\sqrt{D/d}$ by Parseval. The gradient of $r$ is their weighted mean and its Hessian is $D$ times their weighted covariance with trace at most $D^2/d$. Thus the gradient norm and Hessian Frobenius norm of $\psi(u,v)=\chi(u)\chi(v)$ are bounded by absolute constants. These cutoffs have compact support.
+
+Let $x,z$ be independent standard Gaussians in $\mathbb R^d$ and $\theta=64\eps/\beta\le1/2$. At $t\in[0,1]$ use
+\[
+ u=x+\theta\sqrt t\,z,\qquad v=x.
+\]
+A standard Gaussian $z$ satisfies
+$\Pr(\|A_z\|_{\op}>16)\le2\cdot9^{2D}\exp(-32d/D)$ by the net and scalar Gaussian tails. For either $u$ or $v$ replace $32$ by $32/(5/4)$ to bound the same tail. Each probability is below $10^{-10}$ for $D\ge2$. Also
+\[
+ \Pr(\tr(A_z^2)/D<1/4)=\Pr(\chi^2_d<d/4)
+ \le (e^{3/4}/4)^{d/2}<0.386 .
+\]
+At $t=1$, outside these exceptions,
+\[
+ \|\rho_u-\rho_v\|_1
+ =\frac{64\eps}{D}\|A_z\|_1
+ \ge \frac{64\eps\tr A_z^2}{D\|A_z\|_{\op}}\ge\eps .
+\]
+For each fixed seed let $P(u,v)$ be the product of all encoded outputs, extended polynomially using the affine single-site formulas. Set $f=\psi P$. This is a positive subnormalized matrix everywhere. A successful test implies
+\begin{equation}\label{eq:dist}
+ \E_{\rm seed}\|\E f(x,x)-\E f(x+\theta z,x)\|_1\ge0.07 .
+\end{equation}
+Indeed the seed-averaged acceptance for equality at the null is at least $2/3$ on the good event. At the alternative it is at most $1/3$ on the good event and at most one otherwise. Use $1/3-(2/3)\cdot0.386>0.07$ and the indicated net errors.
+
+\subsection{Two differentiated messages}
+Write $D_h$ for a directional derivative in the joint $(u,v)$ space, and $r_i=Re_i$, where $e_i$ are the standard basis vectors in $\mathbb R^d$. The following uniform estimates hold:
+\begin{equation}\label{eq:der}
+ \|D_{R a} f\|_1\le C\sqrt{a^\top K a/d},\qquad
+ \left\|\sum_{i=1}^d D_{r_i}^2 f\right\|_1\le C\|K\|_{\HS}/d .
+\end{equation}
+
+First work on the cutoff support. Denote the individual output states by $P_j$ and let $M_j$ be the Gram of the derivatives $D_{r_i}P_j$ under the inner product
+$\tr(P_j^{-1/2}X P_j^{-1/2}Y)$ on Hermitian matrices. Then
+\[
+ M=\sum_j M_j
+ \preceq (2\beta^2/d)R^\top\diag(G,J)R\preceq 2\beta^2 K/d.
+\]
+Indeed $P_j\succeq\omega_j/2$ and the supports agree. The inverse square root reverses order. Vectorizing, the Kronecker product of this inverse square root and its transpose preserves the comparison with factor two. Each derivative has the additional scale $\beta/\sqrt d$.
+
+Equip the product space with the analogous inner product using $P$. Its norm dominates trace norm by inserting the quarter powers of $P$ on both sides and applying Schatten H\"older. Derivatives involving different sets of tensor positions are orthogonal, since at a position present in only one set a traceless derivative pairs with its own state. Thus the squared norm of $D_{Ra}P$ equals $a^\top M a$. Individual channels are affine, so there are no repeated-site terms in the second derivative. In the same product norm the squared norm of $\sum_i D_{r_i}^2 P$ is
+\[
+ 4\sum_{j<k}\sum_{i,l}(M_j)_{il}(M_k)_{il}
+ =4\sum_{j<k}\tr(M_jM_k)\le2\|M\|_{\HS}^2 .
+\]
+The factor four accounts for both orders at a given pair. This avoids bounding the separate second derivatives by their absolute values before summation.
+
+Now multiply by $\psi$. In the first derivative use $R^\top R\preceq K/d$. The scalar second derivative sum is bounded by
+$\|\nabla^2\psi\|_{\HS}\|RR^\top\|_{\HS}\le C\|K\|_{\HS}/d$.
+The mixed term, apart from the factor two, is $D_{Ra}P$ at $a=R^\top\nabla\psi$, with trace norm at most $\sqrt{\|M\|_{\op}}\|R\|_{\op}\|\nabla\psi\|\le C\|K\|_{\HS}/d$. This proves \eqref{eq:der} on the support, and outside it the derivatives vanish.
+
+\subsection{Moving the derivatives to the common prior}
+For a fixed seed the derivative of the averaged output at $t>0$ is
+\[
+ \frac{d}{dt}\E f(x+\theta\sqrt t\,z,x)=
+ \frac{\theta^2}2\E\sum_i D_{(e_i,0)}^2 f(u,v).
+\]
+This follows by differentiating and integrating by parts in $z$. For each fixed protocol $f(u,v)$ is smooth with compact support. The expectations are continuous at zero by bounded convergence. The key step is the decomposition
+\[
+ (e_i,0)=r_i+(Le_i,Le_i).
+\]
+For fixed $z$ the second summand differentiates in the direction $Le_i$ of $x$. Gaussian integration by parts in $x$ therefore gives the exact identity
+\begin{align*}
+ \E\sum_i D_{(e_i,0)}^2 f
+ &=\E\sum_i D_{r_i}^2 f+2\E D_{R L^\top x}f\\
+ &\quad+\E\big[(\|L^\top x\|^2-\tr L^\top L)f\big].
+\end{align*}
+In the middle term $L^\top x$ supplies the coefficients after the differentiation. The derivative on the right acts only on $f$. Its expected trace norm is bounded using \eqref{eq:der} by
+\[
+ C\sqrt{\tr(KL^\top L)/d}\le C\|K\|_{\HS}/d .
+\]
+The last term is bounded by $\sqrt2\|L^\top L\|_{\HS}\le\sqrt2\|K\|_{\HS}/d$ by the variance of a Gaussian quadratic form and $\|f\|_1\le1$. Equation~\eqref{eq:der} handles the first term. Integrate in $t$ and use \eqref{eq:dist} to obtain Theorem~\ref{th:parallel}, since $\theta$ is an absolute constant times $\eps$.
+
+\section{From a parallel sum to a cut}
+\begin{lemma}\label{lem:factor}
+Let $X,Y,E,F,H$ be positive semidefinite matrices of the same size, with $H\preceq X+E$ and $H\preceq Y+F$. There is an absolute $C$ such that
+\[
+ \|H\|_{\HS}^2\le C\big(\tr(XY)+\|E\|_{\HS}^2+\|F\|_{\HS}^2\big).
+\]
+\end{lemma}
+\begin{proof}
+Write $Z=\sqrt H$. There exist contractions $U,V,U',V'$ such that
+\[
+ Z=\sqrt X\,U+\sqrt E\,V=\sqrt Y\,U'+\sqrt F\,V'.
+\]
+Indeed for $C_0=[\sqrt X\ \sqrt E]$, the matrix $C_0^*(C_0 C_0^*)^\dagger Z$ is a contraction, where the dagger denotes the Moore--Penrose inverse. Its product with $C_0$ on the left equals $Z$ by the support inclusion. The norm bound follows from $ZZ^*\preceq C_0C_0^*$ by conjugating with the square root of the pseudoinverse. The other factorization is identical.
+
+Put $P=\sqrt E\,V$ and $Q=\sqrt F\,V'$. The main cross product $(Z-P)^*(Z-Q)$ has Frobenius norm at most $\sqrt{\tr(XY)}$. Let $h=\|H\|_{\HS}$, $e=\|E\|_{\HS}$, $f_0=\|F\|_{\HS}$. In Schatten four-norm, $\|Z\|_4=\sqrt h$, $\|P\|_4\le\sqrt e$ and $\|Q\|_4\le\sqrt{f_0}$. Expand $Z^*Z$ about that cross product and apply H\"older to the other three terms. This yields
+\[
+ h\le\sqrt{\tr(XY)}+\sqrt{eh}+\sqrt{f_0h}+\sqrt{ef_0}.
+\]
+Use $\sqrt{eh}\le h/4+e$ and its counterpart, then square the resulting bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:cut}]
+For each seed take $H=K$, $X=\sum_{i\in A\setminus A_0}F_i$, $E=dI+\sum_{i\in A_0}F_i$. Use the analogous $Y,F$ for the second list. The two domination assumptions hold by \eqref{eq:balance}. The pair bound gives
+\begin{align*}
+ \tr(XY)&\le W(A\setminus A_0,B\setminus B_0),\\
+ \|E\|_{\HS}^2+\|F\|_{\HS}^2&\le
+ 4d^3+2 W(A_0,A_0)+2 W(B_0,B_0).
+\end{align*}
+Apply Lemma~\ref{lem:factor} and Theorem~\ref{th:parallel}. Since $d\asymp D^2$ the cut sum plus $D^6$ is at least $cT$ for an absolute $c>0$. When $\eps\le c_0/\sqrt D$ we have $D^6/T=D^2\eps^4\le c_0^4$. Choose $c_0$ small enough to absorb that term.
+\end{proof}
+
+\paragraph{Interpretation and limits.}
+When either list supports a large information matrix mainly in directions absent on the opposite side, a large sum of cross terms contributed by a weak subgroup can be misleading. The cut inequality separates these contributions. The result leaves a dependence on the number of types in Corollary~\ref{cor:pairs}. Neither a constant-factor criterion for all lists nor a failure of \eqref{eq:three} at every fixed positive gap is claimed. The channel overlap estimate and the homogeneous construction cited here are companion research results. This manuscript has undergone internal checks and awaits independent review.
+
+\begin{thebibliography}{9}
+\bibitem{CDSW} K.~Chen, M.~Doosti, R.~Sweke and C.~Wadhwa.
+\emph{Distributed quantum property testing with quantum carrier pigeons}. \hx{2609.08864}, Section 1.5.
+\bibitem{CS} C.~L.~Canonne and A.~V.~Singh.
+\href{https://proceedings.mlr.press/v313/canonne26a.html}{Closeness testing from distributed measurements}. ALT 2026.
+\bibitem{CN} C.~L.~Canonne and Nimitt.
+\emph{Distributed Gaussian mean testing under communication constraints}. \hx{2605.29426}.
+\bibitem{Het} Y.-G. Yang. \emph{Heterogeneous communication for quantum certification and tomography}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R072/papers/0005/main.pdf}{CC-01, R072, v1.0.0}.
+\bibitem{Asym} Y.-G. Yang. \emph{Asymmetric quantum closeness testing with a full register on one side}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R074/papers/0009/main.pdf}{CC-01, R074, v1.0.0}.
+\bibitem{Two} Y.-G. Yang. \emph{Quantum closeness testing with two different message budgets}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R079/papers/0003/main.pdf}{CC-01, R079, v1.0.0}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Exact quantum queries for odd parity without the outer two odd layers}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A second boundary modification of parity}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\calT}{\mathcal T}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\un}{\mathrm{Unif}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\bz}{\boldsymbol z}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\QE}{Q_{\mathrm E}}
+\newcommand{\K}[2]{K_{#1}^{(#2)}}
+\newcommand{\Q}[2]{q_{#1}^{(#2)}}
+\newcommand{\U}[2]{U_{#1}^{(#2)}}
+\newcommand{\gam}[2]{\gamma_{#1}^{(#2)}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\sffamily COMPUTATION AND COMPLEXITY}\\[10pt]
+{\LARGE\bfseries\color{ink} Exact quantum queries for odd parity\\[3pt] without the outer two odd layers}\\[8pt]
+{\large A negative quadratic form on the nonconstant subset spaces}\\[8pt]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+On $2N$ bits, accept precisely the odd weights between $3$ and $2N-3$. We construct an exact $N$-query quantum algorithm for every $N\ge3$. Two polynomial directions change at every sufficiently long stage of the parity recursion. The first change admits a positive decomposition by averaging over subsets. For the second, we prove that the correction kernel is negative definite on the orthogonal complement of the constants. Its coefficients in an intersection basis are negative moments of a positive polynomial times a beta density. We also combine the two boundary constructions with a finite obstruction calculation to classify every extremal symmetric total function of even length through 32 bits.
+\end{abstract}
+
+\section{Result and preliminaries}
+For $n=2N$ define
+\[
+         F_N(x)=\mathbf 1\{|x|\in\{3,5,\ldots,2N-3\}\}.
+\]
+\begin{theorem}\label{th:main}
+For all $N\ge3$, $F_N$ has exact quantum query complexity $N$, exact nonadaptive quantum query complexity $2N-1$ and deterministic classical query complexity $2N$.
+\end{theorem}
+The latter two statements follow from \cite[Theorem 12]{mjm} and the classical adversary answering the first $n-1$ distinct queries with two ones and $n-3$ zeros, respectively. The full-parity Fourier coefficient is $-1/2+2n/2^n\ne0$, since we remove $2n$ inputs from odd parity. Each query increases amplitude degree by at most one, so the acceptance probability needs at least $n/2$ queries. We prove the upper bound in the standard bit oracle model with unrestricted input-independent unitaries.
+
+This is $B_{N,N-3}$ of \cite{d77}. The number of accepting layers $N-2$ is unbounded. The theorem extends beyond the range of \cite[Theorem 1]{d77} as soon as $N\ge16$. It is a family within the symmetric extremal-layer problem in \cite[Section 5]{ye} and \cite[Section 3.4.2]{xu}. The two preceding manuscripts are included with this paper. We recall the identities we use from them.
+
+Let $z_i=(-1)^{x_i}$, $t=N-|x|$ and $s=t^2$. For $2R$ signs of sum $2t$, set
+\[
+ \U{j}{R}(t)=[y^j](1+y)^{R+t}(1-y)^{R-t},\qquad
+ \K{j}{R}=\frac{\U{j}{R}}{\binom{2R}j}
+     =\gam{j}{R}\Q{j}{R},\qquad \gam{j}{R}=\frac{2^j}{\fall{2R}j}.
+\]
+Here $\fall{b}j$ denotes a falling factorial. Thus $U$ is the elementary symmetric sum, $K$ is the average on a uniform $j$-subset and $q$ is monic. At a stage with $k$ queries to undo, $1\le k\le N$, index the levels by $l=0,\ldots,k$. Write
+\[
+       j=k-l,\quad R=N-l,\qquad
+       W_l(s)=\prod_{a=0}^{l-1}((N-a)^2-s).
+\]
+Let $P_l$ be the monic direction at level $l$, with stage suppressed. We require
+\begin{equation}\label{eq:e}
+  1=\sum_{l=0}^{k-1}e_l W_l(s)
+       \big(P_l^2+((N-l)^2-s)P_{l+1}^2\big),\qquad e_l\ge0 .
+\end{equation}
+Set $e_{-1}=e_k=0$, $\alpha_l=e_{l-1}+e_l$. All $P_l(N-l)$ are positive. Successive evaluation at $N,N-1,\ldots,N-k$ uniquely determines every $\alpha_l$. A query on levels $l,l+1$ acts by
+\begin{equation}\label{eq:map}
+        (a,b)\longmapsto \frac1R(ta+(R^2-s)b,\ a-tb).
+\end{equation}
+As proved in \cite[Section 2]{d78}, these are polynomial coordinates on normalized lists of mixed pairs, with amplitude prefactors $\sqrt{W_l}$. The query is implemented by the uniform and centered sign directions on the remaining $2R$ positions. Split each level between its two neighbors according to $e_l$. If the outgoing directions agree up to scalars with the next row, then fixed rotations merge them. The norm identity and uniqueness force the coefficients at that row. At $k=0$ one reaches a constant unit vector, so reversing the operations gives an exact algorithm.
+
+\section{The two exceptional directions}\label{sec:dirs}
+At $k=N$ take
+\[
+ P_0=t^2\Q{N-2}{N-2},\qquad P_1=t\Q{N-2}{N-2},\qquad
+ P_l=\Q{N-l}{N-l}\quad (l\ge2).
+\]
+For $j\ge1$ the roots of $\Q{j}{j}$ are $-j+1,-j+3,\ldots,j-1$, since complementary subsets cancel at odd weights. This is exactly the terminal row in \cite[Lemma 5]{d77} with $m=N-3$. For $N\ge4$ that lemma, which holds for arbitrary $m$, proves compatibility and positivity at the radii by interlacing. For $N=3$ every direction is simply $t^{k-l}$, and \eqref{eq:map} gives compatibility directly. With $k$ decreasing, define each new direction by making the first component of \eqref{eq:map} monic. For $l\ge2$ it remains $\Q{j}{R}$ by \cite[Section 5]{d78}.
+
+For $k\ge2$ the level $l=1$ is the top direction of the preceding paper on $2(N-1)$ bits at stage $k-1$, since the entire subarray evolves independently. For general half-length $M$ and stage $b\le M$ define
+\begin{equation}\label{eq:d2}
+     g_b^{(M)}=\rho_b^{(M)}\K{b}{M}+\tau_M\U{b-2}{M-1},\qquad
+     \tau_M=4/2^{2M},\quad
+     \rho_b^{(M)}=1-\tau_M\sum_{\substack{0\le i<b\\i\equiv b\pmod2}}\binom{2M}i.
+\end{equation}
+The second term is zero if $b<2$. It is the sum of all lower Fourier layers of this parity with coefficient $\tau_M$, by division of the generating function by $1-y^2$. Thus, putting $\rho_1^*=\rho_{k-1}^{(N-1)}$ and $\gamma_1^*=\gam{k-1}{N-1}$, we have $P_1=g_{k-1}^{(N-1)}/(\rho_1^*\gamma_1^*)$.
+
+\begin{lemma}\label{lem:mix}
+At every stage $g=P_0/P_0(N)$ is a mixture with nonnegative coefficients summing to one of the $\K{i}{N}$ for $i\le k$ of parity $k$. Its weight $\rho$ at $k$ is positive. Also $(\rho_1^*)^2\ge1/(k-1)$ for $k\ge2$.
+\end{lemma}
+\begin{proof}
+At $k=N$, $\U{N-2}{N-2}$ is the coefficient of $y^{N-2}$ in the full generating function divided by $(1-y^2)^2$, so its expansion in the $U$ basis is nonnegative. Multiplication by $t$ toggles a position with positive scale, preserving nonnegativity. Normalization follows by evaluation at $t=N$.
+
+In the downward step the new normalized level zero is
+\[
+                  \frac{t}{N}g+\frac{N^2-s}{N P_0(N)}P_1 .
+\]
+The first term has nonnegative Fourier coefficients. For the second use
+\begin{equation}\label{eq:pair}
+ 4(N^2-s)\U{i}{N-1}=(n-i)(n-i-1)\U{i}{N}-(i+2)(i+1)\U{i+2}{N}.
+\end{equation}
+Indeed sum over unordered pairs the factor $(1-z_a z_b)/2$ times the elementary symmetric sum avoiding the two positions. Each mixed pair leaves $2N-2$ signs of sum $2t$, and counting contributions gives the formula. At any degree $i<k-1$ of the new parity, \eqref{eq:d2} and \eqref{eq:pair} therefore give, up to positive scale, the coefficient $(n-1)(n-2i)\ge0$ from the lower modes. The degree $k+1$ cancels by monicity, and degree $k-1$ has positive coefficient by the leading factor in \cite[Lemma 5]{d77}, or directly in the monomial case. Evaluation at $N$ gives one again.
+
+Finally the lower-parity binomial sum in \eqref{eq:d2} is $\sum_{i=0}^{b-2}\binom{2M-1}i$ by Pascal's identity. For fixed $b\ge1$ its product with $\tau_M$ is twice a binomial lower tail and decreases weakly with $M$. Thus
+\[
+       \rho_b^{(M)}\ge \rho_b^{(b)}=2\binom{2b}b/4^b\ge 1/\sqrt b .
+\]
+The last inequality starts with equality at one and follows by comparing $(2b+1)/(2b+2)$ with $\sqrt{b/(b+1)}$. Take $b=k-1$.
+\end{proof}
+
+\section{Why a conditional sign suffices}\label{sec:reduce}
+First keep the actual $P_0$ but use ordinary monic Krawtchouk polynomials at all lower levels. By Lemma~\ref{lem:mix} and \cite[Lemma 3]{d78}, this gives nonnegative edges $\widetilde e_l$ with $\widetilde e_0=(\rho\gam{k}{N})^2$. When $k\le2$ no other direction needs changing. Suppose $k\ge3$. We change $P_1$ and leave $P_0,P_2,\ldots$ fixed.
+
+The edge $e_0=\widetilde e_0$ is unchanged. At $t=N-1$ the normalization \eqref{eq:e} forces
+\[
+       \alpha_1=e_0+e_1=\frac{(1-g(N-1)^2)(\rho_1^*\gamma_1^*)^2}{n-1},
+       \qquad
+       \alpha_1=(\rho_1^*)^2(\widetilde e_0+\widetilde e_1).
+\]
+If $\mu$ is the mean subset size in Lemma~\ref{lem:mix}, $g(N-1)=1-\mu/N$ with $k\rho\le\mu\le k$. Therefore $1-g(N-1)^2\ge k\rho(n-k)/N^2$. Since $\gam{k}{N}/\gamma_1^*=(n-k)/(N(n-1))$,
+\[
+          \frac{\alpha_1}{e_0}\ge
+            \frac{k(n-1)(\rho_1^*)^2}{(n-k)\rho}
+            \ge \frac{k(n-1)}{(k-1)(n-k)}>1 .
+\]
+This proves $e_1>0$.
+
+To treat later edges, use a local half-length $M=N-1$ and local stage $b=k-1$. Put $g'=g_b^{(M)}$ and $\rho'=\rho_b^{(M)}$. Expand
+\begin{equation}\label{eq:omega}
+        (g')^2-(\rho')^2(\K b M)^2=\sum_{h=0}^{b-1}\omega_h\K{2h}M .
+\end{equation}
+The coefficients are probabilities from two subsets with at least one size below $b$, so their sum is $1-(\rho')^2$. On the $(b-1)$-subsets of $2M-1$ positions let $A_h$ be the symmetric averaging matrix for distance $|S\setminus T|=h$.
+\begin{lemma}\label{lem:key}
+For every $2\le b\le M$ the matrix $\sum_h\omega_h A_h$ is negative definite on the orthogonal complement of the constant vector.
+\end{lemma}
+We prove the lemma below. We explain how it closes the construction. By the distinguished-position decomposition of \cite[Sections 3 and 7]{d78}, write the local ordinary edges as $B'_i$, $0\le i<b$, and let $\Gamma'_i>0$ denote the coefficients of the identity operator. In particular $\Gamma'_0=(\gamma_1^*)^2$. The polynomial $\K{2h}M$ has the expansion $\sum_i\Gamma'_i\lambda_{i,h}B'_i$, where the $\lambda_{i,h}$ are the eigenvalues of $A_h$ on the respective orthogonal subset spaces. This follows by averaging the quadratic form on the sign products of subsets containing a distinguished position. The term for $i=0$ is the constant-vector projector, with $\lambda_{0,h}=1$. For $i>0$ Lemma~\ref{lem:key} gives $\sum_h\omega_h\lambda_{i,h}<0$.
+
+Let $\eta=\widetilde e_0+\widetilde e_1$. For any new edges with $\alpha_1=(\rho')^2\eta$, separate the modified norm into its ordinary level-one version at those same new edges and the additional term
+\[
+     \alpha_1 W_1\big(P_1^2-(\Q b M)^2\big)
+      =\frac{\eta W_1}{(\gamma_1^*)^2}\big((g')^2-(\rho')^2(\K b M)^2\big).
+\]
+Since $W_1B'_i$ is the original ordinary edge polynomial at level $i+1$, this additional term is canceled exactly by taking
+\begin{equation}\label{eq:later}
+ e_{i+1}=\widetilde e_{i+1}
+       -\frac{\eta\Gamma'_i}{(\gamma_1^*)^2}\sum_h\omega_h\lambda_{i,h},
+               \qquad 0\le i<b .
+\end{equation}
+At $i=0$ this subtracts $\eta(1-(\rho')^2)$ and gives exactly the previously determined $e_1$, verifying consistency. For $i>0$ the correction increases each coefficient. This proves \eqref{eq:e} subject to Lemma~\ref{lem:key}.
+
+At the terminal stage accept the odd levels $l\ge3$. At $|t|\le N-3$ of parity $N-3$, the directions at $l=0,1,2$ vanish by their common factor $\Q{N-2}{N-2}$. At all ordinary levels with nonzero prefactor, the remaining weight is $|x|-l$ and must be even for the middle Krawtchouk coefficient to survive. Thus every accepted weight gives only accepting levels and every even weight gives none. Weights $1,n-1$ have $W_2=0$. By the query reversal this proves Theorem~\ref{th:main} once the sign lemma is proved.
+
+\section{The subset kernel in intersection coordinates}
+In this section relabel the local parameters $(M,b)$ as $(N,k)$, with $2\le k\le N$. Put
+\[
+ n=2N,\quad p=k-1,\quad q=n-k,\quad r=N-k,\quad
+ L=q-p=2r+1,\quad \tau=4/2^n,\quad \rho=\rho_k^{(N)} .
+\]
+For two $p$-subsets of $n-1$ positions let $x$ be their intersection size, $h=p-x$ their distance. Write
+\[
+ \beta=\frac{2\rho}{\tau\binom nk},\quad U=\U{k}{N},\quad B=\U{k-2}{N-1},
+ \qquad B^2+\beta U B=\sum_{h=0}^p V_h\U{2h}{N}.
+\]
+By \eqref{eq:d2} and \eqref{eq:omega}, $\omega_h=\tau^2\binom n{2h}V_h$. Define the rescaled matrix entry
+\begin{equation}\label{eq:entry}
+ D_x=\frac{p!\,q!}{n!\,\tau^2}\frac{\omega_h}{\binom ph\binom qh}
+     =\frac{h!^2 x!(L+x)!}{(2h)!(n-2h)!}V_h .
+\end{equation}
+The factor on the left is positive and independent of $x$.
+
+\begin{lemma}\label{lem:mom}
+Write $k^{\overline i}=k(k+1)\cdots(k+i-1)$ and let
+\[
+ C(u)=\sum_{i=0}^r
+       \frac{\binom ri\fall{r+1/2}{i}}{k^{\overline i}}u^i,\qquad
+ S_a=\frac14\int_0^1 u^{a-1}(1-u)^{1/2}C(u)\,du\quad(a\ge1).
+\]
+Then on the entire intersection grid $0\le x\le p$,
+\begin{equation}\label{eq:mom}
+       D_x=\frac{\beta p}{k(L+1)}
+               -\sum_{a=1}^p \frac{S_a}{\binom pa}\binom xa .
+\end{equation}
+\end{lemma}
+Each $S_a$ is strictly positive. The matrix with entries $\binom{|S\cap T|}{a}$ is the Gram matrix of incidence vectors of the $a$-subsets in $S$ and $T$. At $a=p$ it is the identity. The first term in \eqref{eq:mom} is constant in both subsets, so it vanishes as a quadratic form perpendicular to constants. This proves Lemma~\ref{lem:key} from Lemma~\ref{lem:mom}.
+
+\section{Proof of the moment formula}
+\paragraph{A recurrence from the subset product.}
+Since $U=\U{k}{N-1}-B$ by the generating function, the polynomial is
+$\beta\U{k}{N-1}B+(1-\beta)B^2$. For elementary symmetric sums on $2N-2$ positions the product coefficient at a specified symmetric difference of size $2h$ counts choices inside and outside that difference. Also $\U{2h}{N-1}=\sum_{i=0}^h\U{2i}{N}$. It follows, taking $V_{p+1}=0$, that
+\[
+ V_h-V_{h+1}=
+      \beta\binom{2h}{h-1}\binom{n-2-2h}{p-h}
+       +(1-\beta)\binom{2h}h\binom{n-2-2h}{p-1-h}.
+\]
+We take out-of-range binomial coefficients as zero. The product coefficients here involve degree at most $2p\le 2N-2$, so equality on all layers of this smaller cube is sufficient. Substituting \eqref{eq:entry} gives
+\begin{align}
+ &(k-x)(2x+L+1)(2x+L)D_x
+      -2(2p-2x+1)x(L+x)D_{x-1} \nonumber\\
+ &\hspace{27mm}=\beta(p-x)(L+x)+(1-\beta)x(k-x).\label{eq:rec}
+\end{align}
+The second term is zero at $x=0$. This gives $D_0=\beta p/(k(L+1))$.
+
+\paragraph{The corresponding recurrence in the binomial basis.}
+For $a\ge1$ write $S_a^*=-\binom pa\Delta^a D_0$ up to $a=p$, and set $S_0^*=0$ for use with a zero multiplier. Directly at $x=1$ in \eqref{eq:rec} we get
+\begin{equation}\label{eq:s1}
+  (L+2)(L+3)S_1^*=(k+L)\frac{n\beta}{k(L+1)}-p .
+\end{equation}
+For $2\le a\le p$ the equations are
+\begin{align}
+ A_a S_a^*+B_a S_{a-1}^*+C_a S_{a-2}^*&=p\,\mathbf 1_{\{a=2\}},\label{eq:tri}\\
+ A_a&=(2a+L+1)(2a+L),\nonumber\\
+ B_a&=2k+L-L^2+(a-1)(4k+2-4L-8a),\nonumber\\
+ C_a&=-4(a-2)(k+1-a).\nonumber
+\end{align}
+To check the expansion, let $\mathcal D D_x=x(D_x-D_{x-1})$. The left of \eqref{eq:rec} equals
+\[
+ [kL(L+1)+(2k+L-L^2)x]D_x+2(2p+1-2x)(L+x)\mathcal D D_x.
+\]
+Use $\mathcal D\binom xa=a\binom xa$ and $x\binom xa=a\binom xa+(a+1)\binom x{a+1}$. The coefficient at $a=2$ on the right of \eqref{eq:rec} is $-2$, and higher ones vanish. After multiplying each equation by $-\binom pa/(k-a)$ we obtain \eqref{eq:tri}. Each $A_a>0$.
+
+\paragraph{Initial moment.}
+Put $T_i=\fall{L}{2i}\, i!/((2i+1)!\, k^{\overline i})$ for $0\le i\le r$, with $T_{r+1}=0$. We first show
+\begin{equation}\label{eq:betasum}
+                 \frac{n\beta}{k(L+1)}=\sum_{i=0}^r T_i.
+\end{equation}
+Indeed by Pascal's identity and symmetry,
+\[
+ \beta\binom nk=\sum_{j=0}^L\binom{n-1}{p+j},\qquad
+ \frac{\binom{n-1}{p+j}}{\binom{n-1}p}
+    =\sum_{i=0}^j\binom ji\frac{\fall{L-j}{i}}{k^{\overline i}}.
+\]
+The latter is Vandermonde's identity, equivalently the expansion of $(k+L-j)^{\overline j}/k^{\overline j}$ by choosing $i$ factors from the integer increment in the falling-factorial binomial theorem. Summing over $j$ uses $\sum_j\binom ji\binom{L-j}i=\binom{L+1}{2i+1}$. Divide by $L+1$ to obtain \eqref{eq:betasum}.
+
+The beta integral and the displayed coefficients of $C$ give
+\[
+               S_1=\sum_{i=0}^r \frac{T_i}{2(2i+3)} .
+\]
+To check, the coefficient of $u^i$ in $C$ equals $\fall L{2i}/(4^i i! k^{\overline i})$ and $\tfrac14\int_0^1 u^i(1-u)^{1/2}du=4^i i!(i+1)!/(2i+3)!$. Finally
+\[
+ (k+i)T_{i+1}+(L-i+1)T_i
+        =\frac{(L+2)(L+3)}{2(2i+3)}T_i .
+\]
+This follows by substituting the ratio of successive terms, including $i=r$. Summing gives $(L+2)(L+3)S_1=(k+L)\sum_iT_i-(k-1)$. By \eqref{eq:s1} and \eqref{eq:betasum} this is the required initial moment.
+
+\paragraph{All remaining moments.}
+The ratio of consecutive coefficients of $C$ gives the differential equation
+\[
+ u(1-u)C''+[k+(2r-\tfrac12)u]C'-r(r+\tfrac12)C=0.
+\]
+For $G(u)=\sqrt{1-u}\,C(u)$ this becomes
+\begin{align*}
+ 4u(1-u)^2 G''+4(1-u)[k+(L-\tfrac12)u]G'
+      +[2k+L-L^2+L(L+1)u]G=0 .
+\end{align*}
+Multiply by $u^{a-2}/4$ and integrate from zero to one. Transfer derivatives to the polynomial factors by integration by parts twice in the first term and once in the second. The endpoint $1$ contributes zero because $G=O((1-u)^{1/2})$ and $G'=O((1-u)^{-1/2})$. At zero all boundary terms vanish for $a>2$. For $a=2$ they sum to $1-k$ since $G(0)=1$. The remaining coefficients of $u^{a-1},u^{a-2},u^{a-3}$ multiplying $G/4$ are $A_a,B_a,C_a$ of \eqref{eq:tri}, with the last absent at $a=2$. Hence the moments $S_a$ satisfy the same triangular recurrence. Together with the initial moment this proves \eqref{eq:mom}, Lemma~\ref{lem:key} and Theorem~\ref{th:main}. \hfill$\square$
+
+\section{A complete classification through 32 bits}\label{sec:small}
+\begin{corollary}\label{cor:32}
+Let $1\le N\le16$. Among all nonconstant symmetric total Boolean functions on $2N$ bits, precisely $2N$ have exact quantum query complexity $N$. Their minority weights, counted by distinct weights and allowing either output to be the minority, are exactly
+\[
+        N-m,\ N-m+2,\ \ldots,\ N+m,\qquad 0\le m<N .
+\]
+\end{corollary}
+\begin{proof}
+For $m\le12$ this is \cite[Theorem 1]{d77}. For $m\ge13$ only $N-m=1,2,3$ can occur in this range. Sufficiency follows respectively by parity, \cite[Theorem 1]{d78} and Theorem~\ref{th:main}. For parity the usual one-query comparison of each disjoint pair gives $N$ queries, and the degree is $2N$.
+
+For necessity we give a finite calculation using \cite[Sections 2--4]{d77}. In coordinates $t=N-|x|$, an accepting set $A$ of $m+1$ weights must contain both endpoints of $[-m,m]$ and lie inside it. Its interior products of $m+a$ and $m-a$ must agree. Omit the target progression. Exclude sets containing the first three points from both ends by strict log concavity. For each remaining arrangement evaluate its required relation at each listed $N$.
+\begin{center}\small
+\begin{tabular}{rcrrrrr}
+\toprule
+$m$ & $N$ & Product & Concavity & Asymmetric & Symmetric & Survive\\
+\midrule
+13 & $14,15,16$ & 2127 & 278 & 1136 & 713 & 0\\
+14 & $15,16$ & 3507 & 414 & 1708 & 1385 & 0\\
+15 & $16$ & 4943 & 904 & 1400 & 2639 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first four counts are arrangements per row. Across the six parameter pairs this requires $3\cdot1849+2\cdot3093+4039=15772$ tests. For asymmetric arrangements test the leading coefficient of the Hermite interpolant. For symmetric ones test the first deviation from alternating labels, using the earlier triangular equations for the same label. None of the required zero relations holds.
+
+The integer script \texttt{layers\_small.py} uses the generation and transposed equations of \texttt{symmetric\_exclude.py} and evaluates the rational data directly. The standalone \texttt{layers\_mod.py} instead matches subsets of positive and negative distances by reduced product ratios. It computes the jets by the telescoped formulas and uses confluent Newton interpolation followed by forward substitution, all modulo $1000000007$. Every denominator is checked invertible. A nonzero residue proves the rational value nonzero. The reports agree exactly. No extrapolation to larger $N$ is used. Each of the $N$ arrangements gives two output orientations.
+\end{proof}
+
+\section{Checks and scope}
+The analytic proof of Theorem~\ref{th:main} uses no size cutoff. Two independent finite tests are supplied to detect errors.
+\begin{itemize}
+\item \texttt{layers\_moments.py} counts ordered subset pairs directly, checks \eqref{eq:rec}, compares all differences with rational beta moments, and separately evaluates the nonconstant eigenvalues of the distance matrices. For $2\le k\le N\le32$ it checks 496 cases, 5,456 positive moments and 5,456 negative eigenvalues.
+\item \texttt{layers\_build.py} begins with the terminal root products. It solves the triangular norm equations and recovers every direction by the inverse query and finite differences. It tests the measurement, Fourier signs, the lower bound on $\rho_1^*$ and the constant initial state. It checks 4,956 positive edges for $3\le N\le30$.
+\end{itemize}
+Both use the Python standard library with assertions enabled. Run the first with argument 32 and the second with no arguments. These calculations have no shared project imports. The additional finite proof of Corollary~\ref{cor:32} uses the two separate exclusion calculations in Section~\ref{sec:small}. All manuscripts await external peer review.
+
+The next family would require changing three directions. In that case the kernel associated with the second direction need not have the equal lower Fourier profile of \eqref{eq:d2}. We do not infer the general centered progression conjecture or a classification for arbitrary promises. This is a paper without a claim of priority.
+
+\begin{thebibliography}{9}
+\bibitem{mjm} A. Montanaro, R. Jozsa and G. Mitchison. \href{https://arxiv.org/pdf/1111.0475\#page=18}{On exact quantum query complexity}. Algorithmica 71 (2015), Theorem 12.
+\bibitem{ye} Z. Ye, Y. Huang, L. Li and S. Zheng. \href{https://arxiv.org/pdf/2612.12924\#page=7}{A tight lower bound on exact quantum query complexity for symmetric Boolean functions}. arXiv:2612.12924 (2026).
+\bibitem{xu} G. Xu, S. Xue, H. Zhang and M. Wu. \href{https://arxiv.org/pdf/2612.09507\#page=23}{Estimating exact quantum query complexity, bounds and NP-hardness}. arXiv:2612.09507 (2026).
+\bibitem{d77} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R094}{R094}. \emph{Which symmetric total functions attain the exact quantum query bound?} Lemma 5.
+\bibitem{d78} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R095}{R095}. \emph{Exact quantum queries for even parity with both endpoints removed}. Sections 2--5 and 7.
+\end{thebibliography}
+\end{document}

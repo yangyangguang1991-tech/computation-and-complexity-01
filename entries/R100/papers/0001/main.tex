@@ -1,0 +1,85 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec,adjustbox}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{RGB}{20,48,68}
+\definecolor{sea}{RGB}{5,100,98}
+\definecolor{slate}{RGB}{67,83,94}
+\hypersetup{pdftitle={Mathematical overview},pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0},colorlinks=true,linkcolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\footnotesize Computation and Complexity}
+\fancyhead[R]{\footnotesize First edition v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}
+\newcommand{\lead}[1]{\par{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\titleline}[1]{\par\noindent{\LARGE\bfseries\color{ink}#1\par}\nobreak\vspace{.5em}\nobreak}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\loc}{P_{\overline{\rm LOCC}}}
+\newcommand{\sep}{P_{\rm SEP}}
+\newcommand{\one}{P_{\to}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\begin{document}
+\titleline{Dimensions of maximal quantum codes under a single bit flip}
+
+\lead{The complete answer on 31 qubits}
+We consider codes correcting any single bit flip at an unknown position. An extension may add arbitrary complex superpositions. A code is maximal if no proper extension corrects the same error set. Its dimension counts mutually orthogonal logical states.
+
+Suppose the quantum code contains at least $67{,}108{,}834$ computational basis vectors indexed by distinct 31-bit strings. Theorem 1 classifies the dimensions of maximal codes under this hypothesis. Maximality in both rows is tested against all complex subspace extensions.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lll}
+\toprule
+Code space & Maximal dimensions below capacity & Capacity\\
+\midrule
+Spanned by computational basis vectors & $67{,}108{,}834$, $67{,}108{,}835$ & $67{,}108{,}864$\\
+ & $67{,}108{,}836$, $67{,}108{,}849$ &\\
+Arbitrary complex subspace & Every integer from $67{,}108{,}834$ to $67{,}108{,}850$ & $67{,}108{,}864$\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{center}
+
+\lead{Exceeding the second largest classical size by one}
+Start with the $2^{26}$ computational basis vectors of a perfect code. Choose external words $u,v$ that conflict with 16 codewords each, with two conflicts in common. Remove these 30 basis vectors and pair them as in the proof. Adjoin the normalized difference of each pair and the normalized sum of the basis vectors for $u$ and $v$.
+\[
+      \frac{|p\rangle-|p'\rangle}{\sqrt 2}\quad\text{(15 directions)}
+      \qquad
+      \frac{|u\rangle+|v\rangle}{\sqrt 2}\quad\text{(one direction).}
+\]
+The dimension is $2^{26}-30+15+1=67{,}108{,}850$. When a common error difference maps the two external words to a deleted pair, the two inner products cancel because the pair occurs with opposite signs. The maximality argument permits arbitrary complex extensions.
+
+\lead{General formula}
+Let $n=2^t\ge32$, $m=n/2$ and $A=2^{n-1}/n$. Restrict attention to codes on $n-1$ qubits containing at least $A-n+2$ computational basis vectors. The set of dimensions of inclusion-maximal codes in this class is
+\[
+           \boxed{\ \{A\}\ \cup\ \{A-n+2,A-n+3,\ldots,A-m+2\}\ } .
+\]
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8\baselineskip\newpage\else\medskip\fi
+\titleline{Excluding larger intermediate dimensions}
+
+\lead{Dimension bound for a fixed perfect code}
+If the code contains a computational basis vector, then the error-correction equations force orthogonality of the images for distinct errors, including the identity. Indeed, a nonidentity product of two distinct allowed errors maps that vector to an orthogonal basis vector, so the corresponding scalar compression vanishes. Suppose the quantum code retains more than $A-3m+5$ basis vectors of a fixed classical perfect code $P$. At most two words outside $P$ can then occur with nonzero amplitude, since three distinct outsiders exclude at least $3m-5$ words of $P$.
+
+Write $V$ for the projection of the quantum code onto the outside coordinates. Apply every flip of weight one or two to $V$ and project back onto the span of $P$. Let $R(V)$ be the span of the resulting vectors. Maximality forces inclusion of every remaining compatible direction in the span of $P$. Hence
+\[
+         \dim\mathcal Q=A-\dim R(V)+\dim V .
+\]
+This reduces the calculation to a space with at most two outside coordinates. The argument works for $n\ge16$. At equality in the strict retention threshold, Theorem~2 supplies a counterexample.
+
+\lead{Recovery from the computational basis vectors in the code}
+Theorem 3 shows that for $n\ge32$, any binary code of length $n-1$ and minimum distance at least 3 having at least $A-n+2$ words lies, with at most two exceptions, in a unique perfect code. This includes nonlinear codes. The five possible sizes of maximal classical codes in this range are exactly
+\[
+                    A,\quad A-m+1,\quad A-n+4,\quad A-n+3,\quad A-n+2.
+\]
+For $n\ge16$, Theorem~4 also classifies the first exceptions to completion among codes closed under bitwise complementation. Sections 4--7 prove the classification, and Section~8 gives counting and reconstruction algorithms.
+\end{document}

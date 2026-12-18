@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R056. Generic uniqueness under product Pauli settings},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R056}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Quantum tomography \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Generic uniqueness under product Pauli settings\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+The setting exponent \(g(\alpha ),\allowbreak\) with \(\alpha =\log _{2}(r)/\allowbreak n,\allowbreak\) equals \(\alpha\) up to \(\alpha =(\log_2 3)/2\). This places the transition at rank \(3^{n/\allowbreak 2}\) in the generic exact-probability problem.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} quantum tomography, the transition scale.}\par
+\section{Hypotheses and scope}
+The fixed nonzero spectrum extension uses \(r\le D/\allowbreak 2.\) At full rank a flat prescribed spectrum gives a singleton orbit. Exact uniqueness alone supplies no noise stability.
+\section{Mathematical argument}
+Fix the settings before sampling. Compare almost every \(\operatorname{rank}-r\) state with competitors of rank at most \(r\). The argument uses generic full rank of a local compression and a dimension estimate. Uniform error claims assume \(\alpha \le 1-\kappa\) for fixed \(\kappa>0\).
+\paragraph{The transition scale.} Write \(r = 2^{\alpha n}.\) Then \(r^{2} \le 3^{n}\) is equivalent to \(\alpha \le (\log_2 3)/2\). Hence a term proportional to \(r^{2}/\allowbreak 3^{n}\) changes from exponentially small to exponentially large at the stated threshold when \(\alpha\) stays a fixed distance from it. The equality case requires control of subexponential factors.
+\section{Evidence and reproducibility}
+Keep the settings fixed as the target varies. Verify where the exceptional set of \(\operatorname{rank}-r\) states has measure zero and which ranks are allowed for a competing state.
+\par\noindent The full proofs appear in \texttt{R056.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Jayadev Acharya, Abhilash Dharmavarapu, Yuhan Liu, Nengkun Yu. \emph{Pauli measurements are not optimal for single-copy tomography}. \href{https://arxiv.org/pdf/2502.18170\#page=2}{p.~2}\enspace \href{https://arxiv.org/abs/2502.18170}{arXiv:2502.18170}.
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \href{https://arxiv.org/abs/2611.23827}{arXiv:2611.23827}.
+\item Sabee Grewal, Meghal Gupta, William He, Aniruddha Sen, Mihir Singhal. \emph{Nearly Time-Optimal Pure State Tomography with Pauli Measurements}. \href{https://arxiv.org/abs/2601.04444}{arXiv:2601.04444}.
+\item Xian Ma et al.. \emph{Pure State Tomography with Pauli Measurements}. \href{https://arxiv.org/abs/1601.05379}{arXiv:1601.05379}. This work studies uniqueness of arbitrary pure states against competitors of any rank.
+\item Hengjian Li, Baisong Sun and Bei Zeng. \emph{Quartic Certificates for Pure-State Tomography with Pauli Measurements}. \href{https://arxiv.org/abs/2610.12320}{arXiv:2610.12320}. The certificates distinguish uniqueness among pure states from uniqueness among all states. The generic rank condition here uses a different quantifier.
+\end{enumerate}\endgroup
+
+\end{document}

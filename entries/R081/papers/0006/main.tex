@@ -1,0 +1,494 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Sender cuts when the crossing direction can change}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Heterogeneous quantum messages}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dt}{d_{\rm tr}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\newcommand{\HS}{\mathrm F}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\I}{I}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\cost}{\operatorname{cost}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Sender cuts when the crossing direction\\[.16em]can change between pairs}\\[.8em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+We prove a constant-factor criterion at small trace-norm gaps for simultaneous comparison of two unknown quantum states with heterogeneous message budgets. For each pair of senders on opposite lists, the sender with smaller quantum dimension must have at least as large a combined output dimension, with equality in either coordinate allowed. Which list has the smaller dimension may vary from pair to pair. We partition the interaction into ordered runs and extract disjoint pairs of sublists with a fixed crossing direction. The loss in the cut value is bounded by an absolute factor and an additive term of order $D^4$. We also allow comparable pairs when at least one of the two coordinate ratios is bounded by a fixed constant. A localized analysis of the sender counts allows all retained sublists to share a single random rotation in each repetition, even when no one subproblem can be solved separately.
+\end{abstract}
+
+\section{Setting and main theorem}
+The two lists $A,B$ receive fresh copies of the respective unknown states $\rho,\sigma$ on $\mathbb C^D$, one per sender. Sender $i$ may transmit a classical label from a set of size $k_i$ and a quantum register of dimension $q_i$. The messages are simultaneous. We allow input-independent public randomness, independent private randomness and a joint decoder. There is no feedback, interaction or prior entanglement. The test must distinguish $\rho=\sigma$ from $\|\rho-\sigma\|_1\ge\eps$ with probability at least $2/3$ on every promised input. Use the full trace norm and put
+\[
+ D\ge2,\qquad 0<\eps\le 1/16384,\qquad T=D^4/\eps^4 .
+\]
+Discard links with $k_iq_i=1$. With $[x]$ denoting dyadic rounding down, use the coordinates
+\[
+ \bar u_i=\min(q_i,D),\quad \bar v_i=\min(k_i q_i,D),\qquad
+ u_i=\max(1,[\bar u_i]/2),\quad v_i=\max(2,[\bar v_i]/2).
+\]
+Both are dyadic, $1\le u_i\le v_i\le [D]$, $v_i\ge2$, and each is at least a quarter of its unrounded counterpart. Every dyadic type $(u,v)$ below $(u_i,v_i)$ is available as $v/u$ labels and a quantum register of dimension $u$. Indeed $u\le[q_i]$ and $v\le[k_i][q_i]$ by dyadic rounding and nontriviality. If $v/u>[k_i]$, pack $v/(u[k_i])$ sublabels into orthogonal $u$-dimensional subspaces per classical label. The decoder can undo this packing exactly.
+
+For sublists $X,Y$ set
+\begin{align*}
+ M_{ij}&=\min(u_i,u_j)\min(v_i,v_j),\qquad
+ W(X,Y)=\sum_{i\in X,\,j\in Y} M_{ij},\\
+ \Phi(X,Y)&=\min_{X_0\subseteq X,\ Y_0\subseteq Y}
+  \big[W(X_0,X_0)+W(Y_0,Y_0)+W(X\setminus X_0,Y\setminus Y_0)\big].
+\end{align*}
+Self-sums count ordered pairs including the diagonal. Write $\Phi=\Phi(A,B)$.
+
+\begin{theorem}\label{th:main}
+Suppose every cross-list pair satisfies
+\begin{equation}\label{eq:weak}
+            (u_i-u_j)(v_i-v_j)\le0\qquad(i\in A,\ j\in B).
+\end{equation}
+For absolute $C,c,c_0>0$, if $\Phi\ge CT$ then a successful test exists with $O(\log D)$ public bits. If $\eps\le c_0/\sqrt D$, success implies $\Phi\ge cT$. The theorem also holds with \eqref{eq:weak} and the cut defined using the unrounded coordinates.
+\end{theorem}
+The unrounded claim follows from monotonicity of both roundings and a factor of at most sixteen in the pair weights. An empty list gives zero cut and precludes testing. Necessity follows from the general sender cut converse \cite[Theorem~1.1]{Cuts}, which gives $\Phi+D^6\gtrsim T$ after rounding. In the stated range $D^6/T=D^2\eps^4\le c_0^4$ can be absorbed. We prove sufficiency below.
+
+A \emph{rectangle} will mean a pair of nonempty sublists $X,Y$ on opposite sides with
+\[
+       u_i\le u_j,\qquad v_i\ge v_j \qquad (i\in X,\ j\in Y).
+\]
+The first side $X$ need not be from $A$. The fixed direction problem of \cite{Binary} treats one such rectangle. In \eqref{eq:weak} both directions may occur, with no restrictions on pairs within a list. For example both lists may contain the same set of types $(2^j,2^{h-j})$ for $0\le j\le\lfloor h/2\rfloor$. We first extract disjoint rectangles, then prove a statistical estimate that can use their \emph{sum} of cut values.
+
+\begin{lemma}\label{lem:rect}
+Under \eqref{eq:weak} there is a collection of rectangles $(X_l,Y_l)$ with pairwise disjoint sender sets, satisfying
+\begin{equation}\label{eq:extract}
+       \Phi\lesssim D^4+\sum_l\Phi(X_l,Y_l),\qquad
+       \sum_l\max_{i\in X_l}u_i\lesssim D.
+\end{equation}
+The first sides of all chosen rectangles come from the same list.
+\end{lemma}
+
+\section{The order and a cut}
+Collapse each nonempty type on each list to a tagged vertex. For a type $i$ with $n_i$ senders set $K_i=u_i v_i$ and $d_i=K_i n_i^2$. We use the elementary inequality
+\begin{equation}\label{eq:diag}
+          W(Z,Z)\lesssim\sum_i K_i n_i(Z)^2
+\end{equation}
+for an arbitrary sublist with type counts $n_i(Z)$. Indeed the matrix of pair weights normalized by $\sqrt{K_i K_j}$ has entries $2^{-(|\log_2(u_i/u_j)|+|\log_2(v_i/v_j)|)/2}$ and bounded row sums on the dyadic grid.
+
+In one pass designate $A$ as the first list and $B$ as the second. Sort all vertices by decreasing ratio $v_i/u_i$, putting $A$ first on ties. An earlier $A$ and a later $B$ then satisfy the rectangle inequalities by \eqref{eq:weak}. For opposite tags, equal ratios imply equal coordinates. Give each $A$ vertex mass $a_i=n_i u_i$ and each $B$ vertex mass $b_j=n_j v_j$. The cost of an entire pair of types in this order is $a_i b_j$. We count just such forward pairs in this pass. A second pass exchanging $A,B$ covers all remaining pairs. Counting equal types in both passes is harmless.
+
+A run is a maximal nonempty interval of consecutive vertices of one tag. Number the runs in order. Put
+\[
+ U_s=\sum_{\substack{i\in A\\\mathrm{run}(i)\le s}}a_i,\qquad
+ V_s=\sum_{\substack{j\in B\\\mathrm{run}(j)\ge s}}b_j,\qquad
+ r_s=\begin{cases}
+       \min_{i\in s}v_i/\max_{i\in s}u_i,&s\text{ on }A,\\
+       \max_{j\in s}v_j/\min_{j\in s}u_j,&s\text{ on }B .
+      \end{cases}
+\]
+The ratios $r_s$ are dyadic and nonincreasing. Across an $A$ to $B$ boundary this follows by comparing the two coordinate extrema. Across a $B$ to $A$ boundary it follows from the strict ordering of all the individual ratios, so there the decrease is by at least a factor two. In particular
+\begin{equation}\label{eq:decay}
+           r_t/r_s\le2^{-\lfloor(t-s)/2\rfloor}\quad (s<t).
+\end{equation}
+For any two runs in order with an opposite tag between them, the earlier run has every $u$ at most every later $u$, and every $v$ at least every later $v$, by transitivity through the intermediate tag.
+
+Mark run $s$ by $L$ if $r_s U_s\ge V_s$ and by $R$ otherwise. We call an $A$ run marked $R$ or a $B$ run marked $L$ weak. Define three nonnegative costs
+\begin{align*}
+ H_A&=\sum_{s:\ A,R}\ \sum_{i\in s}\min(d_i,a_i V_s),&
+ H_B&=\sum_{s:\ B,L}\ \sum_{j\in s}\min(d_j,b_j U_s),\\
+ H_C&=\sum_{s:\ L\ \mathrm{followed\ by}\ R}U_s V_{s+1}.
+\end{align*}
+A run of $A$ with no $B$ to its right has $V_s=0$ and is never weak. A run of $B$ with no $A$ to its left has $U_s=0$ and is never weak.
+
+\begin{lemma}\label{lem:cut}
+The global cut $\Phi$ is at most a constant times the sum of $H_A,H_B,H_C$ over the two passes.
+\end{lemma}
+\begin{proof}
+In each pass mark for deletion every weak vertex where the minimum uses $d_i$, including ties. Use the union of the two deletion sets on each original list to form a single cut. The self-sums are bounded by the charged diagonal terms using \eqref{eq:diag}. Every surviving forward pair incident to a weak endpoint is covered by the corresponding undeleted term $a_i V_s$ or $b_j U_s$. A surviving forward pair with neither endpoint weak starts at an $L$ run and ends at an $R$ run, hence crosses at least one consecutive boundary of that form. All forward pairs across such a boundary cost $U_s V_{s+1}$ in total. The two passes cover every surviving pair.
+\end{proof}
+
+\section{Extracting disjoint rectangles}
+Within one pass put the individual senders on $A$ consecutively on a line in run order, assigning to sender $i$ an interval of length $u_i$. Put the $B$ senders in reverse run order on a second line with lengths $v_j$. Thus $U_s,V_s$ are distances from the respective origins. All intervals are open on the left and closed on the right. When selecting an interval on a line we take only senders whose whole intervals are contained in it. The lost length is at most $2D$. For a sublist on either line, its mass is the sum of its lengths.
+
+In any rectangle a surviving pair of sublists of masses $x',y'$ has cross cost $x'y'$. Two lower bounds will also be useful. If all first coordinates on the first list are at most $b$ and all second coordinates at least $v$, a sublist of mass $x_0$ has self-cost at least $(v/b)x_0^2$. Indeed $M_{ij}\ge(v/b)u_i u_j$. If on the second list the first coordinates are at least $b$ and second at most $v$, its sublist of mass $y_0$ has self-cost at least $(b/v)y_0^2$.
+
+\subsection{Weak runs on the second list}
+Group the weak $B$ runs by $z\le U_s<2z$, with $z$ a power of two. For each nonempty group let $Y$ be all its senders, $y$ their total mass, and $s$ its first run. Then
+\[
+       y\le V_s\le r_s U_s<2r_s z,\qquad
+       \text{group contribution to }H_B\le2zy\le4r_s z^2 .
+\]
+The groups with $z<8D$ therefore cost $O(D^3)$ altogether by dyadic summation, as $r_s\le D$. For other groups take $X$ from the interval $(z/2,z]$ on the first line, of mass $x\ge z/4$. All these senders precede $s$, so $(X,Y)$ is a rectangle. They have $u_i\le\min_{j\in s}u_j$ and $v_i\ge\max_{j\in s}v_j$.
+
+Consider any cut of this rectangle. If it deletes at least half the mass of $X$, the first self-cost is at least $r_s z^2/64$. Otherwise a mass at least $z/8$ survives on $X$. For every type $j$ on $Y$ losing at least half its senders, its own deleted pairs pay $d_j/4$ or more. For every other type its surviving cross cost is at least $z b_j/16$, and its term in $H_B$ is at most $2z b_j$. These lower bounds can be added since they use distinct pairs. In either case the group contribution is $O(\Phi(X,Y))$. The rectangles for distinct $z$ are disjoint on both lists.
+
+\subsection{Weak runs on the first list}
+Now group the weak $A$ runs by $z\le V_s<2z$. Use all their senders as $X$ and let $s$ be the last such run for this $z$. Its positive $V_s$ ensures that there is a later $B$ run, so $r_s\ge1$ by monotonicity. The total mass $x$ satisfies
+\[
+       x\le U_s<V_s/r_s<2z/r_s,\qquad
+       \text{group contribution to }H_A\le 2zx\le4z^2/r_s .
+\]
+Groups with $z<8D$ cost $O(D^2)$ altogether. For the others take $Y$ from $(z/2,z]$ on the second line. Its mass $y$ is at least $z/4$. These senders all follow $s$ and have $u_j\ge\max_{i\in s}u_i$, $v_j\le\min_{i\in s}v_i$. Hence $(X,Y)$ is a rectangle. Deleting half the mass of $Y$ costs at least $z^2/(64r_s)$ in its self-sum. Otherwise each type $i$ on $X$ pays either at least $d_i/4$ in its deleted pairs or at least $za_i/16$ in surviving cross pairs. This covers the group up to a constant. Again the rectangles are pairwise disjoint.
+
+\subsection{Boundaries between the two marks}
+For an $L$ to $R$ boundary at $(s,s+1)$ write $x_s=U_s$, $y_s=V_{s+1}$. Using $U_s\le U_{s+1}$ and $V_s\ge V_{s+1}$ gives
+\begin{equation}\label{eq:sandwich}
+          r_{s+1} x_s<y_s\le r_s x_s .
+\end{equation}
+Both masses are positive. Also $1\le r_{s+1}\le r_s\le D$, since an $A$ run with positive suffix mass precedes some $B$ run. Boundaries with either mass below $8D$ each cost at most $64D^3$. There are $O(1+\log D)$ boundaries by \eqref{eq:decay}, so their combined cost is $O(D^4)$.
+
+For every remaining boundary take $X$ and $Y$ from $(x_s/2,x_s]$ and $(y_s/2,y_s]$ on their respective lines. These form a rectangle with masses at least $x_s/4$ and $y_s/4$. Every first-list sublist of $X$ of mass $x_0$ has self-cost at least $r_s x_0^2$. If $s$ has tag $A$, take its maximum $u$ and minimum $v$ as the bounding coordinates, using the order between runs. If $s$ has tag $B$, use its minimum $u$ and maximum $v$. Likewise a sublist of $Y$ of mass $y_0$ has self-cost at least $y_0^2/r_{s+1}$, using the minimum $u$ and maximum $v$ at a $B$ run $s+1$, or the maximum $u$ and minimum $v$ at an $A$ run $s+1$. Thus if a cut deletes at least half of either mass it costs at least $x_s y_s/64$ by \eqref{eq:sandwich}. Retaining half of each costs at least as much in cross pairs.
+
+We thin these rectangles to make them disjoint. First group the boundaries by $\lfloor\log_2 x_s\rfloor$, keeping the earliest $s$ in each group. For the $j$-th later boundary $t$ in the group, $t-s\ge2j$ since $L$ to $R$ transitions cannot be consecutive. Consequently
+\[
+ x_t y_t\le r_t x_t^2
+ \le 4\cdot2^{-(j-1)}r_{s+1} x_s^2
+ \le 4\cdot2^{-(j-1)}x_s y_s .
+\]
+Thus this selection loses a factor at most nine. Among the survivors group by $\lfloor\log_2 y_s\rfloor$, keeping the latest boundary $t$ per group. For the $j$-th earlier $s$ in that group,
+\[
+ x_s y_s\le y_s^2/r_{s+1}
+ \le 4\cdot2^{-(j-1)}y_t^2/r_t
+ \le 4\cdot2^{-(j-1)}x_t y_t .
+\]
+This costs at most another factor nine. Keep the most valuable of the four parity classes of the two integer exponents. Between successive survivors the first mass increases by a factor at least two and the second decreases by a factor at least two, since the masses are respectively nondecreasing and nonincreasing to begin with. This ensures disjoint intervals on both lines.
+
+\subsection{Number of occurrences of each first-list type}
+In each of these three families an entire first-list run can meet at most two different selected first sides. This is immediate for the grouping by weak $A$ runs. For weak $B$ runs, let the first-list run occupy $(m,t]$. If it meets a selected interval $(z/2,z]$, then $z>m$ and $z<2t$. A $B$ run has prefix mass in $[z,2z)$, and no such prefix mass lies strictly between $m$ and $t$. Thus $2z>t$. There are at most two dyadic values in $(t/2,2t)$. In the boundary construction an intersecting interval has $t\le x_s<2t$ since $x_s$ is a run endpoint. At most one survives the factor-two separation.
+
+Write $\mathcal H$ for the sum of all three costs over the two passes. Choose the single family among the six having the largest sum of rectangle cut values. The estimates prove
+\begin{equation}\label{eq:extracted}
+       \Phi\lesssim\mathcal H\lesssim D^4+\sum_l\Phi(X_l,Y_l).
+\end{equation}
+The first inequality is Lemma~\ref{lem:cut}. Each first-side type occurs at most twice by the run argument. Hence
+\[
+ \sum_l\max_{i\in X_l} u_i\le 2\sum_{v\le [D]}\sum_{u\le v} u\le8D
+\]
+where this and all sums over dimensions are dyadic. This proves Lemma~\ref{lem:rect}.
+
+\begin{corollary}\label{cor:score}
+For all finite lists under \eqref{eq:weak}, $\Phi\asymp\mathcal H$. Thus sorting the types and scanning their runs suffices to estimate the cut within constant factors.
+\end{corollary}
+\begin{proof}
+For any disjoint rectangles, $\sum_l\Phi(X_l,Y_l)\le\Phi$ by restricting a minimizing cut and keeping disjoint subsets of its ordered pairs. Replace each sender by $t$ distinct copies. The ordering and marks are unchanged and the replicated $\mathcal H$ is $t^2\mathcal H$. Replicating a minimizing cut gives an upper bound $t^2\Phi$ on the new cut minimum. Apply \eqref{eq:extracted}, divide by $t^2$ and let $t$ tend to infinity.
+\end{proof}
+
+\section{One measurement for many directions}
+We give the statistical argument, including the dependence on counts, so that no sufficiency result for an individual rectangle is required. The moment and encoding methods in the following sections come from \cite{Crossed,Shears,Binary}. We will keep precise dimension dependence in the costs of incomplete groups.
+
+Pad by zero to the least power of two $N\ge D$. For one repetition apply a single common Haar unitary $G$ to every copy. The settings after $G$ are deterministic. We use Hermitian tensor Paulis $H$ indexed by binary $(x,z)$ masks, with $Y$ on an overlapping bit. The first qubit is the least significant bit. A prefix channel of type $(u,v)$ keeps the first $\log_2 u$ qubits, dephases the next $\log_2(v/u)$ as a label, and traces out all remaining qubits. This retains the algebra of masks $x<u,z<v$. We may apply a fixed unitary before this channel. Lifting retained observables to the rotated input preserves products and adjoints since it amounts to adding identities on traced qubits and conjugating by the fixed unitary. Any label packing is undone first.
+
+\begin{lemma}\label{lem:measure}
+Take any set of distinct nonidentity Pauli directions. Suppose direction $H$ is available on $a_H,b_H\ge2$ assigned senders on the respective lists. One sender uses only one channel, but its algebra may support many directions. For weights $0<w_H\le\min(a_H,b_H)^2$ put $Z=\sum_H w_H>0$. There is a single joint observable $F$ whose outcome satisfies, with $\mu=\tr((\rho-\sigma)^2)$,
+\begin{equation}\label{eq:variance}
+ \E F=\mu,\qquad
+ \E(\E[F\mid G])^2\lesssim\mu^2,\qquad
+ \E\Var(F\mid G)\lesssim D\mu/\sqrt Z+D^2/Z.
+\end{equation}
+The same estimates hold for a weighted average over disjoint experiments sharing $G$, with weights proportional to their respective $Z_l$ and $Z=\sum_l Z_l$.
+\end{lemma}
+\begin{proof}
+For each $H$ add the two averages of $H\otimes H$ over unordered pairs of distinct assigned senders within each list, and subtract twice the cross-list pair average. Denote this operator by $F_H$, with each factor represented on the corresponding message. Measure
+\[
+       F=\frac{N^2-1}{NZ}\sum_H w_H F_H.
+\]
+Individual operators need not commute. For padded $X=\rho-\sigma$ write $X_G=GXG^*$ and use the same convention for any matrix. The conditional mean of $F_H$ is $(\tr X_G H)^2$. The Haar second moment gives $\E(\tr X_G H)^2=N\mu/(N^2-1)$, and the fourth gives $\E(\tr X_G H)^4\lesssim\mu^2/N^2$. This proves the first two estimates by convexity.
+
+For completeness, the Haar average of a tensor under simultaneous conjugation is the orthogonal projection onto the permutation span by Schur--Weyl duality. For tensor degree $j\le4$ the permutation Gram matrix has diagonal $N^j$ and off-diagonal entries at most $N^{j-1}$, by tracing cycles. For $N\ge48$ the inverse has maximum row sum $O(N^{-j})$ in absolute values by the geometric series. For $X^{\otimes4}$ all contractions with permutations vanish at fixed points, while the others are bounded by $\mu^2$. Output contractions for $H^{\otimes4}$ are at most $N^2$ or vanish. This proves the fourth moment bound. For $j=2$ the projection onto identity and swap gives the stated exact second moment. We will also use, for $P=\rho$ or $\sigma$,
+\[
+ \left|\E(\tr X_G H)(\tr X_G H')\tr(P_G HH')\right|
+ \lesssim\begin{cases}\mu/N,&H=H',\\ \mu/N^2,&H\ne H'.\end{cases}
+\]
+Indeed for distinct directions twirl $X\otimes X\otimes(P-I/N)$. Only three-cycles give nonzero contractions with the inputs or with $H\otimes H'\otimes HH'$, bounded respectively by $\mu$ and $N$. All moment inequalities for smaller $N$ follow by Cauchy--Schwarz with an absolute constant.
+
+At fixed $G$ expand the pairs into their means, centered one-site terms and terms centered in each of two sites. The exact supports are orthogonal for the product-state inner product $\tr(\omega C^*C')$ with rotated product state $\omega$. Partial expectation tensored with identity is an orthogonal projection in this inner product, so centering is contractive, also after quotienting by any null space. These facts follow by tracing one factor at a time.
+
+Before overall normalization, the one-site term at $s$ is up to sign twice the centered version of $\sum_H \alpha_{sH}(\tr X_G H)H$, where $\alpha_{sH}$ is $w_H/a_H$ or $w_H/b_H$ on the respective assigned sites and zero elsewhere. Then
+\[
+ \sum_{s,H}\alpha_{sH}^2\le2 Z^{3/2},\qquad
+ \left(\sum_s\Big(\sum_H\alpha_{sH}\Big)^2\right)^{1/2}
+ \le\sqrt2\sum_Hw_H^{3/4}\le\sqrt{2N}\, Z^{3/4}.
+\]
+The first bound sums the squared coefficients per direction. The second uses the triangle inequality over directions and the fact that there are at most $N^2$ directions. Thus the preceding third moment bounds, with normalization squared $O(N^2/Z^2)$, give $O(N\mu/\sqrt Z)$.
+
+For a fixed pair the operator before centering and normalization is $\sum_H\gamma_H H\otimes H$. Extend $\gamma$ by zeros to all $N^2$ masks. For input states $P,P'$ at the two sites, its expected squared state norm is
+\[
+ (1-\zeta)\|\gamma\|_2^2+\zeta\gamma^\top J\gamma,\qquad
+ \zeta=\frac{N\tr(PP')-1}{N^2-1},\qquad J_{H,H'}=(-1)^{[H,H']}.
+\]
+Here $[H,H']$ is the binary symplectic pairing. Indeed the square of the phase in $HH'$ gives that sign, and for distinct masks the remaining Pauli is traceless, giving the factor $\zeta$ by the Haar second moment. Character orthogonality gives $JJ^\top=N^2 I$. Thus $|\zeta|\le1/N$ bounds the expression by $3\|\gamma\|_2^2$. Summing over pairs gives
+\[
+ \sum_{\rm pairs}\|\gamma\|_2^2
+ =\sum_H w_H^2\left(\binom{a_H}2^{-1}+\binom{b_H}2^{-1}
+                    +4/(a_H b_H)\right)\lesssim Z .
+\]
+This proves the last estimate in \eqref{eq:variance} since $N<2D$.
+
+Finally the conditional means of a weighted average satisfy the same second moment bound by convexity, regardless of their dependence on $G$. Given $G$, disjoint experiments have product inputs and product measurements, so the conditional variances add with squared weights. With weights $Z_l/Z$ the two resulting terms are bounded as in \eqref{eq:variance} by $\sum_l Z_l^{3/2}\le Z^{3/2}$ and $\sum_lZ_l=Z$. One can equivalently measure the sum of the commuting observables on the disjoint message registers.
+\end{proof}
+
+\section{A local estimate for one rectangle}
+\begin{proposition}\label{prop:local}
+For a rectangle $X,Y$ let $a=\max_{i\in X}u_i$. For any integer $k\ge1$, if
+\[
+            \Phi(X,Y)\ge C_1 k^2 D^3 a,
+\]
+we can allocate disjoint senders to $k$ repetitions of \eqref{eq:variance}, each with $Z\gtrsim\Phi(X,Y)/k^2$. All constants are absolute.
+\end{proposition}
+We give the proof over the next three sections. Define
+\[
+ Q=\max_{j\in Y}v_j,\qquad V=\sum_{j\in Y}v_j,\qquad M=V/Q.
+\]
+On $X$ let $n_{u,v}$ be the exact counts, $n_u=\sum_v n_{u,v}$. Split $X$ into $X^-$ with $n_u\le M$ and $X^+$ with $n_u>M$, and put $U=\sum_{i\in X^+}u_i$. On $Y$ use distinct types $(b_i,v_i)=(b_i,b_i r_i)$ of counts $m_i$ and put $c_i=m_i b_i$. Then
+\[
+ S_-=\sum_{u:\,n_u\le M}\sum_v u n_{u,v}\min(v n_{u,v},V),\qquad
+ S_+=\sum_i r_i c_i\min(c_i,U),\qquad
+ \Phi(X,Y)\lesssim S_-+S_+ .
+\]
+For the bound delete $X^-$ types with $v n_{u,v}\le V$ and $Y$ types with $c_i\le U$. Apply \eqref{eq:diag} to their self-sums. The surviving cross term on $X^-$ is bounded by the remaining terms in $S_-$ and that on $X^+$ by those in $S_+$. We need only the larger score. Below we split scores into a bounded number of alternatives, choosing just one. At each stage we may incur an additive score loss $O(k^2D^3 a)$ and a constant factor, absorbed by taking $C_1$ sufficiently large.
+
+\section{The part with smaller first-list counts}
+Set $P=[D]$, $L=kP$, $R=P/Q$, and write $v=Qr$ on $X^-$. Use the more valuable of the cases $u=1$ and $u\ge2$, without mixing them. Assume the relevant score is at least a sufficiently large constant times $k^2 D^3 a$. Since $S_-\le2a Q M^2$ by summing $u n_u V$, this ensures $M\ge4L$.
+
+\paragraph{Making the label demands fit.}
+For each such $u$ let $t_r=n_{u,Qr}$. Reducing the $r$ of some senders and merging them gives counts $p_r$ with
+\[
+      \sum_r p_r r\le2M,\qquad
+      \sum_r p_r^2 r\gtrsim\sum_r t_r\min(t_r r,M).
+\]
+If demand $\sum_r t_r r$ is below $M$, leave it unchanged. Otherwise take the first dyadic $s$ with $\sum_{r\le s}t_r r\ge M$. Move the $J=\sum_{r\ge s} t_r$ tail senders to $\min(s,[M/J])$, permissible since $J\le M$. The prefix below $s$ and the moved senders each demand at most $M$. If $Js\ge M$, the moved senders earn at least $JM/2$, and merging increases the sum of squares. Otherwise they move to $s$ and the new total demand is at least $M$. Cauchy--Schwarz gives $\sum_r p_r^2 r\ge M^2/(2s)$ since $\sum_{r\le s} r\le2s$. This covers at least half the tail target $JM$ and the unchanged prefix is covered separately by the same sum.
+
+Put $f_{u,r}=L\lfloor p_r/(4L)\rfloor$ and $d_{u,r}=r f_{u,r}$. Then $\sum_r d_{u,r}\le M/2$ at each $u$. Counts of at least $4L$ retain a fraction at least $1/8$, while smaller counts contribute in total at most
+\[
+             (4L)^2\sum_{u\le a,\,r\le R}u Q r
+                \le64 L^2 aP\le64 k^2 D^3 a
+\]
+before flooring. Hence $Q\sum_{u,r}u d_{u,r}^2/r$ retains a constant fraction of the target.
+
+\paragraph{Placing the demands on nested intervals.}
+Keep the most valuable residue class of $\log_2 u$ modulo seven for this score. Take all indices below over those retained $u$. Put
+\[
+ D_u(r)=\sum_{s\le r}d_{u,s},\quad E_u(r)=\max_{w\ge u}D_w(r),\quad
+ e_{u,r}=E_u(r)-E_u(r/2)
+\]
+with cumulative values zero below one. Keep positive cells with $e_{u,r}\ge d_{u,r}/2$. For a discarded positive cell, $E_u(r/2)>D_u(r/2)+d_{u,r}/2$ so some $w>u$ satisfies $D_w(r/2)>d_{u,r}/2$. Consequently
+\[
+ \sum_{\rm discarded}u d_{u,r}^2/r
+ \le 4\sum_w\Big(\sum_{u<w}u\Big)\sum_r D_w(r/2)^2/r
+ \le \frac4{127(\sqrt2-1)^2}\sum_w w\sum_s d_{w,s}^2/s.
+\]
+Indeed $\sum_{u<w}u\le w/127$ by the residue choice. As a sequence over the dyadic indices, $D_w(r/2)/\sqrt r$ is a sum of shifts of $d_{w,s}/\sqrt s$ with coefficients $2^{-j/2}$ for $j\ge1$. The triangle inequality gives the last estimate. Its constant is below one. The remaining cells therefore satisfy
+\begin{equation}\label{eq:small}
+             Q\sum_{\rm kept}u r f_{u,r}^2\gtrsim S_- .
+\end{equation}
+
+\paragraph{Blocks and masks.}
+Group $Y$ by its combined dimension $v$. Use complete blocks of $L$ senders within each group, ignoring any remainder. Give each block length $Lv/Q$ and place the blocks consecutively from zero by nonincreasing $v$. The total length is at least $M-2L\ge M/2$ since $\sum_{v\le Q}v/Q\le2$. Each length divides $L$ and all preceding lengths, so the intervals $(E_u(r/2),E_u(r)]$ are covered by complete blocks. For a block with right endpoint $\beta$ define $r_u(\beta)$ to be the least $r$ with $\beta\le E_u(r)$, or $R$ if none. These values are nondecreasing in $u$. Only blocks with $\beta\in(E_u(r/2),E_u(r)]$ will be counted for cell $(u,r)$.
+
+Use the masks
+\[
+ (x,z+Q l),\quad u/2\le x<u,\quad 0\le z<Q,\qquad
+ l\in\begin{cases}\{0\},&r=1,\\
+             \{r/2,\ldots,r-1\},&r>1.
+             \end{cases}
+\]
+For $u=1$ instead use $x=1$ and even $z$. Each cell has at least $uQr/4$ masks, distinct across cells in the selected experiment. Each of its $f_{u,r}$ assigned $X$ senders uses the prefix $(u,Qr)$, with a first-qubit Hadamard beforehand when $u=1$. This makes the whole family available. Assign the senders evenly over the $k$ repetitions.
+
+In each block on $Y$ assign $P$ senders to each repetition indexed by strings $\xi$ of length $\log_2 P$. For the block dimension $v$ write the active $\log_2 P$ bits as $(b,y)$, with $h=\log_2 v$ low bits $b$. Define a binary linear map $F_\xi$ from the low to the remaining active bits. For each selected $u$ use column $j=\log_2 u$ for $u\ge2$, or $j=1$ in the separate $u=1$ experiment. Always $j\le h$ by the rectangle inequalities and $v\ge2$. Put
+\[
+  s_j=\log_2(Qr_u(\beta)/v),\qquad
+  (F_\xi e_j)_t=\begin{cases}
+          \xi_{j+t-1},&1\le t\le s_j,\\
+          0,&s_j<t\le\log_2(P/v).
+          \end{cases}
+\]
+Other columns vanish. For a chosen $x$ with highest nonzero bit $j$, $F_\xi x$ is uniform on the low $s_j$ bits with higher bits zero. Indeed the column lengths are nondecreasing on selected columns and each output coordinate through $s_j$ has the fresh pivot $\xi_{j+t-1}$, with only earlier bits from the other columns.
+
+Apply the phase $|b,y\rangle\mapsto(-1)^{\langle F_\xi b,y\rangle}|b,y\rangle$ before the sender's own prefix channel, inserting the same Hadamard just before compression for $u=1$. On lifting, this phase adds $F_\xi x$ to the high $Z$ mask of any low-bit Pauli with $X$ mask $x$. The low $Z$ mask is $(z+Ql)\bmod v$, and all required low masks are retained since the sender's quantum dimension is at least $u$. In the Hadamard case the low $Z$ mask is even. Each block used for $(u,r)$ has $r_u(\beta)=r$, so exactly $Pv/(Qr)$ senders in the repetition give the required high mask $\lfloor(z+Ql)/v\rfloor$. This holds simultaneously for every kept cell with a single channel per sender.
+
+For every direction of the cell the resulting counts are
+\[
+        a_H=f_{u,r}/k,\qquad b_H=e_{u,r}/(kr)\ge a_H/2 .
+\]
+Both are at least two, as $a_H\ge P$ and every participating block contributes at least $v\ge2$. Lemma~\ref{lem:measure} with $w_H=a_H^2/4$ and \eqref{eq:small} gives $Z\gtrsim S_-/k^2$ as required.
+
+\section{The part with large first-list counts}
+Here $U>0$. Set $d=\max_{i\in X^+}u_i\le a$. By the count at this $u$,
+\begin{equation}\label{eq:large}
+                   U>d M .
+\end{equation}
+Keep $U,d,Q$ fixed throughout any reductions of the second list.
+
+\subsection{A common register}
+Take dyadic $L,R$ with $LR=Q$ and $d\le L$. Suppose a collection of distinct second-list types $(b_i,b_i r_i)$ fits
+\[
+ d\le b_i\le L,\qquad r_i\le R,\qquad b_i r_i\ge2,\qquad
+ m_i\ge4k,\qquad c_i=m_i b_i\le4U',
+\]
+where $U'$ is the sum of $u$ on an assigned sublist of $X^+$. If $U'\ge4kLd$, we claim $k$ disjoint repetitions can each achieve
+\begin{equation}\label{eq:common}
+                  Z\gtrsim k^{-2}\sum_i r_i c_i^2 .
+\end{equation}
+
+In the first $\log_2 L$ bits put a mandatory block of width $\log_2 d$ and optional blocks of total width $h=\log_2(L/d)$. The optional widths are
+\[
+    1,2,4,\ldots,2^{j-1},\quad h-(2^j-1),\qquad
+                    2^j\le h+1<2^{j+1}.
+\]
+When $j=0$ the initial sequence is empty. Omit blocks of width zero. All widths from zero through $h$ are subset sums, since the powers of two realize $0$ through $2^j-1$ and the remainder is at most $2^j-1$. For each $b$ choose one subset of optional blocks of total width $\log_2(b/d)$ and select it along with the mandatory block. Equal widths are allowed on different blocks.
+
+For the type $(b,br)$ allow all $x$ and nonzero $z$ on each selected block, and zeros in both masks on the unselected blocks. The next $\log_2 R$ bits are reserved for labels, with $x=0$ and $z$ in the integer range $[r/2,r)$ if $r>1$, or $z=0$ for $r=1$. Set both masks to zero elsewhere. The nonzero blocks in $z$ identify $b$ and the label range identifies $r$. Each family has no identity by $br\ge2$, and has at least $b^2 r/32$ directions. Indeed the factors $1-2^{-t}$ for selected widths $t$ have product at least $1/16$. The first optional power contributes at least $1/2$, all larger powers together at least $1-\sum_{t\ge2}2^{-t}=1/2$, and the remainder and mandatory block at least $1/2$ each. Every assigned second-list sender permutes the selected qubits first, then the low $\log_2 r$ label bits, and applies the prefix $(b,br)$. Divide its type's senders as evenly as possible among the $k$ repetitions.
+
+The first list uses a symmetric shear on each quantum block. For width $t$ choose a binary basis $(e_i)$ of $\mathbb F_{2^t}$ and a nonzero binary linear functional $\ell$. For $s\in\mathbb F_{2^t}$ let
+\[
+       (J_s)_{ij}=\ell(s e_i e_j),\qquad (x,z)\longmapsto (x+J_s z,z).
+\]
+For fixed nonzero $z$ the map $s\mapsto J_s z$ is a bijection, since for any $s\ne0$ the elements $s e_i z$ span the field. The matrices are symmetric. The shear is implemented up to known signs by Hadamards, diagonal phase gates $\diag(1,\mathrm i)$ at diagonal ones and controlled signs at off-diagonal ones, then Hadamards again. The middle gates add the corresponding column to the $Z$ mask of each $X$ generator. Signs can be absorbed into the retained observables.
+
+Each first-list sender applies one tuple of shears followed by the prefix $(u,Q)$. For each $u$ form complete groups of $kL$ senders and assign every tuple once per repetition. In each group and repetition the transformed $X$ mask is uniform on the $b$ possibilities on selected blocks, zero elsewhere. The first $\log_2 u$ bits lie in the mandatory block, so exactly $Lu/b$ senders support the given direction. For $d=1$ this just requires the transformed $X$ mask to vanish. Incomplete groups cost less than $kL\sum_{u\le d}u\le2kLd$ mass. Consequently for type $i$
+\[
+     a_H\ge U'/(2kb_i)\ge m_i/(8k),\qquad b_H\ge m_i/(2k).
+\]
+Both are at least two by $U'\ge4kLd$ and $m_i\ge4k$. The weights $(m_i/(8k))^2$ in Lemma~\ref{lem:measure} prove \eqref{eq:common}.
+
+\subsection{Allocating types at or below the threshold}
+For these types the target is $H=\sum_i r_i c_i^2$. Drop all types with $m_i<4k$, losing at most $16k^2\sum_{b,v\le[D]} b v\le64k^2D^2$. Use $H$ henceforth for the remaining sum.
+
+For each nonempty ratio group $r$ put $C_r=\max_{i:r_i=r} c_i$. Visit the groups in decreasing $r$ until the sum of $C_r$ first reaches $U$, or take all if it never reaches $U$. The selected prefix costs at most $2U$. Call its score $H_1$. If groups remain, denote the last prefix ratio by $r_0$. Then
+\[
+             H_1\ge\sum_{\rm prefix} r C_r^2
+                  \ge U^2\Big/\sum_{\rm prefix} r^{-1}
+                  \ge U^2r_0/2.
+\]
+Let $H_2$ be the remaining score with $b_i\le Q/r_0$, zero if there are no remaining groups. For a ratio $r<r_0$, the remaining types with $Q/r_0<b_i\le Q/r$ number at most $\log_2(r_0/r)$. Their combined score over all such ratios is at most
+\[
+             U^2r_0\sum_{j\ge1} j\,2^{-j}=2U^2 r_0\le4H_1 .
+\]
+Thus $H\le5H_1+H_2$ and we may choose the larger branch.
+
+For each prefix ratio put $L_r=Q/r$. Assign to it $\lfloor n_u C_r/(2U)\rfloor$ senders of each $u$ in $X^+$ using disjoint assignments, possible since $\sum C_r\le2U$ on the prefix. This gives mass $U_r\ge C_r/2-2d$. If $C_r\ge16k L_r d$, then $U_r\ge C_r/4$ and $U_r\ge4k L_r d$, so \eqref{eq:common} applies with $L=L_r,R=r$. The other prefix groups lose in total at most
+\[
+ (16k)^2\sum_{r:L_r\ge d} r L_r^2 d^2(1+\log_2(L_r/d))
+       \lesssim k^2 Q^3 d .
+\]
+Indeed the logarithmic factor counts possible $b_i$ and is at most $L_r/d$ on dyadic ratios. The sum of $r^{-2}$ over dyadic $r\ge1$ is $4/3$. Combine all accepted groups by Lemma~\ref{lem:measure} with one rotation per repetition.
+
+If the second branch is chosen, use the entire $X^+$ with $L=Q/r_0$, $R=r_0$. Here $L\ge d$ because the last prefix group has a type. If $U<4kLd$, then
+\[
+           H_2\le U^2(1+\log_2(L/d))\sum_{r<r_0} r
+              \lesssim k^2 L^3 d r_0\lesssim k^2 D^3 a.
+\]
+Otherwise all its types fit \eqref{eq:common}. This proves the required estimate whenever this part of $S_+$ is large enough.
+
+\subsection{Types above the threshold}
+Their score is $U\sum_i m_i v_i$. At each $v$ merge these types at their smallest quantum dimension $b(v)$ with combined count $m(v)$. The type attaining the minimum already had product above $U$, so $m(v)b(v)>U$. When $m(v)<U/d$ reduce to $b'(v)=[U/m(v)]$. This is at least $d$, at most $b(v)$, and $U/2<m(v)b'(v)\le U$. The new types are distinct by $v$ and score at least half their target under the preceding subsection. Treat them as a separate alternative to the original $c_i\le U$ types.
+
+For the remaining groups reduce to quantum dimension $d$. Write $J=U/d$, $V'=\sum_v m(v)v$ over this part. Then $m(v)\ge J$ and $V'\le MQ<JQ$ by \eqref{eq:large}. Its target $UV'\le dQ J^2$ is negligible on our scale if $J<64kD$, since $dQ(64kD)^2\lesssim k^2 D^3 a$. Otherwise split each $m(v)$ as evenly as possible into $\lceil m(v)/J\rceil$ blocks, each with at least $J/4$ senders. Give each block width $v$, so total width lies between $V'/J$ and $2V'/J\le2Q$. Place them consecutively by decreasing width from zero. Their starts are aligned to their widths and none straddles $Q$. Retain the fuller of the two halves of $[0,2Q)$, translating to $[0,Q)$. The retained width is at least $V'/(2J)$.
+
+For each retained interval $[p,p+v)$ use masks
+\[
+ d/2\le x<d,\qquad p\le z<p+v,\qquad z\bmod d\ne0
+ \qquad(d\ge2).
+\]
+For $d=1$ use $x=1$ and even $z$ in the interval. Each interval provides at least $dv/4$ distinct directions. The respective second-list block uses the prefix $(d,v)$ with controlled signs before compression. For $d\ge2$, the top $X$ bit at position $\log_2 d$ is one. Couple it to the bits of the offset $p$ at which $p$ is one. As $v$ divides $p$, these are high bits with zero $X$ mask, so lifting adds $p$ to the low $Z$ mask. For $d=1$ use qubit one as the control and then apply a first-qubit Hadamard before dephasing. This realizes exactly the indicated masks, since $v\ge2$. Dividing each block evenly among repetitions gives at least $J/(8k)$ senders per direction per repetition, using $J\ge64kD$.
+
+Use all $X^+$ with a single shear block of dimension $d$ followed by the prefix $(u,Q)$, assigning all $d$ shears in complete groups of $kd$ senders per $u$. All requested masks have nonzero low $Z$ mask for $d\ge2$, and high $X$ bits vanish. As before, incomplete groups cost at most $2kd^2\le U/2$. Thus each mask is available on at least $J/(2k)$ first-list senders per repetition. For $d=1$ the first-qubit Hadamard gives the same bound. Disjoint intervals distinguish the masks. Weights $(J/(8k))^2$ give
+\[
+            Z\gtrsim d(V'/J)(J/k)^2= UV'/k^2 .
+\]
+
+Choosing the largest among $S_-$, the original part of $S_+$ with $c_i\le U$ and the two reduced parts with $c_i>U$ captures at least a quarter of $S_-+S_+$ before the constant losses. All incomplete-group and small-count losses above are $O(k^2D^3 a)$ with absolute constants. This proves Proposition~\ref{prop:local}.
+
+\section{Combining rectangles and decoding}
+Apply Lemma~\ref{lem:rect} and discard rectangles failing the count hypothesis of Proposition~\ref{prop:local}. By \eqref{eq:extract} their combined cut value is at most
+\[
+             C_1 k^2D^3\sum_l\max_{i\in X_l}u_i
+                   \lesssim k^2 D^4 .
+\]
+For fixed $k$ and sufficiently large $C$ in Theorem~\ref{th:main}, $\Phi\ge CT$ therefore ensures a retained sum $\gtrsim\Phi$. The surviving rectangles are disjoint. Within each repetition, use the same $G$ on every rectangle. Inside a rectangle the same rule applies to all its disjoint subexperiments. By Lemma~\ref{lem:measure}, pooling in proportion to their scores gives \eqref{eq:variance} with $Z\gtrsim\Phi/k^2$. Even when a Pauli direction occurs in different rectangles, the joint observable is well defined on disjoint sites. The conditional-mean term in \eqref{eq:variance} is controlled by convexity only once for the entire collection.
+
+Use independent rotations across the $k$ repetitions. Their average has expectation $\mu$ and variance
+\[
+              O\left(\frac{\mu^2}{k}
+                +\frac{D\mu}{\sqrt\Phi}+\frac{k D^2}{\Phi}\right).
+\]
+Under equality $\mu=0$, while on the alternative $\mu\ge\eps^2/D$ by Cauchy--Schwarz. Choose $k$ large and then $C$ large in terms of $k$. With threshold $\eps^2/(2D)$, Chebyshev's inequality gives error at most $1/4$ in both cases.
+
+The settings apart from the common rotation are deterministic. All first and second moments of the measured statistic are linear combinations of moments of rotation entries and their conjugates of bidegree at most $(4,4)$ per repetition. Indeed each squared observable term uses at most four sites and all others trace to one. By Carath\'eodory's theorem applied to real and imaginary parts of these monomials on the compact unitary group, a law on polynomially many rotations matches all the required moments simultaneously. Its $k$-fold product still has polynomial support since $k$ is absolute. Round the joint probabilities to dyadic rationals with a common denominator at least $24$ times the support size, choosing the next power of two and distributing leftover units to restore total one. The resulting total variation distance is at most $1/24$. This raises error by at most $1/24$ and uses $O(\log D)$ public bits. This completes the proof of Theorem~\ref{th:main}.
+
+\section{Allowing comparable pairs at bounded ratios}
+The proof allows a fixed amount of slack, including some strictly comparable opposite-list pairs.
+
+\begin{theorem}\label{th:slack}
+Fix $\lambda\ge1$. For every cross-list pair in which one type is coordinatewise at least the other, say $(u_i,v_i)\ge(u_j,v_j)$, suppose
+\begin{equation}\label{eq:slack}
+                 \min(u_i/u_j,v_i/v_j)\le\lambda .
+\end{equation}
+There is no restriction on incomparable cross-list pairs or on same-list pairs. The conclusions of Theorem~\ref{th:main} and Corollary~\ref{cor:score} hold with constants allowed to depend on $\lambda$. The sufficient and necessary cut criterion also holds under this hypothesis on the unrounded coordinates.
+\end{theorem}
+\begin{proof}
+Increase $\lambda$ to a dyadic value if needed. With the same sorting rule, every earlier vertex $i$ and later vertex $j$ of opposite tags satisfy
+\[
+                  u_i\le\lambda u_j,\qquad v_i\ge v_j/\lambda .
+\]
+Indeed $u_i>\lambda u_j$ forces $v_i>\lambda v_j$ by the ratio ordering, and $v_i<v_j/\lambda$ forces $u_i<u_j/\lambda$. Both would contradict \eqref{eq:slack} in the corresponding orientation. Distinct runs of the same tag satisfy these inequalities with $\lambda^2$ via an intervening opposite tag. For each forward pair its weight per sender pair lies between $u_i v_j/\lambda^2$ and $u_i v_j$. In particular the cut upper bound in Lemma~\ref{lem:cut} still holds with exactly the same costs, runs, marks and tie convention. For tied individual ratios all first tags still precede all second tags, even when the types differ.
+
+At a transition from $A$ to $B$ we now have $r_{s+1}\le\lambda^2 r_s$. In particular $r_s\ge\lambda^{-2}$ for any $A$ run having a later $B$. At a transition from $B$ to $A$ the strict dyadic decrease of the individual ratios is unchanged. For $s<t$,
+\[
+              r_t/r_s\le 2\lambda^4\,2^{-\lfloor(t-s)/2\rfloor}.
+\]
+To see this, advance $s$ one position if it is on $A$, and retreat $t$ one position if it is on $B$, losing factors at most $\lambda^2$ at each end. If the endpoints cross, this was the single $A$ to $B$ transition. Otherwise the new left endpoint is a $B$ run, with $r$ at least every individual ratio there, and the new right endpoint is an $A$ run, with $r$ at most every individual ratio there. Between them each $B$ to $A$ transition decreases individual ratios by at least a factor two, and they never increase. This proves the estimate. The number of runs remains $O(1+\log D)$ since sorted individual ratios are dyadic in $[1,D]$.
+
+Repeat the interval selections of Section~3 with the original masses. For weak $B$ groups the first self-cost lower bound becomes $r_s x_0^2/\lambda^2$ and for weak $A$ groups the second becomes $y_0^2/(\lambda^2 r_s)$ by the opposite-tag inequalities. Small groups still cost $O_\lambda(D^3)$ using $r_s\ge\lambda^{-2}$ at weak $A$ runs. For the boundaries, \eqref{eq:sandwich} follows from the marks alone. Both ratios there lie in $[\lambda^{-2},D]$, so boundaries with a small mass cost $O_\lambda(D^4)$ in total. The two self-cost bounds become $r_s x_0^2/\lambda^4$ and $y_0^2/(\lambda^4 r_{s+1})$ using the same-tag or opposite-tag inequalities as appropriate. All surviving cross lower bounds lose at most $\lambda^2$. The geometric selections of boundaries use only the displayed decay estimate and \eqref{eq:sandwich}, so each factor nine is replaced by at most $1+16\lambda^4$. Disjointness and the count of occurrences per type use only the mass intervals and stay unchanged.
+
+Consequently \eqref{eq:extracted} holds with constants depending on $\lambda$ for disjoint sublist pairs satisfying the relaxed inequalities. The replication argument for Corollary~\ref{cor:score} uses only disjointness and is unchanged. To use Proposition~\ref{prop:local}, reduce each selected pair separately by
+\[
+ \begin{array}{lll}
+  i\in X_l:& u'_i=\max(1,u_i/\lambda^2),& v'_i=v_i,\\
+  j\in Y_l:& v'_j=\max(2,v_j/\lambda),& u'_j=\min(u_j,v'_j).
+ \end{array}
+\]
+The relaxed inequalities give $u'_i\le u_j$, $u'_i\le v'_j$ and $v'_i\ge v'_j$, so these are actual rectangles. The pair weights and hence cut values fall by factors at most $\lambda^3$ since each $u$ falls by at most $\lambda^2$ and each $v$ by at most $\lambda$. The sum of first-side maxima can only decrease. Applying the local estimate and combining as in Section~8 now proves the sufficient bound. Necessity is general. Finally a strictly comparable rounded pair requires comparable unrounded coordinates by the separate monotone roundings. The smaller ratio grows by at most a factor four, and rounded pairs tied in a coordinate already satisfy \eqref{eq:slack}. This proves the last assertion.
+\end{proof}
+
+\paragraph{Scope.}
+The cut converse and its gap restriction are inherited from \cite{Cuts}. The new steps are the extraction in changing directions, the run score of Corollary~\ref{cor:score}, and the dimension dependence that allows aggregation across the extracted rectangles. We give no efficient implementation bound for the joint measurement. Beyond the bounded-ratio extension, the unrestricted cut criterion has counterexamples \cite{Anti}. The present result does not characterize arbitrary mixtures of comparable and crossed pairs. Related articles are subject to independent review.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Cuts} Companion result \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R081}{R081}. \emph{Resource cuts in heterogeneous quantum closeness testing}.
+\bibitem{Anti} Companion result \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R081}{R081}. \emph{When all cuts pass and quantum comparison still fails}.
+\bibitem{Crossed} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R081}{R081}. \emph{Crossed quantum and classical message budgets}.
+\bibitem{Shears} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R081}{R081}. \emph{Crossed message lists with decreasing combined dimensions}.
+\bibitem{Binary} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R081}{R081}. \emph{A sender cut criterion for all crossed quantum budgets}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R092. Two limits for statistical simulation},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R092}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Classical protocols \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Two limits for statistical simulation\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For \(q=(1-a)/(1+a)\), the one-copy error is \(\Theta_a(q^m)\). Suppose \(kq^m\to\infty\) and \(kq^{2m}\to0\). The minimax error tends to \(1/3\) when the real outputs may disagree and both simulators may report local outputs different from their ideal labels. The limit is \(1/2\) if the real outputs must agree or either simulator must report its ideal label.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} classical protocols, compatibility of the two limits.}\par
+\section{Hypotheses and scope}
+For independent uniform signs \(s,t\), \(0<a<1\), the four labels are \(z=(x,y)\in\{(1,a),(-a,1),(-1,-a),(a,-1)\}\). On every input the prescribed output law is \(K(z\mid s,t)=(1+sx)(1+ty)/4\). The parties use private coins. The simulator may ignore the ideal label unless copying is explicitly required. The upper bound assumes \(m\ge3\).\par Each projected simulator law is within total variation \(\varepsilon\) of the real law. Their common submeasure has mass at least \(1-2\varepsilon\), by summing the two positive-part losses. If any of the three laws forces agreement, the common measure is already supported on agreement. Otherwise restricting to agreement can cost another \(\varepsilon\). The agreement protocol attains the limiting upper bound \(1/2\) with faithful simulators.
+\section{Mathematical argument}
+Use independent copies, honest outputs and worst-input joint total variation under a worst-case message cap. At \(a=1/\allowbreak 3\) choose \(m=\lfloor 3\log_2(k)/4\rfloor\). The two scales have orders \(k^{1/\allowbreak 4}\) and \(k^{-1/\allowbreak 2}.\)
+\paragraph{Compatibility of the two limits.} Let \(0 < q < 1\) and take \(m\) to be the floor of \(c\) \(\ln (k)/\allowbreak \ln (1/\allowbreak q)\) with 1/2 \(<\) \(c < 1\). Rounding changes \(q^{m}\) by a bounded factor. Then \(kq^{m}\) grows as \(k^{1-c},\allowbreak\) whereas \(kq^{2m}\) decays as \(k^{1-2c}\). Thus the stated intermediate regime is nonempty.\par The regime requires both \(kq^m\to\infty\) and \(kq^{2m}\to0\). Rounding the logarithmic scale can change constant factors.
+\section{Evidence and reproducibility}
+Substitute the stated message cap into both asymptotic scales. Bound the effect of the floor and compare the joint output laws under the same worst-case input.
+\par\noindent The full proofs appear in \texttt{R092.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Saugata Basu, Hamidreza Amini Khorasgani, Hemanta K. Maji, Hai H. Nguyen. \emph{Randomized Functions with High Round Complexity}. \href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN23.pdf\#page=5}{p.~5}.
+\item Saugata Basu, Hamidreza Amini Khorasgani, Hemanta K. Maji, Hai H. Nguyen. \emph{Geometry of Secure Two-Party Computation}. \href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN22.pdf}{Online text}.
+\item Saugata Basu, Hamidreza Amini Khorasgani, Hemanta K. Maji, Hai H. Nguyen. \emph{Solving Linear Inequalities over Convex Sets and Its Applications to Cryptography and Hydrodynamics}. \href{https://www.cs.purdue.edu/homes/hmaji/papers/FOCS:BKMN25.pdf}{Online text}.
+\end{enumerate}\endgroup
+
+\end{document}

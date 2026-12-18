@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Testing with an antichain of quantum message budgets}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Antichains of message budgets}
+\fancyhead[R]{\small\color{ink}CC-01 \quad v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dt}{d_{\rm tr}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\newcommand{\HS}{\mathrm F}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\I}{I}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\Prob}{\mathbb P}
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\emergencystretch=2em
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity \quad / \quad Vol. 1}}\\[1.3em]
+{\LARGE\bfseries\color{ink}When all cuts pass\\[.18em]and quantum comparison still fails}\\[.9em]
+{\small Yang-Guang Yang \qquad CC-01 \quad v1.0.0}
+\end{center}
+
+
+\begin{abstract}
+We characterize a family of resource lists for simultaneous quantum closeness testing. One list sends a single bit per copy. The other has equal numbers of senders at each point on an antichain of quantum and classical budgets. The threshold depends on the logarithm of a sample ratio, capped by the number of types. The result holds at small gaps and implies that even checking every resource cut can underestimate the number of copies by an unbounded factor. Separately, we disprove sufficiency of the three aggregate capacities even at a fixed positive gap.
+\end{abstract}
+
+\section{Model and theorem}
+One sender receives each fresh copy. The first list $A$ receives $\rho$ and the second list $B$ receives $\sigma$, both in dimension $D$. Sender $i$ may output a classical label among $k_i$ possibilities together with a quantum register of dimension $q_i$. The referee may measure all messages jointly. Public randomness and independent private randomness are free. There is no inter-sender communication, feedback or pre-shared entanglement. The task is to distinguish equality from $\|\rho-\sigma\|_1\ge\eps$ with probability at least $2/3$ on every promised input, as in \cite{CDSW,Two}. We use the full trace norm. For classical counterparts see \cite{CS,CN}. Write
+\[
+ U_i=\min(q_i,D),\quad V_i=\min(k_i q_i,D),\quad K_i=U_i V_i,
+ \qquad M_{ij}=\min(U_i,U_j)\min(V_i,V_j).
+\]
+Put $W(X,Y)=\sum_{i\in X,j\in Y}M_{ij}$, including the diagonal. Define $T=D^4/\eps^4$. We work in the range $0<\eps\le 1/16384$. By \cite{Cuts}, for $\eps\le c_0/\sqrt D$, success requires every cut
+\begin{equation}\label{eq:cut}
+ W(A_0,A_0)+W(B_0,B_0)+W(A\setminus A_0,B\setminus B_0)
+ \ \gtrsim\ T .
+\end{equation}
+Here $A_0\subseteq A$, $B_0\subseteq B$, and $c_0>0$ may be decreased by an absolute factor below. We test the conjecture that these necessary conditions suffice up to constants. This is an extension question raised here.
+
+Let $D\ge2$ and $\delta\ge2$ be powers of two. Let $r\ge1$ be an integer with $\delta^{2(r-1)}\le D$. List $A$ has $n$ one-bit senders, so $(U,V)=(1,2)$. For each $0\le j<r$, list $B$ has $m$ senders with
+\begin{equation}\label{eq:types}
+ q_j=\delta^j,\qquad k_j=D/\delta^{2j},\qquad
+ (U_j,V_j)=(\delta^j,D/\delta^j).
+\end{equation}
+Here $n,m$ are positive integers. All $B$ types have capacity $D$ but neither coordinate pair dominates any other. We have $M_{ij}=D\delta^{-|i-j|}$ between their types, and every cross-list overlap is two.
+
+\begin{theorem}\label{th:main}
+Set $x=r m D/n$, $\log_\delta^+ x=\max(0,\log x/\log\delta)$ and
+\[
+ h=\min\{r,1+\log_\delta^+ x\},\qquad
+ \mathcal L=\min\{n^2,\ r m^2D,\ n m h\}.
+\]
+For $\eps\le c_0/\sqrt D$, success implies $\mathcal L\ge cT$. Conversely $\mathcal L\ge CT$ suffices throughout the standing range of $\eps$. The constants are absolute, including when $r$ and $\delta$ vary with $D$.
+\end{theorem}
+
+A comparison of two homogeneous lists is an input from \cite{Two}. We use the parallel-sum lower bound in \cite{Cuts} and a new spectral estimate for the aggregate information of the antichain. The matching construction merges contiguous groups into a common reduced budget.
+
+\section{Spectral converse}
+Condition on a fixed public seed. Let $G,J$ be the two sums of single-link Grams in \cite[Section 2]{Cuts}. Explicitly, for traceless Hermitian input coordinates $H(z)$ orthonormal under $\tr(HH')/D$, put $\omega_i=\Lambda_i(I/D)$ and $B_i=\Lambda_i(H(z)/D)$ for the channel $\Lambda_i$. The Gram satisfies
+\[
+ z^\top F_i z=\tr(\omega_i^{-1/2} B_i\omega_i^{-1/2} B_i).
+\]
+Inverses are on supports. By \cite[Section 2]{Het}, $0\preceq F_i\preceq I$, $\tr F_i\le K_i$ and $\tr(F_i F_j)\le M_{ij}$. In particular $\tr G\le2n$. Write $d=D^2-1$ and
+\[
+ P=\big((G+dI)^{-1}+(J+dI)^{-1}\big)^{-1}.
+\]
+By \cite[Theorem 2.1]{Cuts}, success requires $\E_{\rm seed}\|P\|_{\HS}\gtrsim d/\eps^2$. We have $P\preceq G+dI,J+dI$.
+
+\begin{lemma}\label{lem:spacing}
+For each integer $1\le l\le r$ there is a positive semidefinite matrix $E$ such that
+\[
+ J\preceq lmI+E,\qquad
+ \|E\|_{\HS}^2\le4l r m^2D\delta^{-l}.
+\]
+For $l=r$ one may take $E=0$.
+\end{lemma}
+\begin{proof}
+Write $J=\sum_{j=0}^{r-1}J_j$, with $J_j$ the sum at type $j$. Then $J_j\preceq mI$ and $\tr(J_iJ_j)\le m^2D\delta^{-|i-j|}$. Partition the indices by their residue modulo $l$. For a residue class $S$ write $Z$ for the horizontal concatenation of the matrices $\sqrt{J_j}$, $j\in S$. Its block Gram $Z^*Z$ has block diagonal bounded by $mI$. The squared Frobenius norm of its off-diagonal part is
+\[
+ \sum_{i\ne j\in S}\tr(J_iJ_j)\le
+ 2|S|m^2D\sum_{a\ge1}\delta^{-al}\le4|S|m^2D\delta^{-l}.
+\]
+Subtracting $mI$ makes the block diagonal negative semidefinite. By eigenvalue monotonicity the squared positive-part norm is bounded by the same quantity. The nonzero spectra of $ZZ^*$ and $Z^*Z$ agree. Thus $E_S=(ZZ^*-mI)_+$ has this squared norm bound and $\sum_{j\in S}J_j\preceq mI+E_S$. Take $E=\sum_S E_S$ and use Cauchy--Schwarz over the $l$ classes. Singletons give no error.
+\end{proof}
+
+Put $Q=(P-dI)_+$. Ordered eigenvalue comparison with $G+dI$ gives $\tr Q\le\tr G\le2n$ even when the Grams do not commute. Also $Q\preceq P$ and $\|P-Q\|_{\HS}\le d^{3/2}$. Lemma~\ref{lem:spacing} gives
+\[
+ \|Q\|_{\HS}^2\le\tr(QP)\le 2n l m+
+ \|Q\|_{\HS}\big(d^{3/2}+\|E\|_{\HS}\big).
+\]
+Choose $l=\min(r,\max(1,\lceil\log_\delta x\rceil))$. Then $l\le h$ and either $l=r$ or $\delta^l\ge x$. Hence $\|E\|_{\HS}^2\le4l n m$ and
+\[
+ \|P\|_{\HS}^2\le C_1(n m h+d^3).
+\]
+The successful-test lower bound forces $nmh+D^6\gtrsim T$. Choose $c_0$ small enough that $D^6/T=D^2\eps^4\le c_0^4$ is absorbed. The other two necessary conditions follow from \eqref{eq:cut}, since $W(A,A)=2n^2$ and $W(B,B)\le3r m^2D$. This proves necessity.
+
+\section{Matching construction}
+For $a$ binary senders and $b$ senders at a common second budget of capacity $K\ge2$, the construction of \cite[Sections 4--5]{Two} gives an observable with mean $\mu=\tr((\rho-\sigma)^2)$ and variance at most
+\begin{equation}\label{eq:var}
+ C_2\left(\mu^2+D\mu/\sqrt{v}+D^2/v\right),\qquad
+ v=\min(a^2,b^2 K,ab).
+\end{equation}
+This variance statement needs only $a,b\ge4$. Indeed the larger list is batched into groups within constant factors of the smaller, the cross overlap is two, and the smaller list is used as the reference. The proof there gives this bound before imposing a sample threshold.
+
+For disjoint experiments with independent seeds and parameters $v_i$, use the weighted mean with weights $v_i/\sum v_i$. Its variance satisfies \eqref{eq:var} with $v=\sum v_i$, since $\sum v_i^2\le v^2$ and $\sum v_i^{3/2}\le v^{3/2}$. Repeat on a fixed large number of equally split independent sublists and average. The coefficient of $\mu^2$ becomes arbitrarily small, while the other constants remain absolute. Thus $v\ge C_3T$ suffices by Chebyshev at threshold $\eps^2/(2D)$, as $\mu\ge\eps^2/D$ under separation. We justify rounding below.
+
+If $n\le rm$, all $B$ senders can report a single bit. The two homogeneous lists suffice by $n^2\ge CT$. Suppose $n>rm$ and put
+\[
+ l=\min(r,1+\lfloor\log_\delta^+ x\rfloor),\qquad p=\lfloor r/l\rfloor.
+\]
+Then $h/2\le l\le h$, $r/(2l)\le p\le r/l$. Form $p$ disjoint blocks of $l$ consecutive types, ignoring any remainder. A block starting at index $j$ can use one common budget
+\[
+ U'=\delta^j,\quad V'=D/\delta^{j+l-1},\qquad K'=D/\delta^{l-1}.
+\]
+The dyadic ratio $V'/U'$ is integral and the virtual labels fit by packing excess labels into orthogonal subspaces of the physical quantum register, since each physical $U,V$ dominates $U',V'$. Also $V'\ge2$. Divide the first list evenly among these $p$ blocks, discarding leftovers. Each experiment has $a=\lfloor n/p\rfloor\asymp nl/r$, $b=ml$ and $a\ge b$. Thus
+\[
+ \sum v_i\ \gtrsim\
+ \min\{ nml,\,r m^2 l D/\delta^{l-1}\}.
+\]
+For $x\ge1$, $\delta^{l-1}\le x$, so the second quantity is at least the first. For $x<1$ we have $l=1$ and the second quantity equals $r m^2 D$. In both cases $\sum v_i\gtrsim\mathcal L$. Rounding and the fixed number of repetitions only change constants. Indeed $\mathcal L\ge CT$ implies $m\ge\sqrt{CT/(rD)}$ and $n\ge\sqrt{CT}$, with $r\le D$. All used group lengths therefore exceed any required absolute constant for sufficiently large $C$. This proves Theorem~\ref{th:main}.
+
+\section{Two failures of aggregate criteria}
+\paragraph{Every cut can pass.}
+Let $r$ tend to infinity, $\delta$ be the least power of two at least $r$, $D=\delta^{2(r-1)}$ and $\eps=D^{-1}$. Put $n=mD$ and
+\[
+ m=\left\lceil\sqrt{\frac{T}{D\sqrt r}}\right\rceil.
+\]
+Then $x=r$ and $h\le2$, so $\mathcal L/T=O(1/\sqrt r)$ and success is impossible for large $r$. Nevertheless every cut is at least a constant times $r m^2D$, hence exceeds $T$ by a factor of order at least $\sqrt r$. Indeed if $A_0$ contains at least half of $A$, its self sum is at least $n^2/2$. If $B_0$ contains at least half of $B$, its within-type sum is at least $D(rm/2)^2/r$ by Cauchy--Schwarz. Otherwise the cross sum is at least $nrm/2$. The cut taking all of $B$ and none of $A$ is at most $3r m^2D$. This disproves the cut sufficiency conjecture, including cuts splitting types. At the multiplicities that just satisfy all cuts to constant factors, $m\asymp\sqrt{T/(rD)}$ and $n=mD$, the true required common replication factor is of order $\sqrt r=\Theta(\sqrt{\log D/\log\log D})$.
+
+\paragraph{Three aggregates can fail even for fixed gaps.}
+Here we leave the antichain family. Write $D=t^4$ for integers $t\to\infty$. For any fixed $0<\eps\le1/16384$, take on side $A$ a group $A_1$ of $\lceil t^7/\eps^2\rceil$ binary senders and a group $A_2$ of $\lceil t^5/\eps^2\rceil$ full quantum senders. Side $B$ has $\lceil t^{10}/\eps^2\rceil$ binary senders. The three sums $W(A,A),W(B,B),W(A,B)$ divided by $T$ grow at least as $t^2,t^4,t$ respectively, up to absolute constants. Yet no test succeeds for all sufficiently large $t$.
+
+To prove this, use the Gaussian priors and cutoffs in \cite[Lemma 2.1]{Asym}. Under the null the inputs coincide, and under the alternative they are independent. The two subnormalized output mixtures must differ in seed-averaged trace norm by at least $0.07$. Replace all $A_1$ outputs by their responses to $I/D$. In either mixture this costs at most
+\[
+ \frac{\sqrt2\,\alpha}{\sqrt d}
+    \sqrt{\sum_{i\in A_1}\tr F_i}=O(t^{-1/2}),\qquad \alpha=128\eps .
+\]
+Indeed on the support of the cutoff interpolate from $I/D$ to $(I+\alpha H(z)/\sqrt d)/D$. Each output dominates half its value at $I/D$ along the segment. The traceless one-site derivatives are orthogonal under the product sandwich inner product of \cite[Section 2]{Asym}. Their sum has trace norm at most $\sqrt2\,\alpha\sqrt{\sum_{i\in A_1}z^\top F_i z/d}$ by that argument. Integrate and use Jensen on the standard Gaussian marginal. The untouched factors and cutoffs have norm at most one on the support.
+
+The replaced factors are independent of the input conditional on the seed. The interpolation estimate in the proof of \cite[Lemma 2.1]{Asym} now bounds the remaining norm difference by
+\[
+ 10^{-6}+(2\alpha^2/d)\sqrt{W(A_2,B)}
+ =10^{-6}+O(t^{-1/2}).
+\]
+The bound contradicts $0.07$ for large $t$. In particular the failure in \cite{Cuts} does not require shrinking the gap. This last example addresses only the three aggregates. The failure of all-cut sufficiency proved above uses a shrinking gap. We leave the exact criterion for general lists open.
+\begin{thebibliography}{9}
+\bibitem{CDSW} K.~Chen, M.~Doosti, R.~Sweke and C.~Wadhwa.
+\emph{Distributed quantum property testing with quantum carrier pigeons}. \hx{2609.08864}, Section 1.5.
+\bibitem{CS} C.~L.~Canonne and A.~V.~Singh.
+\href{https://proceedings.mlr.press/v313/canonne26a.html}{Closeness testing from distributed measurements}. ALT 2026.
+\bibitem{CN} C.~L.~Canonne and Nimitt.
+\emph{Distributed Gaussian mean testing under communication constraints}. \hx{2605.29426}.
+\bibitem{Het} Y.-G. Yang. \emph{Heterogeneous communication for quantum certification and tomography}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R072/papers/0005/main.pdf}{CC-01, R072, v1.0.0}.
+\bibitem{Asym} Y.-G. Yang. \emph{Asymmetric quantum closeness testing with a full register on one side}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R074/papers/0009/main.pdf}{CC-01, R074, v1.0.0}.
+\bibitem{Two} Y.-G. Yang. \emph{Quantum closeness testing with two different message budgets}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R079/papers/0003/main.pdf}{CC-01, R079, v1.0.0}.
+\bibitem{Cuts} Y.-G. Yang. \emph{Resource cuts in heterogeneous quantum closeness testing}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R081/papers/0010/main.pdf}{CC-01, R081, v1.0.0}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R082. Logarithmic cost of optical channel equality},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R082}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Optical channels \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Logarithmic cost of optical channel equality\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Fix finitely many input modes, finite output dimension at least two, energy \(E>0\) and fixed risk \(0<\alpha\le1/4\). With full trace norm error \(\varepsilon\) the proposed leading terms of ln \(T\) are \(16E/\allowbreak \varepsilon ^{2}\) at unlimited brightness and \(32E\ln(1/\allowbreak \varepsilon )/\allowbreak \varepsilon ^{2}\) at a fixed positive peak.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} optical channels, peak restriction and logarithmic scale.}\par
+\section{Hypotheses and scope}
+Equivalence of logarithms leaves subleading exponential factors undetermined. The accompanying paper \emph{Sharp exponents for coherent channel tests} gives the multimode analysis. The fixed-parameter proof below specifies the uniform recovery estimates.
+\section{Mathematical argument}
+The two schedules use different allowed illumination. A per-query peak, a bound on average illumination and an input signal-energy constraint impose different feasible sets. A known exchange family gives a useful comparison problem.
+\paragraph{Peak restriction and logarithmic scale.} A positive fixed peak restricts the admissible probes, so it cannot reduce the optimal query count. The quotient of the proposed leading logarithms is 2 \(\ln (1/\allowbreak \varepsilon ),\allowbreak\) diverging as \(\varepsilon\) decreases. This comparison is for fixed positive energy and fixed risk. It does not assert a uniform expansion when the peak also varies.
+\section{Evidence and reproducibility}
+Compare the energy of an individual query with the average across the schedule. In the lower bound, identify which channels are known and which are available only through queries.
+\par\noindent The full proofs appear in \texttt{R082.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Jason L. Pereira, Quntao Zhuang, Leonardo Banchi. \emph{Out-of-distribution generalisation for learning quantum channels with low-energy coherent states}. \href{https://arxiv.org/abs/2502.04454}{arXiv:2502.04454}.
+\item Zixuan He. \emph{Brightness limits in quantum channel certification with coherent light}. \href{https://zenodo.org/records/23644816}{Zenodo}.
+\end{enumerate}\endgroup
+
+\end{document}

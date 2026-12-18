@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Exact quantum algorithms for central weights}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Central weights in exact quantum queries}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\calT}{\mathcal T}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\un}{\mathrm{Unif}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\bz}{\boldsymbol z}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\QE}{Q_{\mathrm E}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\sffamily COMPUTATION AND COMPLEXITY}\\[10pt]
+{\LARGE\bfseries\color{ink} Exact quantum algorithms for three\\[3pt] and four central weights}\\[7pt]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+On $2N$ bits, accept precisely weights $N-2,N,N+2$, or accept precisely $N-3,N-1,N+1,N+3$. For each family we give an exact $N$-query quantum algorithm whenever the listed weights are strictly between the endpoints. The lower bound follows from the known symmetric layer bound. The construction reduces polynomial states in reverse order. A Newton interpolation error gives simultaneous positivity of the coefficients away from the last three levels. Quadratic and cubic Hermite interpolation control the terminal levels. We certify the four-weight inequalities on an unbounded integer domain by finite differences.
+\end{abstract}
+
+\section{The family}
+For $0\le m<N$ define a total Boolean function
+\[
+ B_{N,m}(x)=1\ \Longleftrightarrow\
+ |x|\in\{N-m,N-m+2,\ldots,N+m\},\qquad x\in\{0,1\}^{2N}.
+\]
+The cases $m=0,1,N-1$ include the middle layer, the known distance-two function \cite{ain} and parity up to output exchange. The finite classification in the preceding manuscript \cite{paper} suggests asking whether every $B_{N,m}$ has exact quantum query cost $N$.
+\begin{theorem}\label{th:three}
+For every $N\ge3$, $\QE(B_{N,2})=N$.
+\end{theorem}
+The lower bound follows from the layer theorem \cite{ye,xu} for nonconstant symmetric total functions. We prove the upper bound without a promise on the input. The four-weight result uses one additional level and is proved in Section~\ref{sec:four}.
+\begin{theorem}\label{th:four}
+For every $N\ge4$, $\QE(B_{N,3})=N$.
+\end{theorem}
+
+\section{An elementary synthesis rule}
+Let $z_i=(-1)^{x_i}$, $t=N-|x|$, $s=t^2$, $R_l=N-l$,
+\[
+ W_l(s)=\prod_{a=0}^{l-1}(R_a^2-s).
+\]
+At stage $k$ use orthogonal levels $l=0,\ldots,k$ with vector polynomials $p_l(t)$ of degree at most $k-l$ and parity $k-l$. The normalization is
+\begin{equation}\label{eq:norm}
+               \sum_{l=0}^k W_l(s)\|p_l(t)\|^2=1
+\end{equation}
+as polynomials. Here $\|\cdot\|^2$ means sum of squares. Level $l$ carries $\sqrt{W_l(s)}\,p_l(t)$ tensored with a normalized input-dependent direction $\phi_l$. Its entries on lists of $l$ disjoint ordered pairs are proportional to $\prod_{(i,j)}(z_i-z_j)$. For $l=0$ use a fixed unit vector. A zero prefactor represents zero state.
+
+We recall the one-query rule of \cite[Section 10]{paper} and give its proof. One channel at levels $l,l+1$, $R=R_l>0$, transforms its two coordinate polynomials $a,b$ by
+\begin{equation}\label{eq:step}
+        (a,b)\longmapsto\left(\frac{ta+(R^2-s)b}{R},\frac{a-tb}{R}\right).
+\end{equation}
+Indeed each nonzero list at level $l$ removed $l$ mixed pairs, leaving $q=2R$ signs of mean $\mu=t/R$. Encode the lower state by the uniform vector on those indices. Encode the upper state by the normalized centered sign vector there, using the inverse of the fixed isometry $v\mapsto((v_i-v_j)/\sqrt{2q})_{i\ne j}$ on the zero-sum subspace. Its norm identity follows by expanding the squares. The normalization of the pair differences is independent of the prefix among the nonzero lists. These encodings are fixed linear maps controlled by prefix indices, and may be extended to unitaries with ancillas. In these directions the phase oracle has diagonal entries $\mu,-\mu$ and off-diagonal entries $\sqrt{1-\mu^2}$. If $|\mu|=1$ only the uniform direction occurs. Decoding yields \eqref{eq:step} since $W_{l+1}=(R^2-s)W_l$. This operation is involutive and preserves \eqref{eq:norm}. Orthogonal channel labels allow all pairs of coordinates to use one common oracle call. Each sign query uses one bit query with answer qubit in the minus state.
+
+Let $\alpha_l$ be the squared norm of the coefficient of $t^{k-l}$ in $p_l$ and set
+\begin{equation}\label{eq:edge}
+               e_{-1}=0,\qquad e_l=\alpha_l-e_{l-1}\quad(0\le l\le k).
+\end{equation}
+Normalization gives $e_k=0$ for $k\ge1$ by the coefficient of $s^k$. If all $e_l\ge0$, the state can be reduced to stage $k-1$. Rotate the leading vector in each level to two orthogonal coordinates of coefficients $\sqrt{e_{l-1}},\sqrt{e_l}$, with zero omitted. Pair the latter with the former in level $l+1$. The two leading coefficients in each pair coincide, so both highest powers cancel in \eqref{eq:step}. Any components orthogonal to the leading vector are already two degrees lower by parity. Pair them with empty upper partners. This gives the required degrees and parities at stage $k-1$, and the top level disappears. The rotations are input-independent, using extra orthogonal coordinates when needed. At $k=1,2$ the sign requirement follows directly from $e_k=0$ and $\alpha_l\ge0$. Stage zero is a fixed unit vector. Reversing all reductions therefore gives an algorithm.
+
+\section{Positivity in the initial levels}\label{sec:head}
+The next observation works for arbitrary $m$. Put
+\[
+ q(t)=\prod_{a=-m,-m+2,\ldots,m}(t-a),\qquad
+ D(x)=\prod_{\substack{1\le a\le m\\a\equiv m\bmod 2}}(1-a^2x)^2.
+\]
+Then $q(t)^2=s^{m+1}D(1/s)$. Suppose at stage $k\ge m+1$ the levels $0\le l\le k-m-1$ have one-dimensional polynomials
+\begin{equation}\label{eq:head}
+           p_l(t)=\sqrt{g_l}\,t^{k-l-m-1}q(t)
+\end{equation}
+with nonnegative scalar coefficients after choosing signs. For such levels $\alpha_l=g_l$.
+\begin{lemma}\label{lem:head}
+Normalization determines these $g_l$ uniquely and makes all $g_l,e_l$ in this range strictly positive. The reduction \eqref{eq:step} preserves the form \eqref{eq:head} for the initial levels at the next stage whenever all edge weights are feasible.
+\end{lemma}
+\begin{proof}
+Use $x=1/s$, $x_l=1/R_l^2$ and $F(x)=x^k/D(x)$. The polynomial
+\[
+            I_l(x)=\sum_{i=0}^l g_i\prod_{a<i}(R_a^2x-1)
+\]
+interpolates $F$ at $x_0,\ldots,x_l$ by \eqref{eq:norm} evaluated at $s=R_a^2$. All later terms vanish there. The nodes are positive and $R_l\ge m+1$. Every divided difference needed in Newton interpolation and its remainder at 0 is positive. Indeed $F$ has nonnegative power series coefficients on an interval containing the nodes and begins with $x^k$. The divided difference of $x^k$ of order $\le k$ on these nodes, possibly also including 0, is strictly positive by the complete homogeneous polynomial formula, or by the mean value theorem with distinct nodes. Thus the Newton coefficients $g_i\prod_{a<i}R_a^2$ are positive. Since $I_l(0)=(-1)^l e_l$ and $F(0)=0$, the interpolation error gives
+\[
+                  e_l=F[0,x_0,\ldots,x_l]\prod_{a=0}^l x_a>0.
+\]
+For two consecutive levels of \eqref{eq:head} their paired coordinates satisfy $a=tb$ after matching leading coefficients. Equation~\eqref{eq:step} returns $(Rb,0)$. No residual component is present in these levels. This proves preservation, including the last initial level of the new stage.
+\end{proof}
+
+\section{The last three levels}
+Now $m=2$ and $q(t)=t(s-4)$. At any stage $2\le k\le N$, let $R=N-k+2\ge2$ and
+\[
+ f(s)=\frac1{W_{k-2}(s)}=\prod_{j=R+1}^N(j^2-s)^{-1}.
+\]
+Write $Q(s)$ for the last three terms of the norm after division by $W_{k-2}$, so
+\begin{equation}\label{eq:tail}
+ Q=\|p_{k-2}\|^2+(R^2-s)\|p_{k-1}\|^2
+      +(R^2-s)((R-1)^2-s)\|p_k\|^2 .
+\end{equation}
+It is quadratic or lower in $s$. The preceding terms in the norm are all divisible by $s(s-4)^2$, and $W_{k-2}$ is nonzero at $0,4$. Therefore $Q$ is the Hermite interpolant of $f$ at $0,4,4$, namely
+\begin{equation}\label{eq:H}
+ Q(s)=A+Bs+Cs(s-4),\quad A=f(0),\quad B=\frac{f(4)-f(0)}4,
+ \quad C=\frac{f'(4)-B}{4}.
+\end{equation}
+\begin{lemma}\label{lem:bound}
+For all $N\ge R\ge2$ one has
+\[
+                 A>0,\qquad 0\le B\le5A/4,\qquad 0\le C\le3B/8.
+\]
+\end{lemma}
+\begin{proof}
+The empty product is immediate. Otherwise $B>0$, and $C\ge0$ by convexity. The ratio $f(4)/f(0)$ is at most $\prod_{j=3}^\infty j^2/(j^2-4)=6$ by cancellation. Let $u_j=1/(j^2-4)$ and $D_*=\prod_j(1+4u_j)$. Then
+\[
+          \frac{f'(4)}{f(4)-f(0)}=\frac{\sum_j u_j}{1-1/D_*}.
+\]
+The right side increases in each nonnegative argument, including the addition of new ones from zero. The derivative has nonnegative sign since $D_*-1\ge 4\sum_j u_j\ge4\sum_j u_j/(1+4u_i)$. Using every $j\ge3$ bounds the ratio by $(25/48)/(1-1/6)=5/8$, since
+$\sum_{j=3}^\infty1/(j^2-4)=(1+1/2+1/3+1/4)/4$. Substitution gives $C/B\le3/8$.
+\end{proof}
+
+\paragraph{The terminal state.}
+At stage $k=N$ take the polynomials \eqref{eq:head} with the positive Newton coefficients of Lemma~\ref{lem:head}. The residual norm divided by $W_{N-2}$ is polynomial of degree at most two in $s$. Indeed the residual vanishes at all the distinct $s=R_l^2$ for the initial levels by interpolation. It is therefore $Q$ from \eqref{eq:H}. Now $R=2$. Choose the last three polynomials in order to be
+\[
+       a(s-1),\quad bt,\quad c,\qquad
+       a^2=Q(4)/9,\quad b^2=Q(1)/3,\quad c^2=(A-a^2)/4.
+\]
+All coefficients can be taken real and positive. We have $Q(4)=f(4)\le6A$ and
+$Q(1)=A+B-3C\ge A-B/8>0$. These choices verify \eqref{eq:tail} by evaluation at $s=0,1,4$. Accept levels $N-2$ and $N$. At $t=0,\pm2$ the earlier levels vanish and level $N-1$ also vanishes. At $t=\pm1$ both accepting levels vanish, and for all other integer $t$ in range the two accepting prefactors vanish. Thus the projection gives precisely $B_{N,2}$.
+
+\paragraph{Reduction invariant.}
+At stage $k\ge3$ assume \eqref{eq:head} and a single polynomial $p_{k-2}=a(s-z)$ with $a>0$ and $1\le z<4$. This holds initially. By the coefficient of $s^2$ in \eqref{eq:tail}, $C=\alpha_{k-2}-\alpha_{k-1}+\alpha_k=e_{k-3}$. Also $a^2=Q(R^2)/(R^2-z)^2$. Consequently
+\begin{align*}
+ (R^2-z)^2 e_{k-2}
+  &=Q(R^2)-C(R^2-z)^2\\
+  &=A+B R^2+C((2z-4)R^2-z^2)\\
+  &\ge A+C((2z-4/3)R^2-z^2)>0 .
+\end{align*}
+The bracket increases for $1\le z<4\le R^2$ and is positive at $z=1$. Earlier edges are positive by Lemma~\ref{lem:head}, and $e_{k-1}=\alpha_k\ge0$ by $e_k=0$. Thus the step is feasible.
+
+The first of the new last three levels is at $l=k-3$ with radius $R+1$. Its only nonzero contribution comes from pairing $t(s-4)$ with $s-z$ with equal leading factors. The incoming coordinate from $l-1$, if present, is zero by Lemma~\ref{lem:head}. Equation~\eqref{eq:step} gives a positive multiple of
+\[
+              ((R+1)^2+z-4)s-(R+1)^2 z .
+\]
+The new root $z'=(R+1)^2z/((R+1)^2+z-4)$ satisfies $z\le z'<4$ since $(R+1)^2>4$. This preserves the invariant. At stages two and one no further inequalities are needed. Reversal proves Theorem~\ref{th:three}. \hfill$\square$
+
+\section{The last four levels}\label{sec:four}
+Now $m=3$ and $q(t)=(s-1)(s-9)$. At stage $k\ge4$ let $R=N-k+3$ and set
+\[
+ x=R^2,\quad y=(R-1)^2,\quad w=(R-2)^2,\qquad
+ f(s)=\frac{W_{k-3}(0)}{W_{k-3}(s)}
+     =\prod_{j=R+1}^N\frac{j^2}{j^2-s}.
+\]
+In this section rescale the last four vector polynomials by the common positive factor $\sqrt{W_{k-3}(0)}$, calling them $P_3,P_2,P_1,P_0$ in order $l=k-3,\ldots,k$. The corresponding edge weights and squared leading coefficients are multiplied by $W_{k-3}(0)$ when compared with these polynomials. The last four terms of \eqref{eq:norm} divided by $W_{k-3}(s)/W_{k-3}(0)$ give
+\begin{equation}\label{eq:four}
+ H(s)=\|P_3\|^2+(x-s)\|P_2\|^2
+ +(x-s)(y-s)\|P_1\|^2+(x-s)(y-s)(w-s)\|P_0\|^2 .
+\end{equation}
+As before, this polynomial has degree at most three and interpolates $f$ at $1,1,9,9$. Write $f_i=f(i)$, $d_i=f'(i)$. Then
+\begin{align*}
+ h&=(f_9-f_1-8d_1)/64,\qquad g=(d_9-d_1-16h)/64,\\
+ H(s)&=f_1+d_1(s-1)+(s-1)^2(h+(s-9)g).
+\end{align*}
+Its leading coefficient $g$ is the rescaled $e_{k-4}$ by \eqref{eq:edge} and the coefficient of $s^3$ in \eqref{eq:four}.
+
+We use the scalars
+\begin{align}
+ U&=(R+2)(R+3),\qquad V=9(R-1)(R-2),\qquad
+ z=\frac ZD=\frac{U+9V}{U+V},\nonumber\\
+ A&=\frac{H(x)}{x(x-z)^2},\qquad
+ B=\frac{H(y)-A y(y-z)^2}{(x-y)(y-1)^2}.\label{eq:AB}
+\end{align}
+Here $1<z<9$, $z=4$ at $R=3$, and $x-z>0$ for all $R\ge3$.
+\begin{lemma}\label{lem:certificate}
+For integers $N\ge R\ge3$ one has
+\[
+               A-g>0,\qquad B+g-A>0 .
+\]
+At $R=3$, $N\ge4$ one also has $H(0)-9B>0$.
+\end{lemma}
+
+\paragraph{The terminal state.}
+At $k=N$ take the initial levels from Lemma~\ref{lem:head}. Their residual is divisible by $W_{N-3}$ by interpolation, so the rescaled residual is $H$. We have $R=3$, $(x,y,w)=(9,4,1)$ and $z=4$. Use scalar polynomials
+\[
+              P_3=\sqrt{A}\,t(s-4),\quad P_2=\sqrt B\,(s-1),
+              \quad P_1=\sqrt C\,t,\quad P_0=\sqrt E .
+\]
+Here $A>0$ by $H(9)=f_9$, $B>A-g>0$ by the lemma, and $E=(H(0)-9B)/36>0$. Choose $C$ by \eqref{eq:four} at $s=1$. The identity already holds at $9,4,0$, so it now holds identically, treating $C$ initially as a signed coefficient. Comparing leading terms gives $g=A-B+C-E$, hence $C=B+g-A+E>0$. Accept the two levels of $P_3,P_1$. At $t=\pm1,\pm3$ the initial levels and all rejecting levels vanish. At $t=0,\pm2$ the accepting terms vanish, and for $|t|\ge4$ their prefactors vanish on the grid.
+
+\paragraph{Induction.}
+Assume at stage $k\ge4$ that \eqref{eq:head} holds, $P_3$ is a single positive multiple of $t(s-z)$, and $P_2$ has coordinates $b_i(s-u_i)$ with $1\le u_i\le9$. Take $u_i=1$ at $R=3$. These requirements hold initially. Evaluation at $x$ shows that the squared leading coefficient of $P_3$ is $A$. Since $1\le u_i\le y$ (using the initial value for $R=3$), evaluation at $y$ gives
+\[
+        \sum_i b_i^2\ge\frac{\|P_2(\sqrt y)\|^2}{(y-1)^2}=B .
+\]
+Thus the rescaled $e_{k-3}$ equals $A-g>0$, and the rescaled $e_{k-2}$ is at least $B+g-A>0$. Earlier edges satisfy Lemma~\ref{lem:head} and $e_{k-1}=\alpha_k\ge0$.
+
+For the next stage, pair $q(t)$ with $t(s-z)$ after matching leading coefficients. Up to positive scalar factors the two outputs are
+\[
+ t\big(((R+1)^2+z-10)s-((R+1)^2z-9)\big),
+               \qquad (z-10)s+9 .
+\]
+The first receives no other component. Its new root parameter is
+\[
+ z'=\frac{(R+1)^2z-9}{(R+1)^2+z-10},\qquad
+ \frac{z'-1}{9-z'}=\frac{(R+1)^2-1}{(R+1)^2-9}\cdot\frac{z-1}{9-z}.
+\]
+Since $(z-1)/(9-z)=V/U$, this is exactly \eqref{eq:AB} at $R+1$. The other output has root $9/(10-z)\in[1,9]$.
+
+In $P_2$ the normalized leading direction has polynomial proportional to $s-u$ for $u=\sum b_i^2u_i/\sum b_i^2\in[1,9]$. Pairing it with $t(s-z)$ yields a lower output proportional to $(x+u-z)s-xu$, whose root $xu/(x+u-z)$ lies between $u$ and $z$ because $x\ge u,z$ and the denominator is positive. These two outputs are the only coordinates in the next $P_2$. Orthogonal residuals at the old $P_2$ are constant and paired with empty partners one level higher, so they do not enter the new $P_2$. This proves induction whenever the next stage has at least four queries. At $k=4$ the reduction gives a stage with three queries. Its first edge is automatically nonnegative but the middle edge requires a check, supplied next.
+
+\paragraph{Stage three.}
+Here $R=N$, the initial levels are empty, $H=1$, $g=0$ and the same shape conditions follow from the reduction at $k=4$. Set $x=N^2$, $y=(N-1)^2$. The middle edge has lower bound $B-A$. The coefficient certificate below includes $N=R$, so $B-A>0$ there too. Stages two and one are automatic.
+
+\subsection{Exact finite-difference certificate}
+For the first two inequalities we include the additional line $N=R\ge4$. For $a=1,3$, cancellation and partial fractions give
+\begin{align*}
+ f_{a^2}&=\prod_{i=0}^{a-1}\frac{(N-i)(R+i+1)}{(R-i)(N+i+1)},\\
+ d_{a^2}&=\frac{f_{a^2}}{2a}\sum_{i=1-a}^{a}
+        \left(\frac1{R+i}-\frac1{N+i}\right).
+\end{align*}
+Use the positive factor
+\[
+ L=1536\prod_{i=-2}^3 (R+i)^2(N+i)^2,\qquad
+ K=Lx(Dx-Z)^2(x-y)(y-1)^2 .
+\]
+Form $K(A-g)$, $K(B+g-A)$, and $K(H(0)-9B)$, restricting the third one to $R=3$. These are polynomials. Indeed $L$ clears all node denominators in $H$ and $g$, and
+\[
+ KB=x(Dx-Z)^2L H(y)-y(Dy-Z)^2L H(x).
+\]
+After multiplication by $L$ the coefficients of $H$ have total degree at most 24 and degree in $N$ at most 12. Evaluating at $x,y$ adds at most six to total degree. The three products thus have total degree at most 40 and degree in $N$ at most 12.
+
+For $r=R-3,\ b=N-R$ expand the first two in $\binom ri\binom bj$ using forward differences at $(0,0)$. For the third set $R=3$, $b=N-4$. These variables are nonnegative integers. The coefficient of index $(i,j)$ is obtained by $i$ forward differences in $r$ and $j$ in $b$ at the origin. The complete array follows from just $0\le r\le40$, $0\le b\le12$. The script \texttt{minority\_four.py} evaluates the rational formulas before differencing, checks the signs, and saves the entire certificate. The table records its results.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Expression & degrees $(r,b)$ & positive & negative\\
+\midrule
+$K(A-g)$ & $(33,12)$ & 387 & 0\\
+$K(B+g-A)$ & $(33,12)$ & 376 & 0\\
+$K(H(0)-9B)$ at $R=3$ & $(0,12)$ & 13 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each constant coefficient is positive. The binomial basis is nonnegative on the entire integer domain, proving Lemma~\ref{lem:certificate} and the stage-three assertion. This completes Theorem~\ref{th:four}. \hfill$\square$
+
+\section{Which total functions can attain the bound?}
+\begin{theorem}\label{th:necessary}
+Let a nonconstant symmetric total Boolean function on $2N$ bits have exactly $m+1\le5$ weights of the less frequent label, which we orient as acceptance. If its exact query cost is $N$, then it equals $B_{N,m}$. For $m+1\le4$ the converse holds as well.
+\end{theorem}
+\begin{proof}
+For $m=0$ use the single-layer theorem \cite{ye}. For $m\ge1$ put $d=N-m\ge1$. In centered weight coordinate $t$ use $A$ for the accepting set. By the layer decomposition and the end-run argument \cite[Section 2]{paper}, all $|t|>m$ reject and the other $m$ rejecting points, denoted $C$, must lie strictly between the outermost acceptances. Hence $-m,m\in A$. The acceptance polynomial is
+\[
+       P(t)=\sum_{l=d}^N W_l(t^2) A_l(t)
+\]
+where $A_l$ is a sum of squares of degree at most $N-l$ polynomials. In particular $A_d=\theta\prod_{c\in C}(t-c)^2$ and $\theta>0$ by the value at $m$. Also $A_{d+1}=0$ because all $m$ elements of $C$ are in $[-m+1,m-1]$. At $t=\pm m$ and $\pm(m-1)$ only the first term can contribute. Comparing the two endpoints gives
+\[
+  \prod_{c\in C}(m-c)=\prod_{c\in C}(m+c),\qquad
+  \prod_{a\in A\setminus\{-m,m\}}(m-a)
+   =\prod_{a\in A\setminus\{-m,m\}}(m+a).
+\]
+The second equality uses the entire symmetric inner grid. For $m=1$ the two endpoints exhaust $A$. For $m=2$ the remaining point is zero. For $m=3$ the two inner acceptances have sum zero. If these are $\pm2$, then $C=\{0,\pm1\}$ and
+\[
+  \frac{P(2)}{P(3)}=\frac1{16}\prod_{j=4}^N\frac{j^2-4}{j^2-9}
+        =\frac{6(N-2)}{16(N+3)}<1.
+\]
+Thus they must be $\pm1$.
+
+For $m=4$ the three inner acceptances $u,v,w$ satisfy
+$16(u+v+w)+uvw=0$. Each nonzero factor has absolute value at most three, so a product divisible by 16 must be zero. Hence the three points are $0,\pm z$ with $1\le z\le3$. If $z=3$ then $C=\{\pm1,\pm2\}$, giving
+\[
+    \frac{P(3)}{P(4)}
+       =\left(\frac{8\cdot5}{15\cdot12}\right)^2
+                      \frac{8(N-3)}{N+4}<1.
+\]
+If $z=1$, then the rejecting radii are $2,3,5,6,\ldots,N$. The total data are symmetric under $t\mapsto-t$, so the unique degree at most $2N$ probability polynomial is even. In $s=t^2$ the rejection polynomial is the sum of the corresponding Lagrange basis polynomials $L_i(s)$ on $0,1,4,\ldots,N^2$. On $0<s<1$, $L_i$ has sign $(-1)^{i-1}$ for $i\ge1$. For $i>j\ge1$ the node products give
+\[
+ \frac{|L_i(s)|}{|L_j(s)|}
+  =\frac{j^2-s}{i^2-s}\frac{(N-j)!(N+j)!}{(N-i)!(N+i)!}
+  \le\frac{j^2}{i^2}.
+\]
+Thus the alternating tail from 5 onward contributes at most $|L_5|$. Since $4/9+4/25<1$, the full rejection polynomial is negative there, contradicting the real interval bound on $-1\le t\le1$ in the two sum-of-squares representations. Only $z=2$ remains. The converses for $m=0,1$ are known \cite{ye,ain}, and for $m=2,3$ follow from Theorems~\ref{th:three} and \ref{th:four}.
+\end{proof}
+
+\section{What the interpolation argument covers}
+For general $m$ the last $m+1$ levels give an interpolant of degree at most $m$ in $s$. Its conditions are the roots with multiplicity of $q(t)^2$ in $s$. Lemma~\ref{lem:head} proves all preceding edge inequalities at once. The remaining inequalities depend on the vector polynomials in the last levels. This manuscript proves them for $m=2,3$. Theorem~\ref{th:necessary} also identifies the sole possible five-weight family, leaving its general sufficiency open here.
+
+As a separate verification, \texttt{minority\_check.py} clears denominators symbolically and compares each certificate to the expanded binomial basis as an identity of integer polynomials. It also checks all 90 pairs with $2\le N\le13$ and $0\le m<N$ using exact rational propagation of the coordinate Gram matrices in \texttt{minority\_synthesis.py}. The latter finite checks support the wider question. No external review or priority determination is claimed.
+\begin{thebibliography}{9}
+\bibitem{ye} Z. Ye, Y. Huang, L. Li and S. Zheng. \href{https://arxiv.org/pdf/2612.12924}{A tight lower bound on exact quantum query complexity for symmetric Boolean functions}. arXiv:2612.12924 (2026).
+\bibitem{xu} G. Xu, S. Xue, H. Zhang and M. Wu. \href{https://arxiv.org/pdf/2612.09507}{Estimating exact quantum query complexity, bounds and NP-hardness}. arXiv:2612.09507 (2026).
+\bibitem{ain} A. Ambainis, J. Iraids and D. Nagaj. \href{https://arxiv.org/pdf/1608.02374}{Exact quantum query complexity of $\mathrm{EXACT}_{k,l}^n$}. arXiv:1608.02374.
+\bibitem{paper} \emph{Extremal promises in exact quantum query complexity}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R093}{R093}, Sections 8 and 10.
+\end{thebibliography}
+\end{document}

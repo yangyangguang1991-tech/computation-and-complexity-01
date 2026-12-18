@@ -1,0 +1,787 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Mixedness testing with fixed, seeded and adaptive measurements}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Quantum mixedness testing}
+\fancyhead[R]{\small\color{ink}CC-01 \quad v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dt}{d_{\rm tr}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\newcommand{\HS}{\mathrm F}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\I}{I}
+\newcommand{\Prob}{\mathbb P}
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\emergencystretch=2em
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity \quad / \quad Vol. 1}}\\[1.3em]
+{\LARGE\bfseries\color{ink}Mixedness testing with fixed, seeded\\[.22em] and adaptive measurements}\\[.9em]
+{\small Yang-Guang Yang \qquad CC-01 \quad v1.0.0}
+\end{center}
+\begin{abstract}
+For $0<\eps\le\eps_*<4/(3\pi)$, fixed single-qubit measurements need $\Theta(28^{n/2}/\eps^2)$ copies, up to constants, to test whether an unknown $n$-qubit state equals the maximally mixed state or differs from it by at least $\eps$ in trace norm. The upper bound is a deterministic Pauli schedule and the lower bound allows separable effects. This closes the gap between bases $27$ and $30$ under the square root in Acharya, Dharmavarapu, Liu and Yu. We give a general design characterization, a lower bound for finite public seeds, and a log-free $\Omega(10^{n/2}/\eps^2)$ bound with feedback. We also treat a full-rank known reference at local accuracy and give a finite-seed Pauli protocol matching both obstructions up to polynomial factors in $n$.
+\end{abstract}
+
+\section{The problem}
+Write $D=2^n$, $d=D^2-1$ and use the $d$ nonidentity Hermitian Pauli strings $P$ with positive overall sign. The promise is $\rho=I/D$ or $\norm{\rho-I/D}_1\ge\eps$. Both errors must be at most $1/3$. Each copy is measured separately, with no quantum memory across copies. Fix
+\[
+  0<\eps\le\eps_*<4/(3\pi).
+\]
+All constants in the mixedness results may depend on $\eps_*$. The factor of two compared to the trace-distance convention is intentional. In the fixed model the list of POVMs is fixed in advance. This includes fresh independent randomization on each copy with the choice recorded. A public seed selects an entire list, possibly correlating settings. Feedback allows arbitrary classical dependence on past data.
+
+At $I/D$ write the effect measure of a POVM $M$ as $D E_y\,d\nu(y)$, where $\nu$ is its outcome probability law and $E_y$ has trace one. This follows by taking the trace measure and the entrywise Radon--Nikodym derivatives. Put $b_P(y)=\tr(P E_y)$ and
+\[
+ F_M=\int b b^\top\,d\nu,\qquad \lambda_P(M)=(F_M)_{PP}.
+\]
+For $X=\sum_P x_P P$, Jensen gives $x^\top F_M x\le\int\tr(X^2 E_y)d\nu=\norm x_2^2$. Moreover $\tr F_M\le D-1$ by Pauli orthogonality and purity. For a family $\M$ define for $p=1,2$
+\[
+ C_p=\min_{\ell\in\overline{\operatorname{conv}}\{\lambda(M):M\in\M\}}
+                    \sum_P \ell_P^{-p}.
+\]
+Zero coordinates cost infinity. Suppose $\sup_M\lambda_P(M)\ge\beta>0$ for every $P$, uniformly in $n$. Finite private mixtures are allowed. The upper bound for fixed designs also assumes closure under conjugation by a common Pauli.
+
+\begin{theorem}\label{th:design}
+The fixed copy complexity is $\Theta_\beta(\sqrt{C_2}/\eps^2)$. For a nonadaptive protocol with at most $R$ seed values the lower bound is
+\[
+ \Omega_\beta\left(\eps^{-2}\max\{\sqrt{C_2/R},\sqrt{C_1}\}\right).
+\]
+Even with feedback the lower bound $\Omega_\beta(\sqrt{C_1}/\eps^2)$ holds. All lower bounds allow arbitrary families satisfying the coordinate assumption without a closure requirement.
+\end{theorem}
+
+\begin{corollary}\label{cor:pauli}
+For product Pauli bases, and also for the larger family of POVMs with separable effects, $C_p=(1+3^{p+1})^n-1$. In particular fixed testing costs $\Theta(28^{n/2}/\eps^2)$. A deterministic list of Pauli bases suffices. With $R$ public seed values the rate up to polynomial factors in $n$ is
+\[
+ \frac1{\eps^2}\max\left\{\sqrt{28^n/R},\sqrt{10^n}\right\}.
+\]
+The upper bound uses only Pauli bases. Its polynomial factors are not claimed optimal.
+\end{corollary}
+
+These statements sharpen \cite[Theorems 1.1, 1.2 and 1.5]{ADLY}. In particular the fixed result replaces their two exponential bases by one, and the adaptive lower bound has no polynomial loss. The covariance and Gaussian matrix estimates build on the tomography argument in the analysis in \cite{R54}. We take the minimax quantifiers of \cite{ADLY}, so the adversary knows the protocol but does not observe its seed.
+
+\section{The fixed upper bound and its Pauli specialization}
+Take a finite random design with $\sum_P\ell_P^{-2}\le 2C_2$. Independently conjugate each draw by a uniform Pauli $Q$ and record both choices. Write $Q P Q^*=\chi_P(Q)P$ and $r_P=\tr(\rho P)$, with $r_I=1$. Relative to the reference outcome law, including the choices, the density is $1+\sum_P r_P\chi_P(Q)b_P(y)$. By orthogonality of the signs, $a_P=\chi_P(Q)b_P/\ell_P$ is unbiased for $r_P$. For the second moment matrix $A=\E_\rho aa^\top$,
+\[
+ |A_{PQ}|\le \frac{|r_{P\oplus Q}|}{\sqrt{\ell_P\ell_Q}} .
+\]
+Indeed the surviving term has the third response $b_{P\oplus Q}$ bounded by one, with $b_I=1$, so Cauchy--Schwarz applies. The index sum is the binary Pauli label sum with phase discarded. For each fixed $U$, summing $(\ell_P\ell_{P\oplus U})^{-1}$ over the permitted nonidentity pairs costs at most $\sum_P\ell_P^{-2}$, again by Cauchy--Schwarz. Thus
+\[
+ \norm A_{\HS}^2\le 2C_2(1+S),\qquad
+ S=\sum_{P\ne I}r_P^2=D\norm{\rho-I/D}_{\HS}^2\ge\norm{\rho-I/D}_1^2 .
+\]
+Take two independent batches of $T$ copies, and let $Z$ be the dot product of the two mean vectors. For covariance $V$ of one mean, $0\preceq V\preceq A/T$, hence
+\[
+ \E Z=S,\qquad \Var Z=2r^\top V r+\tr(V^2)
+ \le 2S\norm A_{\HS}/T+\norm A_{\HS}^2/T^2 .
+\]
+Here $r$ omits the identity. Thresholding at $\eps^2/2$ succeeds by Chebyshev for $T$ a sufficiently large multiple of $\sqrt{C_2}/\eps^2$. Indeed $\sqrt{1+S}/S$ is decreasing in $S>0$.
+
+For separable effects and any nonempty support $U$, $\sum_{\operatorname{supp}P=U} b_P(y)^2\le1$. For a product this follows by multiplying squared Bloch lengths, and mixtures follow by convexity. Jensen on the $3^{|U|}$ coordinates yields the asserted $C_p$, attained by uniform product Pauli bases with $\ell_P=3^{-\wt(P)}$. Repeat the complete list equally often, rounding the batch size up to a multiple of $3^n$. Each measurement gives the signed eigenvalue of every compatible string. Assign zero when incompatible and multiply by $1/\ell_P$ otherwise. The average second moment matrix is the same as for the randomized design because Pauli conjugation only relabels the outcomes. The covariance bound remains valid for independent nonidentical trials. Rounding is harmless since $3^n\le28^{n/2}$. This also shows why private randomization is unnecessary here.
+
+\paragraph{Fixed larger blocks.}
+For a fixed partition into blocks of dimensions $q_i$ that are powers of two, allowing effects separable across blocks gives
+\[
+ C_p=\prod_i[1+(q_i^2-1)(q_i+1)^p]-1 .
+\]
+A pure local state has sum of squared nonidentity Pauli responses $q_i-1$. Repeat the support argument and attain equality by uniform local Clifford rotations of the computational bases. Transitivity on nonidentity Paulis follows by local single-qubit Cliffords followed by controlled additions to reduce a nonempty product of $Z$'s to one factor. A single unrestricted block recovers the $D^2/\eps^2$ fixed rate studied in \cite{LA}.
+
+\section{Two tools for the converses}
+If $\ell$ minimizes $C_p$, compactness, positive feasibility and differentiation along feasible segments give
+\begin{equation}\label{eq:kkt}
+ \sum_P\frac{\lambda_P(M)}{\ell_P^{p+1}}\le C_p,\quad
+ \max_P\ell_P^{-1}\le(C_p/\beta)^{1/(p+1)},\quad
+ \frac{d^{p+1}}{(D-1)^p}\le C_p\le \frac{d^{p+1}}{\beta^p}.
+\end{equation}
+For the last bound mix one near-optimal setting per coordinate, then take a limit. The lower bound uses $\tr F_M\le D-1$.
+
+\begin{lemma}\label{lem:spectral}
+Let $v_P>0$ sum to one with $D v_{\max}(\log D)^3=o(1)$. Put $H_0=\sum_P\sqrt{v_P}g_P P$ with independent standard real Gaussians. For any fixed $\delta>0$,
+\[
+ \Pr\{\norm{H_0}_{\op}>2+\delta\}=o(1),\qquad
+ \E\norm{H_0}_1/D=8/(3\pi)+o(1).
+\]
+If the Gaussian coefficient covariance is decreased from $\operatorname{diag}(v)$ to $G\succeq0$ losing trace at most $\xi$, the corresponding matrix $H$ satisfies the same operator norm bound and $\norm H_1/D\ge 8/(3\pi)-\sqrt{\xi}-o(1)$ with probability tending to one.
+\end{lemma}
+\begin{proof}
+For either matrix $\E H^2\preceq I$ by coupling the discarded covariance as independent Gaussian noise. The operator norm of the covariance of the vectorized matrix is at most $D v_{\max}$. The Gaussian estimate of \cite[Corollary 2.2 and Lemma 2.5]{BBH} bounds the expected norm by $2+O((D v_{\max})^{1/4}(\log D)^{3/4})$. The Lipschitz constants of the operator norm and the normalized trace norm as functions of the standard Gaussian are at most $\sqrt{D v_{\max}}$ and $\sqrt{v_{\max}}$ respectively, by orthogonality and the Frobenius bound. Gaussian Poincar\'e gives concentration.
+
+For $H_0$ expand a fixed even moment of the expected empirical spectral measure by Wick pairings. Each pairing receives independent Pauli labels of law $v$ on its chords. Commuting equal factors together contributes the product of commutation signs over crossings. A noncrossing pairing contributes one. For a crossing, condition on all other labels. The remaining sum is a bilinear form between two signed copies of $v$ with matrix $((-1)^{[P,Q]})$, the binary symplectic character table. Extending $v$ by zero at the identity, the table has norm $D$ by character orthogonality. Thus the absolute contribution is at most $D\sum v_P^2=o(1)$. Odd moments vanish. The surviving Catalan moments give the semicircle density $\sqrt{4-x^2}/(2\pi)$ on $[-2,2]$ by the moment method. Its absolute first moment is $8/(3\pi)$, and the common second moment one gives uniform integrability. The discarded independent noise has expected normalized trace norm at most $\sqrt{\xi}$ by its second moment. This proves the lemma.
+\end{proof}
+
+\section{Fixed and finite-seed lower bounds}
+Let $F_s$ be the average of the individual $F_M$ in the fixed list selected by seed $s$, and let $F=\sum_s\pi_s F_s$ for seed probabilities $\pi_s$. Write $C=C_2$, use its minimizing design in \eqref{eq:kkt} and set $A=\operatorname{diag}(1/\ell_P)$. We need a Gaussian perturbation with small information even if $F$ has off-diagonal entries. The following step handles those entries without any logarithmic loss.
+
+Partition the coordinates into bins $I_j$ with $2^j\le A_{PP}<2^{j+1}$. For $U=AFA$ let $P_j$ project within bin $j$ onto eigenvectors of $U_{jj}$ with eigenvalues at most $B2^j$. Set $P=\bigoplus_j P_j$. By \eqref{eq:kkt}
+\[
+ \tr A^2(I-P)\le\frac4B\sum_j2^j\tr U_{jj}
+ \le\frac4B\tr(A^3 F)\le4C/B.
+\]
+For $V=PUP$, each diagonal block has norm at most $B2^j$. Positivity gives $\norm{V_{jl}}_{\op}\le B2^{(j+l)/2}$ by Cauchy--Schwarz for the associated bilinear form. For $l\le j$ the block rank is at most $|I_j|$. Hence
+\[
+ \norm V_{\HS}^2\le 2 B^2\sum_j |I_j|2^j\sum_{l\le j}2^l\le4 B^2 C.
+\]
+Use the random coefficient vector $x=APg/\sqrt C$ and matrix $H=\sum_{U} x_U U$, summing over nonidentity Pauli strings $U$. The covariance $APA/C$ is dominated by $A^2/C$, a diagonal design with unit trace and largest entry at most $\beta^{-2/3}C^{-1/3}=O_\beta(D^{-4/3})$. Its lost trace is at most $4/B$. Choose constants $c,\delta,B$ so that
+\[
+ 3\pi/8<c<1/(2\eps_*),\quad c\eps_*(2+\delta)<1,\quad
+ 1/c<8/(3\pi)-2/\sqrt B .
+\]
+By Lemma~\ref{lem:spectral}, $\rho_g=(I+aH)/D$, $a=c\eps$, is a physical alternative with probability $1-o(1)$. Condition on this good event $\mathcal G$.
+
+Put $V_s=P A F_s A P$. The positive cross traces imply
+$\sum_s\pi_s^2\norm{V_s}_{\HS}^2\le\norm V_{\HS}^2$, so
+$\E_s\norm{V_s}_{\HS}\le 2B\sqrt{RC}$. For a fixed seed the second moment under the null of the mixture likelihood is at most
+\[
+ \Pr(\mathcal G)^{-2}\E_{g,g'}\exp(g^\top M_s g')
+ =\Pr(\mathcal G)^{-2}\det(I-M_s^2)^{-1/2},
+ \qquad M_s=Ta^2 V_s/C ,
+\]
+for $\norm{M_s}_{\op}<1$. Indeed for two good draws each trial contributes a nonnegative factor $1+a^2 x^\top F_M x'$ by integrating the two densities relative to the null. Bound the product by the exponential, drop the two good-event indicators and integrate the Gaussians. If $T$ is below a small enough multiple of $\sqrt{C/R}/\eps^2$, Markov gives $\norm{M_s}_{\HS}\le1/20$ outside a seed set of mass at most $1/20$. There the determinant factor is at most $\exp(\norm{M_s}_{\HS}^2)$. If the second moment is $M$, Cauchy--Schwarz bounds total variation by $\sqrt{M-1}/2$. Including the exceptional seeds it is below $1/3$ for large $D$. This is incompatible with the required errors.
+
+\section{Feedback and the posterior mean}
+Use $C=C_1$, its minimizing $\ell$, $v_P=(C\ell_P)^{-1}$ and $V=\operatorname{diag}(\sqrt v)$. Then
+\[
+ \sum v_P=1,\quad v_{\max}\le(\beta C)^{-1/2},\quad
+ \sum v_P^2\lambda_P(M)\le 1/C.
+\]
+The spectral lemma applies by \eqref{eq:kkt}. With $c,\delta,a$ as above use $H=H_0$. Set $\chi$ to one for $\norm H_{\op}\le2+\delta/2$, to zero from $2+\delta$ on, and interpolate linearly. Take the Gaussian prior reweighted by $\chi^2/\E\chi^2$. On the support $\rho_g\ge\eta I/D$, $\eta=1-c\eps_*(2+\delta)>0$. The prior is supported on states, and has alternative mass $1-o(1)$. We need no sharp conditioning on the trace norm.
+
+Fix the history through time $t$, including all measurement choices and randomness so far. Write $L_t$ for the conditional-on-$g$ likelihood of this history relative to its null law. It is the product of factors
+\[
+ q_j=1+a b_j^\top Vg
+\]
+where $b_j$ is the observed response vector. For a fixed history the choice kernels cancel. The posterior density relative to the Gaussian is proportional to $\chi^2 L_t$. Thus its mean $m_t$ satisfies
+\[
+ V m_t=\E\left[V\nabla\log L_t+2V\nabla\log\chi
+                   \mid\text{history}\right].
+\]
+This is Gaussian integration by parts applied to the compactly supported Lipschitz function $\chi^2 L_t$. Define the logarithmic cutoff derivative arbitrarily where $\chi=0$. Its weighted second moment is
+\[
+ \E\norm{V\nabla\log\chi}_2^2
+ =\frac{\E_{\rm Gauss}\norm{V\nabla\chi}_2^2}{\E_{\rm Gauss}\chi^2}
+ =o(v_{\max}).
+\]
+Indeed each coordinate derivative of the norm is at most $\sqrt{v_P}$ in absolute value, and the transition region has vanishing Gaussian probability.
+
+For fixed $g$ in the support, the increments of $V\nabla\log L_t$ are $aV^2b_j/q_j$. They have conditional mean zero by completeness, and conditional second moment at most $a^2/(\eta C)$ by the design inequality, since the true outcome measure is $q_j\,d\nu_j$. Orthogonality and conditional Jensen give
+\[
+ \E\norm{V m_t}_2^2\le 2ta^2/(\eta C)+o(v_{\max}).
+\]
+The predictive density of the next outcome relative to the null is $1+a b^\top V m_t$. Its relative entropy is at most its chi-square divergence, bounded by $a^2\norm{V m_t}_2^2$ since $F_M\preceq I$, even for a setting chosen from the history. By the chain rule the full transcript divergence is
+\[
+ O(T^2 a^4/C)+Ta^2 o(v_{\max}).
+\]
+For $T$ below a small multiple of $\sqrt C/\eps^2$ the second term vanishes and Pinsker gives variation strictly below $1/3-o(1)$, contradicting success. All estimates are uniform in the stated range. For bounded remaining dimensions use two commuting states $I/D$ and $(I+\eps P)/D$ with a nonidentity Pauli $P$. Their classical relative entropy in a common eigenbasis is $O(\eps^2)$, and \eqref{eq:kkt} absorbs the bounded dimensions. This proves Theorem~\ref{th:design}.
+
+\section{An interpolation upper bound with a finite public seed}
+\label{sec:seed55}
+Let $D=2^n$, $n\ge1$, and let $R\ge1$ be an integer.
+One uniform seed in $\{1,\ldots,R\}$ chooses the entire measurement
+schedule before any copy is received.
+The schedule for each seed consists of product Pauli bases.
+All processing of the outcomes can be deterministic.
+The two hypotheses are $\rho=I/D$ and $\|\rho-I/D\|_1\ge\varepsilon$,
+using the full trace norm.
+
+\begin{theorem}\label{thm:seed55}
+For $0<\varepsilon\le1$, a schedule table exists with both errors
+below $1/3$ and worst-seed copy count
+\[
+ O\left(\frac{n^7}{\varepsilon^2}
+   \left(\sqrt{10^n}+\sqrt{28^n/R}\right)\right).
+\]
+The table depends on $n,R$ only. It can be found by a finite search.
+No efficient table construction is asserted.
+\end{theorem}
+
+The basis search is motivated by the influence and work allocation
+method of \href{https://arxiv.org/pdf/2608.18839v4\#page=15}
+{Acharya, Dharmavarapu, Liu and Yu, Section 4.2}.
+The extra requirement here is to use a single table of just $R$
+schedules for \emph{every} input state. We combine a statistic summed
+over many bases at the first scale with separate tests at larger scales.
+An empirical approximation argument bounds the size of the family
+of distributions that must be checked to construct the table.
+
+\subsection{A finite table for one Pauli weight}
+Fix $w\in\{1,\ldots,n\}$.
+Write $M=3^w$, $b=\binom nw$, and $B=\lceil M/R\rceil$.
+There are $Mb$ Pauli strings of weight $w$.
+A setting $s\in\{X,Y,Z\}^n$ covers a string $P$, denoted $P\prec s$,
+if the axes agree on its support.
+For any probability vector $\pi$ on these $Mb$ strings define
+\[
+ f_\pi(s)=M\sum_{P\prec s}\pi(P),\qquad
+ 0\le f_\pi(s)\le M,\qquad \mathbb E_s f_\pi(s)=1,
+\]
+where the expectation is over a uniform setting.
+Set $C_0=2^{20}$. In each schedule use one list of
+$h_0=C_0 n^2 B$ settings and, separately, one list of
+$h(u)=C_0 n^3u$ settings for each
+\[
+ u\in\mathcal U=\{B,2B,4B,\ldots\}\cap[1,M].
+\]
+Lists allow repetitions. Write $\overline f_{\pi,r}$ for the average
+on the first list of seed $r$.
+We will obtain the following two implications simultaneously for all $\pi$.
+\begin{enumerate}
+\item If $\mathbb E_s\min(f_\pi(s),B)\ge1/2$, then
+$\overline f_{\pi,r}\ge1/4096$ for at least $7/8$ of the seeds.
+\item If $\Pr_s(f_\pi(s)\ge u)\ge1/(8nu)$, then for at least $15/16$
+of the seeds the list for $u$ contains an $s$ with $f_\pi(s)\ge u/4$.
+\end{enumerate}
+For each $\pi$ at least one antecedent holds. Indeed, if the first fails,
+the part $f_\pi\ge B$ contributes more than $1/2$ of its mean.
+Partition this part into $[u,2u)$.
+There are at most $2n$ intervals since $M\le3^n$.
+
+\paragraph{Finite checks implying the two conclusions.}
+An empirical vector of size $a$ is a uniform distribution on a multiset
+of $a$ strings. Impose just these conditions on the table.
+\begin{itemize}
+\item For every empirical $\nu$ of size $a_0=\lceil M/B\rceil$
+with $\mathbb E_s\min(f_\nu(s),B)\ge1/12$, at least $15/16$ of the
+seeds have $\overline f_{\nu,r}\ge1/24$.
+\item For each $u$, for every empirical $\nu$ of size
+$a(u)=\lceil100 nM/u\rceil$ with
+$\Pr_s(f_\nu(s)\ge u/2)\ge1/(8nu)$, at least $15/16$ of the seeds
+have a setting with $f_\nu(s)\ge u/2$ in the list for $u$.
+\end{itemize}
+
+To prove existence, sample every table entry independently and uniformly.
+We use the elementary bound
+$\Pr(\sum_i Y_i\le\lambda/2)\le\exp(-\lambda/8)$
+for independent $Y_i\in[0,1]$ with total mean $\lambda$.
+Indeed $\mathbb E\exp(-t\sum_iY_i)\le
+\exp((e^{-t}-1)\lambda)$ by the chord inequality,
+and $t=\log 2$ suffices.
+Apply this to $\min(f_\nu,B)/B$ on the first list.
+A fixed eligible vector fails for a given seed with probability
+at most $\exp(-h_0/(96B))$.
+For the second check a missed set has probability at most
+$\exp(-h(u)/(8nu))$.
+Thus for each check the probability of failure on more than $R/16$
+seeds is at most
+\[
+ 2^R\exp(-C_0 n^2R/1536)
+\]
+by independence across seeds and the union bound over subsets.
+The first empirical size is at most $R$ and each other size at most
+$101 nR$. Since $Mb\le4^n$, the number of candidate vectors for
+any check is at most $\exp(141 n^2 R)$.
+There are at most $n(1+2n)$ weight and list choices.
+The resulting union bound is less than one, even for $n=R=1$.
+All the checks are finite rational comparisons.
+
+\paragraph{Transfer to arbitrary weights.}
+First assume $\mathbb E_s\min(f_\pi(s),B)\ge1/2$.
+Draw $a_0$ independent strings from $\pi$ to form $\nu$.
+At fixed $s$, $Y=f_\nu(s)$ is a rescaled binomial with mean
+$f=f_\pi(s)$ and $\mathbb E Y^2\le f^2+Bf$.
+For $f>0$ Cauchy--Schwarz gives
+\[
+ \mathbb E\min(Y,B)\ \ge\
+ \frac{f^2}{\mathbb E Y+\mathbb E Y^2/B}
+ \ \ge\ \frac{\min(f,B)}{3}.
+\]
+For $f=0$ the final inequality is immediate.
+The random variable $\mathbb E_s\min(f_\nu(s),B)$ is bounded by one,
+since $\mathbb E_s f_\nu(s)=1$, and its mean is at least $1/6$.
+It is at least $1/12$ with probability at least $1/12$.
+If more than $R/8$ seeds had $\overline f_{\pi,r}<1/4096$,
+the mean of $\overline f_{\nu,r}$ over those seeds would have expectation
+below $1/4096$. By Markov, the probability that this mean is at least
+$1/48$ is at most $48/4096<1/12$.
+For some eligible empirical vector the mean would thus be below $1/48$,
+forcing more than $R/16$ seeds below $1/24$.
+This contradicts the first finite check.
+
+For the second implication sample $a(u)$ independent strings from $\pi$.
+There exists a realization satisfying, simultaneously for all settings,
+\[
+ \{f_\pi\ge u\}\subseteq\{f_\nu\ge u/2\}
+                 \subseteq\{f_\pi\ge u/4\}.
+\]
+Indeed, for fixed $s$ the first inclusion fails with probability
+at most $\exp(-a(u)u/(8M))$ by the lower-tail bound.
+For the second, if $f_\pi(s)<u/4$, dominate the number of hits
+by a binomial of mean $\lambda=a(u)u/(4M)$.
+Its probability of reaching $2\lambda$ is bounded by
+$\exp(-(2\log 2-1)\lambda)\le\exp(-\lambda/3)$
+by the positive exponential moment at $\log 2$.
+The sum of the two failure bounds times $3^n$ is below one.
+The second finite check now gives the desired implication.
+
+\subsection{Testing after the seed is drawn}
+For nonidentity strings set $r_P=\operatorname{Tr}(P\rho)$,
+$L_w=\sum_{\operatorname{wt}(P)=w}r_P^2$ and $L=\sum_w L_w$.
+Under the alternative
+$L=D\|\rho-I/D\|_{\rm F}^2\ge\varepsilon^2$.
+The procedure runs all weights without knowing these quantities.
+
+At one setting $s$, each outcome gives a vector of $b$ signs
+$Y_s$ whose coordinates are the product of the measured signs
+on each $w$-subset. Write $v_s=\mathbb E Y_s$.
+Then $\|v_s\|^2=\sum_{P\prec s,\,\operatorname{wt}(P)=w}r_P^2$.
+The uncentered moment matrix has entries
+$\mathbb E Y_s(A)Y_s(C)=r_{s|_{A\triangle C}}$, where $s|_J$ has
+identities outside $J$ and $r_I=1$.
+As $C$ varies with $A$ fixed the resulting strings are distinct.
+Consequently
+\[
+ \|\operatorname{Cov}(Y_s)\|_{\rm F}^2
+ \le\|\mathbb E Y_sY_s^\top\|_{\rm F}^2\le b(1+L).
+\]
+For a list of $m$ settings take two independent batches of $t$
+copies per entry, all entries independent even when a setting repeats.
+Sum the inner products of the paired empirical mean vectors to form $Z$.
+With $S=\sum_s\|v_s\|^2$ counting list multiplicities, one has
+\[
+ \mathbb E Z=S,\qquad
+ \operatorname{Var}(Z)\le \frac{m b(1+L)}{t^2}
+          +\frac{2S\sqrt{b(1+L)}}{t}.
+\]
+This follows by expanding around the mean of each vector.
+For a prescribed $a>0$ use
+\[
+ t=\left\lceil\frac{512\sqrt{mb}}{a\varepsilon^2}\right\rceil ,
+ \qquad \text{reject if } Z\ge a\varepsilon^2/2.
+\]
+The null rejection probability is at most $4/512^2$.
+If $S\ge aL$ and $L\ge\varepsilon^2$, the probability of failing to
+reject is at most
+$4(2/512^2+2\sqrt 2/512)<1/16$, using
+$\varepsilon^2\sqrt{1+L}/L\le\sqrt 2$.
+These are conditional statements for a fixed list.
+
+Use the following tests for each weight.
+\begin{itemize}
+\item On the first list take $m=h_0$ and $a=h_0/(4096 n M)$.
+\item For every entry of the list for $u$, separately take
+$m=1$ and $a=u/(4nM)$.
+\end{itemize}
+Under the alternative choose for the analysis a weight with
+$L_w\ge L/n$ and set $\pi(P)=r_P^2/L_w$ on this weight.
+Then $\|v_s\|^2=L_w f_\pi(s)/M$.
+By the two table implications, for at least $7/8$ of the seeds
+some test has $S\ge aL$.
+
+Let $N_{\rm test}$ be the total number of tests before amplification.
+Use an odd number $r$ of independent repetitions of each test, with
+$r$ the smallest odd integer at least $\log_2(16N_{\rm test})$.
+All repetitions use the \emph{same} seed and fresh copies.
+Reject if any test rejects by majority.
+The error of a majority in either of the two guaranteed regimes is at most
+$2^r(1/16)^{r/2}=2^{-r}$ by independence conditional on the seed.
+The overall null error is at most $1/16$ by a union bound.
+The alternative error is at most $1/8+1/16$ by using any one
+successful list or entry in the preceding analysis.
+
+\paragraph{Copy count.}
+Since $\sum_{u\in\mathcal U} u<2M$, one has
+$N_{\rm test}\le n+3 C_0 n^3 3^n$, hence $r=O(n)$.
+Before amplification the first list costs
+$O(n^2 M\sqrt{Bb}/\varepsilon^2)$ copies.
+Each other list costs $O(n^4 M\sqrt b/\varepsilon^2)$ including
+all its entries. These bounds absorb the ceilings since $B\le M$
+and $u\le M$. Summing over at most $2n$ other lists, multiplying by
+$r$, and using $B\le1+M/R$, we get at most
+\[
+ O\left(\frac{n^6}{\varepsilon^2}\sum_{w=1}^n
+       \left(3^w\sqrt{\binom nw}
+                    +\sqrt{27^w\binom nw/R}\right)\right).
+\]
+Each summand is bounded by $\sqrt{10^n}+\sqrt{28^n/R}$ by the binomial
+theorem. This proves Theorem~\ref{thm:seed55}.
+The polynomial loss here leaves room to sharpen the bounds even at
+intermediate seed lengths.
+\section{Fixed Pauli certification at a full-rank reference}
+\label{sec:local55}
+We now allow a known reference $\sigma$ with an arbitrary eigenbasis.
+The problem is to distinguish $\rho=\sigma$ from
+$\|\rho-\sigma\|_1\ge\varepsilon$ with both errors at most $1/3$.
+Here the loss is the \emph{full} trace norm.
+Each copy is measured in a product of Pauli eigenbases.
+The entire list of bases is fixed in advance.
+The result also allows independent private randomization of the setting
+on each copy, with the setting recorded.
+Shared random choices across copies and feedback from earlier copies
+fall outside this result.
+
+The arbitrary-reference question appears in the conclusion of
+\href{https://arxiv.org/pdf/2608.18839v4\#page=23}{Acharya, Dharmavarapu,
+Liu and Yu} and in
+\href{https://openquantumproblems.com/p/A17}{Open Quantum Problems A17}.
+The latter asks for adaptive measurements and a wider error range.
+\href{https://arxiv.org/abs/2204.07155}{Chen, Huang, Li and Liu}
+allow general single-copy measurements, including entangling measurements
+within a copy. Our characterization keeps the Pauli restriction and
+depends on the orientation of the reference through classical Fisher information.
+
+\subsection{The design problem}
+Let $D=2^n$, $n\ge1$, $d=D^2-1$, $\mu=\lambda_{\min}(\sigma)>0$,
+and write $\mathsf t(X)=\operatorname{Tr}(X)/D$.
+Use the real Hilbert space $\mathcal K$ of Hermitian matrices with
+$\langle X,Y\rangle=\mathsf t(XY)$, and let
+$E:\mathcal H\hookrightarrow\mathcal K$ include its $d$-dimensional
+traceless subspace.
+The symbol $\operatorname{Tr}_{\mathcal H}$ denotes ordinary operator
+trace on that subspace and $\|\cdot\|_{\rm F}$ denotes the corresponding
+Frobenius norm.
+Write $H=D(\rho-\sigma)$.
+For setting $s$ with effects $M_{sy}$ define
+\[
+ q_{sy}=\operatorname{Tr}(\sigma M_{sy}),\qquad
+ u_{sy}=E^*M_{sy}/q_{sy},\qquad
+ F_s=\sum_y q_{sy}\,u_{sy}u_{sy}^* .
+\]
+Products $u_{sy}u_{sy}^*$ denote outer products as operators on $\mathcal H$.
+The outcome probability is $q_{sy}(1+\langle H,u_{sy}\rangle)$,
+so $u_{sy}$ is the score at the reference.
+For a probability vector $p$ on the $3^n$ settings, put
+$F=\sum_s p_s F_s$.
+For a positive definite matrix $\tau$ with $\mathsf t(\tau)=1$, set
+\[
+ J_\tau(X)=(\tau X+X\tau)/2,\qquad W_\tau=E^*J_\tau^{-1}E.
+\]
+The inverse is taken on the full Hermitian space before compression.
+Define
+\begin{equation}\label{eq:local55}
+ \phi(F,\tau)=\|F^{-1/2}W_\tau F^{-1/2}\|_{\rm F},\qquad
+ \Phi(\sigma)=\inf_{p,\tau:\,F>0,\ \tau>0,\ \mathsf t(\tau)=1}
+    \phi(F,\tau).
+\end{equation}
+
+\begin{theorem}\label{thm:local55}
+For every full-rank reference and $0<\varepsilon\le 10^{-8}\mu$,
+the fixed Pauli copy complexity is
+$\Theta(\Phi(\sigma)/\varepsilon^2)$ with universal constants.
+A deterministic schedule suffices.
+A constant-factor design can be found in a number of real arithmetic
+operations polynomial in $D$ and $1/\varepsilon$ in the model specified
+below. The numerical cutoff is a sufficient condition.
+\end{theorem}
+
+\subsection{A quadratic test}
+For any Hermitian $X$ in $\mathcal H$, Cauchy--Schwarz with
+$\operatorname{sign}(X)$ gives
+\[
+ \mathsf t(|X|)^2\le\langle X,W_\tau X\rangle ,
+\]
+since $\mathsf t(\tau\operatorname{sign}(X)^2)\le1$.
+Fix $F,\tau$ from \eqref{eq:local55}, write $A=F^{-1}$,
+$\phi=\phi(F,\tau)$, and put $\alpha=\|\rho-\sigma\|_1$.
+In each of two independent batches take $m_s=\lceil Tp_s\rceil$
+samples at each setting of positive weight.
+Let $\bar u_s$ be the setting's mean score and put
+$\widehat H=A\sum_s p_s\bar u_s$.
+As $\sum_y q_{sy}u_{sy}=0$, this estimator has mean $H$.
+Every probability ratio is at most $1+\alpha/\mu$, since
+$\rho\preceq\sigma+\alpha I$.
+Independence and $p_s^2/m_s\le p_s/T$ show that its covariance obeys
+\[
+ C\preceq(1+\alpha/\mu) A/T.
+\]
+Form $Z=\langle\widehat H_1,W_\tau\widehat H_2\rangle$.
+Its mean $m=\langle H,W_\tau H\rangle$ is at least $\alpha^2$.
+Writing $B=W_\tau^{1/2} C W_\tau^{1/2}$, we have
+\[
+ \|B\|_{\rm F}\le b=(1+\alpha/\mu)\phi/T,\qquad
+ \operatorname{Var}(Z)\le 2mb+b^2 .
+\]
+The first inequality uses eigenvalue monotonicity and cyclicity of trace.
+For the second, expand around the two means.
+The two linear terms and the bilinear term are uncorrelated,
+with bilinear variance $\operatorname{Tr}_{\mathcal H}(B^2)$.
+
+Reject at $Z\ge\varepsilon^2/2$.
+If $T\ge 200\phi/\varepsilon^2$, under the null $b\le\varepsilon^2/200$.
+Under the alternative $b/m\le 1/100$, since
+$(1+\alpha/\mu)/\alpha^2$ decreases and $\varepsilon\le\mu$.
+Chebyshev's inequality suffices in both cases.
+For a rank-one projective basis $F_s\preceq I_{\mathcal H}/(D\mu)$
+by summing squared diagonal entries of $X$.
+Also $W_\tau\succeq I_{\mathcal H}/D$, so
+$\Phi(\sigma)\ge\sqrt d\,\mu$.
+Consequently the rounding overhead of $3^n$ per batch is absorbed by
+$\Phi(\sigma)/\varepsilon^2$, using $\mu\le1/D$.
+
+\subsection{A Gaussian trace-norm comparison}
+We give the particular real Gaussian version of the
+Lust-Piquard--Pisier noncommutative Khintchine inequality at $p=1$
+that we need. The bounded lifting proof follows the truncation and
+iteration method in
+\href{https://arxiv.org/abs/math/0611160}{Haagerup and Musat,
+Lemmas 2.6--2.7}. The normalization and the variational formula are
+included to make precise the link with \eqref{eq:local55}.
+
+\begin{lemma}\label{lem:kh55}
+For $X=\sum_i g_i X_i$ with finitely many $X_i\in\mathcal H$
+and independent standard real Gaussians $g_i$, put
+$G=\sum_i |X_i\rangle\langle X_i|$ as a covariance operator on $\mathcal H$
+(the summands are outer products in this formula).
+If $K^2=\inf_\tau \operatorname{Tr}_{\mathcal H}(GW_\tau)$, then
+\[
+ K/(4\sqrt3)\le \mathbb E\,\mathsf t(|X|)\le K.
+\]
+\end{lemma}
+\begin{proof}
+The upper bound follows by the quadratic inequality above.
+For the reverse direction we first show
+\begin{align}
+ K&=2\inf_{X_i=B_i+B_i^\dagger}
+       \mathsf t\left(\sqrt{\textstyle\sum_i B_i^\dagger B_i}\right)
+ \label{eq:split55}\\
+  &=\sup_{Y_i=Y_i^\dagger,\ \sum_i Y_i^2\preceq I}
+        \sum_i\mathsf t(X_iY_i).\nonumber
+\end{align}
+For $R\succeq0$, one has
+$\mathsf t(\sqrt R)^2=\inf_\tau\mathsf t(\tau^{-1}R)$
+by Cauchy--Schwarz and approximation of the proportional square root.
+Square the first expression on the right of \eqref{eq:split55} and
+minimize at fixed $\tau$. In its eigenbasis, with eigenvalues $t_j$,
+each minimum is attained at
+$(B_i)_{jk}=(X_i)_{jk}t_k/(t_j+t_k)$, giving
+$4\mathsf t(\tau^{-1}B_i^\dagger B_i)=\langle X_i,W_\tau X_i\rangle$.
+This proves the first equality. For the second, stack the $B_i$ vertically
+and use nuclear/operator norm duality on this rectangular matrix.
+The real adjoint of $B_i\mapsto B_i+B_i^\dagger$ on Hermitian tests
+is $Y_i\mapsto2Y_i$, using the real part of the trace pairing.
+Thus the dual constraint of the quotient norm in \eqref{eq:split55}
+is $\|\sum_i Y_i^2\|_{\rm op}\le1$.
+
+For such a tuple $Y_i$, let $V=\sum_i g_iY_i$.
+With $S=\sum_i Y_i^2\preceq I$, Wick's rule yields
+\[
+ \mathbb E V^4
+   =S^2+\sum_iY_i S Y_i+\sum_{i,j}Y_iY_jY_iY_j\preceq3I .
+\]
+For the last term, sum
+$U^2+(U^\dagger)^2\preceq UU^\dagger+U^\dagger U$
+for $U=Y_iY_j$.
+Let $V_0$ be $V$ spectrally clipped at $\pm2\sqrt3$.
+The residual tuple $R_i=Y_i-\mathbb E(g_iV_0)$ satisfies
+$\sum_i R_i^2\preceq\mathbb E(V-V_0)^2\preceq I/4$.
+Here the first step is Bessel's inequality applied after acting on
+an arbitrary vector and the second uses $(V-V_0)^2\preceq V^4/12$.
+Repeat on $2R_i$ with the same Gaussian variables, weighting successive
+clipped matrices by $1,1/2,1/4,\ldots$.
+Their uniformly convergent sum $U(g)$ has operator norm at most $4\sqrt3$
+and $\mathbb E(g_iU)=Y_i$ by telescoping.
+Thus $\sum_i\mathsf t(X_iY_i)=\mathbb E\,\mathsf t(XU)
+\le4\sqrt3\,\mathbb E\,\mathsf t(|X|)$.
+\end{proof}
+
+\subsection{Matching converse}
+Fix a list of $T$ experiments, with independent private seeds included
+in the respective outputs. Let $F^{(j)}$ be their reference Fisher
+matrices and $F=T^{-1}\sum_j F^{(j)}$.
+If $F$ is singular, a nonzero vector in its kernel changes no
+outcome probabilities. Scale it to $\mathsf t(|H|)=\varepsilon$.
+Then $\sigma+H/D$ is a state since $\|H/D\|_{\rm op}\le\varepsilon\le\mu$,
+so certification is impossible.
+
+Otherwise set $A=F^{-1}$ and $\phi_*=\inf_\tau\phi(F,\tau)$.
+By Sion's minimax theorem,
+\[
+ \phi_*=\max_{\Gamma\succeq0,\ \|\Gamma\|_{\rm F}\le1}
+     \inf_\tau\operatorname{Tr}_{\mathcal H}
+          (\Gamma A^{1/2} W_\tau A^{1/2}).
+\]
+Indeed the maximizing domain is compact convex, and the payoff is linear
+in $\Gamma$ and continuous convex in $\tau$ by operator convexity of
+inversion. Maximizing first gives the Frobenius norm by duality.
+Choose a maximizing $\Gamma$, let $g$ be standard Gaussian on $\mathcal H$
+and set $X=A^{1/2}\Gamma^{1/2}g$.
+Lemma~\ref{lem:kh55} applies with $K=\sqrt{\phi_*}$.
+
+Take $L=10^5$ and draw $H=L\varepsilon X/K$.
+With probability at least $0.99$ this yields a physical alternative.
+Indeed $\mathbb E\|H/D\|_{\rm op}\le L\varepsilon$,
+so the chance of violating positivity is at most $10^{-3}$.
+For the lower tail of $f(g)=\mathsf t(|X|)$ let $b$ be the norm of
+the linear map $g\mapsto X$ from Euclidean norm to normalized trace norm.
+If $b\le K/100$, Gaussian Poincar\'e and Lemma~\ref{lem:kh55} give
+\[
+ \Pr(f<K/L)\le
+ \frac{10^{-4}}{(1/(4\sqrt3)-1/L)^2}<0.005 .
+\]
+Otherwise a dual norming functional gives a real centered Gaussian of
+standard deviation $b$ whose absolute value is bounded by $f$.
+The same probability is at most $\sqrt{2/\pi}\,100/L$.
+
+Condition on the physical alternative event $\mathcal G$.
+Let $P$ be the resulting mixture of transcript laws and $P_0$ the null law.
+For two independent perturbations $H,H'$ in this event, the null
+expectation of their likelihood product is
+$\prod_{j=1}^T(1+\langle H,F^{(j)} H'\rangle)$ by independence.
+All factors are nonnegative. Bound the product by the exponential
+of the sum of its deviations from one, then enlarge the Gaussian
+integration domain. With $z=TL^2\varepsilon^2/\phi_*$ this gives
+\[
+ 1+\chi^2(P\|P_0)
+ \le \Pr(\mathcal G)^{-2}\mathbb E\exp(z\,g^*\Gamma g')
+ =\Pr(\mathcal G)^{-2}\det(I-z^2\Gamma^2)^{-1/2}
+\]
+for $z<1$. If $z\le1/10$ the last determinant factor is at most
+$\exp(z^2)$ since $\|\Gamma\|_{\rm F}\le1$.
+Consequently the total variation distance is below $1/3$, contradicting
+the specified errors. Since $\phi_*\ge\Phi(\sigma)$ this proves the converse.
+
+\subsection{Classical computation of the design}
+Here we count unit-cost real arithmetic operations and comparisons,
+allowing exact real input entries for $\sigma$. The following construction
+is an arithmetic bound and does not analyze finite precision.
+
+The objective $h=\phi(F,\tau)^2$ is jointly convex. Set
+\[
+ \mathcal X=F\oplus J_\tau,\qquad
+ \mathcal Y=\begin{pmatrix}0&E^*\\E&0\end{pmatrix}.
+\]
+Multiplying the blocks gives
+$2h=\operatorname{Tr}[(\mathcal X^{-1}\mathcal Y)^4]$.
+On any affine line take a congruence on both matrices at the point in
+question so that $\mathcal X=I+tU$ and $\mathcal Y$ is diagonal with
+entries $\lambda_i$. This preserves the trace of the fourth power by
+similarity. Expanding $(I+tU)^{-1}=I-tU+t^2U^2+O(t^3)$ gives the
+quadratic coefficient of $2h$ as
+\[
+ 2\sum_{i,j}|U_{ij}|^2\,
+     \frac{\lambda_i^5-\lambda_j^5}{\lambda_i-\lambda_j}\ge0 ,
+\]
+using the continuous extension at equality. This proves convexity.
+
+Restrict to $p_s\ge1/(2\cdot3^n)$ and $\tau\succeq I/2$.
+Averaging with the uniform design and $I$ respectively loses at most
+a factor four in $\phi$, by inverse monotonicity and comparison
+of generalized eigenvalues.
+For a traceless $X$, summing the squared diagonals over all Pauli
+bases counts the square of each Pauli coefficient at least once with
+factor $D$, because dephasing in a basis keeps precisely the compatible
+strings. As $q_{sy}\le1$, the restricted region has
+$F\succeq I_{\mathcal H}/(2D\,3^n)$.
+Its diameter, the norms of $\mathcal X^{-1}$ and of the linear
+coefficient maps defining $\mathcal X$ are polynomially bounded in
+$D,1/\varepsilon$, using $\|F_s\|_{\rm op}\le1/(D\mu)$.
+Use Euclidean norm on $p$ and Frobenius norm on $\tau$ in measuring
+directions. In a unit direction $\|\dot{\mathcal X}\|_{\rm op}\le
+\max(1,\sqrt{3^n}/(D\mu))\le1/\varepsilon$,
+and $\|\mathcal X^{-1}\|_{\rm op}\le 2D^3$.
+Differentiating the trace expression gives a polynomial gradient bound.
+For the second derivative of $h$ there are ten terms after accounting
+for the factor $1/2$. Each has six inverse factors, two directional
+factors, and trace dimension below $2D^2$. Consequently the Hessian
+norm is at most $1280D^{20}/\varepsilon^2$.
+
+For specificity use conditional gradients from the uniform point.
+At iteration $j\ge0$ move a fraction $2/(j+2)$ toward a minimizer of
+the linearization up to additive error $\varepsilon^2/4$.
+The probability part uses a smallest coordinate. For the matrix part
+write its linear cost as $\operatorname{Tr}(C\tau)$, take
+$M\ge\max(1,\|C\|_{\rm op})$ given by one plus the sum of absolute
+real and imaginary entries, and put $B=2I-C/M$.
+Use $\tau=(I+D B^k/\operatorname{Tr}(B^k))/2$.
+Writing $x_i=\lambda_i(B)/\lambda_{\max}(B)\in[0,1]$, the error is at
+most $3MD^2/(2(k+1))$, since $\sum_i x_i^k\ge1$ and
+$x_i^k(1-x_i)\le1/(k+1)$. A polynomial $k$ suffices.
+If $R$ bounds the Hessian norm times the squared diameter,
+the objective gap $e_j$ from the restricted optimum satisfies, with
+$\gamma=2/(j+2)$,
+\[
+ e_{j+1}\le (1-\gamma)e_j+\gamma\varepsilon^2/4+R\gamma^2/2 .
+\]
+Induction gives $e_j\le\varepsilon^2/4+2R/(j+2)$ for $j\ge1$.
+Thus a polynomial number of iterations achieves additive error
+$\varepsilon^2$, sufficient since $\Phi(\sigma)\ge\sqrt d\,\mu$.
+For example, the squared diameter is at most $3D^2$, so one may take
+$R=3840D^{22}/\varepsilon^2$, $j\ge4R/\varepsilon^2$ and
+$k\ge6MD^2/\varepsilon^2$ at each matrix minimization. The batch sizes can be rounded using comparisons of
+squares. Forming the score sums and evaluating the test also use
+polynomially many operations by the same bounds.
+This completes the proof of Theorem~\ref{thm:local55}.
+\paragraph{Consistency at the maximally mixed state.}
+At $\sigma=I/D$, average the pair $(p,\tau)$ over local Clifford rotations. The objective $h$ is invariant under the simultaneous action and is jointly convex. The resulting design is uniform with $\tau=I$, so $\Phi(I/D)=\sqrt{28^n-1}$. Theorem~\ref{th:design} gives the same rate over a much larger accuracy range.
+
+\paragraph{Example.}
+For a full-rank single qubit with Bloch vector $r$ the classical design is diagonal with entries $p_i/(1-r_i^2)$.
+Writing $\tau=I+v\cdot P$ gives $W_\tau=I+vv^\top/(1-|v|^2)$ by block inversion, so $v=0$ suffices. Minimization over $p$ yields
+$\Phi(\sigma)=(\sum_{i=1}^3(1-r_i^2)^{2/3})^{3/2}$. The design functional can therefore depend on the orientation in the Pauli axes.
+
+\section{Fixed schedules with a disjoint-pair budget}
+Theorem~\ref{th:design} also quantifies the benefit of changing the pairing pattern even without feedback or a public seed. Allow normalized effects in the convex hull of states that factor across disjoint blocks, each a single qubit or a pair, with at most $m$ pairs. Any sites may be paired. Set $s=n-2m$.
+
+\begin{proposition}\label{prop:pair}
+For $0\le m\le\lfloor n/2\rfloor$ the fixed copy complexity is $\Theta(\sqrt{L}/\eps^2)$, uniformly, where
+\[
+ L=\max_{1\le x\le9}
+ \frac{(1+3x)^{3n}}{(1+x^{3/2})^{2s}(1+3x^3)^{2m}} .
+\]
+Here the schedule can use independent private choices of its matching on each copy. The overhead over $4^n/\eps^2$ is bounded if and only if $s=O(\sqrt n)$.
+\end{proposition}
+
+\begin{proof}
+Let $F(z)=(1+z)^s(1+3z^2)^m$. For $z\ge1$ every design satisfies
+$\sum_P z^{\wt(P)}\ell_P\le F(z)-1$. Indeed include the identity temporarily and use convexity to reduce to pure block products. A single contributes $1+z$. By equality of the reduced spectra, a pair contributes $1+2uz+(3-2u)z^2$ with $u\in[0,1]$ the squared reduced Bloch length. This is at most $1+3z^2$, which also dominates $(1+z)^2$. H\"older applied to $\ell_P^{-2/3}(\ell_P x^{3\wt(P)/2})^{2/3}$ gives $C_2\gtrsim L$.
+
+For $s\ge1$ choose a uniform permutation of the sites and use Bell bases on $m$ pairs, with single-qubit bases elsewhere. Rotate every site by an independent uniform Clifford. This reads three nontrivial two-site Pauli products per pair, and one axis per single. Consequently every weight-$w$ Pauli is read with probability $B_w/A_w$ where
+$A_w=\binom nw3^w$ and $B_w=[z^w]F(z)$, by symmetry. All $B_w$ are positive. Hence $C_2\le\sum_w A_w^3/B_w^2$. We bound the sum by a constant times $L$, adapting the coefficient argument of \cite{R54}.
+
+Write $\alpha=s/n$ and $g(x)=3\log(1+3x)-2\alpha\log(1+x^{3/2})-(1-\alpha)\log(1+3x^3)$. The derivative has the sign of
+\[
+ \alpha\frac{3-\sqrt x}{1+x^{3/2}}+
+ (1-\alpha)\frac{3(1-x^2)}{1+3x^3}.
+\]
+On $1<x<9$ the ratio of the positive first factor to the absolute value of the negative second factor (without their mixture weights) is strictly decreasing from infinity to zero. Its logarithmic derivative is less than
+\[
+ \frac1x\left(1-\frac2{x^2-1}-\frac{3x^{3/2}}{2(1+x^{3/2})}\right)<0.
+\]
+For $x\le2$ use $2/(x^2-1)\ge2/3$, and for $x\ge2$ the last fraction exceeds one. Hence the maximum $x_*$ is unique with simple derivative zero, including the two unmixed endpoints. Compactness gives $g(x_*)-g(x)\ge c(\log x-\log x_*)^2$ on $[1/2,10]$ uniformly in $\alpha$, and a positive uniform gap outside by monotonicity.
+
+For $0<w<n$ choose $x>0$ so the sum $W=X+2Y$ has mean $w$, where $X,Y$ are independent binomials of sizes $s,m$ and success probabilities
+$b=x^{3/2}/(1+x^{3/2})$, $e=3x^3/(1+3x^3)$ respectively. For $U$ binomial of size $n$ with probability $3x/(1+3x)$, tilting yields
+\[
+ \frac{A_w^3}{B_w^2}=\exp(ng(x))\frac{\Pr(U=w)^3}{\Pr(W=w)^2}.
+\]
+On the compact interval all success probabilities stay uniformly inside $(0,1)$. Stirling gives $\Pr(U=w)\lesssim n^{-1/2}$ and $\Pr(W=w)\gtrsim n^{-1/2}$. For the latter bound, when $s\ge n/2$, restrict $Y$ to a fixed large multiple of $\sqrt n$ around its mean. The required $X$ is in its central window. Otherwise restrict $X$ within a large constant times $\sqrt s$ of its mean and to the parity of $w$. Each parity has mass at least $\min(b,1-b)$, so this restriction has uniformly positive probability by Chebyshev. The required $Y$ is in its central window since $m>n/4$. For large $n$ the requested central values are in the support, with mass at least a constant times $n^{-1/2}$ by Stirling. Finitely many smaller sizes follow by compactness. The derivative of the mean in $\log x$ is $O(n)$, so summing the resulting Gaussian envelope over integer weights costs $O(\sqrt n)$, canceling the factor $n^{-1/2}$ from the probability ratio.
+
+Outside the compact interval the ratio costs at most a polynomial. Indeed $x^{3/2}$ lies between $1/(3n)$ and $n$ by the interior mean and deficit bounds, so the binomial probabilities and their complements are at least $c/n^2$. Choose the integer $j$ closest to $me$ in $[0,m]\cap[(w-s)/2,w/2]$. This interval contains $me$ and at least one integer since $s\ge1$. Thus $j$ and $w-2j$ are within two of their means and inside the supports. Their binomial masses are inverse polynomial by the adjacent-mass ratios within three steps of a mode, allowing deterministic zero trials. The exponential gap absorbs this cost. At the extreme weights use the limits $x=0,\infty$ with probability ratio one. For $s=0$ split a pair into two singles. The increase in the objective is bounded by $[(1+3x^3)/(1+x^{3/2})^2]^2\le9$.
+
+Finally $g(1)=\log16$ and the first two derivatives in $\log x$ there are $3\alpha/4$ and $-9/8+9\alpha/16$. Taylor expansion at $\alpha=0$ gives $\log(L/16^n)=s^2/(4n)+O(s^3/n^2)$ when $s=o(n)$. Away from $\alpha=0$ the strict gain is uniform by compactness. This proves the threshold.
+\end{proof}
+
+\paragraph{Scope.}
+The local theorem leaves open general accuracies, singular references and optimal adaptive Pauli certification at an arbitrary reference. The mixedness results concern a special reference and do not settle these other regimes. AI tools assisted the mathematical writing and verification.
+
+\begin{thebibliography}{9}
+\bibitem{ADLY} J.~Acharya, A.~Dharmavarapu, Y.~Liu and N.~Yu. \emph{Near-optimal mixedness testing with Pauli measurements}. \hx{2608.18839v4}.
+\bibitem{LA} Y.~Liu and J.~Acharya. \emph{The role of randomness in quantum state certification with unentangled measurements}. \hx{2401.09650}.
+\bibitem{BBH} A.~S. Bandeira, M.~Boedihardjo and R.~van Handel. \emph{Matrix concentration inequalities and free probability}. \hx{2108.06312}.
+\bibitem{R54} Y.-G. Yang. \emph{Sharp copy complexity for Pauli tomography and a budget of disjoint pairs}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R065/papers/0003/main.pdf}{CC-01, R065, v1.0.0}.
+\end{thebibliography}
+\end{document}

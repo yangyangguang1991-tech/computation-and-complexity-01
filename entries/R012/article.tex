@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R012. A failed strict inclusion of graph counting exponents},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R012}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Pauli graphs and coloring \hfill Version-specific comparison\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent A failed strict inclusion of graph counting exponents\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Using base-two logarithms divided by \(\binom{n}{2},\allowbreak\) perfect and h-perfect labelled graphs both have exponent 1/2. This addresses one strict step of equation (16) in Xu et al., version 1.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} pauli graphs and coloring, the bipartite lower bound.}\par
+\section{Hypotheses and scope}
+Identical exponents imply neither identical classes nor a counting ratio tending to one. Classical h-perfection and the quantum property are different. The six-vertex certificate includes the partitions.
+\section{Mathematical argument}
+Add a true twin of vertex 0 to a five-cycle. The vector (2,4,3,3,4,2)/8 satisfies clique and induced odd-cycle inequalities while its sum is 9/4 and the independence number is 2. The four partition types exclude all \(H(3,\allowbreak s)\) classes in the hereditary speed theorem.
+\paragraph{The bipartite lower bound.} Fix the two labelled parts with sizes \(\lfloor n/2\rfloor\) and \(\lceil n/2\rceil\). Every choice of cross edges gives a different bipartite graph. The logarithm to base two of this count is \(\lfloor n^2/4\rfloor\). Division by \(C(n,\allowbreak 2)\) gives the limiting lower bound 1/2 without any correction for multiple partitions.
+\section{Evidence and reproducibility}
+Sum the six coordinates of the witness and bound the size of an independent set. Verify each partition separately before applying the hereditary speed theorem.
+\par\noindent The full proofs appear in \texttt{R012.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Zhen-Peng Xu, Jie Wang, Qi Ye, Gereon Koßmann, René Schwonnek, Andreas Winter. \emph{Simultaneous variances of Pauli strings, weighted independence numbers, and a new kind of perfection of graphs}. \href{https://arxiv.org/abs/2511.13531}{arXiv:2511.13531}\enspace \href{https://arxiv.org/pdf/2511.13531v1}{arXiv:2511.13531v1}.
+\item Noga Alon, Jozsef Balogh, Bela Bollobas, Robert Morris. \emph{The structure of almost all graphs in a hereditary property}. \href{https://arxiv.org/abs/0905.1942}{arXiv:0905.1942}.
+\end{enumerate}\endgroup
+
+\end{document}

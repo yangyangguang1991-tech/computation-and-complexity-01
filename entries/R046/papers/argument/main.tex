@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R046. Deterministic coverage up to a weight budget},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R046}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Covering and coding\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R046}{R046}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Deterministic coverage up to a weight budget\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For fixed permitted missing fraction \(\delta ,\allowbreak O(3^{w})\) rows suffice for the required fraction of fully covered supports simultaneously at every \(j\le w.\)
+\end{abstract}
+\noindent\textbf{Keywords.} covering and coding, rank failure for random columns.\par\medskip
+\phantomsection\label{sec:argument-1}
+For each of \(n\) qubits choose a Pauli basis \(X,\allowbreak Y\) or \(Z\). Each row of the design covers all compatible Pauli strings. We seek to cover the required fraction of strings with as few rows as possible. Chandramouli et al. asked for a deterministic construction matching the random sampling rate at bounded weight.\par
+This paper presents such an algorithm. For each weight \(j\le w,\allowbreak\) a set of \(j\) positions with a proportion of at least \(1-\delta\) simultaneously contains all \(3^{j}\) characters. When the error is fixed, only \(O(3^{w})\) rows are required. For the equality cases in finite binary and ternary projection bounds see \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R047}{R047}.\par
+If the target includes weights, fix \(0<\delta <1,\allowbreak\) and let \(R\) be the minimum number of rows for random without replacement sampling to achieve the desired coverage \(1-\delta ,\allowbreak\) and \(O\) be the minimum number of rows for the optimal table. We prove that for a sufficiently large \(n,\allowbreak\)\par
+\par\smallskip{\centering\noindent \(R\) / \(1.40 < O \le 0.965\) \(R\).\par}\smallskip\par The constant bound for the uniform distribution on all Pauli strings, including the identity, is quoted from \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R047}{R047}. The argument here concerns the rank and support estimates used below.
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}From the measurement table to the projection value}
+Let A be a table with \(K\) rows and \(n\) columns, and the alphabet size be \(q\ge 2.\) Given the position set \(S,\allowbreak\) A is the set of different projection components in these columns, which is denoted as \(A[S]\). The position set is also called support. Let \(C(n,\allowbreak j)\) be the binomial coefficient; it is zero when out of range.\par
+\par\medskip\noindent\textbf{Definition.}\enspace\nopagebreak[4]
+\par\smallskip{\centering\noindent \(F_{j}(A) = \sum _{|S|=j}\allowbreak |A[S]|\allowbreak / (C(n,\allowbreak j)\allowbreak q^{j}).\)\par}\smallskip
+In the ternary case, 0, 1, and 2 are translated as \(X,\allowbreak Y,\allowbreak\) and \(Z\). The external output operator I is supported, and the internal measurement axis coincides with a certain row, resulting in coverage. Thus, \(F_{j}\) is the proportion of the string of weights \(j\) that has been covered. As long as \(K\ge 1\) is present, empty support always results in coverage.\par
+The full model assigns equal probability to all \(4^{n}\) phase-free Pauli strings, including the identity. The layer weight is \(p_{j}=C(n,\allowbreak j)3^{j}\allowbreak / 4^{n},\allowbreak\) hence the coverage rate is \(\sum p_{j}\allowbreak F_{j}\). The bounded weight objective constrains this distribution to\par
+\par\smallskip{\centering\noindent \(j\le w.\)\par}\smallskip
+Repeated rows are allowed. Removing duplicates preserves coverage, and a budget no larger than \(q^{n}\) can always be filled with unused rows. The cost counts distinct settings. Replicates per setting, statistical precision and reconstruction error are separate resources.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}A classic explanation of the same table}
+Treat the \(K\) rows as codewords of equiprobable messages. After transmission over the erasure channel the receiver knows the unerased positions \(S\) and the observed pattern. Assume erasures are independent of the message. For each distinct pattern an optimal decoder can identify at most one of the associated messages correctly. Choosing any one representative attains this bound.\par
+\par\smallskip{\centering\noindent Success probability \(P(S) = |A[S]|\allowbreak / K\).\par}\smallskip
+If \(S\) is uniform over the subset of \(j\) elements, the average success rate is \(q^{j}\allowbreak F_{j}\allowbreak / K\). If all coordinates are independent and each retains a probability of 1/2, then a finite-length identity holds in the ternary case\par
+\par\smallskip{\centering\noindent \(\sum p_{j}\allowbreak F_{j} = K\allowbreak \cdot\allowbreak P(\) is correctly decoded; ) / \(2^{n}\).\par}\smallskip
+Therefore, when \(K\) is fixed, both optimization methods yield the same optimal table. The subsequent finite length upper bound also applies to any nonlinear code. We use the counting formula for the optimal decoder, without making any assumptions about a given fast decoder.\par
+Lin, Moser, and Chen: Codebook optimization in a binary erasure channel\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Three thresholds and one problem}
+Here, \(C,\allowbreak O,\allowbreak\) and \(R\) all refer to the same fixed target \(1-\delta .\allowbreak C\) serves as a real number threshold, and the combination number \(C(n,\allowbreak j)\) is distinguished by parameters.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Notation & Definition of the full-weight objective\\
+\(C\) & Make the real number \(K\) of \(\sum p_{j}\allowbreak \min (1,\allowbreak K/\allowbreak 3^{j})=1-\delta\)\\
+\(O\) & The minimum integer number of rows for a table that can achieve the target\\
+\(R\) & For uniform without replacement draws, the minimum integer number of rows required to achieve the target is expected\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The position-wise set count gives \(C\le O\le R.\) In the original paper, the integer threshold for (25) is the ceiling of \(C\). The inference 1 demonstrates that when \(n\) is sufficiently large, \(R/\allowbreak O<1.69\) occurs; inference 2 provides the random sampling rate under weight constraints. Section 6 discusses the optimal constants and deterministic constructions separately.\par
+The deterministic construction concerns coverage at bounded weight. For finite projection equality cases, total-weight budgets and their quantifiers see \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R047}{R047} and \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R048}{R048}.\par
+Chandramouli, Siekierski, Bakalov and Baron; consequently, 1, 2 and Section 6\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}A deterministic construction with layered coverage}
+\par\medskip\noindent\textbf{Theorem 1.}\enspace For any integers \(0\le w\le n\) and \(0<\delta <1,\allowbreak\) let \(B=C(n,\allowbreak w).\) There exists a deterministic algorithm that uses at most \(L\cdot 3^{w}\) lines, where\par
+\par\smallskip{\centering\noindent \(L = \min (\lceil \log _{2}(1/\allowbreak \delta )\rceil ,\allowbreak \lfloor \log _{2}\allowbreak B\rfloor +1).\)\par}\smallskip
+For each \(0\le j\le w,\allowbreak\) at least \(1-\delta\) proportion of \(j\) units of support must appear in the table. Using the second upper limit ensures all supports are present. This applies when the parameters are equal. The input error can be a rational number, or the number of iterations can be specified directly.\par
+Each block consists of all rows zG generated by a \(w\times n\) ternary matrix \(G,\allowbreak\) where \(z\) is a ternary vector of length \(w,\allowbreak\) and the operations are performed in the ternary field. Choose any w-element support; the restricted matrix being full rank enables the representation of all characters.\par
+If the bad support rate at the highest layer is at most \(\delta ,\allowbreak\) then this holds for all lower layers as well. By uniformly selecting \(j\) positions from a set of \(w\) elements, a uniform distribution is obtained, and any sub-projection of the complete projection remains complete. The same table is used for different layers.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}How to select the next column}
+At the start of a stage retain precisely those w-element supports that have not yet been fully covered by any one block. If the columns of \(G\) are independent uniform vectors in the w-dimensional ternary vector space, the probability that the columns on any fixed support form a basis is\par
+\par\smallskip{\centering\noindent \(b(w) = \prod _{i=1}^{w}\allowbreak (1-3^{-i}) > 1/\allowbreak 2.\)\par}\smallskip
+Indeed, after \(a\) independent columns the span has size \(3^{a},\allowbreak\) so the next column increases the rank with probability \(1-3^{a-w}\). The product is at least \(1-\sum _{i=1}^{w}\allowbreak 3^{-i}=(1+3^{-w})/\allowbreak 2.\) The empty product is 1. We now fix the columns of \(G\) one at a time.\par
+Each remaining support contributes zero conditional success probability if its assigned columns are linearly dependent. Otherwise, if a of its columns have already been chosen, the probability of completing them to a basis is \(b(w-a).\)\par
+For each of the \(3^{w}\) possible next columns, sum these conditional probabilities over the supports. Choose a column maximizing the sum. Its value is at least the average over the choices, so the conditional expected number of successes cannot decrease.\par
+The candidate mean value is the conditional expectation from the previous step. Therefore, after completing this block, the length of the list is strictly less than half of the original. Deletion succeeds, and repetition occurs, leading to Theorem 1. When \(w=0,\allowbreak\) a single setting is sufficient.\par
+Each round takes at most a polynomial of \(B\cdot 3^{w}\) multiplied by \(n\) in time, and the probability can be expressed as exact fractions. When a fixed positive \(w/\allowbreak n\) asymptotic ratio is provided, even enumerating \(B\) requires polynomial time to output the budget. Further details will provide algorithms that do not require enumeration.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}All ranges of the original rate}
+Take fixed \(0<\omega <3/\allowbreak 4\) and \(w=\lfloor \omega n\rfloor .\) For fixed \(\delta ,\allowbreak\) Theorem 1 gives \(\log _{3}\allowbreak K\le \omega n+O(1).\) If \(\delta _{n}\) tends to zero and \(\ln (1/\allowbreak \delta _{n})=3^{o(n)},\allowbreak\) then the same construction satisfies\par
+\par\smallskip{\centering\noindent \(\log _{3}\allowbreak K \le \omega n +\allowbreak \log _{3}\allowbreak \ln (1/\allowbreak \delta _{n}) +\allowbreak O(1).\)\par}\smallskip
+This achieves the random sampling budget of the original inference 2; under minimal error, it may even be more efficient. If the budget is \(\lfloor \beta ^{n}\rfloor\) and \(\beta >3^{\omega},\allowbreak\) due to \(L\le n+1,\allowbreak\) all objectives can ultimately be met.\par
+Conversely, the ratio of layer size \(C(n,\allowbreak j)3^{j}\) from layer \(j\) to the next layer is \(3(n-j)/\allowbreak (j+1).\) Within the truncation range, when \(n\) is sufficiently large, it consistently exceeds a fixed value \(\lambda >1.\) Therefore, the conditional probability that the weight lies below \(w-d\) is at most a constant multiplied by \(\lambda ^{-d}.\)\par
+Given a fixed \(\delta ,\allowbreak\) first choose a sufficiently large \(d\). Then, using a coverage rate of at most \(K/\allowbreak 3^{w-d}\) for the remaining layers, we obtain \(K\ge\) constant multiplied by \(3^{w}\). When \(d\) increases linearly and slowly with respect to \(n,\allowbreak\) resulting in \(\beta <3^{\omega},\allowbreak\) the coverage rate of any table approaches zero. We do not argue that the logarithmic factor under vanishing error for random sampling is necessary for all tables.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}The existing constructions differ from those in this paper}
+Classical approximate covering arrays satisfy all the required conditions for full coverage. Das and Mé szá ros have provided existence bounds of the same order on the prime power alphabet through random concatenation linear arrays. Sarkar and others discuss conditional expectation randomization. Huang, Kueng, and Preskill apply randomization to estimates given by the Pauli list.\par
+Here, the full rank completion probability is expressed as a computable column-by-column rule, and the top layer guarantee is transmitted to all lower layers simultaneously, thereby directly addressing the construction question in the original paper. Theorem one can be regarded as a combined application of existing techniques. No new ideas are introduced regarding linear matrices, conditional expectations, or the existence of such orders.\par
+The single-block construction handles a fixed tolerance. The multiblock construction permits a tolerance decreasing with increasing \(w\) in the parameter range given below. The minimum number of blocks remains open.\par
+Das and Mészá ros, Section 5, approximate coverage and problem 5.1 Sarkar, page 9, columnwise conditional expectation\par
+Huang, Kueng, and Preskill; Pauli is randomized\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}Exact algorithm for the side with small dimension \(X\)}
+Take \(w\le m\le n,\allowbreak\) and construct \(G=[I_{m}\allowbreak |\allowbreak R]\). Support \(S\) for \(j\) elements, and write \(d(S)=j-\operatorname{rank}\allowbreak G[S]\). Define \(P_{j}\) as the average of \((3^{d(S)}-1)/\allowbreak 2\) in that layer. The failure rate does not exceed \(P_{j},\allowbreak\) and the proportion of misses does not exceed \(2P_{j}/\allowbreak 3.\) The latter arises from \(d\ge 1\)\par
+\par\smallskip{\centering\noindent \(1-3^{-d} \le (3^{d}-1)/\allowbreak 3.\)\par}\smallskip
+Let \(R\) elements be independently uniform. If there is an \(J\) column from \(R\) in the \(w\) support, after removing the unit column, only an \((m-w+J)\) row \(J\) column random matrix remains. The probability that each nonzero right vector becomes zero is \(3^{-m+w-J}\). Therefore\par
+\par\smallskip{\centering\noindent \(E\allowbreak P_{w} = (1-E\allowbreak 3^{-J})\allowbreak / (2\cdot 3^{m-w}).\)\par}\smallskip
+The probability of \(J\) is proportional to \(C(m,\allowbreak w-J)\allowbreak C(n-m,\allowbreak J).\) By choosing \(m\) to be one constant dependent on \(\delta\) greater than \(w,\allowbreak\) the fixed error can be controlled. If the required \(m\) exceeds \(n,\allowbreak\) a unit matrix can be used directly. The bound is achieved using conditional expectation; the time required for generating the matrix is a polynomial in \(3^{\min(m,n-m)}\) and \(n\).\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}Two methods for summing up}
+Let \(h(v)\) be the zero number in \(v\). The left kernel on each support has size \(3^{m-\operatorname{rank}},\allowbreak\) hence\par
+\par\smallskip{\centering\noindent \(2P_{j}+1 = 3^{j-m}\allowbreak \sum _{z}\allowbreak C(h(zG),\allowbreak j)\allowbreak / C(n,\allowbreak j).\)\par}\smallskip
+Use the dual generator \(D=[-R^{\mathsf T}\mid I_{n-m}]\), which satisfies \(GD^{\mathsf T}=0\). Padding a dependence on the columns in \(S\) by zeros gives a dual word supported in \(S\), and restriction reverses this construction. Therefore\par
+\par\smallskip{\centering\noindent \(2P_{j}+1 = \sum _{u}\allowbreak C(h(uD),\allowbreak n-j)\allowbreak / C(n,\allowbreak j).\)\par}\smallskip
+Fix \(z\) or \(u;\allowbreak\) there are a determined zeros, and \(b\) coordinates contain free variables with nonzero coefficients.\par
+The residual variables of each coordinate do not overlap with each other and are independent and uniform. For the subscript \(t\) in the above two equations, the conditional expectation is \(\sum _{i}C(b,\allowbreak i)\allowbreak C(a,\allowbreak t-i)\allowbreak 3^{-i}\). Choose the side with fewer messages, and select the value that minimizes the conditional expectation of each element, \(i.e.,\allowbreak P_{w}.\)\par
+Each nonzero dual character has nonempty support. In the set of \(w\) elements containing it, the probability that \(j\) positions are randomly chosen yet it remains included is at most \(j/\allowbreak w.\) By the dual relation, when \(w>0,\allowbreak\) then \(P_{j}\le (j/\allowbreak w)P_{w}.\) This provides an additional guarantee of gradual decay.\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}Specific configuration numbers and missing ratios}
+The selection rules from the preceding argument are used in the table, and in case of a tie, the smallest element is chosen. The two columns on the left show the parameters and number of settings, while the right column displays the actual results at the highest level. In the case of \(n=16,\allowbreak\) only 4 coordinates are outside the required support range. During construction, only 27 dual messages need to be enumerated.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Parameter \(n,\allowbreak w,\allowbreak m\) & Setting number & Bad support count /, total count & Proportion of uncovered characters\\
+\(7,\allowbreak 3,\allowbreak 3\) & \(27\) & \(5\allowbreak / 35\) & \(2/\allowbreak 21\)\\
+\(8,\allowbreak 5,\allowbreak 5\) & \(243\) & \(8\allowbreak / 56\) & \(2/\allowbreak 21\)\\
+\(10,\allowbreak 4,\allowbreak 5\) & \(243\) & \(0\allowbreak / 210\) & \(0\)\\
+\(12,\allowbreak 7,\allowbreak 8\) & \(6,\allowbreak 561\) & \(30\allowbreak / 792\) & \(5/\allowbreak 198\)\\
+\(16,\allowbreak 12,\allowbreak 13\) & \(1,\allowbreak 594,\allowbreak 323\) & \(91\allowbreak / 1,\allowbreak 820\) & \(1/\allowbreak 30\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Another algorithm selects the \(w\) matrix row by row. Taking \(n=8,\allowbreak w=4,\allowbreak\) and \(\delta =1/\allowbreak 1000,\allowbreak\) there are two blocks totaling 162 rows, and after removing duplicates, there are 159 rows remaining. All 70 four-element supports are complete, and lower layers are also fully covered. Here, only one feasible table is provided.\par
+Generator and two modes\par
+Precise parameters and line-by-line settings in small examples\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}A segmented construction for small error}
+\par\medskip\noindent\textbf{Theorem 2.}\enspace Let \(t\) be the least positive integer satisfying \(2(3/\allowbreak 5)^{t}\le \delta .\) If \(w\ge 10^{5}\allowbreak t^{3},\allowbreak\) there is a deterministic construction with at most \(t\cdot 3^{w}\) rows satisfying the layerwise guarantee of Theorem 1. Its running time is \(3^{w}\allowbreak \operatorname{poly}(n,\allowbreak t),\allowbreak\) in addition to reading and comparing the input error if \(\delta\) is rational.\par
+Partition the rows and columns of each \(w\) by \(n\) matrix into \(h=4t\) consecutive segments with endpoints \(a_{i}=\lfloor iw/\allowbreak h\rfloor\) and \(c_{i}=\lfloor na_{i}/\allowbreak w\rfloor ,\allowbreak\) respectively, for \(0\le i\le h.\) In particular \(a_{0}=c_{0}=0\). Write \(k=\lfloor w/\allowbreak h\rfloor\) and number the positions from 1 to \(n\). Call a w-element support \(S\) balanced if at every endpoint\par
+\par\smallskip{\centering\noindent \(|\allowbreak |S\cap \{1,\allowbreak \ldots ,\allowbreak c_{i}\}|\allowbreak -\allowbreak a_{i}\allowbreak | \le k/\allowbreak 6.\)\par}\smallskip
+For a uniform w-set the expected intersection size is \(wc_{i}/\allowbreak n,\allowbreak\) differing from \(a_{i}\) by less than one. Since \(k\ge 12,\allowbreak\) a violation requires deviation from the mean by at least \(k/\allowbreak 12.\) Hoeffding’s inequality for sampling without replacement and a union bound give an unbalanced fraction at most 2h \(\exp (-k^{2}/\allowbreak (72w)).\) Now \(k\ge w/\allowbreak (8t)\) implies \(k^{2}/\allowbreak (72w)\ge w/\allowbreak (4608t^{2})\ge 21t.\) Consequently 2h \(\exp (-21t)\le (3/\allowbreak 5)^{t}\le \delta /\allowbreak 2.\)\par
+For the concentration inequality, see Bardenet and Maillard on sampling without replacement.\par
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}Rank deficiency in a locally supported matrix}
+For columns in segment \(g\) use independent uniform ternary entries in row segments \(g\) and \(g+1\) and zero elsewhere, with indices taken cyclically. Fix a balanced support \(S\). For every cyclic interval of segments, the number of selected columns is at least the number of rows in the same interval minus \(k/\allowbreak 3.\) This follows by subtracting the two endpoint deviations, also for an interval wrapping around the origin.\par
+Fix a nonzero left vector and let I be the set of row segments on which it is nonzero. Its inner product can be nontrivial only in column segments \(J=I\cup (I-1).\) If \(s(J)\) columns of \(S\) lie in \(J,\allowbreak\) independence gives probability \(3^{-s(J)}\) that the vector belongs to the left kernel.\par
+For I equal to the entire cycle, summing the probabilities over the vectors concerned gives less than 1. For a nonempty proper I with \(r\) runs, extend each run by one segment to the left. These extensions are disjoint and each adds at least \(k\) rows. If I contains a total of \(D\) rows, balance implies \(s(J)\ge D+2kr/\allowbreak 3.\) At most \(3^{D}\) vectors have this support pattern. Encoding each run by its two endpoints bounds the number of choices of I by\par
+\par\smallskip{\centering\noindent \(h^{2r}\).\par}\smallskip
+Let \(Z\) be half the number of nonzero vectors in the left kernel of the selected square matrix. The preceding estimates imply\par
+\par\smallskip{\centering\noindent \(E\allowbreak Z \le (1+\sum _{r\ge 1}\allowbreak (h^{2}\cdot 3^{-2k/\allowbreak 3})^{r})/\allowbreak 2 \le 3/\allowbreak 5.\)\par}\smallskip
+Indeed \(h^{2}\cdot 3^{-2k/\allowbreak 3}\le 1/\allowbreak 6\) under the hypotheses of Theorem 2. If the matrix is singular then its left kernel contains a nonzero vector and its negative, so \(Z\ge 1.\)\par
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}Computing conditional expectations}
+Use \(t\) independent matrices. For each balanced \(S\) take the product of its \(t\) values of \(Z,\allowbreak\) then sum over \(S\). The initial expected potential is at most \(C(n,\allowbreak w)(3/\allowbreak 5)^{t}.\) Whenever all matrices fail on the same support its contribution is at least 1.\par
+Fix entries one by one, choosing a value with conditional expected potential no larger than its current value. The fraction of failed balanced supports among all supports is at most \((3/\allowbreak 5)^{t}.\) Adding the unbalanced fraction gives total failure probability at most \(\delta .\)\par
+To evaluate this conditional expectation, drop the common factor \(2^{-t}\) and expand over the \(t\) left vectors. The state \(X_{g}\) records their coordinates in segment \(g\). A separate mask records which vectors have already been nonzero. Also store the number of selected columns. Enumerate \(X_{1}\) to close the cycle. For given \(X_{g}\) and \(X_{g+1},\allowbreak\) column segment \(g\) contributes the polynomial\par
+\[\prod_{c\in\text{segment }g}\left(1+z\prod_{i=1}^t p_i(c)\right).\]
+Here \(p_{i}(c)\) is the conditional probability that the corresponding dot product vanishes. It is 1/3 if a variable with nonzero coefficient remains free, and otherwise is 0 or 1. Convolve coefficients by degree in \(z\) and discard prefixes violating balance. Close the last segment against \(X_{1},\allowbreak\) keeping only degree \(w\) and the mask in which every vector has been nonzero.\par
+The first, current and next segments together admit at most \(3^{3t(k+1)}\) vector configurations. Including \(2^{t}\) masks still gives at most \(3^{w}\) because \(3t(k+1)+t\le w.\) A common denominator at each selected-column count gives integer bit length \(O(wt+n).\) All remaining operations incur polynomial overhead. Enumerating the \(3^{w}\) input words for each of the \(t\) matrices yields at most \(t\cdot 3^{w}\) rows, as claimed.\par
+\phantomsection\label{sec:argument-15}
+\subsection*{\raggedright\color{ink}Storing a row-generation rule}
+There is also an indexable construction for complete coverage. Set \(B=\max (1,\allowbreak \lceil \log _{3}\allowbreak n\rceil )\) and split \(n\ge 1\) positions into \(g=\lceil n/\allowbreak B\rceil\) blocks of lengths at most \(B\). For each block of length \(b\) and every \(0\le u\le b,\allowbreak\) enumerate local settings and greedily cover all targets of weight exactly \(u\).\par
+An average row covers a fraction \(3^{-u}\) of the remaining targets, so the greedy choice removes at least that fraction. There are at most \(4^{B}\) targets. After \((2B+1)3^{u}\) rows the remaining count is bounded by \(4^{B}\allowbreak \exp (-2B-1)<1.\) Each local table can be computed in time polynomial in \(n\).\par
+For every allocation \(0\le u_{i}\le b_{i}\) with \(\sum _{i}\allowbreak u_{i}=w,\allowbreak\) concatenate the Cartesian product of the corresponding local tables. Every w-set determines one such allocation. The total number of rows is at most\par
+\par\smallskip{\centering\noindent \(3^{w}\allowbreak ((B+1)(2B+1))^{g} = 3^{w+o(n)}.\)\par}\smallskip
+Allowing repeated rows, use dynamic programming in the block index and remaining weight. The number of rows under a branch equals the local table length times the suffix count. Given a row index, subtract the sizes of preceding branches, then take quotient and remainder by the suffix count to select the local and suffix rows. Both the bit length and time to produce one row are polynomial in \(n\). The extra factor in the row count is subexponential since \(g\) ln \(B=o(n).\)\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \url{https://arxiv.org/abs/2611.23827}
+\item Kaushik Sarkar, Charles J. Colbourn, Annalisa De Bonis, Ugo Vaccaro. \emph{Partial Covering Arrays: Algorithms and Asymptotics}. \url{https://arxiv.org/abs/1605.02131}
+\item Shagnik Das, Tamás Mészáros. \emph{A Semi-Random Construction of Small Covering Arrays}. \url{https://arxiv.org/abs/1703.05252}
+\end{enumerate}\endgroup
+\end{document}

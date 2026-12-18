@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R030. Settings on powers of cycles},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R030}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Readout and schedules \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Settings on powers of cycles\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+We give the setting numbers for third, fourth and fifth neighbors. For fourth neighbors and \(n\ge 10\) the answer is eleven if 5 divides \(n\) and twelve otherwise.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} readout and schedules, the divisibility obstruction.}\par
+\section{Hypotheses and scope}
+Small complete cycles need separate treatment. Reusing a common orbit table does not give independent searches. The separate row-hitting reconstruction is included. The higher-neighbor statements are partial.
+\section{Mathematical argument}
+For third neighbors nine rows force period four. At ten rows the first nonzero residue lengths modulo four are 29, 22 and 27. Inserting four steps propagates each class. For fifth neighbors and \(n\ge 12\) all lengths \(6a+7b\) admit twelve rows. The remaining lengths are 15,16,17,22,23,29.
+\paragraph{The divisibility obstruction.} If every optimal cyclic labeling satisfies a recurrence \(x_{i+5} = x_{i},\allowbreak\) it is constant on the residue classes modulo \(\operatorname{gcd}(n,\allowbreak 5).\) For \(n\) coprime to five there is just one class. Identical adjacent site labels cannot realize unequal axis pairs. Thus a forced period five would exclude those lengths. The implication uses the period restriction, not merely the existence of a periodic construction.
+\clearpage
+\section{Evidence and reproducibility}
+The distinct row-hitting program independently reconstructs the base objects for its documented cycle lengths. A shared base file used by two solvers alone cannot establish independence.
+\par\noindent The full proofs appear in \texttt{R030.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kiara Hansenne, Rui Qu, Lisa T. Weinbrenner, Carlos de Gois, Haifei Wang, Yang Ming, Zhengning Yang, Paweł Horodecki, Weibo Gao, Otfried Gühne. \emph{Optimal Overlapping Tomography}. \href{https://arxiv.org/abs/2408.05730}{arXiv:2408.05730}.
+\item C. J. Colbourn, G. Kéri, P. P. Rivas Soriano and J.-C. Schlage-Puchta. \emph{Covering and radius-covering arrays: Constructions and classification}. \href{https://doi.org/10.1016/j.dam.2010.03.008}{doi:10.1016/j.dam.2010.03.008}.
+\item Janne I. Kokkala, Karen Meagher, Reza Naserasr, Kari J. Nurmela, Patric R. J. Östergård, Brett Stevens. \emph{On the Structure of Small Strength-2 Covering Arrays}. \href{https://arxiv.org/abs/1901.03594}{arXiv:1901.03594}.
+\item Bruna G. M. Araújo, Márcio M. Taddei, Daniel Cavalcanti and Antonio Acín. \emph{Local quantum overlapping tomography}. \href{https://doi.org/10.1103/PhysRevA.106.062441}{doi:10.1103/PhysRevA.106.062441}.
+\end{enumerate}\endgroup
+
+\end{document}

@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R037. Foresight on star measurement schedules},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R037}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Readout and schedules\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R037}{R037}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Foresight on star measurement schedules\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+The offline adjacent-integer concentration claim assumes \(k\le C\) ln \(m,\allowbreak\) where \(m\) is the number of leaves. The online optimal distribution is a convolution of hitting times without this restriction.
+\end{abstract}
+\noindent\textbf{Keywords.} readout and schedules, stacks indexed by the center.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Online policies, offline thresholds, quotas and exact probabilities on a star}
+The leaf axes are fixed by independent draws across sites and times. The experimenter selects the center axis. We compare a policy that knows only past observations with a choice made after all leaf settings are known. The comparison includes finite quotas and exact probability bounds.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}When is it necessary to know the peripheral settings for D1 central axis?}
+There is a center and \(m\) leaves, with a fixed number of letters \(q\ge 2.\) Each entry in the outer table \(Y\) is uniformly distributed independently, and a letter can be chosen by the center in each round. Every ordered pair of letters along each edge must appear at least \(k\ge 1\) times. Taking Pauli as the three axes and \(q=3,\allowbreak\) a column is added to the random array for the same problem in the combination test.\par
+The online strategy knows all past information when selecting the central letter in each round, and can use independent random numbers; it does not know the outer rows. The offline strategy first examines the complete outer table for the first \(n\) rounds, and then assigns a central letter to these \(n\) rows. Let \(T_{\mathrm{off}}\) be the length of the first feasible prefix. Once the prefix is feasible, adding more rows will not make it impossible. \(T_{on}\) refers to the completion time of the optimal online strategy.\par
+Given the central letter a, the rows to which it belongs form a group. Each leaf must encounter all \(q\) letters \(k\) times in each group.\par
+Offline success is equivalent to dividing the rows into \(q\) groups that satisfy this condition. The existence of a solution is a covering array complement column problem. If all axes at both ends are freely designed by the controller, it becomes a different problem.\par
+Meagher and Stevens formulate the graph covering problem in terms of qualitative independence. Their homomorphism formulation provides the comparison with the finite graphs considered here.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}D2. The first-moment threshold and two adjacent integers}
+Write \(p=1/\allowbreak q,\allowbreak s=1-p,\allowbreak \ell =\lfloor n/\allowbreak q\rfloor ,\allowbreak u=n-q\ell ,\allowbreak\) and let \(f(l)=\operatorname{Pr}\{\)Bin\((l,\allowbreak p)<k\}.\) In the formula, \(B_{n}\) represents the sum of the marginal failure probabilities of all specified letters in the balanced grouping; events on the same leaf are not treated as independent. All ln are natural logarithms.\par
+\par\smallskip{\centering\noindent \(B_{n} = q[(q-u)\allowbreak f(\ell ) +\allowbreak u\allowbreak f(\ell +1)],\allowbreak D_{n} = m\allowbreak B_{n}\allowbreak /\allowbreak (n\) ln \(q).\)\par}\smallskip
+\par\medskip\noindent\textbf{Theorem.}\enspace Let \(m\to \infty\) and \(k\le C\) ln \(m,\allowbreak\) where \(C\) is fixed. For any fixed \(\varepsilon >0,\allowbreak\) if \(D_{n}\ge 1+\varepsilon ,\allowbreak\) the off-line success probability tends to zero.\par
+If \(D_{n}\le 1-\varepsilon ,\allowbreak\) the off-line success probability approaches one. Given \(C\) and \(q,\allowbreak\) a sufficiently small fixed \(\varepsilon _{0}>0\) can be chosen such that \(T_{\mathrm{off}}\) belongs to \(\{b,\allowbreak b+1\}\) with a probability approaching one, and \(b\) is the first \(n\ge 1\) for \(D_{n}\le 1+\varepsilon _{0}.\) When the critical ratio approaches exactly 1, the single-point success probability is not specified.\par
+For fixed \(k\) and \(T_{\mathrm{off}} =(q/\allowbreak a)[\ln \allowbreak m+(k-2)\ln \) ln \(m]+O_{p}(1),\allowbreak\) where \(a=-\ln \allowbreak s\) is present. The optimal number of online rounds for the same setting is \((q/\allowbreak a)[\ln \allowbreak m+(k-1)\ln \) ln \(m]+O_{p}(1).\allowbreak O_{p}(1)\) indicates that the error distribution is tightly concentrated.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}D3. The critical window and a necessary condition for arbitrary groupings}
+Just prove the probability bound when \(D_{n}\) lies between two fixed positive numbers. \(D_{n}\) is nonincreasing, and within this range, \(n\) and ln \(m\) are of the same order.\par
+The lower bound comes from \(f(\ell)\ge s^\ell\). The upper bound is derived from the lower tail of the binomial distribution when \(k\le C\) ln \(m\) and \(n\) are sufficiently large. The ratio between adjacent \(f\) is at least \(s;\allowbreak\) therefore, it is impossible for the value to change significantly beyond a fixed threshold.\par
+At the critical band \(k/\allowbreak \ell \le p-\zeta ,\allowbreak\) it holds for a fixed \(\zeta >0\) depending on \(q\) and \(C\). Otherwise, taking the subsequence \(k/\allowbreak \ell\) close to or exceeding \(p,\allowbreak\) the binary type lower bound yields ln \(f(\ell )=-o(\ell ),\allowbreak\) which contradicts the exponential decay of \(f(\ell ).\) The ratio of the masses of adjacent points at the tail is consistently less than 1 at the end, hence \(f(\ell +1)/\allowbreak f(\ell )\) is also consistently less than 1. In each iteration, only one element in \(B_{n}\) is replaced at the tail, thus \(D_{n+1}/\allowbreak D_{n}\) has a unified strictly less than 1 upper bound at the critical band. This leads to the two integer conclusion for D2.\par
+Let \(l_i\) denote the group sizes. If any \(f(l_i)>\sqrt{B_n}\), the single-leaf failure probability exceeds \(\sqrt{B_n}\), which suffices. Otherwise the single-letter failure probabilities are uniformly small. Two deficiencies in one group have joint probability at most \(f(l_i)^2\), since conditioning on more hits of the first letter increases the risk of deficiency of the second. Different groups are independent. Bonferroni therefore gives a single-leaf failure probability at least \((1-o(1))q\sum_i f(l_i)\) in this branch. In either case it is at least \((1-o(1))B_n\).\par
+
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}D4. Attaining the first-moment bound with balanced groups}
+If \(l_{i}\) is so small that the mode of this binomial distribution does not exceed \(k-1,\allowbreak\) then \(f(l_{i})\ge 1/\allowbreak (n+1)\) is greater than \(\sqrt{B_{n}}.\) The remaining groups all lie within the discrete convex region of the tail function. This is because \(f(l)-2f(l+1)+f(l+2)\) equals \(p^{2}\) multiplied by Bin(l,p), which is the difference in mass at points \(k-1\) and \(k-2;\allowbreak\) negative indices are considered zero. Moving the row of the largest group to the smallest group does not increase the sum of the tails. Therefore, \(q\sum _{i}\allowbreak f(l_{i})\ge B_{n}.\)\par
+The \(m\) leaves of each fixed scheme are independent. There are at most \(q^{n}\) schemes, so the success probability when \(D_{n}\ge 1+\varepsilon\) is reached is at most \(q^{n}\exp [-(1-o(1))m\allowbreak B_{n}],\allowbreak\) and tends to zero. This bound allows the center to view all the outer rows, thus it also holds for any online strategy.\par
+Only labeled balanced schemes with specified group sizes of \(\ell\) or \(\ell +1\) are considered. The number of such schemes is \(\exp [n\) ln \(q+O(\ln \allowbreak n)].\) A scheme has a single-leaf failure probability of \(F=(1+o(1))B_{n},\allowbreak\) and \(F\le B_{n}.\) The expectation of the number of failures is insufficient to prove the existence of a good scheme. Below, the intersection of two candidate groups is used to control its second moment.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}D5. Failure events shared by two candidate groupings}
+Take two balanced schemes \(x\) and \(y,\allowbreak\) both with group size \(\ell +O(1).\) When the intersection of a pair of groups is greater than \((1-\delta )\ell ,\allowbreak\) they are considered close; \(\delta\) is a very small positive number. These close relationships constitute partial matching. Let the set of group indicators that match up to \(x\) be I, and \(r=|I|\).\par
+If the two groups require different peripheral letters, the probability of both being insufficient is at most the product of the probabilities at the two edges. Given the indicator for the first letter at each position in the entire column, the second letter is taken conditionally independently at the remaining positions, and the conditional probability of the second being insufficient increases monotonically with the indicator of the first letter. The first deficiency event decreases monotonically, and the covariance of the opposite monotonic function independent of Bernoulli coordinates is non-positive (just condition on each coordinate)).\par
+If the two groups require the same letter and are not close to each other, the probability of insufficiency is at most \(f(\ell )\exp (-c\ell ).\) Along the subsequence, let \(k/\allowbreak \ell \to z\le p-\zeta .\)\par
+When \(z=0,\allowbreak\) the probability of fewer than \(k\) hits in at least \(\delta \ell +O(1)\) newly emerging positions is exponentially small. When \(z>0,\allowbreak\) given the deficiency in the first group, the probability of a count less than \((z-\gamma )\ell\) is also exponentially small, which is strictly separated by large deviation rates in the two binomial tails.\par
+Given the first set of counts \(i,\allowbreak\) the number of hits in the intersection is hypergeometric, while the remaining positions in the second set are independent binomial. If \(i\ge (z-\gamma )\ell ,\allowbreak\) the sum of the means of the two parts is at least \([z+\delta (p-z)-\gamma ]\ell -O(1).\) Let \(\gamma\) be small, and use the two types of without-replacement or independent sampling exponential tail bounds. The subsequence tightness provides the required positive exponent.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}D6. The entropy cost of overlapping groups}
+Let \(X\) count feasible balanced groups. If \(J\) is the joint failure probability on one leaf, the ratio of joint success to the product of the individual success probabilities is \(1+(J-F^2)/(1-F)^2\le1+J/(1-F)^2\). By D5 and \(\log(1+x)\le x\), the logarithm of the pairwise gain over \(m\) leaves is at most \((1+o(1))mq\sum_{i\in I}f(\ell_i)+o(1)\). In the absence of close groups the corresponding ratio is \(1+o(1)\).\par
+Fix \(x\). If there are \(r\) close groups among \(y\) and \(x,\allowbreak\) then except for row \(O(q\delta n+q),\allowbreak\) the labels of the matched groups are already assigned, and the remaining rows can use only \(q-r\) labels. First, select the exceptional rows and their labels, then assign labels to the remaining rows. Divide by the total number of balanced schemes to obtain a ratio of \(y\) such that it is at most \(\exp [-n\allowbreak I_{r}+n\allowbreak \varepsilon \delta +O(\ln \allowbreak n)].\) Here, \(\varepsilon \delta \to 0\) and \(I_{r}=\ln \allowbreak q-[(q-r)/\allowbreak q]\ln (q-r)\) are taken as 0 ln \(0=0\).\par
+\(f(\ell +1)\ge s\allowbreak f(\ell )\) at the end, so the tail weight of the matching group is at most \(r/\allowbreak [r+s(q-r)].\) For \(1\le r<q,\allowbreak\) this ratio multiplied by ln \(q\) is strictly less than \(I_{r}\). In fact, the ratio is at most \(r/\allowbreak q+r(q-r)/\allowbreak [q^{2}(q-1)],\allowbreak\) and \(I_{r}\ge (r/\allowbreak q)\ln \allowbreak q+r(q-r)/\allowbreak q^{2},\allowbreak\) ln \(q<q-1\). When \(r=q,\allowbreak\) both edges equal ln \(q\).\par
+When \(mB_{n}\le (1-\varepsilon )n\) ln \(q,\allowbreak\) the above entropy cost has a strict residual for all \(r>0\). By choosing a sufficiently small \(\delta ,\allowbreak\) the sum of all close classes approaches zero, hence \(E\allowbreak X^{2}/\allowbreak (E\allowbreak X)^{2}\le 1+o(1).\) The second-order moment method yields \(\operatorname{Pr}(X>0)\to 1,\allowbreak\) completing the existence proof for D2.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}D7: Exact distribution of the online optimal strategy}
+Each central letter is assigned a set of independent outer rows, and all sets are independent of each other. After the online controller selects a letter, the next row is revealed. This follows the same pattern as a model where new independent outer rows are seen per round, and the strategy that relies on past information still holds. Each set must be drawn such that the corresponding letter and all surrounding letters meet their quotas.\par
+Let \(H\) be the number of rows required for each stack to meet the standard. The completion times of each stack are independent and identically distributed. Any online strategy must at least extract their sum; once a stack is completed, it immediately switches to the next stack, thus achieving the goal. Therefore, the optimal \(T_{on}\) is exactly the convolution of \(q\) multiplied by \(H\). If \(g_{k}(l)\) is the probability that each letter appears at least \(k\) times in \(l\) uniform samples, then \(\operatorname{Pr}(H\le l)=g_{k}(l)^{m}.\)\par
+Let \(l_{on}\) be the first \(l\) of \(m\allowbreak f(l)\le 1.\) The single-leaf failure probability lies between \(f(l)\) and \(q\allowbreak f(l),\allowbreak\) and, for \(k=O(\ln m)\), near the critical point, \(f(l)\) decays by a fixed ratio with each step. In this range \(H-l_{on}=O_{\Pr}(1)\) and, \(T_{on}=q\allowbreak l_{on}+O_{p}(1).\) If \(k\gg \ln \allowbreak m,\allowbreak\) whether offline or online, the number of rounds divided by \(q^{2}k\) tends to 1. The lower bound comes from the \(q^{2}\) quota for each edge, while the upper bound comes from the central rotation and binomial concentration.\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}How many iterations are saved by the early generation setting of D8}
+For a fixed \(k,\allowbreak\) the ratio of \(f(l)\) to \(l^{k-1}s^{l}\) tends to a fixed positive constant. Online, \(m\allowbreak f(l)\) is of the same order as the constant; offline, \(m\allowbreak f(l)\) and ln \(m\) are of the same order. Thus, two expansions of D2 are obtained; within the same peripheral table or any combined construction, the difference is \((q/\allowbreak a)\ln \) ln \(m+O_{p}(1).\)\par
+More generally, let \(k/\allowbreak \ln \allowbreak m\to \kappa \in [0,\allowbreak \infty ).\) Define \(v>\kappa /\allowbreak p\) as the unique solution of \(v\allowbreak d(\kappa /\allowbreak v\Vert p)=1,\allowbreak\) where \(d\) is the binary relative entropy, with the convention that \(\kappa =0\) corresponds to \(v=1/\allowbreak a,\allowbreak\) and \(z=\kappa /\allowbreak v\) is denoted as such. Due to the bounds of the binomial type, both the online and offline critical group sizes divided by ln \(m\) tend to\par
+\par\smallskip{\centering\noindent \(v\).\par}\smallskip
+Between the two critical group sizes, the ratio of the second-to-last term to the last term approaches \(r=zs/\allowbreak [p(1-z)],\allowbreak\) and earlier terms are controlled by a unified geometric upper bound. Thus, the proportion of the last term in the tail approaches \(1-r\) and \(f(l+1)/\allowbreak f(l)\to 1-p(1-r)=s/\allowbreak (1-z).\) The difference in the logarithmic tail at the two critical points is ln ln \(m+O(1);\allowbreak\) summing these sequentially yields the following expression.\par
+\[\frac{T_{\mathrm{on}}-T_{\mathrm{off}}}{\ln\ln m}\ \xrightarrow{\mathrm{p}}\ \frac{q}{\ln[(1-z)/s]}.\]
+This savings depends on the peripheral setup being generated in advance, and the center being pre-programmed accordingly. No future quantum measurement results are used, and the conclusions do not involve information about unknown quantum states.\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}D9. A finite-instance criterion and the cost of offline computation}
+If there are only two peripheral sites, \(k=1,\allowbreak\) and each letter in each site appears at least \(q\) times, this is the necessary and sufficient condition. Treat each row as an edge of a bipartite multigraph, with endpoints being two peripheral letters. Each vertex is duplicated in groups of \(q\) edges into vertices of degree \(q,\allowbreak\) while leaving one vertex with a degree less than \(q\). The resulting bipartite multigraph with maximum degree \(q\) can be properly colored with \(q\) colors for the normal edges.\par
+Here is a direct proof of the edge coloring. Add vertices on both sides and parallel edges to raise all degrees to \(q\). The resulting regular bipartite graph has a perfect matching by Hall's theorem. Delete such matchings successively. Every original letter has at least one copy of full degree and thus sees every central color. Conversely, three peripheral sites need not suffice. Let the four rows range over binary pairs \((x,\allowbreak y),\allowbreak\) with columns \(x,\allowbreak y\) and \(x\oplus y.\) Each letter appears twice, but there is no fourth column that covers four combinations across all three columns simultaneously.\par
+For general \(m,\allowbreak\) given the first \(n\) rows, only \(q^{n}\) arrangements of the center need to be enumerated to determine a feasible solution, counting by leaf. When \(q\) and \(k\le C\) ln \(m\) are fixed, and \(n=O(\ln \allowbreak m)\) is near the threshold, thus the search is polynomial time when explicitly inputted. The constant in the exponential term may be very large; this conclusion does not guarantee practical enumeration for million-scale sizes.\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}D10. A finite probability certificate for one million leaves}
+Take \(q=3,\allowbreak k=1\) and \(m=1,\allowbreak 000,\allowbreak 000.\) All nine letter pairs must appear on every edge. The 5th, 50th and 95th percentiles of the optimal online completion time are 108, 116 and 126 steps. The optimal offline 5th percentile and median are both exactly 86. For the offline 95th percentile only the upper bound of 93 is certified.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Central schedule & \(5\%\) quantile & Median & \(95\%\) quantile\\
+Optimal online & \(108\) & \(116\) & \(126\)\\
+Offline feasibility & \(86\) & \(86\) & No more than \(93\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Let \(g(l)\) be the probability that a single set of \(l\) rows consists of three letters, calculated precisely by inclusion-exclusion. The first moment enumerates three lengths \((a,\allowbreak b,\allowbreak c),\allowbreak\) multiplies each length by the polynomial coefficient sum \([g(a)g(b)g(c)]^{m},\allowbreak\) and finally divides by 3! to remove overall renumbering. The upper bound on the success probability obtained in the 85 round is less than 0.002929.\par
+The lower bound is the second moment for all balanced centers arrangements. The intersection of two arrangements in a peripheral column is determined by the \(3\times 3\) row group overlap table, and the weights of each table can be accurately calculated using three row polynomial coefficients and the total number of balanced arrangements. Let the group leaders be A, \(B,\allowbreak\) and the intersection be \(t;\allowbreak\) the probability that both words are missing simultaneously is (2/3) raised to the power of \(A+B-t\). The probability that different words are missing simultaneously is (2/3) raised to the power of \(A+B-2t\) multiplied by\par
+\par\smallskip{\centering\noindent \((1/\allowbreak 3)^{t}.\)\par}\smallskip
+Sum over the two groups and their letter sums, capping the result at the failure probability of a single arrangement. This bounds the joint failure probability and hence \(E[X^{2}]\). Apply \((E[X])^{2}/\allowbreak E[X^{2}].\) Directed integer rounding gives success probabilities above 0.8634 by time 86 and above 0.9696 by time 93.\par
+This provides the bilateral certificates for the median and 5\% percentile. The program also verifies small instances using independent enumeration, and for online values, discrete convolution with \(q\) layers is used.\par
+\phantomsection\label{sec:argument-12}
+The model involves the complement columns of the coverage array on the graph, common adjacent points under random segmentation, and multi-colored coverings in hypergraphs. There are second-order moment methods for partition pairs in random hypergraph coloring literature. In this paper, each outer column generates a set of edges that are complements to each other, and each color must appear \(k\) times. The proof shows how to handle such associated and nearly overlapping groups in an explicit manner.\par
+
+Achlioptas and Moore, On the 2-colorability of random hypergraphs recent random \(\mathrm{NAE}-k-\mathrm{SAT}\) and hypergraph two-coloring threshold research, offline probability bounds and optimal online convolution, integer verification independent enumeration and overlapping table numerical comparisons\par
+The exact online law and the offline asymptotic theorem use different information assumptions. The intermediate case with access only to the current row, simultaneous optimization at several centers and the second-order offline term for large quotas remain open. Computation tests finite cases.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \href{https://arxiv.org/abs/2611.23827}{arXiv:2611.23827}. \href{https://arxiv.org/pdf/2611.23827}{Full text}.
+\item Karen Meagher and Brett Stevens. \emph{Covering arrays on graphs}. \href{https://doi.org/10.1016/j.jctb.2005.03.005}{doi:10.1016/j.jctb.2005.03.005}.
+\item Dimitris Achlioptas and Cristopher Moore. \emph{On the 2-colorability of random hypergraphs}. \url{https://doi.org/10.1007/3-540-45726-7_7}
+
+\end{enumerate}\endgroup
+\end{document}

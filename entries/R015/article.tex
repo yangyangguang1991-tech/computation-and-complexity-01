@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R015. Weighted Pauli bounds on subdivisions of K4},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R015}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Pauli graphs and coloring \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Weighted Pauli bounds on subdivisions of \(K_4\)\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For all positive integral edge lengths and nonnegative vertex weights the squared-expectation bound equals the weighted independence number. With length three on every edge the uniform marginal is 7/16.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} Pauli observables, stable sets, subdivisions, uniform marginals.}\par
+\section{Hypotheses and scope}
+Use the complete classical facet description. Omit a family when there is no admissible \(S\) or odd cycle. The marginal has a closed form while general branch probabilities use a feasibility program. Joint Clifford operations within a copy are allowed. No optimal finite sample count is claimed.
+\section{Mathematical argument}
+For an admissible set \(S\) of branch vertices, write \(s_i=\mathbf 1_{\{i\in S\}}\). After the star operations the number of subdivision pairs is \(k=\tfrac12\sum_{ij\in E(K_4)}(L_{ij}-1-s_i-s_j)\). Since \(n=4+\sum_{ij}(L_{ij}-1)\) and each branch vertex has degree three, \(2k=n-4-3|S|\). Thus \(1+2|S|+k=(n-2+|S|)/2\). The normalized facet normal has coefficient two on \(S\) and one elsewhere, so it determines \(S\) uniquely.
+\paragraph{Sharpness at length three.} A stable set using \(h\) branch vertices has size at most \(h+6-\binom{h}{2}\le 7\). Each path contributes at most one internal vertex and contributes none when both ends are selected. The bound is attained for \(h=1,2\). Choose these two cases with probabilities \(1/4,3/4\), respectively, and sample uniformly among maximum stable sets in the chosen case. Symmetry gives each branch vertex marginal \((1/4+2\cdot3/4)/4=7/16\). The twelve internal vertices are equivalent, so their common marginal is \((7-4\cdot7/16)/12=7/16\). Summing the sixteen marginals proves optimality.
+\clearpage
+\section{Evidence and reproducibility}
+Barahona and Mahjoub classify the facets of the stable-set polytope for subdivisions of \(K_4\) in \href{https://www.lamsade.dauphine.fr/~mahjoub/Papers/BM94c.pdf\#page=7}{Theorem~4.4, p.~378}, with a proof in Sections~5 and~6. The reduction to branch subsets and the quantum estimates are separate arguments.
+\par\noindent The full proofs appear in \texttt{R015.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Francisco Barahona and Ali Ridha Mahjoub. \emph{Compositions of Graphs and Polyhedra III: Graphs with No \(W_4\) Minor}. SIAM J. Discrete Math. 7 (1994), 372--389. \href{https://doi.org/10.1137/S089548019018268X}{doi:10.1137/S089548019018268X}.
+\item Francisco Barahona and Ali Ridha Mahjoub. \emph{Compositions of Graphs and Polyhedra II: Stable Sets}. \href{https://doi.org/10.1137/S0895480190182678}{doi:10.1137/S0895480190182678}.
+\item Zhen-Peng Xu, Jie Wang, Qi Ye, Gereon Koßmann, René Schwonnek, Andreas Winter. \emph{Simultaneous variances of Pauli strings, weighted independence numbers, and a new kind of perfection of graphs}. \href{https://arxiv.org/abs/2511.13531}{arXiv:2511.13531}.
+\item Zhen-Peng Xu, Qi Ye, Jie Wang, Gereon Koßmann, Andreas Winter, René Schwonnek. \emph{Optimal strategies for shadow tomography with limited resources}. \href{https://arxiv.org/abs/2608.08429}{arXiv:2608.08429}.
+\end{enumerate}\endgroup
+
+\end{document}

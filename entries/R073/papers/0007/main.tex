@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Five columns from syndrome and overlap distributions}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Syndrome and overlap distributions}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\alt}{\operatorname{Alt}}
+\newcommand{\CB}{\mathrm{CB}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\av}[1]{\left\langle #1\right\rangle_{\!R}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\newcommand{\dd}{\,d\mu}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\w}{\omega}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\tv}{t_{\mathrm c}}
+\newcommand{\al}{a_{\mathrm L}}
+\newcommand{\az}{a_{\mathrm 0}}
+\newcommand{\Ms}{M_*}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Five columns from syndrome\\[.2em]and overlap distributions}\\[.85em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+We derive two sufficient tests for the five-column bound in the alternating Pauli sector. The first uses three directions in one eigenspace of a Pauli and one direction in the other, with the fifth direction and the distinguished plane arbitrary subject to orthogonality. It extends to several commuting Paulis and approximately aligned subspaces. The second permits a controlled number of large skew Pauli overlaps. We prove the existence of qualifying planes with largest overlap one and no nontrivial Pauli symmetry. The unrestricted problem remains open.
+\end{abstract}
+\newcommand{\M}{\mathcal M}
+\section{A weighted syndrome estimate}
+For $d=2^n\ge8$, $H=\C^d$, use normalized exterior bases and define
+\[
+ A_d=\frac1{4d}\sum_{P\in\{I,X,Y,Z\}^{\otimes n}}P^{\otimes4}\big|_{\Lambda^4 H}.
+\]
+This is $d/4$ times a group average, hence positive. For a unit volume form $e$ of a two-plane $E$, and a subspace $L$ with orthonormal basis $f_i$, put
+\[
+ \M(e,L)=\sum_{i<j}\|A_d^{1/2}(e\wedge f_i\wedge f_j)\|^2 .
+\]
+This is a trace independent of the basis. When $S\perp E$ it equals $M_d(E,S)$ of \cite{L}. The five-dimensional bound $M_d(E,S)\le2$ is a sufficient test in the rank-eight comparison for nonlocal stabilizer entropy \cite[Sections~4 and~6]{R}.
+
+Choose joint syndrome spaces $H_q$ of $n-k$ independent commuting Pauli operators. In a common Clifford frame, which preserves $A_d$, these are coordinate blocks of dimension $N=2^k$ indexed by the high bits $q\in G=\mathbb F_2^{n-k}$. Split $e=\sum_{\ell\in G}e_\ell$ orthogonally by the sum of the two syndrome labels. Thus $e_0$ here is the sum of projections onto all $\Lambda^2 H_q$. For $\ell\ne0$ take the sum over $H_q\wedge H_{q+\ell}$, counting each unordered pair once. Set $w_\ell=\|e_\ell\|^2$, so $\sum_\ell w_\ell=1$.
+
+\begin{theorem}
+Suppose $U=\bigoplus_q U_q$ with $U_q\subset H_q$, $d_q=\dim U_q\le4$, $t=\dim U$. Put
+\[
+ m_0=\sum_q\lfloor d_q/2\rfloor,\qquad
+ m_\ell=\tfrac12\sum_q\min(d_q,d_{q+\ell})\quad(\ell\ne0).
+\]
+For every $t$-space $V$ inside an $s$-space $S$,
+\[
+  \M(e,S)\le s-t+\sum_\ell w_\ell m_\ell+\tfrac12\|P_V-P_U\|_1,
+\]
+where $\|\cdot\|_1$ is the trace norm. No orthogonality of $E$ to $U$ or $V$ is required.
+\end{theorem}
+\begin{proof}
+The triple marginal \cite[Section~4]{L} holds for every three-form $\xi$ and orthonormal basis $g_j$ of $H$,
+\begin{equation}\label{eq:triple}
+ \sum_j\|A_d^{1/2}(\xi\wedge g_j)\|^2=\|\xi\|^2 .
+\end{equation}
+Indeed in computational coordinates every triple extends uniquely to an affine plane and distinct parallel planes cannot contain the same added point. This gives the identity Gram matrix by \cite[Eq.~(39)]{S}. With $\xi=e\wedge g$ for a unit direction $g$, each extra direction therefore costs at most one.
+
+In bases adapted to the $U_q$, a pair from blocks $q,r$ can only see $e_{q+r}$, since the high-bit $Z$ average kills nonzero total syndrome. For $q\ne r$, fix one basis vector $u$ in $U_q$. By \eqref{eq:triple}, summing over the other vector in $U_r$ gives at most $\|e_{q+r}\wedge u\|^2\le w_{q+r}$. Interchanging the spaces gives the alternative bound. Thus this unordered pair of blocks contributes at most $\min(d_q,d_r)w_{q+r}$.
+
+Pairs in $U_q$ see only $e_0=\sum_r a_r$ where $a_r=(\Lambda^2 P_{H_r})e$. The patterns $(q,q,r,r)$ for fixed $q$ and different $r$ cannot be translates, so their contributions add without interference. For $r\ne q$, the two-syndrome identity \cite[Section~2]{L} makes the form on $b\in\Lambda^2 U_q$
+\[
+  \|A_d^{1/2}(a_r\wedge b)\|^2
+   =\frac2N\sum_{R^T=-R}|\langle\omega_R,a_r\rangle|^2
+                            |\langle\omega_R,b\rangle|^2,
+ \qquad \omega_R=\sum_{i<j}R_{ij}g_i\wedge g_j
+\]
+in the common low-bit basis, with real strings $R\in\{I,X,Z,XZ\}^{\otimes k}$. The first squared coefficients with factor $2/N$ sum to $\|a_r\|^2$ by Parseval. The second ones summed over an orthonormal basis of $\Lambda^2 U_q$ are at most $\lfloor d_q/2\rfloor$, because the compression of a skew unitary is a skew contraction with singular values in pairs.
+
+For $r=q$ the compression is $A_N$. If $a_q\ne0$ it is simple, supported on $F=P_{H_q} E$. Project the basis of $U_q$ off $F$, which leaves the joined wedges unchanged. Diagonalizing the compression of $I-P_F$ first makes the projected vectors orthogonal with lengths at most one. Discard zeros and normalize the others, which can only increase the sum. For $j\le d_q$ remaining orthonormal directions perpendicular to $F$ the local bound is $\|a_q\|^2\lfloor j/2\rfloor$. For $j\le1$ this is immediate, for even $j$ use the triple marginal and count each pair twice, and for $j=3$ use \cite[Proposition~10, Eq.~(C39)]{S}. For $N<4$ the internal contribution vanishes. This proves $\M(e,U)\le\sum_\ell w_\ell m_\ell$.
+
+Finally define $T(u\otimes v)=A_d^{1/2}(e\wedge u\wedge v)$ and $\mathcal B(X,Y)=\tr(T^\dagger T(X\otimes Y))$. This is symmetric and bilinear, nonnegative on positive inputs. For $X\succeq0$, \eqref{eq:triple} implies $\mathcal B(X,I)\le\tr X$ by spectral decomposition. As $\M(e,L)=\mathcal B(P_L,P_L)/2$,
+\[
+ \M(e,V)-\M(e,U)
+ =\mathcal B(P_V-P_U,(P_V+P_U)/2)
+ \le\tr((P_V-P_U)_+)=\tfrac12\|P_V-P_U\|_1 .
+\]
+The last equality uses equal ranks. Adjoining the $s-t$ remaining directions gives the result.
+\end{proof}
+\paragraph{Five directions.}
+Suppose $S\perp E$ and $\dim S=5$. If $S$ contains three directions in one eigenspace of a single Pauli and one in the other, choose $U=V\subset S$ of dimensions $(3,1)$. Then $m_0=m_1=1$, so $M_d(E,S)\le2$. This includes all five-spaces invariant under a Pauli having both eigenvalues there. For dimensions $(4,1)$ the full choice $U=S$ gives $2-w_1$. In fact any such five-space $U$ certifies $M_d(E,S)\le2$ whenever $\|P_S-P_U\|_1\le2w_1$. However, with only a $(2,2)$ four-space and an unrestricted fifth direction both $m_0,m_1$ equal two, and this estimate does not suffice.
+
+\paragraph{Odd dimension.}
+Let $\dim S=2h+1$, $h\ge1$, $S\perp E$. Suppose $S$ contains $h+2$ unit vectors in distinct syndrome spaces whose labels have distinct sums over all unordered pairs. Take their span for $U=V$. Then $m_0=0$ and $m_\ell\le1$ for $\ell\ne0$. Thus $M_d(E,S)\le h-w_0$. In particular if all five vectors of a five-space $U$ have distinct labels and distinct pair sums, $\M(e,U)\le1-w_0$ and the trace-norm allowance for $\|P_S-P_U\|_1$ at the threshold two is $2(1+w_0)$.
+
+\section{Allowing exceptional large overlaps}
+A second test depends only on the distinguished plane, with no alignment assumption on $S$. Complete orthonormal bases of $E,S$ to a unitary frame $U$ with $E$ first, and for each real skew Pauli string $R$ in $\{I,X,Z,XZ\}^{\otimes n}$ put $r=U^\dagger R\overline U$, $t_R=|r_{12}|$. This modulus depends only on $E$. Write $\av{f}=(2/d)\sum_{R^T=-R} f(R)$. For $0\le a\le1/3$ put
+\[
+ H_a(t)=(t-a)_+\left[2(t+a)+(1+a)(1-t^2)\right].
+\]
+\begin{theorem}\label{th:tail}
+Let $S$ be any five-space orthogonal to $E$. Then
+\[
+  (1+2a)M_d(E,S)\le 15a^2+5a+\av{H_a(t_R)}.
+\]
+In particular $M_d(E,S)\le2$ whenever
+\begin{equation}\label{eq:count}
+ \#\{R:R^T=-R,\ t_R>a\}\le
+                 \frac{2-a-15a^2}{4(1-a^2)}d .
+\end{equation}
+For $a=1/4$, the right side is $13d/60$. For $a=1/3$ we recover the earlier maximum-overlap test \cite{P}.
+\end{theorem}
+\begin{proof}
+Use the upper-triangle norm on skew matrices and abbreviate $M=M_d(E,S)$. Put
+\[
+ t=t_R,\quad \alpha=r_{12},\quad V=r_{S,S},\quad
+ Z_{kl}=-r_{1k}r_{2l}+r_{1l}r_{2k}\quad(k,l\in S),
+\]
+\[
+ b=\tfrac12\|r_{E,S}\|_{\rm F}^2,\quad x=\av{t^2\|V\|^2}.
+\]
+The Bell basis and alternating identities of \cite[Section~2]{P} give
+\[
+ \av{\|V\|^2}=10,\quad \av{b}=5,\quad
+ \av{\|Z\|^2}=M+x,\quad
+ M-x=\operatorname{Re}\av{(\alpha V)^\dagger Z}.
+\]
+Here the last product denotes the upper-triangle inner product. The contraction inequality of the same section, with the arithmetic--geometric mean inequality on the cross block, gives pointwise
+\[
+  \operatorname{Re}((\alpha V)^\dagger Z)
+  \le g_t(b),\qquad g_t(b)=tb(1-b/(1+t)),\qquad
+  \|Z\|^2\le b^2,\quad 0\le b\le1-t^2 .
+\]
+Subtracting at the threshold $a$ gives
+\[
+ g_t(b)-g_a(b)=(t-a)b\left(1-\frac{b}{(1+t)(1+a)}\right)
+                 \le(t-a)_+(1-t^2).
+\]
+Consequently
+\[
+ M-x\le5a-\frac{a}{1+a}(M+x)+\av{(t-a)_+(1-t^2)} .
+\]
+The skew contraction $V$ has at most two singular-value pairs, so
+$x\le10a^2+2\av{(t^2-a^2)_+}$. Substitution proves the first claim. For $a<t\le1$ one has $H_a(t)\le2(1-a^2)$, since
+\[
+ 2(1-a^2)-H_a(t)=(1-t^2)\big(2-(1+a)(t-a)\big)\ge0 .
+\]
+Averaging with mass $2/d$ per string and solving the resulting inequality for the count proves \eqref{eq:count}.
+\end{proof}
+
+\paragraph{Strict extension of the maximum-overlap criterion.}
+For each $d=2^n\ge4096$ one can have one overlap equal to one, every other overlap below $1/4$, and no invariant nonidentity Pauli on $E$. Fix a real skew Pauli $R_0$. Choose a unit vector $x$ with independent coordinates uniformly in $\{1,-1,i,-i\}/\sqrt d$ and let $y=R_0\bar x$. These vectors are orthonormal by skew symmetry. The overlap at $R_0$ equals one. At any other real skew $R$ the overlap is $|x^\dagger R R_0 x|$, the modulus of a nonidentity Pauli expectation up to phase.
+
+With positive probability we have simultaneously
+\[
+ |x^\dagger Q x|<1/4,\qquad |x^T Q x|<1/4
+\]
+for every nonidentity real Pauli $Q$ up to sign, and also the second inequality for $Q=I$. Indeed a nondiagonal Pauli permutes the coordinates by a nonzero translation. Grouping into $d/2$ disjoint pairs, each expression before taking the modulus is the average of $d/2$ independent centered complex variables of modulus at most one. For diagonal $Q$ the first expression is zero when required, and the second averages $d$ independent centered variables. The two-sided Hoeffding inequality on real and imaginary parts at $1/(4\sqrt2)$ gives failure probability at most $4\exp(-d/128)$ for each test. The union bound $8d^2\exp(-d/128)<1$ holds throughout the indicated range.
+
+For such a choice, a nonidentity Pauli $Q$ cannot preserve $\operatorname{span}(x,y)$. Indeed $\|P_E Q x\|^2$ is the sum of the squared moduli of $x^\dagger Qx$ and $x^T R_0^\dagger Q x$, each below $1/16$. Thus this example also falls outside the criteria requiring an invariant Pauli on the distinguished plane. The strict inequalities persist on a neighborhood, and the count test applies to all its planes with arbitrary orthogonal five-spaces.
+
+\begin{thebibliography}{9}
+\bibitem{S} P.~Sierant. \emph{Spectral geometry of nonlocal stabilizer entropy}. \hx{2609.13106v2} (2026).
+\bibitem{R} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R059}{R059}. \emph{Rank-eight and rank-nine nonlocal stabilizer entropy}.
+\bibitem{L} Yang-Guang Yang. \emph{Pair sums in the alternating Pauli sector}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R073/papers/0002/main.pdf}{R073, paper~0002}. Section~3.
+\bibitem{P} Yang-Guang Yang. \emph{An odd-set inequality for bipartite two-forms and Pauli-separated pairs}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R073/papers/0003/main.pdf}{R073, paper~0003}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,582 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={How small can a maximal pure quantum code be?}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Extending pure quantum codes}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\B}{\mathbf b}
+\newcommand{\ep}{\boldsymbol\epsilon}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Span}{\operatorname{span}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\Dg}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cut}{\mathcal T}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\hc}{\mathcal H}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\wal}{\mathcal W}
+\newcommand{\sfile}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\raggedbottom
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\fn}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\cstar}{2\sqrt{3}-3}
+\newcommand{\ddp}{\mathcal{P}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\noindent{\small\color{teal}\textbf{QUANTUM ERROR CORRECTION}\hfill }\par
+\vspace{4mm}
+{\noindent\color{ink}\LARGE\bfseries How small can a maximal pure quantum code be?\par}
+\vspace{2mm}
+{\noindent\large An extension bound and a sharp fourth moment for two-local observables\par}
+\vspace{5mm}
+\noindent\textbf{Abstract.}
+For $p$ qubits we study codes with mutually orthogonal images under the
+specified Pauli errors, including the identity. For either a single bit flip
+or an arbitrary single-qubit error, the smallest dimension of an
+inclusion-maximal such code is $\Theta(2^p/p^2)$. The lower bound is an
+extension theorem for every prescribed code. The upper bounds come from
+binary covering codes and self-orthogonal quaternary checks. We also find
+the exact fourth-moment constant and all extremizers for centered Hermitian
+observables of Pauli degree at most two on $p\ge3$ qubits.
+
+\section{Question and answer}
+Write $N=2^p$. For $\nu=1$ take the error list $I,X_1,\dots,X_p$.
+For $\nu=3$ take $I$ and $X_i,Y_i,Z_i$ at every site, which suffice
+by linearity for arbitrary errors on one unknown qubit. A nonzero complex
+code $Q$ is called \emph{pure for the list} if the listed images of $Q$
+are pairwise orthogonal. A code is \emph{maximal} if no strictly larger
+subspace of the same register preserves correction of this list. By the
+Knill--Laflamme criterion \cite{KL}, any extension of a pure code is
+automatically pure, since the compressed error products have their scalars
+fixed by restriction.
+
+Let $m_\nu(p)$ be the minimum dimension of a maximal pure code, when one
+exists. The companion paper \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R102}{R102} allowed coincident error images and found
+maximal bit-flip codes of dimension one. We ask whether imposing
+orthogonality forces the minimum up to the scale of the ambient dimension
+divided by the number of distinct error products.
+
+\begin{theorem}\label{th:main}
+For both $\nu=1$ and $\nu=3$,
+\[
+ m_\nu(p)=\Theta(2^p/p^2)\qquad(p\longrightarrow\infty).
+\]
+Put $D_\nu=1+\nu p+\nu^2\binom p2$. Then
+\[
+ \liminf_{p\to\infty}\frac{D_\nu m_\nu(p)}{2^p}\ge\frac{\cstar}{15},
+ \qquad
+ \limsup_{p\to\infty}\frac{p^2 m_\nu(p)}{2^p}\le
+ \begin{cases}9&\nu=1,\\25/9&\nu=3.\end{cases}
+\]
+\end{theorem}
+The statement gives the order of growth. Neither the optimum leading
+constants nor the finite minima in general are determined here.
+
+\clearpage
+\section{A criterion for adding a direction}\label{sec:variational}
+Remove scalar phases from pairwise error products and list the distinct
+nonidentity Hermitian Paulis as $T_1,\dots,T_m$, where $m=D_\nu-1$.
+For bit flips they are the $X$ strings of weights one and two. For
+the full list they are all Pauli strings of weights one and two.
+Purity of $Q$ means precisely that each $T_i$ compresses to zero on $Q$.
+
+Let
+\[
+ \sg=(Q+\textstyle\sum_i T_i Q)^\perp,\qquad K=\dim Q,\qquad
+ \operatorname{codim}_{\C}\sg\le(m+1)K.
+\]
+An additional unit vector orthogonal to $Q$ extends it precisely when it
+belongs to $\sg$ and $\ip{z}{T_i z}=0$ for every $i$. The first condition
+handles all cross terms, the second all new diagonal entries.
+
+\begin{lemma}[Simultaneous zero]\label{lem:inertia}
+Let $T_i$ be any $m\ge1$ Hermitian matrices on $\C^N$ and $\sg$ a complex
+subspace of codimension $b$. Suppose every nonzero real combination
+of the $T_i$ has at least $h$ strictly negative eigenvalues, counted
+with multiplicity. If
+\[
+ h>b+\lfloor(m-1)/2\rfloor ,
+\]
+a unit vector in $\sg$ has zero expectation for all $T_i$.
+\end{lemma}
+\begin{proof}
+The inequality ensures $\sg\ne0$. Minimize
+$F(z)=\sum_i\ip{z}{T_i z}^2$ on its unit sphere. Suppose the minimum
+$\lambda$ is positive, attained at $z$. Write $\mu_i=\ip{z}{T_i z}$ and
+$H=\sum_i\mu_i T_i$. In particular $\ip{z}{Hz}=\lambda$, so $H\ne0$.
+For any unit $v\in\sg$ perpendicular to $z$, differentiate on
+$z\cos t+v\sin t$. Stationarity gives $\Re\ip{v}{Hz}=0$. Using $iv$
+as well shows the compression of $H$ to $\sg$ has eigenvector $z$
+with eigenvalue $\lambda$.
+
+Its negative spectral subspace $W$ has complex dimension at least $h-b$,
+by intersecting the negative subspace of $H$ with $\sg$ and applying
+the variational principle. It is perpendicular to $z$. On $W$ the $m$
+real linear forms $v\mapsto\Re\ip{v}{T_i z}$ have the nontrivial relation
+with coefficients $\mu_i$. As $2\dim_{\C}W>m-1$, there is a common
+unit zero $v\in W$. Along the same curve all the linear cross terms
+then vanish, giving
+\[
+ \left.\frac{d^2}{dt^2}F(z\cos t+v\sin t)\right|_{t=0}
+ =4(\ip{v}{Hv}-\lambda)<0.
+\]
+This contradicts minimality.
+\end{proof}
+
+This argument keeps the given code fixed. Liu's recent variational proof
+\cite{Liu} concerns the existence of a rank-two scalar compression, with
+both directions and their common scalar values free to vary.
+
+\clearpage
+\section{From spectral moments to a size bound}\label{sec:lower}
+Let $\tau(A)=\Tr(A)/N$. We use a centered moment inequality of
+Veraar \cite[Proposition 2.3]{Veraar} in the following form.
+
+\begin{lemma}\label{lem:sign}
+If $H$ is nonzero, Hermitian and traceless, and
+$\tau(H^4)\le C\,\tau(H^2)^2$, then the fraction of strictly negative
+eigenvalues is at least $(\cstar)/C$. The same holds for positive ones.
+\end{lemma}
+\begin{proof}
+Sample an eigenvalue uniformly with multiplicities and rescale to obtain
+a centered random variable $Z$ of variance one. With $Z_+,Z_-$ its
+nonnegative positive and negative parts, put
+$u=\E Z_-^2$ and $a=\E Z_-=\E Z_+$. Both $u$ and $1-u$ are positive.
+H\"older's inequality gives $\E Z_-^4\ge u^3/a^2$ and the corresponding
+positive-part estimate. Cauchy--Schwarz gives $a^2\le u\Pr(Z<0)$, so
+\[
+ \Pr(Z<0)\ \ge\ \frac{u^3+(1-u)^3}{Cu}
+ =\frac{3u-3+1/u}{C}\ \ge\ \frac{\cstar}{C}.
+\]
+Apply the same argument to $-Z$.
+\end{proof}
+
+\begin{theorem}[Prescribed-code extension]\label{th:extension}
+For $p\ge3$ put $n=p+1$ and
+\[
+ C_n=\frac{15n^2-63n+68}{n(n-1)},\quad
+ h_p=\left\lceil\frac{(\cstar)2^p}{C_n}\right\rceil,\quad
+ L_\nu(p)=\max\left\{1,
+ \left\lceil\frac{h_p-\lfloor(D_\nu-2)/2\rfloor}{D_\nu}\right\rceil
+ \right\}.
+\]
+Every pure code of dimension less than $L_\nu(p)$ has a pure extension
+of dimension at least $L_\nu(p)$ on the same register.
+\end{theorem}
+\begin{proof}
+Every real combination of the $T_i$ is centered and of Pauli degree at
+most two. The sharp estimate in Theorem~\ref{th:fourth} below and
+Lemma~\ref{lem:sign} give $h_p$ negative eigenvalues for each nonzero
+combination. If $K<L_\nu(p)$, then
+$D_\nu K+\lfloor(D_\nu-2)/2\rfloor<h_p$.
+Lemma~\ref{lem:inertia} supplies the required new direction. Iterate
+until reaching the claimed dimension.
+\end{proof}
+
+It follows that $m_\nu(p)\ge L_\nu(p)$ whenever the minimum is defined.
+As $C_n\to15$, this proves the lower assertion of Theorem~\ref{th:main}.
+For the order of growth alone, the degree-two hypercontractive bound
+of Montanaro and Osborne \cite[Corollary 51]{MO} gives $C=81$.
+We next prove the smaller, optimal constant for the moment step.
+
+\clearpage
+\section{A sharp fourth-moment theorem}\label{sec:fourth}
+A Hermitian operator of Pauli degree at most two is a real linear
+combination of tensor products of $I,X,Y,Z$ supported on at most two
+sites. Centering eliminates the identity coefficient.
+
+\begin{theorem}\label{th:fourth}
+Let $H$ be any centered Hermitian operator of Pauli degree at most two
+on $p\ge3$ qubits. With $n=p+1$,
+\[
+ \tau(H^4)\le\frac{15n^2-63n+68}{n(n-1)}\,\tau(H^2)^2.
+\]
+For nonzero $H$ equality holds exactly for real multiples, up to
+conjugation by a product of single-qubit unitaries, of
+\[
+ H_\star=\sum_{i=1}^p Z_i+\sum_{1\le i<j\le p} Z_i Z_j .
+\]
+\end{theorem}
+
+\subsection{Edge matrices}
+Add one auxiliary vertex $0$ to the $p$ sites. Its only component is
+the identity. At each physical vertex use the three components $X,Y,Z$.
+Write $H$ as a sum over unordered edges $ij$ of the complete graph,
+using a real coefficient matrix $A_{ij}$ for the products of one
+component at each endpoint. Thus $A_{ij}$ is $3\times3$ on physical
+edges and $A_{0j}$ is $1\times3$. Set $A_{ji}=A_{ij}^T$. Let
+\[
+ w_e=\fn{A_e}^2,\qquad v_e=\tr((A_e A_e^T)^2),\qquad
+ S=\sum_e w_e=\tau(H^2),\qquad V=\sum_e v_e.
+\]
+Here $\tr$ is ordinary matrix trace, $\|\cdot\|_{\mathrm F}$ the Frobenius
+norm and $\ip{A}{B}=\tr(A^T B)$ for real matrices.
+Use $C_{ij}=\cof A_{ij}$, the matrix of signed minors, on physical edges,
+and zero of the appropriate shape on the others. Singular values give
+\begin{equation}\label{eq:cof}
+ 2\fn{C_e}^2=w_e^2-v_e .
+\end{equation}
+
+\subsection{Squaring in the Pauli basis}
+The scalar coefficient of $H^2$ is $S$. Its coefficient matrix on an
+edge $ij$ is
+\begin{equation}\label{eq:edge}
+ 2\left(\sum_{k\ne i,j}A_{ik}A_{kj}-C_{ij}\right).
+\end{equation}
+Indeed, for distinct incident edges, the two orders cancel if the shared
+Pauli components differ, and otherwise give twice the contraction.
+On the same physical edge the terms differing at both endpoints
+give $-2\cof A_{ij}$, by
+$\sigma_a\sigma_b=\delta_{ab} I+\mathrm i\sum_c\epsilon_{abc}\sigma_c$.
+Terms differing at only one endpoint cancel. These rules also cover
+incident edges at 0, where the shared component is always the identity.
+
+\clearpage
+\section{Controlling the noncommuting terms}\label{sec:loss}
+Disjoint edges contribute to the coefficient tensor on their four vertices.
+Its value is twice the sum over the three perfect matchings of the
+tensor products of the corresponding edge matrices, with indices
+ordered by vertex. A set containing 0 represents a three-site term.
+These tensors, the edge terms and the scalar term account for the whole
+Pauli expansion of $H^2$ and are mutually orthogonal across supports.
+
+For each path $i$--$k$--$j$ with endpoints $i<j$ let
+\[
+ \ell_{ikj}=w_{ik}w_{kj}-\fn{A_{ik}A_{kj}}^2\ge0,\quad
+ L=\sum_{i<j}\sum_{k\ne i,j}\ell_{ikj},\qquad
+ G=-2\sum_{i<j}\sum_{k\ne i,j}\ip{C_{ij}}{A_{ik}A_{kj}} .
+\]
+Let $\Gamma$ run over undirected simple four-cycles, counted once, and
+write $t_\Gamma=\tr(A_{ij}A_{jk}A_{kl}A_{li})$ for the cycle $ijkl$.
+The value is independent of starting point and orientation.
+
+\begin{lemma}\label{lem:identity}
+One has
+\begin{equation}\label{eq:identity}
+ \tau(H^4)=3S^2-2V+24\sum_\Gamma t_\Gamma-4L+4G,
+ \qquad |G|\le L .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Square the coefficients of $H^2$ and add. The diagonal contributions
+are $S^2$, $4\sum_e\fn{C_e}^2$, and $4\sum_{e<f}w_e w_f-4L$.
+The last expression counts adjacent pairs using their contractions and
+disjoint pairs using tensor products. Together they give $3S^2-2V-4L$
+by \eqref{eq:cof}. The cofactor cross terms give $4G$.
+For each four-cycle, two opposite endpoint choices in \eqref{eq:edge}
+each give $8t_\Gamma$ by pairing two paths. Crossing the alternating
+matchings in the four-vertex tensor contributes another $8t_\Gamma$.
+This proves the identity.
+
+For a physical edge put $A=A_{ij}$, $B=A_{ik}$ and $D=A_{jk}$.
+Then
+\[
+ 2|\ip{\cof A}{BD^T}|
+ \le\tfrac12\left(
+ \fn A^2\fn B^2-\fn{A^T B}^2+
+ \fn A^2\fn D^2-\fn{A D}^2\right).
+\]
+To see it, use singular bases of $A$. The cofactor in these bases is
+diagonal up to a common sign, with entries $s_b s_c$ complementary to
+each singular value $s_a$. Bound $2s_b s_c\le s_b^2+s_c^2$ and
+$2|\ip{B_a}{D_a}|\le\|B_a\|^2+\|D_a\|^2$ for the corresponding rows.
+Summation gives the displayed inequality. On auxiliary edges the left
+side vanishes. On each triangle the right sides charge every path
+loss twice with factor $1/2$, or less if auxiliary terms are omitted.
+Hence $|G|\le L$.
+\end{proof}
+
+\clearpage
+\section{Four-cycles and equality}\label{sec:cycles}
+\begin{proof}[Proof of Theorem~\ref{th:fourth}]
+Write $x_e=v_e^{1/4}$, $W=\sum_e x_e^2$ and $M=\binom n2$.
+Then $W\le S$ by \eqref{eq:cof}. Matrix Cauchy--Schwarz gives
+$|t_\Gamma|\le\prod_{e\in\Gamma}x_e$. Indeed, first pair the two
+length-two paths in the trace. For each path,
+$\fn{AB}^2=\tr(A^T A BB^T)\le\fn{A^T A}\fn{BB^T}$.
+
+Put $y_e=x_e^2$. Let $J$ and $D$ denote the sums of $y_e y_f$ over
+unordered adjacent and disjoint pairs of distinct edges, respectively.
+For $T=\sum_\Gamma\prod_{e\in\Gamma}x_e$ one has
+\[
+ T\le D,\qquad T\le\frac{n-3}{4}J .
+\]
+For the first bound apply the arithmetic-geometric mean inequality to
+the two opposite-edge products of $y$ on a cycle. Every disjoint pair
+occurs in two cycles. For the second bound use the four adjacent-edge
+products. Each adjacent pair lies in $n-3$ cycles. Since
+$J+D=(W^2-V)/2$, we obtain
+\[
+ T\le\frac{n-3}{2(n+1)}(W^2-V).
+\]
+Lemma~\ref{lem:identity} and $V\ge W^2/M$ now yield
+\begin{align*}
+ \tau(H^4)
+ &\le 3S^2-2V+12\frac{n-3}{n+1}(W^2-V)\\
+ &\le 3S^2+
+ \left[12\frac{n-3}{n+1}(1-1/M)-2/M\right]W^2
+ \le C_n S^2 .
+\end{align*}
+The coefficient in brackets is $C_n-3>0$ for $n\ge4$.
+
+For $H_\star$ all edge matrices have one common coordinate per vertex
+with coefficient one. Each contraction is exact, cofactors vanish,
+and each cycle contributes one. All inequalities are equalities.
+
+Conversely, equality for nonzero $H$ requires $W=S$ and $V=W^2/M$.
+Thus each edge matrix has rank one and the same positive norm.
+Each cycle attains its positive trace bound. For rank-one matrices this
+requires absolute inner product one between the two incident unit
+vectors at each vertex of the cycle. Every pair of incident edges
+lies in such a cycle. Choose one common unit direction at each vertex,
+absorbing signs into edge signs $\epsilon_{ij}$. At 0 use the scalar 1.
+All four-cycle signs are positive, so triangles sharing an edge have
+equal sign product. All triangles are connected by such steps and have
+a common product $\theta$. Set $s_i=\theta\epsilon_{0i}$ for $i>0$.
+Then $\epsilon_{0i}=\theta s_i$ and $\epsilon_{ij}=\theta s_i s_j$ for
+physical edges. Absorb $s_i$ into the local axes. Single-qubit unitaries
+rotate these axes to $Z$, leaving just an overall real multiple.
+\end{proof}
+
+\clearpage
+\section{Maximality from complete syndrome coverage}\label{sec:binary}
+The lower bound allowed every complex code. For upper bounds on the
+minimum it suffices to exhibit pure examples. A sufficient condition for
+maximality is
+\begin{equation}\label{eq:full}
+ Q+\sum_{i=1}^m T_i Q=\C^N ,
+\end{equation}
+as then the space $\sg$ of Section~\ref{sec:variational} is zero.
+
+\subsection{Binary construction for bit flips}
+For $p\ge6$ choose the last pair $(a,b)$ in
+$(2,2),(2,3),(3,3),(3,4),\ldots$ satisfying $s+t-2\le p$, where
+$s=2^a$ and $t=2^b$. In $\F_2^a\oplus\F_2^b$ take every nonzero point
+of the two axes as a parity-check column and add distinct unused
+nonzero columns to reach length $p$. There is room since $p+2<3s$
+in the equal case and $p+2<4s$ when $t=2s$, giving $p\le st-1$.
+
+The binary kernel has dimension $p-a-b$ and distance at least three.
+Every syndrome is a sum of at most two columns, so each word is within
+distance two of the kernel. Taking the span of the corresponding
+computational basis states gives a pure bit-flip code satisfying
+\eqref{eq:full}. This familiar covering construction \cite{cover}
+gives
+\[
+ m_1(p)\le 2^p/(st)<9\cdot 2^p/(p+2)^2.
+\]
+The second inequality follows from the two bounds on $p+2$ above.
+
+\subsection{A stabilizer criterion for all single-qubit errors}
+Use $r$ independent commuting Hermitian Pauli generators whose binary
+labels are independent. Their joint $+1$ eigenspace $Q$ has dimension
+$2^{p-r}$. Indeed for any choices of signs the projector is a product of
+$(I\pm g_i)/2$, and all nonidentity terms in the expansion are traceless.
+The syndrome of an error records the generators it anticommutes with.
+Its image of $Q$ is the entire joint eigenspace with those sign changes,
+by dimension. Syndromes add under products. Consequently, if the identity
+and single-site errors have distinct syndromes, the code is pure.
+If in addition all syndromes are sums of at most two single-site
+syndromes, \eqref{eq:full} holds.
+
+For example, at $p=2^d-1$, $d\ge3$, use the binary check matrix with
+every nonzero $d$-bit column once, both for $X$ and $Z$ generators.
+Row weights $2^{d-1}$ and intersections $2^{d-2}$ are even, giving
+commutation. A nonzero column $c$ supplies the three syndromes
+$(c,0),(0,c),(c,c)$. The criterion gives
+$m_3(p)\le2^p/(p+1)^2$ at these lengths.
+
+\clearpage
+\section{A quaternary construction for all large lengths}\label{sec:gf}
+Use $\F_4=\{0,1,\omega,\omega^2\}$ with $\omega^2=\omega+1$,
+$\bar x=x^2$ and $\Tr_{4/2}(x)=x+\bar x$. A label $x+\omega z$
+with $x,z$ binary represents $X^x Z^z$ up to scalar phase. The
+commutation pairing is $\Tr_{4/2}(u\bar v^T)$, the usual quaternary
+description \cite{CRSS}.
+
+Let $H$ be a full row rank $r_0\times p$ matrix over $\F_4$ satisfying
+$H\bar H^T=0$. Its rows and their $\omega$ multiples give $2r_0$
+independent commuting binary generators, with Hermitian phases chosen.
+For a Pauli label $e$ the syndrome can be represented by $H\bar e^T$.
+Indeed the two trace pairings with each coordinate and its $\omega$
+multiple distinguish all four field elements. Thus nonzero projectively
+distinct columns distinguish the identity and all single-site errors.
+All syndrome vectors are reached by at most two errors if the columns
+include all projective points on the two axes of a direct sum.
+
+\subsection{Preserving self-orthogonality while filling the length}
+Fix $a\le b$, $a\ge3$, write $s=4^a$, $t=4^b$, and use the space
+$\F_4^a\oplus\F_4^b$. Start with one nonzero representative of every
+projective point of each axis. This gives full row rank $r_0=a+b$
+and length $(s+t-2)/3$.
+For a subspace of dimension at least two, all its projective points
+together contribute zero to $\sum_h h\bar h^T$. Multiplication by
+a nonzero scalar preserves each summand. Thus the projective sum equals
+the sum over all vectors since $3=1$ in the field. In a coordinate
+basis the diagonal sums have an even repetition factor and off-diagonal
+sums vanish by $\sum_{x\in\F_4} x=0$. A linear embedding preserves
+the zero sum.
+
+Identify the second axis with $\F_{4^b}$ and fix an injective
+$\F_4$-linear map $\iota$ from the first axis into it.
+For each $z\ne0$ in that field the graph
+$\{(x,z\iota(x)):x\in\F_4^a\}$ meets each axis and each other graph
+only in zero. Each graph may contribute one of two sets.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Five columns are all projective points in a two-dimensional
+subspace of the graph.
+\item Seven columns are the nonzero binary combinations of three
+$\F_4$-independent vectors in the graph. They are projectively distinct
+since a nonzero binary coordinate fixes the scalar. In the coefficient
+basis, a coordinate is present four times and a pair twice. Thus their
+Hermitian outer products also sum to zero.
+\end{itemize}
+Using a fresh graph each time keeps all columns projectively distinct.
+
+\clearpage
+\section{Parameters and consequences}\label{sec:parameters}
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+For $p\ge66$ choose the last pair $(a,b)$ in
+$(3,3),(3,4),(4,4),(4,5),\ldots$ such that
+\[
+ (s+t-2)/3\le p-24,\qquad s=4^a,\quad t=4^b .
+\]
+The initial pair has base length 42. The next pair replaces the smaller
+power $s$ by $4s$, raising the base length by $s$. The number $R$ of
+columns still needed therefore satisfies
+\[
+ 24\le R=p-(s+t-2)/3\le s+23.
+\]
+Choose $g\in\{0,1,2,3,4\}$ so $7g\equiv R\bmod 5$. Then $R-7g$
+is divisible by five and at least $-4$, hence nonnegative. Write
+$f=(R-7g)/5$. We need $f+g\le(s+23)/5\le t-1$ fresh graphs.
+Using $f$ five-point sets and $g$ seven-point sets from
+Section~\ref{sec:gf} finishes the matrix $H$. The stabilizer criterion
+gives a pure maximal code of dimension $2^{p-2(a+b)}=2^p/(st)$.
+
+If $t=s$ then $3p-70<5s$ by the failed next choice. If $t=4s$ then
+$3p-70<8s$. In either case $(3p-70)^2<25st$, so
+\[
+ m_3(p)\le 2^p/(st)<25\cdot 2^p/(3p-70)^2.
+\]
+Together with the bit-flip construction and Theorem~\ref{th:extension}
+this proves both asserted orders and constants.
+\end{proof}
+
+\subsection{Numerical examples of the bounds}
+The table gives lower and upper bounds on the smallest dimension.
+At the first three lengths the last column uses the binary stabilizer
+construction in Section~\ref{sec:binary}. The lower entries are evaluated
+by integer square roots, retaining the ceilings in Theorem~\ref{th:extension}.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{rrrrr}
+\toprule
+$p$ & Bit flips, lower & Upper & All single-site errors, lower & Upper\\
+\midrule
+15 & $10$ & $2^{9}$ & $1$ & $2^7$\\
+31 & $148\,322$ & $2^{23}$ & $17\,227$ & $2^{21}$\\
+63 & $148\,878\,126\,784\,441$ & $2^{53}$ & $16\,901\,400\,446\,008$ & $2^{51}$\\
+66 & $1\,083\,510\,289\,824\,696$ & $2^{56}$ & $122\,883\,755\,183\,154$ & $2^{54}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, every pure 31-qubit bit-flip code of dimension below
+$148\,322$ sits inside a pure code of at least that dimension.
+The construction at the upper endpoint witnesses one maximal code.
+The table does not certify that every intermediate dimension occurs.
+
+\clearpage
+\section{Checks, scope and related work}\label{sec:checks}
+\paragraph{Beyond one error.}
+For any fixed $r\ge1$, the same lower-bound method applies to all Pauli
+errors of weight at most $r$. Use $D=\sum_{j=0}^{\min(2r,p)}3^j\binom pj$,
+since each string of weight at most $2r$ factors into two allowed errors.
+In Theorem~\ref{th:extension} replace $D_\nu$ by $D$ and $C_n$ by
+$3^{4r}$ using the degree-$2r$ estimate of \cite[Corollary 51]{MO}.
+This gives a lower bound of order $2^p/p^{2r}$ for fixed $r$.
+We give a matching upper order only for one error.
+
+\paragraph{Verification.}
+All four programs in the companion archive use the Python standard
+library with assertions enabled. The analytic proofs do not rely on
+these computations.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \sfile{local_moments.py} compares Pauli multiplication with matrix
+contractions on 192 integer examples and checks exact equality cases.
+\item \sfile{local_identity.py} expands \eqref{eq:identity} coefficient by
+coefficient on four qubits, with 66 variables and 4,020 nonzero quartic
+coefficients. Each surviving trace monomial has at most four physical
+sites, as a site appearing only once has zero trace. Each graph monomial
+also uses at most four sites. Relabeling sites thus covers the local
+coefficient patterns at any length.
+\item \sfile{local_codes.py} builds the checks and verifies 140 quaternary
+and 155 binary instances. It can output a matrix for a selected $p\ge66$.
+\item \sfile{local_audit.py} checks exported columns independently by binary
+commutation, generator rank and enumeration of syndrome sums. It also
+checks the binary stabilizer family and computes the table.
+\end{itemize}
+
+\paragraph{Attribution.}
+The variational comparison in Section~\ref{sec:variational} is motivated
+by \cite{Liu}. We use the probability bound of \cite{Veraar} and standard
+coding machinery. Priority, external
+peer review and a formal proof check remain unverified.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{KL} E. Knill and R. Laflamme.
+\paper{quant-ph/9604034}{A theory of quantum error-correcting codes}.
+Theorem 3.2 (1996 preprint).
+\bibitem{Liu} B. Liu.
+\paper{2612.14414}{Rank-two scalar compressions and the dimension threshold for a
+correctable qubit} (2026 preprint).
+\bibitem{Veraar} M. Veraar.
+\paper{0803.0727}{A note on optimal probability lower bounds for centered random
+variables} (2008 preprint).
+\bibitem{MO} A. Montanaro and T. J. Osborne.
+\paper{0810.2435}{Quantum Boolean functions} (2008 preprint).
+\bibitem{cover} A. A. Davydov, S. Marcugini, F. Pambianco and S. Wu.
+\paper{2609.16078v2}{Further results on binary linear covering codes and saturating sets
+in projective spaces} (2026).
+\bibitem{CRSS} A. R. Calderbank, E. M. Rains, P. W. Shor and N. J. A. Sloane.
+\paper{quant-ph/9608006}{Quantum error correction via codes over GF(4)} (1996 preprint).
+\end{thebibliography}
+\endgroup
+\end{document}

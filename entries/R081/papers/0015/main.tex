@@ -1,0 +1,305 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Distributed quantum certification, closeness testing and tomography}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Distributed quantum inference}
+\fancyhead[R]{\small\color{ink}CC-01 \quad v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dt}{d_{\rm tr}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\newcommand{\HS}{\mathrm F}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\I}{I}
+\newcommand{\Prob}{\mathbb P}
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\emergencystretch=2em
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity \quad / \quad Vol. 1}}\\[1.3em]
+{\LARGE\bfseries\color{ink}Distributed quantum certification,\\[.24em]closeness testing and tomography}\\[.9em]
+{\small Yang-Guang Yang \qquad CC-01 \quad v1.0.0}
+\end{center}
+\begin{abstract}
+Each sender holds one copy and transmits one of $k$ classical letters and a $q$-dimensional quantum register to a common referee. There is no preshared entanglement. Put $Q=\min(q,D)$ and $K=\min(kQ^2,DQ)$ for dimension $D\ge2$ and $kq\ge2$. With at most $R\ge1$ public seed values, the optimal worst-case number of senders for both certification and two-state closeness testing is
+\[
+ \Theta\left(\frac{D^2}{\eps^2\sqrt K}
+        \max\left\{1,\frac{D}{\sqrt{KR}}\right\}\right).
+\]
+For trace-norm tomography it is $\Theta(D^4/(K\eps^2))$, independently of the seed budget. The results are uniform for $0<\eps\le1/16384$ in full trace norm. They remove the square root logarithmic loss in the private-coin certification upper bound of Chen, Doosti, Sweke and Wadhwa. The construction applies a robust collection of small POVMs on one tensor factor and transmits the other intact. Only a constant fraction of the labels need survive. This permits the referee to trim high-probability labels using independent pilot samples.
+\end{abstract}
+
+\section{Model and results}
+We use the simultaneous message model of \cite{DSW,Chen,CDSW}. The input dimension is $D\ge2$. Each sender has one fresh copy. It applies a channel with output a classical label in $[k]$ and a quantum system of dimension $q$. The output state is block diagonal with $k$ blocks of order $q$. Channels can depend on sender index. Local randomization is absorbed into the channel. Senders cannot communicate with each other or receive feedback. They share no entanglement. The only common random resource is a seed, independent of the input, known also to the referee, with support size at most $R$. Its law is arbitrary. The referee can measure all messages jointly. The case $R=1$ includes arbitrary private coins. We assume $kq\ge2$, as a one-dimensional message conveys no information. We allow any finite classical alphabet, even beyond $kq\le D$.
+
+In certification the referee knows $\sigma$ and must distinguish $\rho=\sigma$ from $\norm{\rho-\sigma}_1\ge\eps$. We take worst case over both states. In closeness testing each of two disjoint groups receives copies of one of the unknown states, with the same promise. For tomography the estimate must be within $\eps$ in trace norm for every input. We use the full trace norm and success probability $2/3$ in all three tasks. There is no running-time restriction.
+
+\begin{theorem}\label{th:dist}
+Write $Q=\min(q,D)$ and $K=\min(kQ^2,DQ)$. There is an absolute $\eps_0>0$ such that for $0<\eps\le\eps_0$, the optimal numbers of senders, up to absolute constants, are
+\begin{align}
+ T_{\rm cert}\asymp T_{\rm close}
+ &\asymp \frac{D^2}{\eps^2\sqrt K}\max\left\{1,\frac{D}{\sqrt{KR}}\right\},
+ \label{eq:test}\\
+ T_{\rm tomo}&\asymp\frac{D^4}{K\eps^2}.\label{eq:tomo}
+\end{align}
+The first term of the maximum also applies with arbitrary shared randomness. The lower bound for testing already holds for the known reference $I/D$. All upper bounds use encoders independent of the target and hold for $0<\eps\le1$.
+\end{theorem}
+
+For $kq\le D$, private-coin testing costs $D^3/(kq^2\eps^2)$. An additional public bit decreases the rate by a factor $\sqrt 2$ up to saturation at order $D^2/(kq^2)$ seeds. For $q=1$ and $k\ge D$ this threshold is $D$. With unrestricted classical communication and $q\le D$, the three rates for private testing, public testing and tomography are respectively $D^2/q$, $D^{3/2}/\sqrt q$ and $D^3/q$, each times $\eps^{-2}$.
+
+\paragraph{Relation to earlier work.}
+Liu and Acharya \cite{LA} studied classical outcomes and the role of shared coins. Doosti, Sweke and Wadhwa \cite{DSW} conjectured tightness beyond mixedness-preserving encoders. Chen \cite{Chen} established unrestricted converses. The combined preprint \cite[Theorems 1.3 and 1.4]{CDSW} gives the sharp public-coin rate for $kq\le D$ and a $\sqrt{\log D}$ gap for private coins. Its Section 1.5 asks about removing this gap, finite randomness and tomography, and observes that public-coin testing extends to closeness. We resolve these rate questions in the stated model. The endpoint converses for certification in their range are prior results. Our proof gives a joint finite-seed bound and includes larger alphabets. The setting differs from allowing entangled measurements on a fixed number of copies at each sender.
+
+\section{Measurements on a label space}
+We first give a uniform statement about measuring a factor of dimension $L$. Here $2\le b\le L$ is the number of available classical labels, $1\le R'\le L^2/b$ is an integer and $h=\lfloor b/2\rfloor$. The remaining $b-h$ labels are reserved for discarded mass. Write $\eta=1/40$.
+
+\begin{lemma}[Robust measurements]\label{lem:vc}
+For $m=\lceil C L^2/(bR')\rceil$ with an absolute $C$, there exist POVMs $M_{si}$, $1\le s\le R'$, $1\le i\le m$, with effects $E_{sij}$, $1\le j\le b$, having the following property. For every Hermitian $L$ by $L$ matrix $X$, every subset $A$ of at least $\eta R'$ seeds and every selection of retained indices $J_{si}\subseteq[h]$ omitting at most $\gamma b$ of the first $h$ labels per setting,
+\begin{equation}\label{eq:robust}
+ \sum_{s\in A,i,j\in J_{si}}|\tr(E_{sij}X)|^2
+ \ \ge\ c |A|m \norm X_{\HS}^2/L .
+\end{equation}
+Here $c,\gamma>0$ are absolute constants, $i$ ranges over all $m$ settings, and $\norm{\cdot}_{\HS}$ is the ordinary Frobenius norm.
+\end{lemma}
+
+\begin{proof}
+Put $r=\lfloor L/b\rfloor$. Draw $R'mh$ independent copies of $W=\sum_{\ell=1}^r g_\ell g_\ell^*$, where the $g_\ell$ are independent standard circular complex Gaussian vectors with covariance $I_L$. We will take $E_{sij}=W_{sij}/(C_1 L)$ for $j\le h$.
+
+For nonzero $X$ let $Z=\tr(WX)$. Diagonalizing $X$ expresses $Z$ as a linear combination of independent mean-one exponentials. We have
+\[
+ \E Z=r\tr X,\quad \Var Z=r\norm X_{\HS}^2,\quad
+ \E(Z-\E Z)^4=3r^2\norm X_{\HS}^4+6r\tr X^4.
+\]
+Indeed the second and fourth cumulants of a mean-one exponential are $1$ and $6$. Thus $\E Z^4\le72(\E Z^2)^2$, and Paley--Zygmund for $Z^2$ gives
+\[
+ \Pr\{|Z|\ge\sqrt{r/2}\norm X_{\HS}\}\ge p,\qquad p=1/288 .
+\]
+This bound holds even for matrices with nonzero trace.
+
+Here are details of the uniform step. For a fixed set of seeds $A$ of size $\lceil\eta R'\rceil$, let $M=|A|mh$. The good-row events above are unions of two affine half spaces in real dimension $L^2$. On $2M$ points their number of distinct traces is at most $(2eM/v)^{2v}$ with $v=L^2+1$, by the half-space dimension bound and the Sauer lemma. With probability at least
+\[
+ 1- 4(2eM/v)^{2v}\exp(-c_0 p^2M)
+\]
+every nonzero $X$ has at least $pM/2$ good rows. For the bound, if some event of mass at least $p$ has empirical frequency below $p/2$, an independent ghost sample has frequency at least $3p/4$ for that event with probability at least $1/2$ for large $M$. Conditional on the pooled pairs, swapping the two members of each pair independently and applying Hoeffding to their frequency differences gives the displayed estimate by the trace count. Strict violations with bad rows can be witnessed on a countable dense set of directions. Since $M\ge c_2 C L^2$ and $R'\le L^2/b$, a union bound over at most $2^{R'}$ subsets has failure probability below $1/4$ for sufficiently large absolute $C$. Averaging over subsets extends the fraction bound to all larger $A$.
+
+For each setting the sum of the first $h$ unscaled matrices consists of $hr\le L$ independent terms $gg^*$. For each fixed unit vector its quadratic form has exponential moment at $1/2$ at most $2^L$. A $1/4$-net of the complex unit sphere has size at most $9^{2L}$, and the maximum quadratic form on this net is at least half the operator norm. Thus all $R'm\le(C+1)L^2$ sums have norm at most $C_1L$ with failure probability below $1/4$ for $C_1$ sufficiently large after fixing $C$. Choose one simultaneous realization. Split the positive remainder evenly among the reserved labels. These choices require no randomness at runtime.
+
+Since $h\ge b/3$, taking $\gamma=p/12$ leaves at least $pM/4$ good rows even after omissions. Each contributes at least $r\norm X_{\HS}^2/(2 C_1^2L^2)$, and $hr\ge L/6$. This proves \eqref{eq:robust}.
+\end{proof}
+
+\paragraph{Keeping the quantum register.}
+Choose an internal register size $u$ and label count $b$ as follows. If $k=1$ take $u=\lfloor Q/2\rfloor$ and $b=2$. Encode the label in two orthogonal $u$-dimensional subspaces of the quantum message. If $k\ge2$ take $u=\min(Q,\lfloor D/2\rfloor)$ and $b=\min(k,\lceil D/u\rceil)$. In either case put $L=\lceil D/u\rceil$. Then $2\le b\le L$, $u\asymp Q$, $Lu\asymp D$, and $bu^2\asymp K$, with absolute constants including at $D=2$. Embed the input isometrically in $\mathbb C^L\otimes\mathbb C^u$ and identify it with its zero extension. Take
+\[
+ R'=\min\{R,\lfloor L^2/b\rfloor\},\qquad
+ m=\left\lceil C L^2/(bR')\right\rceil
+ \asymp \max\{1,D^2/(KR)\}.
+\]
+For unbounded coins simply use $\lfloor L^2/b\rfloor$ seeds. If the source is a fixed number of fair bits one can round $R'$ down to a power of two.
+
+Given a uniform seed $s$, allocate senders evenly to the $m$ settings. A sender measures only the first tensor factor, sends the classical label and transmits the second factor intact. Block $j$ of the output on input $X$ is
+\[
+ \mathcal A_{sij}(X)=\tr_L[(E_{sij}\otimes I_u)X].
+\]
+The expression equals the partial trace with $E_{sij}^{1/2}$ applied on both sides. It is completely positive. Expand $X=\sum_a X_a\otimes B_a$ in a Frobenius-orthonormal Hermitian basis of the second factor. For Hermitian $X$, each $X_a$ is Hermitian and $\sum_a\norm{X_a}_{\HS}^2=\norm X_{\HS}^2$. Applying \eqref{eq:robust} to each $X_a$ and summing shows that for every fixed $X$, apart from fewer than $\eta R'$ seeds,
+\begin{equation}\label{eq:kept}
+ \sum_{i=1}^m\sum_{j\in J_{si}}\norm{\mathcal A_{sij}(X)}_{\HS}^2
+ \ge c m \norm X_{\HS}^2/(2L)
+\end{equation}
+for \emph{every} permitted pattern of omissions. Otherwise choose a violating pattern for each bad seed and use the entire set of bad seeds in \eqref{eq:robust}. The argument needs no union bound over the internal register or over possible omissions.
+
+\section{Testing and tomography upper bounds}
+\subsection{Two unknown states}
+It suffices to treat the two-state problem. For a known target, the referee can generate all its messages locally. Use the same seed and settings for both groups. Fix a seed good in \eqref{eq:kept} for $X=\rho-\sigma$. In the alternative, $\norm X_{\HS}^2\ge\eps^2/D$. All trimming is done by the referee, so it does not require feedback.
+
+For each setting and each state, use $b$ separate pilot copies to read labels. Delete an active label if either empirical frequency exceeds $B/b$, for $B\ge 2/\gamma$. There are at most $2b/B$ deletions. On fresh messages retain the surviving blocks. Convert all other labels to a uniform label in the reserved set with a fixed internal state. Write $\omega_i,\nu_i$ for the resulting states conditional on the pilots and $p_i,z_i$ for their respective label probabilities. By \eqref{eq:kept}, regardless of the pilots, in the alternative
+\[
+ S=\sum_i S_i,\qquad S_i=\norm{\omega_i-\nu_i}_{\HS}^2,\qquad
+ S\ge S_*:=c' m\eps^2/(LD)
+\]
+for a sufficiently small constant $c'>0$. In the null $S=0$, since the same trimming map is applied to both states.
+
+With probability at least $0.97$ over the pilots,
+\begin{equation}\label{eq:pilot}
+ \sum_i(\norm{p_i}_2^2+\norm{z_i}_2^2)\le C_2 m/b .
+\end{equation}
+Indeed a label of true probability $p>2B/b$ is retained with probability at most $\exp(-bp/8)$ by the binomial lower tail. Its expected squared mass after retention is at most $C p/b$. For smaller labels use $p^2\le 2Bp/b$. The reserved labels add at most $2/b$ per distribution. Sum these bounds and use Markov's inequality. In particular we do not need all large labels to be detected simultaneously.
+
+\paragraph{A joint observable for each setting.}
+The following calculation details the block version of the quadratic test used in \cite{CDSW}. Let $W$ swap the two internal registers when the two classical labels agree, and be zero otherwise. Then
+\[
+ \tr[W(\alpha\otimes\beta)]=\tr(\alpha\beta),\qquad
+ \tr[W^2(\alpha\otimes\beta)]=\langle p_\alpha,p_\beta\rangle.
+\]
+At this setting take $t\ge2$ independent pairs $A_l B_l$ in state $\omega\otimes\nu$ and measure the single Hermitian observable
+\[
+ U=\binom t2^{-1}\sum_{l<j}H_{lj},\qquad
+ H_{lj}=W_{A_lA_j}+W_{B_lB_j}-W_{A_lB_j}-W_{B_lA_j}.
+\]
+Individual summands need not commute. Its expectation is $S_i$. In the second moment, disjoint pairs have zero covariance. For two pairs sharing one index, contracting over the two unshared copies gives the square of
+$\Delta\otimes I-I\otimes\Delta$ on the common pair, where $\Delta=\omega-\nu$. Its expectation is at most $2(\norm{p_i}_\infty+\norm{z_i}_\infty) S_i$ by $(X-Y)^2\preceq 2X^2+2Y^2$ and block positivity. For equal pairs the expectation of $H_{lj}^2$ is at most $8(\norm{p_i}_2^2+\norm{z_i}_2^2)$ by the operator sum-of-squares bound and the formula for $W^2$. There are $O(t^3)$ overlapping ordered pairs of summands and $O(t^2)$ identical ones. Conditional on the pilots the settings are independent, so \eqref{eq:pilot} gives
+\[
+ \Var\left(\sum_i U_i\right)
+ \le C_3\left(\frac{m}{bt^2}+\frac{\sqrt{m/b}}{t}S\right).
+\]
+Here we used that the largest label probability is bounded by the square root of the entire sum in \eqref{eq:pilot}.
+
+Use threshold $S_*/2$ and $t=\lceil C_4\sqrt{m/b}/S_*\rceil+2$. In the alternative divide the variance by $S^2/4$, and in the null by $S_*^2/4$. Both conditional error probabilities are below $0.1$ by Chebyshev for large $C_4$. Including seed and pilot failure still gives success above $2/3$. Since $m=O(L^2/b)$ and $\eps\le1$, $t\gtrsim D/\eps^2\ge b$. The total number of senders is
+\[
+ 2m(t+b)=O\left(\frac{LD}{\eps^2}\sqrt{\frac{m}{b}}\right)
+ = O\left(\frac{D^2\sqrt m}{\eps^2\sqrt K}\right).
+\]
+This proves the upper bound in \eqref{eq:test}.
+
+\subsection{Tomography with a fixed schedule}
+Set $R'=1$, retain the entire output and write $\mathcal A_i$ for the channel. For each setting measure the labels of $t$ messages. Given counts $N_j$, estimate the normalized conditional state in each nonempty block by Keyl's collective tomography procedure. Its mean squared Frobenius error is at most $(4u-3)/N_j$ by \cite[Theorem 1.2]{OW}. Multiply the estimate by $N_j/t$ and use a zero block if $N_j=0$. The resulting block diagonal estimate $Y_i$ satisfies
+\[
+ \E\norm{Y_i-\mathcal A_i(\rho)}_{\HS}^2
+ \le 2\E\sum_{j:N_j>0}\frac{N_j^2}{t^2}\frac{4u-3}{N_j}
+       +2\sum_j\Var(N_j/t) \le 8u/t .
+\]
+The second term uses squared purity at most one for each conditional density matrix. Minimize $\sum_i\norm{Y_i-\mathcal A_i(\tau)}_{\HS}^2$ over input density matrices $\tau$. By the triangle inequality the squared output discrepancy between a minimizer and the truth is at most four times the sum of the squared errors above. Equation \eqref{eq:kept}, now uniform over all differences with the unique seed, gives
+\[
+ \E\norm{\widehat\rho-\rho}_1^2
+ \le D\E\norm{\widehat\rho-\rho}_{\HS}^2\le C_5 D L u/t .
+\]
+Taking $t$ a sufficiently large multiple of $D^2/\eps^2$ and using Markov yields the claim, since $m\asymp D^2/K$.
+
+\section{Information in a communication channel}
+For the converses use the real traceless Hermitian space of dimension $d=D^2-1$ with inner product $\tr(XY)/D$. Denote the matrix represented by a vector $x$ in an orthonormal basis by $H(x)$. For a channel $\Lambda$ let
+\[
+ \omega=\Lambda(I/D),\quad B_X=\Lambda(X/D),\quad
+ F[X]=\tr(\omega^{-1/2}B_X\omega^{-1/2}B_X).
+\]
+We identify quadratic forms with their symmetric matrices. Restrict inverses to the support of $\omega$, which contains all outputs. At any $\rho\ge\zeta I/D$, define the symmetric logarithmic derivative (SLD) form
+\[
+ J_\rho[X]=\sup_{A=A^*}\{2\tr(AB_X)-\tr(\Lambda(\rho)A^2)\}.
+\]
+\begin{lemma}\label{lem:info}
+For each encoder we may, for a lower bound, give the referee a refinement for which
+\[
+ 0\preceq F\preceq I,\quad \tr F\le K,\qquad
+ 0\preceq J_\rho\preceq I/\zeta,\quad \tr J_\rho\le K/\zeta .
+\]
+The refinement is independent of $\rho$.
+\end{lemma}
+\begin{proof}
+The map $X\mapsto A_X=\omega^{-1/2}B_X\omega^{-1/2}$ is unital completely positive on the output support. In an eigenbasis of $\omega$, the arithmetic-geometric mean inequality gives
+\[
+ F[X]=\tr(\omega^{1/2}A_X\omega^{1/2}A_X)
+ \le\tr(\omega A_X^2)\le\tr(\omega A_{X^2})=\tr X^2/D .
+\]
+The second inequality is the Schwarz inequality for a unital completely positive map, also obtained by applying it entrywise to the positive two-by-two block matrix with rows $(I,X)$ and $(X,X^2)$. Moreover $J_\rho\preceq J_{I/D}/\zeta\preceq F/\zeta$. Indeed maximizing in the eigenbasis of $\omega$ gives weights $2/(\omega_i+\omega_j)$ on $|(B_X)_{ij}|^2$, bounded by $1/\sqrt{\omega_i\omega_j}$. The block dimension bounds the rank of $F$ by $kq^2$.
+
+When $kq^2>DQ$, reveal the individual Kraus label in each block, obtaining an instrument with branches $X\mapsto V_j X V_j^*$ of rank at most $Q$. For a single branch let $e_a>0$ be the positive eigenvalues of $V_j^*V_j$. Its contribution to $F[X]$ is
+$D^{-1}\sum_{a,b}\sqrt{e_a e_b}|X_{ab}|^2$ in the corresponding right singular basis. Summing over an orthonormal basis of all Hermitian matrices gives $(\sum_a\sqrt{e_a})^2$, since $\sum_l|(H_l)_{ab}|^2=D$. Summing only over traceless matrices decreases this bound. Now sum over branches and use $(\sum_a\sqrt{e_a})^2\le Q\sum_a e_a$ and $\sum_j V_j^* V_j=I$. The total is at most $DQ$. Forgetting the refinement recovers the original messages.
+\end{proof}
+
+\section{Testing lower bound with a limited seed}
+Use the known reference $I/D$ and write $T$ for the sender count. Conditional on seed $s$ of probability $\pi_s$, let $F_s$ be the average of the $T$ forms in Lemma~\ref{lem:info}. Write $\bar F=\sum_s\pi_s F_s$. Let $P$ project onto the bottom $h_0=\lfloor d/2\rfloor$ eigenvectors of $\bar F$. Then
+\[
+ \norm{P\bar F P}_{\op}\le 2K/d,\qquad
+ \norm{P\bar F P}_{\HS}^2\le 2K^2/d .
+\]
+Since positive semidefinite matrices have nonnegative trace inner product,
+\[
+ \sum_s\pi_s^2\norm{P F_s P}_{\HS}^2\le\norm{P\bar F P}_{\HS}^2.
+\]
+By Cauchy--Schwarz and $\norm{F_s}_{\HS}\le\sqrt K$,
+\begin{equation}\label{eq:seed}
+ \E_s\norm{P F_s P}_{\HS}\le \min(\sqrt K,\sqrt{2R/d}\,K).
+\end{equation}
+For arbitrary randomness take the expectation defining $\bar F$ as an integral and keep just the $\sqrt K$ bound.
+
+\paragraph{Physical perturbations.}
+Let $g$ be a standard Gaussian in $\mathbb R^d$ and $H=H(Pg)/\sqrt{h_0}$. We give elementary constants to specify a common error range. With probability $1-o(1)$ as $D$ grows,
+\[
+  \norm H_{\op}\le B_0=32,\qquad \tr(H^2)/D\ge1/2.
+\]
+Indeed each fixed unit-vector quadratic form has variance at most $D/h_0\le4/D$ by Parseval. A $1/4$-net of size $9^{2D}$ and the Gaussian tail at $16$ suffice. The second statistic is a chi-square divided by its degrees of freedom. Both facts also hold with $P=I$, $h_0=d$. On the displayed event $\mathcal G$, $\norm H_1/D\ge1/(2B_0)$. Set $a=4B_0\eps$ and take $0<\eps\le\eps_0=1/(16 B_0^2)$. Then $(I+aH)/D$ is a physical alternative on $\mathcal G$. Condition the Gaussian on this event only for the testing argument.
+
+\paragraph{Second moment after communication.}
+Write $\Omega$ for the output under the null conditional on the seed and $\Psi$ for the mixture under the conditioned prior. By Schatten H\"older,
+\[
+ \norm{\Psi-\Omega}_1^2\le
+ \tr(\Omega^{-1/2}\Psi\Omega^{-1/2}\Psi)-1.
+\]
+Expand the trace using two independent prior draws. Outputs for a given draw form a product over senders. Each factor in the expansion is nonnegative on $\mathcal G\times\mathcal G$ because it is the trace of a product of positive matrices. Its value is $1+(a^2/h_0)g^\top P F_{si} P g'$ where $F_{si}$ is the individual form, as all linear terms vanish by trace preservation. Bounding $1+x\le e^x$ and dropping the conditioning indicators yields
+\[
+ \tr(\Omega^{-1/2}\Psi\Omega^{-1/2}\Psi)
+ \le \Pr(\mathcal G)^{-2}\E\exp(g^\top M_s g')
+ =\Pr(\mathcal G)^{-2}\det(I-M_s^2)^{-1/2},
+ \quad M_s=\frac{Ta^2}{h_0}P F_sP
+\]
+whenever $\norm{M_s}_{\op}<1$. The equality follows by conditioning on one Gaussian and diagonalizing. For $\norm{M_s}_{\HS}\le 1/20$ the determinant factor is at most $\exp(\norm{M_s}_{\HS}^2)$. By \eqref{eq:seed} and Markov, this condition holds outside a seed set of probability at most $1/20$ if $T$ is below a sufficiently small absolute multiple of \eqref{eq:test}. The mean half trace distance is then below $1/3$ for all sufficiently large $D$, even using the trivial bound one on exceptional seeds. This contradicts uniform success. The same lower bound holds for closeness since the known group can be simulated at the referee.
+
+\section{Tomography lower bound with coherent decoding}
+Use $H=H(g)/\sqrt d$, without projection, and the same $B_0,a,\eps_0$. Let $\chi$ be one up to operator norm $B_0$, zero from $2B_0$ on, and linearly interpolated in between. On its support $\rho_g=(I+aH)/D\ge I/(2D)$. We have $\E\chi=1-o(1)$ and $\norm{\nabla\chi}_2\le B_0^{-1}\sqrt{D/d}$ almost everywhere by the Frobenius bound. The support is compact.
+
+For each outcome $z$ including the seed and estimator randomness put
+\[
+ R_z(g)=D^{-1}\norm{H-(D\widehat\rho_z-I)/a}_1 .
+\]
+This is $1/\sqrt d$-Lipschitz in $g$. Symmetry and convexity give $\E R_z\ge\E\norm H_1/D\ge(1-o(1))/(2B_0)$ for every fixed $z$. By Gaussian Poincar\'e, $\Var R_z\le1/d$. Let $f_z$ equal one for $R_z\le 1/(4B_0)$, zero from $3/(8B_0)$ on and interpolate linearly. It dominates the success indicator on the cutoff support. We have $\sup_z\E_g f_z=o(1)$ for a fixed guess, and $f_z$ is $8B_0/\sqrt d$-Lipschitz.
+
+With the outcome measure at $I/D$ as reference $\nu$, write $L_z(g)$ for the likelihood. At each fixed seed the referee's measurement is applied to a product of affine output states. The likelihood thus has a polynomial extension in $g$. General outcome spaces are handled by taking measurement densities with respect to the reference law on the output support. All assertions below involving $\log L_z$ concern only the cutoff support, where the product state dominates $2^{-T}$ times the null output.
+
+For a scalar direction, the classical Fisher information of the final outcome is at most the SLD form of the product state. Indeed, if $\dot\omega=(\omega A+A\omega)/2$ on the support, for any measurement effect $M$ the squared derivative is at most $\tr(\omega M)\tr(M A\omega A)$ by Cauchy--Schwarz. Integrating gives $\tr(\omega A^2)$, the value of the variational supremum. On products the SLD is the sum of the single-factor SLDs acting on their own registers, by the product rule. Cross terms vanish since each has zero mean. Summing over all coordinate directions in $g$, including the scale $a/\sqrt d$, and using Lemma~\ref{lem:info} therefore gives
+\begin{equation}\label{eq:fish}
+ \int L_z\norm{\nabla_g\log L_z}_2^2\,d\nu(z)\le 2Ta^2 K/d .
+\end{equation}
+
+For a bounded Lipschitz function $f$ and a compactly supported Lipschitz function $h$ of a standard Gaussian,
+\[
+ |\Cov(f,h)|\le {\rm Lip}(f)\,\E\norm{\nabla h}_2 .
+\]
+To verify this, differentiate $\E[f(tg+\sqrt{1-t^2}g')h(g)]$ with independent $g'$. Gaussian integration by parts in both variables cancels the second derivatives and leaves the expected inner product of the two gradients at their respective arguments. Integrate from zero to one. Mollification gives the Lipschitz version. Using the same identity with equal functions, Cauchy--Schwarz and truncation also gives the Poincar\'e inequality used above.
+
+Apply the covariance bound to $f_z,\chi L_z$ and integrate in $z$. On the cutoff support $\int L_z\,d\nu(z)=1$. The uniform success guarantee, the fixed-guess estimate and then the product rule with \eqref{eq:fish} give
+\[
+ (2/3-o(1))\E\chi
+ \le\int\Cov_g(f_z,\chi L_z)\,d\nu(z)
+ \le \frac{8B_0}{\sqrt d}\left(
+ \frac1{B_0}\sqrt{\frac{D}{d}}+a\sqrt{2TK/d}\right).
+\]
+Consequently $T=\Omega(d^2/(K\eps^2))$. The argument requires no restriction on the referee's collective measurement. It extends the Gaussian covariance argument of the analysis in \cite{R54} to quantum messages.
+
+\paragraph{Finite dimensions and scope.}
+For the bounded remaining range of $D$, take a diagonal traceless matrix with $\lfloor D/2\rfloor$ entries $+1$, the same number $-1$, and the remaining entry zero if necessary. Perturb $I/D$ by this matrix times $4\eps/D$. The two states are more than $2\eps$ apart and have classical relative entropy $O(\eps^2)$ per copy. Any protocol can be simulated from their classical basis samples. Pinsker's inequality gives $\Omega(\eps^{-2})$ for all three tasks, absorbing the finite range by an absolute constant. This completes Theorem~\ref{th:dist}.
+
+The proof is about information and does not give an efficient deterministic search for the POVMs of Lemma~\ref{lem:vc} or an efficient decoder. There is no claim about large-error asymptotics, leading constants, shared entanglement or interactive protocols. AI tools assisted the mathematical writing and verification.
+
+\begin{thebibliography}{9}
+\bibitem{LA} Y.~Liu and J.~Acharya. \emph{The role of randomness in quantum state certification with unentangled measurements}. COLT 2024. \hx{2401.09650}.
+\bibitem{DSW} M.~Doosti, R.~Sweke and C.~Wadhwa. \emph{Distributed quantum property testing with communication constraints}. \hx{2604.05962}.
+\bibitem{Chen} K.~Chen. \emph{Distributed property testing with (quantum) carrier pigeons: Tight bounds on state certification}. \hx{2606.31753}.
+\bibitem{CDSW} K.~Chen, M.~Doosti, R.~Sweke and C.~Wadhwa. \emph{Distributed quantum property testing with quantum carrier pigeons}. \hx{2609.08864}. See particularly Theorems 1.3, 1.4, 3.8 and Section 1.5.
+\bibitem{OW} R.~O'Donnell and J.~Wright. \emph{Efficient quantum tomography}. \hx{1508.01907}.
+\bibitem{R54} Y.-G. Yang. \emph{Sharp copy complexity for Pauli tomography and a budget of disjoint pairs}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R065/papers/0003/main.pdf}{CC-01, R065, v1.0.0}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,fancyhdr,xcolor,microtype}
+\usepackage[margin=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{RGB}{18,45,68}
+\definecolor{teal}{RGB}{0,99,96}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={Yang-Guang Yang}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Computation and Complexity\quad / \quad First edition}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\fancyfoot[R]{\small\thepage}
+\raggedbottom\setlength\parindent{0em}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\quad}
+\newcommand{\arxiv}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\heading}[1]{{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}{\small Yang-Guang Yang\quad $\cdot$\quad First edition\quad $\cdot$\quad CC BY 4.0\par}\medskip}
+\newcommand{\record}{\href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R049}{R049}}
+\hypersetup{pdftitle={A length-17 counterexample for six messages on the binary erasure channel}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+{\noindent\small\textbf{Related entries}\quad\record\par\medskip}
+\heading{A length-17 counterexample for six messages on the binary erasure channel}
+\lead{Proposition}The six-message prescription (141) of \href{https://moser-isi.ethz.ch/docs/papers/lin-smos-chen-2018-4.pdf\#page=18}{Lin, Moser and Chen (2018), Conjecture 55, pp.\ 5207--5208} is suboptimal at length 17 and erasure probability $3/4$.
+
+\lead{Channel and codebooks}Choose a row uniformly, erase each coordinate independently, reveal the retained coordinates and use optimal decoding. Read each decimal column as a six-bit string with the first row most significant, retaining leading zeros. Take the common prefix
+\[
+ 7,11,13,14,19,21,22,25,26,28,\ 7,11,13,19,21,25 .
+\]
+Append 30 for A, the prescribed table, or 14 for B. The six rows are
+\begin{center}\begin{tabular}{rll}\toprule
+Message & Table A & Table B\\\midrule
+1 & \texttt{00000000000000000} & \texttt{00000000000000000}\\
+2 & \texttt{00001111110001111} & \texttt{00001111110001110}\\
+3 & \texttt{01110001110110011} & \texttt{01110001110110011}\\
+4 & \texttt{10110110011010101} & \texttt{10110110011010101}\\
+5 & \texttt{11011010101101001} & \texttt{11011010101101001}\\
+6 & \texttt{11101101001111110} & \texttt{11101101001111110}\\
+\bottomrule\end{tabular}\end{center}
+For a retained set $S$, a decoder can be correct for exactly one row per distinct projection. Writing $V(S)$ for the number of such projections, the error probability is
+\[
+  \frac{\sum_{S\subseteq[17]}(6-V(S))\,3^{17-|S|}}{6\cdot4^{17}} .
+\]
+This uses 131,072 masks per table and gives
+\[
+ P_A=\frac{11060999631}{103079215104},\qquad
+ P_B=\frac{11052122598}{103079215104},\qquad
+ P_A-P_B=\frac{2959011}{34359738368}>0 .
+\]
+B is a valid competing table. Its strict improvement suffices for the counterexample. Global optimality of B is unnecessary.
+
+\lead{Second calculation}For a message subset $I$, let $y_I$ be the number of columns constant on $I$. The probability these rows agree after erasures is $\varepsilon^{n-y_I}$. A projected class of size $u$ contributes $u-1=\sum_{i=2}^u(-1)^i\binom ui$. Thus $M P=\sum_{|I|\ge2}(-1)^{|I|}\varepsilon^{n-y_I}$. Enumerating the nonempty subsets (with singleton loss zero) gives the same two numerators independently of retained-mask counting.
+
+\section*{A separate comparison for the two proposed families}
+For $n=10\tau+7$ use $\tau$ copies of the first ten columns and the same final seven columns. With $x=1/\varepsilon>1$, grouping the above terms by $y_I$ gives
+\[
+ 6(P_A-P_B)/\varepsilon^n=(x-1)h_\tau(x),\qquad
+ h_\tau(x)=1-2x^\tau+(3-2x)x^{4\tau+2}.
+\]
+At $\tau=0$ the polynomial is $-(x-1)^2(2x+1)$. At $\tau\ge1$ it is positive at zero, has value zero and derivative $2\tau$ at one, and is negative at $3/2$. There is a root in $(0,1)$ and one in $(1,3/2)$. The three sign changes bound the number of positive roots by three, including multiplicities. Thus there is exactly one interior switch between A and B in erasure probability. This argument compares these two families only.
+
+\section*{Additional claims for arbitrary lengths}
+The original manuscript proposes a selection rule for five and six messages at every $n\ge3$. Its all-length optimality, layerwise comparison and uniqueness at multiples of ten are separately reviewable claims. In particular Conjecture 54 concerns multiples of ten. The finite counterexample above implies no result about it.
+
+The reduction removes constant columns since replacing one by a nonconstant column cannot decrease any projection count. For a table of nonconstant columns, the constant and linear coefficients of $MP/\varepsilon^n$ in $t=x-1$ equal $M-1$ and $n(M-2)$. For integer $y\ge0$ put $\phi_k(y)=\binom{\max(y-k,0)}2$. The finite identity
+\[
+ x^y=1+yt+t^2\phi_0(y)+t^3\sum_{k\ge1}x^{k-1}\phi_k(y)
+\]
+follows by taking forward differences. Compare the alternating sums of $\phi_k(y_I)$ with the appropriate candidate. Nonnegative differences suffice coefficient by coefficient, since $(1+t)^{k-1}$ has nonnegative coefficients. Sufficiency does not establish those inequalities for every table.
+
+\begin{center}\begin{tabular}{ll}\toprule
+Step & Proof obligation\\\midrule
+1 & Integer kernels, two-column deficits and the two branches\\
+2 & Lower tails, integer endpoints and interpolation\\
+3 & High-end bounds, equality and triple contributions\\
+4 & Six-row parity conditions and the triangle recurrence\\
+5 & Exceptional length 16 and multisets at lengths 3 through 7\\\bottomrule
+\end{tabular}\end{center}
+In the length-16 exceptional case the argument starts at budget 112. With all triangle parameters at most five, the proposed successive caps are $112,93,82,75,71,69,58,53,43,33$. With one parameter at least six, two competing large triangles sharing an edge would cost at least 116. The remaining caps $112,88,78$ fall below the required 84. Review must justify the recurrences, the split into cases and the transition to unrestricted tables. The supplied integer programs test finite parts of this argument.
+
+\lead{Sources}The 2014 \href{https://moser-isi.ethz.ch/docs/papers/chen-lin-smos-2014-4.pdf\#page=29}{April manuscript, Theorem 52, p.~29} gives the five- and six-message claim. Compare the step following \href{https://moser-isi.ethz.ch/docs/papers/chen-lin-smos-2014-4.pdf\#page=41}{equation (217), p.~41}. The \href{https://moser-isi.ethz.ch/docs/papers/chen-lin-smos-2014-6.pdf\#page=29}{1 November 2014 Final Report, PDF p.\ 29, Theorem 55} discusses five and six messages at multiples of ten. Its \href{https://moser-isi.ethz.ch/docs/papers/chen-lin-smos-2014-6.pdf\#page=26}{Theorem 52 on p.\ 26} treats three and four. Inspect the reasoning \href{https://moser-isi.ethz.ch/docs/papers/chen-lin-smos-2014-6.pdf\#page=43}{following (223) on p.\ 43}. At a fixed product, negating a sum reverses its minimization. Replacing two 2's by 1 and 4 decreases a negative sum by one. This calls for a separate lower argument. The \href{https://moser-isi.ethz.ch/docs/papers/correction.pdf}{2019 correction} concerns the binary symmetric channel.
+
+\lead{Reproduction}Run \texttt{python tools/finite.py} and \texttt{python tools/replay.py} in this entry. The following commands run from \texttt{code/} with the supplied fixtures.
+\begin{verbatim}
+python binary_codes.py 6 17 3/4 --expand --layers
+python verify_binary_five.py
+node verify_binary_six.cjs
+\end{verbatim}
+The JSON fixture records candidate designs. The independent verifier uses that input separately from the generator. Exact agreement of these files is a reproducibility test.
+\end{document}

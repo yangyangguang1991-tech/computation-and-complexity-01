@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R070. Seven and eight inputs and the price of symmetry},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R070}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Finite fields and tensors\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R070}{R070}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Seven and eight inputs and the price of symmetry\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+The bounds are \(39\le M_7\le 41\) and \(M_8\le 69\). The latter is an upper bound only. Requiring the specified transposition raises the seven-input minimum to \(42\). Under the prescribed action no \(39\)-term decomposition has the required order-three symmetry.\par
+\end{abstract}
+\noindent\textbf{Keywords.} finite fields and tensors, size of the trace test.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Exact constraints on the three-cycle and affine third-order symmetry}
+Let \(T_{d}\) be the binary trace of the product of \(d\) quadratic fields. \(R_{3}(d)\) requires the support set to be invariant as a set under the specified (123). \(R_{3,3}(d)\) only requires the execution of (123)(456) simultaneously; independence of the two cycles is not required.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Exponent & Shortest number of terms in the cycle & Minimum branching number & The first three terms are fully symmetric\\
+\(3\) & \(3\) & \(3\) & \(1\)\\
+\(4\) & \(6\) & \(6\) & \(6\)\\
+\(5\) & \(10\) & \(27\) & \(27\)\\
+\(6\) & \(18\) & \(410760\) & \(391536\)\\
+\(7\) & \(28\) & \(3645\) & \(3645\)\\
+\(8\) & \(46\) & \(21870\) & \(21870\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+For the two three-cycles executed simultaneously, \(R_{3,3}(6),\allowbreak R_{3,3}(7),\allowbreak R_{3,3}(8)\) correspond to 16, 26, 41 respectively. In particular, the upper bound on the seven-input 41 term can be achieved by a dual three-cycle subset that is not witnessed by the seven-input rank bound. The new 41 term subset contains no pair of words with a distance of two; the seven-input rank bound witnesses two such pairs, so they are not equivalent under the given word symmetric group.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Why can the single triple cycle be transformed into three short decompositions}
+All labels are operated modulo three. A track with three distinct prefix letters is replaced by three constant prefix values 000, 111, 222, and the binary tensor remains unchanged. Every shortest support can be normalized by these replacements. No cancellation can occur in a replacement of a shortest support, since cancellation would strictly reduce its length. Then, the first three inputs are set to \(\omega ^{a+1},\allowbreak \omega ^{a+2},\allowbreak \omega ^{a}\allowbreak x,\allowbreak\) and a takes 0, 1, 2 in sequence. The target for each row is \(T_{d-2}\). The constant prefix iii contributes zero labels only in the \(a=i\) row. There are six prefix tracks that have exactly two identical letters, corresponding respectively to six distinct values in \(\{1,\allowbreak 2\}^{3}.\)\par
+Three substitutions form an injection on a cyclic-invariant tensor. The three binary basis inputs have only four cyclic orbits, and the images with three constant prefixes are independent. Any non-constant column can be used to complete the four-dimensional structure. Therefore, if the same suffix has two non-constant orbits, it can be replaced by at most three constant terms—but this is not possible in the optimal case. The sum of the numbers of rows equals exactly the size of the original support set. If \(r\) is the ordinary rank of \(T_{d-2},\allowbreak\) then \(R_{3}(d)\ge 3r.\)\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}What is the shortest behavior cannot be directly concatenated?}
+7th and 8th orders: \(r\) respectively equals 9 and 15. Using the substitution from the preceding argument, if the number of elements in the subset exactly equals 3r, then all three rows must reach their minimum values simultaneously. The nonzero labels in each row are carried by the same set of suffixes; the prefix determines which label is used for that row in that suffix. Groups are formed based on the set of suffixes for nonzero first labels. No three shortest rows can be combined column by column to form a "very value column". If one additional row is added, the two shortest rows must remain the shortest. After fixing these two rows, the remaining row only requires binary residual decomposition into four or six terms to obtain the exact counts in the table. In all successful cases, the two shortest rows are identical, and the nonzero labels of the longer row are reversed term by term. At the common suffix, 000, 111, and 222 do not appear simultaneously, so the initial replacement does not miss any other shortest subsets.\par
+Row matching of the single triple cycle and exact calculations for all orders\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}A 41-term threshold for a double three-cycle}
+At order six there are 24 binary basis-input orbits, 9 fixed words and 240 three-word orbits. By splitting according to the fixed-word subset and the two-plus-two, three-plus-two and three-plus-three XOR partitions of the three-word orbits, we obtain a complete small-instance list for every phase at order six. At order seven there are 7317 supports with 26 terms. Of the 27-term cases at order seven, 49221 require no merger in the final position. Including the remaining cases obtained by splitting terms of shortest supports gives 78921 in total.\par
+If there are terms 39 or 40 in the eighth order, the size of the shortest two contractions at the end and the number of coincidences can only be (26,26,13), (26,26,12), or (26,27,13). No comparison holds, while (26,27,12) has a solution. Thus, the exact value of 41 is obtained. The program directly checks the nonzero input of the 6561 group for this witness.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}The stabilizers of thirty-nine candidate elements}
+Combining the preceding argument classification, if the 39 decomposition exists, its stabilizer order divides \(2^{8}\cdot 3.\) Any third-order element that stabilizes it, through conjugation, can only rotate two disjoint triples simultaneously, and shift the remaining two coordinates by \(+1\) and \(-1\) respectively. At these two positions, divide the labels of the representative words in each orbit by the shift amount, and the difference frequencies of the two columns must exactly be a permutation of (4,4,5).\par
+First, if there is a fixed position where both the displacement is zero and nonzero, the frequency is a multiple of three, and there must be one contraction equal to the 24 term. Using the lower-order classification seventh-order five-orbit classification, ten orbital divisions need to be examined.\par
+After taking the quotient of the linear span space with eight existing columns, at most five of the other 721 columns' XOR values cannot hit the target.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}Only two cases of opposite translation exist}
+When every fixed position has a nonzero shift, a normalized difference of frequency \(n\) for any two fixed positions gives a \((13+n)-\)term double contraction. At \(n=2\) or 3 the contraction is represented in the lists of 15- or 16-term tensors. Enumerate pairings in the translation or affine orbits. The two choices for each unused singleton give a binary linear system. There is no solution for a pure translation, one three-cycle or two three-cycles.\par
+It remains to consider frequency triples that are permutations of (4,4,5). For pure translations, enumerate 407,953 six-column layouts and exclude them using two sets of Fourier equations over the four-element field. For a single three-cycle with nonzero shifts at five fixed positions, decompose the remaining three-coordinate tensor into its rotation-invariant and nontrivial character components. The 36,964 five-column layouts give 14,063,914 character assignments. Omitting the preliminary filter also excludes all 84,831,672 free-column assignments. Only two three-cycles combined with opposite translations in two columns remain. The argument below treats that case.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Exclude the decomposition of the seven input multiplication 39 term into all third-order symmetries}
+This section and the four subsequent sections eliminate the last remaining third-order symmetry. Let \(T_{8}\) be the binary trace of the product of eight four-dimensional domain inputs. If there exists a set of branches representing \(T_{8}\) using 39 binary pure tensors, then in the word symmetric group composed of coordinate permutations, zero, shifts, and negation, the order of its stabilizer must be a power of 2 and divides 128. Since the trace pairing is non-degenerate, the ordinary rank of \(T_{8}\) is the seven input multiplication rank \(M_{7}\).\par
+This conclusion still allows for trivial stabilizers, or only second-power symmetry. The reliable range for ordinary rank remains\par
+\par\smallskip{\centering\noindent \(39\le M_{7}\le 41.\)\par}\smallskip
+Each letter specifies a nonzero binary linear functional. A eight-character word represents the product of eight specified functions.\par
+By adding several such products modulo 2, if the target tensor is obtained for all basis inputs, these terms yield a decomposition. Identical terms cancel each other out, so the shortest decomposition only needs to record which terms appear, \(i.e.,\allowbreak\) its support set.\par
+The last branch of the third-order symmetry and the single transposition classification\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Why only 13 tracks need to be checked for the remaining issues}
+The stabilizer analysis excludes elements of orders five and seven. The affine classification excludes pure translations, pure three-cycles, two pure three-cycles and all but one affine order-three type. In the remaining type, the shifts on coordinates A and \(C\) have opposite signs. The other six coordinates form two rotated triples. With \(R\) denoting the left cyclic shift, the orbit representatives have the form\par
+\par\smallskip{\centering\noindent (a, \(j-a,\allowbreak R^{a}v,\allowbreak R^{a}w),\allowbreak a=0,\allowbreak 1,\allowbreak 2.\)\par}\smallskip
+Here, \(j\) takes on three values modulo three; \(v\) and \(w\) each consist of three letters. The term 39 precisely forms 13 tracks. As previously mentioned, the frequencies of the three types of \(j\) are some permutation of 4, 4, and 5.\par
+A necessary condition for a length-39 decomposition is that at least six of the eight coordinates contain each letter exactly 13 times. The shifts balance A and \(C\). The three coordinates of either rotation group have identical frequencies. Any imbalance would therefore affect at least three coordinates, so all eight are balanced.\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}Low frequencies cannot occur}
+Choose a pair of positions and specify one exclusion letter each. If the two specified letters appear \(n\) times, evaluate these two positions on the corresponding input; the number of remaining terms is \(39-13-13+n=13+n\). The sixth-order rank is 15, so \(n\ge 2.\) If \(n\) equals 2 or 3, all remaining terms must be distinct; otherwise, after elimination, there will be fewer than 15 terms. In the 55 and 56 rounds, the 15 and 16 terms represent exactly 1 and 804 terms respectively.\par
+We have shown that neither of the two types of additional position pairs can contain \(n\le 3.\) One type consists of a translation position and a rotation position, while the other type comes from the same set of triples. For each candidate, we perform two independent integer enumerations. The first method directly solves the double contraction-covered problem, while the second method uses the structure of fixed and rotated positions for acceleration. The necessary conditions for both are the same, but the way they are organized as candidates differs.\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}Direct coverage and pairing check}
+The direct verification procedure enumerates all 2187 eight-character orbits and achieves precise coverage using the set of suffixes after double contraction. For different orbits of the visible data, the differences allow any vector in the difference span space. This relaxation of the candidate conditions is further applied. Then, based on the reserved number of orbits, we check whether the invisible orbits can complete the input of the entire 256 binary basis. The three normalized checks cover 52,164,000 placements of order-six supports. There are 302, 8 and 38,596 full covers respectively, all excluded. The main program obtains the same result using a different method of pairing and three-word matching.\par
+Therefore, the joint frequency matrix between translation positions, between translation and rotation positions, and between any two elements within the same triplet is exactly a full 4 matrix plus a permutation matrix. The reason is that each element of the matrix is at least 4, and the sum of each row and column is 13. It can be proven that this assumption is not necessary for the joint frequencies between different rotation groups.\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}First, enumerate the first five letters}
+Allowing overall phase variations, and testing three phases in the final calculation. The number of orbits corresponding to \(j=0,\allowbreak\) 1, 2 can be 5, 4, 4 respectively. Denote the multisets \(v\) in these three groups as \(V_{0},\allowbreak V_{1},\allowbreak V_{2}.\) Use \(M_{j}\) to count the number of letters in each position for each group, and use \(J_{j}\) to count the directed letter pairs that are adjacent in the three-word phrase. First, calculate\par
+\par\smallskip{\centering\noindent \(M_{0}+M_{1}+M_{2}=P,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(M_{0}+\mathrm{RM}_{1}+R^{2}M_{2}=Q,\allowbreak\)\par}\smallskip
+Check \(J_{0}+J_{1}+J_{2}\) again. All three target matrices must be full 4 plus permutation matrices. Given \(P,\allowbreak Q,\allowbreak\) and \(M_{0},\allowbreak\) the second set of matrices can be obtained using cyclic difference tables, and the third set is determined accordingly.\par
+Without symmetry transformation, there are 160,552,560 layouts. Using 36 transformations consisting of swapping positions, translation, rotation, simultaneous negation, and consistent labeling, 4,467,660 representatives are preserved. Each representative is multiplied by the corresponding orbital size, thereby restoring the original total. The independent verification procedure does not use these 36 transformations; instead, it uses another set of difference tables, which also yields the exact original total.\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}How to confirm that the last three letters are not omitted}
+The first five characters and the last three characters of each orbit correspond to a binary pure tensor. The cyclic action is decomposed into rotation-invariant components and two conjugate eigenspaces over the finite field \(\mathbb F_4\). The target remains invariant on both sides, so the invariant components must yield the target, and the corresponding values in non-trivial characteristic directions must be zero. If the first five characters appear \(m\) times, the sum of the tensors for the \(m\) last three characters is taken. The ordinary rank of this sum must be exactly \(m;\allowbreak\) otherwise, by replacing the three positions of that orbit with a shorter representation, the lower bound 39 already established by the previous approach can be broken through. The last three terms consist of only 256 binary tensors, and their ranks, invariant components, and characteristic components can be fully listed.\par
+The main program first performs rank and tensor span filtering, and then eliminates variables sequentially in the binary and quartic domains. Each time, all allowed values of non-essential columns are enumerated, and a common table is used to verify whether the two components of each essential variable come from the same three-dimensional tensor. The main program checks 78,568,128 binary candidate vectors containing phase, 2,450,001 quartic domain candidates, and the combined solution is zero. After turning off the rank pruning and changing the coordinate selection order and elimination order, both 131,592,477 and 2,483,922 candidates were examined, but the combined solution remains zero. Thus, all three-order symmetric branches are resolved.\par
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}The exact cost of a single substitution is the term 42}
+Another problem that can be completely solved is the requirement that the support set remains unchanged when the first two elements are exchanged. Let \(R_{2}(8)\) denote the minimum number of elements in the eighth-order support set under this constraint. the argument proves \(R_{2}(8)=42.\) Since there are already 41 terms for the ordinary multiplication of seven inputs, any shortest support set without symmetric constraints cannot possess this single transposition symmetry.\par
+The three non-constant two-letter orbits are summed together, all representing the same binary tensor, which equals the sum of 00, 11, and 22. In the shortest exchange-invariant branch, the set of suffixes of the non-constant orbit is denoted as \(G,\allowbreak\) and the set of suffixes of the prefix ii is denoted as \(F_{i}\). By contracting the first two terms, \(G\) plus \(F_{i}\) exactly represents the 2i phase of the sixth-order target. Let \(t_{i}=|G|+|F_{i}|\) be defined, then each \(t_{i}\) is at least 15. Write \(g=|G|\). Each nonconstant orbit contributes two words, whereas the sum of the three \(t_i\) counts it three times. The total length is
+\[2g+\sum_{i=0}^2|F_i|=\sum_{i=0}^2t_i-g.\]For the symmetric witness \(t_0=t_1=t_2=15\) and \(g=3\), giving \(42\) words.\par
+If all three \(t_{i}\) are equal to 15, the problem reduces to determining how many words can be shared among the sixth-order shortest support sets with three different phases. By using the sixth-order single orbit classification to fix one support set, the 14,580 shortest support sets are shifted to the other two phases, resulting in 39 distinct intersections of size at least three each. The maximum size of the intersection between both sides is exactly three; thus, both the lower bound for 42 and its explicit proof are obtained.\par
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}Can single transpositions be achieved through longer rows?}
+If the maximum \(t_{i}\) is at least 16, and the total number of elements does not exceed 41, then after removing the corresponding \(F_{i},\allowbreak\) a seven-order labeled set can be formed, with size either 24 or 25. The five and 151 tracks in the 55 and 56 rounds represent the enumerated labeled positions. Among the 105 and 259 candidates, two each pass the five-order slice rank test. The other four candidates all require a six-dimensional tensor represented by 11, and the rank of three slices at a given position is seven. Therefore, there must be two seven-term shortest support sets that share exactly three terms. Listing them individually is impossible.\par
+When the stabilizer is a \(2\)-group, its positive subgroup can be embedded in the eight-letter permutation group. If the positive subgroup contains 128 elements, its image is a subgroup of order Sylow in the eight-letter permutation group, which necessarily contains a single transposition. The corresponding second-order affine transformation can be conjugated via zero and translation into pure transposition, which has already been excluded. Therefore, the positive subgroup has at most 64 elements, and the order of the entire stabilizer divides 128.\par
+\phantomsection\label{sec:argument-15}
+The proof specifies the reductions, phase conventions and elimination order and explains completeness of the enumeration. The programs \nolinkurl{verify_swap_rank.cjs} and \nolinkurl{verify_swap_rank_direct.cjs} read \nolinkurl{catalog_rank_data.json.} The option --audit on the first disables rank pruning and changes the elimination order. The three output files are \nolinkurl{swap_rank.json,} \nolinkurl{swap_rank_audit.json} and \nolinkurl{swap_rank_direct.json.} The small-order classification, ordinary rank lower bound and symmetry exclusions are separate inputs.\par
+The 42 item serves as evidence that all nonzero inputs in the 6561 group are directly verified.\par
+\phantomsection\label{sec:argument-16}
+\textbf{Scope of the rank bounds.} The unrestricted rank of seven-input multiplication over \(\mathbb F_4\), equivalently the eight-mode trace rank, lies between 39 and 41. The stronger exclusions impose the indicated symmetry assumptions. Start with the minimum 24-term supports in seven modes, classify also the 25-term supports, and use this catalogue for the length-38 exclusion in eight modes. Separate orbit constraints enter the symmetry exclusions. For consistency of phase conventions, \(T_{d,h}=\operatorname{Tr}(\omega^{-h}\prod_i x_i)\) in the minimum-support proof corresponds to \(T_{d,-h}\) in the positive-exponent convention. Negate the phase modulo three when passing from one indexing to the other.\par
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\phantomsection\label{sec:argument-19}
+\subsection*{\raggedright\color{ink}The exact cost of five-coordinate and seven-coordinate rotations}
+Let \(F_{4}=F_{2}[\omega ],\allowbreak \omega ^{2}+\omega +1=0,\allowbreak f_{b}(x)=\operatorname{Tr}(\omega ^{-b}x),\allowbreak T_{d}=\operatorname{Tr}(\prod _{i}x_{i}).\) A d-bit ternary word \(v\) represents a pure term \(\prod _{i}\allowbreak f_{v_{i}}(x_{i}).\) Let \(R_{p}(d)\) be the minimum number of elements in the set of all subsets representing \(T_{d},\allowbreak\) which remain unchanged under a cyclic permutation of the first \(p\) coordinates. Different pure terms may be permuted with each other. By trace pairing, \(d=8\) corresponds to seven-input multiplication. Here, we obtain\par
+\(R_{5}(5),\allowbreak R_{5}(6),\allowbreak R_{5}(7),\allowbreak R_{5}(8)\) is equal to 11, 17, 28, 46 in sequence.\par
+\(R_{7}(7),\allowbreak R_{7}(8)\) is equal to 28, 43 in sequence.\par
+These exact values use only the finite computations in this section. The unrestricted 41-term witness for the seven-input rank bound also gives a corollary. The stabilizer of any shortest seven-input trace support under the chosen equivalence group can have only 2 and 3 as prime divisors of its order. Unrestricted seven-input rank remains between 39 and 41.\par
+\phantomsection\label{sec:argument-20}
+\subsection*{\raggedright\color{ink}Orbit encoding and seven cycles}
+The multilinear identities can be determined on a binary basis where each position takes 1 or \(\omega .\) Let the index of each basis input be denoted by 0 and 1. When the input is \(\omega ^{a},\allowbreak f_{b}\) is exactly the indicator of \(a\ne b.\) For the first \(p\) positions, a set of branches consists of three constant prefixes and several non-constant prefix orbits, with each suffix being independent. All non-constant orbits have a length of \(p\). Enter the tensor values with these prefixes encoded for each bit of the orbital basis, and sum them to perform bitwise XOR.\par
+The seven cycle has 20 binary input tracks and three constant prefix tracks, as well as 312 long tracks. For \(T_{7}\) phases, any subset of the three constant prefixes is subtracted one by one. The remaining values cannot be formed by combining zero with the three long tracks. During verification, the 312 long tracks are XORed pairwise to create a table, and then individual terms along with the table entries are checked.\par
+The two table entries can achieve a phase zero condition. Therefore, \(R_{7}(7)=28.\) Phase shifting can be achieved through seven-bit simultaneous shifting, so the minimum values of the other two phases are the same.\par
+\phantomsection\label{sec:argument-21}
+\subsection*{\raggedright\color{ink}The forty-third term under the seven-cycle}
+If \(T_{8}\) has at most 42 elements in its seven-cycle support set, the three contractions at the end consist of at least 28 elements each. Since the total length is at most 84, the three contractions must each be exactly 28. Therefore, each end-label contains 14 elements, and there are necessarily two long orbits.\par
+Let the prefix codes for summing up 0, 1, and 2 be A, \(B,\allowbreak\) and \(C\) respectively. Fix the last digit of \(T_{8}\) to be 1 and \(\omega ,\allowbreak\) and the target codes are \(U\) and \(V\). Then\par
+\par\smallskip{\centering\noindent \(B\oplus C=U,\allowbreak A\oplus C=V.\)\par}\smallskip
+Each A, \(B,\allowbreak\) and \(C\) appears in the previous pairwise XOR tables. When traversing the table with \(C,\allowbreak\) none satisfies both \(C\oplus U\) and \(C\oplus V\) being present in the table. It is possible to achieve the goal by adding a constant prefix term, hence \(R_{7}(8)=43.\) The verifier preserves complete evidence of the bounds.\par
+\phantomsection\label{sec:argument-22}
+\subsection*{\raggedright\color{ink}The first three stages of the five-cycle}
+The five-cycle has eight binary input tracks, three constant prefix values, and 48 long tracks. For an arbitrary eight-dimensional tensor encoding \(z,\allowbreak\) let \(c_{5}(z)\) be the minimum number of terms representing it. Shortest path updates are performed directly on 256 values, with a cost of 1 for constant tracks and 5 for long tracks. For an additional position that does not participate in the rotation, given slices \(x\) and \(y\) on two bases, there is an exact recurrence relation\par
+\par\smallskip{\centering\noindent \(c_{d+1}(x,\allowbreak y)=\min _{z}\) [ \(c_{d}(z)+c_{d}(x\oplus z)+c_{d}(y\oplus z)\) ].\par}\smallskip
+The reason is that in the previous section, A, \(B,\allowbreak\) and \(C\) can be concatenated bidirectionally, without mixing the trailing labels. By calculating all 65,536 sixth-order values and the pair of slices corresponding to the seventh-order target, we obtain 11, 17, and 28, and then derive the boundary formula. The phase can be restored to zero by shifting only any non-cyclic position. Therefore, at the eighth order, each of the three contractions at the end contains at least 28 terms, hence \(R_{5}(8)\ge 42.\)\par
+\phantomsection\label{sec:argument-23}
+\subsection*{\raggedright\color{ink}Fixed prefix and five-dimensional quotient space}
+The last three digits are called suffixes. Three constant prefixes produce three independent eight-bit vectors, which serve as the first three vectors of the new basis. Then, unit vectors that are not yet in the span space are added in order from the least significant bit to the most significant bit. The orbits input with the prefix basis are arranged by track length, and then by lexicographic order. The suffix basis input is arranged lexicographically.\par
+The order starts from the lowest position. At this point, the eight-order target is expanded in a new basis, and the eight coefficients are all third-order tensors, with their eight-digit decimal encoding being\par
+\par\smallskip{\centering\noindent \(126,\allowbreak 233,\allowbreak 151,\allowbreak 0,\allowbreak 126,\allowbreak 126,\allowbreak 233,\allowbreak 233.\)\par}\smallskip
+The prefix vectors of each long orbit are also encoded using this basis. 48 long orbits provide only 36 different codes, and after removing three low bits, only 21 quotient vectors remain. None of them appear in \{0,6,24,30\}. Two long orbits with the same suffix and the same prefix encoding cannot coexist in the shortest branch set; otherwise they can be deleted simultaneously. The three remaining coefficients of the constant prefix can be supplemented by third-order pure tensors respectively. The shortest path table of 27 suffix pure terms on 256 tensor values, with each step using at most three terms.\par
+\phantomsection\label{sec:argument-24}
+\subsection*{\raggedright\color{ink}Dependency of the long orbit number and suffix}
+Let \(r\) be the number of long orbits used. If \(r\le 6,\allowbreak\) the constant-prefix part can always be replaced by a shortest representation to obtain at most 39 terms, contradicting the lower bound of 42 terms. If \(r\ge 10\) the long orbits alone contribute 50 terms. It suffices to consider\par
+\par\smallskip{\centering\noindent \(r=7,\allowbreak 8,\allowbreak 9.\)\par}\smallskip
+Enumerate the multiset of \(r\) suffixes in any fixed order. Arrange the corresponding eight-bit pure tensor columns into a matrix \(B\). The five-bit quotient vector of each long orbit serves as a column in matrix \(C\). Let \(X\) and \(Y\) be the eight-bit vectors encoding 126 and 233, which must satisfy\par
+The five elements of \(\mathrm{CB}^{T},\allowbreak\) from low to high, are 0, \(X,\allowbreak X,\allowbreak Y,\allowbreak\) and \(Y\).\par
+If a column does not depend on the others, there exists a linear functional that takes 1 for that column and zero for the remaining columns. After applying this to the above expression, the quotient vector at that position can only be one of 0, 6, 24, or 30; it is impossible. Therefore, each column of \(B\) must participate in some dependency, and \(X\) and \(Y\) must also lie in the column space of \(B\).\par
+\phantomsection\label{sec:argument-25}
+\subsection*{\raggedright\color{ink}Linear systems and shortest complementary elements}
+The Gaussian elimination reads \(B\) column by column, identifying independent columns. Each non-basis column is represented by a previous independent column, yielding a basic dependency that contains only that non-basis column. If the union of all dependencies does not cover all positions, the above condition is not satisfied. First, \(X\) and \(Y\) are represented by independent columns, and the initial quotient vector of the non-basis columns is zero. The solution set is obtained by taking the XOR of each basic dependency with a five-dimensional vector. This vector is the final quotient vector of the corresponding non-basis column, so only 21 values need to be tested. A column should be checked for validity immediately after the last possible change.\par
+List all images in each column of the multiset 36. Columns with the same suffix are exchangeable, so the encoded codes must be strictly increasing. The cost is the sum of the shortest complementary terms of the last three remaining tensors plus 5r. When \(r\) equals 7, 8, or 9, enumerate the multiset 4,272,048, 18,156,204, and 70,607,460 in sequence; after checking the dependencies and column spaces, only 0, 81, and 6,732 remain. The minimum cost for \(r=8\) is 46, and for \(r=9\) it is 50. Therefore, \(R_{5}(8)=46.\) All six boundary evidence are verified point-by-point using nonzero inputs in group \(3^{d}\).\par
+\phantomsection\label{sec:argument-26}
+\subsection*{\raggedright\color{ink}Constraints on the unconstrained shortest support set}
+The equivalent group is generated by coordinate permutations, translations whose sum is zero, and global negation. If the order of the stabilizer of a shortest branch set is divisible by \(p=5\) or 7, according to Cauchy's theorem it contains an element of order \(p\). Odd orders exclude global negation. The order of the translation subgroup is a power of 3, so the coordinate permutation part of this element is exactly a \(p\) cycle, with the remaining coordinates fixed.\par
+This element is equal to \(p\) raised to the power, hence the translation amount in fixed coordinates is zero, and the sum of translations along the cycle is zero. By computing the differences along the cycle, all translations can be eliminated using translation conjugation. Since there are fixed coordinates, the total conjugate translation can be adjusted to zero. Thus, a certain equivalent shortest set remains unchanged under pure \(p\) cycles. The seven-input rank bound has provided a decomposition into 41 terms, while 43 and 46 exceed 41, leading to a contradiction. The remaining possible prime factors can be determined from the group order \(2\cdot 3^{7}\cdot 8!\) to be only 2 and 3.\par
+\phantomsection\label{sec:argument-27}
+\subsection*{\raggedright\color{ink}What do the two precisely calculated results prove?}
+The stabilizer entropy part employs the reduction of four copies of Sierant. Previous work includes two studies led by Singh, a manuscript of at most seven pages by Xiao, and results on three qubits on each side of Kang's report. Our new conclusion applies to five positions deviating from the common amplitude in equal-sized registers, allowing mixed directions.\par
+The results of the four exceptions and five upper biases from the preceding argument are still retained under their original attribution.\par
+The finite field part only determines the exact rank under the condition that the coordinate permutation preserves the support set. The obtained rank is larger than the unrestricted upper bound, thus certain symmetries can be excluded. If the search only considers decompositions satisfying these symmetries, all shortest decompositions will be missed.\par
+Reconstruct using orbital encoding and examine each point of the six equations and six evidence, along with enumeration counts\par
+41 terms without symmetry requirements serve as evidence\par
+\phantomsection\label{sec:argument-28}
+The distributed test adopts the Chen et al. communication model. The original paper discusses homogeneous certification, providing the matching order under common randomness, a lower bound under private randomness, and an upper bound with a root logarithm factor. In the homogeneous construction, the delete-resistant measurement construction, paired information matrix constraints, and distributed inner product estimation were developed respectively. These rounds handle asymmetric tests and seedless heterogeneous aggregation.\par
+Recently, West et al. investigated how to simulate specific square root measurements using weak measurements, and presented an implementation of Keyl measurement. This approach can be compared with the overlap estimate's conclusions on tomography statistical errors. However, it does not directly indicate that all joint test operators can be implemented efficiently.\par
+West et al., Efficient pretty good measurements\par
+, the method of separating finite evidence from analytical proofs is used, and integer identities have independent entries.\par
+\phantomsection\label{sec:argument-29}
+First check the list, then recalculate the three verifiers. The private randomness manuscript verifies the 5,531 count table, 96,362 single count exchange, 648 scalar equations, and 768 related matrix elements of exchange operators. The remaining two groups of verifications target the five exceptional integers certificate and the finite field cyclic rank.\par
+Prioritize checking the lower bound of general measurements without common seeds, the common random test for different communication tables, the rank eight spectrum on any register, and the 39 to 41 gaps in seven-input multiplication.\par
+\phantomsection\label{sec:argument-30}
+\subsection*{\raggedright\color{ink}Upper and lower bounds of seven-input multiplication}
+On \(F_{2},\allowbreak\) let \(M_{k}\) denote the multilinear rank of \(k\) elements of \(F_{4}\) multiplied together. Using the trace pairing of the lower-order classification, ternary digits, and the equivalent group \(G\). Here we prove\par
+\par\smallskip{\centering\noindent \(39\le M_{7}\le 41.\)\par}\smallskip
+The end of the paper gives a new 41-term decomposition. The key to the lower bound is to extend the classification of the order-seven trace tensor from its shortest length 24 to 25. At length 25 there are exactly 151 support orbits under the group generated by coordinate permutations, translations with coordinate shifts summing to zero, and global negation. Of these, 75 have no pair of words at distance one and 76 have at least one.\par
+Here, three finite results depend on the lower-order classification. The shortest length for the sixth order is 15, and lengths 15 and 16 each have 1 and 804 orbits respectively. The shortest length for the seventh order is 24, which has exactly 5 orbits. In the shortest branch concentration of the eighth order, at most two different coordinates can experience 24 terms of contraction. The third point only involves a conflict in the three coordinate labeling of the lower-order classification, and its proof has nothing to do with the total length of the eighth order. The supporting data provide 810 representations of sixth and seventh-order inputs, and the verifier checks the tensor values and the intertwiness of tracks of the same order and length one by one. The number of tracks matches the above theorem, so no input is omitted.\par
+\phantomsection\label{sec:argument-31}
+\subsection*{\raggedright\color{ink}How to reduce the seventh-order length 25}
+The pure character \(v\) survives at \(v_{i}\ne a\) when the coordinate \(i\) takes the input \(\omega ^{a};\allowbreak\) the ith position is removed. The phase zero target becomes phase \(-a,\allowbreak\) and the label of the remaining coordinate is added with a, thus restoring phase zero. The number of items below is calculated before cancellation.\par
+If the branch set of length 25 has a pair of distances corresponding to a character, combine these two items into the third term on the line they lie on. If this item already exists in the branch set, it will cancel out, leaving only the 22 term, which contradicts the shortest length. Therefore, only an inverse operation needs to be performed on each character and position represented by the five 24 terms, and after merging the equivalent images, the result is of the 76 type.\par
+The remaining branches have no repetition upon each single coordinate contraction. The total number of terms for three coordinate contractions equals 50, and at least one branch has length 15 or 16. Select the globally shortest branch, place the corresponding coordinate at the beginning, and shift the selected label to 0; the remaining branches are normalized to the sixth-order representation \(X\). Write the first character of each \(x\in X\) as \(h(x)\in \{1,\allowbreak 2\},\allowbreak\) and the six-digit suffix set for the unseen first character 0 is \(L\). Thus\par
+\par\smallskip{\centering\noindent \(|L|=25-|X|,\allowbreak |h^{-1}(1)|,\allowbreak |h^{-1}(2)|\le |L|.\)\par}\smallskip
+The last two inequalities arise from taking 0 for the first term, which yields the global shortest contraction.\par
+\phantomsection\label{sec:argument-32}
+\subsection*{\raggedright\color{ink}The double contraction retains the multiplicity}
+For each remaining coordinate \(j\), choose an input \(a\) for which contraction of the seven-mode support leaves \(15\) or \(16\) terms. Write \(Y\) for that support. Contracting \(X\) at \(j\) and contracting \(Y\) at its first coordinate must give the same multiset of five-letter words after normalization to phase zero. Let \(\pi_j\) delete coordinate \(j\). The words with first coordinate zero contribute the multiset\par
+\[U_j=\bigl[\pi_j(z):z\in L,\ z_j\ne a\bigr].\]
+For all \(805\) representatives, enumerate the possible deletions and record the removed symbol for each five-letter word. Apply the global sign used for normalization to the symbol difference as well. Each word can occur at most twice since the deleted position has two surviving symbols. When it occurs twice, test both pairings to preserve exhaustiveness.\par
+For normalization, the row features include whether the row is zero, the frequency of symbols in each column of that row, and the distance from all rows. The minimum feature corresponds to all anchor rows \(w,\allowbreak\) and all \(e=\pm 1\) rows that make the symbolized row sum \(e\Sigma w\) equal to 0 or 1 modulo 3. Sort by column features, and exhaust all permutations of equal values in columns.\par
+\phantomsection\label{sec:argument-33}
+\subsection*{\raggedright\color{ink}Mark alignment and two-digit matching}
+The column feature contains the frequency of three symbols per relative anchor row, as well as the relative labels of each row, the distance to the anchor row, and an ordered statistical table of symbol-bearing rows and components. By permuting \(e(v-w)\) in the selected order and adding \(e\Sigma w\) to the first position, the allowed transformations are obtained. The minimum ordering result is taken. Allowing equivalent transformations, and the composition of these candidate mappings merely rearranges their lists; therefore, a minimum mapping is fixed on the \(X\) side, and listing all minimum mappings on the \(Y\) side is sufficient. The additional rows on \(Y\) also follow the same transformation and are brought back into the \(X\) coordinate system.\par
+First, filter \(h\) by requiring at least one marker at each of the six positions to meet the necessary conditions; thus, 24,985 candidates remain.\par
+After fixing \(h\) each position has several options \((a,\allowbreak U_{j}).\) For choices \((a,\allowbreak U_{j})\) and \((b,\allowbreak U_{k})\) at two positions, retain in \(U_{j}\) the words whose \(k\)th coordinate differs from \(b\) and delete coordinate \(k\). Apply the symmetric operation to \(U_{k}\). The two multisets must agree. If the total multiplicity is \(r\) we must also have\par
+\par\smallskip{\centering\noindent \(|U_{j}|+|U_{k}|-r\le |L|.\)\par}\smallskip
+Remove each pair of non-cooperative options, including the distances marked in the first position, and there are 5,958 candidates remaining.\par
+\phantomsection\label{sec:argument-34}
+\subsection*{\raggedright\color{ink}Restoring the entire support set from some rows}
+Choose the two positions \(j\) and \(k\) with the least number of choices. For a consistent multiset, enumerate all bijections that coincide with the overlapping rows, and restore \(j\) and \(k\). The rows that appear on only one side take the excluded values on the other side, and the deleted positions on this side have two possible values; list them all. In this way, the unrecognized \(L\) elements can only satisfy both \(z_{j}=a\) and \(z_{k}=b\) simultaneously.\par
+Add a new position \(\ell\) recursively, and select \((c,\allowbreak U\ell )\) at that position. The rows that have been restored and belong to \(z\ell \ne c\) must be in \(U\ell .\) Each remaining entry has two ways to fill \(\ell ,\allowbreak\) and must satisfy the fixed coordinates of all previously unknown rows. After this, there are additional \(z\ell =c\) rows that remain unknown. When all six are fixed, at most one more character can be added.\par
+This process covers every valid \(L,\allowbreak\) as each layer contains the selection of the true support set at that position and the true complement.\par
+Meanwhile, track the residual tensor of the input \(\omega .\) If one more term is missing, the residual must be a pure tensor. If the residual is zero yet still missing a term, it is impossible to have a nonzero pure term missing; if at least two terms are missing, all of them can be removed to obtain at most 23 terms, which is also impossible. Finally, check each term of the complete tensor individually and remove the results containing the word "distance". After 5,632 successful reconstructions, the result reduces to 75 orbits.\par
+\phantomsection\label{sec:argument-35}
+\subsection*{\raggedright\color{ink}Exclude the eighth-order length 38}
+If \(M_{7}=38,\allowbreak\) a shortest order-eight support contains no pair at distance one. At any coordinate the three contractions therefore have total term count 76, with each count at least 24. At most two positions admit an 24-term contraction. At the remaining six or more positions the three counts must be 25, 25 and 26, corresponding to label multiplicities 13, 13 and 12.\par
+Choose one of them; normalize the 25 term to the value 0, and the resulting \(X\) must belong to one of the completed 151 types. Each \(x\in X\) carries a first-label 1 or 2, where label 1 appears 12 or 13 times. Then choose another \(j;\allowbreak\) the values a and \(b\) obtained from the two 25 contractions are different. Align the markers on \(X\) via a double contraction. Two tags cover the entire \(X,\allowbreak\) as it is impossible for the same row to satisfy both \(x_{j}=a\) and \(x_{j}=b\) simultaneously. The tags must be consistent in the common portion, and the number of times tag 1 is used after merging must also be correct.\par
+The verifier checks all 151 equalities of \(X,\allowbreak\) seven remaining positions for each \(X,\allowbreak\) and three pairs of values. No set of values meets the above conditions, and there is not even a second possible position. By excluding equality with \(M_{7}\ge 38\) from the lower-order classification, \(M_{7}\ge 39\) is obtained. When the length is 39, each position may yield 26, 26, or 26, so this step cannot directly exclude 39.\par
+Reconstructing the classification trajectory represents and counts\par
+\phantomsection\label{sec:argument-36}
+\subsection*{\raggedright\color{ink}Direct evidence for the forty-one upper bounds}
+The following behaviors are represented in eight-bit ternary notation, where each digit \(v\) corresponds to \(\prod _{i}\allowbreak \operatorname{Tr}(\omega ^{-v_{i}}x_{i}).\) The sum of all 41 terms equals \(\operatorname{Tr}(\prod _{i}\allowbreak x_{i}).\) By reducing the last functional element to the output vector \(\omega ^{-v_{8}},\allowbreak\) a seven-input multiplication algorithm is obtained.\par
+\par\smallskip{\centering\noindent \(20000001\allowbreak 20011221\allowbreak 20022022\allowbreak 10101222\allowbreak 20111112\allowbreak 10210110\)\par}\smallskip
+\par\smallskip{\centering\noindent \(20211000\allowbreak 20222101\allowbreak 21002202\allowbreak 21102120\allowbreak 11112211\allowbreak 11212022\)\par}\smallskip
+\par\smallskip{\centering\noindent \(12000111\allowbreak 12011001\allowbreak 12022200\allowbreak 12100002\allowbreak 22110222\allowbreak 12122011\)\par}\smallskip
+\par\smallskip{\centering\noindent \(12200220\allowbreak 22201110\allowbreak 00002100\allowbreak 02112010\allowbreak 00202212\allowbreak 02212121\)\par}\smallskip
+\par\smallskip{\centering\noindent \(21020100\allowbreak 11121010\allowbreak 21220212\allowbreak 11221121\allowbreak 11222220\allowbreak 00020202\)\par}\smallskip
+\par\smallskip{\centering\noindent \(00120120\allowbreak 02121211\allowbreak 02221022\allowbreak 00222220\allowbreak 01000010\allowbreak 01011102\)\par}\smallskip
+\par\smallskip{\centering\noindent \(01100201\allowbreak 01102112\allowbreak 01211021\allowbreak 01022001\allowbreak 01121112\)\par}\smallskip
+The verifier directly checks all nonzero inputs of \(3^{8}=6,\allowbreak 561.\) For each group of exponents \(x,\allowbreak\) it counts the number of bits that are different from \(x,\allowbreak\) and the parity value is exactly the nonzero indicator value of \(\sum_{i}x_{i}\) modulo 3. When any input is zero, both sides are zero.\par
+The construction improves the finite-length bound. Since the seventh root of 41 exceeds the asymptotic growth bound \(\lambda ,\allowbreak\) it does not improve that exponent.\par
+\phantomsection\label{sec:argument-37}
+The second program does not call the classifier nor read its matching table. It selects 810 previous representatives and 151 current representatives, and verifies the trace tensor point by point on each nonzero input of the \(3^{d}\) group. When any input is zero, both sides automatically disappear. Subsequently, the compatibility of the 25 term contraction at both positions is rechecked.\par
+Pair the row displacements using the anchors. Denote the deleted values by a and \(b,\allowbreak\) the remaining rows by \(x\) and \(y,\allowbreak\) and the anchor rows by \(w\) and \(v\). For a global symbol \(e\) and a coordinate permutation \(\pi ,\allowbreak\) the following condition is necessary.\par
+\par\smallskip{\centering\noindent \(x-w=e\pi (y-v),\allowbreak \Sigma w+a=e(\Sigma v+b)\) mod \(3\).\par}\smallskip
+Choose any anchor row on the left, and traverse all anchor rows along with their signs on the right. Remove columns that are not equal by combining the relative labels of each column, the signed rows, and the distance to the anchor row. Then try all possible bijection and rerow bijection combinations. This process does not require calculating the canonical form. After alignment, 38,997 partial markers are obtained again.\par
+Among \(151\times 7\times 3=3,\allowbreak 171\) pairs of positions and values, not even two markers are consistent on the same row.\par
+The exhaustiveness of the seven-step list is still assumed to be proven by the six-step projection reconstruction mentioned earlier.\par
+Independent representation calculation and labeling alignment procedures\par
+\phantomsection\label{sec:argument-38}
+\subsection*{\raggedright\color{ink}Constraints on coordinates for lengths 39 and 40}
+There is another conditional conclusion. If \(M_{7}=39,\allowbreak\) then at least six coordinates contain 13 0, 13 1, and 13 2 respectively. If \(M_{7}=40,\allowbreak\) then the ordered frequency of at least six coordinates is (12,14,14) or (13,13,14).\par
+In both cases, if the conclusion does not hold, then at least three distinct coordinates each have a contraction length 24 or 25, since the total length after three contractions is 78 or 80 respectively.\par
+Normalize the first value to zero to obtain \(X\). Align the contractions at the second and third positions with \(X\) and retain both projections of the initial label and the remaining suffix. Check consistency of their common label and agreement on the overlap. If the contraction at the first position is globally shortest, each of the other two labels has at most the total length minus \(|X|\) known occurrences. A common relaxation in both cases is \(40-|X|\). Even without requiring minimum contractions in the other two positions, only 3,683 groups survive the joint test.\par
+Let the values at positions 2 and 3 be a and \(b\). The characters not visible in any of the three contractions must be \((0,\allowbreak a,\allowbreak b)\) at these three positions. Based on the number of visible characters and the number of overlaps, the total length 39 is missing 0, 1, and 2 groups of characters, with respective counts 2,216, 1,360, and 107. When the total length is 40, each group is missing one additional character. There are no additional missing items.\par
+\phantomsection\label{sec:argument-39}
+\subsection*{\raggedright\color{ink}Use the fifth-order residue to eliminate three points of short contraction}
+For each group, enumerate all bijections of common rows, two ways to fill the missing positions when only two digits are shown, and all unassigned leading labels on \(X\). Select three inputs with exponents 1, \(u,\allowbreak v,\allowbreak\) where \(a=0\) is \(u=1,\allowbreak\) otherwise \(u=0,\allowbreak\) and \(b=0\) is \(v=1,\allowbreak\) otherwise \(v=0\). All digits that are not visible survive during this contraction.\par
+Remove the contribution of the already restored character under the above input from the fifth-order trace tensor of phase \(2-u-v\) using XOR. If there is still a missing \(r\) character, the remainder must be the sum of \(r\) fifth-order pure tensors. In the case of two characters, the first three specified coordinates are identical, so the remaining five coordinates must be distinct. The matching program records the remainder using 32 binary bases and compares it directly with the set obtained from all 243 pure tensors.\par
+When three characters are missing, a pure tensor is removed one by one, and a two-character table is queried; allowing repetitions only relaxes the check. The remaining amounts tested in the above three groups are sequentially 18,743,296, 9,388,032, and 438,272, and none of them hit under both total lengths. This eliminates three short contractions and proves the conclusion of the previous section. It does not yet eliminate the cases where there are zero, one, or two short contractions.\par
+\phantomsection\label{sec:argument-40}
+\subsection*{\raggedright\color{ink}The decomposition of sixty-nine items for eight-input multiplication}
+Take the zero 42 term set \(X\) of the eighth-order phase given by the lower-order classification. For each element in this set, rearrange the coordinates in the order of (1,2,3,5,4,7,6,8), then add (1,0,2,1,0,0,1,0) modulo 3, and denote the resulting set as \(Y\). The sum of the translation amounts modulo 3 is 2; thus, \(Y\) gives the phase 2. The direct intersection yields \(|X\cap Y|=15.\)\par
+Add 2 before common characters, 1 before characters unique to \(X,\allowbreak\) and 0 before characters unique to \(Y\). The resulting support set leaves \(X\) and \(Y\) when 1 and \(\omega\) are input at the first position, which are exactly the contraction of a nine-order phase-zero trace tensor under these two basis inputs. Derived from multilinearity\par
+\par\smallskip{\centering\noindent \(M_{8}\le 42+42-15=69.\)\par}\smallskip
+The accompanying script contains the 42 terms used in the set, and independently verifies all the 512 dual bases of the nine-order equation. The six input recurrences for the lower-order classification yield \(18M_{2}+3M_{3}=72;\allowbreak\) this saves three terms.\par
+An eight-input construction and a verifier for nine invertible branches\par
+\phantomsection\label{sec:argument-41}
+\subsection*{\raggedright\color{ink}The recurrence given by nine invertible branches}
+Using the new first element as the output and the second element as the specified input variable. The last seven identical pairs of characters are identified, totaling nine pairs that are pairwise disjoint. The labels for both positions in each pair are different. Therefore, the two output vectors are linearly independent, and the corresponding two input functions are also linearly independent, resulting in an invertible \(F_{2}\) linear mapping. The supporting verifier also directly checks whether these nine mappings respectively permute three elements in a nonzero field.\par
+The remaining 51 characters produce only a product of constant multiplied by scalar functions. For \(n\) inputs, this decomposition is applied to eight of them first, and 51 pure branches each retain \(n-8\) inputs. The nine paired branches each retain one input after an invertible transformation. Therefore, when taking \(M_{0}=1,\allowbreak\)\par
+\par\smallskip{\centering\noindent \(M_{n}\le 51M_{n-8}+9M_{n-7},\allowbreak n\ge 8.\)\par}\smallskip
+The growth rate of this recurrence relation is the positive root of \(\rho ^{8}=51+9\rho .\) Substituting integers yields \(1.6889135<\rho <1.6889136,\allowbreak\) which is still greater than \(\lambda ,\allowbreak\) which is greater than the lower-order classification. Here, the upper bound on the finite length of the eight-input method has been improved, without reducing the asymptotic rate of the known recurrence relation.\par
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Hugues Randriambololona. \emph{Bilinear complexity of algebras and the Chudnovsky-Chudnovsky interpolation method}. \href{https://arxiv.org/abs/1107.0336}{arXiv:1107.0336}.
+\item Chengu Wang. \emph{Automated Lower Bounds for Bilinear Complexity over Finite Fields}. \href{https://arxiv.org/abs/2603.07280}{arXiv:2603.07280}.
+\item Stéphane Ballet, Robert Rolland. \emph{Chaining Multiplications in Finite Fields with Chudnovsky-type Algorithms and Tensor Rank of the k-multiplication}. \href{https://arxiv.org/abs/2410.12383}{arXiv:2410.12383}.
+\end{enumerate}\endgroup
+\end{document}

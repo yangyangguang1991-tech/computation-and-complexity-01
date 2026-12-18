@@ -1,0 +1,400 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={A second term for testing unknown channels}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A second term for testing unknown channels}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}A second term for testing unknown channels\\[.2em]with a single optical mode}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+
+\newcommand{\He}{\mathrm{He}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\VR}{\mathcal R}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HSn}[1]{\|#1\|_{\HS}}
+\begin{abstract}
+We determine a second term for testing equality of two arbitrary memoryless channels with one optical input mode and fixed finite output dimension. The input promise is a fixed mean photon budget and allows an arbitrary reference. The probes are fresh coherent states. The coefficient is a computable supremum over finite mixtures of one-dimensional Hermite profiles. A construction uses separated photon differences and exactly removes every edge incident with the selected high photon levels. For the converse we first localize a near-extremal witness to a vacuum row, retaining its first moment at the square-root scale. Binning that row gives the vector coefficients in the mixture problem. The result does not decide whether mixing improves the coefficient for a single prescribed exchange.
+\end{abstract}
+
+\section{Experiment and coefficient}
+Use the testing convention of \cite{G}. On the single-mode Fock space $\F$ let $N|m\rangle=m|m\rangle$, and let $C(z)$ project onto
+$e^{-|z|^2/2}\sum_{m\ge0}z^m|m\rangle/\sqrt{m!}$.
+The unknown channels $\Phi,\Psi$ have input $\F$ and output $\C^q$, with $2\le q<\infty$. Set $\Delta=\Phi-\Psi$. We distinguish equality from
+\[
+ \sup_{\omega,\VR:\,\tr(N\omega_{\F})\le E}
+       \|(\Delta\otimes{\rm id}_{\VR})(\omega)\|_1\ge\eps .
+\]
+The positive energy $E$ is fixed, the reference $\VR$ arbitrary, and there is no factor of one half. Each use makes a classical choice of one device and one fresh coherent input. Choices may be adaptive and the outputs may be processed jointly. Both risks must be at most $\alpha\in(0,1/4]$. Let $T_\lambda$ count the minimum deterministic total budget of calls under the additional constraint $\sum_i\E e^{\lambda |z_i|^2}\le M T_\lambda$ for every promised pair, where $M>1$ is fixed. At zero there is no brightness restriction.
+
+Write $\mu$ for standard Gaussian measure on $\R$, $h_n=\He_n/\sqrt{n!}$ for the normalized probabilists' Hermite polynomials and $f_n=\int f h_n\,d\mu$. Define
+\begin{equation}\label{eq:mix}
+ \mix=\sup \sum_{i=1}^b p_i r_i,
+\quad
+ \begin{gathered}
+ b<\infty,\quad p_i>0,\quad \sum_i p_i=1,\quad r_i\in\R,\\
+ f_i\in L^2(\mu;\R),\quad \supp f_i\subset[r_i,\infty),\quad f_{i,0}=1,\\
+ \sup_{n\ge1}\sum_i p_i |f_{i,n}|^2<1 .
+ \end{gathered}
+\end{equation}
+The supremum of the individual column norms is a maximum unless all vanish, since each coefficient sequence tends to zero.
+For $x\ge0$ put
+\[
+ u_x=\operatorname{arcosh}(1+x/2),\quad
+ F_x=u_x\coth u_x,\quad \tau_x=u_x/\sinh u_x,\qquad F_0=\tau_0=1.
+\]
+\begin{theorem}\label{th:main}
+For fixed $E,q,M$ as above, $K=16E/\eps^2$ and $A=\log(1/\alpha)$, as $\eps\downarrow0$ we have
+\[
+ \log(T_\lambda/A)=F_\lambda K+(\mix+o(1))\tau_\lambda\sqrt K ,
+\]
+uniformly over $\alpha\in(0,1/4]$ and $\lambda$ in any fixed bounded subinterval of $[0,\infty)$. The coefficient is finite, computable to arbitrary precision and at least the single-exchange coefficient $r_*>1.24$ of \cite[Section~5]{H}.
+\end{theorem}
+The proof below gives the same coefficient for a weighted mean-square coherent-output criterion. The leading term was proved in \cite{G}. We do not treat changing signal energy, unbounded brightness parameters or multiple modes in this theorem.
+
+\section{Two facts about the mixture problem}
+The comparison with $r_*$ follows by taking one component in \eqref{eq:mix}. To prove finiteness choose a smooth function $g$ with $0\le g\le1$, equal to one on $[-1/4,1/4]$ and supported in $(-1/2,1/2)$. Put $g_R(x)=g(x/R)$ for $R\ge1$. For $\mathcal L=-\partial_x^2+x\partial_x$ in Gaussian space we have
+\[
+ (g_R)_0\longrightarrow 1,\qquad
+ \sum_{n\ge1}|(g_R)_n|\le \Big(\sum_{n\ge1}n^{-2}\Big)^{1/2}
+                    \|\mathcal L g_R\|_2=O(1/R).
+\]
+This uses $\mathcal L h_n=n h_n$ and Gaussian integration by parts. For $r_i\ge R$ one has $\int f_i g_R\,d\mu=0$. Multiply by $\sqrt{p_i}$ and take the Euclidean norm over these indices. By \eqref{eq:mix} the square root of their total weight is at most $\sum_{n\ge1}|(g_R)_n|/(g_R)_0$. The resulting $O(R^{-2})$ upper tail is integrable.
+
+\begin{lemma}\label{lem:closure}
+For each $\delta>0$ there is a $\beta_\delta<1$ with the following property. Let $a_n\in\R^b$, $\|a_n\|_2\le1$ for $n\ge1$, and let $s_i\in\R$. Assume for each $i$ that
+\[
+      \sum_{n\ge0}a_{in}g_n=0
+             \quad(g\in C_c^\infty((-\infty,s_i))).
+\]
+Then there are $L^2(\mu)$ functions $v_i$ supported on $[s_i-\delta,\infty)$ with $(v_i)_0=a_{i0}$ and $\|((v_i)_n)_i\|_2\le\beta_\delta$ for all $n\ge1$.
+\end{lemma}
+\begin{proof}
+Choose a smooth even nonnegative probability density $\eta$ supported in $(-\delta,\delta)$. The numbers $d_n=\int\eta(t)\cos(t\sqrt n)\,dt$ have $d_0=1$, decrease in absolute value faster than any inverse power in the sense $|d_n|=O_m((1+n)^{-m})$ for every $m$, and $\beta_\delta=\sup_{n\ge1}|d_n|<1$. Set $v_i=\sum_n d_n a_{in}h_n$. The multiplier $D=\int\eta(t)\cos(t\sqrt{\mathcal L})\,dt$ widens support by at most $\delta$ by the wave argument of \cite[Section~2]{H}. In particular for $\psi\in C_c^\infty((-\infty,s_i-\delta))$, $D\psi$ belongs to $C_c^\infty((-\infty,s_i))$. Indeed propagation on both ends gives compact support, and the lowering formula for Hermite polynomials and rapid decay give all weak derivatives locally in $L^2$. Thus $\int v_i\psi\,d\mu=\sum_n a_{in}(D\psi)_n=0$, as required.
+\end{proof}
+
+\section{Spectral estimates on one photon difference}
+Use the Hilbert--Schmidt inner product, linear in its second entry. For $\nu>0$ write $u=u_\nu$, $F=F_\nu$, $\tau=\tau_\nu$. Put $D|m\rangle\langle j|=(m+j)|m\rangle\langle j|$. We use the coherent Gram operator from \cite[Lemma~2.1]{G},
+\[
+ G_\nu Y=\int_\C e^{-\nu |z|^2} C(z)\tr(C(z)Y)\,\frac{d^2z}{\pi},
+\qquad H=-\log G_\nu=u S(D+1)S^*= F(D+1)-\tau L .
+\]
+Here $S$ is unitary, $L$ simultaneously raises both indices with coefficient $\sqrt{(m+1)(j+1)}$ and lowers them with coefficient $\sqrt{mj}$. Inverse conjugation changes the minus sign in this formula to plus. On the chain $E_n=|n+k\rangle\langle n|$ with $k\ge0$ set $\gamma=k+1$ and $J=(H-F\gamma)/(\tau\sqrt\gamma)$. These are the adjoint chains of \cite{H}. In this basis
+\[
+ J E_n=a_n E_n-b_n E_{n+1}-b_{n-1} E_{n-1},\quad
+ a_n=2n\cosh u/\sqrt\gamma,\quad b_n=\sqrt{(n+1)(1+n/\gamma)}
+\]
+with $b_{-1}=0$. For a fixed smooth compactly supported $f$, the coefficients of $f(J)E_0$ converge in $\ell^1$ to $((-1)^n f_n)_n$ as $k\to\infty$ for bounded $\nu$ by \cite[Lemma~3.1]{H}.
+
+We need estimates uniform in the chain and in a dilation parameter. Put $D_0 E_n=n E_n$. The calculation for $e^{itJ}E_0$ in \cite[Lemma~3.1]{H} gives a negative binomial law for the squared coefficients with shape $\gamma$ and mean $m\le t^2$. The factorial moments of orders $j=1,\ldots,4$ are $m^j\prod_{\ell=0}^{j-1}(1+\ell/\gamma)$ by differentiating the generating function. Thus
+\[
+ \|D_0^2 e^{itJ}E_0\|\le C(|t|+|t|^4).
+\]
+For any $g\in C_c^\infty(\R)$, $g_R(x)=g(x/R)$ and $R\ge1$, Fourier inversion and closedness give
+\begin{equation}\label{eq:uniform}
+ |\langle E_n,g_R(J)E_0\rangle|\le C_g/(Rn^2)\qquad(n\ge1).
+\end{equation}
+In particular fixed-coordinate convergence for $g$ is summably dominated even after taking suprema over all $k$ in a window tending to infinity.
+
+\paragraph{Two consequences of the Gram identity.}
+If $U$ lies on this chain and is spectrally supported on $J\ge r$, then the pointwise estimate of \cite[Lemma~2.1]{G} and a geometric sum give
+\begin{equation}\label{eq:build}
+ \sup_z e^{-\nu|z|^2}|\tr(C(z)U)|^2
+     \le \|U\|_{\HS}^2\exp(-F\gamma+u-r\tau\sqrt\gamma).
+\end{equation}
+Indeed the squared pointwise bounds for $S E_j$ are $(1-e^{-2u})e^{-u(2j+k)}$, and only $u(2j+k+1)\ge F\gamma+r\tau\sqrt\gamma$ occur.
+
+Conversely let $W$ be any Hermitian contraction on $\F\otimes\VR$, writing $W_{jm}=\langle j|W|m\rangle$ for its operator entries, and put
+\[
+ \mathcal I_\nu(W)=\int e^{-\nu|z|^2}
+       \|\langle\psi_z|W|\psi_z\rangle\|_{\op}^2\,\frac{d^2z}{\pi},
+\qquad C(z)=|\psi_z\rangle\langle\psi_z|.
+\]
+For a Hilbert--Schmidt vector $V$ spectrally supported on $H\le h$, $Y=G_\nu^{-1} V$ exists there. The integral $G_\nu Y=V$ converges in trace norm since $\nu>0$. Pairing with scalar compressions of $W$ between unit reference vectors and using Cauchy--Schwarz yields
+\begin{equation}\label{eq:pair}
+ \left\|\sum_{jm}\overline{V_{jm}} W_{jm}\right\|_{\op}
+    \le \mathcal I_\nu(W)^{1/2} e^{h/2}\|V\|_{\HS}.
+\end{equation}
+The sum denotes the trace pairing, with finite rectangular compressions converging in trace norm on the $V$ side. The bound uses $\langle Y,G_\nu Y\rangle\le e^h\|V\|_{\HS}^2$.
+
+
+\section{Separated photon differences give the lower bound}
+Fix a feasible finite mixture in \eqref{eq:mix} with mean $\bar r=\sum_i p_i r_i$. Merge equal thresholds by averaging the profiles with their conditional weights, using convexity of the squared modulus. By $L^2$ approximation and normalization we may take $f_i\in C_c^\infty((r_i,\infty))$ without losing strictness. Write
+\[
+ p_\eps=\frac{1-\sqrt{1-\eps^2/4}}2,\qquad
+ K'=\frac E{p_\eps}=K+O_E(1),\qquad
+ k_i=\left\lfloor K'+\frac{\tau_\lambda}{F_\lambda}
+                    (\bar r-r_i)\sqrt K\right\rfloor .
+\]
+Then $\sum_i p_i k_i\le K'$, all $k_i=K+O(\sqrt K)$ and the differences of distinct levels tend to infinity. We will exchange the vacuum with $v=\sum_i\sqrt{p_i}|k_i\rangle$.
+
+Take first $\lambda>0$, using $\nu=\lambda$ in Section~3. Work separately on the $i$th chain, writing $J_i$ for its operator and $P_i=\mathbf 1_{\{J_i\ge r_i\}}$. To isolate the desired levels, the following coordinates of that chain must vanish:
+\[
+ \mathcal B_i=\{k_j:1\le j\le b\}\ \cup\
+                 \{k_j-k_i:k_j>k_i\}.
+\]
+All these indices tend to infinity and their pairwise gaps tend to infinity. The Gram matrix of $(P_i E_m)_{m\in\mathcal B_i}$ has smallest eigenvalue bounded below by a positive constant for large $K$. Here is a proof. For any moving index $m$ in this set consider $Z=(J_i-a_m)/b_m$. For each fixed integer $j$, $(a_{m+j}-a_m)/b_m\to0$ and $b_{m+j}/b_m\to1$. Hence at $E_m$ the moments of $Z$ converge by the tridiagonal recurrence to those of the two-sided nearest-neighbor matrix with both off-diagonal entries $-1$. The limiting measure is the law of $-2\cos\theta$ for uniform $\theta\in[0,2\pi]$, by counting closed walks. This compactly supported law is moment determinate and has no atoms. Along subsequences the threshold $(r_i-a_m)/b_m$ has a finite limit at most zero, since $m=O(K)$ and $\lambda$ is bounded. Thus the diagonal limit is at least one half. For $m'\ne m$ approximate the indicator of the limiting half-line by a fixed polynomial in $L^2$ of this law. The squared norm of the error at $E_m$ converges to this approximation error, by weak convergence, convergence of higher moments and absence of an atom at the threshold. The polynomial has zero matrix entry between $m,m'$ for large $K$ by the diverging gap. Hence the off-diagonal entries tend to zero. The claimed bound follows because there are fixed finitely many indices.
+
+Project $f_i(J_i)E_0$ orthogonally off the span of these projected vectors. The correction tends to zero in Hilbert--Schmidt norm by the Gram bound and convergence of the original coordinate sequence in $\ell^1$. The new vector stays in $\operatorname{ran}P_i$ and vanishes on $\mathcal B_i$. Divide by its zeroth coordinate, tending to one, to obtain $U_i=\sum_n d_{in}E_n$ with $d_{i0}=1$ and
+\[
+        (d_{in})_{n\ge0}\longrightarrow ((-1)^n f_{i,n})_{n\ge0}
+                                    \quad\text{in }\ell^2.
+\]
+Now set $W=\sum_i\sqrt{p_i}(U_i+U_i^\dagger)$. On the vacuum and the selected levels this is exactly $|v\rangle\langle0|+|0\rangle\langle v|$, with no other incident edges. On the complement choose a cutoff $l\to\infty$ smaller than half the minimum of all levels and nonzero pairwise differences. For $1\le n\le l$, edges join the center $n$ to the distinct leaves $n+k_i$. These stars for different centers are disjoint, and their norms $(\sum_i p_i|d_{in}|^2)^{1/2}$ are uniformly below one by strict feasibility. The remaining edges have Hilbert--Schmidt norm $o(1)$ by the displayed convergence. This proves that $W$ is a contraction. Formula \eqref{eq:build} and the choice of $k_i$ give
+\begin{equation}\label{eq:hard}
+ \sup_z e^{-\lambda|z|^2}|\tr(C(z)W)|^2
+     \le C \exp(-F_\lambda K-\bar r\tau_\lambda\sqrt K)
+\end{equation}
+because $F_\lambda(k_i+1)+r_i\tau_\lambda\sqrt{k_i+1}
+=F_\lambda K+\bar r\tau_\lambda\sqrt K+O(1)$.
+At $\lambda=0$ take the same levels defined at zero, use $0<\nu\le K^{-2}$ in the construction and then let $\nu\downarrow0$ at fixed large $K$. The separation and Gram arguments are uniform by the sequential proofs above. A weak operator limit retains the exchange and each pointwise bound, proving \eqref{eq:hard} also there.
+
+Under equality let both boxes emit a fair bit. Under the alternative use the effects $(I\pm W)/2$ for outcome one and encode the bit by two orthogonal output states. The input $\sqrt{1-p_\eps}|0\rangle+\sqrt{p_\eps}v$ has mean energy at most $E$ and yields trace distance $4\sqrt{p_\eps(1-p_\eps)}=\eps$ in the unhalved convention. For a coherent input the divergence of the alternative bit from the fair bit is at most $|\tr(C(z)W)|^2$. Revealing each classical bit before preparation makes any tester's conditional memory update and choice kernels identical under the two hypotheses given a common history. The chain rule in the alternative-to-null direction, the budget and \eqref{eq:hard} upper bound the divergence by $C M T_\lambda\exp(-F_\lambda K-\bar r\tau_\lambda\sqrt K)$. Data processing to the decision gives a lower bound $(1-2\alpha)\log((1-\alpha)/\alpha)\ge A/4$. Taking the supremum over fixed feasible mixtures proves the lower bound of Theorem~\ref{th:main}.
+
+\section{Localization of a witness with arbitrary reference}
+Fix a real $c>\mix$ and put $\nu=\lambda+K^{-4}$, $F=F_\nu$, $\tau=\tau_\nu$. Suppose along a sequence $K\to\infty$ there were Hermitian contractions $W$ on $\F\otimes\VR$ and unit vectors $\psi=\sum_{m\ge0}|m\rangle u_m$ with
+\begin{equation}\label{eq:bad}
+ \mathcal I_\nu(W)\le e^{-FK-c\tau\sqrt K},\qquad
+ \sum_m m\|u_m\|^2\le E,\qquad
+ \langle\psi,W\psi\rangle\ge2\sqrt{E/K}-K^{-2}.
+\end{equation}
+The reference and all objects except $E,c$ may vary along the sequence. We derive necessary properties and then a contradiction.
+
+\begin{lemma}\label{lem:low}
+For some constants $a\in(0,1/4)$ and $C>0$, $\|W_{jm}\|_{\op}\le K^{-10}$ in each of the following regions for all sufficiently large $K$:
+\begin{enumerate}
+ \item $m,j<aK$,
+ \item $0\le m<aK$, $aK\le j\le K$ and
+            $K-j\ge C\sqrt{K(m+\log K)}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Split the matrix unit $e=|j\rangle\langle m|$ at the spectral threshold $H=FK$. Its low part contributes at most $e^{-c\tau\sqrt K/2}$ by \eqref{eq:pair}. Write $P=\mathbf 1_{\{H>FK\}}$, $l=\lceil100\log K\rceil$. By the recurrence of $H$, with $\tau\le F$,
+\[
+ \|(H-F(m+j+1))^l e\|_{\HS}
+     \le (4F\sqrt{(m+l+1)(j+l+1)})^l .
+\]
+Indeed the two shifted entries and the diagonal deviation at every one of the first $l$ steps have sum of absolute values at most the displayed base. The ratio of this base to $F(K-m-j-1)$ is at most $1/2$ in both regions if $a$ is small enough and $C$ large enough. For the second region use $m+1\le2\sqrt{K(m+\log K)}$ and $j+l+1\le2K$. Thus $\|Pe\|_{\HS}\le 2^{-l}$.
+
+To pass to trace norm note that $\|(D+1)Pe\|_{\HS}=O(K^5)$. In fact the conjugation formula of Section~3 implies
+$\|(D+1)S y\|\le C_1\coth u\|(D+1)y\|$ by bounding the two shifts separately, first on finite vectors and then by closure. Take $y=S^*Pe$ and use
+\[
+ \|(D+1)S^*Pe\|=u^{-1}\|HPe\|\le u^{-1}\|He\|=O(K/u).
+\]
+Here $u=u_\nu\gtrsim K^{-2}$ and $\coth u=O(K^2)$. The high part is on a single difference chain, so its trace norm is the sum of its absolute entries. Split this sum after the first $N_0$ entries on the chain. The head is at most $\sqrt{N_0}\|Pe\|_{\HS}$. The tail is bounded by $C_2 N_0^{-1/2}\|(D+1)Pe\|_{\HS}$ by Cauchy--Schwarz, since the sum of the inverse squared weights on the tail is $O(1/N_0)$. For $Pe\ne0$ take $N_0=\lceil\|(D+1)Pe\|_{\HS}/\|Pe\|_{\HS}\rceil$, which gives
+\[
+ \|Pe\|_1\le C_3\|Pe\|_{\HS}^{1/2}\|(D+1)Pe\|_{\HS}^{1/2}
+            =o(K^{-10}) .
+\]
+The conclusion also holds for $Pe=0$. Pairing against scalar compressions of the contraction proves the lemma.
+\end{proof}
+
+Let $P_{\rm lo},P_{\rm hi}$ be the photon projections onto $m<aK$ and $j\ge aK$, respectively, tensored with the identity on the reference. Put $x=P_{\rm lo}\psi$, $y=P_{\rm hi}\psi$, $B=P_{\rm hi} W P_{\rm lo}$, $e_x=\sum_{m<aK}m\|u_m\|^2$, and on the high space define
+\[
+ Q_j=K/j,\qquad T_j=\sqrt K\,(Q_j-1),\qquad T_+=\max(T,0).
+\]
+Here $Q,T$ act diagonally. In particular $\|y\|^2=O(K^{-1})$. We claim that
+\begin{equation}\label{eq:dyadic}
+ \|T_+^{1/2} B(|0\rangle v)\|^2=O(\sqrt{\log K}),\qquad
+ \|T_+^{1/2}B(x-|0\rangle u_0)\|^2=O(e_x\sqrt{\log K})
+\end{equation}
+for every unit reference vector $v$. For the vacuum, outside $K-j\le C\sqrt{K\log K}$ Lemma~\ref{lem:low} makes the contribution negligible. Inside, $T_+\le C a^{-1}\sqrt{\log K}$. For nonvacuum levels group $m$ into $l\le m<2l$ with $l=1,2,4,\ldots$ up to $aK$. The same argument bounds the squared norm of the restricted operator by $O(\sqrt{l+\log K})$. In the discarded rectangle the operator norm is bounded by the number of indices per side times the maximum block norm, so the bound holds also for arbitrary references. The triangle inequality and Cauchy--Schwarz give the second estimate since $\sum_{l=1,2,4,\ldots}\sqrt{l+\log K}/l=O(\sqrt{\log K})$.
+
+
+Write $D_x=\langle Bx,Q Bx\rangle$. By \eqref{eq:dyadic},
+$D_x\le1+O(\sqrt{\log K/K})$. The low-low expectation is $O(K^{-9})$ by Lemma~\ref{lem:low}. At first we bound the high-high expectation by $O(1/K)$. Consequently
+\begin{equation}\label{eq:cross}
+ \sqrt E-O(K^{-1/2})\le \sqrt K\,\operatorname{Re}\langle y,Bx\rangle
+      \le \sqrt{(E-e_x)D_x} .
+\end{equation}
+This proves $e_x=O(\sqrt{\log K/K})$, $D_x\to1$ and $\|Bx\|\to1$. Moreover $\|(Q^{1/2}-I)Bx\|=o(1)$ since $(\sqrt t-1)^2\le|t-1|$ for $t\ge0$, the positive part of $Q-I$ contributes $o(1)$ by \eqref{eq:dyadic}, and the signed contribution tends to zero. Equality to leading order in \eqref{eq:cross} implies
+\[
+ \|\sqrt{K/E}\,Q^{-1/2}y-Q^{1/2}Bx\|=o(1)
+\]
+by expanding the square and using the energy constraint. Multiplication by the bounded $Q^{1/2}$ gives $\sqrt{K/E}\,y=Bx+o(1)$ in norm. Finally
+\[
+ \|P_{\rm hi} W Bx\|^2\le\|Bx\|^2-\|B^\dagger Bx\|^2=o(1)
+\]
+because $\|B^\dagger Bx\|\ge\|Bx\|^2/\|x\|$. Thus $\langle y,Wy\rangle=o(K^{-1})$. Replacing the initial high-high estimate in \eqref{eq:cross} gives $D_x\ge1-o(K^{-1/2})$.
+
+Let $v=u_0/\|u_0\|$ for large $K$, and put
+\[
+ v_j=W_{j0}v,\qquad p_j=\|v_j\|^2\quad(j\ge aK).
+\]
+Since $e_x=o(1)$ we have $\|x-|0\rangle v\|=o(1)$ and $\sum_{j\ge aK}p_j\to1$. We claim that for every fixed $L>0$,
+\begin{equation}\label{eq:trunc}
+                  \sum_{j\ge aK}\max(T_j,-L)p_j\ge-o(1).
+\end{equation}
+Indeed $\langle Bx,T Bx\rangle=\sqrt K(D_x-\|Bx\|^2)\ge-o(1)$. Truncating the negative part from below can only increase this expression. For the bounded negative part one may replace $x$ by $|0\rangle v$ with $o(1)$ error. For the positive part, \eqref{eq:dyadic} bounds the cross and nonvacuum errors by $O((\sqrt{e_x}+e_x)\sqrt{\log K})=o(1)$. The normalization cost is $O((e_x+\|y\|^2)\sqrt{\log K})=o(1)$. This proves \eqref{eq:trunc}.
+
+\section{Binning the vacuum row}
+Let $t_j=(K-j)/\sqrt K$. We first prove the uniform tail bound
+\begin{equation}\label{eq:tail}
+ \sum_{j\ge aK:\ t_j\ge R}p_j\le C/R^2
+              \qquad(R_0\le R\le\sqrt K)
+\end{equation}
+with fixed $C,R_0$. Use the function $g_R$ of Section~2. On the chain of difference $j$ take $V=g_R(J)E_0$ with real coefficients $b_{jn}$. We have $b_{j0}\ge1-16/R^2$ by the unit variance of $J$ at $E_0$. Also $|b_{jn}|\le C/(R n^2)$ for $n\ge1$ by \eqref{eq:uniform}. Its spectral support has
+\[
+ H\le F(j+1)+\tfrac12 R\tau\sqrt{j+1}
+                   \le FK-\tfrac13 R\sqrt K
+\]
+for large $K$ and the indicated indices, using $F\ge1\ge\tau$. By \eqref{eq:pair} and \eqref{eq:bad},
+$\|\sum_{n\ge0} b_{jn}W_{j+n,n}v\|\le \exp(-R\sqrt K/6)$.
+Take the $\ell^2$ norm over those $j$. For each fixed $n$ we have
+\begin{equation}\label{eq:column}
+                \sum_{j\ge0}\|W_{j+n,n}v\|^2\le1
+\end{equation}
+by contractivity. The triangle inequality bounds the total nonconstant contribution by $C'/R$, and there are at most $K+1$ tested indices. This proves \eqref{eq:tail}.
+
+In particular the total $t_j$-moment above $L\ge R_0$ is $O(1/L)$ by integration of the tail. On the positive side $T_j\le t_j/a$. On $t_j<-L$ one has $T_j\le-L/(1+L/\sqrt K)\le-L/2$ for fixed $L$ and large $K$. Thus \eqref{eq:trunc} bounds the mass of that negative tail by $O(1/L)+o(1)$, using the bounded positive moment. In the central interval $|t_j|\le L$ one has $T_j=t_j+O_L(K^{-1/2})$. Dropping the negative tail and subtracting the positive tail in \eqref{eq:trunc} gives
+\begin{equation}\label{eq:window}
+ \sum_{|t_j|\le L}p_j\ge1-O(1/L)-o(1),\qquad
+ \sum_{|t_j|\le L}t_j p_j\ge-O(1/L)-o(1).
+\end{equation}
+All large-$K$ central indices automatically satisfy $j\ge aK$.
+
+Partition $[-L,L]$ into finitely many intervals of length at most $\eta>0$, assigning endpoints to just one interval. For bin $i$ write $l_i$ for its left endpoint, $B_i$ for its photon indices, $P_i=\sum_{j\in B_i}p_j$. Pass to a subsequence on which all $P_i$ converge to limits $\pi_i$. Keep only positive limits and set $P=\sum_i\pi_i$. For each such bin define
+\[
+ a_{in}^{(K)}=\frac{(-1)^n}{\sqrt{P_i}}\,
+          \operatorname{Re}\sum_{j\in B_i}
+                    \langle v_j,W_{j+n,n}v\rangle .
+\]
+Thus $a_{i0}^{(K)}=\sqrt{P_i}$, and $\sum_i|a_{in}^{(K)}|^2\le1$ for each $n$ by \eqref{eq:column}. Along a further subsequence they converge coordinatewise to real $a_{in}$ with the same bounds.
+
+Pass also to a limit $b_*=\lim F/\tau\ge1$, which is finite by bounded brightness parameter. For each bin and each $g\in C_c^\infty((-\infty,s_i))$ with $s_i=c+b_*l_i$ we have
+\begin{equation}\label{eq:weak}
+                  \sum_{n\ge0} a_{in}g_n=0 .
+\end{equation}
+Indeed $V=g(J)E_0$ on the chain of difference $j\in B_i$ has spectral support below $F K+c\tau\sqrt K-\kappa\sqrt K$ for some $\kappa>0$ uniform over the bin for large $K$. This follows from
+\[
+  \frac{F K+c\tau\sqrt K-F(j+1)}{\tau\sqrt{j+1}}
+         =c+(F/\tau)t_j+O_L(K^{-1/2}).
+\]
+By \eqref{eq:pair}, pairing these vectors against the entries $W_{j+n,n}v$ costs $O_g(e^{-\kappa\sqrt K/2})$ for each $j$. The $\ell^2$ norm over the bin is still $o(1)$. Replace the coefficients of each $V$ by $((-1)^n g_n)_n$. The error in this $\ell^2$ norm is at most
+\[
+ \sum_{n\ge0}\sup_{j\in B_i}
+      |\langle E_n,g(J)E_0\rangle-(-1)^n g_n|=o(1),
+\]
+by \eqref{eq:column}, fixed-coordinate convergence and \eqref{eq:uniform}. Pairing with the unit vector $(v_j/\sqrt{P_i})_{j\in B_i}$ gives \eqref{eq:weak} by absolute summability of $(g_n)$.
+
+Fix $\delta>0$ and then take $L$ large enough that $P>\beta_\delta^2$ by \eqref{eq:window}. Lemma~\ref{lem:closure} gives functions $v_i$ supported on $[s_i-\delta,\infty)$ with means $\sqrt{\pi_i}$ and column norms at most $\beta_\delta$. Thus the weights $\pi_i/P$ and profiles $v_i/\sqrt{\pi_i}$ qualify in \eqref{eq:mix}, since $\beta_\delta^2/P<1$. Using \eqref{eq:window} yields
+\[
+ \mix\ge \frac1P\sum_i\pi_i(s_i-\delta)
+      \ge c-\delta-b_*\eta-O(1/L).
+\]
+The implicit constant can be chosen independent of $L,\delta,\eta$ since $b_*$ is uniformly bounded. First choose $\delta,\eta$ sufficiently small and then $L$ sufficiently large. This contradicts $c>\mix$ and proves impossibility of \eqref{eq:bad}.
+
+
+\section{From the witness bound to a test}
+For an alternative pair take a pure input with the required energy, enlarging its reference by purification if needed. By approaching the supremum and using trace norm duality there is a Hermitian contraction $O$ on output and reference such that
+\[
+ W=\tfrac12(\Delta^*\otimes{\rm id}_{\VR})(O),\qquad
+ \langle\psi,W\psi\rangle\ge\eps/2-K^{-2}=2\sqrt{E/K}-K^{-2}.
+\]
+This $W$ is a contraction by unital positivity of the two adjoints with reference. Its coherent compression has operator norm at most $\|\Delta(C(z))\|_1/2$, by pairing with a unit reference vector. Since \eqref{eq:bad} is impossible, every alternative for sufficiently large $K$ has
+\[
+ \int_\C e^{-\nu|z|^2}\|\Delta(C(z))\|_1^2\,\frac{d^2z}{\pi}
+               >4e^{-F_\nu K-c\tau_\nu\sqrt K}.
+\]
+This also proves the continuous converse without assuming finite output dimension, with the trace norm formulation and the corresponding bounded dual observables.
+
+For fixed finite $q$, sample amplitudes with distribution $\nu e^{-\nu |z|^2}d^2z/\pi$. The variable $Y(z)=\|\Delta(C(z))\|_{\HS}^2/4$ lies in $[0,1]$ and under the alternative has mean at least
+\[
+       d_K=\frac{\nu}{q}\exp(-F_\nu K-c\tau_\nu\sqrt K).
+\]
+Here $\|X\|_1^2\le q\|X\|_{\HS}^2$ for the $q$-dimensional output. To give an explicit test at constant risk take $J=\lceil\log_2(2/d_K)\rceil$. For at least one $1\le j\le J$ we must have $\Pr(Y\ge2^{-j})\ge d_K2^j/(4J)$, because the mean is at most $2^{-J}+\sum_{j=1}^J 2^{1-j}\Pr(Y\ge2^{-j})$.
+
+At scale $j$ draw $\lceil 20J 2^{-j}/d_K\rceil$ independent amplitudes. At each amplitude use fresh copies from the two boxes to estimate the matrix difference to Hilbert--Schmidt error $2^{-j/2}/2$ and reject if its estimated norm exceeds $2^{-j/2}$. Such precision for every amplitude simultaneously except on a probability $1/16$ event costs $O_q(2^j\log(J/d_K))$ calls per amplitude. Indeed measure a fixed Hermitian orthonormal matrix basis entry by entry, using bounded outcomes, the scalar Hoeffding inequality and a union bound over all settings and observables. The successful scale misses all amplitudes above its threshold with probability at most $e^{-5}$. Under equality good estimates never reject, while a successful hit and good estimates force rejection. This gives both errors below $1/8$ at cost $O_q(J^2\log(J/d_K)/d_K)$.
+
+The expected exponential brightness per sampled call is $\nu/(\nu-\lambda)=O(K^4+1)$. Padding with vacuum calls to satisfy the prescribed $M>1$ therefore costs only a polynomial factor. Independent repetition and majority vote give error $\alpha$ with $O(A)$ blocks. Since $F_x,\tau_x$ have bounded derivatives on compact intervals including one-sided derivatives at zero, the shift $\nu-\lambda=K^{-4}$ changes the exponent by $o(1)$. We conclude
+\[
+             \log(T_\lambda/A)\le F_\lambda K+c\tau_\lambda\sqrt K+O(\log K).
+\]
+Letting $c\downarrow\mix$ completes the proof.
+
+
+\section{Computability of the mixture coefficient}
+\begin{proposition}\label{prop:effective}
+The real number $\mix$ is computable to arbitrarily small absolute error.
+\end{proposition}
+\begin{proof}
+We give lower and upper enumerations. Neither is intended to be efficient. Use the countable family of compact tests
+\[
+ \mathbf 1_{[a,b]}(x)(x-a)^2(b-x)^2P(x),
+ \qquad a,b\in\mathbb Q,\ a<b,\quad P\in\mathbb Q[x].
+\]
+Their Gaussian coefficients and the norms of the function and its image under $\mathcal L$ are computable by polynomial integration against the Gaussian on a compact interval, for example using Taylor bounds. The first derivative is continuous across the endpoints. As in \cite[Section~2]{H}, these tests approximate any smooth compactly supported function inside a chosen open interval in the graph norm $\|g\|_2+\|\mathcal Lg\|_2$. One may divide by the two squared edge factors on a slightly larger rational interval, approximate the second derivative uniformly by rational polynomials and integrate twice. This norm controls the $\ell^1$ norm of the Hermite coefficients by Section~2.
+
+For lower bounds enumerate finite mixtures with rational thresholds and weights, using the displayed functions supported above their respective thresholds, normalized by their nonzero Gaussian means. Dovetail strict tests of the finitely many column inequalities through degree $m$ and of $\sum_i p_i\|\mathcal L f_i\|_2^2<(m+1)^2$. The latter implies every remaining inequality because $n|f_{i,n}|\le\|\mathcal L f_i\|_2$. All strict comparisons can be recognized by interval approximation when true. Every strictly feasible mixture can be approximated in mean threshold this way by $L^2$ approximation, normalization and rational perturbation, since the strict margin is uniform in $n$.
+
+For upper bounds first make the tail constants explicit. At $R\ge24$ use a cutoff equal to one for $|x|\le R/2$, zero for $|x|\ge R$ and equal to $1-3t^2+2t^3$ in between, with $t=2|x|/R-1$. This continuously differentiable function has mean at least $1-4/R^2$ and $\mathcal L$-norm at most $3/R+24/R^2\le4/R$. The proof in Section~2 gives $\Pr(r_i\ge R)\le144/R^2$ for an index sampled with probabilities $p_i$. Consequently the positive part has mean at most $30$, and its contribution beyond $L\ge24$ is at most $288/L$. To upper bound the supremum it suffices to consider mixtures of nonnegative mean, for which the negative part also has mean at most $30$. Hence the mass in $[-L,L]$ is at least $1-36/L$.
+
+Fix an integer $L\ge72$ and partition this interval into $b=2L^2$ bins with endpoints $l_i,u_i$ and width $1/L$. Assign each endpoint to a single bin. For a feasible mixture denote its bin weights by $\pi_i$, and average its normalized profiles conditionally within each nonempty bin. Multiply the averaged profile by $\sqrt{\pi_i}$ and denote its coefficients by $a_{in}$, setting them to zero for empty bins. Convexity and support give
+\begin{align*}
+ &a_{i0}\ge0,\quad 1-36/L\le \sum_i a_{i0}^2,\qquad
+                 \sum_i a_{in}^2\le1\quad(n\ge0),\\
+ &\sum_{n\ge0}a_{in}g_n=0
+   \quad\text{for every displayed compact test supported strictly below }l_i.
+\end{align*}
+The original mixture mean is at most $\sum_i u_i a_{i0}^2+288/L$.
+
+Here are finite rational upper bounds for this last expression. At stage $m\ge1$ retain coordinates through $m$ and the first $m$ tests in each bin's enumeration. On the cube $[-1,1]^{b(m+1)}$ use the grid of mesh $d=(m+1)^{-3}$, with nonnegative zeroth column. Relax each squared column bound above by $2bd$ outwards. For each test $g$ fix a computable rational $C_g>1+\|g\|_2+\|\mathcal Lg\|_2$ and choose rationals $q_n$ within $(m+1)^{-2}$ of $g_n$. Require for the grid coordinates $z_{in}$ that
+\[
+ \left|\sum_{n=0}^m z_{in}q_n\right|
+   \le \frac{C_g}{\lfloor\sqrt m\rfloor}
+               +\frac1{m+1}+\frac{C_g}{(m+1)^2}.
+\]
+Indeed the omitted tail is at most $\|\mathcal Lg\|_2/\sqrt m$ by Cauchy--Schwarz, the coefficient errors cost at most $1/(m+1)$, and coordinate rounding against the true coefficients costs at most $(m+1)d C_g$. Thus the maximum of $\sum_i u_i z_{i0}^2+288/L+2bLd$ on this finite feasible grid is an upper bound.
+
+For fixed $L$ take a subsequence of stage maximizers attaining the limiting upper value and converging coordinatewise by diagonal selection. The limiting array satisfies the unrelaxed bounds and all test identities by absolute summability. Graph norm density extends these identities to every smooth compact test below $l_i$. For any fixed $\delta>0$ take $L$ large enough that $1-36/L>\beta_\delta^2$. Lemma~\ref{lem:closure} and normalization as in Section~6 give a feasible mixture on the indices with $a_{i0}>0$, with weights $a_{i0}^2/P$ and thresholds $l_i-\delta$, where $P=\sum_i a_{i0}^2\le1$. Therefore
+\[
+  \sum_i u_i a_{i0}^2
+      \le P(\mix+\delta+1/L)\le\mix+\delta+1/L .
+\]
+The stage upper limits are consequently at most $\mix+\delta+289/L$ for all sufficiently large $L$. Dovetailing the lower and upper enumerations until the gap is below the requested tolerance proves computability.
+\end{proof}
+
+\enlargethispage{1.4\baselineskip}
+\paragraph{Scope and verification.}
+The variational formula uses the spectral and wave lemmas in the companion papers. It gives no efficiency guarantee or equality with the one-component value. The proof and any claim of priority require independent review.
+
+\begingroup\small\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{1pt}
+\bibitem{G} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R082}{R082}. \emph{Sharp exponents for coherent channel tests}.
+\bibitem{H} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R083}{R083}. \emph{A Hermite threshold for hiding photon exchange}.
+\end{thebibliography}\endgroup
+\end{document}

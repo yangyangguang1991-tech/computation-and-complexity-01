@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R066. Tomography with a budget of pairs},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R066}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Quantum tomography \hfill Mathematical result\par}
+\vspace{4pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Tomography with a budget of pairs\par}
+\vspace{4pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+On each copy the sender may choose any matching of at most \(m\) disjoint pairs on the complete graph, including all submatchings. The proposed criterion for the order \(8^{n}/\allowbreak \varepsilon ^{2}\) is \(n-2m=O(\sqrt{n}).\) Fixed blocks have a separate product design formula.\par Trace distance is half the trace norm and \(0<\varepsilon\le\varepsilon_*<2/(3\pi)\).
+\end{abstract}
+\noindent{\small\textbf{Keywords.} quantum tomography, cost of a fixed matching.}\par
+\enlargethispage{0.65\baselineskip}
+\section{Hypotheses and scope}
+The hardware matching family must be downward closed. The exact design functional and the constant multiplying sample complexity are distinct. A bound for a fixed weight and budget alone does not imply a uniform estimate in both parameters.
+\section{Mathematical argument}
+For a pair the design factor is \(1+15\) times 5 \(=\) 76. Fixed complete pairing therefore gives \(76^{n/\allowbreak 2}-1.\) At \(m=0\) it is \(10^{n}-1\). In the variable model a pair may be split. Using only complete Bell bases would lose all odd weights.
+\paragraph{Cost of a fixed matching.} A uniform two-qubit stabilizer basis contains three of the fifteen nonidentity labels. Symmetry gives inclusion probability 1/5 for each. The sum of reciprocal probabilities, including the identity, is 76. For independent matched pairs and singletons the sum factorizes as \(76^{m}\) \(10^{n-2m}\). Removing the global identity subtracts one.
+\section{Evidence and reproducibility}
+Evaluate the design cost at zero and at complete pairing. Check whether splitting a pair is permitted before comparing a variable design to a fixed one.
+\par\noindent\small For proofs see \texttt{R066.pdf}. \texttt{EVIDENCE.md} lists sources and pages. \texttt{REPRODUCE.md} describes the checks.
+\par\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\normalsize\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item Jayadev Acharya, Abhilash Dharmavarapu, Yuhan Liu, Nengkun Yu. \emph{Pauli Measurements Are Near-Optimal for Single-Qubit Tomography}. \href{https://arxiv.org/abs/2507.22001}{arXiv:2507.22001}.
+\item Kiara Hansenne, Rui Qu, Lisa T. Weinbrenner, Carlos de Gois, Haifei Wang, Yang Ming, Zhengning Yang, Paweł Horodecki, Weibo Gao, Otfried Gühne. \emph{Optimal Overlapping Tomography}. \href{https://arxiv.org/abs/2408.05730}{arXiv:2408.05730}.
+\item Chirag Wadhwa, Sitan Chen. \emph{Optimal Quantum State Testing Even with Limited Entanglement}. \href{https://arxiv.org/abs/2604.07460}{arXiv:2604.07460}.
+\end{enumerate}\endgroup
+
+\end{document}

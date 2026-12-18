@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R116. A variational formula at fixed entanglement depth},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.15pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R116}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-1.8ex plus -.4ex minus -.2ex}{.7ex plus .14ex}%
+ {\normalfont\large\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+ {1.5ex plus .2ex minus .1ex}{-.9em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlist[enumerate]{itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Measurements and circuits \hfill Mathematical result\par}
+\vspace{5pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent A variational formula at fixed entanglement depth\par}
+\vspace{5pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For fixed \(b\) the common variance and second-moment base \(C_{b}\) is the maximum over block sizes \(j\le b\) and pure j-qubit states of \(\Gamma(T_j)^{1/\allowbreak j}.\) The unrestricted base is the supremum over \(b\).
+\end{abstract}
+\noindent{\small\textbf{Keywords.} measurements and circuits, products of block bounds.}\par
+\section{Hypotheses and scope}
+The report remains unbiased on all states. The finite algebraic characterization carries no efficiency claim. It need not select the largest allowed block, and \(C_\infty\) is still unknown.
+\section{Mathematical argument}
+Each pure component can choose its own partition. Gamma multiplies across tensor products. Repetition, truncation and a return to a physical observable are required for the lower bound. A bounded mean changes the second moment by at most one.
+\paragraph{Products of block bounds.} If a block of size \(j\) contributes at most \(C_{b}^{j}\) and the functional multiplies on tensor products, a partition with sizes \(j_{1},\allowbreak \ldots ,\allowbreak j_{m}\) summing to \(k\) contributes at most \(C_{b}^{k}\). Taking a convex mixture preserves this estimate whenever the optimized functional is convex. A common partition for every component is unnecessary in that step.\par The reports are unbiased on all states. To attain the lower exponential rate one repeats an optimal block, truncates the spectral band and reconstructs a Hermitian observable.
+\section{Evidence and reproducibility}
+Check multiplicativity on tensor products and allow the partition to depend on the component of the mixture. Verify that the truncated construction yields an admissible observable.
+\par\noindent The full proofs appear in \texttt{R116.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+\item Ondřej F.K. Kalenda, Antonio M. Peralta, Hermann Pfitzner. \emph{On optimality of constants in the Little Grothendieck Theorem}. \href{https://arxiv.org/abs/2002.12273}{arXiv:2002.12273}.
+\item Omar Fawzi, Jan Kochanowski, Cambyse Rouzé, Thomas Van Himbeeck. \emph{Additivity and chain rules for quantum entropies via multi-index Schatten norms}. \href{https://arxiv.org/abs/2502.01611}{arXiv:2502.01611}.
+\item Jan Kochanowski, Omar Fawzi, Cambyse Rouzé. \emph{Two-Indexed Schatten Quasi-Norms with Applications to Quantum Information Theory}. \href{https://arxiv.org/abs/2604.14055}{arXiv:2604.14055}.
+\end{enumerate}\endgroup
+
+\end{document}

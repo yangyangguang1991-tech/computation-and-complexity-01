@@ -1,0 +1,250 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Testing equality with coherent light}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Testing equality with coherent light}
+\fancyhead[R]{\small\color{ink}CC-01 \quad v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\emergencystretch=2em
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity \quad / \quad Vol. 1}}\\[1.3em]
+{\LARGE\bfseries\color{ink}Testing equality with coherent light}\\[.75em]
+{\small Yang-Guang Yang \qquad CC-01 \quad v1.0.0}
+\end{center}
+
+
+\begin{abstract}
+We test equality of two unknown memoryless channels from a fixed number of bosonic modes to a fixed finite output. Inputs to each device must be fresh coherent states. Alternatives are separated by $\eps$ in diamond distance with an unrestricted reference and an input constraint on the $s$th photon-number moment. For the full trace norm set $K=(16E_s/\eps^2)^{1/s}$. Under a per-call intensity cap $L=o(K)$ the minimax number of calls $T$ satisfies
+\[
+ \log\big(T/\log(1/\alpha)\big)
+ =(1+o(1))\max\{K\log(K/L),2\log(1/\eps)\}
+\]
+as $\eps\to0$ and $K\to\infty$, uniformly in the risk $0<\alpha\le1/4$.
+The leading constant comes from a coherence between vacuum and a high photon level. Even unrestricted brightness leaves an exponential cost in $K$. A bound on the average of $\exp(\lambda B^\beta)$ over probe intensities $B$ gives a sharp leading logarithm for $\beta>1$. These results concern equality testing with a known separation promise.
+\end{abstract}
+
+\section{Experiment and conclusions}
+Fix integers $d\ge1$, $q\ge2$, and a real $s>0$. Let $\mathcal A$ be the Fock space of $d$ modes, with basis $|\mathbf m\rangle$ indexed by $\mathbb N_0^d$. Put $|\mathbf m|=\sum_i m_i$, $\mathbf m!=\prod_i m_i!$, $z^{\mathbf m}=\prod_i z_i^{m_i}$ and $\mathcal N|\mathbf m\rangle=|\mathbf m|\,|\mathbf m\rangle$. Write $C(z)=|\psi_z\rangle\langle\psi_z|$ for the coherent projector with
+\[
+ |\psi_z\rangle=e^{-\|z\|^2/2}
+        \sum_{\mathbf m}\frac{z^{\mathbf m}}{\sqrt{\mathbf m!}}|\mathbf m\rangle .
+\]
+The intensity $B=\|z\|^2$ is the mean photon number of this probe.
+
+Let $\Phi,\Psi$ be two unknown quantum channels from $\mathcal A$ to $\mathbb C^q$, with independent memoryless uses. For $\Delta=\Phi-\Psi$ define
+\[
+ D_{s,E_s}(\Delta)=
+ \sup_{\omega,\mathcal R:\,\tr(\mathcal N^s\omega_{\mathcal A})\le E_s}
+ \|(\Delta\otimes{\rm id}_{\mathcal R})(\omega)\|_1 .
+\]
+Here $\omega$ is a joint state with an arbitrary reference $\mathcal R$. There is no factor of $1/2$. The test distinguishes
+\[
+              \Phi=\Psi \qquad\text{from}\qquad D_{s,E_s}(\Delta)\ge\eps .
+\]
+Each call makes a classical choice of one box and one amplitude $z$, and sends that fresh coherent state. The choices may be adaptive. The tester can keep quantum memory of outputs, perform arbitrary instruments between calls and use a joint final measurement. Both maximal error probabilities must be at most $\alpha$, where $0<\alpha\le1/4$. We count calls to both devices, including vacuum calls, with a deterministic budget. No coherent control of the choice of device or of its input is allowed.
+
+Let $T_L$ be the least such budget under $B\le L$ at every call. Set
+\[
+             K=(16E_s/\eps^2)^{1/s},\qquad A=\log(1/\alpha).
+\]
+All logarithms are natural. We take $\eps\to0$ and $K\to\infty$, with no other constraint on $E_s>0$. In particular $E_s$ may tend to zero.
+
+\begin{theorem}\label{th:cap}
+For any positive $L=o(K)$, uniformly in $\alpha$,
+\[
+ \log(T_L/A)=(1+o(1))\max\{K\log(K/L),\,2\log(1/\eps)\}.
+\]
+At fixed $E_1,L,\alpha$ this gives $\log T_L\sim
+32 E_1\eps^{-2}\log(1/\eps)$ for the mean constraint $s=1$.
+\end{theorem}
+
+\begin{theorem}\label{th:other}
+For $L=\infty$, or $L\ge cK$ with fixed $c>0$,
+\[
+ \log(T_L/A)=\Theta_{d,q,s,c}\big(K+\log(1/\eps)\big).
+\]
+This same order holds under just an expected average intensity bound $T^{-1}\sum_i\E B_i\le b$ for any fixed $b>0$. Alternatively, impose just
+\[
+        T^{-1}\sum_{i=1}^T\E\exp(\lambda B_i^\beta)\le M
+\]
+for fixed $\lambda>0$, $\beta>0$, $M>1$. All expectation constraints must hold under every promised instance. With $T$ the minimum budget under this condition,
+\[
+ \log(T/A)=
+ \begin{cases}
+  (1+o(1))\max\{(1-1/\beta)K\log K,\,2\log(1/\eps)\},&\beta>1,\\[2pt]
+  \Theta(K+\log(1/\eps)),&0<\beta\le1.
+ \end{cases}
+\]
+The implicit constants may also depend on the fixed budget parameters. All bounds are uniform in $\alpha$.
+\end{theorem}
+
+\paragraph{Prior work and distinction of experiments.}
+The coherent-state expansion is standard in process tomography \cite{RK}. Pereira, Zhuang and Banchi \cite{PZB} investigate generalization from low-energy coherent tests. Our companion work \cite{Diamond} treats deterministic implications from pointwise output comparisons. Here the output dimension is fixed and we must infer a decision from quantum samples. He \cite{He} studies identity certification for a bosonic device with a fixed identity target, including brightness costs and a per-call cap. We use the same full-norm convention and distinguish input from test energy. Our null allows a pair of identical noisy channels, including one producing an unbiased classical bit. The lower bound below uses this freedom essentially. The theorems do not give a lower bound of this size for identity certification.
+
+\section{Two lower bounds against adaptive protocols}\label{sec:lower}
+We can embed binary classical outputs in the fixed output space. Under the null both boxes produce the unbiased bit at every input. Under the alternative use effects $(I+W)/2$ and $(I-W)/2$ for outcome one in the two devices, where $W$ is a Hermitian contraction. On a probe $C(z)$ the bit probabilities are $(1\pm x)/2$ with $x=\tr(W C(z))$. The divergence from the fair bit is at most $x^2$ by the chi-squared bound on relative entropy.
+
+To account for quantum memory, expose the classical bit generated immediately before preparing its basis state at each step. Conditional on these bits and all classical records, the tester's quantum memory and its kernels for subsequent choices are independent of the hypothesis on common histories. Indeed the initial memory is fixed, and every subsequent state update for a given basis state and instrument outcome is the same. By the classical chain rule, with expectation under the alternative, the transcript divergence is at most $\sum_i\E x_i^2$. Processing it to the final decision can only reduce divergence. For any valid protocol that divergence is at least
+\[
+ (1-2\alpha)\log((1-\alpha)/\alpha)\ \ge\ A/4 .
+\]
+Protocols that stop early may be padded with vacuum calls.
+
+First take $W=(\eps/2)I$. The two constant channels have separation $\eps$ and hence $T\ge A/\eps^2$. For the second construction set
+\[
+ k=\lfloor(1-\rho)K\rfloor,\qquad \rho=\max(\eps^{1/2},K^{-1/3}),
+ \qquad W=|0\rangle\langle k|+|k\rangle\langle0|,
+\]
+where $|k\rangle$ has all $k$ photons in the first mode. The state
+$\sqrt{1-p}|0\rangle+\sqrt p|k\rangle$, $p=E_s/k^s$, obeys the moment limit. Its output separation is
+\[
+      4\sqrt{p(1-p)}=\eps(K/k)^{s/2}\sqrt{1-p}\ge\eps
+\]
+eventually, since $p=O_s(\eps^2)=o(\rho)$ and $k\le(1-\rho)K$. On any coherent probe,
+\begin{equation}\label{eq:bit}
+               x^2\le 4e^{-2B} B^k/k!.
+\end{equation}
+For $L=o(K)$, this is at most $4(eL/k)^k$. Thus
+$\log(T_L/A)\ge k\log(k/L)-k-O(1)=(1-o(1))K\log(K/L)$ as a lower estimate. Without any cap, the maximum of $e^{-2B}B^k$ is at $B=k/2$, giving $x^2\le4\,2^{-k}$ and
+$\log(T_\infty/A)\ge (1-o(1))K\log2$.
+
+For the stretched exponential condition with $\beta>1$ use
+\[
+ \frac{1}{T}\sum_i\E x_i^2
+ \le \frac{4M}{k!}\sup_{u\ge0}u^k e^{-\lambda u^\beta}
+ =\frac{4M}{k!}\left(\frac{k}{e\lambda\beta}\right)^{k/\beta}.
+\]
+This gives $\log(T/A)\ge (1-1/\beta)k\log k-O_{\lambda,\beta,M}(k)$. Taking the larger lower bound in each case proves necessity.
+
+\section{Sharp total degree for the upper bound}
+Here is a quantitative interpolation estimate. It is important to charge the factorials only for coefficients actually extracted. Write $E_{\mathbf m\mathbf k}=|\mathbf m\rangle\langle\mathbf k|$ and $g=|\mathbf m|+|\mathbf k|$.
+
+\begin{lemma}\label{lem:grid}
+Suppose $K\ge2$, $K\le J<D\le3K$ are such that $J,D$ are integers, and $0<L\le K/(16e)$. Put $\ell=\log(K/L)$. There is a grid of $(D+1)^{2d}$ probes of intensity at most $L$ such that if every grid comparison has trace norm at most $\eta$, then
+\[
+ \sum_{g\le J}\|\Delta(E_{\mathbf m\mathbf k})\|_1
+ \le e^{J\ell/2+C_d K}\left(\eta+e^{-D\ell/2}\right).
+\]
+The sum is over all pairs of multi-indices of the indicated total degree or less. The constant $C_d$ is independent of $q,s,E_s,K,L$.
+\end{lemma}
+
+\begin{proof}
+Use $z_j=\sqrt{L/(2d)}(x_{2j-1}+{\rm i}x_{2j})$ and take the tensor grid of the $D+1$ roots of the Chebyshev polynomial of degree $D+1$ on $[-1,1]$ in every coordinate. Truncate $e^{\|z\|^2}\Delta(C(z))$ at total degree $D$. The homogeneous component of degree $g$ has trace norm at most
+\[
+  2\sum_{a=0}^g\frac{\|z\|^g}{\sqrt{a!(g-a)!}}
+  \le 2\sqrt{g+1}\,(2eL/g)^{g/2}\quad(g>0).
+\]
+Indeed the ket of degree $a$ has norm $\|z\|^a/\sqrt{a!}$ by the multinomial identity. Every channel contracts trace norm on all trace-class operators, since its adjoint is unital completely positive and operator-norm contractive. The remaining estimates follow by Cauchy--Schwarz and $g!\ge(g/e)^g$. Bounding $2eL/g\le2eL/K\le1/8$ and summing the geometric tail gives a bound $e^{-D\ell/2+O(K)}$ on the discarded part. The truncated polynomial has norm at most $e^L\eta+e^{-D\ell/2+O(K)}$ at the nodes.
+
+For a polynomial of degree at most $D$ in each of $2d$ real variables, discrete cosine orthogonality at those nodes bounds each Chebyshev coefficient in norm by $2^{2d}$ times the maximum nodal norm. The coefficient sum of the univariate Chebyshev polynomial of degree $j$ in ordinary powers is at most $3^j$ in absolute values, by the three-term recurrence. Hence the sum of monomial coefficient norms costs at most $2^{2d}(D+1)^{2d}3^{2dD}$. The formal change $x_{2j-1}=(u_j+v_j)/2$, $x_{2j}=(u_j-v_j)/(2{\rm i})$ does not increase this sum. The coefficient of $u^{\mathbf m}v^{\mathbf k}$ is now
+\[
+       \frac{(L/(2d))^{g/2}}{\sqrt{\mathbf m!\mathbf k!}}\,
+                           \Delta(E_{\mathbf m\mathbf k}).
+\]
+For $g\le J$ removing the scalar costs at most $(2dJ/L)^{J/2}$. All remaining factors are covered by $e^{C_d K}$. This proves the lemma.
+\end{proof}
+
+\subsection{The moment constraint}
+For $L=o(K)$ put
+\[
+ \ell=\log(K/L),\qquad
+ \delta=\max\{\ell^{-1/2},\,\eps^{1/(3s+3)},\,K^{-1/3}\}.
+\]
+For sufficiently large $K$ along this limit take
+\[
+ j=\lfloor(1+\delta)K\rfloor,\quad h=\lfloor\delta K\rfloor,\quad
+ J=\lceil(1+3\delta)K\rceil,\quad D=\lceil(1+6\delta)K\rceil ,
+ \qquad \eta=e^{-(1+5\delta)K\ell/2}.
+\]
+In this display and below $\lfloor(1+\delta)K\rfloor$ means the floor of the entire product, and similarly for ceilings. The grid of Lemma~\ref{lem:grid} guarantees a coefficient sum
+\begin{equation}\label{eq:units}
+ U\le 2\exp\big(-\delta K\ell/2+C_d K\big)
+                  =o(\delta K^{-s/2})
+\end{equation}
+if every output comparison there is at most $\eta$. The rounding of $J$ is harmless since $\delta K\to\infty$. In addition require the vacuum comparison to be at most $\delta^2\eps$.
+
+Take a joint state $\omega$ obeying the moment bound. Let $P$ project onto photon numbers up to $j$ and include the identity on the reference. Then
+\[
+ \|\omega-P\omega P\|_1\le
+   2\sqrt{\tr((I-P)\omega)}\le2\sqrt{E_s/(j+1)^s}.
+\]
+Indeed factor $(I-P)\omega+P\omega(I-P)$ through $\omega^{1/2}$ and apply the Hilbert--Schmidt product inequality. The resulting output contribution is at most
+\[
+    4\sqrt{E_s/(j+1)^s}\le\eps(1+\delta)^{-s/2}.
+\]
+Inside $P$, the block with both occupations above $h$ is positive of trace at most $E_s/(h+1)^s$. Its output norm is bounded by
+\[
+      2E_s/(h+1)^s\le\eps^2/(8\delta^s)=o(\delta\eps).
+\]
+All other pairs have total degree at most $j+h\le J$. The vacuum block contributes at most $\delta^2\eps$. Every other pair in this range has reference block of norm at most $\sqrt{E_s}$, since at least one occupation is nonzero. In detail, writing
+$p_{\mathbf m}=\tr\langle\mathbf m|\omega|\mathbf m\rangle$, the trace norm of the block indexed by $\mathbf m,\mathbf k$ is at most $\sqrt{p_{\mathbf m}p_{\mathbf k}}$ by the same factorization, and every nonzero occupation has probability at most $E_s$. Thus the contribution of these pairs is at most $\sqrt{E_s}\,U=o(\delta\eps)$ by \eqref{eq:units}. This step allows $E_s$ to be arbitrarily small in the stated regime. In total,
+\[
+ D_{s,E_s}(\Delta)\le\eps(1+\delta)^{-s/2}+o(\delta\eps)<\eps .
+\]
+Consequently any promised alternative violates at least one of the grid or vacuum thresholds.
+
+\section{From output comparisons to a decision}
+In a fixed output dimension $q$, testing equality at a specified input against trace norm greater than $u$ costs at most $C_q u^{-2}\log(C_q/\gamma)$ calls for risk $\gamma$. For example, estimate the diagonal entries and the real and imaginary parts of each off-diagonal entry on independent copies, using the coordinate projectors and Hermitian real and imaginary combinations of matrix units. These observables have operator norm at most one. By Hoeffding's inequality and a union bound, coordinate errors below $u/(16q^{3/2})$ suffice on each box with this number of calls. Indeed $\|X\|_1\le\sqrt q\|X\|_{\mathrm F}$, so the two reconstructed matrices give a trace-norm difference within $u/2$ of the true value. Reject if the estimate exceeds $u/2$.
+
+With $m=(D+1)^{2d}$, compare the grid and the vacuum with individual risks $\alpha/(m+1)$ and reject on any rejection. Under equality this controls the total false-positive risk. Under the alternative the point violating its threshold witnesses the required power. We obtain
+\[
+  T_L\le C_q\big(m\eta^{-2}+\delta^{-4}\eps^{-2}\big)
+                 \log(C_q(m+1)/\alpha).
+\]
+After division by $A$ and taking logarithms, the overhead beyond
+$\max\{(1+5\delta)K\ell,\,2\log(1/\eps)\}$ is $O_{q,d}(\log K)$ since $A\ge\log4$ and $\delta\ge K^{-1/3}$. This proves Theorem~\ref{th:cap}.
+
+\paragraph{Large caps.}
+Use $L_0=\exp(-b_0)K\le cK$ for a sufficiently large fixed $b_0$. In the previous argument set $\delta=1/10$, $\ell=b_0$, and use $L_0$ in Lemma~\ref{lem:grid}. Choose $b_0$ large enough that the right side of \eqref{eq:units} decays exponentially in $K$. Replace the vacuum threshold by
+$\frac14[1-(1+\delta)^{-s/2}]\eps$. The discarded high block now costs $O_s(\eps^2)$, so the same implication and decision rule hold for small $\eps$. This proves the upper bound $\log(T_L/A)=O_{d,q,s,c}(K+\log(1/\eps))$.
+
+\paragraph{Average budgets.}
+Given any protocol with cap $L_0$, insert vacuum calls and ignore their outputs. For a mean bound $b$ it suffices to multiply the call count by $\lceil1+L_0/b\rceil$. For the exponential moment budget it suffices to multiply by
+$\lceil1+(\exp(\lambda L_0^\beta)-1)/(M-1)\rceil$. Both prescriptions hold even pathwise. For the mean or $0<\beta\le1$ use the preceding $L_0=\exp(-b_0)K$. For $\beta>1$ take $L_0=K^{1/\beta}$ and invoke Theorem~\ref{th:cap}. The added logarithm is $O_{\lambda,M}(K)$, negligible relative to $K\log K$. This proves Theorem~\ref{th:other}.
+
+\paragraph{Scope.}
+For the uncapped leading constant under the additional hypotheses of the sharp asymptotic theorem, see \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R082/papers/0012/main.pdf}{R082, paper 0012}.\par We determine the leading logarithm in the small-cap and superlinear exponential-moment regimes. A multiplicative estimate for the number of calls itself and the leading exponential constant at unrestricted brightness remain open. The fixed output dimension is used in the sampling upper bound. The deterministic comparison step has no output dimension restriction. The lower bounds use only binary outputs, one occupied input mode and no reference in the separating witness. AI tools assisted the mathematical writing and verification.
+
+% Keep each short list of references together.
+\par\noindent\begin{minipage}{\linewidth}
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{RK} S.~Rahimi-Keshari, A.~Scherer, A.~Mann, A.~T.~Rezakhani, A.~I.~Lvovsky and B.~C.~Sanders.
+\emph{Quantum process tomography with coherent states}.
+New J.\ Phys.\ \textbf{13}, 013006 (2011). \hx{1009.3307}.
+\bibitem{PZB} J.~L.~Pereira, Q.~Zhuang and L.~Banchi.
+\emph{Out-of-Distribution Generalization for Learning Quantum Channels with Low-Energy Coherent States}.
+PRX Quantum \textbf{6}, 040306 (2025). \hx{2502.04454v2}.
+\bibitem{He} Z.~He. \emph{Brightness limits in quantum channel certification with coherent light}.
+Zenodo preprint, version 1.0, 25 October 2026.
+\href{https://zenodo.org/records/23644816}{doi:10.5281/zenodo.23644816}.
+\bibitem{Diamond} Y.-G. Yang. \emph{Sharp energy-constrained diamond bounds from coherent probes}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R082/papers/0001/main.pdf}{CC-01, R082, v1.0.0}.
+\end{thebibliography}
+\end{minipage}\par
+\end{document}

@@ -1,0 +1,239 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Sharp message tails for implementing a four-output channel}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Interactive protocols on independent bits}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\LO}{\overline{\mathrm{LOCC}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\G}{\Delta_{\rm unif}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Sharp message tails for implementing\\[.18em]a four-output channel}\\[.8em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+We analyze an interactive sampling problem with independent binary inputs. At a successful transcript one input is revealed and the other has a specified posterior bias. A geometric protocol simultaneously minimizes the probability of running past each deadline among all almost surely successful protocols. Its expected length is exactly $2+1/(2a)$ for bias $a$. With abort allowed, the best finite-deadline performance has a different formula. For exact output simulation with a deadline of $m$ messages, the optimal additional information is of order $((1-a)/(1+a))^m$. The same scalar geometry provides a shorter initialization of a local discrimination protocol for maximally entangled qubits.
+\end{abstract}
+
+\section{A channel and its posterior specification}
+Alice and Bob hold independent uniform signs $A,B\in\{-1,1\}$. They have private coins and may use public coins. A turn consists of a public message from one party, with the sender and whether to continue determined by the public transcript, including the public coins. No timing information is sent. Either party may start. The number of messages is charged, with arbitrary alphabets allowed. The constructions use binary messages.
+
+Fix $0<a<1$ and the set
+\[
+ \mathcal T=\{(1,a),(-a,1),(-1,-a),(a,-1)\},\qquad
+ q=(1-a)/(1+a).
+\]
+One desired channel has public outputs $z=(x_z,y_z)\in\mathcal T$ with
+\[
+             \Pr(z\mid A=i,B=j)=\tfrac14(1+i x_z)(1+j y_z).
+\]
+The four probabilities sum to one. We require that given the output, the entire public transcript give no additional information about the inputs. Equivalently on every successful transcript, up to null events, the posterior means of $(A,B)$ must equal its reported point $z$. This condition is essential. If only the output distribution mattered the parties could simply reveal both inputs and sample publicly.
+
+To justify the equivalence for protocols that always succeed, at a transcript the input bits are conditionally independent. Indeed the private data of the parties, including coins, start independent given the public randomness, and a message conditions only the sender's side given the past. Thus the two posterior means $X,Y$ form a martingale from $(0,0)$ changing one coordinate at a time. Their product is a martingale as well. At a finite or almost surely finite terminal time the three means of $X,Y,XY$ are zero by bounded convergence. On $\mathcal T$ this forces probability $1/4$ for each point. The two opposite pairs must have equal total masses by the product condition, and both differences within the pairs vanish by the two linear conditions. Bayes' rule gives exactly the stated channel.
+
+Conversely, a binary split of a posterior mean $x$ to values $x_j$ with probabilities $p_j$ is implemented by the sender using conditional probabilities $p_j(1+i x_j)/(1+i x)$ at input $i$. If the denominator is zero the input is conditionally impossible. Conditional probabilities sum to one by the mean constraint. This realizes all binary splits below by local coins.
+
+\section{Stopping with probability one}
+\begin{theorem}
+Write $\tau$ for the number of messages in a protocol with no abort and almost sure termination. The following lower bounds hold simultaneously, and a single protocol attains all of them.
+\[
+ \Pr(\tau>0)=\Pr(\tau>1)=1,\qquad
+ \Pr(\tau>m)\ge \frac{q^{m-2}}{1+a}\quad(m\ge2).
+\]
+In particular $\min\E\tau=2+1/(2a)$, and no finite worst-case message bound suffices.
+\end{theorem}
+\begin{proof}
+Every conditional state in such a protocol lies in the square $[-a,a]^2$ or on one of the four segments from its corners to the targets, for example $[a,1]\times\{a\}$. In fact $(X-a)_+ |Y-a|$ is separately convex and vanishes at all four targets. Since only one coordinate changes at a time, conditional Jensen and bounded convergence make it zero at every node, hence $X>a$ implies $Y=a$. Apply the other three rotations by multiples of $90^\circ$. This gives the claimed restriction. After one message the unchanged coordinate is zero, so a target cannot yet be reached.
+
+Let $H$ be one on the square and linear from one to zero on each of the four attached segments. For a step with mean $(x,y)$ the expected next $H$ is at least $qH(x,y)$. By rotation it suffices to check changes of $x$. When $|y|<a$ the whole available slice has value one. For $|y|>a$ there is only one available point on the slice. At $y=a$ the available interval is $[-a,1]$. The affine minorant $(1-x)/(1+a)$ of $H$ is at least $qH$ on that interval. The case $y=-a$ follows by inversion. After two messages $\E H\ge1/(1+a)$ since the first changed coordinate is in $[-a,a]$, and the only chance of decreasing $H$ on the second turn is when the first value is an endpoint. Then the affine minorant is evaluated at the other coordinate's old value zero. Holding stopped paths fixed, $H$ vanishes on completed transcripts and is at most one. This proves the tail lower bound.
+
+Alice first splits zero equally to $\pm a$. Conditional on $X=\sigma a$, Bob splits zero to $-\sigma$ with probability $a/(1+a)$ and $\sigma a$ otherwise. The former ends immediately. In the latter case we are at a corner of the square. From $(\sigma a,\sigma a)$ Alice splits to $\sigma$ with probability $1-q$ and to $-\sigma a$ otherwise. From $(-\sigma a,\sigma a)$ Bob makes the corresponding split to $\sigma$ or $-\sigma a$. Each failed attempt changes one sign and leaves the other party to try. The successful points are exactly the desired targets. The mean identity is $(1-q)-qa=a$. The construction attains all the bounds. Summing the tails proves the expectation claim.
+\end{proof}
+
+\section{An exact deadline with abort}
+Now a terminal transcript is allowed to abort. The posterior restriction applies to successful transcripts alone. No secrecy condition is imposed on a failed transcript. By applying a public uniform quarter-turn rotation to a protocol and undoing it on the output, we can equalize the four success masses. Such rotations are signed permutations of two inputs and are implemented by relabeling signs and exchanging roles. Therefore, for overall failure $R$, the successful part of the channel can be required to equal
+\[
+      \Pr(Z=z\mid A=i,B=j)=(1-R)(1+i x_z)(1+j y_z)/4.
+\]
+In particular, the probability of failure is the same on every input. The optimal average failure below is also the optimal worst-input failure.
+
+\begin{theorem}\label{th:abort}
+With a deadline of $m$ messages the minimum abort probability is
+\[
+ R_0=R_1=1,\qquad R_2=\frac{1-q}{2},\qquad
+ R_m=\frac{q^{m-3}}{2}\min\{q,1-q\}\quad(m\ge3).
+\]
+The choice of the smaller term changes at $a=1/3$.
+\end{theorem}
+\begin{proof}
+Batch consecutive messages from the same party into a single message, padding stopped paths by null moves. A public starting choice cannot improve the minimum, and the two choices have equal values by rotation. We can therefore alternate starting with Alice. A single real-valued posterior split takes the lower convex envelope in the changed coordinate. Indeed a supporting lower affine function gives the conditional Jensen bound, and a chord through the prescribed mean is implemented by a binary message. For the finite recursions below the lower hull is attained. Earlier success is retained by holding the state fixed.
+
+Use the knots $K=\{-1,-a,a,1\}$. On each closed grid rectangle the terminal cost, zero on the four targets and one elsewhere, is separately concave. Suppose the continuation cost has this property. On each interval an interior value is at least the interpolated value at its endpoints, so the lower hull uses only knots. It is affine between successive knots. For the other variable the optimized function is an infimum of nonnegative weighted sums of concave functions on each knot interval, hence concave there. This proves the induction including arbitrary message alphabets.
+
+Let $f_j,g_j$ denote the costs with $j$ moves left, next updating $x$, at $(a,a),(-a,a)$ respectively. Initially $f_0=g_0=1$. For the updates on $y=a$ the four continuation values in increasing knot order are
+\[
+          L_j,\quad f_{j-1},\quad g_{j-1},\quad 0,
+          \qquad L_1=1,\quad L_j=1-q\quad(j\ge2).
+\]
+Indeed, at $x=-1$ only $y=-a$ is acceptable and $x$ is frozen. Starting at $y=a$ the maximum mass at $-a$ is $q$ by the mean constraint, attained by placing all residual mass at $1$. Rotation gives the two middle entries. The possible supporting chords now give
+\begin{align*}
+ f_j&=\min\{g_{j-1},\,q f_{j-1},\,(1-a)L_j/2\},\\
+ g_j&=\min\{f_{j-1},\,(1+a)L_j/2,\,(1-q)L_j+q g_{j-1}\}.
+\end{align*}
+We obtain $f_1=q/(1+q)$ and $g_1=1/(1+q)$. For $j\ge2$,
+\[
+    g_j=q^{j-2}\frac{\min\{q,1-q\}}{1+q},\qquad f_j=qg_j .
+\]
+For $j=2$ substitute directly. Thereafter $f_{j-1}=qg_{j-1}$ is no greater than either alternative for $g_j$, and $q f_{j-1}$ is minimal for $f_j$.
+
+At the root with $m\ge2$ the first split may be restricted to knots. By inversion the costs at opposite knots are equal, so it suffices to choose the better absolute value. At $|x|=1$ the cost is $a/(1+a)=(1-q)/2$. At $x=a$, the values along the four $y$ knots are $0,g_{m-2},f_{m-2},L_{m-1}$, by rotation and inversion. Write $f,g,L$ for these last three parameters with their indicated subscripts. The four chord costs at zero are
+\[
+    \frac{f}{1+a},\qquad \frac{L}{2},\qquad
+    \frac{f+g}{2},\qquad \frac{g+aL}{1+a}.
+\]
+For $m=2$ none improves the pure first split. For $m=3$ the first two are $q/2,(1-q)/2$. For $m\ge4$ the first is minimal by $f=qg$ and the formula for $g$. This proves the stated values. An optimum can be attained using only binary splits.
+\end{proof}
+
+For clarity, the minimizing two-message protocol first reveals $A$. It hits the compatible target by splitting the other coordinate to its desired bias or to the far opposite endpoint. On failure both bits can be exposed. This explains why the two-message failure can be strictly smaller than the overrun probability in a protocol that must eventually succeed with perfect transcript privacy.
+
+\section{Small errors at every leaf}
+The previous theorem charges unit cost at every non-target point. It leaves open the possibility of approaching all targets extremely closely while hitting none of them. The next result rules out any improvement in the exponential base, even for high powers of the error.
+
+Write $D(x,y)=\min_{z\in\mathcal T}\|(x,y)-z\|_\infty$. Allow any martingale in the full square $[-1,1]^2$ starting at zero, with a single coordinate chosen from the public past to move at each step. A randomized choice may be included in the past. Stopped paths are held fixed.
+
+\begin{theorem}\label{th:robust}
+For every fixed $0<a<1$ and $0<p<\infty$, there are positive constants $c,C$ depending only on $a,p$ such that
+\[
+ c q^m\ \le\ \inf \E D(X_m,Y_m)^p\ \le\ C q^m
+ \qquad(m\ge0).
+\]
+No output correctness condition is needed for the lower bound.
+\end{theorem}
+\begin{proof}
+The stopped geometric protocol gives the upper bound since $D\le2$. For the lower bound it suffices to prove the result for $p\ge2$, using $D^p\ge 2^{p-2}D^2$ for smaller positive powers.
+
+Write $r=1-a$, let $U(x,y)=(-y,x)$ and put
+\[
+ H(x,y)=\min\{1,(1-\max(|x|,|y|))/r\}.
+\]
+\[
+ F(x,y)=\sum_{j=0}^3 \phi(U^j(x,y)),\quad
+ \phi(x,y)=(x-a)_+^p |y-a|^p.
+\]
+The separately convex $F$ vanishes at every target. More precisely
+$F\le 4\cdot 2^p D^p$ since in each term one factor before taking powers vanishes at a nearest target and is 1-Lipschitz, and the other is bounded by two. Also $H\le D/r$. Thus for all $j\le m$,
+\begin{equation}\label{eq:defect}
+ \E F(X_j,Y_j)\le \E F(X_m,Y_m)\le 4\cdot 2^p \E D(X_m,Y_m)^p.
+\end{equation}
+
+We use a family of convex functions with scale depending on the remaining number of messages. For $n\ge0$ write
+\[
+ d_n=d_0 q^{n/(2(p-1))},\quad d_0=\frac1{8(p-1)},\qquad
+ J_n(w)=\frac{w^p}{(w+d_n)^{p-1}}\quad(w\ge0).
+\]
+This is a perspective of $u\mapsto u^p$ evaluated at $(w,w+d_n)$, hence convex. It is increasing by differentiation. Directly,
+\[
+ w-(p-1)d_n\le J_n(w)\le w,\qquad
+ J_{n-1}(w)\ge\sqrt q\,J_n(w)\quad(n\ge1).
+\]
+The first lower bound follows by the tangent inequality for $(1+t)^{1-p}$.
+
+For $n\ge1$ set $\delta_n=\min(a,r)/(8(n+1)^2)$ and
+\[
+ b_n=\frac{1-\delta_n/r-(p-1)d_{n-1}}{1+\delta_n/(1+a)} .
+\]
+All $b_n$ lie in $(0,1)$, and $B=\prod_{n=1}^\infty b_n>0$ since $\sum_n(1-b_n)<\infty$. With $n$ messages remaining write $H',F'$ for the values after one step. We claim that conditionally on the past,
+\begin{equation}\label{eq:step}
+    \E J_{n-1}(H')\ \ge\ q b_n J_n(H)-2\delta_n^{-2p}\E F'.
+\end{equation}
+By rotation and simultaneous inversion we need only consider a change $x\mapsto x'$ at fixed $y\ge0$. Put $\delta=\delta_n$, $h_y=\min(1,(1-y)/r)$.
+
+If $y\ge a+\delta$, then $H'=h_y$ unless $|x'|>y$. On this exceptional set $F'\ge\delta^{2p}$, by using $\phi(x',y)$ for positive $x'$ and $\phi(-x',-y)$ for negative $x'$. Elsewhere $J_{n-1}(H')\ge\sqrt q J_n(h_y)\ge q b_n J_n(H)$. The right side without the error term is at most one, proving the claim in this case.
+
+If $0\le y<a+\delta$, put $w=(1-x')/r$. Whenever $x'\ge-a-\delta$,
+\[
+        H'\ge\min(1-\delta/r,w),\qquad
+        qJ_n(w)\le q w\le1+\delta/(1+a).
+\]
+Here the contribution of the negative end of the $x'$ interval to $H'$ is bounded below by $1-\delta/r$. If the displayed minimum is $w$, the scale comparison gives $J_{n-1}(H')\ge q b_n J_n(w)$. Otherwise the tangent bound gives the same inequality by the definition of $b_n$. When $x'<-a-\delta$ we have $F'\ge\delta^p a^p\ge\delta^{2p}$ and $qJ_n(w)\le2/(1+a)$. Thus for every $x'$,
+\[
+ J_{n-1}(H')\ge q b_n J_n(w)-2\delta^{-2p}F'.
+\]
+Conditional Jensen and $\E w=(1-x)/r\ge H$ give \eqref{eq:step}.
+
+Iterate from $n=m$ down to one. The error incurred at remaining time $n$ is multiplied by at most $q^{n-1}$ in the final lower bound. With $D_m=D(X_m,Y_m)$, \eqref{eq:defect} yields
+\[
+ \E J_0(H(X_m,Y_m))\ge
+    B q^m J_m(1)
+    -8\cdot 2^p\left(\sum_{n\ge1}q^{n-1}\delta_n^{-2p}\right)\E D_m^p .
+\]
+The series is finite. Since $J_m(1)\ge J_0(1)>0$ and $J_0(H)\le d_0^{1-p} D_m^p/r^p$, rearranging proves the theorem.
+\end{proof}
+
+\section{Exact outputs with limited additional information}
+Let $T$ be the whole public record including all public coins, with $Z$ the announced output, a function of $T$. Use natural logarithms. Among protocols with at most $m$ messages producing the prescribed output distribution \emph{exactly on each input}, write
+\[
+       L_m=\inf I((A,B);T\mid Z).
+\]
+Here the symbol $L_m$ is local to this section. The conditional information measures what the transcript adds to the output.
+
+\begin{theorem}\label{th:info}
+For $m\ge2$ we have $L_m=\Theta_a(q^m)$. For $k$ independent pairs of inputs and the exact product output channel, with $m$ messages of unrestricted size shared among all copies, the analogous infimum is $\Theta_a(kq^m)$ uniformly in $k,m$. With a prescribed first speaker the infimum is exactly $k$ times the corresponding one-copy infimum with that speaker. Thus as $k/\epsilon\to\infty$ the least worst-case number of messages for total additional information at most $\epsilon$ is
+\[
+             \frac{\log(k/\epsilon)}{\log((1+a)/(1-a))}+O_a(1).
+\]
+\end{theorem}
+\begin{proof}
+The conditional information is the expected relative entropy between the posterior given $T$ and the posterior given $Z$. For any transcript the distance in total variation between these laws is at least half the larger difference of their two sign means. Pinsker's inequality gives a lower bound of $\frac12\E D(X_m,Y_m)^2$. Apply Theorem~\ref{th:robust}.
+
+For the upper bound run the perfect protocol for $m-2$ messages. On unfinished records reveal both inputs with two messages, and sample publicly from the conditional law of the final output of the original protocol given that prefix and the two inputs. This gives exactly the same input-output law. The new public randomness is independent before its use. On early completed paths the posterior still equals the required one. On every other path the conditional divergence of the point mass of the two inputs from the prescribed output posterior is at most $\log(2/(1-a))$, since that posterior puts mass $(1\pm a)/2$ on its two possible input pairs. The exceptional probability is $O_a(q^m)$.
+
+For the direct sum, let $V_i=(A_i,B_i)$ and use superscript $k$ for vectors of copies. Conditional independence of the $V_i$ given $Z^k$ and conditional subadditivity of entropy give
+\[
+ I(V^k;T\mid Z^k)\ge\sum_i \bigl[H(V_i\mid Z_i)-H(V_i\mid T)\bigr]
+ =\sum_i I(V_i;T\mid Z_i).
+\]
+Each term is at least $L_m$. To realize the induced single-copy protocol each party privately samples their other input signs. The entire simulated public transcript is retained and $Z_i$ is reported. For a prescribed first speaker the same proof gives the corresponding fixed-speaker lower bound. Run independent near minimizers with that speaker in parallel. Consecutive messages by the same speaker can be batched without changing the record up to recoverable encoding, and stopped copies can be padded. The resulting $m$ alternating messages carry all copies and their information costs add. This proves exact additivity with a prescribed starter. The upper-bound protocol in the preceding paragraph can use a prescribed starter, revealing the two inputs in alternating order on the residual paths. Hence the two-sided order holds with either convention. Taking logarithms gives the depth assertion.
+\end{proof}
+
+\section{A shorter initialization for a quantum protocol}
+We apply the upper bound construction of Section 2 to the algebraic-height ensemble in the companion paper \cite{cycle}. To avoid confusion with the scalar $a$, write $u,v$ for the two unit directions in that paper, and set $a=\lambda=0.57027488\ldots$ in this paper. Under the maximally mixed input the normalized product effects have directions $(x u,y v)$. A posterior split of $x$ or $y$ is an admissible local split by the effect construction in \cite{cycle}. The two identities there are
+\[
+ \beta_A T_1^+(u)+\beta_B T_3^+(u)=a v,\qquad
+ \beta_A T_2^-(v)+\beta_B T_4^-(v)=-a u.
+\]
+Consequently each point of $\mathcal T$ can be finished by one further local turn, using the appropriate identity up to simultaneous negation. In particular the branch $(\sigma a,-\sigma)$ on the second message is already ready for the second identity. The other branch $(\sigma a,\sigma a)$ starts the geometric attempts.
+
+Counting the final local split, the expected number of turns for the trace law is $3+1/(2a)$, compared with $3+1/(1-q)$ in the previous initialization. The saving is exactly half a turn. For each actual quantum input the probability of any event on the tree is at most four times its trace probability, by positivity of the associated effect and the ambient dimension four. Hence termination still holds almost surely, and the corrected reward at each final product still saturates the separable bound. The optimality statements for the scalar process concern protocols restricted to these two lines and these four finishing states. We have given an upper bound for the unrestricted quantum problem.
+
+\section{Scope and checks}
+The four points have the classical Tartar square geometry after rescaling. Basu, Khorasgani, Maji and Nguyen \cite{bkmn,bkmn25} study the connection of two-party randomized computation with iterated convexification and lamination hulls. In particular their four-output bound concerns functions admitting a bounded exact protocol. Our almost surely finite protocol has unbounded depth. Our calculations concern the full deadline curve and the size of the error at finite depth. The singular perturbation energy in \cite{machill} has a spatial cost, different from our count of coordinate updates. We make no priority claim.
+
+The attached \texttt{post\_tail\_check.py} independently applies the two alternating hull iterations on a rational grid containing zero, checks the corner costs and tests the pointwise estimates used in Theorem~\ref{th:robust}. It uses exact fractions. Its 1,850 deadline cases and 13,502 potential evaluations are regression checks. The arguments above cover all real $0<a<1$ and all finite deadlines. The exact leading coefficient for the conditional information, additivity for unrestricted random starters, and the unrestricted quantum decay base are left open.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{cycle} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R086}{R086}. \emph{Unbounded communication depth for optimal discrimination of four maximally entangled qubit pairs}.
+\bibitem{bkmn} S. Basu, H. A. Khorasgani, H. K. Maji and H. H. Nguyen. \href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN23.pdf}{\emph{Randomized Functions with High Round Complexity}}. TCC 2023.
+\bibitem{bkmn25} S. Basu, H. A. Khorasgani, H. K. Maji and H. H. Nguyen. \href{https://www.cs.purdue.edu/homes/hmaji/papers/FOCS:BKMN25.pdf}{\emph{Solving Linear Inequalities over the Space of Convex Sets \& its Applications to Cryptography and Hydrodynamics}}. FOCS 2025.
+\bibitem{machill} L. Machill. \href{https://arxiv.org/abs/2611.09500}{\emph{Sharper energy scaling bounds of the singularly perturbed Tartar square}}. Preprint, November 2026.
+\end{thebibliography}
+\end{document}

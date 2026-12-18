@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Coherent probe counts at varying test energy}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Coherent probes at varying test energy}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Coherent probe counts at varying test energy}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+We determine the number of prescribed coherent probes needed to control the energy-constrained diamond norm of a channel difference at a single test energy $E$ that may grow with the required accuracy. Write $H=\log(1/\eta)$ for the comparison tolerance $\eta$, let $L$ be the intensity cap on each probe and put $n=\max(1,H/\log(e+H/L))$. For fixed mode count $d$, the optimum number of settings for a guarantee $C_*\sqrt{E/n}<2$ has order $(En)^d\log(e+n/E)$, uniformly over $E\ge1$ and $0<L\le\infty$ for sufficiently large fixed $C_*$. We extend the algebraic curves of the companion fixed-energy result by varying their angular complexity with the ratio of two photon levels. A factorial estimate controls the error when both levels grow. The lower bound uses binary-output channels agreeing exactly at all test points.
+\end{abstract}
+
+\section{One prescribed energy budget}
+For $d\ge1$ let $\mathcal A$ be the Fock space of $d$ input modes. Write $|\mathbf m\rangle$ for the Fock vectors with $\mathbf m\in\mathbb N_0^d$, and set $|\mathbf m|=\sum_i m_i$, $\mathbf m!=\prod_i m_i!$, $z^{\mathbf m}=\prod_i z_i^{m_i}$. The photon number operator $N$ and coherent projectors $C(z)$ are defined by
+\[
+ N|\mathbf m\rangle=|\mathbf m|\,|\mathbf m\rangle,\qquad
+ C(z)=|\psi_z\rangle\langle\psi_z|,\qquad
+ |\psi_z\rangle=e^{-\|z\|_2^2/2}\sum_{\mathbf m}
+       \frac{z^{\mathbf m}}{\sqrt{\mathbf m!}}|\mathbf m\rangle .
+\]
+The total mean photon number of this probe is $\|z\|_2^2$.
+
+Let $\Delta=\Phi-\Psi$ be the difference of any two quantum channels from $\mathcal A$ to a common output, possibly infinite dimensional. For an energy bound $0<E<\infty$ use the convention
+\[
+ \|\Delta\|_{\diamond,E}=
+ \sup_{R,\omega_{\mathcal A R}:\ \tr(N\omega_{\mathcal A})\le E}
+       \|(\Delta\otimes{\rm id}_R)(\omega_{\mathcal A R})\|_1 ,
+\]
+where the supremum is over reference systems and joint states. We use trace norm without a factor of $1/2$. Given an intensity cap $0<L\le\infty$ and $0<\eta\le e^{-1}$ write
+\begin{equation}\label{eq:n}
+ H=\log(1/\eta),\qquad
+ \lambda=\log(e+H/L),\qquad
+ n=\max(1,H/\lambda),
+\end{equation}
+with $1/\infty=0$. All logarithms are natural unless a base is displayed.
+
+The energy $E$ of the state in the diamond-norm supremum and the per-probe cap $L$ are independent parameters. Fix $C_*>0$. Let $M_d(\eta,L,E;C_*)$ be the minimum size of a finite set $\mathcal Z$ of amplitudes with $\|z\|_2^2\le L$ for which every channel pair satisfies
+\begin{equation}\label{eq:goal}
+ \left(\|\Delta(C(z))\|_1\le\eta\ \text{for every }z\in\mathcal Z\right)
+ \quad\Longrightarrow\quad
+ \|\Delta\|_{\diamond,E}\le C_*\sqrt{E/n}.
+\end{equation}
+A set may depend on $d,\eta,L,E,C_*$ and must be chosen before seeing the channels. An empty set imposes no conditions. Set $M_d=\infty$ when no finite set suffices.
+
+\begin{theorem}\label{th:main}
+Fix $d\ge1$. There exists $C_0(d)\ge2$ such that for each fixed $C_*\ge C_0(d)$ and all sufficiently large $n$ depending only on $d,C_*$, uniformly in $0<L\le\infty$ and $E\ge1$,
+\[
+ M_d(\eta,L,E;C_*)=
+ \begin{cases}
+ \Theta_{d,C_*}\big((En)^d\log(e+n/E)\big),& C_*\sqrt{E/n}<2,\\[2pt]
+ 0,& C_*\sqrt{E/n}\ge2 .
+ \end{cases}
+\]
+The lower bound in the first line holds for every fixed $C_*>0$.
+\end{theorem}
+
+The second line follows because the trace-norm separation of two states is at most two. In the first line the statement allows $E$ to vary throughout $[1,4n/C_*^2)$. In particular for $E=n^\theta$ and any fixed $0\le\theta<1$ the order is $n^{d(1+\theta)}\log n$. When $E$ is proportional to $n$ and the target is strictly smaller than two, the order is $n^{2d}$. The count is for distinct coherent amplitudes. The statistical cost of checking a trace-norm bound at one amplitude is a separate problem.
+
+\paragraph{Relation to prior work.}
+Pereira, Zhuang and Banchi \cite[Section VII]{PZB} discuss an extension of channel comparison from coherent probes to inputs with a reference. The underlying expansion of coherent-state process tomography was developed by Rahimi-Keshari and coauthors \cite{RK}. The companion paper \cite{Diamond} gives the order $\min(2,\eta+\sqrt{E/n})$ of the worst-case modulus on the entire probe ball and an order $n^{2d}$ setting count for a single set serving all $E$. Here $\eta\le e^{-n}$ for large $n$, so it is negligible compared with $\sqrt{E/n}$ for $E\ge1$.
+
+This proof builds on the shell lower bound of \cite{Fixed} and the formal curve inversion, determinant-maximizing directions and complex Gaussian argument of \cite{Scattered}. We include the details with modified scales. The main change is that the smaller photon level in an imbalanced pair may now be much larger than $\log n$. We need an interpolation error depending on the ratio of the photon levels, as well as an angular grid whose cost is summable over those pairs.
+
+\section{A rectangular range of imbalanced photon levels}
+
+All constants below with subscript $d$ depend only on the fixed number of modes. Write $E_{s,k}=|s\rangle\langle k|$ for a one-mode matrix unit.
+
+\begin{lemma}\label{lem:curve}
+Fix $d\ge1$. Let $1\le A\le B$ be integers with $y=B/A\ge Y_d$ for a sufficiently large constant $Y_d$. Put $\chi=\log(e+y)$. Given real numbers $T\ge1$, $q\ge1$ put
+\[
+ x=B e^{-100T}/q,\qquad J=8B,\qquad
+ P=\left\lceil128(d+1)(1+\chi/T)\right\rceil .
+\]
+There are $O(ABP)$ one-mode coherent probes of intensity at most $2x$ such that for every pair of integers $0\le m\le A$, $B/2<b\le B$, there exists a complex linear combination $X_{m,b}$ of the projectors with
+\begin{align}
+ \|X_{m,b}-E_{m,b}\|_1&\le e^{-100(d+1) A\chi},\label{eq:error}\\
+ \text{sum of absolute weights}&\le \exp\big((40T+\log q)J\big).
+ \label{eq:amplification}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Choose $Y_d$ so large that for all $y\ge Y_d$,
+\begin{equation}\label{eq:yd}
+ 128(d+1)(1+\chi)+2\le y/4,\qquad 100(d+1)\chi\le y .
+\end{equation}
+Then $(P+1)A\le B/4$, $P\le J$, and $100(d+1)A\chi\le B$. We may further increase $Y_d$ to make $B\ge y$ larger than any fixed absolute constant required below.
+
+\paragraph{Physical data.}
+Use the polynomial
+\[
+ F(u,v)=\sum_{s+k\le J}
+          \frac{x^{(k+s)/2}u^k v^s}{\sqrt{k!\,s!}} E_{s,k} .
+\]
+At $v=\bar u$ this is the total-degree truncation of $e^{x|u|^2}C(\sqrt x\,v)$.
+Take $t$ at $2J+1$ Chebyshev nodes on $[1,2]$ and $a$ at $2A+1$ such nodes on $[1/2,1]$. For a general interval by $M$ Chebyshev nodes we mean the affine images of $\cos((k+1/2)\pi/M)$ for $0\le k<M$. At each $t,a$ use the $2P$ amplitudes $\sqrt x\,v$ specified by
+\[
+ u=\sqrt t\,e^{{\rm i}\theta},\quad v=\bar u,\qquad
+ \theta=\frac{2\pi j\pm\phi}{P}\ (0\le j<P),\qquad
+ \phi=\arccos\!\left(\frac{a}{2t^{1+P/2}}\right).
+\]
+They satisfy $uv=t$, $t(u^P+v^P)=a$, $\sin\phi\ge\sqrt3/2$. The count is $2P(2J+1)(2A+1)=O(ABP)$ and $x|v|^2\le2x$.
+
+On either of these intervals a monomial coefficient of a polynomial of degree at most $h\ge1$ can be extracted from $h+1$ Chebyshev nodes with absolute weight sum at most $84^h$. Indeed cosine orthogonality at the midpoint angles gives weight sum at most two for each Chebyshev basis coefficient. The absolute monomial coefficient sum of the Chebyshev polynomial of degree $i$ is at most $3^i$ by its recurrence. Substituting $2t-3$ or $4a-3$ raises the bound to at most $21^i$. Sum over $i\le h$ and use $2(h+1)21^h\le84^h$.
+
+\paragraph{Extraction at infinity.}
+On the curve $t(u^P+v^P)=a$, $t=uv\ne0$, one can write
+\[
+ F(u,v)=t^{-J}\sum_{i=0}^{P-1}(u^i R_i(t)+v^{P-i}S_i(t))
+\]
+with $R_i,S_i$ polynomials of degree at most $2J$ for fixed $a$. First cancel matched factors by $uv=t$. Then write $u^{P+h}=(a/t)u^h-v^P u^h$ and cancel matched factors again. Apply the symmetric rule to powers of $v$ strictly above $P$. A conversion of $u^P$ to $a/t-v^P$ is terminal. Each other step decreases the remaining single-variable exponent. At most $J$ factors of $t^{-1}$ occur, and twice the exponent of $t$ plus the single-variable exponent never increases. These bounds give the stated degrees.
+
+For each $0\le i<P$, Fourier averaging with $e^{-{\rm i}i\theta}/P$ within each sign gives
+\[
+      t^{i/2-J}R_i(t)+e^{\mp{\rm i}\phi} t^{(P-i)/2-J} S_i(t).
+\]
+The two equations recover each value $R_i(t),S_i(t)$ with absolute weight sum at most $4\cdot2^J$. Interpolation gives each coefficient with weight sum at most $4\cdot 2^J84^{2J}$.
+
+At infinity take the Laurent branch
+\[
+ v_a(u)=a u^{-(P+1)}G(w),\qquad
+ w=a^P u^{-P(P+2)},\qquad G(w)+wG(w)^{P+1}=1,\quad G(0)=1.
+\]
+Direct substitution verifies the curve. On $|G-1|=1/2$ and $|w|\le4^{-P}$ we have $|wG^{P+1}|\le4^{-P}(3/2)^{P+1}<1/2$. Rouch\'e's theorem gives one simple zero inside, depending analytically on $w$, with $1/2\le|G|\le2$. For each integer $h$ and $j\ge0$ Cauchy's bound gives
+\begin{equation}\label{eq:G}
+                |[w^j]G(w)^h|\le 2^{|h|}4^{Pj}.
+\end{equation}
+
+For $l\ge0$ the coefficient $L_l(a)=[u^l]F(u,v_a(u))$ can be extracted from the values of the polynomial on the physical points for this $a$ with weight sum at most $e^{20J}$. Indeed a scalar multiplier is $u^i t^h$ or $v^{P-i}t^h$ with $|h|\le J$. Since $t=a u^{-P}G(w)$, the starting exponent of $u$ is at most $PJ+P$. Thus a term contributing to a nonnegative exponent must satisfy $P(P+2)j\le PJ+P$, hence $Pj\le J+1$. The power of $G$ has absolute exponent at most $J+P$. Negative powers of $a$ cost at most $2^J$. Each scalar multiplier therefore contributes at most $2^J2^{J+P}4^{J+1}$ by \eqref{eq:G}. Multiplying by $2P(2J+1)$ terms and $4\cdot2^J84^{2J}$ gives the claimed bound for $P\le J$ and sufficiently large $J$.
+
+\paragraph{The ratio estimate.}
+The function $L_l(a)$ is a polynomial in $a$, by the original finite sum defining $F$. For $h\ge0$ let $j_h=m-Ph$ and retain $h$ only if $j_h\ge h$. Put $l_h=b-(P+1)j_h+Ph$, which is positive by \eqref{eq:yd}. Then
+\[
+ [u^b v^m]F(u,v)=\sum_{h:\,j_h\ge h}
+       \binom{j_h}h [a^{j_h}]L_{l_h}(a).
+\]
+Indeed $v_a(u)$ is the inverse power series in $a$ of $a=u^{P+1}v+uv^{P+1}$ over the Laurent field in $1/u$. Substituting back gives the identity since choosing $h$ factors of $uv^{P+1}$ in the $j$th power gives $v$-degree $j+Ph$ and $u$-degree $(P+1)j-Ph$.
+
+Replace each exact extraction $[a^j]$ by the corresponding coefficient of the degree-$2A$ interpolant on the $a$ nodes. Multiply the resulting expression by $\sqrt{b!m!}x^{-(b+m)/2}$. With exact extraction this would return $E_{m,b}$. Consider a term $E_{s,k}$ of $F$ and the coefficient of $w^i$ in $G^s$. On the branch this gives degree $\ell=s+Pi$ in $a$ and exponent $k-(P+1)\ell-Pi$ in $u$. Only $\ell>2A$ can cause error. For a term contributing to $l_h$ put $j=j_h$ and $\delta=\ell-j>A$. Comparing powers gives
+\[
+ k=b+(P+1)\delta+P(i+h),\qquad
+ s=m+\delta-P(i+h).
+\]
+In particular $\delta\le8B/(P+1)$ since $k\le J$. Thus
+$m+\delta\le A+8B/(P+1)\le B/2\le b$ by \eqref{eq:yd} and $P\ge128$. Keeping the factorial decrease from this larger intermediate index gives
+\[
+ \frac{m!}{s!}
+ =\frac{m!}{(m+\delta)!}\frac{(m+\delta)!}{s!}
+ \le\frac{(m+\delta)^{P(i+h)}}{\delta!}
+ \le(e/A)^\delta b^{P(i+h)}.
+\]
+Since $b!/k!\le b^{-(k-b)}$, the normalized factor satisfies
+\begin{align}
+ \sqrt{\frac{b!m!}{k!s!}}\,x^{(k+s-b-m)/2}
+ &\le \left[\sqrt{e x/A}\,(x/b)^{(P+1)/2}\right]^\delta
+ \notag\\
+ &\le \exp\big(-6000(d+1)\chi\delta\big).
+ \label{eq:ratio}
+\end{align}
+In fact $\sqrt{e x/A}\le e^\chi$, $x/b\le 2e^{-100T}\le e^{-99T}$ and $PT\ge128(d+1)\chi$. Retaining $(e/A)^\delta$ in this estimate makes the choice of $P$ depend on the ratio $B/A$ even when $A$ grows rapidly.
+
+Each fixed $h,\ell$ has at most $\ell+1$ contributing $i$, each determining $k,s$. By \eqref{eq:G} its coefficient has modulus at most $2^s4^{Pi}\le4^\ell$. The interpolation weight sum in $a$ is at most $84^{2A}$, with $|a|\le1$. Thus the total trace-norm error on polynomial data is at most
+\begin{align*}
+ &(A+1)2^A84^{2A}
+       \sum_{\ell>2A}(\ell+1)4^\ell
+                e^{-6000(d+1)\chi(\ell-A)}
+ \le e^{-200(d+1)A\chi}.
+\end{align*}
+For instance, the ratio of successive summands is at most $8e^{-6000(d+1)\chi}<1/2$, and doubling the first term proves the last inequality using $A\ge1$ and $\chi\ge1$.
+
+\paragraph{Amplification and the physical tail.}
+The normalization is at most $(B/x)^B=\exp((100T+\log q)J/8)$. The other factors in the rule have absolute sum at most $(A+1)2^A84^{2A}e^{20J}$ with $(A+1)2^A84^{2A}\le e^{2J}$ since $A\le B$. Thus the absolute sum on the renormalized data is at most $\exp((35T+(\log q)/8)J)$. To implement the rule use $e^{xt}C(\sqrt x\,v)$ in place of $F$ at the physical points. The additional factor $e^{xt}\le e^{2x}$ gives \eqref{eq:amplification}.
+
+At each point the norm of this replacement error is at most
+\[
+ \sum_{g>J}(g+1)(4ex/g)^{g/2}
+       \le \exp\big(-(48T+(\log q)/2)J\big).
+\]
+Indeed $1/(s!k!)\le 2^g/g!$ for $g=s+k$ and $t\le2$. Since $4ex/J=(e/2)e^{-100T}/q$, the series is bounded by the tail of a geometric sequence with linear prefactor. The spare factor $e^{-TJ}$ absorbs the prefactor uniformly for large $J$ and $T,q\ge1$. After amplification the error is at most $e^{-13TJ}$. Because $100(d+1)A\chi\le B$, this and the finite interpolation error give \eqref{eq:error}. This completes the proof.
+\end{proof}
+
+\section{Several modes and the cost of recovering coefficients}
+
+For a unit vector $w\in\mathbb C^d$ and $j\ge0$ put
+\[
+       v_j(w)=\sum_{|\mathbf k|=j}
+             \sqrt{\frac{j!}{\mathbf k!}}\,w^{\mathbf k}|\mathbf k\rangle .
+\]
+These vectors are orthonormal as $j$ varies, by the multinomial theorem and orthogonality of number sectors. The isometry $V_w|j\rangle=v_j(w)$ sends a one-mode coherent projector of amplitude $\zeta$ to the $d$-mode projector $C(\zeta w)$. Thus Lemma~\ref{lem:curve} applies to each fixed direction to approximate $|v_m(w)\rangle\langle v_b(w)|$.
+
+\begin{lemma}\label{lem:directions}
+For all integers $1\le A\le B$ there exists a set of
+\[
+             R=\binom{A+d-1}{d-1}\binom{B+d-1}{d-1}
+\]
+unit directions with the following property. For $m\le A$ and $b\le B$, if
+\[
+       \|\Delta(|v_m(w)\rangle\langle v_b(w)|)\|_1\le u_0
+\]
+on the directions, then for all $|\mathbf s|=m$, $|\mathbf k|=b$,
+\[
+       \|\Delta(E_{\mathbf s\mathbf k})\|_1
+       \le R\sqrt{\frac{(b+m+d-1)!}{(d-1)!\,b!\,m!}}\ u_0 ,
+       \qquad E_{\mathbf s\mathbf k}=|\mathbf s\rangle\langle\mathbf k|.
+\]
+\end{lemma}
+\begin{proof}
+Take the space of polynomials homogeneous of degree $A$ in $w$ and $B$ in $\bar w$. Its dimension on the unit sphere is $R$. Indeed a polynomial vanishing there vanishes on all of $\mathbb C^d$ by simultaneous real homogeneity, and replacing real and imaginary parts by $w,\bar w$ is an invertible complex linear change of variables. Choose $R$ unit directions maximizing the absolute value of the determinant of the evaluation matrix in a basis. This maximum exists by compactness and is positive by independence of the basis functions. Each Lagrange interpolation coefficient at any further unit direction has modulus at most one by the determinant formula with one row replaced. Thus the supremum on the sphere is at most $R$ times the maximum on this finite set.
+
+The same estimate holds for bidegrees $(m,b)$ with $m\le A$, $b\le B$. To estimate at a fixed $w_0$ multiply by
+$\langle w_0,w\rangle^{A-m}\overline{\langle w_0,w\rangle}^{\,B-b}$,
+with the inner product linear in its second argument. This factor equals one at $w_0$ and has modulus at most one on the sphere.
+
+Apply the estimate to the polynomial
+\[
+ P(w)=\tr\!\left(Y\Delta(|v_m(w)\rangle\langle v_b(w)|)\right)
+ =\sum_{|\mathbf s|=m,|\mathbf k|=b}
+    c_{\mathbf s\mathbf k}
+       \sqrt{\frac{m!b!}{\mathbf s!\mathbf k!}}\,
+                                      w^{\mathbf s}\bar w^{\mathbf k}
+\]
+for any bounded output operator $Y$ of norm at most one. Its coefficients here are $c_{\mathbf s\mathbf k}=\tr(Y\Delta(E_{\mathbf s\mathbf k}))$. For a standard complex Gaussian $g$ with independent entries of variance one we have
+\begin{equation}\label{eq:gauss}
+             \E|P(g)|^2\ge m!b!\sum_{\mathbf s,\mathbf k}
+                                           |c_{\mathbf s\mathbf k}|^2 .
+\end{equation}
+For completeness, in one variable define polynomials $H_{ij}$ by the generating series $\exp(tg+u\bar g-tu)=\sum H_{ij}t^i u^j/(i!j!)$. Their leading monomial is $g^i\bar g^j$, with all other terms of lower total degree. The expectation of the product of this series and the conjugate series in parameters $s,v$ is $\exp(t\bar s+u\bar v)$, by the complex Gaussian moment formula $\E e^{ag+b\bar g}=e^{ab}$. Comparing coefficients gives orthogonality with squared norm $i!j!$. Products over coordinates give the analogous basis in $d$ variables. Keeping just the top-degree components of $P$ proves \eqref{eq:gauss}.
+
+On the other hand, real homogeneity and the sphere bound give
+\[
+        \E|P(g)|^2\le R^2 u_0^2 \E\|g\|_2^{2(m+b)}
+          =R^2u_0^2\frac{(m+b+d-1)!}{(d-1)!},
+\]
+since $\|g\|_2^2$ is a sum of $d$ independent mean-one exponentials. Compare with \eqref{eq:gauss} and take the supremum over $Y$ to finish the proof.
+\end{proof}
+
+
+In the range of Lemma~\ref{lem:curve} the multiplier in Lemma~\ref{lem:directions} obeys
+\begin{equation}\label{eq:wcost}
+ R\sqrt{\frac{(m+b+d-1)!}{(d-1)!\,b!\,m!}}
+       \le \exp\big((3d+1)A\chi\big).
+\end{equation}
+Indeed $R\le(B+1)^{2d}$ and
+\[
+ \frac{(m+b+d-1)!}{(d-1)!\,b!\,m!}
+  =\binom{m+b}m\binom{m+b+d-1}{d-1}
+  \le \big(e(1+B/A)\big)^A(2B+1)^d.
+\]
+Here $\binom{m+b}m\le\binom{A+B}A$ and the second binomial counts $d$-tuples of nonnegative integers summing to $m+b$. Use $e(1+B/A)\le(e+B/A)^2$, $2B+1\le(B+1)^2$ and $(e+B/A)^A\ge B+1$. The error exponent in \eqref{eq:error} dominates this amplification uniformly over the aspect ratios.
+
+\section{The setting construction and the upper bound}
+
+A channel and its extensions by the identity contract the trace norm of all trace-class inputs, since their adjoints are unital completely positive maps and hence operator-norm contractions by the Schwarz inequality. Thus $\Delta$ and its extensions have induced trace norm at most two.
+
+\begin{lemma}[Low levels, {\cite[Lemma 2.1]{Diamond}}]\label{lem:cart}
+For each integer $j\ge1$ there is a grid of $(4j+1)^{2d}$ allowed amplitudes such that $\|\Delta(C(z))\|_1\le\eta$ there implies
+\[
+ \sum_{|\mathbf m|,|\mathbf k|\le j}\|\Delta(E_{\mathbf m\mathbf k})\|_1
+      \le (K_d q')^j\eta+e^{-4j},\qquad q'=\max(1,j/L)
+\]
+for a constant $K_d\ge1$.
+\end{lemma}
+\begin{proof}
+We include the argument to specify uniformity in the cap. Let $b^2=aj/q'$ for a small $a\le1/(4e)$ depending only on $d$. Set $z_l=b(x_{2l-1}+{\rm i}x_{2l})/\sqrt{2d}$ with $x\in[-1,1]^{2d}$. The trace-norm tail of $e^{\|z\|_2^2}\Delta(C(z))$ after total degree $4j$ is at most
+\[
+ 2\sum_{h>4j}\sqrt{h+1}\left(\frac{2eb^2}{h}\right)^{h/2}
+       \le4(ea/q')^{2j}.
+\]
+Indeed the unnormalized ket component of degree $l$ has norm $\|z\|_2^l/\sqrt{l!}$. Sum products of these norms at total degree $h$ using Cauchy--Schwarz and $\sum_{l=0}^h 1/(l!(h-l)!)=2^h/h!$. The last bound uses $h+1\le2^h$. At the tensor grid of $4j+1$ Chebyshev nodes per coordinate the truncated polynomial therefore has norm at most $e^{aj}\eta+4(ea/q')^{2j}$.
+
+The sum of the norms of its monomial coefficients is at most $C_d^j$ times this bound, by discrete cosine expansion in each coordinate, since there are at most $(4j+1)^{2d}$ coefficients and each Chebyshev tensor of total degree at most $4j$ has absolute coefficient sum at most $3^{4j}$. The formal substitutions $x_{2l-1}=(u_l+v_l)/2$, $x_{2l}=(u_l-v_l)/(2{\rm i})$ do not increase the sum. The coefficient of $u^{\mathbf m}v^{\mathbf k}$ is $\Delta(E_{\mathbf m\mathbf k})$ times $(b/\sqrt{2d})^{|\mathbf m|+|\mathbf k|}/\sqrt{\mathbf m!\mathbf k!}$. For the indicated indices, removing this factor costs at most $(2d q'/a)^j$. After multiplication the tail is bounded by $4(2d C_d e^2 a/q')^j$. Choose $a$ sufficiently small to make this at most $e^{-4j}$ and take $K_d=2d C_d e^a/a$.
+\end{proof}
+
+\subsection{Which matrix units to control}
+Take $n$ sufficiently large that $H=n\lambda$ and choose a positive constant $c$ so that
+\[
+ c\le\min\left\{1/656,\ 1/(2(1+\log K_d))\right\}.
+\]
+Let $r$ be the largest power of two at most $cn$ and put $q_i=2^i$ for $i\ge0$. Shell zero contains levels zero and one. Shell $i\ge1$ contains levels in $(q_i/2,q_i]$. Retain all ordered shell pairs with
+\begin{equation}\label{eq:retain}
+         q_i,q_j\le r,\qquad q_i q_j\le r E .
+\end{equation}
+We will show that the prescribed tests ensure
+\begin{equation}\label{eq:units}
+          \|\Delta(E_{\mathbf m\mathbf k})\|_1\le n^{-4d-4}
+\end{equation}
+for all matrix units in retained pairs.
+
+For a constant $D_d\ge\sqrt{Y_d}$ let $j_0=\lfloor\min(r,D_d\sqrt{rE})\rfloor$. Apply Lemma~\ref{lem:cart} at this cutoff. Because $j_0\le cn$, $\log q'\le\lambda$ and $\lambda\ge1$, its first term is at most $e^{-H/2}$. Its second is at most $e^{-4\lfloor\sqrt r\rfloor}$ since $E\ge1$. Both together are below $n^{-4d-4}$ for all sufficiently large $n$. This one grid handles all pairs with larger shell limit at most $j_0$ and costs $O_d((rE)^d)$ settings.
+
+\subsection{Imbalanced pairs}
+For every dyadic $B$ with $D_d\sqrt{rE}< B\le r$, take
+\[
+ A=\lfloor rE/B\rfloor,\qquad T=r/B,\qquad q=\max(1,n/L),
+ \qquad y=B/A,\qquad \chi=\log(e+y).
+\]
+Then $T\ge1$ is integral, $A\ge T$ and $y\ge Y_d$. Each retained pair with larger shell limit $B$ has its larger occupation in $(B/2,B]$ and its smaller one at most $A$. Apply the curve construction along all the directions of Lemma~\ref{lem:directions}. Its intensities are at most $2B e^{-100T}/q\le L$ and its logarithmic amplification is at most
+\[
+             (40T+\log q)8B\le 320r+8r\lambda\le H/2 .
+\]
+On these directions, the output norm on $|v_m(w)\rangle\langle v_b(w)|$ is at most $2e^{-100(d+1)A\chi}+e^{-H/2}$ by Lemma~\ref{lem:curve} and the induced norm bound. After \eqref{eq:wcost} the bound becomes
+\[
+            2e^{-(97d+99)A\chi}+e^{-H/2+(3d+1)A\chi}.
+\]
+Here $A\chi\ge\log(B+1)\ge(\log n)/3$ for sufficiently large $n$, since $B>\sqrt r$ and $r>cn/2$. Also $(3d+1)A\chi\le B/20\le H/20$ by \eqref{eq:yd}. These estimates prove \eqref{eq:units}, including the reverse order by preservation of adjoints.
+
+For each $B$, the direction count is $O_d((AB)^{d-1})$, so the number of amplitudes is at most
+\[
+ C_d(rE)^d\left(1+\frac Br\log(e+B/A)\right).
+\]
+There are $O_d(\log(e+n/E))$ such dyadic $B$ since $B>D_d\sqrt{rE}$. Moreover $A\ge rE/(2B)$, so $B/A\le2r/E$ and $\sum_B B/r\le2$. Thus the total cost, including the low levels, is $O_d((En)^d\log(e+n/E))$. This estimate also applies when the imbalanced range is empty.
+
+\subsection{Bounding the untested tail}
+Take any allowed input $\omega$ on the system and reference. Let $P_i$ project onto shell $i$ and act as identity on the reference, and put $p_i=\tr(P_i\omega)$. Projecting onto shells of limit at most $r$ removes probability at most $E/(r+1)$. For this projection $P$ we have $\|\omega-P\omega P\|_1\le2\sqrt{E/(r+1)}$ by factoring the two terms $(I-P)\omega+P\omega(I-P)$ through $\omega^{1/2}$ and applying the Hilbert--Schmidt product inequality. The resulting output error is at most $4\sqrt{E/(r+1)}$.
+
+Within the projection, put $u_i=\sqrt{q_i p_i}$, so $\sum_i u_i^2\le1+2E\le3E$. Also $\|P_i\omega P_j\|_1\le\sqrt{p_i p_j}$ by the same factorization. The contribution of pairs of product exceeding $rE$ is bounded above by
+\[
+     2\sum_{i,j}u_i u_j
+              \frac{\mathbf 1_{\{q_i q_j>rE\}}}{\sqrt{q_i q_j}}
+     \le C\frac{E}{\sqrt{rE}} .
+\]
+Indeed each row of this symmetric kernel sums to at most $C'/\sqrt{rE}$ by a geometric series with ratio $2^{-1/2}$. Apply $2u_i u_j\le u_i^2+u_j^2$.
+
+Finally there are at most $(r+1)^{2d}$ matrix units in \eqref{eq:retain}, each multiplying a reference block of trace norm at most one. Apply \eqref{eq:units} and multiplicativity of trace norm on tensor products. This contributes at most $(r+1)^{2d}n^{-4d-4}$, smaller than $\sqrt{E/n}$ for large $n$. Combining the bounds gives \eqref{eq:goal} for some $C_0(d)$ independent of $E,\eta,L$.
+
+\section{Lower bound at a prescribed energy}
+Fix $C_*>0$ with $C_*\sqrt{E/n}<2$. We treat two ranges. First suppose
+\[
+          n/E\ge B_*=\big(128\max(1,C_*^2)\big)^2 .
+\]
+Let $Q=2^k$ be the largest power of two at most $En/(4C_*^2)$ and let $i_0=\lceil\log_2(2E)\rceil\ge1$. Then $Q>En/(8C_*^2)$ and $q_{i_0}<4E$, so
+\[
+  k-2i_0>\log_2(n/E)-\log_2(128C_*^2)\ge\tfrac12\log_2(n/E).
+\]
+Pair shell $i$ with shell $k-i$ for each $i_0\le i<k/2$. These pairs are disjoint and avoid the vacuum. The dimension $D_i$ of shell $i\ge1$ is at least $(q_i/2)^d/(d-1)!$, since every level $h$ there has dimension $\binom{h+d-1}{d-1}$. The real space of Hermitian operators supported only in the off-diagonal blocks linking these pairs has dimension
+\[
+             2\sum_{i_0\le i<k/2}D_i D_{k-i}
+                 \gtrsim_{d,C_*}(En)^d\log(e+n/E).
+\]
+
+Each prescribed test state imposes one real equation $\tr(W C(z))=0$ on such an operator. With fewer equations than the dimension, choose a nonzero solution and scale to $\|W\|_{\op}=1$. Since the pairs are disjoint, some block between paired shells $i,j$ has a singular value one. Let $v_i,v_j$ be unit vectors there with $\langle v_i|W|v_j\rangle=1$. Use the two binary-output channels with effects $(I\pm W)/2$ giving the probability of one. Their outputs agree at all test points. Write $a=E/(2q_i)$ and $b=E/(2q_j)$, both at most $1/4$. The state vector
+\[
+        \sqrt{1-a-b}\,|\mathbf 0\rangle+\sqrt a\,v_i+\sqrt b\,v_j
+\]
+has energy at most $E$ and yields output trace-norm separation
+$4\sqrt{ab}=2E/\sqrt Q\ge4C_*\sqrt{E/n}$. This contradicts the required guarantee.
+
+For $n/E<B_*$, use instead the full space of Hermitian matrices on photon levels through $\lfloor E\rfloor$. This space has real dimension $\binom{\lfloor E\rfloor+d}{d}^2\gtrsim_d E^{2d}$, at least a constant depending only on $d,C_*$ times $(En)^d\log(e+n/E)$ in this range. If there are fewer test states, take a nonzero annihilating Hermitian matrix on this subspace, extend it by zero elsewhere and scale to operator norm one. The same binary channels on an extremal eigenvector of this matrix have output separation two with input energy at most $E$. The strict inequality $C_*\sqrt{E/n}<2$ gives the desired contradiction. This proves Theorem~\ref{th:main}.
+
+\section{Higher and fractional photon-number moments}
+Fix $s>0$. Replace the mean condition by $\tr(N^s\omega_{\mathcal A})\le E_s$ with $E_s\ge1$, and put $e_s=E_s^{1/s}$. Use the resulting constrained diamond norm in \eqref{eq:goal} with right side $C_*\sqrt{E_s/n^s}$.
+
+\begin{corollary}
+For fixed $d,s$ and every sufficiently large fixed $C_*$ depending on $d,s$, uniformly over $E_s\ge1$ and $0<L\le\infty$ for all sufficiently large $n$, the minimum setting count is
+\[
+ \Theta_{d,s,C_*}\big((ne_s)^d\log(e+n/e_s)\big)
+\]
+if $C_*\sqrt{E_s/n^s}<2$, and zero otherwise.
+\end{corollary}
+\begin{proof}
+For the upper bound run the setting construction with $e_s$ in place of $E$. In Lemma~\ref{lem:curve} only, use auxiliary precision parameter $d'=d+\lceil s\rceil$ in place of $d$, increasing $D_d$ to at least $\sqrt{Y_{d'}}$. The actual mode count in the Cartesian grid, direction count and Gaussian estimate remains $d$. Thus \eqref{eq:wcost} still costs at most $\exp((3d+1)A\chi)$, and the same proof gives \eqref{eq:units} with error $n^{-4d'-4}$. The contribution of retained matrix units is $o(n^{-s/2})$. The discarded mass above $r$ is at most $E_s/(r+1)^s$. Now take $u_i=q_i^{s/2}\sqrt{p_i}$, so $\sum_i u_i^2\le1+2^s E_s$. For products $q_iq_j>r e_s$, the kernel $(q_iq_j)^{-s/2}$ on this region has row sums at most $(r e_s)^{-s/2}/(1-2^{-s/2})$. This part costs $O_s(E_s/(r e_s)^{s/2})=O_s(\sqrt{E_s/r^s})$.
+
+For the lower bound let $Q=2^k$ be the largest dyadic at most $ne_s/(4C_*^2)^{1/s}$ and put $i_0=\lceil\log_2(2^{1/s}e_s)\rceil$. For $n/e_s$ sufficiently large depending only on $s,C_*$, $k-2i_0\ge\tfrac12\log_2(n/e_s)$. Use the same disjoint pairs, with $a=E_s/(2q_i^s)$ and $b=E_s/(2q_j^s)$ in the witness vector. Its moment is at most $E_s$ and output separation is $2E_s/Q^{s/2}\ge4C_*\sqrt{E_s/n^s}$. The dimension count gives the stated order. For bounded $n/e_s$ use the full Hermitian space through level $\lfloor e_s\rfloor$, since each unit vector there meets the moment constraint.
+\end{proof}
+
+\paragraph{Scope.}
+Each prescribed set is designed for a single energy bound. Both $E$ and $L$ may vary with $\eta$ within the theorem's ranges. The constants depend on the input mode count and, for the extension, on the moment order. We do not claim uniform control in growing $d$, optimality for energy tending to zero or a bound on the samples needed to learn the channel outputs. The lower bound uses only linear constraints and therefore applies also to prescribed input states tested without a retained reference.
+
+\begin{thebibliography}{9}
+\bibitem{PZB}
+J.~L.~Pereira, Q.~Zhuang and L.~Banchi.
+\emph{Out-of-Distribution Generalization for Learning Quantum Channels with Low-Energy Coherent States}.
+PRX Quantum \textbf{6}, 040306 (2025). \hx{2502.04454v2}.
+\bibitem{RK}
+S.~Rahimi-Keshari, A.~Scherer, A.~Mann, A.~T.~Rezakhani, A.~I.~Lvovsky and B.~C.~Sanders.
+\emph{Quantum process tomography with coherent states}.
+New J.\ Phys.\ \textbf{13}, 013006 (2011). \hx{1009.3307}.
+\bibitem{Diamond} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R077}{R077}. \emph{Sharp energy-constrained diamond bounds from coherent probes}.
+\bibitem{Fixed} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R080}{R080}. \emph{Optimal coherent probe counts for a fixed energy constraint}.
+\bibitem{Scattered} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R077}{R077}. \emph{Constrained diamond distance from scattered coherent probes}.
+\end{thebibliography}
+\end{document}

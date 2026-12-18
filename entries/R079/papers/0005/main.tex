@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Asymmetric quantum closeness testing with a full register on one side}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Asymmetric quantum closeness testing}
+\fancyhead[R]{\small\color{ink}CC-01 \quad v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dt}{d_{\rm tr}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\newcommand{\HS}{\mathrm F}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\I}{I}
+\newcommand{\Prob}{\mathbb P}
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\emergencystretch=2em
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity \quad / \quad Vol. 1}}\\[1.3em]
+{\LARGE\bfseries\color{ink}Asymmetric quantum closeness testing\\[.18em]with a full register on one side}\\[.9em]
+{\small Yang-Guang Yang \qquad CC-01 \quad v1.0.0}
+\end{center}
+
+\begin{abstract}
+We determine the two sample sizes for public-coin closeness testing when one source is distributed over communication-limited senders and the other is supplied as unrestricted copies at the referee. Separate necessary conditions for testing against known targets do not suffice. A third, multiplicative constraint follows by interpolating the correlation between two Gaussian perturbations and controlling derivatives in a product-state norm. The matching construction reuses the same reference copies in a single collective observable across independent compression settings.
+\end{abstract}
+
+\section{Model and threshold}
+Let $\rho,\sigma$ be arbitrary unknown density matrices on $\mathbb C^D$, $D\ge2$. The referee receives $m$ copies of $\sigma$ and messages from $n$ separate senders each having one fresh copy of $\rho$. Every sender can transmit one of $k$ classical labels and a $q$-dimensional quantum register. We assume positive integer capacities with $kq\ge2$. There is no feedback or inter-sender communication. The protocol may choose an input-independent pure resource of Schmidt rank at most $e$ between each sender and the referee, in a product across senders given the shared random seed. In particular $e=1$ is unassisted. All parties can use an input-independent public seed. The referee can make an arbitrary joint measurement. We require probability at least $2/3$ of distinguishing $\rho=\sigma$ from $\|\rho-\sigma\|_1\ge\eps$, uniformly over these two hypotheses. Set
+\[
+ K=\min\{kq^2,Dqe,D^2\}.
+\]
+
+\begin{theorem}\label{th:asym}
+For $0<\eps\le1/16384$ the necessary and sufficient inequalities, up to absolute constants, are
+\[
+ \boxed{\quad n\gtrsim\frac{D^2}{\sqrt K\,\eps^2},\qquad
+ m\gtrsim\frac D{\eps^2},\qquad
+ nm\gtrsim\frac{D^4}{K\eps^4}.\quad}
+\]
+More precisely the inequalities with a small enough positive constant are necessary and with a large enough constant are jointly sufficient. The upper bound needs only $O(\log D)$ shared random bits, independently of the error tolerance.
+\end{theorem}
+
+For instance with one complete classical basis outcome per sender ($k=D,q=e=1$), $n$ of order $D^{3/2}/\eps^2$ requires $m$ of at least the same order. At $m$ of order $D/\eps^2$, $n$ of order $D^2/\eps^2$ is necessary and sufficient. For full communication $K=D^2$, the product constraint is redundant. In general it is active despite the ability to perform a collective measurement on every message and all reference copies.
+
+The communication model follows \cite[Section 1.5]{CDSW}. Companion papers \cite{R55,HET} include the equal-list case and its certification corollaries. Here the two lists can have very different amounts of information. We give the new cross constraint in a form which also applies to two heterogeneous lists.
+
+\section{A correlation converse}
+Write $d=D^2-1$. Use a real orthonormal basis of traceless Hermitian matrices under $\tr(AB)/D$ and write $H(x)$ for the matrix with coordinates $x$. For an encoder $\Lambda$ (including the part of the resource at the referee), $\omega=\Lambda(I/D)$ and $B=\Lambda(H(x)/D)$ define the real Gram matrix
+\[
+ x^\top F x=\tr(\omega^{-1/2}B\omega^{-1/2}B)
+\]
+with inverses taken on the support of $\omega$. For full copies this is the identity. We use $0\preceq F\preceq I$ and $\tr F\le K$ from \cite[Lemma 2.1]{DIPE}.
+
+Consider more generally two lists of lengths $n,m$ and, for each seed $s$, the sums $G_s$ and $J_s$ of their respective individual Grams. This includes the full copies by setting $J_s=mI$. In the following lemma $G_s,J_s$ are the actual channel sums for a given protocol. All resources must factor conditional on the seed. Local measurements and randomness before communication can be included in the channels.
+
+\begin{lemma}\label{lem:interpolate}
+For all $D\ge2$ and arbitrary list lengths, a successful test must satisfy
+\[
+ \E_s\sqrt{\tr(G_s J_s)}\ \ge\ c D^2/\eps^2 .
+\]
+The constant $c>0$ is absolute.
+\end{lemma}
+\begin{proof}
+Given a standard real Gaussian $x$ in dimension $d$, let $A_x=H(x)/\sqrt d$ and $\alpha=128\eps$. Define $\rho_x=(I+\alpha A_x)/D$. Use a cutoff $\chi(x)$ equal to one for $\|A_x\|_{\rm op}\le32$, zero from $64$ onwards, and linear in the norm between them. On its support, $\rho_x\succeq I/(2D)$. Moreover,
+\[
+ \Pr\{\chi(x)\ne1\}\le 2\cdot9^{2D}e^{-128 d/D}<e^{-180},\qquad
+ \|\nabla\chi(x)\|\le\tfrac1{32}\sqrt{D/d}\quad\text{a.e.}
+\]
+For the first claim each fixed unit-vector quadratic form of $A_x$ has variance at most $D/d$ by Parseval. Take a $1/4$-net with at most $9^{2D}$ points and use the Gaussian tail at 16. For the second use the Frobenius norm as an upper bound on operator norm.
+
+For $t\in[0,1]$ take jointly Gaussian $x,y$ with standard marginals and cross covariance $tI$. Thus $y=x$ at $t=1$, and the two are independent at zero. At zero, except with probability at most $0.386+2e^{-180}$, both cutoffs equal one and $\tr[(A_x-A_y)^2]/D\ge1/2$. Indeed the latter quantity has distribution $2\chi_d^2/d$ and the lower-tail bound at $d/4$ for $\chi_d^2$ is $(e^{3/4}/4)^{d/2}<0.386$ for $d\ge3$. On that event
+\[
+ \|\rho_x-\rho_y\|_1\ge
+ \frac{\alpha\|A_x-A_y\|_{\rm F}^2}{D\|A_x-A_y\|_{\rm op}}
+ \ge \eps .
+\]
+
+Fix a seed and suppress its index. Let $P(x),Q(y)$ be the two product message states, with the full-copy factors included. Extend the formulas polynomially before applying the cutoffs, and form
+\[
+ Z_t=\E_t[\chi(x)P(x)\otimes\chi(y)Q(y)] .
+\]
+They are positive subnormalized mixtures, since the cutoffs remove all nonphysical inputs. Averaged over the seeds the acceptance probabilities for equality at $1$ and $0$ differ by at least $1/3-(2/3)\cdot0.386-4e^{-180}>0.07$. Indeed on the exceptional independent inputs one may bound acceptance by one, and on all good ones by $1/3$. In particular $\E_s\|Z_1-Z_0\|_1\ge 0.07$.
+
+We use the product version of Gaussian interpolation
+\[
+ Z_1-Z_0=\int_0^1 \E_t\sum_{a=1}^d
+ \partial_a(\chi P)(x)\otimes\partial_a(\chi Q)(y)\,dt .
+\]
+For smooth compactly supported functions this follows by writing $y=tx+\sqrt{1-t^2}\,x'$ for an independent $x'$ and differentiating. Gaussian integration by parts in $x,x'$ cancels the second derivatives. Apply componentwise and pass by mollification to the compactly supported Lipschitz functions here. For fixed finite parameters their gradients are bounded, and each marginal is absolutely continuous, permitting dominated convergence in the integral.
+
+At a point on the cutoff support let $P_a=\partial_a P$ and let $M_P$ be the Gram of these derivatives in the inner product
+$\tr(P^{-1/2}P_aP^{-1/2}P_b)$. There is an analogous $M_Q$. Then
+\[
+ M_P\preceq(2\alpha^2/d)G,\qquad M_Q\preceq(2\alpha^2/d)J .
+\]
+Indeed derivative contributions on different tensor positions are orthogonal by trace preservation, and each individual output dominates half its maximally mixed output. The inverse square root is order reversing and its tensor product with its transpose preserves the resulting inequality of quadratic forms. The derivative scale is $\alpha/\sqrt d$.
+
+Schatten H\"older, inserting the quarter powers of $P\otimes Q$ on the two sides, now yields
+\[
+ \left\|\sum_a P_a\otimes Q_a\right\|_1
+ \le\sqrt{\tr(M_P M_Q)}
+ \le(2\alpha^2/d)\sqrt{\tr(G J)} .
+\]
+For the terms involving derivatives of cutoffs, we need a bound independent of the two sample sizes. Write $\chi_x=\chi(x)$ and likewise for $y$. Removing the main term with both derivatives on the states leaves the sum over $a$ of
+\begin{align*}
+ &(\partial_a\chi_x)P(x)\otimes\partial_a(\chi Q)(y)
+ +\partial_a(\chi P)(x)\otimes(\partial_a\chi_y)Q(y)\\
+ &\hspace{20mm}-(\partial_a\chi_x)(\partial_a\chi_y)P(x)\otimes Q(y).
+\end{align*}
+For the first term condition on $x$ and integrate by parts in $x'$ in $y=tx+\sqrt{1-t^2}\,x'$ for $t<1$. The summed conditional derivative on the second side becomes an expectation of $\langle\nabla\chi(x),x'\rangle(\chi Q)(y)/\sqrt{1-t^2}$. Since $\|(\chi Q)(y)\|_1\le1$ everywhere, the norm after taking expectations is at most
+\[
+ \frac{\sqrt{2/\pi}}{\sqrt{1-t^2}}\E\|\nabla\chi(x)\| .
+\]
+The second term is symmetric. The last has norm in expectation at most $\E\|\nabla\chi(x)\|^2$. All terms are evaluated only where the undifferentiated states outside the cutoffs are physical, since the cutoff derivative vanishes elsewhere. As $\int_0^1 (1-t^2)^{-1/2}dt=\pi/2$ and the gradient is supported on a set of Gaussian mass at most $e^{-180}$, the integrated error is less than $10^{-6}$. Combining this with the main term and averaging over seeds proves the lemma.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{th:asym}]
+Simulating either known input at the referee gives the first two bounds by the public-coin certification converse \cite[Section 5]{HET}. In Lemma~\ref{lem:interpolate}, $\tr(G_sJ_s)=m\tr G_s\le mnK$ at every seed. This gives the claimed product bound.
+\end{proof}
+
+For two unassisted heterogeneous lists, its consequence is
+\[
+ \sum_{i\in A,j\in B}\min(U_i,U_j)\min(V_i,V_j)
+ \gtrsim D^4/\eps^4,\qquad
+ U_i=\min(q_i,D),\quad V_i=\min(k_iq_i,D).
+\]
+Indeed the pair bound in \cite[Section 2]{HET} bounds each Gram overlap by this kernel. This is a necessary condition only in the general heterogeneous model.
+
+\section{One compressed two-state test}
+We give the upper bound. Reduce independent links to the unassisted case by the teleportation simulation of \cite[Section 4]{DIPE}, which loses at most a constant factor in $K$. With the resulting $q,k$, let
+\[
+ u=\min(q,D),\qquad b=\min(k,\lfloor D/u\rfloor),\quad
+ h=\lceil D/(bu)\rceil,\qquad N=buh .
+\]
+Then $bu^2\asymp K$, $bu\ge2$. Pad by zero, apply a Haar unitary $U$ in dimension $N$, dephase the $b$ labels and trace out the $h$-factor, keeping the $u$-factor. Denote the resulting channel by $\mathcal A_U$. Put
+\[
+ A=\mathcal A_U(\rho),\quad B=\mathcal A_U(\sigma),\quad
+ \Delta=A-B,\quad X=\rho-\sigma,\quad
+ \mu=\tr X^2,\quad a=\frac{h(bu^2-1)}{N^2-1}\asymp u/D .
+\]
+Write $p,z$ for the label distributions of $A,B$. We use the following three moment bounds from \cite[Section 3]{HET}, including its fourth-moment argument:
+\begin{equation}\label{eq:mom}
+ \E\tr\Delta^2=a\mu,\qquad
+ \E(\tr\Delta^2)^2\le C a^2\mu^2,\qquad
+ \E(\|p\|_2^2+\|z\|_2^2)\le4/b .
+\end{equation}
+The first identity also implies, for the equal-label swap $W$ on two compressed messages,
+\begin{equation}\label{eq:twirl}
+ \E_U(\mathcal A_U^*\otimes\mathcal A_U^*)(W)=a\,{\rm SWAP}_D+c I,\qquad
+ c=(hN-u)/(N^2-1).
+\end{equation}
+Here $W$ swaps the two quantum registers when labels agree and acts as zero otherwise. Equation \eqref{eq:twirl} follows directly by polarization of the two-state mean $\E\tr(AB)=a\tr(\rho\sigma)+c$ from \cite[Lemma 4.1]{DIPE}, since products of density matrices span the Hermitian space.
+
+Use $t\ge2$ first-source samples and $m\ge2$ second-source samples. Form an observable on compressed messages by averaging $W$ over all distinct unordered pairs of the first sample, adding its average over all distinct unordered pairs of the second, subtracting twice its average over all cross pairs, and dividing by $a$. The second source is actually held intact. Apply the adjoint of $\mathcal A_U^{\otimes m}$ on that side to this entire observable to define $Y_U$ on the inputs at the referee. Its conditional mean is $\tr\Delta^2/a$. Its second moment cannot increase under this pullback because the adjoint is unital completely positive, hence satisfies the square inequality.
+
+\begin{lemma}\label{lem:single}
+In this experiment including the choice of $U$,
+\[
+ \Var Y_U\le C\left[
+ \mu^2+\frac{D\mu}{\sqrt K}(1/t+1/m)
+          +\frac{D^2}K (1/t+1/m)^2\right].
+\]
+\end{lemma}
+\begin{proof}
+On the compressed product state expand each two-site kernel $W$ by subtracting its mean and both centered one-site projections. Here the projection obtained by averaging one site against state $B$ is $B$ on the other site, and likewise for $A$. The residual has zero partial expectation on either site. Distinct residual pairs have zero covariance, even if they share one position, by tracing out the unshared registers. They are also orthogonal to one-site terms. These facts hold in either order of multiplication and give a residual second moment at most that of $W$ by orthogonality. The latter is the probability of equal labels, at most $\|p\|_2^2+\|z\|_2^2$ for any of the three pair types.
+
+Before division by $a$, the surviving linear terms are $2/t$ times the sum of centered copies of $\Delta$ on the first sample and $-2/m$ times the corresponding sum on the second. Their variance is at most
+\[
+ 4(\|p\|_\infty/t+\|z\|_\infty/m)\tr\Delta^2 .
+\]
+The residual variance is at most $C(1/t+1/m)^2(\|p\|_2^2+\|z\|_2^2)$. Divide both estimates by $a^2$, average and use \eqref{eq:mom} with Cauchy--Schwarz. The variance of the conditional mean is $O(\mu^2)$. This proves the lemma.
+\end{proof}
+
+\section{Reusing the reference state}
+Pick $J$ independent unitaries. Use $J$ disjoint batches of $t=\lfloor n/J\rfloor$ senders of the first type. For each batch use the same $m$ reference registers in the pulled-back observable. Measure
+\[
+ Y=J^{-1}\sum_{j=1}^J Y_{U_j}.
+\]
+There is only one measurement. In particular the referee never has to create extra copies of $\sigma$ or perform separate incompatible operations on it.
+
+To control two different summands, first trace out their disjoint batches separately, keeping the common reference registers. Then average over their independent unitaries. Although the compressed first-source states depend on their own unitary, each such averaged partial observable equals
+\[
+ Z=\tr(\rho^2) I+
+   \binom m2^{-1}\sum_{i<j}{\rm SWAP}_D^{(ij)}
+   -\frac2m\sum_i \rho^{(i)}
+\]
+on the reference sample. This follows by \eqref{eq:twirl} on all three pair types, with the constants $c+c-2c$ canceling. Thus for $j\ne l$ the averaged expectation of $Y_{U_j}Y_{U_l}$ is $\tr(\sigma^{\otimes m} Z^2)$, also in the reverse order. The covariance is exactly the variance of $Z$. The centered one-site part of $Z$ is $-2/m$ times the centered sum of $X$ on the $m$ sites. Its variance is at most $4\mu/m$ by $\sigma\preceq I$. The residual of each full swap has second moment at most one, so
+\[
+ \Var Z\le4\mu/m+1/\tbinom m2 .
+\]
+
+Now take $J=\lceil J_0\max(1,n/m)\rceil$ with $J_0$ a large absolute integer. Under the sufficient conditions $n/J\ge2$ for a large enough threshold constant. Combining the variance of $Z$ and Lemma~\ref{lem:single}, we get
+\begin{align*}
+ \Var Y&\le C\left[\frac{\mu^2}J+
+ \frac{D\mu}{J\sqrt K}(1/t+1/m)+
+ \frac{D^2}{JK}(1/t+1/m)^2+\frac\mu m+\frac1{m^2}\right]\\
+ &\le \frac{C\mu^2}{J_0}
+   +C_{J_0}\left[
+      \frac{D\mu}{n\sqrt K}+\frac{D^2}{K\min(n^2,nm)}
+       +\frac\mu m+\frac1{m^2}\right].
+\end{align*}
+For the last step use $1/t\le2J/n$ and $1/m\le J/n$. Under the null $\mu=0$, under the alternative $\mu\ge\eps^2/D$. Threshold $Y$ at $\eps^2/(2D)$. Choose $J_0$ first and the sample constants second. Chebyshev now proves the stated worst-case guarantee. For the random bit count, first cap $n$ at $\lceil C_6 D^3/(K\eps^2)\rceil$. This still meets the three sufficient conditions with large constants, since $m\gtrsim D/\eps^2$ and $\sqrt K\le D$. Hence $J=O(D^2/K+1)$. The first two moments of the measured observable involve polynomials of total bidegree at most $(4,4)$ in the entries of all $J$ unitaries and their conjugates. In fact every kernel touches two registers, the adjoint on untouched positions preserves identity, and products of two kernels touch at most four positions, counting a repeated pulled-back factor twice. By compactness and Carath\'eodory's theorem, matching the real and imaginary parts of all such monomials jointly needs support of size $O((JN^2)^8)$. Choose the initial constants for error at most $1/4$ and round the probabilities to multiples of a common inverse power of two so that the total variation error is at most $1/24$. A denominator at least $24$ times the support size suffices by rounding down and distributing the remaining units. This gives $O(\log D)$ shared bits. This proves Theorem~\ref{th:asym}.
+
+\paragraph{Scope.}
+The theorem treats a homogeneous first list and unrestricted copies on the second side, with input-independent public randomness. Neither a general heterogeneous characterization with unequal lists nor a short-seed theorem is asserted here. The sample bounds place no computational restriction on the collective measurement. AI tools assisted the mathematical writing and verification.
+% Keep each short list of references together.
+\par\noindent\begin{minipage}{\linewidth}
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{CDSW} K.~Chen, M.~Doosti, R.~Sweke and C.~Wadhwa. \emph{Distributed quantum property testing with quantum carrier pigeons}. \hx{2609.08864}.
+\bibitem{R55} Y.-G. Yang. \emph{Distributed quantum certification, closeness testing and tomography}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R069/papers/0002/main.pdf}{CC-01, R069, v1.0.0}.
+\bibitem{DIPE} Y.-G. Yang. \emph{Distributed inner product estimation with classical and quantum messages}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R071/papers/0005/main.pdf}{CC-01, R071, v1.0.0}.
+\bibitem{HET} Y.-G. Yang. \emph{Heterogeneous communication for quantum certification and tomography}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R072/papers/0005/main.pdf}{CC-01, R072, v1.0.0}.
+\end{thebibliography}
+\end{minipage}\par
+\end{document}

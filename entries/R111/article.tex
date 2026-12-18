@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R111. Removing the logarithm for sparse random initial codes},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.15pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R111}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-1.8ex plus -.4ex minus -.2ex}{.7ex plus .14ex}%
+ {\normalfont\large\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+ {1.5ex plus .2ex minus .1ex}{-.9em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlist[enumerate]{itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Quantum error correction \hfill Mathematical result\par}
+\vspace{5pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Removing the logarithm for sparse random initial codes\par}
+\vspace{5pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Fix \(1\le s\le7\) and \(\delta>0\). Let \(D\) count nonzero short errors and let \((1+\delta)\log_2 D\le a\le n\) be the number of initial checks. With high probability the minimum total size among inclusion-maximal correcting extensions containing the random seed is \(\Theta(2^n/D)\). We require purity in the quantum model.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} quantum error correction, size of the initial code.}\par
+\section{Hypotheses and scope}
+The comparison with deletion alone, of order \(2^n\ln n/D\), also assumes \(a\le n^{1-\varepsilon}\) for fixed \(\varepsilon>0\). Conditioning on commutation requires a local avoidance argument.
+\section{Mathematical argument}
+Use the stated random linear or commuting-check ensemble with the purity condition. Here \(D\) is the sum of \(\binom{n}{j}\nu^j\) through \(s,\allowbreak\) starting at \(j=1\). The expected number of short-kernel violations is controlled by \(D\) times \(2^{-a}\).
+\paragraph{Initial size and maximality.} The initial size is \(2^{n-a}\), at most \(D^{-\delta}\) times \(2^n/D\). At \(a=n\) the classical seed consists only of zero. For \(n>s\), adjoining just the all-ones word gives distance \(n\) and size two. Requiring a proper extension alone would therefore give a different optimization problem. At \(s=6\) the maximal-extension theorem applies to correction of three errors.
+\section{Evidence and reproducibility}
+Count the short nonzero vectors before estimating the expected number of violations. Check how conditioning on purity changes the sampling law.
+\par\noindent The full proofs appear in \texttt{R111.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+\item Ashley Montanaro, Tobias J. Osborne. \emph{Quantum boolean functions}. \href{https://arxiv.org/abs/0810.2435}{arXiv:0810.2435}.
+\item Alexander A. Davydov, Stefano Marcugini, Fernanda Pambianco, Stephen Wu. \emph{Further results on binary linear covering codes and saturating sets in projective spaces}. \href{https://arxiv.org/abs/2609.16078}{arXiv:2609.16078}.
+\item Vladislav Grauman, Ivan Sobolev. \emph{Binary distance-five codes via affine-fiber extensions of quadratic APN graphs}. \href{https://arxiv.org/abs/2612.18678}{arXiv:2612.18678}.
+\end{enumerate}\endgroup
+
+\end{document}

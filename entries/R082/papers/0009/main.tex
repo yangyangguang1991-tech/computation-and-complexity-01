@@ -1,0 +1,289 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={A Hermite threshold for hiding photon exchange}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A Hermite threshold for hiding photon exchange}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}A Hermite threshold for hiding photon exchange}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+
+\newcommand{\He}{\mathrm{He}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}
+\begin{abstract}
+How small can the coherent expectation of a contraction be if it swaps the vacuum with the $k$-photon state? We determine the second term of the negative logarithm of the optimal squared response. Its coefficient is a universal computable real characterized by a pair of one-dimensional Gaussian extremal problems. The first problem gives constructions. The second gives a converse for arbitrary contractions through trace-class witnesses. A wave equation closes the gap between strict primal and dual certificates. The estimate also applies to a brightness penalty that may grow as $o(\sqrt{k})$.
+\end{abstract}
+
+\section{A single exchange}
+On one bosonic mode let $C(z)$ project onto
+$e^{-|z|^2/2}\sum_{n\ge0}z^n|n\rangle/\sqrt{n!}$.
+For $k\ge1$ and $\lambda\ge0$, define
+\[
+ R_k(\lambda)=\inf_W \mathcal R_\lambda(W),\qquad
+ \mathcal R_\lambda(W)=\sup_{z\in\mathbb C}e^{-\lambda|z|^2}|\tr(C(z)W)|^2 .
+\]
+The infimum is over Hermitian contractions $W$ with $W|0\rangle=|k\rangle$ and $W|k\rangle=|0\rangle$. It is attained by weak operator compactness and lower semicontinuity. The minimum is positive since the coherent expectation determines every entry by its real analytic expansion at zero.
+
+For standard Gaussian measure $\mu$ on $\R$, write $h_n=\He_n/\sqrt{n!}$ for the normalized probabilists' Hermite polynomials and $f_n=\int f h_n\,d\mu$. We work over the reals in Gaussian space. Define the constant
+\begin{equation}\label{eq:constant}
+ r_*=\sup\big\{r:\ \exists f\in L^2(\mu),\ \supp f\subset [r,\infty),\
+           f_0=1,\ \sup_{n\ge1}|f_n|<1\big\}.
+\end{equation}
+Here support is essential support. Set
+\[
+ \gamma=k+1,\qquad u=u_\lambda=\operatorname{arcosh}(1+\lambda/2),
+ \qquad F(\lambda)=u\coth u,\qquad B_k(\lambda)=\frac{u\sqrt\gamma}{\sinh u}
+\]
+by continuous extension at zero.
+
+\begin{theorem}\label{th:main}
+The constant in \eqref{eq:constant} is finite, exceeds $1.24$ and is computable to arbitrary absolute precision. Along every sequence $k\to\infty$ and $0\le\lambda=o(\sqrt k)$,
+\[
+      -\log R_k(\lambda)= kF(\lambda)+(r_*+o(1))B_k(\lambda).
+\]
+In particular $-\log R_k(0)=k+r_*\sqrt{k}+o(\sqrt k)$.
+\end{theorem}
+
+This is a minimax theorem about one prescribed exchange. Such exchanges give lower bounds in testing equality of unknown channels \cite{Gram,Exchange}. General alternatives in that experiment can couple the vacuum to many photon numbers. The theorem does not give a converse for that larger problem.
+
+\section{A strict dual with arbitrarily small support loss}
+
+\begin{lemma}\label{lem:dual}
+One has
+\[
+ r_*=\inf\left\{s:\ \exists\,g\in C_c^\infty((-\infty,s)),\
+                   g_0>\sum_{n\ge1}|g_n|\right\}.
+\]
+Both sets of feasible thresholds have nonempty interiors.
+\end{lemma}
+\begin{proof}
+For $r\ge s$ two such functions would have zero inner product, whereas Parseval gives a strictly positive value. For nonemptiness in \eqref{eq:constant}, the signed function
+\[
+        \mathbf 1_{[1.06,1.088)}-0.007\,\mathbf 1_{[1.088,\infty)}
+\]
+has positive mean and every nonconstant coefficient has modulus at most $0.98$ times its mean by the elementary estimates in \cite[Section 3]{Exchange}. Moving the left endpoint slightly right preserves strict feasibility by $L^2$ continuity after normalization. Thus $r_*>1.06$. Section~\ref{sec:certificate} improves this to $r_*>1.24$.
+
+Let $N$ be the nonnegative self-adjoint operator defined by $Nh_n=n h_n$. On smooth compactly supported functions it acts by $-g''+xg'$ by integration by parts. We use
+\begin{equation}\label{eq:tail}
+   \sum_{n>m}|g_n|\le m^{-1/2}\|Ng\|_2\qquad(m\ge1).
+\end{equation}
+This follows by Cauchy--Schwarz and $\sum_{n>m}n^{-2}\le 1/m$. Smooth cutoffs of the constant function, equal to one on $[-L,L]$ and zero outside $[-2L,2L]$, converge to it in the graph norm of $N$ as $L\to\infty$ if obtained by dilation. Thus there are strict dual certificates for large $s$, and $r_*$ is finite.
+
+Fix $r_*<r<s$. Consider in the space $c_0$ of sequences tending to zero the linear subspace of Hermite coefficient sequences of $L^2$ functions supported on $[r,\infty)$. It misses the open convex cone $a_0>\sup_{n\ge1}|a_n|$. Separation by a nonzero continuous linear functional gives $b\in\ell^1$ annihilating the subspace and nonnegative on that cone. Varying finitely many coordinates with independent signs gives $b_0\ge\sum_{n\ge1}|b_n|$ and $b_0>0$. The $L^2$ function $b=\sum b_nh_n$ vanishes on $(r,\infty)$.
+
+To obtain a strict inequality without a large support change, choose a nonnegative even smooth probability density $\eta$ supported in $(-\delta,\delta)$ for $0<\delta<s-r$, and set
+\[
+                   b'=\int\eta(t)\cos(t\sqrt N)b\,dt .
+\]
+Its constant coefficient stays unchanged. Every other coefficient is multiplied by a number strictly less than one in absolute value. These multipliers decrease faster than any inverse power of $n$ by integration by parts, so $b'$ lies in every power domain. Hence $b'_0>\sum_{n\ge1}|b'_n|$, where primes on $b$ designate this new function.
+
+We recall the local energy proof of finite propagation, a standard wave-equation principle \cite{Remling}. For a finite Hermite expansion $v(t)=\cos(t\sqrt N)v(0)$,
+\[
+ \partial_t\left(\tfrac12(v_t^2+v_x^2)\varphi\right)
+       =\partial_x\left(v_t v_x\varphi\right),
+ \qquad \varphi(x)=e^{-x^2/2}/\sqrt{2\pi}.
+\]
+Here $v_{tt}=v_{xx}-x v_x$. The integral of the energy density to the right of $r+t$ is nonincreasing for $t\ge0$, with derivative $-\varphi(r+t)(v_t+v_x)^2/2$ at the boundary. Approximate smooth initial data supported to the left of $r$ by Hermite partial sums. Their initial energy on the right tends to zero since $\|v_x\|_2^2=\|\sqrt N v\|_2^2$ for polynomials and the derivatives converge to the weak derivative. Integrating $v_t$ in time on the fixed half-line $(r+t,\infty)$ gives vanishing displacement there in the limit. Density of smooth compactly supported data on the left and the $L^2$ contraction property extend the support bound to $b$. Evenness handles negative times. Thus $b'$ vanishes to the right of $r+\delta$.
+
+Multiply $b'$ by the same smooth cutoffs as above. These products converge in the graph norm. Indeed the first and second weak derivatives of $b'$ belong to $L^2(\mu)$ by the lowering formula for $h_n$, and the product formula for $N$ adds terms involving cutoff derivatives of sizes $O(L^{-1}),O(L^{-2})$, and $x$ times a first cutoff derivative, bounded on the edge of the cutoff. All these error terms tend to zero in $L^2(\mu)$. The graph identities follow first for polynomial approximations and then by closure. The resulting compactly supported functions can also be smoothed by convolution in a fixed compact interval inside $(-\infty,s)$, with convergence of two derivatives in $L^2$ there. By \eqref{eq:tail}, sufficiently good approximations retain strict inequality, proving the lemma.
+\end{proof}
+
+\paragraph{Effective approximation.}
+Enumerate rational intervals $[a,b]$ and piecewise polynomials of the form
+\[
+             \mathbf 1_{[a,b]}(x)(x-a)^2(b-x)^2 P(x),
+                       \qquad P\in\mathbb Q[x].
+\]
+These are dense for compactly supported smooth functions in the interior of the interval in both $L^2(\mu)$ and the graph norm. Divide the target by the edge factors, approximate its second derivative uniformly by polynomials, and integrate twice, approximating the two constants by rationals. The zero extensions have no derivative jumps of order one. Their graph norm and all finite coefficient lists are computable by Gaussian integration on a rational compact interval, for instance by Taylor bounds. For a primal certificate test $f_0>\max_{1\le j\le m}|f_j|$ and $\|N f\|_2/\sqrt m<f_0$, then normalize. For a dual certificate test $g_0>\sum_{1\le j\le m}|g_j|+\|Ng\|_2/\sqrt m$. Run these strict tests at increasing precision by dovetailing over the enumeration and $m$. The first gives $a\le r_*$ and the second $r_*\le b$. Compact smooth approximation inside the desired open half-lines and Lemma~\ref{lem:dual} ensure that two certified endpoints arbitrarily close will be found. No speed claim is needed.
+
+\section{From the photon chain to the Gaussian problem}
+We record the spectral ingredients from \cite{Gram,Exchange} and an additional summability estimate. Let $\nu>0$, $u=u_\nu$, $w=e^{-u}$, $a=\coth u$, $\sigma=1/\sinh u$ for this section. Write
+\[
+ E_n=|n\rangle\langle n+k|,\quad D E_n=(2n+k)E_n,\quad
+ X=\frac{D-a\gamma+1}{\sigma\sqrt{\gamma}},\qquad
+ H_t(\nu)= F(\nu)\gamma-u+tB_k(\nu).
+\]
+All chain vectors use the Hilbert--Schmidt inner product, linear in its second argument. The coherent Gram operator
+\[
+ G_\nu Y=\int_{\mathbb C} e^{-\nu |z|^2}C(z)\tr(C(z)Y)\,\frac{d^2z}{\pi}
+\]
+preserves this chain. The squeezing transform $S$ from \cite[Lemma 2.1]{Gram} acts unitarily on it with $G_\nu=S w^{D+1}S^*$. Put $J=SXS^*$. The recurrence is
+\begin{align}
+ J E_n&=a_n E_n-b_n E_{n+1}-b_{n-1}E_{n-1},\notag\\
+ a_n&=\frac{2n\cosh u}{\sqrt\gamma},\qquad
+ b_n=\sqrt{(n+1)(1+n/\gamma)},\qquad b_{-1}=0 .
+ \label{eq:jac}
+\end{align}
+The spectral measure at $E_0$ is the standardized negative binomial law with masses
+$(1-w^2)^\gamma\binom{k+j}{j}w^{2j}$ at the eigenvalues of $X$ on $E_j$. This follows by expanding $S^*E_0$ in the analytic kernel of \cite{Gram}. These are the Meixner orthogonality weights \cite{NIST}.
+
+\begin{lemma}\label{lem:l1}
+If $k\to\infty$ and $\nu=o(\sqrt k)$, then for any real $g\in C_c^\infty(\R)$ the coefficients of $g(J)E_0$ in the $E_n$ basis converge in $\ell^1$ to $((-1)^n g_n)_{n\ge0}$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:jac} the first $m$ moments of the law at $E_0$ converge for each fixed $m$ to Gaussian moments. Only finitely many steps are used and the limiting coefficients are $0,\sqrt{n+1}$. Gaussian moments determine the law, so there is weak convergence. For clarity, the characteristic function Taylor remainder through degree $2m-1$ has limiting upper bound $|t|^{2m}/(2^m m!)$ at each fixed $t$. The polynomials expressing $E_n$ in $J$ applied to $E_0$ converge coefficientwise to $(-1)^n h_n$. This yields convergence of every fixed coordinate by compact support of $g$.
+
+For uniform summability let $L E_n=nE_n$. We claim
+\begin{equation}\label{eq:unitary}
+                  \|L e^{itJ}E_0\|_2^2\le t^2+2t^4 .
+\end{equation}
+In fact set $T=t\sinh u/\sqrt\gamma$ and
+\[
+ z(t)=\frac{-i\sin T}{\sinh u\cos T-i\cosh u\sin T},\qquad
+ A'(t)=-i\sqrt\gamma z(t) A(t),\quad A(0)=1 .
+\]
+The coefficients $A(t)\sqrt{\binom{k+n}n}z(t)^n$ solve the evolution with derivative $iJ$ and initial vector $E_0$. Substitution in \eqref{eq:jac} uses
+$z'=i(2\cosh u\,z-1-z^2)/\sqrt\gamma$. Since $|z|<1$, the vector and derivative series converge locally in norm, and truncation puts the vector in the domain of $J$ by closedness. Uniqueness of the unitary evolution gives the formula. Its squared coefficients have a negative binomial law of mean
+\[
+ m=\gamma\frac{|z|^2}{1-|z|^2}
+   =\frac{\gamma\sin^2 T}{\sinh^2 u}\le t^2
+\]
+and second moment $m+(1+1/\gamma)m^2$, proving \eqref{eq:unitary}.
+Fourier inversion now gives $\|Lg(J)E_0\|_2\le C_g$ uniformly, by integrability of $(1+t^2)|\widehat g(t)|$. The $\ell^1$ norm of the coefficients past index $m$ is at most $C_g/\sqrt m$ by Cauchy--Schwarz. Together with \eqref{eq:tail} this proves the claim.
+\end{proof}
+
+\section{Matching exponents}
+\paragraph{Converse for every contraction.}
+Choose $s>r_*$ and the strict dual $g$ from Lemma~\ref{lem:dual}. Set $\nu=\lambda+(1+\lambda)/k^2$. Write $v=g(J)E_0=\sum c_n E_n$. By Lemma~\ref{lem:l1}, for every sufficiently large $k$ we have
+\[
+    |\tr(W^\dagger v)|\ge |c_0|-\sum_{n\ge1}|c_n|\ge c_g>0
+\]
+for all admissible $W$, since the vacuum edge is one and each matrix element has modulus at most one. The series converges in trace norm. In fact the argument needs only a contraction with $\langle0|W|k\rangle=1$.
+
+The vector $S^*v=g(X)S^*E_0$ is supported on $u_\nu D\le H_s(\nu)$, a finite set. Define $Y=S w^{-(D+1)} S^*v$. Then $G_\nu Y=v$ and
+\[
+          \langle Y,G_\nu Y\rangle\le e^{H_s(\nu)+u_\nu}\|g\|_\infty^2.
+\]
+The defining integral of $G_\nu Y$ converges in trace norm, so we may pair it with the bounded operator $W$. Cauchy--Schwarz gives
+\[
+ c_g^2\le |\tr(W^\dagger v)|^2
+     \le\langle Y,G_\nu Y\rangle\,
+                    \frac{\mathcal R_\lambda(W)}{\nu-\lambda}.
+\]
+
+Consequently
+\[
+  -\log R_k(\lambda)\le k F(\lambda)+sB_k(\lambda)+O_g(1+\log k).
+\]
+Indeed $F'(x)=O((1+x)^{-1})$ as in \cite{Gram}, so $F(\nu)-F(\lambda)=O(k^{-2})$. Also $F(\nu)=O(1+\log k)$ and $B_k(\nu)\le B_k(\lambda)$ since $u/\sinh u$ decreases and $s>0$. Along the stipulated sequences $B_k(\lambda)/\log k\to\infty$. For $0\le\lambda\le k^{1/4}$ this follows from $B_k\gtrsim k^{1/4}$, and otherwise $u_\lambda\gtrsim\log k$ while $\sinh u_\lambda=o(\sqrt k)$.
+
+\paragraph{Construction for every lower threshold.}
+Take $r<r_*$. By the definition and smooth approximation we may choose $f\in C_c^\infty((r,\infty))$ with $f_0=1$ and $\sup_{n\ge1}|f_n|\le 1-\eta$ for some $\eta>0$. Use $\nu=\lambda>0$ first. Write
+\[
+ V=f(J)E_0,\qquad P=\mathbf 1_{\{J\ge r\}}.
+\]
+Then $PV=V$. The mean and variance of $J$ at $E_k$ from \eqref{eq:jac} are $2k\cosh u/\sqrt\gamma$ and $(4k^2+3k+1)/\gamma$. The one-sided variance inequality gives $\|PE_k\|^2\ge1/4$ for large $k$ since the square of the difference from $r$ is at least $(2k/\sqrt\gamma-r)^2$.
+Set
+\[
+ V'=V-\frac{\langle E_k,V\rangle}{\|PE_k\|^2}PE_k,\qquad
+ U=\frac{V'}{\langle E_0,V'\rangle}=\sum d_n E_n .
+\]
+Lemma~\ref{lem:l1} shows $\langle E_k,V\rangle\to0$ and $\langle E_0,V\rangle\to1$. Thus $U$ remains bounded in Hilbert--Schmidt norm, $PU=U$, $d_0=1$, $d_k=0$, and
+\[
+ \sup_{1\le n<k}|d_n|\le1-\eta/2,\qquad
+                  \sum_{n\ge k}|d_n|^2=o(1).
+\]
+The edges $1\le n<k$ have disjoint endpoints, and the rest excluding the vacuum edge have vanishing Hilbert--Schmidt norm. The sum $W=U+U^\dagger$ is therefore a contraction on the complement of the exchanged plane. It exchanges the two vectors exactly.
+
+The pointwise bound of \cite[Lemma 2.1]{Gram} reads
+\[
+ e^{-\lambda |z|^2/2}|\tr(C(z)S E_j)|\le
+                         \sqrt{1-w^2}\, w^{(2j+k)/2}.
+\]
+Since $S^*U$ is supported on $uD\ge H_r(\lambda)$, Cauchy--Schwarz and the geometric series give
+\[
+ \mathcal R_\lambda(W)\le4\|U\|_{\HS}^2
+           (1-w^2)\sum_{j\ge0:\,u(2j+k)\ge H_r(\lambda)}w^{2j+k}
+       \le C_f e^{-H_r(\lambda)}.
+\]
+This also holds at zero for all sufficiently large $k$. Indeed the construction and the same constant work uniformly for $0<\lambda\le1$ once $k$ is large, since a sequence of failures would contradict the proof. For each such $k$ pass to a weak operator limit of contractions as $\lambda\downarrow0$, retaining the exchange and each pointwise bound. As $H_r(\lambda)\ge k F(\lambda)+rB_k(\lambda)$, the construction gives the reverse inequality with $r$ in place of $s$, up to an additive constant. Taking $r\uparrow r_*$ and $s\downarrow r_*$ completes the proof of Theorem~\ref{th:main}.
+
+
+\section{A certified lower bound above 1.24}\label{sec:certificate}
+We give a stronger explicit primal certificate. For the integer pairs $(X_i,B_i)$ below put $x_i=X_i/200$, $b_i=B_i/10^9$, and
+\[
+ f(x)=\sum_i \frac{b_i}{\varphi(x_i)}\mathbf 1_{[x_i,\infty)}(x).
+\]
+Its leftmost knot is $1.24$. For readability each pair of adjacent columns gives one knot and weight.
+\begin{center}\small
+\begin{tabular}{rr|rr|rr}
+$X$&$B$&$X$&$B$&$X$&$B$\\\hline
+248&119639994690&453&17983807&733&1613364\\
+253&-106984284211&458&5002539&738&1596540\\
+258&-33353776766&483&22553767&798&-333734\\
+273&20863692451&488&1991489&843&6699\\
+313&8809636&528&-14179349&848&332636\\
+318&660085155&583&733201&868&318582\\
+358&1561320&588&2010943&913&-137088\\
+363&89294863&603&4729750&963&246041\\
+413&20573140&653&-426493&993&310619\\
+418&4179451&698&3516960&&\\
+\end{tabular}
+\end{center}
+Integration by parts gives
+\[
+ f_0=\sum_i b_i e^{x_i^2/2}
+       \left(\sqrt{\pi/2}-\int_0^{x_i}e^{-t^2/2}\,dt\right),
+ \qquad f_n=\frac{\sum_i b_i\He_{n-1}(x_i)}{\sqrt{n!}}\quad(n\ge1).
+\]
+The exact integer checks in \texttt{optics\_cross\_primal.py} give
+\begin{align*}
+ 0.99999<f_0<1.00001,\qquad \sum_i|b_i|e^{x_i^2/4}<422,\qquad
+   |f_n|<0.999\quad(1\le n\le3600).
+\end{align*}
+To reproduce the first two comparisons, use Machin's arctangent formula for $\pi$, alternating sums through terms of indices 40 and 41, and integer square root to 45 decimal places with outward bounds. Positive exponentials for arguments in $[0,12.5]$ have a remainder at most twice the next term after degree 100. Integrating the Taylor polynomials of $e^{-t^2/2}$ in $t^2/2$ of degrees 99 and 100 bounds the integral by the sign of the Taylor remainder. For the third comparison use $P_{-1}=0$, $P_0=1$ and $P_{m+1}=X_iP_m-200^2mP_{m-1}$. Thus $P_m=200^m\He_m(x_i)$ and comparison of squares uses integers only.
+
+For $n\ge3601$ take $m=n-1$, $y=e^{-x^2/4}h_m(x)$ and $q=m+1/2-x^2/4$. The Hermite equation gives $y''+q y=0$. The energy $y'^2+qy^2$ decreases weakly on $[0,5]$ because its derivative is $q'y^2\le0$. At zero it is at most $\sqrt n$. Indeed
+\[
+ h_{2j}(0)^2=\binom{2j}j4^{-j}\le(2j+1)^{-1/2}
+\]
+by induction on $j$, and $h_m'=\sqrt m\,h_{m-1}$. Since $q\ge n-7$ on this interval,
+\[
+ |f_n|\le 422\, n^{-3/4}\sqrt{n/(n-7)}<0.92.
+\]
+Dividing by $f_0$ gives a strict certificate. A sufficiently small increase of the first knot preserves strictness by $L^2$ continuity. Therefore $r_*>1.24$. Floating-point linear programming suggested the knots and weights. Only the displayed exact certificate is used to establish feasibility.
+
+The independent finite expansion check \texttt{optics\_cross\_jacobi.py} also compares the two constructions of the unitary evolution in Lemma~\ref{lem:l1} through degree 16 for 42 rational parameter pairs. It tests the scalar differential equations and the two moments separately.
+
+\paragraph{Scope and provenance.}
+The two spectral identities used above are derived in the companion manuscripts. The strict separation, support control and converse address a question posed in this project. We give an algorithmic characterization of the constant without claiming a closed form, an efficient precision bound or external verification. The transition at brightness penalties comparable to $\sqrt k$ is outside this theorem.
+
+\begin{thebibliography}{9}
+\bibitem{Gram} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R082}{R082}. \emph{Sharp exponents for coherent channel tests}.
+\bibitem{Exchange} Yang-Guang Yang. \emph{Exact exchange in coherent channel tests}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R082/papers/0003/main.pdf}{R082, paper~0003}. For the rational windows see \texttt{optics\_pair\_windows\_check.py}.
+\bibitem{Remling} C.~Remling. \href{https://math.ou.edu/~cremling/research/preprints/fips.pdf}{Finite propagation speed and kernel estimates for Schr\"odinger operators}, Section 2.
+\bibitem{NIST} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/18.19}{Section 18.19}, Table 18.19.1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Five central Hamming weights and scalar query recurrences}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Central weights in exact quantum queries}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\calT}{\mathcal T}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\un}{\mathrm{Unif}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\bz}{\boldsymbol z}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\QE}{Q_{\mathrm E}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\sffamily COMPUTATION AND COMPLEXITY}\\[10pt]
+{\LARGE\bfseries\color{ink} Five central Hamming weights\\[3pt] and scalar query recurrences}\\[7pt]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+We complete the five-weight case of the preceding manuscript. For every $N\ge5$ the total Boolean function on $2N$ bits accepting weights $N-4,N-2,N,N+2,N+4$ has exact quantum query complexity $N$. This is the only function at that cost with five weights of the less frequent output, up to exchanging outputs. We also show that the backward synthesis of the central, alternating families has one polynomial direction per level at every step where the required squared lengths are nonnegative. The remaining sign problem admits an exact finite certificate here.
+\end{abstract}
+
+\section{The result and construction}
+Let $B_{N,m}$ accept exactly the weights $N-m,N-m+2,\ldots,N+m$ of a $2N$-bit string, with $0\le m<N$. We orient a nonconstant symmetric total function so that the less frequent label among the $2N+1$ weights is acceptance.
+\begin{theorem}\label{th:five}
+If the number of accepting weights is $m+1\le5$, the exact quantum query complexity is $N$ if and only if the function equals $B_{N,m}$.
+\end{theorem}
+The lower bound is the known layer theorem \cite{ye,xu}. The necessity for $m\le4$ and the constructions through $m=3$ were established or collected in \cite[Theorem 6]{previous}. We supply the remaining algorithm for $m=4$. The starting point is the polynomial synthesis of \cite[Sections 2--3]{previous}, described here for clarity.
+
+Let $t=N-|x|$, $s=t^2$, and $W_l(s)=\prod_{a=0}^{l-1}((N-a)^2-s)$. At stage $k$ use level $l=k-j$ for $j=0,\ldots,k$, put $r=N-k$, and call $R_j=r+j$ the radius of this level. Each level carries a polynomial of degree at most $j$ and parity $j$, multiplied by $\sqrt{W_{k-j}(s)}$ and a normalized vector on lists of $k-j$ disjoint ordered pairs. The vector is proportional to the product over the listed pairs of the differences of the two input signs $(-1)^{x_i}$. Zero-prefactor levels are absent. Different levels are orthogonal.
+
+A single bit query with answer qubit in the minus state effects the transformation on channels at $j,j-1$ given by
+\begin{equation}\label{eq:query}
+        (a,b)\longmapsto \left(\frac{ta+(R_j^2-s)b}{R_j},
+                                      \frac{a-tb}{R_j}\right).
+\end{equation}
+Indeed after a nonzero prefix there are $2R_j$ positions left, of mean sign $t/R_j$. The uniform vector and the centered sign direction are the query encodings. The latter is converted to pair differences by the fixed isometry $v\mapsto((v_i-v_h)/\sqrt{4R_j})_{i\ne h}$ on zero-sum vectors. Multiplication by signs has diagonal entries $t/R_j,-t/R_j$ and off-diagonal entries $\sqrt{1-s/R_j^2}$ in this basis. A zero off-diagonal entry needs only the uniform direction. The factors $W_l$ give \eqref{eq:query}. Orthogonal channels share one query.
+
+Write a level polynomial as $\sqrt{\alpha_j}Q_{r,j}$ with $Q_{r,j}$ monic of degree $j$. A common polynomial times a vector of constants is equivalent by an input-independent rotation. The invariant is
+\[
+                     \sum_{j=0}^k W_{k-j}(s)\alpha_j Q_{r,j}(t)^2=1
+\]
+as polynomials. Define $E_{k+1}=0$, $E_j=\alpha_j-E_{j+1}$ down to $j=0$. Normalization implies $E_0=0$ for $k>0$ by its highest coefficient. If all $E_j\ge0$, split each scalar direction into channels of lengths $\sqrt{E_j},\sqrt{E_{j+1}}$. Pair equal lengths at $j$ and $j-1$. Equation~\eqref{eq:query} lowers the degrees by cancellation of the leading monomials and preserves normalization. At the next stage the first channel in \eqref{eq:query} is indexed by $j-1$ and the second by $j-2$. The operation is involutive, so reaching the constant unit vector at $k=0$ suffices for an exact algorithm by reversal.
+
+\section{Why the two incoming polynomial directions agree}
+For any $m\ge1$ start with the monic polynomials
+\[
+ Q_{0,j}=\prod_{i=0}^{j-1}(t-j+1+2i)\quad(0\le j\le m+1),
+ \qquad Q_{r,j}=t^{j-m-1}q(t)\quad(j\ge m+1),\quad
+ q=Q_{0,m+1}.
+\]
+The second specification applies at every stage, defining the polynomials also at unused indices. Set $Q_{r,0}=1$ and $Q_{r,1}=t$.
+\begin{lemma}\label{lem:cohere}
+One can define all remaining $Q_{r,j}$, of degree $j$ and parity $j$, with positive $d_{r,j}$ and nonnegative $c_{r,j}$ such that
+\begin{align}
+  t Q_{r,j-1}-Q_{r,j}&=c_{r,j} Q_{r+1,j-2},\label{eq:upper}\\
+  t Q_{r,j}+(R_j^2-s)Q_{r,j-1}&=d_{r,j} Q_{r+1,j-1},\label{eq:lower}\\
+  c_{r,j}+d_{r,j}&=R_j^2 .
+\end{align}
+The first right side is interpreted as zero for $j=1$. Here $c_{r,j}>0$ for $2\le j\le m+1$ and $c_{r,j}=0$ otherwise. Thus two contributions to the same level of the next stage are proportional.
+\end{lemma}
+\begin{proof}
+Define the next row by normalizing the left side of \eqref{eq:lower} to be monic. We first justify the normalization and interlacing. Write $c_{r,j}$ for the coefficient of $t^{j-2}$ on the left of \eqref{eq:upper} when $j\ge2$. For $j\ge m+2$ the conclusions are immediate. For $j\le m+1$ induct on $r$ with the hypotheses that the roots of $Q_{r,j}$ are simple, in $(-R_j,R_j)$, and strictly interlace those of $Q_{r,j-1}$, with the larger set on the outside. The initial polynomials satisfy this. For $j\ge2$, partial fractions give
+\[
+ \psi(t)=t-\frac{Q_{r,j}(t)}{Q_{r,j-1}(t)}
+              =\sum_i\frac{\lambda_i}{t-u_i},
+ \qquad \lambda_i>0,\qquad c_{r,j}=\sum_i\lambda_i .
+\]
+Indeed the residues have positive signs by interlacing, and parity cancels the constant term. The poles and residues are symmetric about zero. Hence $c_{r,j}\le R_j\psi(R_j)<R_j^2$ by pairing poles and by positivity of the monic quotient at $R_j$. Thus $d_{r,j}=R_j^2-c_{r,j}>0$, also immediate at $j=1$. At consecutive roots of $Q_{r,j}$, the second left side has alternating signs by the positive factor $R_j^2-s$. Therefore $Q_{r+1,j-1}$ strictly interlaces $Q_{r,j}$ and has all roots in its required interval.
+
+At $r=0$, \eqref{eq:upper} follows from $Q_{0,j}=(s-(j-1)^2)Q_{0,j-2}$ for $2\le j\le m+1$, using \eqref{eq:lower} at $j-1$. In general once \eqref{eq:upper} holds at row $r$, combining it at $j+1$ with \eqref{eq:lower} gives
+\[
+      d_{r,j+1} Q_{r+1,j}=R_{j+1}^2 Q_{r,j}
+                           -c_{r,j+1} t Q_{r+1,j-1}.
+\]
+At the roots of $Q_{r+1,j-1}$ the sign on the right is that of $Q_{r,j}$. Hence the adjacent polynomials in row $r+1$ strictly interlace, including the outer two roots by monicity. The top polynomial $Q_{r+1,m+1}=q$ has its roots in the required interval as well. We may thus normalize \eqref{eq:lower} for row $r+1$. To propagate \eqref{eq:upper}, use
+\begin{align*}
+ tQ_{r+1,j-1}-Q_{r+1,j}
+ &=\frac{R_{j+1}^2}{d_{r,j+1}}\big(tQ_{r+1,j-1}-Q_{r,j}\big)\\
+ &=\frac{R_{j+1}^2 c_{r,j}}{d_{r,j+1}R_j^2}
+      \big(t Q_{r+1,j-1}+(R_j^2-s) Q_{r+1,j-2}\big).
+\end{align*}
+The bracket is the new lower formula at $j-1$ since $(r+1)+(j-1)=R_j$. This proves the identities by induction.
+\end{proof}
+
+For $j\ge m+1$ the scalar coefficients at each stage are uniquely forced by evaluating normalization at the exterior nodes $s=R_j^2$. As shown in \cite[Lemma 3]{previous}, they and the edges $E_j$ in this range are positive. To see this directly, set $D_0(u)=\prod_{1\le a\le m,\,a\equiv m\bmod 2}(1-a^2u)^2$. With $u=1/s$, $q(t)^2=s^{m+1}D_0(u)$. The interpolant of $u^k/D_0(u)$ at the nodes $1/R_i^2$ in descending index order from $k$ down to $j$ is
+\[
+                    \sum_{i=j}^k\alpha_i\prod_{a=i+1}^k(R_a^2u-1).
+\]
+Its Newton coefficients are positive by the nonnegative power series, and the interpolation error at 0 gives $E_j$ equal to a positive divided difference times the product of those nodes. The preceding lemma leaves the signs of the other $E_j$ to be proved.
+
+\section{Explicit data for five accepting weights}
+Let $m=4$, $R=r+4$, $x=R^2$, $y=(R-1)^2$, $z=(R-2)^2$ and $w=(R-3)^2$. Now $q(t)=t(s-4)(s-16)$. At $j=4,3,2,1,0$ the monic polynomials in order are
+\[
+                P(s)=s^2-as+b,\qquad t(s-v),\qquad s-u,\qquad t,\qquad 1 .
+\]
+The parameters are $a=A_0/D$, $b=B_0/D$, $v=V/G$, $u=U/J$. The columns below give the coefficients of the indicated powers of $R$.
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+ & $1$ & $R$ & $R^2$ & $R^3$ & $R^4$\\
+\midrule
+$A_0$&3168&88&2308&$-2632$&620\\
+$B_0$&0&$-6912$&12672&$-6912$&1152\\
+$D$&216&70&121&$-130$&35\\
+$V$&792&$-428$&68&0&0\\
+$G$&54&$-23$&5&0&0\\
+$U$&3936&$-4864$&2216&$-464$&40\\
+$J$&264&$-294$&127&$-30$&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $R=4$ the parameters are $(10,9,4,1)$. Writing $X=(R+1)^2$ and a prime for the next stage, substitution in \eqref{eq:query} requires
+\begin{align*}
+ a'&=\frac{Xa+b-64}{X+a-20}, & b'&=\frac{Xb}{X+a-20},\\
+ v'&=\frac{64-b}{20-a}=\frac{xv-b}{x+v-a},&
+ u'&=\frac{b}{a-v}=\frac{yu}{y+u-v}.
+\end{align*}
+All six identities follow by multiplying out with the table. The scripts check these as polynomial identities. In addition to positive numerators and denominators in the table, we use
+\[
+ X+a-20,\quad 20-a,\quad x+v-a,\quad a-v,\quad y+u-v,\quad
+ P(x),\quad y-2v,\quad z-u>0 ,
+\]
+where every listed expression is positive. To verify, clear the positive denominators and expand each numerator in the binomial basis at $R=4$. The degrees are at most ten, constant terms are positive and the other coefficients are nonnegative. The complete differences are recorded in \texttt{exception\_five.json}.
+
+\section{Four inequalities on an unbounded domain}
+For $k\ge4$ we have $4\le R\le N$. Multiply the five coefficients $\alpha_j$ for $j=4,3,2,1,0$ by $W_{k-4}(0)$ and denote the results $A,B,C,F,I$ respectively. The contribution remaining after the first levels, divided by $W_{k-4}(s)/W_{k-4}(0)$, is
+\begin{align}
+ H(s)={}& A P(s)^2+(x-s)B s(s-v)^2+(x-s)(y-s)C(s-u)^2\nonumber\\
+        &+(x-s)(y-s)(z-s)\big(Fs+(w-s)I\big). \label{eq:H}
+\end{align}
+By normalization $H$ is the degree at most four Hermite interpolant of
+\[
+                f(s)=\prod_{j=R+1}^N\frac{j^2}{j^2-s}
+\]
+at $0,4,4,16,16$. Indeed the preceding terms of the norm contain $q^2=s(s-4)^2(s-16)^2$ and $W_{k-4}$ has no zeros at those nodes. Conversely the preceding coefficients are already fixed by the exterior interpolation. The residual before division vanishes at all $R_j^2$ with $j\ge5$, so the resulting polynomial is exactly $H$. With $g$ its coefficient of $s^4$, comparison of highest terms gives
+\[
+       g=A-B+C-F+I=W_{k-4}(0)E_5.
+\]
+Here $E_5=0$ for $k=4$. Evaluation at $x,y,z$ gives
+\begin{align}
+ A&=\frac{H(x)}{P(x)^2},\qquad
+ B=\frac{H(y)-A P(y)^2}{(x-y)y(y-v)^2},\label{eq:ABC}\\
+ C&=\frac{H(z)-A P(z)^2-(x-z)Bz(z-v)^2}{(x-z)(y-z)(z-u)^2}.\nonumber
+\end{align}
+We prove in Section~\ref{sec:certificate} that for all integers $N\ge R\ge4$
+\begin{equation}\label{eq:sign}
+             A-g>0,\qquad B-A+g>0,\qquad C-B+A-g>0 ,
+\end{equation}
+and at $R=4$ also $1-81A-144C>0$. These are the only sign tests needed.
+
+\paragraph{Initial choice at $k=N$.}
+Take $A,B,C$ from \eqref{eq:ABC} with $R=4$. They are positive by \eqref{eq:sign} and $g\ge0$ by exterior interpolation. Since $P(0)=9$, $u=1$ and $w=1$, taking $I=(1-81A-144C)/(16\cdot9\cdot4)$ gives the required value at zero. Take $F=C-B+A-g+I>0$ to match the leading coefficient. Thus the two sides of \eqref{eq:H} agree at $0,x,y,z$ and their difference has degree at most three, so normalization holds. Accept $j=4,2,0$. At $t=0,\pm2,\pm4$ the higher levels vanish and both rejecting levels vanish, either from their own factor or the weight prefactor. At $t=\pm1,\pm3$ the accepting contributions vanish. Larger integer radii in the input range kill the accepting prefactors.
+
+\paragraph{Reduction.}
+At each $k\ge4$ the rescaled $E_4,E_3,E_2$ are exactly the three expressions in \eqref{eq:sign}. The other edges are nonnegative by exterior interpolation and $E_1=\alpha_0$. Lemma~\ref{lem:cohere} preserves the prescribed polynomials, so the step can be repeated. At $k=3$ set $R=N+1$. The level $j=4$ is absent. Evaluating at $y,z$ now gives
+\[
+     \alpha_3=\frac1{y(y-v)^2},\qquad
+     \alpha_2=\frac{1-\alpha_3 z(z-v)^2}{(y-z)(z-u)^2}.
+\]
+The middle edge $\alpha_2-\alpha_3$ is positive since
+\[
+ \frac{y(y-v)^2-z(z-v)^2}{y-z}-(z-u)^2
+             =(y+z)(y-2v)+v^2+2zu-u^2>0 .
+\]
+The last two stages need only the identity $E_0=0$. This finishes the construction subject to the certificate.
+
+\section{Integer certificate and independent verification}\label{sec:certificate}
+All computations here are finite polynomial identities. For $a=2,4$, use
+\[
+ f(a^2)=\prod_{i=0}^{a-1}\frac{(N-i)(R+i+1)}{(R-i)(N+i+1)},\qquad
+ f'(a^2)=\frac{f(a^2)}{2a}\sum_{i=1-a}^a
+                 \left(\frac1{R+i}-\frac1{N+i}\right)
+\]
+by telescoping. Let $K(s)=(f(s)-1)/s$. The four data $p=K(4)$, $p'=K'(4)$, $q_*=K(16)$, $q_*'=K'(16)$ are obtained with $K'(s)=(f'(s)-K(s))/s$. Explicitly
+\begin{align*}
+ h&=(q_*-p-12p')/144,\qquad
+ g=(q_*'-p'-24h)/144,\\
+ H(s)&=1+s\big(p+(s-4)p'+(s-4)^2(h+(s-16)g)\big).
+\end{align*}
+Set $\widehat P(s)=Ds^2-A_0s+B_0$ and define the positive factors
+\begin{align*}
+ L&=8\cdot256\cdot144^2\prod_{i=-3}^4(R+i)^2(N+i)^2,\qquad
+ M_4=\widehat P(x)^2,\\
+ M_3&=(x-y)y(Gy-V)^2,\qquad
+ M_2=(x-z)(y-z)(Jz-U)^2,\qquad M=M_4 M_3 M_2 .
+\end{align*}
+Then $\widehat H=LH$ has integer polynomial coefficients of total degree at most 32 in $R,N$ and degree at most 16 in $N$. Clearing \eqref{eq:ABC} gives, with $S(s)=\widehat H(s)M_4-\widehat H(x)\widehat P(s)^2$,
+\begin{align*}
+ LM A&=\widehat H(x)D^2 M_3 M_2,\qquad
+ LM B=S(y)G^2M_2,\\
+ LM C&=\big(S(z)M_3-(x-z)S(y)z(Gz-V)^2\big)J^2 .
+\end{align*}
+After multiplication by $LM$ all four target expressions thus have total degree at most 81 and degree in $N$ at most 16. Indeed substitution of $x,y,z$ adds at most eight to degree 32, and the degrees of $M_4,M_3,M_2$ are at most $16,11,14$.
+
+For $i=R-4$, $j=N-R$ write the cleared expressions in the basis $\binom ia\binom jb$. For the fourth expression set $R=4$ first. Each coefficient is the forward difference of orders $a,b$ at the origin. The degree bounds show that evaluating on $0\le i\le81$ and $0\le j\le16$ suffices. The integer results are as follows.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Expression before clearing & degrees in $i,j$ & positive coefficients & negative\\
+\midrule
+$A-g$ & $(65,16)$ & 1031 & 0\\
+$B-A+g$ & $(65,16)$ & 1017 & 0\\
+$C-B+A-g$ & $(65,16)$ & 1002 & 0\\
+$1-81A-144C$ at $R=4$ & $(0,16)$ & 17 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every constant coefficient is strictly positive. This proves the signs on the entire nonnegative integer quadrant and establishes Theorem~\ref{th:five}. \hfill$\square$
+
+\clearpage
+The reproducible certificate \texttt{exception\_five.py} uses exact fractions. A second implementation, \texttt{exception\_check.py}, constructs the cleared polynomials directly by multiplication of factors. It expands the binomial basis into powers and compares all coefficients. The four polynomials have 804, 776, 748 and 15 nonzero power terms, respectively. It also compares the predicted edges with full Gram propagation for each $5\le N\le18$. The discovery script fits tentative formulas on small instances. No fitted formula is used without the subsequent identity and sign checks.
+
+The scalar recurrence of Lemma~\ref{lem:cohere} works for every $m$. Establishing the remaining edge signs for every $m$ is open here. The classification in Theorem~\ref{th:five} concerns total functions. It does not address extra proper partial exceptions in the finite lists of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R093}{R093}. This is a paper without external peer review or a priority claim.
+\begin{thebibliography}{9}
+\bibitem{ye} Z. Ye, Y. Huang, L. Li and S. Zheng. \href{https://arxiv.org/pdf/2612.12924}{A tight lower bound on exact quantum query complexity for symmetric Boolean functions}. arXiv:2612.12924 (2026).
+\bibitem{xu} G. Xu, S. Xue, H. Zhang and M. Wu. \href{https://arxiv.org/pdf/2612.09507}{Estimating exact quantum query complexity, bounds and NP-hardness}. arXiv:2612.09507 (2026).
+\bibitem{previous} \emph{Exact quantum algorithms for three and four central weights}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R094}{R094}, Sections 2, 3 and 6.
+\end{thebibliography}
+\end{document}

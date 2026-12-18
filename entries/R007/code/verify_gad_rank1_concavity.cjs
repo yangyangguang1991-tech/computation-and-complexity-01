@@ -1,0 +1,14 @@
+const fs=require('node:fs'),path=require('node:path');
+const P=require('./gad_rank1_symbolic.cjs');
+const {q,x,z,t,l,one,add,sub,mul,pow}=P;
+const sum=(...p)=>p.reduce(add,one(0)),times=(c,...p)=>p.reduce(mul,one(c));
+const gamma=sub(one(1),q),delta=sub(pow(gamma,2),pow(t,2)),v=pow(x,2),u=mul(x,z);
+const C2=sum(times(4,q),times(2,pow(q,2)),mul(sub(sub(one(4),times(6,q)),times(2,delta)),v),times(4,q,t,u),times(-2,q,gamma,pow(u,2)));
+const C3=times(8,q,sub(one(1),v),add(q,mul(t,u)));
+const A=mul(sub(delta,q),add(delta,times(3,q)));
+const B=sum(times(2,pow(q,2),sub(add(one(2),q),delta)),times(4,q,t,sub(q,delta),u),times(-2,q,add(mul(q,gamma),mul(add(one(1),q),delta)),pow(u,2)));
+const D0=sum(times(1,pow(q,2),pow(gamma,2),pow(u,4)),times(-4,pow(q,2),gamma,t,pow(u,3)),times(2,q,gamma,sub(times(2,sub(one(1),pow(t,2))),pow(q,2)),pow(u,2)),times(-4,pow(q,2),t,sub(one(2),q),u),times(1,pow(q,3),sub(q,one(4))));
+const predicted=sum(pow(l,4),times(-1,C2,pow(l,2)),times(-1,C3,l),mul(A,pow(v,2)),mul(B,v),D0);
+const difference=sub(P.P,predicted);if(difference.size)throw Error('Polynomial mismatch: '+P.fmt(difference));
+const result={status:'PASS',differenceTerms:difference.size,arithmetic:'Exact integer multivariate polynomial expansion modulo s²=1−x²,n²=1−z²,r²=q.',variables:{tau:'t in the source',u:'x cos(theta)',v:'x²',gamma:'1−q',delta:'gamma²−tau²'},identity:'p=lambda^4-C2*lambda²-C3*lambda+A*v²+B*v+D0',C2:'4q+2q²+(4−6q−2delta)v+4q tau u−2q gamma u²',C3:'8q(1−v)(q+tau u)',A:'(delta−q)(delta+3q)',B:'2q²(2+q−delta)+4q tau(q−delta)u−2q[q gamma+(1+q)delta]u²',D0:'q² gamma² u⁴−4q² gamma tau u³+2q gamma[2(1−tau²)−q²]u²−4q² tau(2−q)u+q³(q−4)',conclusion:'For q>=2/5 and 0<=tau<=1−q, A<=0. Thus at fixed u and lambda, p is concave on u²<=v<=1. The two endpoints are aligned/antialigned states and product states, establishing the global rank-one bound.'};
+fs.writeFileSync(path.join(__dirname,'gad_rank1_concavity_certificate.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));

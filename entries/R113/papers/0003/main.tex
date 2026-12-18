@@ -1,0 +1,407 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{20,48,69}
+\definecolor{teal}{RGB}{8,102,101}
+\definecolor{muted}{RGB}{67,89,106}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,unicode]{hyperref}
+\hypersetup{pdftitle={Small maximal codes from covering constructions},colorlinks=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}Computation and Complexity\quad / \quad First edition}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\footnotesize\color{ink}Yang-Guang Yang\quad / \quad First edition v1.0.0\quad / \quad\thepage}
+\linespread{1.06}
+\setlength\parindent{0em}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pp}{\mathbb P}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\diag}{\mathrm{sep}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\quad}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\arxiv}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\sy}{\operatorname{syn}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\pdfbookmark[1]{Three errors and main conclusions}{front}
+{\small\bfseries\color{teal} Completing partial covers\quad /\quad Coding theory, finite field, and quantum error correction}\par
+\vspace{3mm}
+{\huge\bfseries\color{ink} Smallest maximal codes correcting three errors}\par
+\vspace{2mm}
+{\large\color{muted} From six-column representations to classical codes and quantum stabilizer codes at every sufficiently large length}\par
+\vspace{4mm}
+How small can an error-correcting code be if no codeword or orthogonal direction can be added? A parity-check construction must cover every syndrome while excluding all nonzero errors of small weight from the kernel. Both conditions must hold for the same matrix.
+
+\subsection*{Main conclusions}
+For every sufficiently large integer $n$ there is a binary linear code of length $n$, minimum distance seven and covering radius six, with $6\log_2 n+O(1)$ independent checks. Commuting Pauli checks give the same asymptotic order for a pure quantum code maximal among all complex subspaces. Together with the lower bound these constructions give
+\[
+ \boxed{\quad\text{minimum maximal scale}\ =\ \Theta (2^n/n^6).\quad}
+\]
+Size means cardinality for a classical code and complex dimension for a quantum code. The three models are binary classical codes, quantum codes for bit flips and quantum codes for all Pauli errors. The quantum lower bound assumes purity.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Detection weight $s$ & Required distance & Minimum size of a maximal code\\
+\midrule
+$1,2,3,4$ & $2,3,4,5$ & $\Theta(2^n/n^s)$\\
+$5$ & $6$ & $\Theta(2^n/n^5)$\\
+$6$ & $7$ & $\Theta(2^n/n^6)$\\
+$7$ & $8$ & $\Theta(2^n/n^7)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Scope} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R104}{R104} achieves the quantum pure code scale for correcting one or two errors. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R110}{R110} provides the condition reduction from approximate coverage to general extension. The next step is to construct the initial matrix satisfying the conditions for $s=5,6,7$, and a deterministic polynomial-time filling method is presented. The constant is large, and the conclusion concerns only the asymptotic order. No optimal constant is obtained, nor is the general problem of $s\ge8$ solved.
+
+\clearpage
+\section{Definitions and theorems}
+Fix $s\ge 1$. In $\FF^n$ use Hamming weight. In $\FF^{2n}$ group the bits into $n$ pairs and count the nonzero pairs. These pairs represent $X,Z,Y$ up to phase. Write
+\[
+ \B_s=\{E:\wt(E)\le s\},\qquad
+ D=|\B_s|-1=\sum_{j=1}^s\binom nj\nu^j ,
+ \quad \nu=1\ \text{or}\ 3.
+\]
+The classical requirement is minimum distance at least $s+1$. A nonzero quantum code $Q\subseteq\C^{2^n}$ with orthogonal projector $\Pi$ is pure for this error set if $\Pi E\Pi=0$ for every nonidentity Hermitian Pauli operator $E$ labeled by $\B_s$. We take only bit flips for $\nu=1$ and all Pauli errors for $\nu=3$. For $s=2t$, splitting a support into two sets of size at most $t$ expresses each such error as a product of two allowed weight-at-most-$t$ errors up to phase. The Knill--Laflamme conditions therefore give precisely pure correction of $t$ errors of the corresponding kind. For odd $s$ we use the detection condition directly.
+
+\lead{Maximality} A code is maximal if no strictly larger code on the same register satisfies the requirements. We allow nonlinear classical extensions and arbitrary complex subspace extensions. Even if an enlarged quantum code merely compresses $E$ to a scalar multiple of its projector, restricting to the original nonzero pure code forces that scalar to vanish. Denote the minimum sizes of maximal codes in the three models by $v_s(n)$, $q_s^X(n)$ and $q_s^P(n)$, respectively.
+
+\lead{Theorem 1} For fixed $1\le s\le7$, each of the three extremal sizes is $\Theta_s(2^n/n^s)$. For every sufficiently large $n$, deterministic polynomial-time algorithms output a binary check matrix and stabilizer generators attaining the stated order. The binary code has minimum distance $s+1$ and covering radius $s$. The full Pauli stabilizer construction has pure distance and logical distance $s+1$ and syndrome covering radius $s$. The time bound concerns the matrix description.\par
+
+\lead{A sufficient check-matrix criterion} Let $B$ be a binary matrix of full row rank $r$, with $n$ columns in the classical and bit-flip models and $2n$ columns in the full Pauli model. In the latter case write $B=[B_X\ B_Z]$ and impose $B_X B_Z^T+B_Z B_X^T=0$. The rows of $[B_Z\ B_X]$ then label mutually commuting generators whose syndrome on $E$ is $BE$. For bit flips use $Z$-type checks. We require
+\[
+  BE\ne0\quad(0\ne E\in\B_s),\qquad
+  B\B_s=\FF^r,\qquad 2^r=\Theta_s(n^s). \tag{1}
+\]
+For the binary kernel, the least weight in the coset of $x$ equals the minimum weight of an error with syndrome $Bx$. Maximization over cosets therefore gives exactly the syndrome covering radius. In the quantum construction the commuting independent checks define a common eigenspace of dimension $2^{n-r}$, by taking the trace of its stabilizer projector. Each error maps this space onto the entire eigenspace of its syndrome. Coverage implies that no extra orthogonal direction can be adjoined under the purity constraints. The ball of radius $s-1$ has $O_s(n^{s-1})$ labels, fewer than $2^r$ for large $n$, so the radius is exactly $s$. The first condition in (1) excludes nonzero kernel words of weight at most $s$. Equality of the distance requires the separate construction below.\par
+\clearpage
+\section{A lower bound for every maximal pure code}
+For a maximal classical code the radius-$s$ balls cover every word, so there are at least $2^n/(1+D)$ codewords. For quantum codes, a vector orthogonal to the code and all of its error images may still have nonzero expectation against an error. We give the lower bound directly for complex subspaces.
+
+Let $M=2^n$ be the ambient dimension and let $Q$ be a maximal pure code of dimension $k$. Choose $D$ non-identity Hermitian error operators $T_1,\ldots,T_D$ from the specified list, and let
+\[
+ U=\left(Q+\sum_{j=1}^D T_j Q\right)^\perp,\qquad
+ \operatorname{codim}_{\C} U\le (1+D)k .
+\]
+Assume $(D+1)k+D+1<M/(4\cdot 3^{2s})$. Minimize the continuous function on the unit sphere of $U$
+\[
+ \Phi(z)=\sum_{j=1}^D \langle z,T_jz\rangle^2 .
+\]
+If the minimum value is zero, adding this direction yields a valid extension. If the minimum value is positive, take the minimal point $z$, denoted as $\mu_j=\langle z,T_jz\rangle$ and $H=\sum_j\mu_j T_j$. It has no trace, and $\langle z,Hz\rangle=\Phi(z)>0$.
+
+\lead{Dimension of the negative spectrum} Extract an eigenvalue $Y$ of $H$ using uniform weights. The Pauli degree of $H$ is at most $s$, meaning that every nonzero term has weight at most $s$. From the implications of Montanaro and Osborne, 51, taking the four-norm and two-norm, we obtain $\E Y^4\le3^{2s}(\E Y^2)^2$. Also, from $\E Y=0$, the mean of the negative part is $\E|Y|/2$. The Cauchy inequality and the interpolation of first, second, and fourth moments give
+\[
+ \pp(Y<0)\ge\frac{(\E|Y|)^2}{4\E Y^2}
+ \ge\frac{(\E Y^2)^2}{4\E Y^4}
+ \ge\frac{1}{4\cdot3^{2s}}.
+\]
+
+\lead{a contradiction} In the negative subspace, additional constraints of the $D$ complex linear orthogonal conditions $v\in U\cap z^\perp$ and $\langle v,T_jz\rangle=0$ are applied. Assume there are still non-zero directions. Take the unit vector $v$. Along $z(u)=z\cos u+v\sin u$ we have $z^\prime(0)=v$. Minimality forces the linear coefficient of the scalar function $\Phi(z(u))$ to vanish. Its quadratic coefficient is
+\[
+             2\big(\langle v,Hv\rangle-\Phi(z)\big)<0 .
+\]
+This contradicts minimality. Therefore, a maximal pure code must have $(D+1)k+D+1\ge M/(4\cdot3^{2s})$. With $s$ fixed, $\Omega_s(2^n/n^s)$ follows. This proof holds for any fixed $s$. If the original code can degenerate, the premise of zero compression may fail.
+\clearpage
+\section{Finite-field constructions with five to seven columns}
+\lead{Lemma 2} For $s=5,6,7$ and every sufficiently large integer $m$, a column binary matrix $m$ can be constructed. The size of the syndrome space is $\Theta_s(m^s)$. There are no non-empty matrices with at most $s$ columns having a zero sum, and at most $O_s(m^{s-1})$ values have not been hit. Hitting refers to being represented by the sum of at most $s$ columns.
+
+First take $F=\F_{2^b}$ and $q=|F|$. The principal coordinate is in $F^s$, and additional labels are given using a constant number of binary coordinates. Let $k=1$ ($s=5$) or $k=2$ ($s=6,7$), $p=s-2k$. The rows of the table form a set of basis for $\FF^s$. For $s=7$, add a zero to the row $s=6$, and also include $f_3=0000001$ in the last row.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}clll@{}}
+\toprule
+$s$ & $u_1,\ldots,u_k$ & $d_1,\ldots,d_k$ & $f_1,\ldots,f_p$\\
+\midrule
+5 & $11110$ & $10001$ & $10011,\ 10101,\ 11001$\\
+6 & $110011,\ 001111$ & $001001,\ 100010$ & $011001,\ 100110$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Under the ordinary dot product, $u_i\cdot d_j=d_j\cdot u_i=\delta_{ij}$ and $f_i\cdot f_j=\delta_{ij}$. All unlisted pairings vanish. When the basis is extended to $F$, $w\in F^s$ is uniquely expressed as
+\[
+ w=\sum_{j=1}^k(x_j u_j+a_j d_j)+\sum_{i=1}^p r_i f_i .
+\]
+Let its coordinates be $(x,a,r)$. Given the binary linear parameter space $L\subset F$, for each $\lambda\ne0$, an invertible $p$-order matrix $M_\lambda$ and a linear mapping $G:F^k\to F^p$ are taken; the specific selection is shown below. Let
+\[
+ P_\lambda w=(a,M_\lambda^{-1}(r+\lambda^2 G(a))),\quad
+ H_j(w)=\sum_{i=1}^s w_i^{\,2^j+1}\quad (1\le j\le k).
+\]
+A line defined by $(\lambda,i,t)$, $1\le i\le s$, $t\in F^*$, and its principal coordinates are
+\[
+ \left(P_\lambda(te_i),\
+       \big(\lambda^{-1}(t^{\,2^j+1}+d_{j,i}t)\big)_{j=1}^k\right). \tag{2}
+\]
+Here, $e_i$ is the standard unit vector. Each non-zero $\lambda\in L$ occupies $s-1$ binary label bits. The first $s-1$ categories each receive a unit label, and the last category receives their sum. Thus, the only non-trivial binary dependency among these $s$ categories is the total sum. The number of columns is exactly $s(|L|-1)(q-1)$.
+\clearpage
+\section{Parameters and representation equations}
+\lead{Parameters} The following $\epsilon_i$ is a unit vector in the residual space $F^p$. In each case, let $M_\lambda=\lambda I+\lambda^2 N$. $N$ is nilpotent, so $M_\lambda$ is invertible for $\lambda\ne0$. $\lambda\mapsto M_\lambda$ is linear over the binary field by additivity of squaring.
+\begin{itemize}
+\item $s=5$. Take $3\mid b$, $L=\F_8$. Let $N\epsilon_3=\epsilon_1$ be, and the rest be zero, $G=0$.
+\item $s=6$. Take $21\mid b$, $L=\F_{128}$. Let $N=0$, and take $\omega$ as the root of $X^3+X+1$. Let
+\[
+ G(a_1,a_2)=(\omega a_1+\omega^2 a_2,\ \omega a_2+\omega^2(a_1+a_2)).
+\]
+\item $s=7$. Take $28\mid b$, $L=\F_{128}$. Let $N\epsilon_3=\epsilon_1$, $N\epsilon_1=\epsilon_2$, $N\epsilon_2=0$. Let $\omega$ be the root of $X^4+X^3+1$; assume
+\[
+ G(a_1,a_2)=(\omega a_1+\omega^2 a_2,\ \omega^3 a_1+(\omega+\omega^2)a_2,\ 0).
+\]
+\end{itemize}
+The two polynomials are irreducible at $\FF$. The cubic polynomial has no quadratic roots, and the quartic polynomial is not divisible by $X^2+X+1$. Since 3 and 4 are coprime to 7 respectively, the degrees of the roots at $L=\F_{128}$ are 3 and 4 respectively.
+
+\lead{Take one row from each category} For each type of $s$ corresponding to the same $\lambda$, select a parameter $w_i$. It is temporarily allowed to be zero, which is called a formal representation. The labels are zero. Given the main objective $(a,c,T)\in F^k\times F^p\times F^k$, the condition for the first half of equation (2) to equal the objective is
+\[
+       r=M_\lambda c+\lambda^2 G(a).
+\]
+The basis is binary, so taking the $2^j$ power commutes with a change of coordinates. By the dot-product table,
+\[
+ H_j(w)=\sum_{i=1}^k(a_i x_i^{2^j}+a_i^{2^j}x_i)
+       +\sum_{i=1}^p r_i^{\,2^j+1}.
+\]
+Using $d_j\cdot w=x_j$ again, the remaining equation is equivalent to
+\[
+ \begin{split}
+  D_a(x)_j&=x_j+\sum_{i=1}^k(a_i x_i^{2^j}+a_i^{2^j}x_i),\\
+  D_a(x)_j&=\lambda T_j+\sum_{i=1}^p r_i^{\,2^j+1}\qquad(1\le j\le k).
+ \end{split} \tag{3}
+\]
+The left side depends only on $a$ and the unknown $x$; $x$ is a binary linear function. The right side has a maximum quadratic relationship for each binary term involving $\lambda$, and disappears when $\lambda=0$ is present.
+\clearpage
+\section{Existence of a nonzero parameter}
+\lead{Lemma 3} For each $a$, the codimension of the image of $D_a$ in $F^k$ is at most $1$ ($k=1$) or $3$ ($k=2$)).
+
+The dimensions at both ends are the same; merely control the size of the kernel at 2 and 8 respectively. At $k=1$, the kernel is given by a non-zero one-variable at most quadratic polynomial, and at $a=0$, it is an identity map. At $k=2$, the input is written as $(x,y)$, and the parameter is written as $(a,b')$. If the two parameters are related at $\FF$ and not both zero, it is written as $\gamma(\delta_1,\delta_2)$, where $\gamma\ne0$ and $\delta_i$ are binary numbers. Let $z=\delta_1 x+\delta_2 y$. A kernel element must satisfy the following identities.
+\[
+ x=\gamma z^2+\gamma^2z,\qquad y=\gamma z^4+\gamma^4z .
+\]
+Substituting back into $z$ yields a non-zero polynomial of at most four degrees, and each root determines an input. When all parameters are zero, the kernel is zero.
+
+If $ab'(a+b')\ne0$, the first equation expresses $y^2$ as a linear combination of $x^2,x,y$. Squaring the first equation and combining it with the second equation yields a polynomial for $x^4,y^4$ of degree at most two, since the determinant of the highest-degree term is $ab'(a+b')$. First, eliminate $y^2$ on the kernel, then replace $x^4$ with a linear combination containing only $1,x,y,x^2$. Sort by total degree, and then by the degree of $y$; both replacements are strictly decreasing. Therefore, the restriction of any polynomial to the kernel is spanned by eight monomials $x^iy^j$ and $0\le i<4,\ 0\le j<2$. Any function on a finite point set can be interpolated by polynomials, for example using a point-indicating function. Therefore, the number of points of the kernel is at most eight. $\square$
+
+\lead{Parity argument} Take the quotient of the image space with binary coordinates. The equation (3) is solvable only when the right-hand side is zero at each quotient coordinate. By Lemma 3, for $s=5$, at most one quadratic equation acts on three binary parameters. For $s=6,7$, at most three quadratic equations act on seven binary parameters. All equations hold at the zeros.
+
+If these equations are $g_i=0$, the number of solutions modulo 2 equals the sum of $\prod_i(1+g_i)$ over the entire parameter space. The sum of the degrees of the equations is strictly less than the number of variables, and each monomial omits one variable, hence the total sum is zero. This is the parity argument for binary Chevalley--Warning. There is at least one additional solution besides the zero solution. After selecting this non-zero $\lambda$, $M_\lambda$ is invertible, and the required form is obtained from equation (3).
+
+\lead{Delete the zero parameter} The actual construction excludes columns of each $w_i=0$. For each $\lambda$ and each specified position, at most $q^{s-1}$ such form tuples exist. Thus, the target not represented in the principal subspace $F^s\times\{0\}$ is at most $s(|L|-1)q^{s-1}$. Here, it is not required that the images of these tuples be distinct.
+\clearpage
+\section{Excluding short zero sums}
+If there exists a non-empty matrix with at most $s$ columns and a zero sum, the additional constraint requires that the counts of each category in each parameter block be odd or even. Since the total number does not exceed $s$, there are only two possible cases.
+
+\lead{Case 1: Each type appears once} It can only occur within the same parameter block, and each class takes a separate column. According to equation (3), the zero target forces $a=c=r=0$; at this point, $D_0$ is an identity mapping, hence $x=0$. Thus, all $w_i$ are zero and have been excluded from the actual column. This explains why a linear term $d_{j,i}t$ must be added in equation (2).
+
+\lead{Case 2: Each category appears an even number of times} Treat $(\lambda,i)$ as a class. Let
+\[
+                p_{\lambda i}=P_\lambda e_i.
+\]
+We prove that when $s=5$, any two of these directions are linearly independent, and when $s=6,7$, any three are linearly independent, and all calculations are performed in $F$. Therefore, in each class that appears, the sum of the parameter $t$ must be zero. A class that appears exactly twice immediately leads to a contradiction, as the two columns are different. If there are at least two classes and each class has at least four columns, then the total number is at least eight, which exceeds the allowed range.
+
+The remaining columns all belong to the same class; there are $j$ columns in total. Their non-zero parameters $t_1,\ldots,t_j$ are distinct, and
+\[
+           \sum_h t_h=0,\qquad
+           \sum_h t_h^3=0,\qquad
+           \sum_h t_h^5=0\quad\text{(The last formula only uses $s=6,7$)}.
+\]
+The first equation is given by the first half, and the linear terms in the last two equations have cancelled. Taking a square yields the powers $2,4$ and $6$ as required. Hence, the sum of powers of $1$ to $j$ is zero. The determinant of matrix $(t_h^i)_{1\le i,h\le j}$ is a product of non-zero parameters multiplied by the Vandermonde determinant, and it cannot eliminate a vector of all ones, which is a contradiction.
+
+\subsection*{The direction of the five-column case}
+When $s=5$, write $h_i=u_{1,i}$ and $r_i=(f_{1,i},f_{2,i},f_{3,i})$. For the first four classes $h_i=1$, with the corresponding values of $r_i$ given in order by $111,001,010,100$. For the final class $h_i=0$ and $r_i=111$. Read the three-bit strings in the order $f_1,f_2,f_3$. The direction is
+\[
+        p_{\lambda i}=(h_i,\lambda^{-1} r_i+N r_i).
+\]
+For the first four categories, if $r_i$ is the same, different parameters cannot yield the same direction. If $r_i,r_j$ are different, they are linearly independent in two dimensions, and equal direction would force $\lambda^{-1},\mu^{-1}$ to be in $\FF$, hence $\lambda=\mu=1$. However, $I+N$ is invertible. The residual vectors of the last category are $(\lambda^{-1},1)$ under the basis of $111,100$, and they are not proportional to each other, nor to the first four categories.
+\clearpage
+\section{Directions for six and seven columns}
+The first six categories are denoted as $h_i=(u_{1,i},u_{2,i})$, and each of the three non-zero binary vectors appears twice. The residual coordinates $r_i$ for each pair are respectively $10,01$, with the order being flexible. For $s=7$, the last zero coordinate is omitted. $G(h)=(S_h,T_h)$ is also used (with the last zero omitted). The direction of equation (2) can be written as
+\[
+ p_{\lambda i}=(h_i,z_{\lambda i}),\qquad
+ z_{\lambda i}=\lambda^{-1}r_i+Nr_i+\lambda G(h_i)+\lambda^2NG(h_i).
+ \tag{4}
+\]
+$s=6$ at $N=0$. $s=7$ at $N(x,y)=(0,x)$. For each $h\ne0$, $1,S_h,T_h$ is independent of $L$. $s=7$ together with $S_h^2$ is still independent. By substituting each value into the three sets of $h$ for Section~4, and using $\omega^4=\omega^3+1$ for the third set, it can be verified that $1,S_{10},S_{01}$ is independent.
+
+\lead{Pairwise independence} After projection onto $h$, different types become independent. For the same type with different parameters, the residual first coordinate contains $\lambda S_h$, while the remaining terms are in $L$, thus the two vectors are different. If the parameters are the same, $M_\lambda^{-1}$ remains the same, but $r_i$ differs. The first part of the same type is identical and non-zero, so differences result in non-proportionality.
+
+\lead{Three types} The only possible dependency is that the sum of the three vectors is zero. In the remaining first coordinate, the coefficient of $S_{10},S_{01}$ forces the three parameters to be equal. However, the sum of the three $r_i$s is one of the two unit vectors, and cannot be zero. If there are exactly two types, the dependency can only occur between two vectors of the same type, which has been excluded.
+
+\lead{The same type} It must be shown that the three residual points are not collinear. If exactly two parameters are equal, the difference between these two points is a vector where the first coordinate in $L^2$ is non-zero. Taking the determinant with respect to the third point, the coefficient of $T_h$ is non-zero, and all other terms involve only $1,S_h$. If the three parameters $\lambda,\mu,\nu$ are distinct, when $s=7$ occurs, the coefficient of $S_h^2$ in the determinant of area is $(\lambda+\mu)(\mu+\nu)(\nu+\lambda)\ne0$, and the rest lies in the span of $1,S_h,T_h$.
+
+When $s=6$, expand the oriented area in the common vector $G(h)$. Up to the sign fixed by the ordering of the two columns, the part linear in $G(h)$ is the two-dimensional determinant
+\[
+ \det\!\left(
+ \frac{\mu+\nu}{\lambda}r_i+\frac{\nu+\lambda}{\mu}r_j+
+ \frac{\lambda+\mu}{\nu}r_k,\ G(h)\right).
+\]
+It is the first column that must be nonzero for this functional to be nontrivial.
+
+
+
+
+If $r$ has two values, the coefficient of the individual value is non-zero. If all three are equal, the total coefficient is the product of the three differences divided by $\lambda\mu\nu$, which is also non-zero. Therefore, the determinant is non-zero.
+
+\lead{Category VII} Its $h=0$, and after normalizing the residual coordinates, it becomes $(\lambda,\lambda^2,1)$. The ternary combination is independent of Vandermonde. The mixed ternary group can be obtained by projection using the last coordinate or $h$. The direction assertion is proven.
+\clearpage
+\section{From a subspace to the entire range}
+\lead{Lemma: The convergence of 2} For a sufficiently large $m$, under the constraint of multiples of Section~4, the maximum $q$ is selected such that $s(|L|-1)(q-1)\le m$. The ratio of adjacent allowed values is a constant, hence $q=\Theta_s(m)$. If fewer than $m$ columns exist, additional unit columns with private new coordinates are added column by column. The short zero is still absent, and the omission on the principal subspace $U=F^s\times\{0\}$ remains $O_s(m^{s-1})$.
+
+Working in the span space of span. More than half of the elements in $U$ are hit, so the difference set is the entire $U$; thus, $U$ indeed lies within this span space. If there is an unhit point $z$ outside $U$, subtract $\{0,z\}$. The mapping is injection on $U$, and no non-zero short errors enter the kernel. This continues until all points outside $U$ are hit. At this point, the range size lies between $q^s$ and $\sum_{j=0}^s\binom mj+O_s(m^{s-1})$; all are omitted at most up to $O_s(m^{s-1})$, yielding lemma 2.
+
+Even if the initial space is large, there is no need to enumerate it. List all short errors and $U$, and the sum of their sizes is $O_s(m^s)$. Under a chosen basis, scanning up to the sum of the two sizes plus one vector suffices to identify omissions or confirm that the entire space has been traversed. At most $m$ divisions are performed. Each field element has a representation of $O(\log m)$ bits. Constructing irreducible polynomials and finding generators of subfields can also be completed in polynomial time.
+
+\lead{Low-order initial matrix} When $s=1$, take the highest power of $2^r\le m+1$, list all non-zero columns; the rest can repeat any column. $s=2$ uses all non-zero vectors on the two axes of $F^2$. For $s=3$ take the nonzero vectors on the three coordinate axes of $F^3$ once each, with fixed auxiliary tags $10,01,11$ on the respective axes. A nonempty subset of at most three columns with zero tag sum uses either two columns on one axis or one on each axis. In the first case their distinct principal entries have nonzero sum. In the second all three coordinates of the sum are nonzero. Thus no such subset has zero total. Every target with three nonzero principal coordinates and zero auxiliary tag is a sum of one column on each axis. The excluded coordinate planes contain at most $3q^2$ targets. Take the largest possible power $q$, then use the above supplementary columns and take the quotient.
+
+\lead{Four cases} Continue using the binary construction of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R104}{R104} and \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R110}{R110}. Let $F=\F_{2^b}$ and $b$ be the largest even number for $17\cdot 2^b\le m$. In the 15 non-zero directions of the four-dimensional binary subspace $V\le F$, respectively take
+\[
+        (xv_a,x^3v_a),\qquad v_a=(a,a^2),\quad x\in F .
+\]
+Take two different external directions, and swap the two components. Each direction is assigned a private unit label. For the two points and $(u,v)=(x+y,x^3+y^3)$, when $u\ne0$ and $\Tr_{F/2}(v/u^3)=0$ are present, there is a unique solution without order, because $v/u^3=1+z+z^2$, $z=x/u$, and $b$ are even. The pairs in the same direction are excluded by uniqueness, while those in different directions are excluded by direction independence; thus, there is no short zero. The covering argument is provided below.
+\clearpage
+\section{Four-column coverage with a few random parameters}
+Main objective writing: $(S,T)\in F^2\oplus F^2$. For $S=0$, expand $T$ in two exchange directions; each non-zero coefficient pairs with zero to satisfy the trace condition. For $S\ne0$, discard at most one direction parallel to $S$. For the retained $b'$, take a binary linear form
+\[
+ f_{b'}(a)=\Tr_{F/2}\!\left(
+ \frac{\det(T,v_{b'})\det(v_a,v_{b'})^2}{\det(S,v_{b'})^3}\right).
+\]
+There exists $f_a(a)=0$. If no different $a,b'$ cancel each other out, then all three forms of any retained triple $x,y,x+y$ share a non-zero kernel vector $z$, and $z$ is not present in the triple. If $z$ is retained, and $f_z$ takes 1 at all three points, this leads to a contradiction. Therefore, there must be a point of exclusion, and it is the common kernel vector for all triples. Each retained point participates in one retained triple, so $x$ and $x+z$ cancel each other out, which is still a contradiction. By Cramer's rule, when expanding $S,T$ in the basis $(v_a,v_{b'})$, both sets of coefficients satisfy the trace conditions on the previous page. Therefore, since it covers the whole principal space, the quotient method can still be applied. Thus, the conclusion of Lemma 2 applies to $1\le s\le7$.
+
+\subsection*{There is no need to enumerate the entire general linear group}
+We replace approximate coverage with precise coverage below. Let $R=2^r=\Theta_s(m^s)$ denote the range size of the initial matrix, and denote this space as $G=\F_R$. A random binary invertible linear transformation $A$ is required such that the images of non-zero points are uniform, and after specifying the image of one non-zero point, the probability that another different non-zero point hits any value is $O(1/R)$.
+
+\lead{Lemma 4} Enumerate $A(z)=c_0z+c_1z^2+c_2z^4$ and $c_i\in G$, keep only the invertible ones, and select one uniformly to meet the requirement.
+
+Allow all coefficients to be present first. The images of non-zero points are uniform, and those of two different non-zero points are independent, which can be obtained from the determinant of a second-order polynomial of first and second powers. Let $Z$ be the number of non-zero kernel points, then
+\[
+ \E Z=(R-1)/R,\qquad
+ \E Z(Z-1)=(R-1)(R-2)/R^2.
+\]
+Except for the zero polynomial, $Z\in\{0,1,3\}$. The probability of a zero polynomial is $R^{-3}$. Therefore
+$6\pp(Z=3)=(R-1)(R-2)(R^{-2}-R^{-3})$ (take $R>4$), and further
+$\pp(Z=0)=1-\E Z+2\pp(Z=3)+(R-2)R^{-3}\to1/3$. After conditioning, the symmetry with a non-zero output number preserves single-point uniformity; the joint probability for two points is at most $O(R^{-2})$. There are only $R^3$ sets in the entire table, so they can be enumerated directly. $\square$
+\clearpage
+\section{Complete coverage and pairwise disjoint representations}
+\lead{Lemma 5} Given the constant $J\ge1$. In the register of length $n$, a deterministic construction entity is formed, leaving $u=\Theta_s(\sqrt n)$ empty positions. The entity has no non-zero short core. Each non-zero syndrome has at least $J$ pairwise non-intersecting pure $X$ representations with weight exactly $s$. In the Pauli case, this only ensures no short core, and the symmetry treatment is postponed. The constant may also depend on $J$.
+
+Take $b_0=J(s+1)$ and $m=\lfloor(n-\lceil\sqrt n\rceil)/b_0\rfloor$. In each block the $X$ columns use the same initial matrix left-multiplied by the independent transformation $A$ of Lemma 4. In the Pauli case choose additional uniform $Z$ columns in each block, with every subset of at most $s$ columns independent. In the smallest field of power-of-two order at least $\max\{n,R\}$, evaluate a random polynomial of degree less than $s$ at distinct positions, then apply a surjective binary linear map to $G$. The Vandermonde determinant gives the desired independence. There are polynomially many choices.
+
+\lead{Clean up by blocks} Given the previous surviving positions. For any non-zero short kernel label that touches a new block, all its positions at the new block are deleted. The labels involving this block $Z$ have a uniform image. Otherwise, if the original image of this block is non-zero, it is non-zero after $A$. There are a total of $O_s(n^s)$ candidates, so the expected deletion amount is $O_s(1)$. The old block is never deleted again.
+
+\lead{Failure probability for one target} Fix $y\ne0$. The preimage $z=A^{-1}y$ is uniform among nonzero vectors. The union of the events that $z$ is missed by the initial matrix or has a representation using fewer than $s$ columns has probability $O_s(1/n)$. In other cases, $s$ columns are selected according to a fixed rule, and their support is $S$. Given $Az=y$, there are at most $O_s(n^{s-1})$ candidate errors that may disrupt $S$. There is also an $1/R$ probability for nucleating new $Z$ columns. For the pure $X$ part of this block, if the image is $v\ne z$, Lemma 4 gives $O(1/R)$. If $v=z$, then $s$ positions must have been exhausted in this block, and there is no remaining part of the old block to offset $y$. The total failure probability is $O_s(1/n)$, which is consistent with past choices.
+
+\lead{Deterministic selection} Each batch consists of $s+1$ units, and each batch starts again from all non-zero targets. For the set $H$ that still lacks representation, enumerate the above finite choices, restricting oneself to removing no more than $\lceil\sqrt n\rceil$ positions, and select the option that results in the smallest remaining targets in this batch. The probability of this restriction is $1-o(1)$, so the conditional expectation is still at most $C_s|H|/n$. The minimum value does not exceed the expectation. The number of targets not satisfied at the end of each batch is $O_s(R/n^{s+1})<1$. There are $J$ batches in total, representing targets located in different blocks. The total blank area is at least $\lceil\sqrt n\rceil$ and at most $(b_0+1)\lceil\sqrt n\rceil+b_0$. $\square$
+\clearpage
+\section{Deterministic completion and quantum commutation}
+Write $B$ for the main check matrix and fill the $u$ positions reserved in Lemma 5. We also allow simultaneous commutation with a given earlier check matrix $A$. For Theorem 1 take $A$ to be empty. If an earlier matrix is present, assume that it has $a=O(\log n)$ rows and that the tail $A_X$ still has full rank after deleting any set of at most $s$ columns. For flips write $A_X=A$.
+
+\lead{Selection of the tail columns} Sample the reserved $X$ columns independently and uniformly except for the following constraint when no previous matrix is prescribed. Choose the first $s$ of these columns freely and set column $s+1$ equal to their sum. This gives a weight-$(s+1)$ kernel word for the binary check and a pure $X$ kernel label in the Pauli case. Every subfamily of at most $s$ columns remains jointly uniform. Indeed, omitting any one of the first $s+1$ columns makes the others independent coordinates on the zero-sum subspace. This also holds for $s=1$. The full-rank condition used below excludes a nontrivial pure $X$ stabilizer, so the Pauli label represents a logical operator.
+
+Consider all non-zero short errors that touch the tail, but the tail has only the $X$ label. The main part can be arbitrary. The nucleation expectation is $O_s(un^{s-1}/R)=o(1)$. At the same time, it is required that the tail $[A_X^T\ B_X^T]^T$ remains full row rank after deleting any number of columns up to $s$. For each non-trivial combination containing a new row, and for each set of deleted columns, there are at least $u-s-1$ independent random positions remaining. The expectation of failed items is at most
+\[
+           2^{a+r}\sum_{j=0}^s\binom uj\,2^{-(u-s-1)}=o(1).
+\]
+Each failure event corresponds to a binary affine system to be solved. The bit values are selected one by one such that the expected total condition does not increase, and the probability is precisely obtained via Gaussian elimination. The initial value is less than 1, and ultimately no failure events occur. The flipping scenario ends here.
+
+\lead{Select the $Z$ column again} Given all $X$ columns, required
+\[
+ B_X B_Z^T+B_Z B_X^T=0,\qquad B_Z A_X^T=B_X A_Z^T .
+\]
+Only the tail $B_Z$ remains undetermined. Even if any number of tail $Z$ columns up to $s$ are pre-specified in advance, the merged $X$ matrix for the remaining positions still has full row rank. By selecting the remaining $B_Z$ row by row, one can arbitrarily define its dot product with the rows of $A_X$ and $B_X$ at the remaining positions. The former fills in the cross-constraints, while the latter uses a triangular matrix to complete the alternating matrix. Thus, a solution exists, and the number of completions for each pre-specified value is the same.
+
+For a uniform sample from the affine solution space, any set of at most $s$ tail $Z$ columns remains jointly uniform. The expected number of short kernel vectors involving these columns is $O_s(un^{s-1}/R)=o(1)$. The method of conditional expectations gives a deterministic choice without changing the principal representations. Forcing the first $s+1$ columns to sum to zero gives a pure $X$ kernel vector of weight $s+1$. The $X$ block $B_X$ of $B$ has full row rank. A linear combination of stabilizer rows with zero complementary component therefore has zero coefficients, excluding a nonidentity pure $X$ stabilizer. This is a logical operator. Equation (1) and Section~2 now imply Theorem~1. $\square$
+\clearpage
+\section{A corollary for extensions retaining a random seed code}
+\lead{Theorem 6} Fix $1\le s\le7$ and $\delta>0$. Randomly sample from the pure check space of rank $a_0$; in the Pauli case, commutation is required. If $(1+\delta)\log_2 D\le a_0\le n$, then with a probability approaching one, the minimum maximal expansion that retains all original codes has a total size of $\Theta_s(2^n/n^s)$, and the constant may also depend on $\delta$. The expansion allows nonlinear or non-stabilizer forms. Here, measured by total size, it differs from \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R110}{R110} theorem A regarding the estimation of the additional quantity.
+
+\lead{Sampling} Take $a=\lceil(1+\delta)\log_2 D\rceil$. Randomly select a $a$-dimensional subspace within the original check space as $A$. Without conditional purity, the transitivity of the linear or symplectic group ensures uniformity of the subspace. For any non-zero short label, the probability of entering the kernel is at most $2^{-a}$, which can be derived from the transitivity of non-zero vectors and the size of the kernel. The conjunction boundary is $o(1)$. If the subspace is pure, then the original space is pure; thus, reconditional purity of the original code still holds. Keep the entire code corresponding to $A$; retain the original code.
+
+For the Pauli model sample the entries of $A_X$ and $A_Z$ as independent fair bits. For each fixed full-row-rank $A_X$ the matrix $A_XA_Z^{\mathsf T}$ is uniform, so symmetry has probability $2^{-\binom a2}$. This calculation imposes no rank condition on $A_Z$. Condition the original joint sample on commutation and full row rank of the combined matrix. For positions with a constant number of elements, if the remaining $A_X$ are full rank, the $A_Z$ columns at these positions remain uniform. Thus, the probability of assigning short labels that are linearly independent with $k$ to these positions is at most $(1+o(1))2^{-ak}$; it suffices to use the above marginal distribution over their support. The independent binary model holds directly. The main part and tail of Lemma 5 are fixed before the extraction of $A$, and the tail rank condition is satisfied with high probability by the binomial tail bound and the union bound.
+
+\lead{Representation of Selection} Take the integer $k$ such that $\delta k>2+\delta$, let $J=2sk$. Let $S=A\B_s$, and for each non-zero $b\in G$, choose $J$ representations of $b$ by errors $E_i$ with pairwise disjoint supports. If there is $x\notin S$ such that all $x+AE_i$ are in $S$, then there exists $F_i\in\B_s$ such that $A(E_i+F_i)=x$. Each sum still touches the support of $E_i$; otherwise $F_i=E_i$. The support has at least $J$ positions, and each basis vector occupies at most $2s$ positions, hence the rank is at least $k$. Enumerate $b,x$, the independent indices and the corresponding $F_i$, and the failure probability is
+\[
+        O_s\big(R\,2^a(D+1)^k 2^{-ak}\big)=o(1).
+\]
+
+\lead{End point} Complete $B$ according to Section~11. Write $(x,b)$ for the joint space and take all $(0,b)$ together with the $(x,0)$ of $x\notin S$. The two groups are separated by $S$, and the respective checks protect each group internally. The old code covers the layers $x\in S$. For the remaining layers the preceding paragraph supplies $x+AE_i\notin S$ so that $(x+AE_i,0)$ covers $(x,b)$. The endpoint is therefore maximal and has size $(2^n/R)(1+(R-|S|)/2^a)$. $\square$
+\clearpage
+\section{Extending the check-deletion restriction to larger initial ranks}
+For a given random code, if only one subspace is allowed within the original check space, can the size of theorem 6 be achieved? Classical linear and binary stabilizers are both examples of such operations. For the latter, any Pauli operator with a fixed scalar on the original code will remain in the original stabilizer, ignoring the overall phase, as its trace of the projection of the original code is non-zero. For remaining pure syndromes, if a non-zero syndrome is omitted, the corresponding line can be subtracted to obtain a strictly expanded result. Thus, the endpoint is precisely a pure and covered syndrome space.
+
+\lead{Theorem 7} Take any fixed $s\ge1,\ \delta>0$ and $(1+\delta)\log_2D\le a_0\le n$. Let $K_{\rm del}$ represent the minimum maximal size of the endpoint scale that can be achieved by deleting only check. If $a_0=o(n/\ln n)$, set $g=n/(a_0\ln n)$, so $g\to\infty$. The following bounds hold with probability tending to one
+\[
+ \Omega_s\!\left(\frac{2^n\ln g}{D}\right)
+ \ \le K_{\rm del}\le\
+ O_s\!\left(\frac{2^n\ln n}{D}\right).
+\]
+In particular, if $a_0\le n^{1-\epsilon}$ for fixed $\epsilon>0$, then $K_{\rm del}=\Theta(2^n\ln n/D)$ with constants that may depend on $\epsilon$ and $\delta$. For $1\le s\le7$, unrestricted extensions can remove the logarithmic factor for the same seed. The more precise distributional result in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R107}{R107} for smaller initial ranks is unnecessary for this order bound.
+
+\lead{Exclude high-rank coverings} Take the minimum $r$ such that $\lambda=D/2^r\le(\ln g)/4$, hence $\lambda>(\ln g)/8$. First, take independent uniform $r$ rows for check, and $Z$ denotes the number of non-zero points that fail to hit. The avoidance estimation of Section~14 yields $\E Z=(1+o(1))(2^r-1)e^{-\lambda}$. Changing a physical position affects at most $C_sD/n$ labels, so the change of $Z$ does not exceed this number. Using bounded difference inequalities at independent positions,
+\[
+ \pp(Z=0)\le \exp\!\left[-\Omega_s(ne^{-2\lambda}/\lambda^2)\right]
+ \le \exp\!\left[-\Omega_s(n/(\sqrt g\,\ln^2 g))\right].
+\]
+When the original code purity is unconditionally defined, the projection of any fixed coefficient rank $r$ adheres to a uniform full rank check distribution according to the symmetry of the linear group or symplectic group, and the Pauli moments must be commuting. The cost of conditioning the independent $r$ rows onto this distribution is at most $2^{O(r^2)}$, independent of $a_0$. The number of projections is at most $2^{a_0r}$, and the exponential cost $O(a_0\ln n)=O(n/g)$ is exceeded by the above formula. Then the probability of original code purity approaches one. If the higher rank covers, it also covers when projected onto $r$, thus the final rank is less than $r$, giving a lower bound.
+\clearpage
+\section{An existence upper bound for check deletion and an avoidance estimate}
+\lead{Local avoidance} Let there be $a=O(\ln n)$ rows of independent uniform check $A$. For each short non-zero label $E$, it is forbidden for $AE$ to fall into the same fixed set with density $\theta=O(\ln n/D)$. The probability of no violation is
+\[
+                         (1+o(1))\exp(-D\theta). \tag{5}
+\]
+Distinct nonzero binary labels are pairwise linearly independent, hence the violations are pairwise independent. A dependency graph is obtained by intersecting support edges, with a maximum degree of $\Delta=O_s(D/n)$. When any other set of events does not occur, the conditional probability of the specified event lies within $\theta(1\pm O(\Delta\theta))$. To verify, an upper bound $2\theta$ is first derived using the condition number. Excluding non-neighbors does not change the probability, while excluding neighbors only increases the upper bound by $(1-2\Delta\theta)^{-1}$. Subtract the probability that each neighbor occurs simultaneously with the specified event from $\theta$ in the opposite direction. Given that only non-neighbors common to both parties are excluded, each joint probability is $\theta^2$. When all other non-neighbors are also excluded, the effect is at most multiplied by the same factor. Multiplying these probabilities term by term and taking the logarithm yields a total error of $O_s((\ln n)^2/n)$.
+
+Equation (5) remains valid even after conditioning on full rank and Pauli commute. $u=\lceil(\ln n)^3\rceil$ slots are reserved. The commuting condition requires that the sum of $vw^T+wv^T$ values in each pair of columns $v,w$ equals zero. The non-trivial Fourier features in the alternating matrix space have a mean value of $\E(-1)^{v^TCw}=2^{-\rank C}$ at each position, and $C$ represents non-zero alternating matrices. Thus, as long as $u-s$ free slots remain, the error of the jointly specified positions in the relative independence model is $O(2^{\binom a2-u+s})$. First, only constraints are imposed without touching the tags in the reserved area, resulting in an exponential loss of $O_s(u\ln n/n)$. For each violation event that touches the reserved area, all constraints that avoid that area and its support are retained, with a joint probability of at most $(1+o(1))\theta e^{-D\theta}$. The sum of relative losses remains $o(1)$. The failure probability for full rank is small, so it can be ignored.
+
+\lead{Sufficient low-rank selection} As Section~12, first take $a=\lceil(1+\delta)\log_2D\rceil$ original checks. Choose the maximum $r$ such that $\lambda=D/2^r\ge(s+2)\ln n$, then $\lambda<2(s+2)\ln n$. In the coefficient space, perform projection with $[I_r\ M]$. Select $\exp(\Omega((\ln n)^2))$ matrices so that the difference rank of any two is at least $t=\lfloor c\ln n\rfloor$. Indeed, the difference matrix below $t$ can be decomposed into the product of inner vectors $t$, which is at most $2^{at}$; far fewer than $2^{r(a-r)}$. After choosing a sufficiently small fixed $c>0$, a greedy approach suffices.
+
+According to equation (5), the probability that a certain projection is pure is $(1+o(1))e^{-\lambda}$, and the probability that it is pure but missing is at most $(1+o(1))2^r e^{-2\lambda}=o(e^{-\lambda})$. When both projections are pure, the forbidden set is the union of the two kernels, and its density is at least $2^{-r}(2-2^{-t})$. The joint probability is at most $(1+o(1))e^{-2\lambda}$. Therefore, the expected number of pure and covering projections diverges, and the variance is a lower-order quantity of the expectation squared. An upper bound can be obtained because the required projection exists with high probability. $\square$
+\clearpage
+\section{Independent recomputation and finite-length comparisons}
+The following program provides numerical evidence to verify the construction and boundaries. All conclusions with sufficiently large lengths are derived from the aforementioned proofs.
+
+\lead{Two checks of the directions} Work in $\F_{2^{21}}$ with defining polynomial $X^{21}+X^2+1$. Check that the class of $X$ has multiplicative order $2^{21}-1$. Use the subgroup of order $127$ to parametrize the nonzero field elements in the construction. The program \file{columns_field.py} constructs $762$ directions for the six-column scheme. For each base point, normalize the exterior coordinates of the secants to subsequent points and check that no two coincide. This tests $\binom{762}{2}=289{,}941$ pairs and excludes collinearity for all $\binom{762}{3}=73{,}451{,}720$ triples.
+
+Another program \file{columns_minors.py} Using $X^7+X+1$ to represent $\F_{128}$, compute them in their third and fourth extension fields respectively. It directly checks whether four minor terms are zero simultaneously for each ordinary triple, and exhausts the 333,375 triples in the seventh category. The mixed group is handled by the projection of Section~7. The 595 pairs in the five-column scheme are all independent.
+
+\lead{Linearization check} In $\F_{2^{21}}$, select 1,024 target values, including relevant parameters set intentionally. Group them according to the kernel dimension $0,1,2,3$, with $299,563,116,46$ examples each. Each example yields a non-zero $\lambda$; substitute the selected solutions back into the original column formula for coordinate-by-coordinate verification. For all binary extensions of $1\le b\le8$, iterate through all $87\,380$ ordered parameter pairs and directly count the kernel points, without exceeding eight. At $b=6$, there are exactly 63 pairs reaching eight. The 127 form solutions with zero targets are all zero tuples, and in practice, they are empty.
+
+\lead{The zero-tag slice over the field of eight elements} For $s=5$ and $q=8$, \file{columns_small.py} checks all $229{,}376$ formal tuples. After deleting zero parameters, $117{,}649$ transversals hit $31{,}805$ of the $32{,}768$ principal targets. The program also verifies distinct nonzero sums for the $30{,}135$ pairs of distinct elements among the columns and zero.\par
+Within each block the five class parities must agree for the tag sum to vanish. With at most five selected columns an odd block must use all five classes once and exhausts the budget. With all parities even one can use zero, one or two within-class pairs, possibly from different blocks. Conversely all such pair sums are legal after cancelling any repeated column. Let $P$ consist of zero and all within-class pair sums in the principal coordinates. The set $P+P$ has size $32{,}462$ and adds $960$ targets to those hit by transversals. In the low-coordinate-first three-bit encoding, the uncovered set is $\{14173,23535,32507\}$. For example, with $X^3+X+1$ and $\lambda=1$, parameters $2,3$ in each of classes one and five sum to the principal target $1$, which lacks a transversal. The independent check \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R112/tools/finite.py}{in R112} recomputes these sets. These counts concern zero auxiliary tags only.
+
+\lead{Binary benchmark} Adjoin an overall parity coordinate to the binary $[45,26,7]$ code of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R106}{R106} to obtain a $[46,26,8]$ code. Let $d(y)$ be the smallest number of columns already processed that sum to $y$. For each new column $c$, update all entries simultaneously by $d_{\rm new}(y)=\min\{d(y),1+d(y+c)\}$. The pre-update value $1+d(c)$ gives the length of a shortest nonempty zero sum ending at this column. Among $2^{20}$ targets the counts at distances zero through seven are respectively
+\[
+  1,\ 46,\ 1035,\ 15180,\ 146296,\ 482275,\ 376956,\ 26787 .
+\]
+Thus the covering radius is exactly seven. This parity extension is independent of the large-field construction in Section~3.
+\clearpage
+\section{Published work, scope and open questions}
+\lead{Problem and notation} In
+\href{https://eudml.org/serve/228842/accessibleLayeredPdf/0\#page=3}{On Codes with Given Minimum Distance and Covering Radius}
+(2001, p.~603), Quistorff writes $v(q,n,d)$ for the minimum size of a maximal code. Thus $v_s(n)=v(2,n,s+1)$. The joint minimum-distance and covering-radius conditions and the sphere-covering lower bound are classical. At distance seven we match the order of that lower bound at every sufficiently large length and compare the result with two quantum models. Equivalently this gives the order of the independent domination number of the sixth power of the binary cube.
+
+\lead{Related work} For the shortest linear covering code at fixed redundancy and covering radius, see \arxiv{2609.16078}{Davydov, Marcugini, Pambianco and Wu}. Here a nonzero short error must also have nonzero syndrome. The generalized covering radius of primitive BCH codes is studied by \arxiv{2608.30961}{Xiong, Yip and Zullo} and \arxiv{2608.07215}{Barouch Essayag and Zabokritskiy}. Simultaneously covering a subspace imposes different quantifiers from covering individual syndromes.
+\arxiv{2612.18678}{Grauman and Sobolev} study affine extensions of quadratic APN graphs for distance five. Their objectives include increasing length at fixed redundancy.
+
+\lead{Quantum conditions} See \arxiv{quant-ph/9604034}{Knill and Laflamme} for compression conditions and \arxiv{quant-ph/9705052}{Gottesman} for stabilizers and their symplectic representation. The fourth-moment estimate in Section~2 uses \href{https://arxiv.org/pdf/0810.2435\#page=28}{Montanaro and Osborne, Corollary 51}. For two-dimensional scalar compression of operator lists, see \arxiv{2612.14414}{Liu}. Here one starts with a pure code and bounds the size of every inclusion-maximal extension from below.
+
+\lead{Dependence on the seed} The four-column template and the reduction preserving the seed were proved above. For $s=6$ the typical optimal size under check deletion is $\Theta(2^n\ln n/n^6)$ in the random model of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R107}{R107} with a polylogarithmic number of initial checks. Theorem~7 proves the order directly for a wider range of ranks, without the distributional result.
+\lead{Limitations} The bounds determine the asymptotic order. The optimal constant and an effective practical length threshold remain open. Direct extension of the quadratic curves to $s=8$ fails. Within one column class, choose a three-dimensional binary affine subspace avoiding zero. Each binary coordinate has degree at most two, so its sum over the eight parameters vanishes in characteristic two. The resulting eight columns sum to zero. Higher orders require another construction.
+
+\end{document}

@@ -1,0 +1,406 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Z}{\mathbb Z/3\mathbb Z}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Seven-input multiplication in $\F_4$ over $\F_2$\\
+\large Near-minimum trace decompositions and the bounds $39\le M_7\le 41$}
+\author{Yang-Guang Yang}
+\date{}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the supports of size 25 decomposing the seven-mode trace
+tensor over $\F_2$. There are 151 orbits under coordinate permutations,
+zero-sum translations and simultaneous negation. This is one term above
+the minimum. Comparing pairs of contractions excludes a support of size
+38 for the eight-mode tensor. An explicit 41-term support gives the other
+bound. The lower bound relies on the smaller finite classifications of
+the companion study, which we specify separately. We also give a
+necessary condition on the coordinate frequencies at size 39. The
+exact seven-input rank remains open. A separate construction gives
+$M_8\le69$ and $M_n\le51M_{n-8}+9M_{n-7}$ for $n\ge8$.
+\end{abstract}
+
+\section{Problem and scope}
+Let $\F_4=\F_2[\omega]$ with $\omega^2+\omega+1=0$. Write $M_k$ for
+the ordinary tensor rank over $\F_2$ of
+$(x_1,\ldots,x_k)\mapsto\prod_i x_i$ in $\F_4$.
+For background on multilinear complexity and multiplication chains
+see \cite{bshouty,ballet}. We count pure multilinear summands.
+No symmetry of a decomposition is required. Define
+\[
+ T_{d,h}(x_1,\ldots,x_d)=\Tr_{\F_4/\F_2}
+ \left(\omega^{-h}\prod_{i=1}^d x_i\right),
+ \qquad h\in\Z.
+\]
+The trace pairing is nondegenerate, so $\operatorname{rank} T_{d,0}=M_{d-1}$.
+A letter $b\in\Z$ denotes the linear form
+$f_b(x)=\Tr(\omega^{-b}x)$. These are the three nonzero linear forms
+on $\F_4$ and $f_b(\omega^a)=[a\ne b]$.
+A word $v$ of length $d$ denotes $\prod_i f_{v_i}(x_i)$. A support
+is a set of distinct words, added over $\F_2$.
+Let $G_d$ consist of
+$v\mapsto e\pi v+t$ where $e\in\{1,-1\}$, $\pi$ is a coordinate
+permutation and $\sum_i t_i=0$ in $\Z$. It preserves the target $T_{d,0}$.
+
+\begin{theorem}
+The supports of size 25 representing $T_{7,0}$ form exactly 151
+$G_7$-orbits. Exactly 75 of the orbits have no Hamming-distance-one
+pair. Moreover,
+\[
+                             39\le M_7\le 41.
+\]
+If equality holds at 39, then at least six of the eight coordinates
+of every minimum trace support have frequencies $(13,13,13)$.
+\end{theorem}
+The upper bound is independently checkable from the words in
+Section~\ref{sec:upper}. For the lower bound and classification
+we use the following finite results of the companion computation
+\cite{prior}. We record them explicitly to identify precisely which
+parts require its verification.
+\begin{enumerate}
+\item $T_{6,0}$ has rank 15. The numbers of $G_6$-orbits at sizes
+15 and 16 are 1 and 804, respectively.
+\item $T_{7,0}$ has rank 24, with five $G_7$-orbits at that size.
+\item At most two distinct coordinates of a minimum support for
+$T_{8,0}$ can admit a contraction of size 24.
+\end{enumerate}
+The third statement in \cite{prior} follows from incompatible
+partial labels on three distinct coordinates. The argument does
+not depend on the total size of the minimum support. It also implies
+$M_7\ge38$ since at size at most 37 every coordinate would have
+a contraction of size at most 24.
+The supplied 810 seed supports are checked for tensor equality,
+cardinality and pairwise inequivalence at each fixed size and order.
+Completeness follows from the orbit counts above.
+
+\section{Contractions and alignment}
+Contraction in coordinate $j$ at $\omega^a$ keeps the rows with
+$v_j\ne a$ and deletes that coordinate. Starting at phase zero, the
+result has phase $-a$. Adding $a$ to the first remaining coordinate
+restores phase zero. All lengths before cancellation count
+multiplicity. The three contractions on any coordinate have total
+length twice the support size. On a coordinate line the three
+pure tensors add to zero. Consequently a minimum support cannot contain
+a pair at distance one, and its single-coordinate contractions have no
+repeated rows.
+
+For a support $X$ let $C_{j,a}(X)$ be the multiset obtained by this
+contraction and phase restoration. With each retained row we keep
+the relative label $v_j-a$, equal to 1 or 2, and its row index in $X$.
+Also record the omitted rows after deleting $j$ and making the same
+translation. The sign $e$ of a transformation multiplies the relative
+labels, since the removed letter and the contraction value receive
+the same shift.
+\begin{lemma}
+Suppose that $X$ and $Y$ come from contracting a common support
+along two different coordinates. Their further contractions along
+the other coordinate at the appropriate values agree as multisets
+after phase restoration and alignment. Fix one alignment of the
+first multiset with its canonical form. All consistent assignments of
+the missing labels occur among the alignments of the second multiset
+with that same form, allowing arbitrary bijections of repeated rows.
+\end{lemma}
+\begin{proof}
+Both contractions retain just the original rows satisfying both
+inequalities. Their order of deletion gives the same remaining words.
+After restoring phases the two translations differ by a zero-sum
+translation. Under an initial change of representatives the residual
+coordinate permutation and common sign also act on the remaining
+words, and the relative labels change by this same sign.
+Composing any true alignment with the fixed map on the first side
+gives a map on the second side attaining the prescribed form.
+A retained row can occur at most twice in a contraction of a support,
+as the deleted letter has two possible surviving values. Identical
+rows require both possible correspondences. The omitted rows on the
+second side are transported by the same maps.
+\end{proof}
+
+Here are details ensuring that the list of maps used in the lemma is
+closed under the required changes of representative.
+For a multiset $A$, let $n_i(b)$ be its letter frequencies in
+column $i$. Select all anchors $w$ with smallest lexicographic signature
+\[
+ \bigl([\textstyle\sum_iw_i=0],\
+       \operatorname{sort}_i n_i(w_i),\
+       \operatorname{sort}_{v\in A}\dist(v,w)\bigr).
+\]
+For each $e=\pm1$ with $h=e\sum_iw_i\in\{0,1\}$ modulo three, sort
+columns by
+\[
+ \left(n_i(w_i),n_i(w_i+e),n_i(w_i-e),
+ \operatorname{sort}_{v\in A}
+ (e(v_i-w_i),\dist(v,w),e\textstyle\sum_jv_j)\right)
+\]
+and consider every ordering $\pi$ within ties. Compare the sorted
+multisets of $e\pi(v-w)+(h,0,\ldots,0)$, keeping all maps attaining
+the minimum. These maps belong to the group. If the input is transformed
+by $e_0\pi_0 v+t_0$, the anchor transforms the same way, $e$ changes to
+$ee_0$, and the column order absorbs $\pi_0^{-1}$. Thus the candidate
+lists correspond in both directions. For testing orbit equivalence
+of full supports, one may omit the sorted list of triples from the
+column signature and use the integer support mask as the comparison
+key. This changes the chosen form but preserves the same equivariance.
+
+\section{Reconstructing the size-25 supports}
+A distance-one pair merges to the third point on its line. If that point
+were present, cancellation would leave size 22, below rank 24.
+Expanding each row of each size-24 representative along each of its
+seven coordinates and reducing by $G_7$ gives exactly 76 orbits.
+
+Consider now a support with no such pair. Every coordinate has a
+contraction of length at most $\lfloor 50/3\rfloor=16$.
+Choose a globally shortest contraction. Move it to the first coordinate
+with input 1 and normalize the remaining support $X$. This uses the
+zero-sum translation on the original support, followed by a symmetry of
+the suffixes extended to the first coordinate with the same sign.
+We have $s=|X|\in\{15,16\}$. Each $x\in X$ carries an unknown
+first letter $H(x)\in\{1,2\}$. Let $L$ be the suffixes of the
+remaining words with first letter zero. Minimality of the chosen
+contraction gives
+\[
+  |L|=25-s,\qquad |H^{-1}(b)|\le 25-s \quad(b=1,2).
+\]
+For each of the other six coordinates $j$, there is a choice of $a$
+giving a contraction $Y$ of length 15 or 16. Use the alignment lemma
+with all such representatives. The retained rows specify $H$ where
+$x_j\ne a$. The omitted rows from $Y$, in the coordinates of $X$,
+specify the projection
+\[
+ U_j=\{\operatorname{del}_j(z):z\in L,\ z_j\ne a\}.
+\]
+In particular, the same comparison that constrains $H$ also constrains
+the previously invisible rows.
+
+Start with the position whose candidate partial labels have the
+fewest completions before imposing the cardinality bounds. Extend them
+in all ways meeting these bounds. Retain only functions $H$ agreeing
+with some partial labeling at each remaining position. The successive
+counts over all representatives are
+\[
+ 1571369,\quad357216,\quad110181,\quad63010,\quad34282,\quad24985.
+\]
+For each such $H$, reject any distance-one pair already present.
+For choices $(a,U_j)$ and $(b,U_k)$, restrict the first projection
+to $z_k\ne b$ and delete $k$, and do the symmetric operation on the
+second. These multisets must agree. If their common cardinality is $r$,
+then $|U_j|+|U_k|-r\le |L|$. Discard choices having no compatible
+partner at another position. This leaves 5958 candidates.
+
+Take two positions with fewest choices. For each compatible pair,
+match the common rows in every possible way. Each row seen on just
+one side has two choices for its deleted letter and its other letter
+is the excluded value. Still invisible rows must have $z_j=a$ and
+$z_k=b$. Recursively add another position $\ell$ and a choice
+$(c,U_\ell)$. Remove projections already accounted for. Each remaining
+entry has two possible lifts, and every lift must agree with the
+coordinates fixed for the still invisible rows. Rows left unseen now
+also satisfy $z_\ell=c$. Once all coordinates are fixed at most one
+row remains. These steps include every actual reconstruction by
+induction on the positions processed.
+
+For an additional check, the tensor of $L$ must equal $T_{6,2}$ plus
+the tensor of rows of $X$ carrying label 2, by contracting the first
+input at $\omega$. Subtract the reconstructed rows. A one-row
+remainder must be pure. A zero residual with at least two rows
+outstanding would let us omit all of them, leaving at most 23 words,
+since those rows have the same first label. A single nonzero pure
+tensor cannot give zero either. The surviving reconstructions are
+verified on the binary basis in all modes. There are 5632 successful
+reconstructions with repetitions, reducing to 75 orbits. This proves
+the stated count $76+75=151$.
+
+\section{Why size 38 is impossible}
+Suppose that $M_7=38$. In a minimum support for $T_{8,0}$ each
+coordinate has contraction sizes summing to 76. At least six
+coordinates admit no contraction of size 24 by the companion
+computation. Their three sizes must therefore be $(25,25,26)$.
+Choose one such coordinate, and normalize a size-25 contraction as
+before. Its support $X$ lies in one of the 151 orbits.
+The hidden first label is 1 on either 12 or 13 of its rows.
+
+At another such coordinate $j$, let $a\ne b$ give the two size-25
+contractions. Align each with $X$ using the lemma.
+The two partial labelings cover all of $X$, since no row has both
+$x_j=a$ and $x_j=b$. They have to agree wherever both are defined.
+For each of the 151 representatives, seven positions and three
+unordered pairs of distinct values, the finite comparison finds no
+compatible pair with the required label counts. This proves the
+lower bound.
+
+A separate checker verifies all 961 supplied and reconstructed
+supports on the full nonzero input tables. It then redoes the last
+comparison without computing a canonical form. For unshifted rows
+$x,y$ of the two reduced multisets, anchors $w,v$, contraction
+values $a,b$, sign $e$ and permutation $\pi$, test
+\[
+ x-w=e\pi(y-v),\qquad
+ \sum_i w_i+a=e\left(\sum_i v_i+b\right) \pmod{3}.
+\]
+Fix an arbitrary anchor on the first side. On the second side try
+every anchor and both signs. Enumerate every column bijection
+preserving the joint counts of displacement, adjusted row sum and
+distance to the anchor. Compare rows exactly and try every matching
+of duplicates. This produces 38997 distinct partial labelings summed
+over all positions and values. None of the 3171 comparisons of
+positions and pairs of values even admits agreement on the common
+domain. This is an independent check of the final obstruction given
+the list. The completeness of the list rests on the preceding
+reconstruction.
+
+\section{Restrictions on supports of sizes 39 and 40}
+Call a contraction short if it has size 24 or 25.
+Suppose that a minimum support has size $m=39$ or $40$ and three
+distinct coordinates admit short contractions. Normalize a globally
+shortest one as $X$ at the first coordinate, with the other two at
+positions $j,k$ and values $a,b$. Use all $5+151$ representatives
+as possible short projections. Retain consistent partial labels on
+$X$ and compatible projections $U_j,U_k$ of $L$ as before.
+Neither known label count can exceed $40-|X|$.
+Write $r$ for the number of rows unseen in all three contractions.
+These rows have the fixed triple of letters $(0,a,b)$. Their number
+is determined by
+\[
+ r=m-|X|-|U_j|-|U_k|+
+ \left|\{\operatorname{del}_{j,k}(z):z\in L,\ z_j\ne a,\ z_k\ne b\}\right|,
+\]
+where the last multiset is available from the matched projections.
+Using the relaxed budget $m=40$ gives 3683 cases. The corresponding
+budgets for $m=39$ are one smaller in every case.
+
+Complete all visible rows in all possible ways by the same
+row-bijection and binary-choice rule. Contract the first, $j$-th
+and $k$-th positions at exponents $1,u,v$, where $u=[a=0]$ and
+$v=[b=0]$. All invisible rows survive. The difference between
+$T_{5,2-u-v}$ and the contribution of the recovered rows must be
+a sum of $r$ five-mode pure tensors. Compare this residual with
+zero, with the 243 pure tensors or with the table of pair sums,
+as appropriate. For $r=2$ the two full words have identical fixed
+letters, so the remaining words are distinct. For $r=3$ subtract
+each possible first summand and use the pair table. The table
+summarizes the exact comparisons, including repetitions.
+\[
+\begin{array}{rrrrr}
+ \toprule
+ r\ (m=39)&r\ (m=40)&\text{cases}&\text{residuals}&
+ \text{hits for either size}\\
+ \midrule
+ 0&1&2216&18743296&0\\
+ 1&2&1360&9388032&0\\
+ 2&3&107&438272&0\\
+ \bottomrule
+\end{array}
+\]
+Thus at least six coordinates have every contraction of size at
+least 26. At size 39 those coordinates have frequencies $(13,13,13)$.
+At size 40 their frequencies must be $(12,14,14)$ or $(13,13,14)$
+up to permutation. The cases of zero, one, or two coordinates
+admitting short contractions remain unresolved.
+
+\section{A 41-term decomposition}\label{sec:upper}
+The following words give a support of $T_{8,0}$.
+\begin{verbatim}
+20000001  20011221  20022022  10101222  20111112  10210110
+20211000  20222101  21002202  21102120  11112211  11212022
+12000111  12011001  12022200  12100002  22110222  12122011
+12200220  22201110  00002100  02112010  00202212  02212121
+21020100  11121010  21220212  11221121  11222220  00020202
+00120120  02121211  02221022  00222220  01000010  01011102
+01100201  01102112  01211021  01022001  01121112
+\end{verbatim}
+The certificate can be checked without any lower-bound code. For
+every $a\in(\Z)^8$ the parity of the number of listed words $v$
+satisfying $v_i\ne a_i$ at all positions is $[\sum_i a_i\ne0]$.
+This is checked on all $3^8=6561$ tuples. Both sides vanish whenever
+one input is zero. Taking the last mode as the output gives
+\[
+ \prod_{i=1}^7x_i=
+ \sum_{v\text{ listed}}\omega^{-v_8}
+ \prod_{i=1}^7 f_{v_i}(x_i).
+\]
+This improves the companion bound of 42 at seven inputs. The
+seventh root of 41 is larger than the rate $\lambda$ satisfying
+$\lambda^6=18+3\lambda$ from \cite{prior}. The new finite construction
+alone does not improve that asymptotic upper bound.
+
+
+\section{Eight inputs and a recurrence}
+Let $X$ be the size-42 support of $T_{8,0}$ in the companion
+study \cite{prior}, also included in the certificate below.
+Obtain $Y$ from $X$ by taking coordinates in the order
+$(1,2,3,5,4,7,6,8)$ and adding $(1,0,2,1,0,0,1,0)$ modulo three.
+The translations sum to 2 modulo three, so $Y$ represents $T_{8,2}$.
+Direct comparison gives $|X\cap Y|=15$.
+Prefix 2 to common words, 1 to $X\setminus Y$ and 0 to
+$Y\setminus X$. The contractions of the new support at the first
+input $1$ and $\omega$ give $X$ and $Y$, respectively.
+These are the correct contractions of $T_{9,0}$ at a basis, so
+\[
+                        M_8\le42+42-15=69.
+\]
+The certificate checks all 512 binary basis tuples separately.
+The six-input recurrence in \cite{prior} would have given
+$18M_2+3M_3=72$ here.
+
+Take the new first coordinate as output and distinguish the second
+coordinate as one of the eight inputs. Exactly nine disjoint pairs of
+words agree in the final seven coordinates. Each pair differs at
+both of the first two coordinates. Its two output vectors are linearly
+independent, as are the two input forms. Factoring out the seven
+common scalar forms leaves an invertible $\F_2$-linear map on $\F_4$.
+The verifier also checks the action of each such map on the three
+nonzero elements. For $n\ge8$, expand eight factors using the 51
+unpaired summands and these nine maps. The former leave $n-8$
+factors and the latter leave $n-7$, one of them transformed by the map.
+With $M_0=1$, this proves
+\[
+                    M_n\le51M_{n-8}+9M_{n-7}.
+\]
+The positive root of $\rho^8=51+9\rho$ lies between 1.6889135 and
+1.6889136 by integer substitution. It is larger than $\lambda$.
+Thus the finite saving at eight inputs gives no improvement of
+the asymptotic bound from the six-input recurrence.
+\section{Reproduction}
+Use Python 3.10 or later with assertions enabled. The present
+verification uses only the standard library. Each support stored in
+the seed file \texttt{catalog\_rank\_data.json} and classification file
+is a list of base-three word indices, with the first coordinate most
+significant. Keep the scripts and data in one directory. For a shell
+with UTF-8 output redirection, the following commands reproduce the
+five reports.
+\begin{verbatim}
+python verify_catalog_rank.py > catalog_rank.json
+python verify_catalog_audit.py > catalog_audit.json
+python verify_catalog_weak40.py > catalog_weak40.json
+python verify_catalog_upper.py > catalog_upper.json
+python verify_catalog_more.py > catalog_more.json
+\end{verbatim}
+The first program checks the seeds, constructs the size-25
+representatives and checks the size-38 obstruction. The next two read
+the first report and the seed file. The last two programs check the seven- and eight-input
+upper bounds without data dependencies. Run the companion verifier separately
+for the previous finite classification. These are computer-assisted
+finite proofs, without a formal proof-assistant certification.
+\begin{thebibliography}{9}
+\bibitem{bshouty}
+N.~Bshouty,
+\emph{Multilinear Complexity is Equivalent to Optimal Tester Size},
+ECCC TR13-011 (2013).
+\url{https://eccc.weizmann.ac.il/report/2013/011/}
+\bibitem{ballet}
+S.~Ballet and R.~Rolland,
+\emph{Chaining Multiplications in Finite Fields with Chudnovsky-type
+Algorithms and Tensor Rank of the $k$-multiplication},
+arXiv:2410.12383.
+\url{https://arxiv.org/abs/2410.12383}
+\bibitem{prior} Yang-Guang Yang. \emph{Growth of a restricted multiplication recursion}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R068/papers/argument/main.pdf}{R068, proofs}. The size-24 classification uses \texttt{verify\_restricted\_rank.py}. For size 25 and the eight-mode lower bound 39 see \texttt{verify\_catalog\_rank.py}.
+\end{thebibliography}
+\end{document}

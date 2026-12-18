@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R051. Critical rank and the cost of reading a linear table},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R051}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Covering and coding \hfill Prior result and extensions\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Critical rank and the cost of reading a linear table\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For fixed field size \(q\) with \(m\) and \(n-m\) both diverging, the proposed optimal expected excess over seeing \(m\) distinct positions is \(n/\allowbreak (n-m)\) times the sum of \(1/\allowbreak (q^{j}-1)\) over \(j\ge 1,\allowbreak\) up to a vanishing error inside the multiplier.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} covering and coding, the distinct-position baseline.}\par
+\section{Hypotheses and scope}
+The optimization and limit interchange require two tail bounds. Fixed codimension is excluded. The two erasure expansions assume \(1/\allowbreak q<\lambda <1\) and \(1<\lambda <q\) respectively. The endpoints require new analysis.
+\section{Mathematical argument}
+Independent uniform reads with replacement have distinct-position baseline \(n(H_{n}-H_{n-m}).\) This is a collection time. At \(q=2\) the additional series is about 1.6067. Gross et al., Theorem VII.3, treats the fixed-rate reading question.
+\paragraph{The distinct-position baseline.} With \(i\) positions already seen, the probability that the next uniform read reveals a new one is \((n-i)/\allowbreak n.\) The corresponding geometric waiting time has expectation \(n/\allowbreak (n-i).\) Summing for \(0 \le i < m\) gives \(n(H_{n}-H_{n-m}).\) This baseline accounts only for distinctness, regardless of linear dependence.
+\section{Evidence and reproducibility}
+Gross et al., Theorem VII.3 on PDF page 20, is the direct fixed-rate benchmark with coefficient \(q/\allowbreak (q-1)^{2}.\) Results on bias of random linear codes address a different objective.
+\par\noindent The full proofs appear in \texttt{R051.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Roee Gross, Yitzchak Grunbaum, Matteo Bertuzzo, Eitan Yaakobi, Alberto Ravagnani. \emph{Optimal Codes for the Coverage Depth Problem and the Performance of Random Codes}. \href{https://arxiv.org/pdf/2610.07370\#page=20}{p.~20}\enspace \href{https://arxiv.org/abs/2610.07370}{arXiv:2610.07370}.
+\item Dean Doron, Tal Leonov, Jonathan Mosheiff, Henrique Navas, Nicolas Resch, João Ribeiro. \emph{Discrepancy for Random Linear Codes}. \href{https://arxiv.org/abs/2606.24471}{arXiv:2606.24471}.
+\item Hsuan-Yin Lin, Stefan M. Moser and Po-Ning Chen. \emph{Weak Flip Codes and their Optimality on the Binary Erasure Channel. Journal edition, Conjectures 54 and 55}. \href{https://moser-isi.ethz.ch/docs/papers/lin-smos-chen-2018-4.pdf\#page=18}{p.~18}.
+\end{enumerate}\endgroup
+
+\end{document}

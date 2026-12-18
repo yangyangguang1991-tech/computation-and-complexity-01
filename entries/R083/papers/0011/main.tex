@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=9\pdfobjcompresslevel=3\fi
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{Two photon bands suffice for strict separation}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\thepage}
+\newcommand{\He}{\mathrm{He}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\mix}{r_{\mathrm{mix}}}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{1.2em}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Two photon bands suffice for strict separation}\\[.7em]
+{\small A direct certificate for the Hermite mixture problem}
+\end{center}
+
+\section{Result and interpretation}
+For standard Gaussian measure $\mu$, with density $\varphi$ and distribution function $\Phi$, write
+\[
+ f_n=\int_{\mathbb R} f(t)\frac{\He_n(t)}{\sqrt{n!}}\dd\mu(t)
+\]
+using the probabilists' Hermite polynomials. An admissible mixture consists of finitely many positive weights $p_i$ summing to one and real $f_i\in L^2(\mu)$ with supports in $[r_i,\infty)$, means $f_{i,0}=1$ and
+\[
+ \sup_{n\ge1}\sum_i p_i|f_{i,n}|^2<1.
+\]
+The supremum of $\sum_i p_i r_i$ is denoted by $\mix$. Restricting the number of terms to at most $b$ gives $r_{\le b}$, with $r_{\le1}=r_*$. These are the variational quantities of the companion single-exchange and channel-testing manuscripts \cite{single,transfer}.
+
+\begin{theorem}
+One has $\mix\ge r_{\le2}>1.31067875$. Together with $r_*<1.286$ from \cite{dual}, this yields
+\[
+                       r_{\le2}-r_*>0.02467875 .
+\]
+Thus two is the smallest number of components for which the optimal coefficient strictly exceeds the single-exchange value.
+\end{theorem}
+\begin{proof}
+For $i=1,2$ take the corresponding list of integer pairs $(m,a)$ on page two. Each pair gives a knot $x=m/1000$ and coefficient $c=a/10^{10}$. Define
+\[
+ U_i(t)=\sum_{(x,c)\text{ in list }i} c\,e^{x^2/4}\mathbf1_{\{t\ge x\}},
+ \qquad f_i=U_i/U_{i,0}.
+\]
+The two means are positive by the certificate below. The minimum knots and weights are
+\[
+ (r_1,r_2)=(1.10,1.405),\qquad (p_1,p_2)=(0.31,0.69).
+\]
+For $s_n=(p_1|f_{1,n}|^2+p_2|f_{2,n}|^2)^{1/2}$, the finite verification and analytic tail estimate belows give
+\[
+ \max_{1\le n\le 238000}s_n<0.999443,\qquad
+ \sup_{n>238000}s_n<0.928069 .
+\]
+Thus the pair is strictly feasible and $p_1r_1+p_2r_2=1.31045$. Now use weights $(1237,2763)/4000$ instead. Every squared column norm increases by a factor of at most $2763/2760$, and $(2763/2760)(0.999443)^2<1$. The weighted threshold becomes $1.31067875$. The independent check \texttt{optics\_analytic\_pair\_audit.py} tests both weight choices directly using only the integer tables from the original script.
+
+Translating both profiles to the right by a sufficiently small positive distance and renormalizing preserves strict feasibility. Indeed each translated step function converges in Gaussian $L^2$ to the original and its mean stays bounded away from zero. Each Hermite coefficient error is bounded by the $L^2$ error, uniformly in its index. This increases the weighted threshold strictly.
+\end{proof}
+This is a lower bound on both two-component and unrestricted mixtures. It leaves open whether their suprema agree.
+
+\newpage
+\section{The certificate}
+Read each half of the table as two adjacent lists of integer pairs. Each half specifies a profile of 58 terms, with the data in the left pair of columns followed by the data in the right pair. All terminating decimals in this note are exact.
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{rr@{\quad}rr|rr@{\quad}rr}
+\multicolumn{4}{c|}{First profile}&\multicolumn{4}{c}{Second profile}\\
+$m$&$a$&$m$&$a$&$m$&$a$&$m$&$a$\\\hline
+1100&17547324177096&3660&-605244548&1405&31219138436365&3965&-3301054770\\
+1102&-622493280616&3800&509472934&1407&-16783403956896&4105&2754862395\\
+1106&-26645038984924&3940&3065654797&1411&-24521753506666&4245&-2256489662\\
+1113&9459879270930&4080&-3081889868&1418&9480651603916&4385&62494129\\
+1150&-11894040399&4220&5097400559&1428&34392393489&4525&3943126656\\
+1170&83007932442&4360&1715721773&1440&379104520147&4665&-4337888116\\
+1195&224594273284&4500&-3821316177&1475&120698578029&4805&3765801823\\
+1225&-63202390878&4640&5012376374&1500&-140447848107&4945&1402524371\\
+1260&47939998096&4780&-4535828234&1530&170466342296&5085&-3424607362\\
+1300&-77937938598&4920&1773356229&1605&43700413734&5225&288057576\\
+1350&52649318099&5060&3200967328&1655&-11697704407&5365&1996078878\\
+1410&22572348260&5200&-15341370328&1715&837531668&5505&4780587362\\
+1480&-39325562944&5340&14103194323&1785&9828126647&5645&-4533969258\\
+1560&55557799491&5480&1953311709&1865&-5712259571&5785&398431148\\
+1650&-198514876976&5620&-3156576365&1955&15065172727&5925&284037420\\
+1750&243939778906&5760&-7118642303&2055&-7902075524&6065&-96199125\\
+1860&-80204134661&5900&-3859133883&2165&-887373375&6205&-11683176982\\
+1980&9036041876&6040&12239911040&2285&1718761596&6345&19589183892\\
+2120&-7006190390&6180&-4300694582&2425&1162327935&6485&-4193201356\\
+2260&-2973235334&6320&-3931081032&2565&-1065473822&6625&-3092375795\\
+2400&4304742722&6460&15525541834&2705&-259423804&6765&-7021110198\\
+2540&3756883181&6600&-15467463218&2845&83222976&6905&2671309381\\
+2680&-7226694320&6740&217837093&2985&1391890226&7045&9119970580\\
+2820&4235836706&6880&-4046393329&3125&-1597366483&7185&-6709381829\\
+2960&-1800455056&7020&13737113092&3265&2048783134&7325&1952834211\\
+3100&753960227&7160&-1738167858&3405&595900641&7465&-1805739338\\
+3240&1208704474&7300&-5859658982&3545&-2189252519&7605&1304804166\\
+3380&8946021&7440&-1031867538&3685&883705049&7745&-489196916\\
+3520&852312739&7580&2356331324&3825&-269896814&7885&26285924\\
+
+\end{tabular}
+\end{center}
+
+\paragraph{Finite coefficients.}
+Put $H_j(x)=\varphi(0)e^{-x^2/4}\He_j(x)/\sqrt{j!}$. Integration by parts, using $(\varphi\He_{n-1})'=-\varphi\He_n$, gives for each profile
+\[
+ U_0=\sum c e^{x^2/4}\Phi(-x), \qquad
+ U_n=\frac1{\sqrt n}\sum c H_{n-1}(x)\quad(n\ge1).
+\]
+In particular $U_{1,0}>0.22212$, $U_{2,0}>0.33138$. A search with linear programming suggested these step functions. In the search, each constraint on a Euclidean norm was approximated by supporting half-planes and the most violated directions were added iteratively. Only the displayed integer data enter the proof.
+
+\paragraph{Tail after $M=238000$.}
+Set $Y=e^{-x^2/4}\He_{n-1}(x)/\sqrt{(n-1)!}$ and $q=n-1/2-x^2/4$. The Hermite equation gives $Y''+qY=0$, so $Y'^2+qY^2$ is nonincreasing on $x\ge0$. Its value at zero is at most $\sqrt n$. For odd $n$ use $Y'(0)=0$ and $\binom{2j}j4^{-j}\le(2j+1)^{-1/2}$, proved by induction. For even $n$ use $Y(0)=0$ and the derivative formula $\He_{n-1}'=(n-1)\He_{n-2}$. Consequently for $n>M$ each profile has
+\[
+ \frac{|U_n|}{U_0}\le
+ \frac{\varphi(0)\sum |c|}
+      {U_0\, n^{1/4}\sqrt{n-1/2-x_{\max}^2/4}} ,
+ \qquad x_{\max}=\max x .
+\]
+The right side is decreasing. The script evaluates it at $M+1$ and combines the squared bounds with weights $p_i$.
+
+\newpage
+\section{Reproducing the inequalities}
+Run \texttt{python -I -B optics\_analytic\_pair.py} in the directory containing the script. It uses integer and rational arithmetic in the Python standard library and reports the bounds recorded in \texttt{optics\_analytic\_pair.json}. It rounds both means down and the absolute values of the remaining coefficients up before computing each weighted sum of squares. The largest finite upper bound occurs at degree 84.
+
+\paragraph{Scalar integrals.}
+Take scales $Q=10^{140}$ and $b=10^{28}$. Machin's identity and alternating arctangent sums bracket $\pi$, and integer square roots enclose $\varphi(0)$. For $0\le v\le72$, consecutive Taylor sums through indices 500 and 501 bound $e^{-v}$ and $\int_0^1 e^{-vt^2}\dd t$ because the alternating tails decrease. Using $v=x^2/4$ or $x^2/2$ gives both the exponential factor and the Gaussian tail probability at each knot. All interval endpoints are rounded outwards at scale $Q$.
+
+\paragraph{Normalized recurrence.}
+For $j\le144$ compute $1000^j\He_j(m/1000)$ exactly by the integer recurrence with initial values $1,m$ and update $P_{j+1}=mP_j-10^6jP_{j-1}$. Division by the normalizing factors with directed rounding gives initial errors at most $1/b$ for $H_j(x)$. For the remaining degrees use
+\[
+ \sqrt{j+1}\,H_{j+1}=xH_j-\sqrt j\,H_{j-1}.
+\]
+Square roots are rounded down with absolute error at most $1/b^2$. The local error of a step is at most $3/b$, including the final rounding to a multiple of $1/b$, since $|x|\le12$ and the computed values have modulus at most 10 as verified at each step.
+
+To bound accumulation, for $j\ge144$ write $e_j$ for the error in $H_j$ and
+\[
+ E_j=e_j^2+e_{j-1}^2-\frac{x}{\sqrt j}e_je_{j-1}.
+\]
+This form lies between one half and three halves of the squared Euclidean norm. Before the next local rounding, the recurrence gives
+\[
+ E_{j+1}=\frac{jE_j+e_j^2}{j+1}
+      \le \left(1+\frac1{j+1}\right) E_j .
+\]
+A local error increases $\sqrt{E_{j+1}}$ by at most $3/b$ by the triangle inequality for this norm. It follows by iteration that $|e_j|\le\sqrt{2(j+1)}(4+3j)/b<10^{10}/b$ up to degree $10^6$. The verifier includes this error allowance before division by $\sqrt n$ at every knot.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{single} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R083}{R083}. \emph{A Hermite threshold for hiding photon exchange}.
+\bibitem{transfer} Yang-Guang Yang. \emph{A second term for testing unknown channels}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R083/papers/0007/main.pdf}{R083, paper~0007}.
+\bibitem{dual} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R083}{R083}. \emph{A narrower interval for the Hermite exchange threshold}., \texttt{optics\_analytic\_dual.py}.
+\end{thebibliography}
+\end{document}

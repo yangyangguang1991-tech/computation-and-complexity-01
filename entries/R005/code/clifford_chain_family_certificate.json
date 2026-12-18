@@ -1,0 +1,1164 @@
+{
+  "scope": "Ancilla-free CNOT plus one-qubit Clifford, nearest-neighbor chain, n>=3",
+  "theorem": "There is a circuit with <=4n-7 CNOTs for odd n>=3, or <=4n-8 CNOTs for even n>=4, whose symplectic action equals U*_n=R(X^n)R(Z^n). Therefore it attains the known optimal Clifford full-support shadow score.",
+  "proof": {
+    "base": "Odd: five rotations with input frame [1,4,1] and output frame [4,3,1]. Even: eight rotations with input frame [0,3,1,0] and output frame [3,2,4,3]. Neither base uses wire permutations.",
+    "extension": "W maps X at the old endpoint to XXX and Z to ZZZ, modulo signs. The chronological circuit W^{-1}; U_n; W gives U_(n+2) modulo a Pauli. Four adjacent rotations each way add eight CNOTs.",
+    "count": "Odd: 5 + 8((n-3)/2) = 4n-7. Even: 8 + 8((n-4)/2) = 4n-8.",
+    "phase": "Identical symplectic action implies a Pauli difference between Clifford circuits; such a difference is a product of one-qubit Paulis and does not change score or CNOT count."
+  },
+  "localFrameCodes": [
+    {
+      "code": 0,
+      "imagesOfXZY": [
+        1,
+        2,
+        3
+      ],
+      "timeOrderedSingleQubitGates": []
+    },
+    {
+      "code": 1,
+      "imagesOfXZY": [
+        1,
+        3,
+        2
+      ],
+      "timeOrderedSingleQubitGates": [
+        "H",
+        "S",
+        "H"
+      ]
+    },
+    {
+      "code": 2,
+      "imagesOfXZY": [
+        2,
+        1,
+        3
+      ],
+      "timeOrderedSingleQubitGates": [
+        "H"
+      ]
+    },
+    {
+      "code": 3,
+      "imagesOfXZY": [
+        2,
+        3,
+        1
+      ],
+      "timeOrderedSingleQubitGates": [
+        "H",
+        "S"
+      ]
+    },
+    {
+      "code": 4,
+      "imagesOfXZY": [
+        3,
+        1,
+        2
+      ],
+      "timeOrderedSingleQubitGates": [
+        "S",
+        "H"
+      ]
+    },
+    {
+      "code": 5,
+      "imagesOfXZY": [
+        3,
+        2,
+        1
+      ],
+      "timeOrderedSingleQubitGates": [
+        "S"
+      ]
+    }
+  ],
+  "extensionPauliTable": [
+    [
+      "initial",
+      "XII",
+      "ZII"
+    ],
+    [
+      "R(XXI)",
+      "XII",
+      "YXI"
+    ],
+    [
+      "R(IZX)",
+      "XII",
+      "YYX"
+    ],
+    [
+      "R(ZYI)",
+      "YYI",
+      "XIX"
+    ],
+    [
+      "R(IXZ)",
+      "YZZ",
+      "XXY"
+    ],
+    [
+      "local codes (3,2,4)",
+      "XXX",
+      "ZZZ"
+    ]
+  ],
+  "base": [
+    {
+      "type": "L",
+      "frames": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "sign": 1
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "sign": 1
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "sign": 1
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "sign": 1
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "sign": 1
+    },
+    {
+      "type": "L",
+      "frames": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    }
+  ],
+  "baseEven": [
+    {
+      "type": "L",
+      "frames": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "sign": 1
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "sign": 1
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "sign": 1
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "sign": 1
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "sign": 1
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "sign": 1
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "sign": 1
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "sign": 1
+    },
+    {
+      "type": "L",
+      "frames": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    }
+  ],
+  "growWForEndpoint2": [
+    {
+      "type": "R",
+      "factors": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "sign": 1
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "sign": 1
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "sign": 1
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "sign": 1
+    },
+    {
+      "type": "L",
+      "frames": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "n": 3,
+      "cnot": 5,
+      "previousSeparateRotationBound": 6,
+      "allGeneratorsVerified": 6,
+      "fullSupportScore": 99,
+      "expectedScore": 99
+    },
+    {
+      "n": 4,
+      "cnot": 8,
+      "previousSeparateRotationBound": 10,
+      "allGeneratorsVerified": 8,
+      "fullSupportScore": 449,
+      "expectedScore": 449
+    },
+    {
+      "n": 5,
+      "cnot": 13,
+      "previousSeparateRotationBound": 14,
+      "allGeneratorsVerified": 10,
+      "fullSupportScore": 2403,
+      "expectedScore": 2403
+    },
+    {
+      "n": 6,
+      "cnot": 16,
+      "previousSeparateRotationBound": 18,
+      "allGeneratorsVerified": 12,
+      "fullSupportScore": 11537,
+      "expectedScore": 11537
+    },
+    {
+      "n": 7,
+      "cnot": 21,
+      "previousSeparateRotationBound": 22,
+      "allGeneratorsVerified": 14,
+      "fullSupportScore": 59139,
+      "expectedScore": 59139
+    },
+    {
+      "n": 8,
+      "cnot": 24,
+      "previousSeparateRotationBound": 26,
+      "allGeneratorsVerified": 16,
+      "fullSupportScore": 291329,
+      "expectedScore": 291329
+    },
+    {
+      "n": 9,
+      "cnot": 29,
+      "previousSeparateRotationBound": 30,
+      "allGeneratorsVerified": 18,
+      "fullSupportScore": 1469763,
+      "expectedScore": 1469763
+    },
+    {
+      "n": 10,
+      "cnot": 32,
+      "previousSeparateRotationBound": 34,
+      "allGeneratorsVerified": 20,
+      "fullSupportScore": null,
+      "expectedScore": 7309457
+    },
+    {
+      "n": 11,
+      "cnot": 37,
+      "previousSeparateRotationBound": 38,
+      "allGeneratorsVerified": 22,
+      "fullSupportScore": null,
+      "expectedScore": 36665379
+    },
+    {
+      "n": 12,
+      "cnot": 40,
+      "previousSeparateRotationBound": 42,
+      "allGeneratorsVerified": 24,
+      "fullSupportScore": null,
+      "expectedScore": 182972609
+    },
+    {
+      "n": 13,
+      "cnot": 45,
+      "previousSeparateRotationBound": 46,
+      "allGeneratorsVerified": 26,
+      "fullSupportScore": null,
+      "expectedScore": 915925923
+    },
+    {
+      "n": 14,
+      "cnot": 48,
+      "previousSeparateRotationBound": 50,
+      "allGeneratorsVerified": 28,
+      "fullSupportScore": null,
+      "expectedScore": 4576440977
+    },
+    {
+      "n": 15,
+      "cnot": 53,
+      "previousSeparateRotationBound": 54,
+      "allGeneratorsVerified": 30,
+      "fullSupportScore": null,
+      "expectedScore": 22891770819
+    }
+  ],
+  "limitations": [
+    "Separate exact BFS proves n=3 and n=4 minimum counts; see clifford_bfs_independent.json and clifford4_bfs_chain.json.",
+    "For n>=5 this is a constructive upper bound.",
+    "The n=4 eight-CNOT exact-action recursion base is distinct from the seven-CNOT score-optimal witness, even under arbitrary input/output local Cliffords and wire permutations.",
+    "No general CNOT optimum or arbitrary-unitary conjecture is claimed."
+  ],
+  "n4SevenCnotWitness": {
+    "word": [
+      "IYYI",
+      "YZII",
+      "IIXY",
+      "IYYI",
+      "ZXII",
+      "IIZZ",
+      "IYYI"
+    ],
+    "operations": [
+      {
+        "type": "R",
+        "sign": 1,
+        "factors": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "type": "R",
+        "sign": 1,
+        "factors": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "type": "R",
+        "sign": 1,
+        "factors": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      {
+        "type": "R",
+        "sign": 1,
+        "factors": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "type": "R",
+        "sign": 1,
+        "factors": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "type": "R",
+        "sign": 1,
+        "factors": [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      {
+        "type": "R",
+        "sign": 1,
+        "factors": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    ],
+    "score": 449,
+    "rows": [
+      {
+        "input": "XXXX",
+        "outputIgnoringPhase": "XZXI",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "ZXXX",
+        "outputIgnoringPhase": "IIZI",
+        "weight": 1,
+        "contribution": 27
+      },
+      {
+        "input": "YXXX",
+        "outputIgnoringPhase": "ZXYZ",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "XZXX",
+        "outputIgnoringPhase": "ZIIZ",
+        "weight": 2,
+        "contribution": 9
+      },
+      {
+        "input": "XYXX",
+        "outputIgnoringPhase": "IYIY",
+        "weight": 2,
+        "contribution": 9
+      },
+      {
+        "input": "ZZXX",
+        "outputIgnoringPhase": "YZYZ",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "YZXX",
+        "outputIgnoringPhase": "XYZI",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "ZYXX",
+        "outputIgnoringPhase": "XXYY",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "YYXX",
+        "outputIgnoringPhase": "YIZX",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "XXZX",
+        "outputIgnoringPhase": "YIIY",
+        "weight": 2,
+        "contribution": 9
+      },
+      {
+        "input": "XXYX",
+        "outputIgnoringPhase": "IZZZ",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "ZXZX",
+        "outputIgnoringPhase": "ZZYY",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "YXZX",
+        "outputIgnoringPhase": "IYZX",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "ZXYX",
+        "outputIgnoringPhase": "XIXZ",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "YXYX",
+        "outputIgnoringPhase": "YXII",
+        "weight": 2,
+        "contribution": 9
+      },
+      {
+        "input": "XZZX",
+        "outputIgnoringPhase": "IZXX",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "XYZX",
+        "outputIgnoringPhase": "ZXXI",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "XZYX",
+        "outputIgnoringPhase": "YIYI",
+        "weight": 2,
+        "contribution": 9
+      },
+      {
+        "input": "XYYX",
+        "outputIgnoringPhase": "XYYX",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "ZZZX",
+        "outputIgnoringPhase": "XIZX",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "YZZX",
+        "outputIgnoringPhase": "YXYY",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "ZYZX",
+        "outputIgnoringPhase": "YYZI",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "YYZX",
+        "outputIgnoringPhase": "XZYZ",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "ZZYX",
+        "outputIgnoringPhase": "ZZII",
+        "weight": 2,
+        "contribution": 9
+      },
+      {
+        "input": "YZYX",
+        "outputIgnoringPhase": "IYXZ",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "ZYYX",
+        "outputIgnoringPhase": "IXIX",
+        "weight": 2,
+        "contribution": 9
+      },
+      {
+        "input": "YYYX",
+        "outputIgnoringPhase": "ZIXY",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "XXXZ",
+        "outputIgnoringPhase": "XXIX",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "XXXY",
+        "outputIgnoringPhase": "YYZY",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "ZXXZ",
+        "outputIgnoringPhase": "IYYX",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "YXXZ",
+        "outputIgnoringPhase": "ZZZY",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "ZXXY",
+        "outputIgnoringPhase": "ZXXY",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "YXXY",
+        "outputIgnoringPhase": "IIIX",
+        "weight": 1,
+        "contribution": 27
+      },
+      {
+        "input": "XZXZ",
+        "outputIgnoringPhase": "ZYXY",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "XYXZ",
+        "outputIgnoringPhase": "IIXZ",
+        "weight": 2,
+        "contribution": 9
+      },
+      {
+        "input": "XZXY",
+        "outputIgnoringPhase": "IXYX",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "XYXY",
+        "outputIgnoringPhase": "ZZYI",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "ZZXZ",
+        "outputIgnoringPhase": "YXZY",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "YZXZ",
+        "outputIgnoringPhase": "XIYX",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "ZYXZ",
+        "outputIgnoringPhase": "XZZZ",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "YYXZ",
+        "outputIgnoringPhase": "YYYI",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "ZZXY",
+        "outputIgnoringPhase": "XYIX",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "YZXY",
+        "outputIgnoringPhase": "YZXY",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "ZYXY",
+        "outputIgnoringPhase": "YIII",
+        "weight": 1,
+        "contribution": 27
+      },
+      {
+        "input": "YYXY",
+        "outputIgnoringPhase": "XXXZ",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "XXZZ",
+        "outputIgnoringPhase": "YYXZ",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "XXYZ",
+        "outputIgnoringPhase": "IXYY",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "XXZY",
+        "outputIgnoringPhase": "XXYI",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "XXYY",
+        "outputIgnoringPhase": "ZYXX",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "ZXZZ",
+        "outputIgnoringPhase": "ZXZZ",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "YXZZ",
+        "outputIgnoringPhase": "IIYI",
+        "weight": 1,
+        "contribution": 27
+      },
+      {
+        "input": "ZXYZ",
+        "outputIgnoringPhase": "XYIY",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "YXYZ",
+        "outputIgnoringPhase": "YZXX",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "ZXZY",
+        "outputIgnoringPhase": "IYII",
+        "weight": 1,
+        "contribution": 27
+      },
+      {
+        "input": "YXZY",
+        "outputIgnoringPhase": "ZZXZ",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "ZXYY",
+        "outputIgnoringPhase": "YXZX",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "YXYY",
+        "outputIgnoringPhase": "XIYY",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "XZZZ",
+        "outputIgnoringPhase": "IXII",
+        "weight": 1,
+        "contribution": 27
+      },
+      {
+        "input": "XYZZ",
+        "outputIgnoringPhase": "ZZIX",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "XZYZ",
+        "outputIgnoringPhase": "YYZX",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "XYYZ",
+        "outputIgnoringPhase": "XIZI",
+        "weight": 2,
+        "contribution": 9
+      },
+      {
+        "input": "XZZY",
+        "outputIgnoringPhase": "ZYZZ",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "XYZY",
+        "outputIgnoringPhase": "IIZY",
+        "weight": 2,
+        "contribution": 9
+      },
+      {
+        "input": "XZYY",
+        "outputIgnoringPhase": "XXIY",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "XYYY",
+        "outputIgnoringPhase": "YZIZ",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "ZZZZ",
+        "outputIgnoringPhase": "XYYI",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "YZZZ",
+        "outputIgnoringPhase": "YZZZ",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "ZYZZ",
+        "outputIgnoringPhase": "YIYX",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "YYZZ",
+        "outputIgnoringPhase": "XXZY",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "ZZYZ",
+        "outputIgnoringPhase": "ZXXX",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "YZYZ",
+        "outputIgnoringPhase": "IIIY",
+        "weight": 1,
+        "contribution": 27
+      },
+      {
+        "input": "ZYYZ",
+        "outputIgnoringPhase": "IZXI",
+        "weight": 2,
+        "contribution": 9
+      },
+      {
+        "input": "YYYZ",
+        "outputIgnoringPhase": "ZYIZ",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "ZZZY",
+        "outputIgnoringPhase": "YXXZ",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "YZZY",
+        "outputIgnoringPhase": "XIII",
+        "weight": 1,
+        "contribution": 27
+      },
+      {
+        "input": "ZYZY",
+        "outputIgnoringPhase": "XZXY",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "YYZY",
+        "outputIgnoringPhase": "YYIX",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "ZZYY",
+        "outputIgnoringPhase": "IYYY",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "YZYY",
+        "outputIgnoringPhase": "ZZZX",
+        "weight": 4,
+        "contribution": 1
+      },
+      {
+        "input": "ZYYY",
+        "outputIgnoringPhase": "ZIYZ",
+        "weight": 3,
+        "contribution": 3
+      },
+      {
+        "input": "YYYY",
+        "outputIgnoringPhase": "IXZI",
+        "weight": 2,
+        "contribution": 9
+      }
+    ],
+    "minimality": "Seven is minimal by the separate complete lower-layer BFS in clifford4_bfs_chain.json.",
+    "inequivalence": "Not local-Clifford/permutation equivalent to U*_4: rank-one block positions force a net reversal, but the middle-cut cross ranks are 3 versus 4. See clifford4_classes_independent_audit.json.",
+    "correction": "Earlier prose incorrectly inferred wire-reversal equivalence from the rank-one block pattern alone. The inference is withdrawn; the score and gate-count certificates were unaffected."
+  }
+}

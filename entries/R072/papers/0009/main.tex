@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Quantum closeness testing with two different message budgets}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Two communication budgets}
+\fancyhead[R]{\small\color{ink}CC-01 \quad v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dt}{d_{\rm tr}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\newcommand{\HS}{\mathrm F}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\I}{I}
+\newcommand{\Prob}{\mathbb P}
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\emergencystretch=2em
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity \quad / \quad Vol. 1}}\\[1.3em]
+{\LARGE\bfseries\color{ink}Quantum closeness testing with\\[.18em]two different message budgets}\\[.9em]
+{\small Yang-Guang Yang \qquad CC-01 \quad v1.0.0}
+\end{center}
+
+
+\begin{abstract}
+Two sources distribute fresh copies of unknown states to separate senders. Each group has its own classical alphabet, quantum message dimension and number of copies. With public randomness and no prior entanglement, we characterize the feasible sample pairs up to absolute constants. Besides the two certification bounds, a product constraint involves the smaller quantum dimension times the smaller joint label and register dimension. The two minima can occur on different sides. The proof compresses once to the message space of the smaller sample and then independently recompresses the larger sample in batches. Removing the scalar part within each block makes this construction work even when the second compression combines classical labels.
+\end{abstract}
+
+\section{Two different budgets}
+Let $D\ge2$. Group $A$ consists of $n$ senders with one copy of $\rho$ each, group $B$ of $m$ senders with one copy of $\sigma$ each. The states are arbitrary density matrices on $\mathbb C^D$. A sender in group $i$ can send one of $k_i$ labels and a $q_i$-dimensional quantum register, with $k_i q_i\ge2$. All capacities are positive integers. The senders and referee may share an input-independent random seed. Communication is simultaneous, without feedback, prior entanglement, or inter-sender communication. The referee may perform a joint measurement on all messages. We follow the distributed model of \cite{CDSW}. Set
+\[
+ U_i=\min(D,q_i),\qquad V_i=\min(D,k_iq_i),\qquad K_i=U_i V_i,
+ \qquad W=\min(U_A,U_B)\min(V_A,V_B).
+\]
+If one side has trivial communication, even an unbounded number of its copies cannot suffice, since its state can be varied without changing any message.
+
+\begin{theorem}\label{th:main}
+For $0<\eps\le1/16384$, distinguishing $\rho=\sigma$ from $\|\rho-\sigma\|_1\ge\eps$ with worst-case success probability at least $2/3$ has the following necessary and jointly sufficient conditions up to absolute constants:
+\[
+ \boxed{\quad n\gtrsim\frac{D^2}{\sqrt{K_A}\,\eps^2},\qquad
+ m\gtrsim\frac{D^2}{\sqrt{K_B}\,\eps^2},\qquad
+ nm\gtrsim\frac{D^4}{W\eps^4}.\quad}
+\]
+That is, all three inequalities with a small absolute constant are necessary, and with a sufficiently large absolute constant they suffice. The upper bound needs only $O(\log D)$ public random bits, independently of $\eps$.
+\end{theorem}
+
+For example, suppose $D$ is a square, group $A$ can report $D$ classical outcomes, and group $B$ can send a quantum register of dimension $\sqrt D$ with a trivial label. Both have $K_i=D$, but $W=\sqrt D$. Equal sample sizes must therefore have order at least $D^{7/4}/\eps^2$, even though the two individual certification thresholds are both of order $D^{3/2}/\eps^2$. If one source instead sends the full state, the result reduces to the unassisted setting of \cite{Asym}.
+
+\paragraph{Necessity.}
+We explicitly invoke two earlier arguments. In the notation of \cite[Section 2]{Asym}, let $G_s,J_s$ be the sums of channel Grams for the two groups at seed $s$. The Gaussian correlation interpolation there gives $\E_s\sqrt{\tr(G_sJ_s)}\ge cD^2/\eps^2$ for every successful protocol. Each cross term in $\tr(G_sJ_s)$ is bounded by $W$ by the unassisted channel overlap inequality of \cite[Section 2]{Het}. Thus $nmW\ge c^2D^4/\eps^4$. For each individual bound, supply one side as a known state, simulate all its outputs at the referee and apply the certification converse of \cite[Section 5]{Het} to the remaining side. These arguments do not impose a computational limit on the decoder.
+
+\section{A first compression and two centered kernels}
+By symmetry take $n\ge m$. We give the larger sample a reduced budget whose effective value is within a constant factor of $W$. The two required inequalities for the construction are then $m\sqrt{K_B}\gtrsim D^2/\eps^2$ and $nmW\gtrsim D^4/\eps^4$. In particular $n\sqrt W\ge\sqrt{nmW}$.
+
+Let $N$ be the least power of two at least $D$. Write $[t]$ for the largest power of two at most $t$. For the construction put $q_i'=[q_i]$, $k_i'=[k_i]$, $U_i'=\min(D,q_i')$, $V_i'=\min(D,k_i'q_i')$. Set
+\[
+ u=[U_B'],\quad b=[V_B']/u,\quad
+ v=[\min(U_A',U_B')],\quad a=[\min(V_A',V_B')]/v .
+\]
+Then $v\le u$, $av\le bu\le N$, $av\ge2$, $bu^2\asymp K_B$ and $av^2\asymp W$. We may use $b$ virtual labels and dimension $u$ on side $B$, and $a$ labels and dimension $v$ on side $A$, as detailed next.
+
+\paragraph{Rounding and packing.}
+The dyadic rounding changes each $U_i$ by a factor at most two and each $V_i$ by at most four. Nontriviality remains true. Write $l$ for the virtual label count and $w$ for the virtual quantum dimension on one of the sides. If $l>k_i'$, encode $l/k_i'$ sublabels in orthogonal subspaces of dimension $w$ within each transmitted register. This fits since $lw\le k_i'q_i'$ and all these integers are dyadic. If $l\le k_i'$, use the labels directly and pad the register. All comparisons below with $K_i,W$ refer to the original capacities.
+
+Embed by zero padding in dimension $N$, apply one outer Haar unitary, dephase $b$ labels and trace out a factor of size $N/(bu)$. This defines a block output channel $\mathcal B$. Group $B$ uses it directly. Group $A$ uses the same channel followed locally by an independent inner randomization in each batch. There is no need to transmit the intermediate message.
+
+All spaces of Hermitian matrices below have real inner product $\tr(XY)$. For block outputs define $P_B$ as follows. If $u\ge2$, remove the trace separately on each block, subtracting the block trace times $I_u/u$. If $u=1$, subtract the mean of all $b$ entries. These are orthogonal projections. Write $H_B$ for the Hermitian kernel satisfying
+\[
+ \tr(H_B(C\otimes E))=\langle P_B C,P_B E\rangle
+\]
+on block-diagonal matrices, chosen block diagonal in the two labels. For $u\ge2$ it is the equal-label indicator times $\mathrm{SWAP}_u-I/u$. For $u=1$ it is the centered collision $\mathbf1_{\{\text{equal}\}}-1/b$. Let
+\[
+ X=\rho-\sigma,\qquad \mu=\tr X^2,\qquad
+ \beta_B=\frac{N}{bu}\frac{\rank(P_B)}{N^2-1}\asymp u/D .
+\]
+Here $\rank(P_B)=b(u^2-1)$ or $b-1$ respectively. The expected squared signal $\E\|P_B\mathcal B(X)\|_{\HS}^2$ is $\beta_B\mu$. Indeed the adjoint of the dephasing and partial trace scales squared Frobenius norms on the retained block space by $N/(bu)$. The retained directions are traceless. Twirling gives the squared norm of each lifted direction times $\mu/(N^2-1)$ by the Haar second moment.
+
+\section{An inner compression compatible with both budgets}
+Let $\mathcal C$ be a random channel on the first block space and $H_A$ a centered output kernel. We construct them so that
+\begin{equation}\label{eq:pull}
+ \E_{\mathcal C}(\mathcal C^*\otimes\mathcal C^*)H_A=\lambda H_B,
+ \qquad \beta_A:=\lambda\beta_B\asymp v/D.
+\end{equation}
+Here the input to $\mathcal C$ is dephased on the $b$ labels before any further operation. Both sides of \eqref{eq:pull} are block diagonal there, so the identity can be checked on block-diagonal products by polarization. In addition, for each fixed inner randomization, the law of $\mathcal C\mathcal B$ over the outer Haar unitary is ordinary Haar compression to $a$ labels of dimension $v$.
+
+\paragraph{Classical first compression.}
+If $u=1$, then $v=1$ and $2\le a\le b$. Randomly partition the $b$ labels into $a$ equal classes and report the class. Use $H_A=\mathbf1_{\{\text{equal}\}}-1/a$. For two distinct old labels, the probability of the same class equals $(b/a-1)/(b-1)$. For equal labels it is one. Thus \eqref{eq:pull} holds with $\lambda=(1-1/a)/(1-1/b)$. Coarsening the outer measurement groups equal-dimensional subspaces, as required.
+
+\paragraph{Quantum first compression.}
+Suppose $u\ge2$. We use the following local output space within each of $g$ reported groups, with a projection $P$ of rank $r$:
+\[
+ \begin{array}{c|ccc|l}
+ &g&w&r&P\\ \hline
+ v\ge2&a&v&v^2-1&\text{remove the scalar part}\\
+ v=1&a/2&2&1&\text{keep the traceless diagonal part}
+ \end{array}
+\]
+In the last case the two diagonal outcomes form one additional classical bit, so the label count is exactly $a$. The projection in this case means retaining the traceless diagonal part in the fixed basis. In both cases $gw=av$, $w\le u$. Let $P_A$ act by $P$ within each group and let $H_A$ be its inner-product kernel as for $P_B$. It vanishes on unequal groups. Within an equal group it is $\mathrm{SWAP}_w-I/w$ in the first case and the centered two-outcome collision in the second.
+
+Apply independent Haar unitaries in the $b$ old blocks. If $g\ge b$, split each rotated block into $l=g/b$ equally sized subblocks, keep the subblock label and the $w$ factor, and trace out the remaining factor of size $u/(lw)$. The reported group identifies the old block and subblock. If $g<b$, merge each set of $b/g$ old blocks into one group. In every old block keep the $w$ factor after tracing out the other $u/w$ dimensions. Forget the old label within its new group, adding its subnormalized output to the others. In either case dephase the final two-level output when $v=1$.
+
+For one old block, put $l=1$ in the merging case. The $lr$ lifted traceless directions each have squared Frobenius norm $u/(lw)$. Averaging the common rotation on two inputs, the inner product of their projected outputs equals the inner product of their traceless parts times
+\[
+ \lambda=\frac{lr}{u^2-1}\frac{u}{lw}=\frac{ur}{w(u^2-1)}\asymp v/u .
+\]
+In the merging case contributions from different old blocks vanish in expectation, since the rotations are independent and each projected block has mean zero. This proves \eqref{eq:pull}. Finally all conditional rotations are a block unitary on the original padded space, tensored with the identity on the originally traced factor. Splitting makes the old dephasing redundant. Merging incorporates the forgotten label within the new traced factor, which already removes coherences between its values. After reordering tensor factors and dephasing the final bit if necessary, we obtain ordinary compression to $a$ labels of dimension $v$, with discarded dimension $N/(av)$. The fixed unitary and reordering preserve Haar law.
+
+\section{Second moments of a centered comparison}
+We detail the variance estimates because an uncentered marginal or independent measurements of the reused registers would not give the required product threshold.
+
+Consider either compression with $l$ groups of dimension $w$, with $P_*$ acting by removal of the scalar within groups, by a traceless diagonal projection on a two-level classical group, or by removal of the overall mean when $w=1$. Denote the projected kernel by $H_*$, the channel by $\mathcal D$, the output states by $C=\mathcal D(\rho)$ and $E=\mathcal D(\sigma)$, and the group probabilities by $p,z$. Set $\Delta=P_*(C-E)$. Write $\beta$ for the mean signal coefficient and $K_*=lw^2$ for this paragraph. Thus $\beta\asymp w/D$ and $K_*$ is within absolute constants of the relevant parameter $W$ or $K_B$. For either law of the outer compression we have
+\begin{equation}\label{eq:mom}
+ \E\|\Delta\|_{\HS}^2=\beta\mu,\qquad
+ \E\|\Delta\|_{\HS}^4\le C_0\beta^2\mu^2,\qquad
+ \E(\|p\|_2^2+\|z\|_2^2)\le4/l .
+\end{equation}
+The first identity follows from the preceding sections. For the others, use the ordinary Haar block moment bounds of \cite[Section 3]{Het} before the orthogonal projection or final diagonal dephasing. Here the padded input has dimension $N<2D$, the traced factor has size $N/(lw)$, and $lw\ge2$. For clarity, the fourth bound also follows by testing the traceless input on each orthonormal traceless output direction after lifting. Each lift $L$ has squared norm $N/(lw)$. The Haar fourth moment gives
+$\E|\tr(LUXU^*)|^4\le c\|L\|_{\HS}^4\mu^2/N^4$
+as in \cite{Het}. Sum over pairs of directions by Cauchy--Schwarz. For the group probability bound, convexity reduces to a pure input, whose projected squared mass in a group of dimension $N/l$ has second moment $(N/l)(N/l+1)/(N(N+1))$.
+
+On $t$ outputs of the first source and $m$ of the second, $t,m\ge2$, take the means of $H_*$ on all distinct unordered pairs within each source and subtract twice its mean on cross pairs. Divide by $\beta$ and call the resulting observable $Y_*$. Its conditional mean is $\|\Delta\|_{\HS}^2/\beta$. We claim
+\begin{equation}\label{eq:single}
+ \Var Y_*\le C_1\left[\mu^2+
+ \frac{D\mu}{\sqrt{K_*}}(1/t+1/m)
+ +\frac{D^2}{K_*}(1/t+1/m)^2\right].
+\end{equation}
+The variance includes the random compression. To prove this, decompose each two-site kernel on its product state as its mean, two centered one-site terms, and a residual with both partial expectations zero. Residuals on different unordered pairs are orthogonal, also when sharing one site, by tracing out a site unique to one of the pairs. Orthogonality holds in both product orders. Each residual second moment is bounded by that of its kernel. Since $H_*^2$ is bounded by four times group agreement for $w\ge2$, residual second moments are at most $4(\|p\|_2^2+\|z\|_2^2)$. For the classical global centered collision use $(\mathbf1_{\rm equal}-1/l)^2\le \mathbf1_{\rm equal}+1/l^2$, giving the same bound.
+
+Before division by $\beta$ the one-site terms are centered copies of $\Delta$ weighted by $2/t$ on the first list and $-2/m$ on the second. Their variance is bounded by $4(\|p\|_\infty/t+\|z\|_\infty/m)\|\Delta\|_{\HS}^2$, since a positive block is dominated by its trace times the identity. The residual variance is at most a constant times $(1/t+1/m)^2(\|p\|_2^2+\|z\|_2^2)$. Divide by $\beta^2$, apply \eqref{eq:mom} and Cauchy--Schwarz, and add the variance of the conditional mean. This proves \eqref{eq:single}.
+
+In the first compression also consider the observable $Z_B$ on just the $m$ second-source registers obtained by taking partial expectation over the first source in $Y_B$. Explicitly, with $C=\mathcal B(\rho)$ it is
+\[
+ Z_B=\frac{1}{\beta_B}\left[
+ \|P_B C\|_{\HS}^2 I+\binom m2^{-1}\sum_{i<j}H_B^{(ij)}
+ -\frac2m\sum_i (P_B C)^{(i)}\right].
+\]
+This is a proof device using the unknown $\rho$. The actual protocol never needs that description. Taking the partial expectation removes all residuals and centered terms involving the first sample. The preceding proof gives
+\begin{equation}\label{eq:ref}
+ \Var Z_B\le C_2\left[\mu^2+
+        \frac{D\mu}{m\sqrt{K_B}}+\frac{D^2}{m^2K_B}\right].
+\end{equation}
+
+\section{A joint observable with shared registers}
+For one experiment take $J=\lceil n/m\rceil$ batches of $t=\lfloor n/J\rfloor$ first-source senders, discarding any remainder. Thus $t\asymp m$ and $t\ge2$ when the sample threshold constants are large. Use a common outer unitary. Draw independent inner channels $\mathcal C_j$ for the batches, and let batch $j$ send the outputs of $\mathcal C_j\mathcal B$. The $m$ second-source senders use just $\mathcal B$.
+
+For batch $j$, take the observable $Y_A$ of the inner comparison, pulling the second-source part back by $(\mathcal C_j^*)^{\otimes m}$. This gives an operator $Y_j$ on that batch together with the same $m$ second-source registers. The square inequality for unital completely positive maps shows that its second moment is bounded by that before pulling back. Its first moment is unchanged. The referee measures a single Hermitian observable
+\[
+ Y=J^{-1}\sum_j Y_j .
+\]
+In particular there are no successive incompatible measurements of common registers.
+
+Fix the outer unitary. Trace out batch $j$ against its actual product state and average over its inner channel. By \eqref{eq:pull}, each of the three pair types becomes the corresponding kernel divided by $\beta_B$ at the first compression. For a within-batch pair the two registers have both been traced, for a cross pair one has been traced, and for a second-source pair both remain. Thus the resulting partial observable is exactly $Z_B$. For $j\ne k$ the two removed batches are disjoint and the inner channels are independent. In the expectation of $Y_jY_k$ one can therefore perform both partial expectations in order, obtaining the expectation of $Z_B^2$. This applies also in reverse order. Averaging the common outer seed last, the covariance for these distinct terms is precisely $\Var Z_B$, including the variance from the common outer rotation.
+
+By \eqref{eq:single} and \eqref{eq:ref}, using $Jt\asymp n$, $t\asymp m$ and $Jm^2\asymp nm$, we obtain
+\begin{align*}
+ \E Y&=\mu,\\
+ \Var Y&\le C_3\left[\mu^2+
+ \frac{D\mu}{n\sqrt W}+\frac{D^2}{nmW}
+ +\frac{D\mu}{m\sqrt{K_B}}+\frac{D^2}{m^2K_B}\right].
+\end{align*}
+The $\mu^2$ term from the common outer rotation need not decrease with $J$. Use a sufficiently large absolute number of independent experiments with fresh outer seeds and disjoint samples on both sides. Allocate the same fraction of each list to each experiment, discarding remainders. Averaging makes the coefficient of $\mu^2$ arbitrarily small. The other constants then remain absolute. Under equality $\mu=0$, while in the alternative $\mu\ge\eps^2/D$. Use $n\sqrt W\ge\sqrt{nmW}$, choose large absolute constants in the sample bounds and apply Chebyshev at threshold $\eps^2/(2D)$. This gives error at most $1/4$ before discretization.
+
+\paragraph{Random bits.}
+Cap both list lengths at $\lceil C_4 D^3/(W\eps^2)\rceil$, preserving their order. This retains all sufficient bounds for a sufficiently large $C_4$, since $W\le K_i\le D^2$ and each list already has length at least a constant times $D/\eps^2$. In particular $J=O(1+D^2/W)$. The joint description of the outer and inner unitaries over all experiments uses $O((1+J)N^2)$ complex scalar entries. A balanced partition can be encoded by a permutation matrix. Each kernel involves at most two outer rotations and two inner rotations on the ket side and as many conjugates. This counts the dual channel for a retained second-source register in place of applying the inner channel on the state. A product of two pulled-back kernels, including on a shared register, therefore has constant total degree. More explicitly an outer rotation occurs at most once for each of the at most four actual copies in the product, and an inner rotation occurs at most once per kernel position. Untouched registers give identity by trace preservation. Thus bidegree at most $(8,8)$ suffices for both moments. Carath\'eodory's theorem applied to all real and imaginary monomials through these degrees gives a discrete joint law on $\operatorname{poly}(D)$ seed points with the same two moments for every input. Rounding weights to multiples of $2^{-h}$ with $2^h$ between 24 and 48 times the support size adds at most $1/24$ total variation distance. This proves the random bit bound and finishes the proof of Theorem~\ref{th:main}.
+
+\paragraph{Scope.}
+The result permits different parameters and list lengths between groups, and identical capacities within each group. General heterogeneous lists, shared entanglement and small caps on the seed support remain separate questions. The proof concerns sample complexity. It does not give an efficient implementation of the final spectral measurement. This AI-assisted manuscript is for independent review.
+
+\begin{thebibliography}{9}
+\bibitem{CDSW} K.~Chen, M.~Doosti, R.~Sweke and C.~Wadhwa. \emph{Distributed quantum property testing with quantum carrier pigeons}. \hx{2609.08864}.
+\bibitem{Het} Y.-G. Yang. \emph{Heterogeneous communication for quantum certification and tomography}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R072/papers/0005/main.pdf}{CC-01, R072, v1.0.0}.
+\bibitem{Asym} Y.-G. Yang. \emph{Asymmetric quantum closeness testing with a full register on one side}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R074/papers/0009/main.pdf}{CC-01, R074, v1.0.0}.
+\end{thebibliography}
+\end{document}

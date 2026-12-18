@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Purity estimation with a short seed by smoothed extrapolation}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Purity with a short seed}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Purity estimation with a short seed\\[.22em]by smoothed extrapolation}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+Each sender measures one copy of a $D$-dimensional state and sends a classical outcome. At constant additive error, $O(D/\log(2+D))$ senders suffice for purity or two-state inner product estimation with $D$ possible outcomes and no shared randomness. The schedule is fixed before the states are chosen. We give an interpolation for smaller alphabets and finite public seeds. The method combines Gaussian instruments, a uniform spectral truncation argument, and a centered smoothed Good--Toulmin estimator. A separate lower bound rules out bilinear unbiased or uniformly low-bias kernels with small second moment at the maximally mixed pair. The general minimax rate at the deterministic endpoint remains open.
+\end{abstract}
+
+\section{Statement}
+The referee may use private randomness, and may share a seed with the senders taking at most $R$ values. Conditional on a seed the measurement schedule is fixed. Each sender has one fresh copy and a classical output alphabet of size at most $k$. For the two-state problem the two groups have copies of $\rho$ and $\sigma$, respectively. There is no feedback. We use a fixed $0<\eps<1/10$ and success probability $2/3$, uniformly over all density matrices. Constants may depend on $\eps$.
+
+\begin{theorem}\label{th:smooth}
+Let $D\ge2$, $2\le k\le D$, $R\ge1$. Write
+\[
+ B=\frac D{\sqrt k}\max\left\{1,\sqrt{\frac D{kR}}\right\},
+ \qquad X=\frac D{RB}=\min\left\{\frac{\sqrt k}{R},\frac{k}{\sqrt{DR}}\right\}.
+\]
+Both $\tr(\rho^2)$ and $\tr(\rho\sigma)$ can be estimated with
+\[
+ O_\eps\!\left(B+\frac{D}{R\log(2+X)}\right)
+\]
+senders. For $k>D$ one may use $k=D$. In particular, $k=D,R=1$ costs $O_\eps(D/\log(2+D))$.
+\end{theorem}
+
+The previous finite-seed construction \cite{R56} gave $O_\eps(B+D/R)$ in this classical model. Its lower bound is $\Omega_\eps(B)$ for sufficiently small constant error. The present gain concerns the extra term when $X$ grows. We adapt Poisson smoothing from the unseen-species problem \cite{OSW}. Subtracting an affine term matched at the expected intensity is essential when the rank of an effect is large relative to its fluctuations. We give the details of both the measurement table and the extrapolation. The table is nonconstructive.
+
+\section{A fixed table with uniform tail control}
+Set $R_0=\min(R,D)$, $b=k-1$, $h=\lfloor D/b\rfloor$ and
+\begin{align*}
+ m&=\left\lceil C_0\max\{1,D/(R_0 b)\}\right\rceil,&
+ N&=mb,\\
+ \alpha&=\max\{1,\min(\sqrt b/h,R_0 b/D)\},&
+ w&=\max\{h,1+\log\alpha\}.
+\end{align*}
+We use a uniform seed from $[R_0]$ and $m$ settings per seed. There are $N$ active rows per seed, $b$ in each setting, and an additional failure outcome at each setting. In particular
+\begin{equation}\label{eq:budget}
+ R_0 m\le (C_0+1)D,\qquad R_0 N/\alpha\ge C_0D,\qquad w\le h\alpha .
+\end{equation}
+For row $\ell$ let $G_\ell$ be an $h$ by $D$ matrix of independent standard circular complex Gaussians, all rows independent. Write
+\[
+ y_\ell(\rho)=\tr(G_\ell\rho G_\ell^*).
+\]
+The intended effect is $G_\ell^*G_\ell/C$ for $C=C_1D$. Send failure on the remaining effect. Constants will be chosen in the order $H,C_0,C_1$, depending only on the desired accuracy.
+
+\begin{lemma}\label{lem:tab}
+For large enough $H$ there is a valid table such that for each state $\rho$, on at least $0.98$ of the seeds, the $N$ rows of the seed admit a decomposition
+\[
+ y_\ell(\rho)-h=B_\ell+E_\ell,\qquad
+ |B_\ell|\le 2Hw,\qquad \sum_\ell|E_\ell|\le cH^{-24}N/\alpha,
+\]
+and
+\begin{equation}\label{eq:energy}
+ \left|\sum_\ell B_\ell^2-Nh\tr(\rho^2)\right|\le cH^{-2}Nh .
+\end{equation}
+Here and below $c$ may vary between occurrences and is absolute unless marked otherwise. The decomposition is needed only in the analysis.
+\end{lemma}
+
+\begin{proof}
+At a fixed setting, the quadratic form of the sum of the unscaled effects on a unit vector is a sum of $bh\le D$ mean-one exponentials. Its exponential moment at $1/2$ is at most $2^D$. A Euclidean $1/4$-net on the complex unit sphere has size at most $9^{2D}$ and captures at least half the operator norm of a positive matrix. Union bound over settings and net vectors gives simultaneous validity with probability at least $0.99$ for large $C_1$ after $C_0$.
+
+For the same net $\mathcal N$ write $y_\ell(v)=\|G_\ell v\|^2$. On a net vector define
+\[
+ B_\ell(v)=\min\{y_\ell(v),Hw\}-h,\qquad
+ E_\ell(v)=(y_\ell(v)-Hw)_+.
+\]
+For any pair $v,v'$ the complex Gaussian fourth moment gives
+$\E[(y_\ell(v)-h)(y_\ell(v')-h)]=h|v^*v'|^2$.
+Indeed each independent Gaussian component contributes one cross pairing. Also for $x\ge H/2$,
+$\Pr(y_\ell(v)>xw)\le 2^h e^{-xw/2}\le e^{-xw/4}$.
+Integrating this bound and using $\alpha\le e^{w-1}$ gives
+\[
+ \E E_\ell(v)^2\le H^{-40}h,\qquad
+ \E[y_\ell(v)\mathbf 1_{\{y_\ell(v)>Hw/2\}}]\le H^{-40}/\alpha .
+\]
+Thus clipping changes the expected centered product by at most $O(H^{-20}h)$ by Cauchy--Schwarz.
+
+Fix a subset of at least $R_0/200$ seeds, containing $n$ rows. For each net pair the two functions
+\[
+ \left(\sum_\ell(B_\ell(v)\pm B_\ell(v'))^2\right)^{1/2}
+\]
+summed over these rows are $4\sqrt{Hw}$-Lipschitz in all real and imaginary Gaussian entries. This follows by clipping each norm before squaring. Their second moments are at most $4nh$. Gaussian concentration bounds the failure probability at deviation $H^{-2}\sqrt{nh}$ from their means by $2\exp(-cH^{-5}nh/w)$ each, and their variances by $O(Hw)$. Since $nh/w\ge n/\alpha\ge C_0D/200$, their squares differ from their second moments by $O(H^{-2}nh)$ on success. Polarizing gives the Gram estimate
+\[
+ \left|\sum_\ell B_\ell(v)B_\ell(v')-nh|v^*v'|^2\right|
+ \le cH^{-2}nh .
+\]
+
+The distance of the tuple $(G_\ell v)_\ell$ to the product of balls of radius $\sqrt{Hw/2}$ is $1$-Lipschitz. Its expected square is at most $H^{-40}n/\alpha$. For $z\ge\sqrt{Hw}$ we have $z^2\le12(z-\sqrt{Hw/2})^2$. Consequently $\sum_\ell E_\ell(v)$ is at most twelve times the squared distance. A deviation of $H^{-12}\sqrt{n/\alpha}$ suffices for the required tail estimate with failure probability at most $2\exp(-c H^{-24}n/\alpha)$. A union bound over all net pairs and at most $2^{R_0}$ seed subsets costs $\exp(O(D))$. Choose $C_0$ large enough to make total failure less than $0.01$ and intersect with validity.
+
+To extend the fixed table to all states, represent $\rho=\sum_{v\in\mathcal N}a_v vv^*$ with real coefficients and $\sum_v|a_v|\le2$. Indeed replacing each eigenvector by a net vector leaves a residual of trace norm at most half the original one. Repeat with signed spectral decompositions of the residuals and sum the convergent series. Since $\sum_v a_v=1$, extending both $B$ and $E$ by these coefficients preserves their sum. The Gram and absolute tail estimates extend by bilinearity and the triangle inequality with factors at most four and two. For a fixed state, if a one-sided energy or upper tail estimate failed on at least $R_0/200$ seeds, summing over those seeds would contradict the subset estimate. The three failure fractions total at most $3/200$.
+\end{proof}
+
+\section{Extrapolation from independent Poisson counts}
+Let $s>0$. For a nonnegative integer $j$ set
+\[
+ f_s(j)=
+ \begin{cases}
+ (1-s)^j,&s\le1,\\
+ (1-s)^j\Pr(L\ge j),&s>1,\quad L\sim{\rm Pois}(10),
+ \end{cases}
+ \qquad F_s(x)=\E_{Z\sim{\rm Pois}(x/s)} f_s(Z) .
+\]
+Use $0^0=1$. The probabilities involving $L$ are deterministic coefficients. For $s\le1$ we have $F_s(x)=e^{-x}$. For $s>1$ this is a smoothed version of alternating extrapolation \cite{OSW}.
+
+\begin{lemma}\label{lem:der}
+For all $s>0$ and $x\ge0$, $|F_s^{(j)}(x)|\le c$ for $0\le j\le3$. For $0\le x\le1/10$, $F_s''(x)\ge1/2$. Also $f_s(1)-1=s F_s'(0)$.
+\end{lemma}
+
+\begin{proof}
+The last assertion follows by differentiating the Poisson series at zero. For $s>1$, put $a=1-1/s$ and
+\[
+ J(y)=\sum_{j\ge0}\frac{(-10y)^j}{(j!)^2}
+ =\frac1{2\pi}\int_0^{2\pi}\exp(2\mathrm i\sqrt{10y}\cos t)\,dt.
+\]
+The integral identity follows by expanding the exponential, so $|J(y)|\le1$ on the positive half-line. Differentiating the series gives $J'(y)=-10\int_0^1 J(uy)\,du$, hence $|J^{(j)}(y)|\le10^j/j!$ by induction.
+
+By Taylor's formula with integral remainder for $e^{-ax}$, averaging the truncation degree $L$ gives
+\[
+ F_s(x)=e^{-x}\left(1+e^{-10}\int_0^{ax} e^y J(y)\,dy\right).
+\]
+In fact the integrand arises from $\E[(-y)^L/L!]=e^{-10}J(y)$, and the Poisson series has the outer factor $e^{-x/s}$. Therefore $|F_s(x)-e^{-x}|\le e^{-10}$ and
+\[
+ F_s'(x)=-F_s(x)+a e^{-10-x/s}J(ax).
+\]
+One more derivative gives $|F_s''(x)-e^{-x}|\le13e^{-10}$. The derivative bounds on $J$ give the stated uniform third-derivative bound.
+\end{proof}
+
+Fix a good seed for $\rho$ as in Lemma~\ref{lem:tab}. Write
+\[
+ \beta=H^4\alpha h,\quad x_\ell=y_\ell(\rho)/\beta,\quad
+ x_0=h/\beta,\qquad G=\frac N{\alpha^2 h^2}.
+\]
+At each setting first imagine a Poisson number of copies with mean $C/(\beta s)$, with independent counts across settings. By Poisson splitting, all active counts $Z_\ell$ are independent with means $\mu_\ell=x_\ell/s$. Our estimator is
+\begin{equation}\label{eq:est}
+ \widehat P=\frac{2\beta^2}{Nh F_s''(x_0)}
+  \sum_\ell\left[f_s(Z_\ell)-F_s(x_0)-F_s'(x_0)(sZ_\ell-x_0)\right].
+\end{equation}
+
+\paragraph{Bias.}
+Write $g(x)=F_s(x)-F_s(x_0)-F_s'(x_0)(x-x_0)$. Uniformly in $s$,
+\begin{equation}\label{eq:bias}
+ \left|\frac{2\beta^2g(x_\ell)}{F_s''(x_0)}-B_\ell^2\right|
+ \le cH^{-1}B_\ell^2+c\beta |E_\ell|.
+\end{equation}
+Indeed $|B_\ell|/\beta\le 2H^{-3}$. If $x_\ell\le1/H$, Taylor's theorem approximates $2g(x_\ell)/F_s''(x_0)$ by $(x_\ell-x_0)^2$ to relative error $O(1/H)$. The difference between that square and $B_\ell^2/\beta^2$ is at most $c|E_\ell|/\beta$ by factoring the difference. If $x_\ell>1/H$ then $|x_\ell-x_0|\le2|E_\ell|/\beta$ and $B_\ell^2/\beta^2\le c|E_\ell|/\beta$. Use the Lipschitz bound on $g$. Summing \eqref{eq:bias} and using Lemma~\ref{lem:tab} gives
+\[
+ |\E\widehat P-\tr(\rho^2)|\le O(H^{-1})+O(H^{-20}).
+\]
+Choose $H$ large enough to make this less than half the target accuracy.
+
+\paragraph{Some deterministic bounds.}
+We record three estimates with constants allowed to depend on $H$:
+\begin{align}
+ \sum_\ell x_\ell&\le c_H N/\alpha ,&
+ \sum_\ell\min(x_\ell^2,x_\ell)&\le c_H N/\alpha^2,\label{eq:mins}\\
+ \sum_\ell x_\ell\min\{(x_\ell-x_0)^2,1\}
+ &\le c_H N/(\alpha^2 h).\label{eq:cent}
+\end{align}
+For the first use $\sum |B_\ell|\le O(N\sqrt h)$, $\sum |E_\ell|\le cH^{-24}N/\alpha$. For the other two set $z_\ell=(h+B_\ell)_+/\beta$, so $0\le z_\ell\le1$ and $|x_\ell-z_\ell|\le|E_\ell|/\beta$. Both functions summed on the left are Lipschitz with absolute constants on $[0,\infty)$. Thus replacement by $z_\ell$ costs at most $O_H(N/(\alpha^2 h))$. Use $\sum z_\ell^2\le c_H N/\alpha^2$ and $\sum(z_\ell-x_0)^2\le\sum B_\ell^2/\beta^2$.
+
+\paragraph{Variance for $s\le1$.}
+Ignoring the deterministic shift, one summand in \eqref{eq:est} has variance
+\[
+ e^{-2x_\ell}(e^{s x_\ell}-1-s x_\ell)
+       +s x_\ell(e^{-x_\ell}-e^{-x_0})^2 .
+\]
+This follows from the Poisson generating function and
+$\operatorname{Cov}((1-s)^{Z_\ell},Z_\ell)=-x_\ell e^{-x_\ell}$.
+The first term is at most $c s^2\min(x_\ell^2,x_\ell)$ and the second at most $s x_\ell\min\{(x_\ell-x_0)^2,1\}$. Equations~\eqref{eq:mins}--\eqref{eq:cent} imply
+\begin{equation}\label{eq:v1}
+ \Var(\widehat P)\le c_H\left(s^2/G+\frac{s}{hG}\right).
+\end{equation}
+
+\paragraph{Variance for $s>1$.}
+Here $|f_s(j)|\le\E[\max(1,s-1)^L]\le e^{10s}$. The residual
+$R_s(j)=f_s(j)-1-sF_s'(0)j$ vanishes at $0,1$ by Lemma~\ref{lem:der}. For $Z\sim{\rm Pois}(\mu)$ with $\mu\le1$, using $\E Z^2\mathbf 1_{\{Z\ge2\}}\le2\mu^2$ gives
+$\Var R_s(Z)\le c e^{20s}s^2\mu^2$.
+For $\mu>1$, bound the variances of $f_s(Z)$ and the linear term separately to get $c e^{20s}s^2\mu$. The linear part left after subtracting the slope at $x_0$ has variance at most $c x_0^2s^2\mu$. Since
+$\min((x/s)^2,x/s)\le\min(x^2,x)/s$ for $s\ge1$, summing using \eqref{eq:mins} gives
+\begin{equation}\label{eq:v2}
+ \Var(\widehat P)\le c_H\,e^{20s}s/G .
+\end{equation}
+Thus centering at $x_0$ controls variance even when $x_0$ tends to zero.
+
+\paragraph{Choosing the scale and limiting copies.}
+For $G$ above a sufficiently large constant $G_*$ take $s=(\log G)/40$. Choose $G_*$ large enough for $s>1$ and \eqref{eq:v2} to make the probability of an additional half-accuracy error at most $0.01$ by Chebyshev's inequality. Otherwise set $s=c_*\sqrt G$ with $c_*>0$ sufficiently small that $s\le1$. Since $\alpha\le\sqrt N$ we have $1/(h\sqrt G)=\alpha/\sqrt N\le1$. Hence \eqref{eq:v1} also suffices in this case.
+
+Only the referee needs the Poisson draws. Supply a fixed $\lceil C_2 C/(\beta s)\rceil$ copies at each setting and ignore extras. If a draw exceeds this cap declare failure. The total probability of such failure can be made at most $0.01$ for a constant $C_2$ depending on the chosen accuracy. Indeed the common Poisson mean is comparable to $b/(\alpha s)$. In the small-$G$ branch it is comparable to $bh/\sqrt N\gtrsim_\eps\sqrt D$ because $N=O_\eps(D)$. In the large-$G$ branch $\alpha\le\sqrt b$ and $s=O_\eps(\log(2+D))$. If $b\ge D^{1/4}$ this already gives a positive power of $D$ divided by a logarithm. If $b<D^{1/4}$ then $G\le N/h^2=O_\eps(D^{-1/2})$, excluding this branch for all sufficiently large $D$. A Poisson Chernoff bound and the union bound over $m=O_\eps(D)$ settings prove the claim, enlarging $C_2$ for the finitely many smaller $D$.
+
+The total number is $O_\eps(N/(\alpha s))$. In the small-$G$ branch this is $O_\eps(h\sqrt N)=O_\eps(B)$. In the large-$G$ branch it is $O_\eps(h\sqrt N\sqrt G/\log G)$. When $R_0 b\le D$, $\alpha=1$ and $\sqrt G\asymp_\eps b/\sqrt{DR_0}$. Otherwise $N\asymp_\eps b$ and
+$\sqrt G\asymp_\eps\sqrt b/\max\{h,\min(\sqrt b,R_0)\}$. These inequalities imply $\sqrt G\le c_\eps\max(1,X)$, including $R>D$ when $R_0=D$. Since $z/\log(2+z)$ is increasing for $z>0$, this proves the announced cost.
+
+The total failure probability for one purity estimate is at most $0.04$. For inner product, use disjoint data to estimate the purities of $\rho,\sigma,\tau=(\rho+\sigma)/2$ to accuracy $\eps/3$. For $\tau$, independently choose one of the two groups at each position with equal probabilities and ignore the other outcome. Both groups are supplied with enough copies, so this only doubles that part of the budget. The selected measurements have the same law as measurements on independent copies of $\tau$ conditional on the seed. Apply the union bound, using the same seed for all three estimates, and use
+\[
+ \tr(\rho\sigma)=2\tr(\tau^2)-\tfrac12(\tr(\rho^2)+\tr(\sigma^2)).
+\]
+This completes the proof of Theorem~\ref{th:smooth}.
+
+\section{A limitation of degree-two estimators}
+We isolate a limitation of estimating by a sum of pair kernels, including kernels depending on the seed and on the two sender indices. The loss criterion in this section is important. We use uniform bias and a variance bound at the maximally mixed input. Clipping a sum of kernels or using the full histogram need not satisfy the degree restriction.
+
+\begin{theorem}\label{th:bilinear}
+Let $D\ge2$ and $\tau=I/D$. Consider a classical protocol with $t$ senders and a public seed taking at most $R$ values. Suppose that, conditional on the seed, the estimator averaged over the referee's private randomness is a sum of a constant, single-outcome functions and two-outcome functions. Suppose its absolute bias on every state for purity, or every pair of states for inner product, is at most $1/64$. Then at the all-$\tau$ input its variance is at least
+\[
+ c\,\frac{D^{4/3}}{R t^2}
+\]
+for an absolute $c>0$. In particular a degree-two estimator with uniformly small root mean squared error needs $\Omega(D^{2/3}/\sqrt R)$ senders even without a bound on the finite alphabet.
+\end{theorem}
+
+\begin{proof}
+Write $\pi_s$ for the positive seed probabilities and average away private referee randomness. Under the null all reports are independent conditional on a seed. Center every pair kernel in each argument under the corresponding null marginal, absorbing its marginal means into lower-degree terms. This gives centered kernels $\psi_{sij}$, $i<j$, satisfying
+\[
+ \sum_{i<j}\E_0 \psi_{sij}^2\le V_s,
+\]
+where $\E_0$ is the conditional null expectation and $V_s$ the original conditional null variance. Indeed these terms are pairwise orthogonal, even when sharing a position, and orthogonal to the lower-degree terms. Also $\sum_s\pi_s V_s\le V$, the original total null variance.
+
+On input $P$, the report with effect $M$ has likelihood ratio $D\tr(XP)$ relative to its null probability $\tr M/D$, where $X=M/\tr M$ is itself a density matrix. Ignore effects of zero trace. For inner product label the first group before the second and keep only pairs from distinct groups. For purity keep every pair. Define a bilinear form on the real Hilbert space of Hermitian matrices by
+\[
+ T(P,Q)=D^2\sum_s\pi_s\sum_{i<j}
+       \E_0[\psi_{sij}\tr(X_iP)\tr(X_jQ)] ,
+\]
+with omitted pairs assigned zero. Symmetrize in $P,Q$ for purity. This form vanishes when an argument is $I$.
+
+In the inner product problem, take the mixed difference of the expected output on $(P,Q),(P,\tau),(\tau,Q),(\tau,\tau)$. All dropped terms cancel. Thus $T(P,Q)$ differs from $\tr(PQ)-1/D$ by at most $4/64$ for all states. For purity write the expected output on $P$ as $T(P,P)$ plus an affine function of $P$. Twice the sum of its values at $P,\tau$ minus four times its value at $(P+\tau)/2$ is $T(P,P)$. Hence $T(P,P)$ differs from $\tr(P^2)-1/D$ by at most $8/64$. Polarizing by using $(P+Q)/2$ gives an absolute constant bound on $|T(P,Q)|$ for all states in this case as well. In both cases $T(P,P)\ge3/8$ for pure $P$. Writing $T$ also for the real matrix of the form in an orthonormal basis under $\tr(AB)$, the Haar pure-state second moment gives
+\begin{equation}\label{eq:trace}
+ \operatorname{Tr}_{\rm mat} T=D(D+1)\E_{P\ {\rm Haar}} T(P,P)\ge 3D^2/8 .
+\end{equation}
+The equality uses $T(I,I)=0$.
+
+Now draw a label $(s,i,y,X)$ by choosing a seed with probability
+$\lambda_s=\sqrt{\pi_s}/\sum_a\sqrt{\pi_a}$, choosing a sender uniformly, and drawing its report $y$ under its null marginal with associated normalized effect $X$. With two independent such draws $X,Y$ and the attached labels, we may write
+\[
+ T(P,Q)=D^2\E[W\,\tr(XP)\tr(YQ)],\qquad
+ \E W^2\le R t^2 V .
+\]
+Indeed take $W=t^2\pi_s\psi_{sij}/\lambda_s^2$ if the two seed labels coincide at $s$ and $i<j$, and zero otherwise. Symmetrization for purity only decreases the second moment. The bound follows from
+$\sum_s(\pi_s/\lambda_s)^2V_s=(\sum_s\sqrt{\pi_s})^2\sum_s\pi_sV_s\le RV$.
+
+Let $F=\E|X\rangle\langle X|$ in the real matrix space, with eigenbasis $A_i$ and eigenvalues $f_i$. Then $\sum_i f_i\le1$. Write $t_i=T(A_i,A_i)$, with $t_i=0$ whenever $f_i=0$. Independence and the constant bound for density matrices imply
+\[
+ \sum_i f_i^2 t_i^2\le \E[T(X,Y)^2]\le c_1 .
+\]
+On the other hand $\tr(XA_i)\tr(YA_i)/f_i$ for $f_i>0$ are orthonormal functions of the two draws. Bessel's inequality gives
+\[
+ \sum_{i:f_i>0}t_i^2/f_i^2\le D^4\E W^2\le D^4R t^2 V .
+\]
+Finally apply H\"older's inequality with reciprocal exponents $1/8,3/8,1/2$. Equation~\eqref{eq:trace} yields
+\[
+ \frac{3D^2}8\le\sum_i|t_i|
+ \le\left(\sum_i f_i^2t_i^2\right)^{1/8}
+     \left(\sum_{f_i>0}t_i^2/f_i^2\right)^{3/8}
+     \left(\sum_i f_i\right)^{1/2}
+ \le c_1^{1/8}(D^4R t^2V)^{3/8}.
+\]
+Rearranging proves the theorem.
+\end{proof}
+
+\clearpage
+\paragraph{Open gap.}
+For $k=D$, $R=1$ the upper bound is $O_\eps(D/\log(2+D))$. The general lower bound from \cite{R56} is $\Omega_\eps(\sqrt D)$ at small fixed accuracy. Theorem~\ref{th:bilinear} is a separate obstruction under its explicit restrictions. In particular the theorem does not bound the variance of an arbitrary estimator obtained by nonlinear postprocessing of pair counts.
+
+\begin{thebibliography}{9}
+\bibitem{OSW}
+A.~Orlitsky, A.~T.~Suresh and Y.~Wu.
+\emph{Estimating the number of unseen species: A bird in the hand is worth $\log n$ in the bush}.
+\hx{1511.07428}.
+
+\bibitem{R56} Yang-Guang Yang. \emph{Distributed inner product estimation with classical and quantum messages}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R071/papers/0005/main.pdf}{R071, paper~0005}. Sections~3, 5 and 6.
+\end{thebibliography}
+\end{document}

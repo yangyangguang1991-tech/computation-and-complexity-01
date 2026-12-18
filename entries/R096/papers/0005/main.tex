@@ -1,0 +1,473 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Exact quantum queries for an even interval missing four layers}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Removing four even layers}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\calT}{\mathcal T}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\un}{\mathrm{Unif}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\bz}{\boldsymbol z}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\QE}{Q_{\mathrm E}}
+\newcommand{\K}[2]{K_{#1}^{(#2)}}
+\newcommand{\Q}[2]{q_{#1}^{(#2)}}
+\newcommand{\U}[2]{U_{#1}^{(#2)}}
+\newcommand{\gam}[2]{\gamma_{#1}^{(#2)}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\sffamily COMPUTATION AND COMPLEXITY}\\[10pt]
+{\LARGE\bfseries\color{ink} Exact quantum queries for even weights\\[3pt] from four to the length minus four}\\[8pt]
+{\large A change of sign in the linear space and a recurrence above it}\\[8pt]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+We construct an exact $N$-query algorithm on $2N$ bits for the symmetric function accepting weights $4,6,\ldots,2N-4$, for every $N\ge4$. Its deterministic and nonadaptive exact quantum costs are $2N$ and $2N-1$. An attempt to repeat the previous kernel inequality fails already at fourteen local bits. We prove a sharp sign change for the linear space, then prove strict negativity on every higher space at every stage by descending to a simpler subset problem. The first two edge inequalities follow separately from a comparison of Fourier coefficients. Together with two finite exclusion checks this extends the classification of symmetric functions attaining the half-length bound to all even lengths through 34.
+\end{abstract}
+
+\section{Result and the query construction}
+Let $n=2N$. In the usual bit oracle model, with unrestricted input-independent operations, define
+\[
+ B_{N,N-d}(x)=\mathbf 1\{\,|x|\in\{d,d+2,\ldots,2N-d\}\,\}.
+\]
+\begin{theorem}\label{th:main}
+For every integer $N\ge4$, $B_{N,N-4}$ has exact quantum query complexity $N$, exact nonadaptive quantum query complexity $2N-1$ and deterministic query complexity $2N$.
+\end{theorem}
+The full parity Fourier coefficient is $1/2-2(1+\binom n2)/2^n>0$ for even $n\ge8$. Thus the acceptance polynomial has degree $n$ and at least $n/2$ quantum queries are needed. The function is invariant under bitwise complementation and is neither constant nor parity up to negation. The nonadaptive value follows from \cite[Theorem 12]{mjm}. A classical adversary gives three ones and $n-4$ zeros on the first $n-1$ distinct queries, leaving both answers possible.
+
+The construction addresses a family in the extremal symmetric-function questions of \cite[Section 5]{ye} and \cite[Section 3.4.2]{xu}. Its $N-3$ accepting layers go beyond the thirteen-layer result of \cite{d77} for $N\ge17$. We use three results from the companion papers. The construction uses the direction recurrence, the mixture lemma and the subset moment identity.
+
+\paragraph{Directions.}
+For $2R$ signs $\sigma_i=(-1)^{x_i}$ of sum $z=2t$ define
+\[
+ \U jR=[y^j](1+y)^{R+t}(1-y)^{R-t},\quad
+ \K jR=\frac{\U jR}{\binom{2R}j}=\gam jR\Q jR,\quad
+ \gam jR=\frac{2^j}{\fall{2R}j}.
+\]
+The symbols $U,K,q$ denote the elementary symmetric sum, its average, and its monic version in $t$. Negative indices of $U$ give zero. The falling factorial is $\fall{a}j$. We write $s=t^2$. On the original cube $t=N-|x|$.
+
+Define monic polynomials $P_d(N,k)$ at stages $0\le k\le N$. Put $P_1(N,k)=\Q kN$ and $P_d(N,0)=1$. Set
+\[
+ P_d(N,N)=t^{d-1}\Q{N-d+1}{N-d+1}.
+\]
+For $2\le d\le N$ obtain $P_d(N,k-1)$ by making the following polynomial monic,
+\begin{equation}\label{eq:down}
+ t P_d(N,k)+(N^2-s)P_{d-1}(N-1,k-1).
+\end{equation}
+At stage $k$ and level $0\le l\le k$ put $R=N-l$, $j=k-l$ and abbreviate
+\[
+ P_l^*=\begin{cases}P_{4-l}(R,j)&l<3,\\ \Q jR&l\ge3,\end{cases}
+ \qquad W_l=\prod_{a=0}^{l-1}((N-a)^2-s).
+\]
+By \cite[Lemma 5]{d77} with $m=N-4$, the leading coefficient in \eqref{eq:down} is positive. The monic directions at a given row interlace up to degree $m+1$, whose fixed roots are $-m,-m+2,\ldots,m$. Higher degrees add only zeros at the origin. In particular all roots of $P_l^*$ for $l\le 3$ lie in $[-m,m]$, and $P_l^*(N-l)>0$. When $m=0$ the directions are monomials, with the same conclusions directly. The identical assertions hold for a local problem of parameter $d$ with $m=N-d$ and its modified levels. Ordinary levels evolve by the Krawtchouk recurrence of \cite[Section 5]{d78}.
+
+\paragraph{Sufficient identity for each stage.}
+It suffices to prove, for $1\le k\le N$,
+\begin{equation}\label{eq:norm}
+ 1=\sum_{l=0}^{k-1} e_l W_l\big((P_l^*)^2+((N-l)^2-s)(P_{l+1}^*)^2\big),
+ \qquad e_l\ge0 .
+\end{equation}
+Indeed, set $e_{-1}=e_k=0$, $\alpha_l=e_{l-1}+e_l$. The coefficients $\alpha_l$ of $W_l(P_l^*)^2$ are unique by successive evaluation at $t=N,N-1,\ldots,N-k$. In the mixed-pair coordinates of \cite[Section 2]{d78} the two adjacent channels, with prefactors $\sqrt{W_l},\sqrt{W_{l+1}}$ suppressed, undergo a single query
+\[
+ (a,b)\longmapsto R^{-1}\big(ta+(R^2-s)b,\ a-tb\big).
+\]
+Split each level between its neighbors using the lengths $\sqrt{e_l}$. The first output has direction \eqref{eq:down}, and the second agrees up to scale with the next direction at level $l+1$ or vanishes, by \cite[Lemma 5]{d77}. Fixed rotations combine the channels. Norm preservation and uniqueness give the next row. At $k=0$ the state is constant, so reversing this process constructs the algorithm.
+
+At $k=N$ accept even $l\ge4$. On a target weight the first four polynomials vanish by their common factor $\Q{N-3}{N-3}$. For every ordinary level with $W_l\ne0$ the remaining weight is $|x|-l$, and must be even for the middle elementary symmetric sum to survive by complementary pairing. Odd inputs therefore never accept. At weights $0,2,n-2,n$ all levels $l\ge4$ have zero prefactor.
+
+\section{Changing one direction at a time}\label{sec:switch}
+For a local half-length $M$ and stage $b$ let
+\[
+ g=\frac{P_d(M,b)}{P_d(M,b)(M)}
+    =\sum_{i=0}^b \pi_i\K iM,\qquad \rho=\pi_b.
+\]
+Here and below the last parenthesis denotes evaluation in $t$. We prove that these are probability weights with $\rho>0$ for $d=2,3,4$. For $b\ge2$ let $A_h$ average uniformly over the $(b-1)$-subsets $T$ of $2M-1$ positions at distance $|S\setminus T|=h$ from a given $(b-1)$-subset $S$. Define
+\begin{equation}\label{eq:kernel}
+ g^2-\rho^2(\K bM)^2=\sum_{h=0}^{b-1}\omega_h\K{2h}M,\qquad
+ \mathcal T_d(M,b)=\sum_h \omega_h A_h.
+\end{equation}
+The coefficients are probabilities of a symmetric difference of size $2h$ with the event of two top sizes removed. The orthogonal subset spaces indexed by $i$ are the spans of the inclusion indicators of $i$-sets after projection off the preceding spans. Write $\lambda_i$ for the corresponding eigenvalue of $\mathcal T_d$. In particular $\lambda_0=1-\rho^2$.
+
+First change level zero from the ordinary direction to $P_0^*$ and keep all later levels ordinary. The mixture lemma \cite[Lemma 3]{d78} gives nonnegative edges. Subsequently change levels $l=1,2$ in order whenever $b=k-l\ge2$, using $M=N-l$ and $d=4-l$. For each change let $\eta$ be the old $\alpha_l$, and $\gamma=\gam bM$. By the argument for \cite[Section 3, equation (6)]{d79}, the following update preserves the norm identity,
+\begin{equation}\label{eq:update}
+ e_{l+i}^{\rm new}=e_{l+i}^{\rm old}-\eta\,\Gamma_i\lambda_i/\gamma^2
+ \quad(0\le i<b),\qquad \alpha_l^{\rm new}=\rho^2\eta.
+\end{equation}
+Earlier edges are unchanged. Here $\Gamma_i>0$ are the ordinary local edge coefficients, $\Gamma_0=\gamma^2$. To recall the calculation, the extra norm at the changed direction is $W_l\eta(g^2-\rho^2(\K bM)^2)/\gamma^2$. In the distinguished-position expansion of \cite[Sections 3 and 7]{d78}, each local ordinary edge has coefficient $\Gamma_i\lambda_i$ in the difference in parentheses. Multiplication by $W_l$ puts that edge at $l+i$. The $i=0$ formula gives the stated change in $\alpha_l$. This is an algebraic identity even for signed intermediate edges.
+
+For $d=2$, \cite[Lemma 3]{d79} gives $\lambda_i<0$ for all $i\ge1$. For $d=3$ we will show $\lambda_i<0$ for all $i\ge2$. Consequently all edges at indices at least three remain nonnegative provided the two values of $\eta$ are nonnegative. The first one is so by the initial mixture lemma. For the second, the final value of $\alpha_2$ will imply the sign of $\eta$ by \eqref{eq:update}. We separately prove the signs of $e_1,e_2$ from the first three levels. No positivity assumption on the provisional $e_2$ is needed.
+
+\section{A linear Fourier profile}\label{sec:linear}
+We now use $N,k$ locally. Write
+\[
+ n=2N,\quad p=k-1,\quad q=n-k,\quad r=N-k,\quad D=n-2,\quad H=n-1 .
+\]
+Normalize the top Fourier coefficient per subset to one,
+\[
+ F_d(N,k)=\frac{2^k}{k!}P_d(N,k)=\U kN+
+       \sum_{i=1}^{\lfloor k/2\rfloor}w_i^{(d)}(N,k)\U{k-2i}N.
+\]
+Two identities used below are
+\begin{align}
+ z\U iN&=(i+1)\U{i+1}N+(n-i+1)\U{i-1}N,\label{eq:z}\\
+ (n^2-z^2)\U i{N-1}&=(n-i)(n-i-1)\U iN-(i+2)(i+1)\U{i+2}N .\label{eq:mixed}
+\end{align}
+They follow by toggling one position and by summing over mixed pairs, respectively. The step from $k$ to $k-1$ in \eqref{eq:down} amounts to dividing
+\begin{equation}\label{eq:F}
+ z F_d(N,k)+(n^2-z^2) F_{d-1}(N-1,k-1)/k
+\end{equation}
+by its positive coefficient at $\U{k-1}N$. For $d=2$, \cite[Section 2]{d79} gives $w_i^{(2)}=1/\theta_2(N,k)$, where
+\[
+ \theta_2(N,k)=\frac{2^{n-2}-\sum_{0\le j<k,\ j\equiv k\bmod2}\binom nj}{\binom nk}.
+\]
+At $k=N$ this is $1/2$. At $k=N-1$ it is one. More generally
+$\theta_2(N,k-1)=(q+1)\theta_2(N,k)/k+(k-1)/n$ by Pascal's identity. Thus the lower coefficients are positive, at most two and decrease as $k$ decreases.
+
+\begin{lemma}\label{lem:theta}
+For $N\ge3$ and $2\le k\le N$ there is $\theta=\theta(N,k)>0$ such that
+\begin{align}
+ w_i^{(3)}&=(r+2i)/\theta,\qquad \theta(N,N)=N/(2(N-1)),\label{eq:prof}\\
+ 2rH\theta&=k\left(2qu-\frac{pn(r+1)}{D}\right),\qquad u=\theta_2(N-1,k-1).\label{eq:link}
+\end{align}
+For $r=1,2$ one has $\theta=r$ whenever the given stage exists.
+\end{lemma}
+\begin{proof}
+At $k=N$, $F_3=zF_2(N-1,N-1)/N$. When converting $U$ on $n-2$ signs to $U$ on $n$ signs the generating function is divided by $1-y^2$. Thus the coefficients of $F_2$ in the larger basis at degrees $N-1-2i$ are $1+2i$. Equation \eqref{eq:z} gives $4i(N-1)/N$ at degree $N-2i$ for $i\ge1$.
+
+For the induction write $\theta F_3=\theta\U kN+L$, where the coefficient of $\U jN$ in $L$ is $N-j$ at each lower degree of the right parity. Multiply \eqref{eq:F} by $\theta$. At every $j<k-1$ of the new parity, \eqref{eq:z} and \eqref{eq:mixed} give the coefficient $(N-j)Z$, with
+\[
+ Z=D+\frac{2H\theta}{ku}>0 .
+\]
+The coefficient at $k-1$ is $(q+1)\theta+p(r+2)+\theta((q+1)qu-p(k-2))/(ku)$. Dividing this positive coefficient by $Z$ proves \eqref{eq:prof} at the next stage and gives
+\[
+ \theta'=r+1+\frac{q+1}{Z}\left(\theta-r+\frac{q\theta(u-1)}{ku}\right),
+ \qquad u'=\frac qp u+\frac{k-2}{D}.
+\]
+Here primes mean $k$ has decreased by one. Substitution at $r=0$ gives $\theta'=1$, and a further step gives two when defined. Equation \eqref{eq:link} holds directly for $r=0,1$. For $r\ge1$ insert $\theta=k(2qu-pn(r+1)/D)/(2rH)$ into the preceding expression for $\theta'$. Clearing $Z$ and using $q=k+2r$ gives
+\[
+ 2(r+1)H\theta'
+   =p\left(2(q+1)\left(\frac{qu}{p}+\frac{k-2}D\right)
+            -\frac{(p-1)n(r+2)}D\right).
+\]
+This proves the induction.
+\end{proof}
+
+\section{The kernel above the linear space}\label{sec:reduction}
+\begin{theorem}\label{th:sign}
+For every $N\ge3$ and $2\le k\le N$, the matrix $\mathcal T_3(N,k)$ is strictly negative definite on the orthogonal complement of the span of all single-position inclusion indicators. At $k=N$ its linear-space eigenvalue is negative for $3\le N\le6$ and positive for every $N\ge7$.
+\end{theorem}
+We prove the first assertion here and the second in Section~\ref{sec:reversal}. The complement in question is zero for $k=2$, so take $k\ge3$. Use the notation of Section~\ref{sec:linear} and set
+\[
+ U=\U kN,\quad A=\U p{N-1},\quad B=\U{k-2}{N-1},\quad
+ Y=\U{k-3}{N-2},\quad C=\U{k-4}{N-2}.
+\]
+By \eqref{eq:prof}, division by $1-y^2$ and $zY=(k-2)B+DC$,
+\[
+ L=(r+2)B+2C=aB+bzY,\qquad a=n(r+1)/D,\quad b=2/D .
+\]
+The two polynomial corrections, with scalar normalizations removed, are
+\[
+       V=L^2+2\theta U L,\qquad V'=Y^2+2u A Y.
+\]
+The prime here denotes the $d=2$ problem with half-length $N-1$ and stage $k-1$.
+
+\paragraph{Eliminating two low intersection degrees.}
+For $j=1,2$ put
+\[
+ H_j=\sum_{\substack{|S|=|T|=k\\S,T\subseteq[n]}}
+   \fall{|S\cap T|}j\prod_{i\in S\triangle T}\sigma_i.
+\]
+We claim there are scalars $\mu,\nu$ independent of $z$ such that
+\begin{equation}\label{eq:reduce}
+ V=(n^2-z^2)V'/H+\mu H_1+\nu H_2 .
+\end{equation}
+First we have
+\begin{align*}
+ H_1&=\frac{k^2 U^2+(n^2-z^2)A^2}{n}
+         =n B^2-2zAB+n A^2,\\
+ H_2&=\frac{p^2H_1}{H}
+     +\frac{n^2-z^2}{DH}\big(q^2B^2+(D^2-z^2)Y^2\big).
+\end{align*}
+To see this, use $m\sum b_i^2=(\sum b_i)^2+\sum_{i<j}(b_i-b_j)^2$. For $H_1$ let $b_i$ sum the sign products of $k$-sets containing $i$. For a mixed pair the difference is $(\sigma_i-\sigma_j)A$. For $H_2$ fix one required position, use the same calculation on the other $H$ positions, and sum over the fixed position. For each mixed pair removed, the remaining sum is the sum of squares of elementary sums of degree $k-2$ omitting one of the $D$ remaining positions. Their sum is $qB$, and each further mixed pair contributes $4Y^2$ to the squared differences. This gives the second formula. Factors counting mixed pairs make the identities valid at the extreme layers as well.
+
+Here are explicit algebraic details for \eqref{eq:reduce}. Use
+\[
+ kU=zA-nB,\qquad (D^2-z^2)Y=zqB-pD A,
+\]
+which follow from the generating functions and \eqref{eq:mixed}. In the ordered list $(B^2,zAB,A^2,zBY,AY)$, the expression $H_2-p^2H_1/H$ has coefficient vector
+\[
+ J=\left(\frac{n^2q^2}{DH},-\frac{2pq}H,\frac{p^2D}H,\frac{4q}D,-4p\right).
+\]
+Put $c=2\theta b/k+2u/H$. The vector for $V-(n^2-z^2)V'/H$ is
+\begin{align*}
+ T_1&=a^2-2\theta an/k,& T_2&=2\theta a/k-cq,&T_3&=cpD,\\
+ T_4&=2ab-\frac{n^2q}{D^2H}-\frac{2\theta bn}k,&
+ T_5&=\frac{2\theta bD}k+\frac{n^2p}{DH}-8u .
+\end{align*}
+In particular the $Y^2$ terms cancel by $b^2D^2=(n^2-D^2)/H$. Take $\nu=DT_4/(4q)$ and $R=T-\nu J$. Substituting $2qu=2rH\theta/k+pn(r+1)/D$ from \eqref{eq:link} gives $R_5=R_4=0$, $R_1=R_3$ and $nR_2=-2R_1$. Hence $\mu=R_1/n-\nu p^2/H$ works. This derivation uses polynomial identities even if the five entries in the list are dependent.
+
+\paragraph{Passing to intersection differences.}
+Expand $V=\sum_{h=0}^p V_h\U{2h}N$. For $x=p-h$ define
+\[
+ D_x=\frac{h!^2\,x!\,(q-h)!}{(2h)!\,(n-2h)!} V_h.
+\]
+These numbers are a common positive multiple of the matrix entries at intersection size $x$ by \eqref{eq:kernel}. Define $D'_x$ in the same manner for $V'$ on $n-2$ signs with $p'=p-1$, $q'=q-1$. For each fixed symmetric difference of size $2h$ there are $\binom{2h}h\binom{n-2h}{k-h}$ ordered pairs of $k$-sets, each with intersection $x+1$. Thus $H_1,H_2$ give respectively $1,x$ in the rescaling. By \eqref{eq:mixed} and \eqref{eq:reduce},
+\begin{equation}\label{eq:entry}
+ H D_x=x(q-h)D'_{x-1}-h^2D'_x+H(\mu+\nu x),
+\end{equation}
+where terms with zero multiplier are omitted.
+
+Write $f_a=\Delta^a D_0$ for the forward differences, so $D_x=\sum_a\binom xa f_a$, and likewise for $D'$, taking $f'_p=0$. Using $x\binom{x-1}j=(j+1)\binom x{j+1}$ and $x\binom xj=j\binom xj+(j+1)\binom x{j+1}$, the coefficient at $a\ge2$ in \eqref{eq:entry} is
+\[
+ H f_a=a(n-a)f'_{a-1}-(p-a)^2 f'_a.
+\]
+For $1\le j\le p-1$ let $S'_j=-\binom{p-1}j f'_j$. By \cite[Lemma 4]{d79}, applied to $Y^2+2u A Y$ with the indicated smaller parameters, these equal
+\[
+ S'_j=\frac14\int_0^1 v^{j-1}(1-v)^{1/2}
+       \sum_{i=0}^r\frac{\binom ri\fall{r+1/2}i}{p^{\overline i}}v^i\,dv ,
+\]
+where $p^{\overline i}$ denotes a rising factorial. Use the same integral at $j=p$ with zero multiplier. These moments are positive and decreasing. Hence for every $2\le a\le p$,
+\begin{equation}\label{eq:negative}
+ -\binom pa f_a=\frac pH\big((n-a)S'_{a-1}-(p-a)S'_a\big)>0 .
+\end{equation}
+The matrix with entries $\binom{|S\cap T|}a$ is a Gram matrix of incidence vectors, and at $a=p$ it is the identity. Constants and the linear term vanish as quadratic forms on the specified complement. This proves strict negativity there. In particular the weakened conjecture left open in the \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R095}{R095} note holds for every stage.
+
+\section{Why the linear space must be treated separately}\label{sec:reversal}
+For completeness we give the terminal sign calculation of the \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R095}{R095} note. At $k=N$ the top mass and the value at one negative sign, obtained from the leading coefficient and the root product, are
+\[
+ \rho=\frac{2N-1}{N^2},\qquad
+ R_N=g(N-1)=\frac{(N-1)^2\,2^{N-2}(N-2)!}{N^2(2N-3)!!}.
+\]
+By Lemma~\ref{lem:theta} we may draw a random subset of mean size $\xi=N(1-R_N)$ from this mixture. Two independent copies have expected intersection size $\xi^2/(2N)$. Removing the event of two top sizes leaves
+\[
+ \sum_h\omega_h=1-\rho^2,\qquad
+ \sum_h h\omega_h=\frac N2(1-R_N^2-\rho^2).
+\]
+On the difference of two inclusion indicators $A_h$ has eigenvalue $1-h/p-h/q$, by the respective probabilities of removal and addition. Hence
+\[
+ \lambda_1=\frac{(2N-1)R_N^2-1+\rho^2}{2(N-1)} .
+\]
+At $N=3,4,5,6,7$ the values are
+\[
+ -\frac{46}{729},\quad -\frac{381}{12800},\quad
+ -\frac{9572}{765625},\quad -\frac{31595}{10287648},\quad \frac{99490}{42706587}.
+\]
+Put $b_N=(2N-1)R_N^2$. Then $b_8=15(112/429)^2>1$, and
+\[
+ \frac{b_{N+1}}{b_N}
+ =\left(1+\frac1{N^2-1}\right)^4
+   \frac{(2N+1)(2N-2)^2}{(2N-1)^3}>1.
+\]
+Indeed $(1+x)^4\ge1+4x$ reduces sufficiency to
+$16(2N+1)(N-1)>(6N-5)(N+1)$ for $N\ge2$. This completes Theorem~\ref{th:sign}. It explains why the linear-space contribution in \eqref{eq:update} needs a separate bound.
+
+\section{Ordering the three Fourier mixtures}\label{sec:order}
+At a fixed global $N,k$ write $\rho_l$ for the top mass of the normalized $P_l^*$, $0\le l\le\min(2,k)$. For constant or linear monic directions the mass is one.
+
+\begin{lemma}\label{lem:mx}
+The three normalized directions are mixtures with nonnegative weights. Their top masses satisfy $0<\rho_0\le\rho_1\le\rho_2$ whenever the indicated indices exist.
+\end{lemma}
+\begin{proof}
+We first establish a monotonicity property needed to compare the coefficients. In the $d=3$ problem with fixed local $N\ge4$, the first lower coefficient $(r+2)/\theta$ decreases weakly as $k$ decreases to two. At $r=0$ it is $4(N-1)/N\ge3$, and at $r=1,2$ it is respectively $3,2$ when defined.
+
+For a step with $r\ge1$ and $k\ge3$, the binomial identity in \cite[Section 5, initial moment]{d79} applied to $u$ gives
+\[
+ u=\frac{p(r+1)}{D}\sum_{i=0}^r T_i,\qquad
+ T_i=\frac{\fall{2r+1}{2i}\,i!}{(2i+1)!\,p^{\overline i}} .
+\]
+By \eqref{eq:link},
+\[
+ \frac{DH\theta}{r+2}=\frac{(r+1)kp}{r+2}
+       \left(1+\frac qr\sum_{i=1}^r T_i\right).
+\]
+We show that the right side increases when $(k,r)$ goes to $(k-1,r+1)$. The contribution up to $i=2$, with absent terms zero, equals $(r+1)G(k,r)/(15(r+2))$, where
+\[
+ G(k,r)=15k(k-1)+q(2r+1)\big(5k+(r-1)(2r-1)\big).
+\]
+The polynomial $(r+2)^2 G(k-1,r+1)-(r+1)(r+3)G(k,r)$ has the following coefficients at $\binom{k-3}i\binom{r-1}j$, with rows indexed by $j$ and columns by $i$ from zero. Unlisted coefficients are zero.
+\[
+ \begin{pmatrix}
+ 1260&900&240\\6340&1640&160\\16600&1910&40\\
+ 21702&1176&0\\13728&288&0\\3360&0&0
+ \end{pmatrix}
+\]
+The table follows by forward differences in both variables. For each $3\le i\le r$ the ratio of the new to old contribution is
+\[
+ \frac{k+i-2}{k}\frac{(r+2)^2}{(r+1)(r+3)}
+ \frac{q+1}{q}\frac r{r+1}
+ \frac{(2r+3)(2r+2)}{(2r+3-2i)(2r+2-2i)}\ \ge\ 1 .
+\]
+The last fraction absorbs the factor $r/(r+1)$. Any new term is positive. This proves the monotonicity.
+
+\paragraph{A comparison step.}
+For either $d=3$ or $d=4$ take $k\ge3$. Write $w_i=w_i^{(d)}(N,k)$, $y_i=w_i^{(d-1)}(N-1,k-1)$, $w=w_1$, $y=y_1$, and use a prime for the next stage. Equations \eqref{eq:z}--\eqref{eq:F} give
+\begin{align*}
+ D_0&=n(q+1)+k(k-1)w-(k-1)(k-2)y>0,\\
+ D_0 w'_1&=knw+k(k-3)(w_2-w)+(q+3)(q+2)y-(k-3)(k-4)y_2.
+\end{align*}
+A missing second coefficient always has zero multiplier. In that case we may use the extension of the same profile. If $w\ge y$, $0\le y\le2$, $y_2-y\ge0$ and $w_2-w\ge y_2-y$ for $k\ge4$, then $w'_1\ge y$. Indeed the difference $D_0(w'_1-y)$ is at least
+\[
+ k(n-(k-1)y)(w-y)+(4q+6k-6-2(k-1)y)y+4(k-3)(y_2-y)\ge0.
+\]
+For $k=3$ neither second coefficient is needed. In the case $d=3$, $y\le2$ decreases by the Pascal recurrence and $y_2=y$. Initially $w=4(N-1)/N\ge2$. Thus $w_i^{(3)}(N,k)\ge w_i^{(2)}(N-1,k-1)$ for all common indices by induction and the linear shape.
+
+\paragraph{The quadratic profile.}
+For $d=4$ the coefficients for $i\ge1$ have the form
+\[
+ w_i=A_0\big((r+2i)^2+B_0\big),\qquad A_0>0.
+\]
+At $r=0$ use $F_4=zF_3(N-1,N-1)/N$. Before multiplication by $z/N$, the coefficient at $N-1-2i$ after changing to the larger basis is $1+2(N-2)i(i+1)/(N-1)$. Thus \eqref{eq:z} gives the first row of the table below. For the step to $k-1\ge2$ let $v=\theta(N-1,k-1)$. At a lower degree $j<k-1$ of the appropriate parity put $x=N-j$. The two summands of \eqref{eq:F} contribute
+\[
+ A_0\big((n-4)x^2+n(B_0+1)\big),\qquad
+ \frac{2D}{kv}(x^2-N/2),
+\]
+respectively. The top coefficient is $D_0/k$. Hence $A'_0>0$ and $B'_0$ is the weighted average of $N(B_0+1)/(N-2)$ and $-N/2$ with weights $(n-4)A_0,2D/(kv)$. The first three rows, obtained by substitution, are
+\[
+\begin{array}{c|ccc}
+ r&A_0&B_0&w_1\\\hline
+ 0&(N-2)^2/(N(N-1))&2N(N-1)/(N-2)^2&2+4(N-2)^2/(N(N-1))\\
+ 1&(N-2)/(2(N-1))&N/(N-2)&5-4/(N-1)\\
+ 2&1/4&0&4
+\end{array}
+\]
+Each row has $w_1\ge y$ if $y$ exists. For stages with $k\ge4$ one has $B_0\le(r+2)(r+4)$. This starts at $r=0$, and for a step with $k\ge5$ it propagates since $N\ge r+5$ implies $N(r+3)^2/(N-2)\le(r+3)(r+5)$. In particular
+\[
+ w_2-w=4A_0(r+3)\ge 2w/(r+2).
+\]
+When $w\ge y$ the latter is at least $y_2-y$ by the linear profile. For $r\ge2$ we have $y\le2$ and $y$ decreases when the local stage is lowered, by the first part of this proof. The local half-length $N-1$ is then at least four whenever a step with $k\ge3$ is needed. The comparison step now proves $w\ge y$ throughout, with $w'_1>0$ also at the last stage having a lower coefficient. The other coefficients are positive by their increasing quadratic profile. The successive gaps increase, so $w_i\ge y_i$ for all common indices.
+
+Finally the reciprocal of the top mass is
+\[
+ 1+\sum_{i\ge1} w_i\,\frac{\binom n{k-2i}}{\binom nk}
+ =1+\sum_{i\ge1}w_i\,\frac{\fall{k}{2i}}{(k+2r+1)^{\overline{2i}}}.
+\]
+At fixed $r$ each factor in the factorial ratio increases with $k$. The termwise inequalities for $d=4,3$ and $d=3,2$ therefore order the masses as claimed. Nonnegative coefficients become probability weights on normalizing by evaluation at the positive endpoint.
+\end{proof}
+
+\section{Controlling the two exceptional edges}\label{sec:bound}
+Return to global parameters $N\ge4$, $1\le k\le N$. Put $g_l=P_l^*/P_l^*(N-l)$ and $y_l=1/P_l^*(N-l)=\rho_l\gam{k-l}{N-l}$ for the first three levels when present. Stages $k\le2$ are covered directly by the initial mixture step of Section~\ref{sec:switch}. Take $k\ge3$. Define
+\[
+ a=g_0(N-1),\qquad b=g_0(N-2),\qquad c=g_1(N-2).
+\]
+All roots are at most $N-4$ in modulus. Pairing opposite roots gives
+\[
+ 0\le a\le(1-1/N)^k,\qquad 0\le c\le(1-1/(N-1))^{k-1}.
+\]
+Indeed each paired factor $(t^2-u^2)/(R^2-u^2)$ is at most $t^2/R^2$ above the roots. Log concavity of the product of the positive linear factors on $[N-2,N]$ gives $b\le a^2$. Also $a\ge 1-k/N$ by the mean subset size in the mixture.
+
+Evaluation of \eqref{eq:norm} at $N,N-1,N-2$ gives
+\begin{align*}
+ e_0&=y_0^2,\qquad \alpha_1=e_0+e_1=(1-a^2)y_1^2/(n-1),\\
+ \alpha_2&=\frac{y_2^2}{2(n-2)(n-3)}
+ \left(1-b^2-\frac{2(n-2)}{n-1}(1-a^2)c^2\right).
+\end{align*}
+By Lemma~\ref{lem:mx},
+\[
+ \frac{y_0}{y_1}\le\frac{n-k}{N(n-1)}<\frac1N,\qquad
+ \frac{y_1}{y_2}\le\frac{2(n-k-1)}{(n-2)(n-3)}.
+\]
+Since $1-a^2\ge(n-1)/N^2$, we have $e_1>0$.
+
+For $k\ge4$ we show $\alpha_2\ge\alpha_1$, which implies $e_2=\alpha_2-\alpha_1+e_0>0$. Use $(1-b^2)/(1-a^2)\ge 1+a^2$ and the first three binomial terms for $(1+1/(N-2))^{2(k-1)}$. With
+\[
+ B_*=(N-2)^2+2(k-1)(N-2)+(k-1)(2k-3)
+\]
+we have $c^2\le (N-2)^2/B_*$. It therefore suffices to prove
+\begin{equation}\label{eq:end}
+ 1+\frac{(N-k)^2}{N^2}-
+ \frac{2(n-2)(N-2)^2}{(n-1)B_*}
+ -\frac{8(n-k-1)^2}{(n-3)(n-2)(n-1)}\ge0 .
+\end{equation}
+Multiply by $N^2(n-3)(n-2)(n-1)B_*$. The resulting polynomial of total degree at most seven has the following coefficients at $\binom{k-4}i\binom{N-k}j$, indexed as before. The last row is zero and is omitted.
+{\small
+\[
+\begin{pmatrix}
+45408&326392&1137448&2248044&2663328&1880400&731520&120960\\
+93360&493952&1193336&1593288&1217712&501120&86400&0\\
+132912&564844&939064&809448&359424&65280&0&0\\
+139296&478596&519048&259488&50688&0&0&0\\
+96288&268224&172032&38016&0&0&0&0\\
+36960&85440&24960&0&0&0&0&0\\
+5760&11520&0&0&0&0&0&0
+\end{pmatrix}
+\]
+}
+Every entry is nonnegative. For either table in this paper, the coefficient at $(i,j)$ of the shifted polynomial $P(X,Y)$ can be reproduced by
+$\sum_{u=0}^i\sum_{v=0}^j(-1)^{i+j-u-v}\binom iu\binom jv P(u,v)$.
+
+For $k=3$, write $P_1^*=t^2-h$. Its real roots and nonnegative lower Fourier coefficient give $0\le h\le (N-1)/2$, since $\Q 2{N-1}=t^2-(N-1)/2$. At $t=0$ the odd directions vanish and $P_3^*=1$. Thus
+\[
+ 1=\alpha_1 N^2 h^2+e_2 N^2(N-1)^2(N-2)^2,\qquad
+ \alpha_1 N^2 h^2\le \frac{N^2}{(n-1)(2N-3)^2}<1.
+\]
+This proves $e_2>0$ also in this case. In particular $\alpha_2>0$, so whenever the second change in \eqref{eq:update} is required its incoming coefficient is positive. All later edges are nonnegative by Theorem~\ref{th:sign} and the $d=2$ sign lemma. This proves \eqref{eq:norm} at every stage and completes Theorem~\ref{th:main}. \hfill$\square$
+
+\section{Complete classification through 34 bits}\label{sec:finite}
+\begin{corollary}\label{cor:34}
+For each $1\le N\le17$, exactly $2N$ nonconstant symmetric total Boolean functions on $2N$ bits have exact quantum query complexity $N$. They and only they have the following minority weights, counted by distinct weights and allowing either output as the minority,
+\[
+              N-m,\ N-m+2,\ldots,N+m,\qquad 0\le m<N.
+\]
+\end{corollary}
+\begin{proof}
+By \cite[Corollary 5]{d79} it remains to consider $N=17$. For $m\le12$ use \cite[Theorem 1]{d77}. For $m=13,14,15,16$ sufficiency follows from Theorem~\ref{th:main}, \cite[Theorem 1]{d79}, \cite[Theorem 1]{d78} and the ordinary parity algorithm, respectively.
+
+For necessity we apply the obstruction of \cite[Sections 2--4]{d77} at $N=17$. In $t=N-|x|$ coordinates the minority set $A$ has $m+1$ points in $[-m,m]$, including both endpoints. The products of $m+a$ and of $m-a$ over the interior points must coincide. The product column counts the matching sets after removing the target progression. Discard sets containing the first three points from both ends by strict log concavity. For each remaining asymmetric set the leading Hermite coefficient must vanish. For each remaining symmetric set apply the triangular equation at the first deviation from alternating labels.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & Product & Concavity & Asymmetric & Symmetric & Survive\\
+\midrule
+13&2127&278&1136&713&0\\
+14&3507&414&1708&1385&0\\
+15&4943&904&1400&2639&0\\
+16&13616&1833&6636&5147&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 20,764 required zero tests fail. The first implementation, \texttt{moment\_small.py} and \texttt{symmetric\_exclude.py}, uses transposed equations and clears denominators in the rational data. The independent \texttt{moment\_mod.py} matches reduced ratios of products, forms the Hermite interpolant by confluent Newton differences and uses forward substitution modulo $1000000007$. Every inverse is checked. A nonzero residue certifies a nonzero rational. Both reports agree exactly. The finite computation is part of this corollary. Each of the $N$ possible progressions gives two output orientations.
+\end{proof}
+
+\newpage
+\section{Reproducibility and limits}
+The main theorem and the two kernel statements are analytic. The finite checks below serve to detect errors.
+\begin{itemize}
+\item \texttt{moment\_kernel.py 32} counts products of subsets and directly diagonalizes the distance combinations by the inclusion-space eigenvalue formula. It tests 495 local stages, 4,960 higher modes, the recurrence against the beta integrals, the terminal linear sign and both finite coefficient tables.
+\item \texttt{moment\_build.py} starts independently from the root products, recovers the weights by triangular evaluation and the directions by finite differences, and verifies the terminal measurement and the constant initial state. For $4\le N\le32$ it verifies 5,974 strictly positive edges.
+\end{itemize}
+Both programs use only the Python standard library. Run them with assertions enabled. The argument makes no claim about weights $5,7,\ldots,2N-5$ beyond the ranges proved separately. The unrestricted symmetric equality problem remains open.
+
+\begin{thebibliography}{9}
+\bibitem{mjm} A. Montanaro, R. Jozsa and G. Mitchison. \href{https://arxiv.org/pdf/1111.0475\#page=18}{On exact quantum query complexity}. Algorithmica 71 (2015), Theorem 12.
+\bibitem{ye} Z. Ye, Y. Huang, L. Li and S. Zheng. \href{https://arxiv.org/pdf/2612.12924\#page=7}{A tight lower bound on exact quantum query complexity for symmetric Boolean functions}. arXiv:2612.12924 (2026).
+\bibitem{xu} G. Xu, S. Xue, H. Zhang and M. Wu. \href{https://arxiv.org/pdf/2612.09507\#page=23}{Estimating exact quantum query complexity, bounds and NP-hardness}. arXiv:2612.09507 (2026).
+\bibitem{d77} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R094}{R094}. \emph{Which symmetric total functions attain the exact quantum query bound?} Lemma 5.
+\bibitem{d78} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R095}{R095}. \emph{Exact quantum queries for even parity with both endpoints removed}. Sections 2--5 and 7.
+\bibitem{d79} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R095}{R095}. \emph{Exact quantum queries for odd parity without the outer two odd layers}. Sections 2--6.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,163 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={A universal estimate for the five-column pair sum}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Five-column pair sum}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\alt}{\operatorname{Alt}}
+\newcommand{\CB}{\mathrm{CB}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\av}[1]{\left\langle #1\right\rangle_{\!R}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\newcommand{\dd}{\,d\mu}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\w}{\omega}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}A universal estimate for the\\[.25em]five-column pair sum}\\[.85em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+
+\begin{abstract}
+We derive a strict upper bound $20/9$ for the five-column pair sum in the skew-unitary moment model, including genuine Pauli measures. The new ingredient is a residual inequality using the rank restriction on a three-dimensional skew compression. The desired Pauli bound of two remains open.
+\end{abstract}
+
+\section{A pointwise inequality}
+Let $r$ be a complex skew unitary on $\C^d$, and let $E,S$ be orthogonal spaces of dimensions two and five in an adapted frame. Write $V=r_{S,S}$. For skew matrices $\|V\|^2$ denotes the sum of the squared absolute values of the strictly upper entries. At each $r$ use a unitary congruence within the two blocks to make
+\[
+ r_{12}=t\ge0,\qquad
+ r_{E,S}=[\operatorname{diag}(\sqrt p,\sqrt q)\ \ 0],\qquad 0\le p\le q\le 1-t^2.
+\]
+The phase on the first block can be adjusted by a compensating phase on a right singular direction. Write $v=V_{12}$ in the local coordinates on $S$. With $Z_{ij}=-r_{1i}r_{2j}+r_{1j}r_{2i}$ for $i,j$ in $S$, we have
+\[
+ \operatorname{Re}((r_{12}V)^\dagger Z)=-t\sqrt{pq}\operatorname{Re}v.
+\]
+Here the left side is the inner product of upper-entry arrays, invariant under the indicated congruences. Arbitrary phase choices when $pq=0$ will be immaterial.
+
+\begin{lemma}\label{lem:pt}
+Pointwise one has $\|V\|^2\le 2-p$ and
+\begin{equation}\label{eq:pt}
+        |\sqrt q\,v+t\sqrt p|^2
+             \le(1-t^2-q)(2-p-\|V\|^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $t=1$ then $p=q=0$ and the claims follow from the skew contraction bound $\|V\|^2\le2$. Otherwise put $R=1-t^2$, $h=1-p/R$, $k=1-q/R$, so $1\ge h\ge k\ge0$. We claim there is a skew contraction $U$ of size five with
+\begin{equation}\label{eq:con}
+ V=-t\sqrt{(1-h)(1-k)}(J\oplus0_3)+B U B,\qquad
+ B=\operatorname{diag}(\sqrt h,\sqrt k,1,1,1),\quad
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\end{equation}
+Indeed, use the congruence convention $r\mapsto W^T r W$. The two cross rows on the full orthogonal complement of $E$, divided by $\sqrt R$, form a matrix $C$ with $CC^\dagger=I_2$. Choose the first two basis vectors of that complement to be the columns of $C^\dagger$. In the resulting coordinates those two cross rows become $[I_2\ 0]$ after division by $\sqrt R$. Unitarity forces the corresponding plane to carry the skew block $-tJ$, with no further couplings. The remaining summand is skew unitary. The coordinates of the five original $S$ vectors on that plane are the columns of $[\operatorname{diag}(\sqrt{p/R},\sqrt{q/R})\ 0]$ by the cross block in the preceding frame. Thus their components orthogonal to it are mutually orthogonal with lengths $\sqrt h,\sqrt k,1,1,1$. Compress the remaining skew unitary to these normalized components, using zeros in any missing positions. This gives \eqref{eq:con} and also follows from the splitting of \cite[Section 3]{P}.
+
+Write $w=U_{12}$. In the sum defining $\|B U B\|^2$, the first pair has weight $hk$, the entries joining either of these coordinates to the last three have weights at most $h$, and the remaining entries have weight one. A three-dimensional skew contraction has squared upper-entry norm at most one, and a five-dimensional one at most two, by the paired singular values. Therefore
+\[
+     \|B U B\|^2\le h\|U\|^2+(1-h)-h(1-k)|w|^2
+         \le1+h-h(1-k)|w|^2 .
+\]
+Using \eqref{eq:con}, expanding the first entry and completing the square gives
+\[
+  2-p-\|V\|^2\ge
+    \left|\sqrt{h(1-k)}\,w+t\sqrt{k(1-h)}\right|^2 .
+\]
+Multiplying by $Rk=1-t^2-q$ gives \eqref{eq:pt}, since $v=-t\sqrt{(1-h)(1-k)}+\sqrt{hk}\,w$. No division by $h$ or $k$ is needed.
+\end{proof}
+
+\section{A consequence without an overlap cap}
+Write $\br{\cdot}$ for integration against a finite positive measure of skew unitaries. For the five-column pair sum put
+\[
+ P=r_{12}V+Z,\qquad M=\tfrac13\br{\|P\|^2},\qquad
+ x=\br{t^2\|V\|^2}.
+\]
+For clarity $r_{12}$ denotes the pair entry in any adapted frame, and $t=|r_{12}|$. We use just the following integrated relations:
+\begin{equation}\label{eq:rel}
+ \br{t^2}=1,\qquad \br{p+q}=10,\qquad
+ \br{pq}=M+x,\qquad M-x=\br{-t\sqrt{pq}\operatorname{Re}v}.
+\end{equation}
+Both the relaxed measures of \cite{O} and genuine skew Pauli measures of \cite{P} obey them. In the latter case $d=2^n\ge8$ and $r=U^\dagger R\overline U$ for any unitary frame $U$ and every real skew Pauli string $R\in\{I,X,Z,XZ\}^{\otimes n}$, each with mass $2/d$. In that case $M$ is exactly the sum of alternating Pauli occupations on four-sets containing the pair with their other two indices in $S$.
+
+Indeed Parseval gives the first two relations. The other two follow by expanding $\|Z\|^2=pq$ and using the mixed fourth moment $\br{(r_{12}V)^\dagger P}=M$, as in \cite[Section 2]{O}. All integrated quantities in \eqref{eq:rel} are well defined in the original frame. Even if congruence choices are nonunique, the following integral bounds can first be applied pointwise to eliminate $v$ in favor of its invariant mixed moment or its upper bound.
+
+\begin{theorem}
+Under \eqref{eq:rel}, one has $M<20/9$.
+\end{theorem}
+\begin{proof}
+Suppose $M\ge20/9$. Define
+\[
+ y=\br{t^2p},\quad z=x+y,\quad \ell=\br p\le5,\quad
+ c=M-2,\quad a=2-z,\quad \theta=M-z=a+c.
+\]
+Lemma~\ref{lem:pt} gives $a=\br{t^2(2-p-\|V\|^2)}\ge0$. The residual inequality and Cauchy--Schwarz give
+\begin{align}
+ \theta
+ &\le\br{t\sqrt p\sqrt{(1-t^2-q)(2-p-\|V\|^2)}}\notag\\
+ &\le\sqrt{\br{p(1-t^2-q)}\,\br{t^2(2-p-\|V\|^2)}}
+   =\sqrt{(\ell-M-z)a}.\label{eq:one}
+\end{align}
+Here the first step bounds $-t\sqrt p\operatorname{Re}(\sqrt q\,v+t\sqrt p)$ before integration. Because $\theta\ge c>0$, both $a$ and $y$ are positive. Since $|v|^2\le1-q$ by unitarity on the second row of $S$, we also have
+\[
+        \theta+y=M-x\le\br{t\sqrt{p q(1-q)}} .
+\]
+Applying Cauchy--Schwarz in two ways and using $q\ge p$ yields
+\begin{align}
+ (\theta+y)^2
+ &\le y\br{q(1-q)}\le y(10-\ell-M-x),\label{eq:two}\\
+ (\theta+y)^2
+ &\le\br{pq}\br{t^2(1-q)}\le(M+x)(1-y).\label{eq:three}
+\end{align}
+Rearrange \eqref{eq:two} using $x=z-y$ to obtain $\theta^2/y\le10-\ell-3M+z$. Adding \eqref{eq:one} after squaring and dividing by $a$ gives
+\begin{equation}\label{eq:sum}
+          \theta^2(1/a+1/y)\le10-4M=2-4c .
+\end{equation}
+But $\theta^2/a=(a+c)^2/a\ge4c$, so $c<1/4$ and $M<9/4$. Also \eqref{eq:one} and $\ell\le5$ imply $(a+c)^2\le(1-c+a)a$, that is
+\[
+             (1-3c)a\ge c^2 .
+\]
+Since $c\ge2/9$, this forces $a\ge4/27$ and $\theta\ge10/27>1/3$.
+
+Substituting $x=M-\theta-y$ in \eqref{eq:three} yields
+\[
+  y\le\frac{2M-\theta-\theta^2}{2M+\theta+1}
+       \le \frac{9/2-1/3-1/9}{9/2+1/3+1}
+       =\frac{73}{105}<\frac7{10}.
+\]
+The fraction increases in $M$ and decreases in positive $\theta$. Finally for $g=12/5$ and $h=12/25$ one has $2g+2h=g^2$. The elementary inequalities $\theta^2/a\ge2g\theta-g^2a$ and $\theta^2/y\ge2h\theta-h^2y$ therefore show
+\[
+ \theta^2(1/a+1/y)\ge g^2c-h^2 y
+    >\frac{144}{25}\frac29-\frac{144}{625}\frac7{10}
+    =\frac{3496}{3125}>\frac{10}{9}.
+\]
+This contradicts \eqref{eq:sum}, whose right side is at most $10/9$.
+\end{proof}
+
+\paragraph{Possible next step.}
+The estimates \eqref{eq:one}--\eqref{eq:three} discard part of the joint information on the two singular values and the phase of $w$. A possible next step is to optimize a linear combination of the pointwise inequalities on the compact parameter set of \eqref{eq:con}. This might narrow the interval for the relaxed optimum. A proof of $M\le2$ for genuine Pauli frames must use additional information, since \cite{O} constructs larger values within the relaxation.
+
+\begin{thebibliography}{9}
+\bibitem{O} Yang-Guang Yang. \emph{Endpoint of the relaxed five-column bound}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R073/papers/0004/main.pdf}{R073, paper~0004}. Sections~4--6.
+\bibitem{P} Yang-Guang Yang. \emph{An odd-set inequality for bipartite two-forms and Pauli-separated pairs}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R073/papers/0003/main.pdf}{R073, paper~0003}.
+\end{thebibliography}
+\end{document}

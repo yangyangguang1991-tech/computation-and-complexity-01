@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Exact exchange in coherent channel tests}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Exact exchange in coherent channel tests}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\newcommand{\He}{\operatorname{He}}
+\newcommand{\ind}{\mathbf{1}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Exact exchange in coherent channel tests}\\[.6em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\section{Uniform bounds for exact exchange}
+For a single mode let $C(z)$ project onto the coherent vector
+$e^{-|z|^2/2}\sum_{n\ge0}z^n|n\rangle/\sqrt{n!}$. We seek a Hermitian contraction $W$ that exchanges $|0\rangle$ and $|k\rangle$ exactly and has small response
+\[
+ \mathcal R_\lambda(W)=\sup_{z\in\mathbb C}
+              e^{-\lambda|z|^2}|\tr(C(z)W)|^2 .
+\]
+For integer $k\ge1$ and $\lambda\ge0$ define
+\[
+ \gamma=k+1,\qquad 2\cosh u=\lambda+2,\qquad
+ F=u\coth u,\qquad \Delta=\frac{2\sinh u}{\sqrt\gamma}.
+\]
+Here $u\ge0$. For real $r$ put
+\[
+ H_r=F\gamma-u+r\frac{u\sqrt\gamma}{\sinh u}.
+\]
+Use $F=1$ and $H_r=\gamma+r\sqrt\gamma$ at zero. All finite decimals below are exact.
+
+\begin{theorem}\label{th:swap}
+For every $k\ge1$ and $\lambda\ge0$ there exists an exact exchange with
+$\mathcal R_\lambda(W)\le 8e^{-H_{-\sqrt3}}$. There are absolute constants
+$k_0,\delta>0$ such that for $k\ge k_0$ and $\Delta\le\delta$ one can achieve
+$\mathcal R_\lambda(W)\le1024e^{-H_{1.06}}$.
+\end{theorem}
+
+We use the one-mode Gram lemma of \cite{Gram} and the idea of removing one edge from \cite{Second}. The second assertion extends to every sequence $\lambda=o(\sqrt k)$. Parseval's identity gives uniform control over the edge coefficients from fixed-degree convergence.
+
+\paragraph{Spectral coordinates.}
+Suppose $u>0$. In the Hilbert--Schmidt chain $E_n=|n\rangle\langle n+k|$ let $D E_n=(2n+k)E_n$. Put $a=\coth u$, $\sigma=1/\sinh u$ and $w=e^{-u}$. The unitary $S$ of \cite{Gram} preserves this chain and satisfies
+\[
+ SDS^*=aD+a-1-\sigma L,\qquad
+ L E_n=\sqrt{(n+1)(n+\gamma)}E_{n+1}
+          +\sqrt{n(n+\gamma-1)}E_{n-1},
+\]
+with the last term absent at zero. Also
+$e^{-\lambda |z|^2/2}|\tr(C(z)S E_j)|\le\sqrt{1-w^2}\,w^{j+k/2}$.
+Define $x_n=S^*E_n$ and the diagonal operator
+\[
+ X=\frac{D-a\gamma+1}{\sigma\sqrt\gamma}, \qquad P_r=\ind_{\{X\ge r\}} .
+\]
+For $y=P_r y$ and $V=Sy$, Cauchy--Schwarz gives
+\begin{equation}\label{eq:response}
+ \mathcal R_\lambda(V+V^\dagger)
+ \le4\|y\|^2(1-w^2)\sum_{2j+k\ge H_r/u,\ j\ge0}w^{2j+k}
+ \le4\|y\|^2e^{-H_r}.
+\end{equation}
+
+\newpage
+\section{Two spectral projections}
+With $\pi$ the law of $X$ in $x_0$, write $x_n=(-1)^n p_n(X)x_0$. Indeed the formula for $SDS^*$ gives $p_0=1$ and
+\[
+ Xp_n=b_n p_{n+1}+a_n p_n+b_{n-1}p_{n-1},\quad
+ a_n=\frac{2n\cosh u}{\sqrt\gamma},\quad
+ b_n=\sqrt{\frac{(n+1)(\gamma+n)}\gamma},\quad b_{-1}=0 .
+\]
+The $p_n$ form a complete orthonormal basis of $L^2(\pi)$ because the $x_n$ span the chain. In particular the law in $x_n$ has mean $a_n$ and variance $b_n^2+b_{n-1}^2$.
+
+\paragraph{A bound with explicit constants for every parameter.}
+Let $P=P_{-\sqrt3}$ and $q_n=\|(I-P)x_n\|$. The one-sided variance inequality gives
+\[
+ q_0^2\le\tfrac14,\qquad
+ q_k^2\le\frac{4k^2+3k+1}{4k^2+3k+1+(2k\cosh u+\sqrt{3\gamma})^2}<\tfrac12.
+\]
+In fact for mean $\mu>r$ and variance $v$, applying Markov's inequality to
+$(X-\mu-v/(\mu-r))^2$ bounds the lower tail by $v/(v+(\mu-r)^2)$.
+Let $R$ be the orthogonal projection onto $\operatorname{ran}P\cap x_k^\perp$. As $x_0\perp x_k$,
+\[
+ t=\|R x_0\|^2=1-q_0^2-\frac{|\langle Px_k,Px_0\rangle|^2}{1-q_k^2}
+             \ge 1-\frac{q_0^2}{1-q_k^2}>\tfrac12 .
+\]
+Take $y=R x_0/t$ and $V=Sy=\sum c_n E_n$. Then $c_0=1$, $c_k=0$, and
+$\sum_{n\ge1}|c_n|^2=1/t-1<1$.
+Consequently $W=V+V^\dagger$ exchanges the desired vectors and leaves their orthogonal complement invariant. On that complement, split the basis by the parity of $\lfloor n/k\rfloor$. Each remaining edge joins opposite parts and occurs exactly once in the upper off-diagonal block $B$. There $W$ has norm $\|B\|_{\op}\le\|B\|_{\HS}<1$. Apply \eqref{eq:response} with $\|y\|^2=1/t<2$.
+
+\paragraph{A signed window for the positive correction.}
+Let $l=1.06$, $b=1.088$, $\eta=0.007$ and
+\[
+ f(x)=\ind_{[l,b)}(x)-\eta\ind_{[b,\infty)}(x),\quad
+ d_n=\langle p_n,f\rangle_{L^2(\pi)},\quad
+ h_n=\E[f(Z)\He_n(Z)]/\sqrt{n!},
+\]
+where $Z$ is standard Gaussian and $\He_n$ are the probabilists' Hermite polynomials. We shall show that as $k\to\infty$ and $\Delta\to0$ with $u>0$,
+\begin{equation}\label{eq:strong}
+ \|d-h\|_{\ell^2}\to0,\qquad
+ h_0>0.005306,\quad
+ \|h\|_{\ell^2}<15h_0,\quad
+ \sup_{n\ge1}|h_n|\le0.98h_0 .
+\end{equation}
+The sign change controls the first few Hermite coefficients while preserving a strictly positive constant term.
+
+\newpage
+\section{The Gaussian window and Parseval's identity}
+
+\paragraph{Convergence of all coefficients in norm.}
+For fixed $n$, the recurrence coefficients satisfy $a_n=n\sqrt{\Delta^2+4/\gamma}\to0$ and $b_n\to\sqrt{n+1}$. Hence $p_n$ tends coefficientwise to $\He_n/\sqrt{n!}$. For each $m$ the moment $\int x^m\,d\pi$ is the coefficient of $p_0$ after $m$ applications of the recurrence to $p_0$. It converges to the corresponding Gaussian moment by the Hermite recurrence. This gives convergence in distribution. Indeed, the Taylor remainder for the characteristic function through degree $2j-1$ has limiting upper bound $|t|^{2j}/(2^j j!)$, which tends to zero at each fixed $t$.
+
+The limiting law has no atom at either endpoint of the window. Bounded higher moments give uniform integrability of each fixed power, so $d_n\to h_n$ for fixed $n$, and $\int f^2\,d\pi\to\E f(Z)^2$. The normalized Hermite polynomials are complete in Gaussian $L^2$. For example, a function orthogonal to all polynomials gives a finite measure with an entire Laplace transform vanishing to every order at zero, hence the zero measure by Fourier uniqueness. Parseval now gives $\|d\|_2\to\|h\|_2$. Bounded norms and convergence of every coordinate imply weak convergence in $\ell^2$, hence strong convergence by convergence of the norms. In particular $d_k\to0$.
+
+\paragraph{Numerical inequalities with rational certificates.}
+Let $\varphi$ denote the standard Gaussian density and $Q$ its upper tail. Integration by parts gives
+\[
+ h_0=Q(l)-(1+\eta)Q(b),\quad
+ \|h\|_2^2=Q(l)-(1-\eta^2)Q(b),
+\]\[
+ h_n=\frac{\varphi(l)\He_{n-1}(l)-(1+\eta)\varphi(b)\He_{n-1}(b)}
+            {\sqrt{n!}}\quad(n\ge1).
+\]
+The following enclosures follow by bounding $(2\pi)^{-1/2}$ between $0.39894227$ and $0.39894229$ and using the alternating series for $e^{-x^2/2}$ through terms $14$ and $15$, both directly and after integration from zero.
+\[
+\begin{array}{c|cc}
+ x&\varphi(x)&Q(x)\\\hline
+ l&(0.2274696,0.2274697)&(0.1445722,0.1445724)\\
+ b&(0.2207309,0.2207311)&(0.1382975,0.1382976)
+\end{array}
+\]
+Thus $h_0>0.005306$ and $\|h\|_2^2<0.006282<(15\cdot0.005306)^2$. Use $\He_0=1,\ \He_1=x,\ \He_{n+1}=x\He_n-n\He_{n-1}$. Squaring the numerator of $h_n$ at the four density interval corners and comparing with $n!(0.005306\,c)^2$ gives the strict bounds $|h_n|/h_0<c$ below. The script \texttt{optics\_pair\_windows\_check.py} reproduces the rational comparisons.
+\[
+\begin{array}{c|cccccc}
+ n&1&2&3&4\text{--}12&13\text{--}24&25\text{--}32\\\hline
+ c&0.980&0.096&0.980&0.820&0.680&0.590
+\end{array}
+\]
+For $j\ge32$, Fourier inversion gives
+$\|\varphi\He_j\|_\infty/\sqrt{j!}\le(2\pi)^{-1/2}r_j$
+with $r_j=\E|Z|^j/\sqrt{j!}$. Since $r_{j+2}=r_j\sqrt{(j+1)/(j+2)}$ and
+$\max(r_{32},r_{33})<0.38$, we have $r_j<0.38$ throughout. For $n\ge33$ integrate $\varphi\He_n$ over $[l,b]$ and use the boundary term $\varphi(b)\He_{n-1}(b)$ for the signed tail. Thus $|h_n|\le 0.4\cdot0.38(b-l+\eta/\sqrt{33})<0.84h_0$. This proves \eqref{eq:strong}.
+
+\newpage
+\section{Exact exchange and the call lower bound}
+To remove the edge at $k$, let $P=P_l$ and identify it with multiplication by $\ind_{[l,\infty)}$ in $L^2(\pi)$. The same one-sided variance bound gives
+\[
+ \|Pp_k\|^2\ge
+ \frac{(2k-l\sqrt\gamma)^2}{4k^2+3k+1+(2k-l\sqrt\gamma)^2}
+ \ge \tfrac14
+\]
+for large $k$ since $a_k\ge 2k/\sqrt\gamma$. Set
+\[
+ g=f-\frac{d_k}{\|Pp_k\|^2}Pp_k,\qquad
+ g_n=\langle p_n,g\rangle,\qquad y=g(X)x_0/g_0.
+\]
+Then $Pg=g$, $g_k=0$, and $\|g-f\|_2\le2|d_k|\to0$. By \eqref{eq:strong}, eventually $g_0>0$, $\|y\|<16$ and
+\[
+ \max_{1\le n<k}|g_n|/g_0<0.99,\qquad
+ \left(\sum_{n\ge k}|g_n|^2\right)^{1/2}/g_0<0.004 .
+\]
+The edges of $Sy$ have weights $(-1)^n g_n/g_0$. The vacuum edge has weight one and the $k$th edge vanishes. The edges $1\le n<k$ have disjoint endpoints. On the complement of the exchanged plane the Hermitian sum has norm at most $0.99+2(0.004)<1$. Equation~\eqref{eq:response} proves the second estimate of Theorem~\ref{th:swap}. The inequalities hold for all $k\ge k_0$, $0<\Delta\le\delta$ for some absolute $k_0,\delta$, since failure would give a sequence $k\to\infty$, $\Delta\to0$ violating them.
+
+For either assertion take $u\downarrow0$ at fixed admissible $k$ and extract a diagonal subsequence of contractions converging in every matrix entry. Approximation by finite vectors gives weak operator convergence for every pair of vectors. The limit preserves both the exchange and the estimate simultaneously for all $z$.
+
+\paragraph{Consequences for the experiment in \cite{Gram}.}
+Let $K=(16E_s/\eps^2)^{1/s}\to\infty$, $\eps\to0$ and
+\[
+ p_*=(1-\sqrt{1-\eps^2/4})/2,\quad
+ k=\lfloor K(1-p_*)^{1/s}\rfloor,\quad A=\log(1/\alpha).
+\]
+The superposition with $k$-photon mass $p_*$ and vacuum mass $1-p_*$ has moment at most $E_s$. For the two binary devices with effects $(I\pm W)/2$, it gives unhalved separation $4\sqrt{p_*(1-p_*)}=\eps$. Tensor $W$ with identity on other modes. The alternative-to-null divergence bound in \cite{Gram} gives $A/4\le MT_\lambda\mathcal R_\lambda(W)$, whence
+\[
+ \log(T_\lambda/A)\ge H_{1.06}-\log(4096M)\qquad(\Delta\le\delta).
+\]
+For $\Delta>\delta$, the bare exchange $E_0+E_0^\dagger$ gives
+$\mathcal R_\lambda\le4(\lambda+2)^{-k}$ by $e^{-x}x^k/k!\le1$. As $\log(\lambda+2)\ge u$ and $1-\tanh u\le1/(2\sinh^2u)=2/(\gamma\Delta^2)$, uniformly for all $\lambda\ge0$,
+\[
+ \log(T_\lambda/A)\ge\max\{2\log(1/\eps),\,Fk-2F/\delta^2-\log(4096M)\}.
+\]
+The first term uses the constant binary alternative of \cite{Gram}. The correction is relative to $k$. Replacing it by $K$ costs $O_s(F(1+\eps^2 K))$. Neither optimality of $1.06$ nor an explicit $\delta$ is asserted.
+
+\begin{thebibliography}{9}\small
+\bibitem{Gram} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R082}{R082}. \emph{Sharp exponents for coherent channel tests}.
+\bibitem{Second} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R082}{R082}. \emph{A positive square-root correction for coherent equality tests}.
+\end{thebibliography}
+\end{document}

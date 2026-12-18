@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\ifdefined\pdfoutput
+  \ifnum\pdfoutput=0 \PassOptionsToPackage{dvipdfmx}{hyperref}\fi
+\fi
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Two pairs of maximally entangled qubits with unequal priors}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Local discrimination with unequal priors}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\LOCC}{\mathrm{LOCC}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Two pairs of maximally entangled qubits\\[.18em] with unequal priors}\\[.8em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+We give four maximally entangled two-qubit states with priors equal in pairs for which the optimal separable success probability exceeds the one-way optimum by more than $0.00885982$. This surpasses the sharp uniform-prior bound from the companion paper \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R084}{R084}. We construct an optimal separable measurement by exchanging the two local directions and reflecting the axes. Disjointness of twelve segments for each speaker rules out attaining the separable value even as a supremum at any fixed bound on the number of rounds. The companion manuscripts \emph{prune} and \emph{quantitative} establish a gap uniform in the depth for this rational height.
+\end{abstract}
+
+\section{The ensemble and its performance}
+Let $|\Psi^-\rangle=(|01\rangle-|10\rangle)/\sqrt2$ and $\sigma=(\sigma_x,\sigma_y,\sigma_z)$ denote the Pauli triple. The source sends $(I\otimes U_i)|\Psi^-\rangle$ with probability $p_i$. Labels $1,2$ form group $A$ and $3,4$ form group $B$. We use either a group subscript or a label subscript for quantities constant within a group. All finite decimals specifying the example are exact. Put
+\[
+  x_A=.8477,\quad x_B=.7477,\quad h_A=.575,\quad h_B=.5797,
+  \qquad b_G=\sqrt{1-h_G^2}\quad(G=A,B).
+\]
+With the upper sign for the first label of each group, take
+\[
+ n_{1,2}=(\pm b_A,0,h_A),\qquad
+ n_{3,4}=(0,\pm b_B,-h_B),\qquad
+ U_i=\sqrt{x_i}\,I-\mathrm i\sqrt{1-x_i}\, n_i\cdot\sigma .
+\]
+Write $c_i=2x_i-1$ and $s_i=\sqrt{1-c_i^2}$. The resulting rotation is
+\[
+ R_i u=c_i u+(1-c_i)(u\cdot n_i)n_i+s_i n_i\times u .
+\]
+Choose $0<W<1$ by $W s_A h_A=(1-W)s_B h_B$, and set
+\[
+ a=W x_A+(1-W)x_B,\quad c=2a-1,\quad s=\sqrt{1-c^2},
+ \quad L(x)=1+\frac{1-c(2x-1)}s .
+\]
+The priors and the target separable value are
+\begin{equation}\label{eq:target}
+ S=\left(\frac2{L(x_A)}+\frac2{L(x_B)}\right)^{-1},
+ \qquad p_i=\frac{S}{L(x_i)}.
+\end{equation}
+Thus $W$ is an auxiliary weight, distinct from the prior mass of group $A$. For orientation,
+\[
+\begin{aligned}
+ .54927986&< W <.54927988, & .45007982&<S<.45007984,\\
+ .26053966&<p_1=p_2<.26053968, & .23946032&<p_3=p_4<.23946034 .
+\end{aligned}
+\]
+
+We consider minimum-error discrimination. Let $P_\to$ be the best success probability with one classical message in either direction and $P_{\SEP}$ the best with separable POVMs. Write $P_{\LOCC(m)}$ for the supremum with at most $m$ rounds of local operations and classical communication, counting a round as the turn of one party. Local ancillas and shared randomness are allowed, with no additional shared entanglement.
+
+\begin{theorem}\label{th:main}
+For the ensemble above,
+\[
+ P_{\SEP}=S,\qquad P_\to<.44122,\qquad P_{\SEP}-P_\to>.00885982 .
+\]
+For every finite $m$, $P_{\LOCC(m)}<S$.
+\end{theorem}
+
+For comparison, the maximum of $P_{\SEP}-P_\to$ over all finite uniform ensembles is below $.008838$ by \cite[Section 6]{uniform}. There the maximum equals the sharp gain from feedback, as Han's protocol reaches the separable value for the regular tetrahedron \cite{Han}. Our example distinguishes the two questions. Its separable advantage alone gives no corresponding lower bound on the gain from feedback. Han also established a separation from the closure of finite-round protocols for a different, irregular, uniform ensemble. We use the geometry of equality at product effects, with the directions adjusted for two distinct priors.
+
+\section{An optimal separable measurement}
+For $|u|\le1$ write $\Pi(u)=(I+u\cdot\sigma)/2$. Refine a separable POVM into rank-one products, keeping its guesses. Write an effect of the refinement as $4r\Pi(u)\otimes\Pi(v)$ for unit $u,v$ with label $i$. Then $r$ is the probability of this effect on the maximally mixed input. The full collection is a POVM precisely when the weights form a probability law satisfying
+\begin{equation}\label{eq:mom}
+ \E u=\E v=0,\qquad M=\E uv^\top=0 .
+\end{equation}
+These conditions follow by expanding in the Pauli basis. By the singlet correlations the success probability is $\E[p_i(1-v\cdot R_i u)]$ under this law.
+
+Put $\rho=c/(1+s)$. By \eqref{eq:target},
+\[
+  2p_i(1-\rho c_i)=S(1-\rho^2),\qquad S>p_i,\qquad 0<\rho<1.
+\]
+Consequently
+\[
+ \begin{aligned}
+ |S\rho u-p_iR_i u|^2
+    &=(S-p_i)^2-2S\rho p_i(1-c_i)(u\cdot n_i)^2,\\
+ p_i(1-v\cdot R_i u)
+    &\le p_i+|S\rho u-p_iR_i u|-S\rho v\cdot u
+      \le S-S\rho v\cdot u .
+ \end{aligned}
+\]
+This gives the upper bound $S$ by \eqref{eq:mom}. Equality requires $u\perp n_i$ and $v=(S\rho u-p_iR_i u)/(S-p_i)$. Equivalently, defining
+\begin{equation}\label{eq:maps}
+ \ell_i=\frac{c-c_i}{1-cc_i},\qquad
+ m_i=\frac{s s_i}{1-cc_i},\qquad
+ T_i^\pm(z)=\ell_i z\pm m_i z\times n_i ,
+\end{equation}
+the equality conditions can be read in either direction,
+\begin{equation}\label{eq:equal}
+ (u\perp n_i,\ v=T_i^+(u))
+ \quad\Longleftrightarrow\quad
+ (v\perp n_i,\ u=T_i^-(v)).
+\end{equation}
+Indeed $\ell_i^2+m_i^2=1$, and $z\mapsto z\times n_i$ squares to $-I$ on the transverse plane. In particular the two signs must be reversed when the parties are exchanged.
+
+\paragraph{First distribution.}
+Put $W_A=W$, $W_B=1-W$, and $\beta_G=W_G(1-cc_G)/s^2$. Draw the group with probability $\beta_G$ and choose its two labels equally. Since $\sum_G W_G c_G=c$ and the two axial components balance by the definition of $W$,
+\begin{equation}\label{eq:balance}
+ \sum_G\beta_G=1,\qquad \sum_G\beta_G\ell_G=0,\qquad
+ \beta_A m_A h_A=\beta_B m_B h_B .
+\end{equation}
+Set
+\[
+ X=\frac{h_A^2(1-h_B^2)}{1-h_A^2h_B^2},\qquad
+ Y=\frac{h_B^2(1-h_A^2)}{1-h_A^2h_B^2}.
+\]
+They satisfy $X=h_A^2(1-Y)$ and $Y=h_B^2(1-X)$. For label sign $\delta=\pm1$, draw $u$ from the row below, giving the two overall signs of each selected vector equal probability. Then take $v=T_i^+(u)$.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Axis & First vector & Probability & Second vector & Probability\\
+\midrule
+$(\delta b_A,0,h_A)$ & $e_y$ & $Y$ & $(h_A,0,-\delta b_A)$ & $1-Y$\\
+$(0,\delta b_B,-h_B)$ & $e_x$ & $X$ & $(0,h_B,\delta b_B)$ & $1-X$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every chosen $u$ is transverse to its axis. Both means vanish by the sign choice. Averaging over the two labels in each group gives the same conditional matrix
+\[
+ \E[uu^\top\mid G]=\operatorname{diag}(X,Y,1-X-Y).
+\]
+For each individual choice, $u$ and $u\times n_i$ have disjoint coordinate supports. Thus the diagonal of $M$ vanishes by \eqref{eq:balance}. Also $v\times u=m_i n_i$ has zero mean by the same balance and the paired axes, so $M$ is symmetric. The proper rotation $\operatorname{diag}(-1,-1,1)$ interchanges the two labels within each group and preserves this law up to relabeling. Its invariance forces the $xz,zx,yz,zy$ entries of $M$ to vanish.
+
+\paragraph{Exchange and reflection.}
+Let $F=\operatorname{diag}(-1,1,1)$, and let $\pi$ interchange $1,2$ while fixing $3,4$. Thus $Fn_i=n_{\pi(i)}$. Take as a second distribution the image under
+\[
+ (i,u,v)\longmapsto(\pi(i),Fv,Fu).
+\]
+Indeed, $F(v\times n_i)=-Fv\times Fn_i$ gives $Fu=T_{\pi(i)}^+(Fv)$ from the inverse equation in \eqref{eq:equal}. This preserves equality. The second cross moment is $FM^\top F=-M$ since only the symmetric $xy,yx$ entries could remain. Mixing the two distributions equally now gives all of \eqref{eq:mom}. The resulting finite POVM attains $S$.
+
+\section{A bound covering all one-way strategies}
+We give the upper-bound part of the arbitrary-prior formula of \cite[Theorem 1]{four}, extending the uniform expression of \cite{FA}. For $w$ in the probability simplex $\Delta_4$ put
+\[
+ D(w)=\sum_i w_i/p_i,\qquad R(w)=\sum_i w_i R_i .
+\]
+Then
+\begin{equation}\label{eq:one}
+ P_\to\ \le\
+ \max_{w\in\Delta_4}\frac{1+\sqrt{1-\sigma_{\min}(R(w))^2}}{D(w)} .
+\end{equation}
+For completeness, a rank-one Alice effect proportional to $\Pi(-z)$ leaves Bob with states $\Pi(R_i z)$ and unchanged priors. It suffices for an upper bound to refine all such effects to rank one. Fix unit $z$, write $r_i=R_i z$, and, for $\alpha\in\Delta_4$, let $d=\sum\alpha_i p_i$, $b=\sum\alpha_i p_i r_i$. Define $K=\max_\alpha(d+\sqrt{d^2-|b|^2})$. Then $K\ge\max_i p_i$ and $2Kd-|b|^2\le K^2$ with equality at a maximizer. At that maximizer the directional derivative of $2Kd-|b|^2$ toward each vertex is nonpositive. This gives
+\[
+ 2p_i(K-b\cdot r_i)\le K^2-|b|^2,\qquad |b-p_i r_i|\le K-p_i .
+\]
+Consequently $(KI+b\cdot\sigma)/2$ dominates each $p_i\Pi(r_i)$, bounding Bob's success by its trace $K$. Substituting $w_i=\alpha_i p_i/d$ gives $d=1/D(w)$ and $b=dR(w)z$. Maximizing over $z$ yields \eqref{eq:one}. Exchanging the parties replaces $R(w)$ by its transpose and gives the same bound.
+
+\paragraph{Quaternion spectrum.}
+Define the unit quaternions and their real moment matrix by
+\[
+ q_i=(\sqrt{x_i},\sqrt{1-x_i}\,n_i),\qquad Q(w)=\sum_i w_i q_iq_i^\top .
+\]
+Write $\lambda_1\ge\lambda_2\ge\lambda_3\ge\lambda_4$ for its eigenvalues. Here $\lambda_1\ge Q_{00}\ge x_B>1/2$. We have
+\begin{equation}\label{eq:spec}
+ \sigma_{\min}(R(w))=2(\lambda_1+\lambda_4)-1.
+\end{equation}
+Indeed, every oriented orthogonal transformation of $\R^4$ acts on unit quaternions by fixed left and right multiplications. For such a transformation $O$, the map $q\mapsto O(1)^{-1}O(q)$ fixes $1$ and acts by a proper rotation on the imaginary subspace, hence by quaternion conjugation. Such left and right multiplications induce fixed left and right rotations on all $R_i$ and preserve the singular values of their mean. We may therefore diagonalize $Q$ in decreasing order with the first eigenvalue in the scalar coordinate. The rotation of a unit quaternion $(r,v)$ maps $z$ to
+\[
+ (2r^2-1)z+2(v\cdot z)v+2r\,v\times z .
+\]
+Averaging in these coordinates gives a diagonal matrix with entries $2(\lambda_1+\lambda_j)-1$, $j=2,3,4$. All are positive, proving \eqref{eq:spec}.
+
+\paragraph{A certificate over the entire simplex.}
+Take $T=.44122$, $t=w_1+w_2$, and write
+\[
+ D(t)=t/p_1+(1-t)/p_3,\qquad y(t)=T D(t)-1,\qquad
+ H(t)=\frac{1+\sqrt{1-y(t)^2}}2 .
+\]
+We have $0<y(t)<1$ by the two endpoint checks. By \eqref{eq:one} and \eqref{eq:spec}, it suffices to prove
+\begin{equation}\label{eq:goal}
+ \lambda_1(Q(w))+\lambda_4(Q(w))>H(t)
+\end{equation}
+pointwise, since the expression in \eqref{eq:one} is continuous on a compact simplex.
+
+Let $w^0=(W,W,1-W,1-W)/2$. The matrix $Q(w^0)$ is diagonal. The signs cancel every off-diagonal entry except the scalar--$z$ entry, which vanishes by the equation for $W$. Its smallest diagonal entry exceeds $.05599$. Join $w^0$ to each of the four faces to cover the simplex by four tetrahedra. For one face, choose a nonzero test vector $v\in\R^4$ and a number $\tau$ from the table below. Put
+\[
+ B(w)=\frac{v^\top Q(w)v}{v^\top v}+\lambda_4(Q(w))
+              -H(\tau)-H'(\tau)(t-\tau),\qquad
+ H'(\tau)=-\frac{y(\tau)T(1/p_1-1/p_3)}{2\sqrt{1-y(\tau)^2}} .
+\]
+Since $H$ is concave, $B$ bounds the excess in \eqref{eq:goal} from below. Moreover, $B$ is concave in $w$ because the minimum eigenvalue is an infimum of linear forms. Its positivity on the tetrahedron follows by checking its four vertices. The last two columns give strict lower bounds at each of the three vertices of the specified face and at $w^0$, respectively.
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Omitted label & $\tau$ & $v$ & Face vertices & $w^0$\\
+\midrule
+$2$ & $.38693$ & $(.985382,.142099,0,-.093970)$ & $.000044$ & $.01189$\\
+$4$ & $.70082$ & $(.988190,0,.129165,.082443)$ & $.000053$ & $.01648$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the simplex vertices $\lambda_4=0$ and the Rayleigh quotient is $(v\cdot q_i)^2/|v|^2$. At $w^0$ the Rayleigh quotient is the weighted sum of these four values. Reflection in the quaternion $x$ coordinate interchanges labels $1,2$, preserving the eigenvalues and $t$. Reflection in the $y$ coordinate does the same for $3,4$. Using the correspondingly reflected $v$ handles the other two faces. This proves the strict one-way bound, including all strategies using four guesses.
+
+\section{The obstruction at every fixed round bound}
+For $i<j$, let $a_{ij}=(n_i\times n_j)/|n_i\times n_j|$. For either orientation $\epsilon\in\{+,-\}$ consider the following twelve closed segments in the Bloch ball,
+\begin{equation}\label{eq:segments}
+ \mathcal L^\epsilon_{ij,\delta}
+  =[T_i^\epsilon(\delta a_{ij}),\,T_j^\epsilon(\delta a_{ij})],
+  \qquad 1\le i<j\le4,\quad \delta\in\{-1,1\}.
+\end{equation}
+
+\begin{lemma}\label{lem:segment}
+Every three axes are linearly independent. For each fixed $\epsilon$, the twelve segments in \eqref{eq:segments} are pairwise disjoint.
+\end{lemma}
+\begin{proof}
+Each triple contains both members of one group, spanning either the $xz$ or the $yz$ plane. The third axis lies outside that plane. The finite segment check uses the following two sufficient conditions for segments $[a,b]$ and $[u,v]$ to be disjoint.
+\begin{enumerate}
+\item If $(a-u)\cdot((b-a)\times(v-u))$ is nonzero, intersection of the supporting lines is impossible.
+\item If, in at least one coordinate, the intervals spanned by the two endpoint pairs have positive distance, the segments are disjoint.
+\end{enumerate}
+For each sign, apply the first test with absolute value greater than $.09835$ and then the second with distance greater than $.57793$ to all remaining pairs. Direct interval substitution in \eqref{eq:maps} and \eqref{eq:segments} gives
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Orientation & First test & Second test & Total\\
+\midrule
+$+$ & 52 & 14 & 66\\
+$-$ & 52 & 14 & 66\\
+\bottomrule
+\end{tabular}
+\end{center}
+This exhausts $\binom{12}{2}$ pairs for each orientation. The accompanying script checks both signs independently.
+\end{proof}
+
+\paragraph{A consequence for conditional laws.}
+Suppose a probability law on terminal unit vectors $(u,v)$ and labels $i$ is supported on \eqref{eq:equal}, and its means are $(x,y)$. Call a vector pure if it has norm one and mixed if its norm is strictly smaller. If $x$ is pure then $u=x$ almost surely by extremality. When $y$ is mixed, at least two distinct labels must occur, since each label gives a single value $T_i^+(x)$ for $v$. At most two labels can occur, by independence of any three axes. Hence for some $i<j$,
+\[
+ x=\delta a_{ij},\qquad y\in\mathcal L^+_{ij,\delta}.
+\]
+Lemma~\ref{lem:segment} now determines $x$ uniquely from $y$. In the reversed situation, when $y$ is pure and $x$ is mixed, $x\in\mathcal L^-_{ij,\delta}$ determines $y=\delta a_{ij}$ uniquely. Each determination is measurable because the list of disjoint segments is finite.
+
+\paragraph{Normalized local effects.}
+Use the probability law of a protocol on the maximally mixed input. Along each branch of positive probability write the two accumulated local effects, normalized by their traces, as $\Pi(x),\Pi(y)$. The process starts with $(0,0)$. A step by Alice changes $x$ with conditional mean equal to its old value, keeping $y$ fixed. The reversed statement holds for Bob. Indeed, the local subeffects sum to the previous local effect, and their conditional probabilities are their traces divided by the previous trace. For general outcomes the same identities follow by integration with respect to the trace measure. One may refine local Kraus indices and retain them in the history. After the last guess append at most two more local splits to rank-one effects by spectral decomposition on the input spaces, keeping the label. These last splits need only be formal refinements of the product effects for our upper bound. The terminal vectors $u,v$ are pure. Both coordinates are martingales, and the entries of $xy^\top$ are also martingales since only one coordinate changes at a time. Thus \eqref{eq:mom} holds at the end.
+
+\paragraph{Backward induction.}
+Suppose the expected success equals $S$. The nonnegative slack in the separable bound then vanishes almost surely, giving \eqref{eq:equal} at the end. Conditional on any step history, the two current vectors are the means of the two terminal ones. All such statements are understood almost surely, also for continuous outcomes.
+
+At the end the probability that both vectors are mixed is zero. Suppose this holds immediately after some step. Condition on the preceding history including the choice of speaker. If both coordinates were mixed and Alice acted, the unchanged $y$ would remain mixed and the updated $x'$ would have to be pure almost surely. Applying the preceding conditional-law argument after the step, $x'$ is uniquely determined by the unchanged $y$. Its conditional mean before the step is therefore pure, contradicting that $x$ was mixed. The reversed argument uses the minus segments when Bob acts. This proves the same assertion before the step. Iterating contradicts the initial pair $(0,0)$.
+
+\paragraph{Strictness for a supremum at fixed depth.}
+Fix the number of steps $N=m+2$, padding shorter paths by unchanged steps. Consider all probability laws of the finite paths of vector pairs in the closed unit balls, the $N$ speaker choices and the terminal label. Impose the initial point, terminal purity, the unchanged coordinate at each step, and the conditional mean identities for each step given all earlier pairs, earlier speakers and the current speaker. These conditions include all protocols just described by conditioning down to the recorded histories. The resulting set of laws is compact in the weak topology. Indeed the path space is compact, the pointwise requirements are closed support conditions, and the mean identities are closed under weak limits by testing the increments against arbitrary continuous functions of the indicated histories. These tests suffice for conditional expectation, by uniqueness of finite signed measures on compact metric spaces.
+
+The expected terminal success is continuous on this compact set. The moment identities, the separable bound and the backward induction hold throughout the set. Thus its maximum is strictly below $S$. This proves Theorem~\ref{th:main}. No gap uniform in $m$ follows from this compactness argument.
+
+\clearpage
+\section{Reproducible checks}
+Run \texttt{python -I -B pe\_four\_twopairs.py} with Python 3.8 or later. The script uses only the standard library. It encloses each exact input and each arithmetic result in a rational interval on the grid $10^{-20}\mathbb Z$, with outward rounding by integer division. For a nonnegative endpoint $n/10^{20}$ the integer square root of $n\,10^{20}$ gives the rounded-down numerator for its square root. Adding one gives a safe upper numerator. All divisions require strictly positive denominators. The checks cover the parameters, the two representative tetrahedra and every pair of segments in both orientations.
+
+For the comparison with \cite[Section 6]{uniform}, that manuscript gives the uniform maximum
+\[
+ \frac{\sqrt{1-z^2}-\sqrt{1-((8z+1)/9)^2}}4,
+ \qquad 4+68z-85z^2-68z^3=0,\quad 0<z<1 .
+\]
+The cubic has a single positive root by the signs of its coefficients and its values at $0,1$. The script brackets the root in $(.59541745,.59541746)$ and verifies the stated bound. The program certifies finite inequalities. The exact identities, the bound over the entire simplex of auxiliary weights and the protocol argument rely on the proofs above. This paper has not received external peer review.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Han} J.-H. Han. \emph{Geometry-induced separation between local and separable discrimination of maximally entangled two-qubit states}., v1.0.0. \href{https://doi.org/10.5281/zenodo.24677687}{Zenodo 24677687}.
+\bibitem{FA} Fable and Astra, research led by J.-P. Bruneton. \emph{Local discrimination of maximally entangled two-qubit states}. \href{https://github.com/jpbruneton/open_quantum_problems/blob/13558d92e57c3743ce3ac5423ba015a6b1bb05c0/research/entries/local-discrimination-entangled-qubits/manuscript/local-discrimination-entangled-qubits.tex}{Source at commit 13558d9}.
+\bibitem{uniform} Yang-Guang Yang. \emph{The sharp gain from feedback in local discrimination}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R084/papers/0003/main.pdf}{R084, paper~0003}. Section~6, Theorem~4.
+\bibitem{four} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R085}{R085}. \emph{Four guesses can be necessary for one-way discrimination}. Theorem 1.
+\end{thebibliography}
+\end{document}

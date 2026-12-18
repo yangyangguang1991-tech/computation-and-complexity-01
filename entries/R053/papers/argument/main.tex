@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R053. A critical-window loss for one linear block},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R053}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Covering and coding\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R053}{R053}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}A critical-window loss for one linear block\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For a fixed prime power \(q\), as \(n\to\infty\), fix \(p\) in (0,1) and take \(q^{m}\) rows with \(m=np+O(\sqrt{n}).\) The mean coverage of independent uniform rows exceeds the optimum single linear block for \(q=2,\allowbreak 3.\) The proposed mean comparison reverses for \(q\ge 4.\)
+\end{abstract}
+\noindent\textbf{Keywords.} covering and coding, the central layer.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Random column ranks in linear codes}
+Let \(G\) be a full-row-rank \(m\) by \(n\) matrix over the finite field \(F_{q}\). The associated linear array consists of all rows zG. For a set \(S\) of columns, let \(r\) denote the rank of the submatrix on \(S\). There are \(q^{r}\) distinct projections. The conditional success probability of optimal erasure decoding is \(q^{r-m},\allowbreak\) whereas the fraction of all words covered on \(S\) is \(q^{r-|S|}\).\par
+We first draw columns independently from a common distribution. We then sample a support without replacement from a finite array. The conclusions for these models require different arguments.\par
+\par\medskip\noindent\textbf{Theorem 3.}\enspace Fix a finite vector space of positive dimension. Among all distributions for \(b\) independent, identically distributed columns, the uniform distribution on nonzero projective directions simultaneously maximizes the probability that the rank is at least \(l,\allowbreak\) for every threshold \(l\). The choice of nonzero representative within a direction is immaterial.\par
+Kovačević treats the independence event for transitive matroids. Here the number of draws may exceed the target rank. We give a direct Hessian argument.\par
+\(M\). Kovačević, Maximum Probability of Independence in Transitive Matroids.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}The quadratic derivatives}
+Index the coordinates of \(x\) by the vectors of the space. For a positive, nondecreasing, log-concave sequence \(\varphi ,\allowbreak\) the expected rank weight is the homogeneous polynomial\par
+\par\smallskip{\centering\noindent \(f(x) = \sum\allowbreak \varphi (\operatorname{rank}(v_{1},\allowbreak \ldots ,\allowbreak v_{b}))\allowbreak x_{v_{1}}\cdot \cdot \cdot x_{v_{b}}.\)\par}\smallskip
+The cases \(b = 0\) and \(b = 1\) are immediate. For \(b \ge 2\), fix the indices of \(b-2\) differentiations. Let their span \(U\) have dimension \(u\). Up to a common positive factor, the Hessian of the resulting quadratic has entries a \(=\allowbreak \varphi (u),\allowbreak c = \varphi (u+1)\) and \(d = \varphi (u+2).\) Extend the sequence constantly beyond the ambient dimension.\par
+Set \(s_{i} =\) a for vectors in \(U\) and \(s_{i} = c\) elsewhere. Partition the vectors outside \(U\) into classes \(C\) by their projective direction in the quotient by \(U\).\par
+Write \(W\) for the complement of \(U\) and \(1_{D}\) for the indicator vector of \(D\). The scaled Hessian is\par
+\par\smallskip{\centering\noindent \(ss^{T}/\allowbreak a\allowbreak -\allowbreak (c^{2}/\allowbreak a\allowbreak -\allowbreak d)\allowbreak 1_{W}\allowbreak 1_{W}^{T}\allowbreak -\allowbreak (d\allowbreak -\allowbreak c)\allowbreak \sum _{C}\allowbreak 1_{C}\allowbreak 1_{C}^{T}\).\par}\smallskip
+Log-concavity gives \(c^{2} \ge\) ad and monotonicity gives \(d \ge c.\) Both terms subtracted from the rank-one matrix are positive semidefinite. Hence there is at most one positive eigenvalue. The argument allows repeated indices and covers the case in which \(U\) is the entire space. This is the local signature condition for Lorentzian polynomials.\par
+\(P\). Brändén and \(J\). Huh, Lorentzian polynomials.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Recovering concavity from the quadratic derivatives}
+In the positive orthant consider a derivative \(g\) of degree \(k \ge 3\), possibly \(f\) itself. Write \(H\) for its Hessian and \(H_{i}\) for the Hessian of its ith partial derivative. By induction each \(H_{i}\) has at most one positive eigenvalue. Since \(x^{T}H_{i}x > 0\), the quadratic form is nonpositive on the hyperplane orthogonal to \(x\) with respect to \(H_{i}\). Thus\par
+\par\smallskip{\centering\noindent \(H_{i} \le (H_{i}x)(H_{i}x)^{T}\allowbreak / (x^{T}H_{i}x).\)\par}\smallskip
+The order is the positive semidefinite order. Homogeneity gives \(\sum x_{i}H_{i} = (k-2)H\) and \(H_{i}x = (k-2)He_{i}.\) Substitution gives \(H \le\) HDH, where \(D\) is diagonal with entries \(x_{i}/\allowbreak (Hx)_{i}.\)\par
+Let \(B = D^{1/\allowbreak 2}\allowbreak H\allowbreak D^{1/\allowbreak 2}.\) This entrywise positive matrix has positive eigenvector \(D^{-1/\allowbreak 2}x\) with eigenvalue 1. By the Perron theorem, every other eigenvalue \(\lambda\) satisfies \(\lambda < 1\). Since \(B \le B^{2},\allowbreak\) we have \(\lambda \le \lambda ^{2}\) and hence \(\lambda \le 0\).\par
+Congruence preserves inertia, so \(H\) has at most one positive eigenvalue. Applying the same rank-one bound to \(H\) and using Euler’s identity yields \(H \le (k-1)\nabla g\nabla g^{T}/\allowbreak (kg).\) Equivalently, \(g^{1/\allowbreak k}\) is concave. Continuity extends the conclusion to the boundary.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Group average and uniqueness}
+Take \(\varphi (r) = \eta ^{\max (l-r,\allowbreak 0)}\) with \(0 < \eta < 1\). As \(\eta\) decreases to zero this converges to the indicator of \(r \ge l.\) Any zero column may be replaced by a nonzero column without decreasing rank. Averaging a distribution supported away from zero over the general linear group gives the uniform distribution on nonzero vectors. Invariance and concavity of the bth root of the expected weight show that the group average attains the maximum for \(b \ge 1\). Passing to the limit proves Theorem 3. The empty sample has deterministic rank zero.\par
+When the space dimension is \(d\ge 2\) and \(b=l=d,\allowbreak\) the optimal distribution must be equally periodic in the projective direction and have no zero columns. If there are zero columns, the success probability is at most the zero-free probability multiplied by the conditional optimal value, which will necessarily reduce it strictly.\par
+Combine points in the same direction into a single variable. At uniform points, the diagonal element of the independent probability polynomial Hessian is zero, while the terms in different directions are equal and strictly positive, because any two different directions can be combined to form a basis. Therefore, on the tangent plane where the sum of coordinates is zero, it is strictly negative definite. If there is an optimal distribution, the concavity ensures that each point on the line is also optimal, which contradicts the strict second-order variation at uniform points.\par
+This argument only guarantees the conclusions obtained through independent selection. Below, by first fixing a small number of columns and then performing multiplication, it is transformed into a restriction on any finite code.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Which finite matrices are simultaneously optimal?}
+Take \(0\le a\le m-2,\allowbreak d=m-a,\allowbreak L=n-a.\) Consider such a class of matrices. Any a columns are independent; after removing them, all the remaining \(L\) columns are nonzero, and they are equally spaced in all nonzero projective directions of the quotient space. For \(a=0,\allowbreak\) only the entire table is checked.\par
+\par\medskip\noindent\textbf{Theorem 4.}\enspace If such a matrix exists, it maximizes the probability of obtaining a full rank in each draw. Its dual code also maximizes the probability of obtaining a full rank in each draw. For the original code and the dual code, the minimum expected value at which the full rank is reached earliest is achieved by such a matrix.\par\par The dual rank argument uses the falling-factorial identity in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R053/papers/0002/main.pdf}{the accompanying proof of Theorem 4}.
+When proving the original code, follow the order of independent uniform sampling indices and stop at the first set of a distinct indices. If the budget is exhausted without achieving this, the target table has filled all independent columns already. Otherwise, for any competitor, the seen column span can be expanded to a dimensions, thereby relaxing the final rank.\par
+Each time the a indices are selected thereafter, their quotient will become zero. The quotient distribution of the remaining indices is defined by Theorem 3, and the target matrix yields equality for every initial set. When \(a=0\) is selected, Theorem 3 is applied from the first step. Only the tail probabilities at fixed steps are compared throughout the process, which is sufficient to determine the random order of the first time when the matrix reaches full rank.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}The critical layer with full weight coverage}
+Take an array with \(K=q^{m}\) rows. At each site independently require a match with probability \(p\) and specify an independent uniform symbol. Coverage is the probability that some row matches all requirements. The number \(W\) of required sites has binomial distribution Bin(n,p). Write \(b_{j}=P(W=j).\) For measurements in Pauli product bases take \(q=3\). Ignoring global phase, when each site is sampled uniformly from I, \(X,\allowbreak Y\) and \(Z,\allowbreak\) we have \(p=3/\allowbreak 4,\allowbreak\) and I requires no match.\par
+Fix \(0<p<1\) and \(m=np+O(\sqrt{n}).\) Write \(F=P(W\le m).\) Theorem 7. The maximum coverage rate of any single linear table is\par
+\par\smallskip{\centering\noindent \(F+b_{m}\) [ \(A_{q}\allowbreak (np-m)/\allowbreak (np(1-p)) +\allowbreak O((\log \allowbreak n)^{3}/\allowbreak n)\) ],\par}\smallskip
+\par\smallskip{\centering\noindent \(A_{q}=\sum _{k\ge 1}\allowbreak k/\allowbreak (q^{k}-1).\)\par}\smallskip
+Affine translation does not change the result. A uniformly distributed \(K\) row table per line, with an expected coverage rate of \(F+b_{m}(B_{q}+o(1));\allowbreak\) where \(B_{q}\) is strictly positive at \(q=2\) and 3, and strictly negative at \(q\ge 4.\)\par
+Therefore, the ternary case has a definite table that is strictly superior to all individual linear blocks. If the samples per row are duplicate, they can be removed and new rows can be added. For \(q\ge 4,\allowbreak\) only the mean in the opposite direction is calculated for comparison.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Two moments of the critical rank difference}
+Let \(R_{m}(j)\) denote the rank of the independent uniform matrix in row \(m,\allowbreak\) column \(j,\allowbreak\) and let\par
+\par\smallskip{\centering\noindent \(L_{m}(j)=E[\min (m,\allowbreak j)-R_{m}(j)],\allowbreak g_{m}(j)=E\allowbreak q^{R_{m}(j)-j}.\)\par}\smallskip
+When adding a new row, the probability that it falls into the space of an existing row is exactly \(g_{m}(j),\allowbreak\) thus\par
+\par\smallskip{\centering\noindent \(g_{m}(j)-1_{j\le m}=L_{m+1}(j)-L_{m}(j).\)\par}\smallskip
+Let the limit of the two quantities when \(j=m+h\) is taken be \(L_{h}\) and \(\gamma _{h}.\) The short-side kernel yields \(L_{m}(j)\le q^{-|h|}/\allowbreak (q-1).\) The convergence can also be controlled quantitatively. Enlarge the \(m\times j\) matrix by one row and one column. If the first column of the enlarged matrix is nonzero, eliminate it. Conditional on that column the quotient is a uniform \(m\times j\) matrix, with the same rank deficiency as the enlarged matrix. On the zero-column event of probability \(q^{-m-1}\), couple by appending one row to the old matrix. The deficiency changes by at most one. Hence the one-step mean change is at most \(q^{-m-1}\), with remaining geometric tail at most \(q^{-m}/(q-1)\).\par
+Take the limit, with \(c_{h}=\gamma _{h}-1_{h\le 0}=L_{h-1}-L_{h}.\) The geometric tail ensures that the sum can be absolutely summed. Thus\par
+\par\smallskip{\centering\noindent \(\sum _{h\in Z}\allowbreak c_{h}=0,\allowbreak \sum _{h\in Z}\allowbreak h\allowbreak c_{h}=\sum _{h\in Z}\allowbreak L_{h}\).\par}\smallskip
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Area under the rank-deficiency curve and binomial weights}
+Write \(R_m(j)\) for the rank of an independent uniform \(m\times j\) matrix over \(\mathbb F_q\). Set \(L_m(j)=\mathbb E[\min(m,j)-R_m(j)]\), \(g_m(j)=\mathbb E q^{R_m(j)-j}\), and \(\gamma_h=\lim_{m\to\infty}g_m(m+h)\). At \(h=0\) both dimensions are \(m\) and the deficiency is measured from \(m\). At rank \(i<m\) the mean waiting time for a rank increment is \(1/(1-q^{i-m})\). Weighting the excess waiting time by the remaining deficiency \(m-i\) gives\par
+\par\smallskip{\centering\noindent \(\sum _{j\ge 0}\allowbreak L_{m}(j) = \sum _{k=1}^{m}\allowbreak k/\allowbreak (q^{k}-1).\)\par}\smallskip
+First hold the offset \(h\) fixed and let the dimension tend to infinity. The uniform summable geometric bound on the offset tails then permits passage of the limit through the sum by dominated convergence. The first moment is \(A_q\).\par
+For clarity we give the estimate from \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R051}{R051, Theorem 5} in the form needed here. Fix the prime power \(q\), let \(m,n-m\to\infty\), and assume \(m=np+O(\sqrt n)\) for the binomial expansion. Linear growth of both dimensions alone suffices only for the rank comparison. Take \(j=m+h\), \(r=H=\lceil3\log_q n\rceil\), \(a=\min(m,j)-r\), \(b=j-a\), \(d=m-a\), \(L=n-a\). For every increasing event in the rank, the excess over an independent uniform matrix is at most
+\[
+ \binom b2/L + bq^{-d} + q^{-r}/(q-1).
+\]
+Indeed, enlarge the span of the initial \(a\) columns to dimension \(a\) and pass to its quotient. Coupling the remaining draws with replacement costs at most the first term by a union bound on collisions. Uniform projective directions maximize the independent rank tail by the averaging argument above. Permitting zero columns costs at most the second term. The chance that a uniform prefix fails to be independent is at most the third term by summing its successive dependence probabilities. For \(|h|\le H\), \(b\le2H\), \(d\ge H\), and \(L=\Omega(n)\), so the error is \(O(\log^2 n/n)\) per layer. Bounded increasing rank scores obey the same estimate by summing their increments. Conditioning the random ensemble on full rank costs at most \(q^{m-n}/(q-1)\). Together with the geometric approximation for \(g_m\), this gives \(\gamma_h+O(\log^2 n/n)\) and a total window error \(O(\log^3 n/n)\). Multiplying adjacent binomial probability ratios gives\par
+\par\smallskip{\centering\noindent \(b_{m+h}/\allowbreak b_{m} = 1+h(np-m)/\allowbreak (np(1-p))+O((h^{2}+|h|)/\allowbreak n).\)\par}\smallskip
+Specifically, the value for one step to the right is \(p(n-m-h)/\allowbreak [(1-p)(m+h+1)],\allowbreak\) which equals 1 plus the first-order deviation plus \(O((|h|+1)/\allowbreak n).\) The inverse value for the left side can be obtained similarly. For each layer \(b_{j}/\allowbreak b_{m}\) across the entire interval, there is a constant upper bound, which can be determined from the central peak and the Stirling estimate at \(m\).\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}Perform a strict comparison of each row's random sampling}
+Any table outside the window on the left side covers at most 1, and on the right side at most \(q^{-h}\). The loss on the left side of the random linear table is controlled by the probability of rank loss of the short side. Therefore, the error outside the window in units of \(b_{m}\) is at most \(O(q^{-H}).\) Inside the window, the error is the sum of two moments according to \(c_{h},\allowbreak\) and the accumulated upper bound error at each layer is \(O((\log \allowbreak n)^{3}/\allowbreak n),\allowbreak\) thereby proving the linear expansion.\par
+The missing rate at level \(j\) in row-wise sampling is exactly \((1-q^{-j})^{K}.\) As \(h\) is constant, it tends to \(\exp (-q^{-h}),\allowbreak\) with both sides controlled by exponential and geometric tails. Dominant convergence is provided\par
+\par\smallskip{\centering\noindent \(B_{q}=\sum _{h\ge 1}(1-\exp (-q^{-h}))-\sum _{i\ge 0}\exp (-q^{i}).\)\par}\smallskip
+For \(q\ge4\) we have \(B_q<1/(q-1)-1/e<0\). This is a comparison of mean coverages for independent uniform rows. The positive sign at \(q=2,3\) gives the reverse comparison. No ordering of all deterministic constructions follows.\par
+Here, the total weight includes the identity string. Removing it and re-normalizing only changes the exponent by a small amount. When the budget is far from the critical window or multiple linear blocks are allowed, a new comparison is required.\par \par Conditioning on a nonidentity target changes the probability by at most the mass of the all-identity target, \((1-p)^n\), exponentially small at fixed \(p>0\).\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \url{https://arxiv.org/abs/2611.23827}
+\item Dean Doron, Tal Leonov, Jonathan Mosheiff, Henrique Navas, Nicolas Resch, João Ribeiro. \emph{Discrepancy for Random Linear Codes}. \url{https://arxiv.org/abs/2606.24471}
+\end{enumerate}\endgroup
+\end{document}

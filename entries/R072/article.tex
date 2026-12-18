@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R072. Heterogeneous resources and high-confidence tomography},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.15pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R072}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-1.8ex plus -.4ex minus -.2ex}{.7ex plus .14ex}%
+ {\normalfont\large\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+ {1.5ex plus .2ex minus .1ex}{-.9em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlist[enumerate]{itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Distributed computation \hfill Mathematical result\par}
+\vspace{5pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Heterogeneous resources and high-confidence tomography\par}
+\vspace{5pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Without assistance the common-list certification quantity \(W\) sums pairwise products of the smaller \(U\) and smaller \(V\). With independent star links the tomography resource sum \(S\) has threshold \(D^{2}(D^{2}+\ln (1/\allowbreak \delta ))/\allowbreak \varepsilon ^{2}.\)
+\end{abstract}
+\noindent{\small\textbf{Keywords.} distributed computation, homogeneous pair weights.}\par
+\section{Hypotheses and scope}
+These are three statements with different assistance assumptions. The confidence tail requires a direct probability argument. An expectation bound alone cannot deliver it.
+\section{Mathematical argument}
+A homogeneous list gives \(W=n^{2}\) UV. Full-state messages give \(S=tD^{2}\). Separately, the raw Keyl estimate is claimed to have squared Bures error \(O((dr+\ln (1/\allowbreak \delta ))/\allowbreak t),\allowbreak\) with squared Bures distance twice one minus root fidelity.
+\paragraph{Homogeneous pair weights.} If all entries have the same coordinates \(U,\allowbreak V,\allowbreak\) every ordered pair contributes \(\min (U,\allowbreak U)\min (V,\allowbreak V) =\) UV. Including the diagonal gives \(n^{2}\mathrm{UV}.\) Dropping diagonal pairs would yield \(n(n-1)\mathrm{UV},\allowbreak\) so the counting convention matters for a short list.\par The pair-weight criterion for certification assumes identical lists and no prior entanglement. The tomography criterion allows independent entangled links to the referee.
+\section{Evidence and reproducibility}
+Evaluate the aggregate resource sum for a homogeneous list. Check the convention for squared Bures distance separately in the high-confidence estimate.
+\par\noindent The full proofs appear in \texttt{R072.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+\item Kenny Chen, Mina Doosti, Ryan Sweke, Chirag Wadhwa. \emph{Distributed Quantum Property Testing with Quantum Carrier Pigeons}. \href{https://arxiv.org/abs/2609.08864}{arXiv:2609.08864}.
+\item Mina Doosti, Ryan Sweke, Chirag Wadhwa. \emph{Distributed Quantum Property Testing with Communication Constraints}. \href{https://arxiv.org/abs/2604.05962}{arXiv:2604.05962}.
+\item Angelos Pelecanos, Jack Spilecki, Ewin Tang, John Wright. \emph{Mixed state tomography reduces to pure state tomography}. \href{https://arxiv.org/abs/2511.15806}{arXiv:2511.15806}.
+\item Zhenyuan Huang, Kun Wang and Ping Xu. \emph{Worst-Case Sample Complexity Bounds for Distributed Inner Product Estimation with Local Randomized Measurements}. \href{https://arxiv.org/abs/2605.14256}{arXiv:2605.14256}. Compare their Hamming-distance kernels under local measurement constraints.
+\item Marcel Hinsche et al.. \emph{Efficient distributed inner product estimation via Pauli sampling}. \href{https://arxiv.org/abs/2405.06544}{arXiv:2405.06544}. This protocol uses Pauli sampling for cross-platform verification. The present model specifies communication resources separately.
+\end{enumerate}\endgroup
+
+\end{document}

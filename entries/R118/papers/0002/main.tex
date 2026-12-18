@@ -1,0 +1,532 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{20,48,69}
+\definecolor{teal}{RGB}{8,102,101}
+\definecolor{muted}{RGB}{67,89,106}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,unicode]{hyperref}
+\hypersetup{pdftitle={Weak entanglement and the variance of local classical shadows},colorlinks=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}Computation and Complexity\quad / \quad First edition}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\footnotesize\color{ink}Yang-Guang Yang\quad / \quad First edition v1.0.0\quad / \quad\thepage}
+\linespread{1.06}
+\setlength\parindent{0em}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pp}{\mathbb P}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\diag}{\mathrm{sep}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\quad}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\arxiv}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\sy}{\operatorname{syn}}
+\newcommand{\one}{\mathbb{1}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Trs}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\vct}[1]{\lvert #1\rangle\!\rangle}
+\newcommand{\brav}[1]{\langle\!\langle #1\rvert}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sh}{\widehat{\rho}}
+\newcommand{\Cl}{\mathcal C}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\M}{\mathcal M}
+\newcommand{\pub}[1]{\href{https://arxiv.org/abs/#1}{\texttt{#1}}}
+\newcommand{\adju}{\operatorname{adj}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ketbra}[2]{\vct{#1}\brav{#2}}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\rt}{\star}
+\newcommand{\gm}{\Gamma}
+\newcommand{\crossp}{\mathbin{\boxtimes}}
+\newcommand{\slabel}[1]{\small\color{muted}#1}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\vspace{4mm}
+{\huge\bfseries\color{ink} Weak entanglement can increase the worst-case variance of local classical shadows}\par
+\vspace{3mm}
+{\large\color{muted} Exponential formula for fixed entanglement depth, two-bit exact solution, and four-bit strict lower bound}\par
+\vspace{4mm}
+
+\lead{Question} Upon obtaining a $k$-bit state, measure the Pauli operator bit by bit randomly, and report an unbiased matrix. Then, a Hermitian measurement with at most one norm is specified. If at most $b$ bits are entangled at a time, does the exponential growth rate of the worst-case variance $C_b$ with respect to $b$ change?
+
+\lead{Answer} Yes. Pairing qubits gives a strictly larger base than the separable input class. The optimal Schmidt ratio is approximately $0.02109$, far from the maximally entangled point. Allowing four-qubit blocks increases the base again.
+\[
+ \boxed{C_1<C_2<C_4\le C_\infty\le 13/4}
+\]
+\begin{center}\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Available input & Exponent base for each bit exponent & Conclusion properties\\\midrule
+Perfectly separable & $3.065741454089\ldots$ & There is a radical, review\\
+Each block contains at most two qubits & $3.065838447445995\ldots$ & Precise algebraic characterization\\
+Each block contains at most four qubits & $>3.065838447450$ & Constructive strict lower bound\\
+No restrictions on entanglement & $(3.065838447450,\,3.25]$ & There is still a gap\\
+\bottomrule
+\end{tabular}\end{center}
+
+\lead{Why it is worth distinguishing} The difference per bit is very small, but it becomes an exponential ratio after repetition. This conclusion applies to all allowed groupings and convex mixtures. Allowing the use of other separable effects or a full-state unbiased fixed matrix before measurement also fails to eliminate this gap. It does not provide practical benefits at small bit sizes, nor does it establish a lower bound for the number of estimates.
+
+\clearpage
+\section{Measurement schemes, inputs and worst-case risk}
+On $k$ qubits, let $\calD_{k,b}$ be the convex hull of pure states that factor across a partition into blocks of size at most $b$. The partition may vary between terms of the convex combination. Thus $\calD_{k,1}$ consists of fully separable states, and $\calD_{k,\infty}$ contains all states.
+
+\lead{Scheme} Choose a single-copy POVM with a measurable refinement into weighted rank-one product projections. Return a random Hermitian matrix $B$ with $\E_\rho B=\rho$ for every state $\rho$. Neither the measurement nor the reconstruction may depend on the later choice of $A=A^\dagger$. Write $Z_A=\Tr(AB)$ and define
+\[
+ M_{k,b}=\inf_{\text{Scheme}}\ \sup_{\rho\in\calD_{k,b},\,\norm A_\infty\le 1}
+                         \E_\rho Z_A^2 .
+\]
+Replace the second moment with variance to obtain $V_{k,b}$. The mean is $\Tr(A\rho)$, so $M_{k,b}-1\le V_{k,b}\le M_{k,b}$. It is not allowed to see individual results and then select $A$ based on them.
+
+\subsection*{Lemma 1 \quad All depths have the same optimal solution}
+Select $X,Y,Z$ axis independently and uniformly, record the respective projection $P_i$, report $B=\bigotimes_i(3P_i-I)$, while achieving two lower bounds. The proof of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R114}{R114} only requires that the input class is closed under a local unitary transformation, and the key steps are presented below.
+
+After refinement, using the distribution $\mu(dz)$ at the maximally mixed state as a reference, the microelement is $2^kP_z\,\mu(dz)$, and additional randomness is incorporated as $z$. The effect and report are simultaneously subjected to independent local Haar rotation. Unbiasedness is maintained, and the worst-case risk does not increase, as the conditional mean under each rotation is the same. Only finite-risk scenarios need to be considered, and the maximally mixed state belongs to the input category; a finite number of Hermitian directions ensure the existence of second moments.
+
+Given the rotated projection $Q$, the likelihood ratio $2^k\Tr(\rho Q)$ for any state depends solely on $Q$. Therefore, using the conditional mean given $Q$ can reduce the variance per state simultaneously. Under the reference distribution, the original label is independent of $Q$. After averaging the stabilizers for each local projection, the report can only be a linear combination of the product of Bloch in each support $S$. From the spherical second moment, the unbiasedness yields $2^kc_S/3^{|S|}=1$, i.e., $\bigotimes_i(3Q_i-I)$.
+
+The first and second moments containing Born weights occur at most three times in each spherical direction. Six signed coordinate axes match the sphere at the third order. Thus, the finite Pauli scheme achieves the same risk, and the second moments also exhibit local unitary covariance.
+\clearpage
+\section{Matrix optimization for a single block}
+Vectorize $\vct K=\sum_{ij}K_{ij}\ket i\ket j$ along rows. $\tau \vct K=\vct{K^\dagger}$ defines an antiunitary involution on the complex Hilbert space. It is conjugate-linear since $(zK)^\dagger=\bar z K^\dagger$, and it acts as the identity on the real subspace of vectorized Hermitian matrices. The tensor product in the following will automatically place the row and column indices of each block together. Let
+\[
+ \cT(\sigma)=\sum_{P}\Tr(P\sigma/3)\ketbra{3P-I}{3P-I},
+ \qquad T_j(\rho)=\cT^{\otimes j}(\rho).
+\]
+$P$ runs over the six Pauli eigenprojectors. $T=T_j(\rho)$ is positive semidefinite, commutes with $\tau$, and satisfies $q_T(A)=\brav A T\vct A=\E_\rho Z_A^2$ for Hermitian $A$. Since each reported $B$ is invertible, both partial traces of $T$ are positive definite.
+
+\lead{Definition} For $T$ with the above properties, writing $L_H=H\otimes\bar H$ is equivalent to $L_H\vct K=\vct{HKH}$, where $H$ is Hermitian. Let
+\[
+ \gm(T)=\min_{H\succ0,\ L_H\succeq T}\Tr H^2,\qquad
+ m(T)=\max_{A=A^\dagger,\ \norm A_\infty\le1} q_T(A).
+ \tag{1}
+\]
+It is sufficient to use a sufficiently large scalar matrix. The minimization sequence for bounded objectives can take convergent subseries. The limit $H\succeq0$ satisfies $(\Tr H)H\succeq \Tr_2 T\succ0$, so the minimum value exists. Any optimal $H$, when multiplied by $1+\delta$, is strictly feasible; this proves that $\gm$ is upper continuous with respect to $T$.
+
+\lead{Simple direction} Take the eigenbasis of $H$, with its eigenvalues being $h_x$. The sum of squares of each row and column of a matrix with at most one operator norm is at most one. Therefore
+\[
+ q_T(A)\le\sum_{x,y} h_xh_y |A_{xy}|^2
+ \le\tfrac12\sum_{x,y}(h_x^2+h_y^2)|A_{xy}|^2\le\Tr H^2 .
+\]
+This proves $m(T)\le\gm(T)$. A single block may be slack, but when using multiple blocks, we only lose one polynomial factor.
+
+\lead{Dual notation} Let $W\succeq0$ and $\tau$ commute. Choose a Hermitian $K_i$ such that $W=\sum_i\ketbra{K_i}{K_i}$, since $W$ is real symmetric in a Hermitian orthogonal basis. Reorder the definition
+\[
+ [\Phi_W]_{ij,kl}=W_{ik,jl},\qquad
+ \Phi_W(X)=\sum_i K_i X K_i .
+\]
+$\Phi_W$ is self-adjoint with respect to Hilbert--Schmidt. If a non-Hermitian decomposition is used, $K_i X K_i^\dagger$ must be written on the right side. This rearrangement, which is also linearly extended, applies to non-symmetric matrices as well.
+\clearpage
+\section{Dual equality and multiplicativity}
+\lead{Lemma 2} Let $\norm{\cdot}_{2\to2}$ denote the operator norm induced by the Hilbert--Schmidt norm. Then
+\[
+ \boxed{\gm(T)=\max\{\Tr(WT): W\succeq0,\ \tau W\tau=W,\
+                      \norm{\Phi_W}_{2\to2}\le1\}.} \tag{2}
+\]
+For every primal feasible $H$ and dual feasible $W$,
+$\Tr(WT)\le\Tr(WL_H)=\Tr(H\Phi_W(H))\le\Tr H^2$. We prove equality without applying convex duality directly to a nonlinear matrix inequality.
+
+\lead{Existence of a multiplier} Fix an optimal $H$ and let $\Pi$ project onto the kernel of $L_H-T$. This kernel is nontrivial, since otherwise one could scale $H$ down. Consider the real linear space
+\[
+ \left\{\left(\Pi(D\otimes\bar H+H\otimes\bar D)\Pi\big|_{\operatorname{ran}\Pi},
+                       -2\Tr HD\right):D=D^\dagger\right\}.
+\]
+This space misses the open convex cone of pairs whose first component is positive definite and whose second component is positive. Otherwise $H+sD$ would improve the objective for small positive $s$. On the kernel its slack has a positive definite linear term. On the orthogonal complement the slack stays positive definite. The off-diagonal blocks enter the Schur complement only at order $s^2$, so feasibility persists, contradicting optimality.
+
+Finite-dimensional separation gives a nonzero pair $(W,\lambda)$ orthogonal to the subspace and nonnegative on that cone. Extend $W$ by zero outside the kernel. Then $W\succeq0$ and $\lambda\ge0$. If $\lambda=0$, taking $D=H$ would give $\Tr WL_H=0$, impossible for nonzero $W$ since $L_H$ is positive definite. Normalize to $\lambda=1$ and average with the image under $\tau$, preserving the support condition and orthogonality. Thus
+\[
+ 2\Tr D\Phi_W(H)=\Tr W(D\otimes\bar H+H\otimes\bar D)=2\Tr HD .
+\]
+Since this holds for every Hermitian $D$, we get $\Phi_W(H)=H$. The support of $W$ in the kernel gives $\Tr WT=\Tr WL_H=\Tr H^2$.
+
+\lead{Norm bound} The map $\Psi(X)=H^{-1/2}\Phi_W(H^{1/2}XH^{1/2})H^{-1/2}$ is similar to $\Phi_W$. Positivity and $\Phi_W(H)=H$ make $\Psi$ positive and unital. Thus $-I\preceq X\preceq I$ implies $-I\preceq\Psi(X)\preceq I$. The self-adjoint, Hermiticity-preserving map $\Phi_W$ has an orthonormal basis of Hermitian eigenvectors over the real Hermitian space. Their images under the similarity are Hermitian, so the order bound puts all eigenvalues in $[-1,1]$. The fixed vector $H$ gives eigenvalue one. Self-adjointness now yields $\norm{\Phi_W}_{2\to2}=1$.
+
+\lead{Multiplicativity} Tensoring primal optimizers preserves feasibility because the factors are positive semidefinite. Tensoring dual optimizers also preserves feasibility since the induced Hilbert--Schmidt norms multiply. Both objectives multiply, so $\gm(T\otimes S)=\gm(T)\gm(S)$. Formula (2) is a semidefinite program since the reshuffled self-adjoint matrix must satisfy $-I\preceq\Phi_W\preceq I$. \par At fixed finite depth only finitely many dimensions occur. Use real and imaginary coordinates for the entries, write positive semidefiniteness by nonnegative principal minors and represent positive roots by polynomial equations with sign constraints. The feasible value set is semialgebraic over the rationals by quantifier elimination over real closed fields. A finite extremal endpoint is therefore algebraic. This gives no efficient algorithm as depth increases. Unbounded depth requires a supremum.\par
+\clearpage
+\section{Extracting an observable from a family of Hermitian matrices}
+To prove the exponential lower bound, a bounded measurement quantity must be obtained from the decomposition of the dual matrix. Here, the small Grothendieck-type inequality required for the proof is demonstrated directly in the finite-dimensional case. Only absolute constants are used, without discussing the optimality of these constants.
+
+\lead{Lemma 3} If $A_i=A_i^\dagger$ and $\sum_i A_i^2\preceq I$, then
+\[
+                       \sum_i q_T(A_i)\le 4m(T) . \tag{3}
+\]
+
+\lead{Step one \quad Relaxed to general contraction} Let $q_T$ be the maximum value of all complex contraction matrices, and denote it as $m_{\C}$. If $A=X+\mathrm iY$ is a contraction, then both the Hermitian real part $X$ and the imaginary part $Y$ are contractions. Due to the symmetry of $\tau$, the inner product $T$ between Hermitian vectors is real. Therefore
+\[
+           q_T(A)=q_T(X)+q_T(Y)\le2m(T).
+\]
+Through singular value decomposition, each contraction is a convex combination of unitary matrices; simply express each singular value as the mean of $\pm1$. $q_T$ is convex, hence there exists a unitary matrix $U$ such that $q_T(U)=m_{\C}$.
+
+\lead{Step two \quad Second-order condition for an optimal unitary matrix} For each Hermitian matrix $X$, the function $s\mapsto q_T(e^{\mathrm i sX}U)$ reaches its maximum at zero. Taking the second derivative yields
+\[
+ q_T(XU)\le \Re\brav U T\vct{X^2U}=\ell_U(X^2).
+\]
+$\ell_U(L)=\Re\brav U T\vct{LU}$ is a real linear functional on the Hermitian matrix space. Each positive semidefinite matrix is the square of a Hermitian matrix, hence the functional is positive. And $\ell_U(I)=m_\C$.
+
+\lead{Step three \quad Control all directions simultaneously} Decompose $A_iU^\dagger=X_i+\mathrm iY_i$, where $X_i,Y_i$ is Hermitian. Then
+\[
+ \sum_i(X_i^2+Y_i^2)=
+      \tfrac12\sum_i(A_i^2+UA_i^2 U^\dagger)\preceq I .
+\]
+Using the semifinite norm triangle inequality and the previous step,
+\[
+ \sum_i q_T(A_i)\le2\sum_i[q_T(X_iU)+q_T(Y_iU)]
+       \le 2\ell_U(I)\le4m(T).
+\]
+In particular, if the square sum and upper bound are $aI$, then multiply the right-hand side by $a$. This process does not introduce any matrix dimension factors.
+\clearpage
+\section{Grouping by eigenvalue to bound the sum of squares}
+\lead{Lemma 4} Fix $T$. There exists a constant $c>0$ that depends only on $T$, such that for all integers $m\ge1$, it holds
+\[
+                  m(T^{\otimes 2m})\ge c\,\gm(T)^{2m}/m. \tag{4}
+\]
+The $m(\cdot)$ on the left uses the form (1). Here, $\gamma=\gm(T)$ is used; select the optimal $H,W$ from the lemma 2 and the Hermitian decomposition $K_i$. On the characteristic basis of $H$,
+\[
+ p_{xy}=\frac{h_xh_y}{\gamma}\sum_i |(K_i)_{xy}|^2
+\]
+It is a symmetric probability distribution, and normalization comes from $\Phi_W(H)=H$. The random variable $D=\log h_x-\log h_y$ is symmetric with a finite variance. For independent $2m$ samples,
+\[
+                 \pp\{ |D_1+\cdots+D_{2m}|\le1\}\ge c_0/\sqrt m.
+\]
+In fact, it is distributed identically to the difference between two independent $m$ terms. Using the Chebyshev inequality, at least half of the probability of a sum is confined to an interval of length $O(\sqrt m)$, divided into segments of at most one. The sum of the probabilities of two points falling in the same segment gives the required lower bound via the Cauchy inequality. When the variance is zero, the probability is one.
+
+Write $H'=H^{\otimes 2m}$ and $T'=T^{\otimes 2m}$, and let $K_I$ iterate over all $2m$ tensor products. By kernel support,
+$T'\vct{K_I}=\vct{H'K_IH'}$ and $\sum_I K_IH'K_I=H'$. Let $P_l$ project onto the subspace where the eigenvalues of $H'$ belong to $[e^l,e^{l+1})$. Truncate to the Hermitian matrix
+\[
+ A_I=\sum_{|l-j|\le1}P_lK_IP_j .
+\]
+All elements within the probability events are retained. Sum the corresponding weights and apply the Cauchy inequality to $T'$,
+\[
+ \gamma^{2m} c_0/\sqrt m\le\sum_I\brav{A_I}T'\vct{K_I}
+ \le\left(\sum_I q_{T'}(A_I)\right)^{1/2}\gamma^m .
+\]
+Finally, for any vector $u$, each output layer receives at most three input layers, and $P_l\preceq e^{-l}H'$. Therefore
+\[
+ \sum_I\norm{A_Iu}^2
+ \le 3\sum_{|l-j|\le1}e^{-l}\ip{P_ju,H'P_ju}
+ \le 9e^2\norm u^2 .
+\]
+The combined form (3) yields the formula (4), and can be expressed as $c=c_0^2/(36e^2)$.
+\clearpage
+\section{Exponents for fixed depth and arbitrary inputs}
+\lead{Theorem 1 \quad Fixed entanglement depth} For each fixed positive integer $b$, there is
+\[
+ \boxed{\displaystyle
+ C_b=\lim_{k\to\infty} V_{k,b}^{1/k}
+ =\lim_{k\to\infty}M_{k,b}^{1/k}
+ =\max_{\substack{1\le j\le b\\\norm\psi=1}}
+                \gm(T_j(\ket\psi\bra\psi))^{1/j}.} \tag{5}
+\]
+For a sufficiently large $k$, there exists $c_b C_b^k/k\le V_{k,b}\le M_{k,b}\le C_b^k$, where $c_b>0$. For all states, two limits also exist, both being $C_\infty=\sup_{b\ge1}C_b$.
+
+\lead{Proof} The maximum value on the right side is achieved by upper half continuity and compactness, denoted as $D_b$. For a fixed $A$, the second moment is linear in the state, so only the product of pure states on each block needs to be considered. Permuting positions does not change the optimal value. Lemma 1, Equation (1), and the multiplicativity yield $M_{k,b}\le D_b^k$.
+
+Take a block reaching $D_b$, of size $j$. Repeat $2m=2\lfloor k/(2j)\rfloor$ times, and for the remaining less than $2j$ positions, choose any product state; the measurement is supplemented by a unit matrix. Each reported trace is one, and the supplementation does not change the reading. Equation (4) gives $M_{k,b}\ge c D_b^{2mj}/m$. Since the second moment of a single fully supported Pauli string is $3^k$, $D_b\ge3$. Subtracting the square of the mean, at most one, yields the conclusion. For all states, the upper bound is given by $b=k$, and the lower bound is the supremum after fixing $b$ individually. The expression (5) at each fixed depth can be expressed using finite cardinal numbers of the real closed field, thereby yielding algebraic numbers; no efficient algorithm for $b$ is provided.
+
+\subsection*{Test the single-qubit case}
+Due to local unitary invariance, only $\ket0$ is required. With $a=(11-\sqrt{13})/4$, $d=9/(4a)$, and $H=\operatorname{diag}(\sqrt a,\sqrt d)$, and using $\sqrt{ad}=3/2$ and $(a-3/2)(d-1/2)=1/4$, $T_1$ below satisfies $L_H\succeq T_1$.
+
+Let $r=-2(a-3/2)$, $u=(a-d)/(a-r^2d)$, $v=(1-u)\sqrt{a/d}$, then $0<u<1,v>0$. The operator $W$ is the sum of the rank-one outer products of the vectorizations of $\operatorname{diag}(1,r)$, $\ket0\bra1$ and $\ket1\bra0$, with respective weights $u,v,v$. All three vectors lie within the kernel of the difference matrix, $\Phi_W(H)=H$. Based on the norm proof of Lemma 2, $C_1=a+d$. Equation (4) improves the lower bound factor of $k^{-2}$ in the product-state estimate to $k^{-1}$.
+\clearpage
+\section{Complete block decomposition for two qubits}
+\lead{Theorem 2 \quad Optimal two-qubit Schmidt ratio} Let $v_t=(\ket{00}+t\ket{11})/\sqrt{1+t^2}$ with $0\le t\le1$. The function $\gm(T_2(v_tv_t^\dagger))$ has a unique maximizer $t_*$ over these Schmidt ratios. Its maximum $\Lambda$ satisfies
+\[
+ \begin{aligned}
+ 0.02108966899362252882&<t_*<0.02108966899362252883,\\
+ 9.39936538583806981503&<\Lambda<9.39936538583806981504 .
+ \end{aligned}
+\]
+Therefore $C_2=\sqrt\Lambda>C_1$. Equation (1) remains unchanged under a local unitary transformation, as $T$ and $L_H$ are simultaneously conjugated. Schmidt decomposition thus covers all two-bit pure states.
+
+\lead{Coordinates} Sum by directly using $E_{ij}=\ket i\bra j$
+\[
+ 2\cT(E_{00})=\begin{pmatrix}3&0&0&-1\\0&3&0&0\\0&0&3&0\\-1&0&0&1\end{pmatrix},
+ \quad 2\cT(E_{01})=\begin{pmatrix}0&0&1&0\\1&0&0&1\\0&0&0&0\\0&0&1&0\end{pmatrix}.
+\]
+The other two operations involve reversing the rows and columns of the first matrix, and transposing the second matrix. Denote $c=1+t^2,p=t^2,q=t/4$. A real symmetric candidate $H=H(x,y,z,m)$ is constructed, without assuming that all optimal matrices have this shape. The asterisk fills in the symmetric terms.
+\[
+ H=\begin{pmatrix}x&0&0&z\\0&m&0&0\\0&0&m&0\\z&0&0&y\end{pmatrix},\qquad
+ G_s=\begin{pmatrix}
+ (mx-\frac94)c+\frac32p-sq &(mz+s\frac34)c-q\\
+ *&(my-\frac34)c-\frac32p-sq
+ \end{pmatrix}.
+\]
+{\small\[
+ F=\begin{pmatrix}
+ (x^2-\frac94)c+2p &(z^2-\frac14)c&\frac32c-p&2(xzc-q)\\
+ *&(y^2-\frac14)c-2p&\frac12c+p&2(yzc-q)\\
+ *&*&2(m^2-1)c&-4q\\
+ *&*&*&2(xy+z^2-\frac94)c
+ \end{pmatrix}.
+\]}
+Write $e_{4i+j}=\vct{E_{ij}}$, $0\le i,j<4$. Transform $c(L_H-T_2(v_tv_t^\dagger))$ by the congruence $B^\dagger(\cdot)B$ with the following orthogonal columns of $B$. The sums and differences have norm $\sqrt2$ and are left unnormalized. The resulting blocks are independent.
+\begin{itemize}\setlength\itemsep{0pt}
+\item $e_0,e_{15},e_5+e_{10},e_3+e_{12}$ gives $F$.
+\item $e_3-e_{12},e_5-e_{10},e_6,e_9$ gives $2cd_0,2cd_1,cd_2,cd_2$, where $d_0=xy-z^2-9/4,\ d_1=m^2-1/2,\ d_2=m^2-9/4$.
+\item For $s=\pm1$, $e_1+se_8,e_{13}+se_{11}$, and the corresponding transposed vectors, each yields $2G_s$.
+\end{itemize}
+\clearpage
+\section{Six equations defining the exact algebraic root}
+Fix $m=3/2$. Let
+\[
+ \ell=x^2+y^2+2z^2+2m^2,\quad f=1000\det F,\quad g=\det G_+,\quad
+ L=\ell-\lambda f-\mu g.
+\]
+Let $\xi=(x,y,z,t,\lambda,\mu)$, and take equation $P(\xi)=\nabla_\xi L=0$. The root on this page is used only to provide candidate points; overall optimality is ensured by the upper and lower bounds on the next two pages. $\Lambda=\ell(\xi_*)$: all coordinates denoted with asterisks have values at this root.
+
+\lead{Isolated box} The following six integers are divided by $10^{73}$ in order to obtain the center $\xi_0$. There is exactly one root within $\norm{\xi-\xi_0}_\infty\le10^{-40}$.
+{\footnotesize
+\begin{verbatim}
+18486103216781927440043551120977539420865642231033882533727753710173503403
+12173763854517940760084653576734479639611650020519496868588084439499340359
+168410726789380151953037141124542016436646472848793961615425520768541
+210896689936225288280600413931057831603216950799514054177204695536797876
+1126721186756642184893243827893465531968197162346363060967479831390625719
+12419140477515899166066687502776874858305523854031338269523728133335552953
+\end{verbatim}
+}
+Let $D=P'(\xi_0)^{-1}$. Rational elimination and term-by-term summation yield
+\[
+ \norm{P(\xi_0)}_\infty<10^{-68},\quad \norm D_\infty<140,\qquad
+ \max_i\sum_\alpha |[X^\alpha]P_i|\,|\alpha|^2 2^{|\alpha|}<2\cdot10^{13}.
+\]
+The last term also treats $m$ as a variable, controlling the sum of the absolute values of the second-order partial derivatives of each component by $2\cdot 10^{13}$ on the box. Multiplying by the box radius and the inverse Jacobian bound $140$ gives a bound below $1/2$ for the derivative of the iteration. Therefore, $\xi\mapsto\xi-DP(\xi)$ within the box has a constant Lipschitz less than $1/2$, and the center displacement is less than half the radius. By the contraction mapping theorem, a root exists and is unique. This root is isolated and defined by a rational polynomial; thus, all coordinates are real algebraic numbers.
+
+\lead{Eliminate the linear term near the root} Let $h=t-t_*$, $z_1=77/50000$. Solve using the derivative at the root
+\[
+ \begin{pmatrix}f_x&f_y\\g_x&g_y\end{pmatrix}
+ \binom{x_1}{y_1}=-\binom{f_t+f_z z_1}{g_t+g_z z_1}.
+\]
+The determinant interval excludes zero. The slopes satisfy $x_1\approx-0.01587781548$ and $y_1\approx0.02411073688$. The directional derivatives of $f$ and $g$ along $(x_1,y_1,z_1,1)$ vanish. Stationarity $\nabla_\xi L=0$ at the root and the constraint derivatives imply that the first derivative of the objective $\ell$ along this path vanishes. This assertion concerns the objective itself. The second-order remainder may therefore be divided by $h^2$.
+\clearpage
+\section{Rational inequalities for all Schmidt ratios}
+At $0\le t\le1/2$, take $m=3/2$ and use the path
+\[
+ x=x_*+x_1h-0.58h^2,\quad y=y_*+y_1h+0.69h^2,\quad
+ z=z_*+z_1h+0.03h^2.
+\]
+At $1/2\le t\le1$, take $x=1.87-0.32t,\ y=1.23+0.32t,\ z=0.01$ as well. Both paths are feasible at the junction; their connection is not required. All fractional parameters must be taken as exact rational numbers.
+
+\lead{Verification method} Let $F_i,G_{s,i}$ denote the order minor. In the first two columns of the table below, $h$ is used as the variable, and the three rows with diamonds are divided by $h^2$. The reason why the constant and linear terms are strictly zero is as explained on the previous page. The third column uses $t$ directly, without dividing by any factor. Each number represents the conservative lower bound of the polynomial within its interval.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Goal & $[-0.0211,0]$ & $[0,0.48]$ & $[0.5,1]$\\\midrule
+$x$ &1.8486&1.7073&1.55\\
+$d_0$&0.000175&0.000454&0.1268\\
+$F_1$&1.1676&1.1687&1.3426\\
+$F_2$&1.3754&1.3769&2.0541\\
+$F_3$&0.000857&0.003206&0.2710\\
+$\diamond\ F_4$&0.000675&0.003711&0.0627\\
+$G_{+,1}$&0.5185&0.4959&0.6437\\
+$\diamond\ G_{+,2}$&0.3628&0.2653&0.0614\\
+$G_{-,1}$&0.5230&0.5290&0.8937\\
+$G_{-,2}$&0.000151&0.001120&0.1785\\
+$\diamond\ (\Lambda-\ell)$&0.4635&0.2510&0.0429\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{How to recalculate the table} The root box, slope, and endpoints of $\Lambda$ are rounded out to 30 decimal places, and polynomial addition and multiplication are performed over rational intervals. For each interval $[a,b]$, write $p(a+(b-a)u)=\sum_{i=0}^n c_i u^i$, and take the minimum lower endpoint of all Bernstein coefficients $\sum_{i=0}^j c_i\binom ji/\binom ni$. The basis functions are non-negative and their sum equals one, thus they control the entire interval simultaneously.
+
+$x,d_0>0$ ensures $H\succ0$ and $d_1>0,d_2=0$. The minor of each block is positive and the highest-order minor is non-negative; all are positive semidefinite due to Schur. Thus, $\gm(T_2(v_tv_t^\dagger))\le\Lambda$, equality can only hold at $t=t_*$, and in this case, $F,G_+$ is one rank less.
+\clearpage
+\section{The lower and upper bounds coincide at the root}
+Let $T=T_2(v_{t_*}v_{t_*}^\dagger)$. The following values are taken at the root. The columns of $D_F,D_1,D_2$ are the unnormalized bases of $F$ in Section~6, $G_+$, and $G_+$ respectively. Construct
+\[
+ \begin{aligned}
+ W={}&1000\lambda c D_F(\adju F)D_F\trp
+ +\frac{\mu c}{4}\sum_{j=1}^2 D_j(\adju G_+)D_j\trp\\
+ &+\frac{L_m}{6}(e_6e_6\trp+e_9e_9\trp).
+ \end{aligned} \tag{6}
+\]
+Here, $L_m$ denotes first taking partial derivatives and then taking $m=3/2$, with values lying in $(2.12568,2.12569)$. Both $\lambda$ and $\mu$ are positive. The positive semidefinite block has corank one. In an eigenbasis its adjugate is the product of the nonzero eigenvalues times the orthogonal projection onto the kernel. Hence the adjugate is positive semidefinite with range in the kernel. Combining the block structure with $d_2=0$ yields $W\succeq0$ and $(L_H-T)W=0$. Transposing and swapping $G_+$ and $e_6,e_9$ results in $\tau W\tau=W$.
+
+\lead{Both diagonal and off-diagonal directions must be controlled} write
+\[
+ (1,d,e,h_0)\trp=\frac{(\adju F)_{\bullet0}}{(\adju F)_{00}},
+ \qquad r=\frac{(\adju G_+)_{10}}{(\adju G_+)_{00}}.
+\]
+The denominator is non-zero by the rational box test. Let
+\[
+ K_0=H(1,d,h_0,e),\quad
+K_1=E_{01}+E_{20}+r(E_{23}+E_{31}),\quad K_3=E_{12},\quad
+ K_2=K_1\trp,\quad K_4=K_3\trp .
+\]
+Then $W=\sum_{i=0}^4 w_i\ketbra{K_i}{K_i}$, where
+\[
+ w_0=1000\lambda c(\adju F)_{00},\quad
+ w_1=w_2=\mu c(\adju G_+)_{00}/4,\quad w_3=w_4=L_m/6 .
+\]
+Therefore, $\Phi_W(H)=\sum_i w_iK_iHK_i\trp$ has the same four-parameter shape as $H$, and direct multiplication can be used to verify it.
+
+Differentiate the four parameters of $H$ using $d\det F=\Tr((\adju F)dF)$. Each $G_+$ block has a factor of two, and each of the two $d_2$ directions contributes $2m\,dm$. Therefore
+\[
+ \Tr(W\,dL_H)=\lambda\,df+\mu\,dg+L_m\,dm=d\ell .
+\]
+The left and right ends are respectively equal to $2\Tr(\Phi_W(H)dH)$ and $2\Tr(HdH)$. The four directions span the real subspace in which they lie, hence $\Phi_W(H)=H$. Lemma 2 provides $\gm(T)=\Tr WT=\Lambda$; proof complete.
+\clearpage
+\section{Four-qubit construction and cancellation of the first-order term}
+\lead{Theorem 3 \quad Four-qubit improvement} There exists a four-qubit pure state $\psi$ that satisfies
+$\gm(T_4(\ket\psi\bra\psi))>\Lambda^2+4\cdot10^{-10}$. Thus, $C_4>C_2$. This proof only provides a lower bound.
+
+Continue with $v=v_{t_*},H,T,W,K_i,w_i$ from the previous page. Let $a=\ket{10}$ be the 2-th vector of a two-qubit computation basis (starting from zero), $\eta=10^{-5}$. The state used is
+\[
+            \psi=(v\otimes v-\eta a\otimes a)/\sqrt{1+\eta^2}.
+\]
+In the formulas of the following two blocks, $\ketbra M N$ represents the outer product of vectors. When two such matrices are taken as a tensor product, their rows and columns are also rearranged by blocks. Definition
+\[
+ G=\begin{pmatrix}
+ 0&1&0&0\\0&0&0&0\\-1&0&0&-87/125\\0&87/125&0&0
+ \end{pmatrix},\quad
+ P=\ketbra G{K_0},\quad R=\sum_{(i,j)\in\mathcal I}\alpha_{ij}\ketbra{K_i}{K_j},
+\]
+where $\mathcal I=((1,0),(0,2),(4,1),(2,3))$. Select real coefficients such that $\Phi_R(H)=\Phi_P(H)$, that is
+$\sum\alpha_{ij}K_iHK_j\trp=GHK_0\trp$. The entries on both sides can only be non-zero at $(0,1),(3,1),(2,0),(2,3)$. In this order, the determinant of the fourth-order coefficient matrix lies between $-13.771$ and $-13.770$, hence the solution is unique.
+
+Let $J\vct X=\vct{X\trp}$, $J'=J\otimes J$. Write
+\[
+ Z=P\otimes P-R\otimes R,\qquad
+ Y=Z+Z\trp+J'(Z+Z\trp)J',\qquad H'=H\otimes H .
+\]
+Then $\Phi_Y(H')=0$. First, $\Phi_Z(H')=0$ comes from the above four linear equations. The output of the real transpose term is its transpose. Let $S$ swap two qubits in a block. Each term can be checked individually
+\[
+ SHS=H,\quad SK_i S=K_i\trp,\quad SGS=-G\trp.
+\]
+Therefore, the outputs of $JPJ$ and $JRJ$ on $H$ are $-S\Phi_P(H)S$ and $S\Phi_R(H)S$, respectively. Since the signs of the two tensor products cancel each other out, the sum of the remaining two terms is also zero.
+
+By choosing $R$ in this way, the top eigenvalue of the dual constraint remains unchanged at order one, while the target gain corresponding to the input coherence term is preserved.
+\clearpage
+\section{Feasibility of the four-qubit dual matrix}
+Define $D=G\otimes G,\ D'=G\trp\otimes G\trp,\ K=K_0\otimes K_0$, set it as
+\[
+ E=\frac{3}{w_0^2}\big(\ketbra D D+\ketbra{D'}{D'}\big),\qquad
+ W_\eta=W\otimes W+\eta Y+\eta^2 E .
+\]
+All elements are real, and the whole set remains invariant under the $J'$ conjugate. All the following strict bounds can be recalculated using the Section~7 root box and Section~13 program.
+
+\lead{positive semidefinite} Five $\vct{K_i}$ are orthogonal, and all satisfy $w_i\norm{K_i}_F^2>1/3$. Therefore, $W\otimes W$ is strictly greater than $I/9$ within its own range. The four items generated by $R$ in $Y$ support this range, and $\norm R_F^2<82$. Due to $4\cdot82\eta<1/27$, one-third of $W\otimes W$ can absorb these four items. The remaining part contains at least
+$(2/3)w_0^2\ketbra K K$. The term generated by $P$, which is symmetric with respect to $K_0$, is
+\[
+        \eta\big(\ketbra{D+D'}K+\ketbra K{D+D'}\big).
+\]
+The remaining term $\ketbra K K$ is divided into two equal parts, and each part exactly forms a square with the corresponding cross term and the corresponding part of $\eta^2 E$, hence $W_\eta\succeq0$.
+
+\lead{Normalization} Given $\Phi_W(H)=H$. The calculation for rational intervals yields
+\[
+ \Tr(\Phi_W^8)<1.49,\quad \norm P_F^2<17,\quad \norm E_F<1100 .
+\]
+Self-adjointness and $0.92^8>0.49$ ensure that all eigenvalues except $H$ have a modulus less than $0.92$. The tensor product also satisfies this condition on the orthogonal complement of $H'$. Reordering preserves the Frobenius norm, thus $\norm{\Phi_Y}_{2\to2}\le4(17+82)<400$.
+
+Let $A=\Tr(E L_{H'})$. By dividing into blocks based on the orthogonal complement of the unit vector $\vct{H'}/\Lambda$, the first diagonal element of $\Phi_{W_\eta}$ is $d=1+\eta^2 A/\Lambda^2$, and the non-diagonal block norm is at most $u=1100\eta^2$, while the complement block norm is at most $0.92+400\eta+u<0.93$. This is because $\Phi_Y(H')=0$. Thus
+\[
+             \norm{\Phi_{W_\eta}}_{2\to2}\le N=d+20u^2 .
+\]
+In fact, the absolute value of the quadratic form of any unit vector is controlled by the largest eigenvalue of a second-order real matrix with diagonal entries $d,0.93$ and off-diagonal entries $u$, at most $d+u^2/(d-0.93)$. Therefore, $W_\eta/N$ is dual feasible.
+\clearpage
+\section{Numerical margin in the strict lower bound}
+Set $B=T_2(aa^\dagger)$, $C=T_2(va^\dagger)$. Here, $T,B,C$ is a real matrix. After linear expansion input,
+\[
+ (1+\eta^2)T_4(\psi\psi^\dagger)=
+  T\otimes T-\eta(C\otimes C+C\trp\otimes C\trp)+\eta^2 B\otimes B .
+\]
+Write $\langle U,V\rangle_F=\Tr(U\trp V)$. For ease of verification we list every retained term
+\[
+ \begin{aligned}
+ b_E&=\ip{E,T\otimes T}_F, & b'_E&=\ip{E,B\otimes B}_F,\\
+ s&=\ip{Y,C\otimes C}_F, & b&=(\Tr WB)^2 .
+ \end{aligned}
+\]
+Each of $T,B$ is orthogonal in the Frobenius inner product to $P,R$, their transposes and their conjugates by $J$. Likewise $C$ is orthogonal to $W,\ketbra G G,\ketbra{G\trp}{G\trp}$. These identities follow from the support patterns of the one-site matrices in Section~6. The rational interval calculation also requires each of these inner products to lie in the singleton interval $[0,0]$. Equation (2) gives
+\[
+ \gm(T_4(\psi\psi^\dagger))\ge
+ Q=\frac{\Lambda^2+\eta^2(b_E-2s+b)+\eta^4 b'_E}{(1+\eta^2)N}.
+ \tag{7}
+\]
+\begin{center}\small\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}lll@{}}
+\toprule
+quantity & Rational enclosed interval & Action\\\midrule
+$A$ & $(6498.66374,6498.66375)$ & Normalization\\
+$A-b_E$ & $(3.71086,3.71087)$ & Second-order cost\\
+$s$ & $(-11.69838,-11.69837)$ & Coherent terms\\
+$b$ & $(74.05734,74.05735)$ & Contribution $(\Tr WB)^2$\\
+$\Lambda^2$ & $(88.34806,88.34807)$ & Two pairs of product references\\
+\bottomrule
+\end{tabular}\end{center}
+More precise rational enclosures are provided
+\[
+ \begin{aligned}
+ 88.34806965700898336280&<Q<88.34806965700898336281,\\
+ 5.18136\cdot10^{-10}&<Q-\Lambda^2<5.18137\cdot10^{-10}.
+ \end{aligned}
+\]
+Therefore $C_4\ge Q^{1/4}>3.065838447450>C_2$. Here, $Q$ is a feasible lower bound. The above difference does not provide an upper bound for $C_4-C_2$. The strict separation of $\gm$ cannot be directly interpreted as an equal amount difference corresponding to the worst-case variance of four qubits per symbol; both require Section~4 for repetition and truncation.
+\clearpage
+\section{Reproduction instructions and review priorities}
+\lead{Precise program}\file{schmidt_exact.py} Only use the Python standard library. All comparisons use integers or rational numbers, and every truncation in interval operations is outward. Do not disable assertions. The output is generated in the same directory after execution \file{schmidt_exact.json}. The two columns in the near region and one column in the far region of the file correspond to the Section~8 table, and the decimal displayed value is truncated at the lower bound. The variable order is $x,y,z,t,m,\lambda,\mu$, where $m$ does not participate in the six-variable root finding.
+\begin{enumerate}\setlength\itemsep{3pt}
+\item Compare with Section~6, perform a tensor product using a unit matrix and swap the two intermediate binary bits. Calculate the difference between the $16\times16$ matrix after the change of basis and the specified block, and ensure that each of the 256 polynomial coefficient tables is empty.
+\item Create a contraction box using the integer center. Invert using rational elimination, and obtain a direct upper bound for the Jacobi variation. Use the root box to compute the path slope, extreme values, and each block. Excluding the dependence of the double zero on the analytic identity of Section~7, it is not sufficient to have only zeros in the interval.
+\item $K_i$ is given by the first column of the adjugate matrix, and the weighted sum and the eighth trace of the spectrum are calculated. $R$ is expressed by a fourth-order equation. All divisions exclude zero values in the denominator interval. The second-order increment is obtained directly by interval subtraction using equation (7), and the $\eta^4$ term is not discarded.
+\end{enumerate}
+
+\lead{Another set of implementations}\file{schmidt_matrices.py} Use NumPy to regenerate the matrix from six signed Pauli projections and Born probabilities. It does not import a precise program. Directly recover the direction from the five-dimensional kernel of the difference matrix, constrain the transpose partner and other weights, and solve the linear equation. Check 1,002 two-bit parameter points. The four-bit part traverses $6^4=1,296$ records, construct the complete $256\times256$ matrix, and obtain the spectrum of the reordering operator.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Calculation route & Normalization method & The amount exceeding $\Lambda^2$\\\midrule
+rational certificate & Use a strict upper bound $N$ & $>5.18136\times10^{-10}$\\
+Double-precision cross-check & Directly compute the spectral norm of the rearrangement & Approximately $5.40\times10^{-10}$\\
+\bottomrule
+\end{tabular}\end{center}
+
+The two normalizations account for the numerical difference. The second implementation can detect errors in index order, transposition and normalization. Numerical agreement alone cannot establish a strict inequality. The analytical steps include equality in the dual bound, the truncated sum of squares, elimination of zeros along the path and cancellation of the first-order term for four qubits. The interval certificate and numerical check do not constitute a formal verification.
+\clearpage
+\section{Comparison with published results and remaining questions}
+\lead{Measurement model} \href{https://arxiv.org/pdf/2002.08953\#page=26}{Huang, Kueng and Preskill} distinguish a single Pauli string, with bound $3^k$, from a general local observable of norm at most one, with bound $4^k$. The three-qubit counterexample in the local-shadow analysis excludes the proposed extension of the first bound to all such observables. The general exponential upper bound there has base $13/4$.
+
+\arxiv{2301.13229}{General measurement framework for Innocenti, etc} Provide the background of unbiased reconstruction. \arxiv{2601.16266}{Caprotti, Morris and Dakić} Discuss the post-processing of nonadaptive shadow tomography. \arxiv{2610.04621}{Nie and coauthors} Considering bilateral local randomization, fixed unitary intermediate states, and fully supported Pauli strings. Allowing measurement entanglement itself, pre-specifying targets, or optimizing individual Pauli strings can alter the problem. What changes here is the entanglement depth of the input state.
+
+\lead{Matrix tools}\arxiv{2002.12273}{Kalenda, Peralta and Pfitzner} Discuss the constant of the inequality for the small Grothendieck. \arxiv{2502.01611}{Fawzi and others multi-index Schatten norm operation} and\arxiv{2604.14055}{Research on dual-index quasi-norm} Provide nearby literature on checking the multiplicativity of tensors. This paper directly proves the dual, multiplicativity, and constant bounds used, without advocating for related tools or claiming all equivalent formulations are novel.
+
+
+\subsection*{Boundary}
+\begin{itemize}\setlength\itemsep{2pt}
+\item Resolved the proposed problem "Whether the separable input provides the exponent base for all states" and its two-bit grouping version. The answers to both are negative.
+\item Theorem~3 in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R119/papers/0003/main.pdf}{R119, paper~0003} gives $C_2<C_3\le C_4$. Whether $C_3<C_4$ remains open, as do the optimal four-qubit value and the existence of a finite depth attaining the unrestricted rate.
+\item For any fixed depth, an exponential and polynomial bound is provided, but there is no exact variance or optimal polynomial pre-factor for all $k$. The related conclusions do not cover any biased, multiple, or measurement-specific estimates.
+\end{itemize}
+\end{document}

@@ -1,0 +1,50 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec,adjustbox}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{RGB}{20,48,68}
+\definecolor{sea}{RGB}{5,100,98}
+\definecolor{slate}{RGB}{65,81,94}
+\hypersetup{pdftitle={Mathematical overview},pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0},colorlinks=true,linkcolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\footnotesize Computation and Complexity}
+\fancyhead[R]{\footnotesize First edition v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}
+\newcommand{\lead}[1]{\par{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{ink}#1}\par\vspace{.5em}}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\loc}{P_{\overline{\rm LOCC}}}
+\newcommand{\sep}{P_{\rm SEP}}
+\newcommand{\one}{P_{\to}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\begin{document}
+\titleline{Two bands strictly outperform one in optical channel equality testing}
+\lead{Reduction to a one-dimensional Gaussian problem}
+Consider two unknown memoryless channels, each with one input mode and fixed finite output dimension $q\ge2$. Each query uses a fresh coherent state. The input may depend on earlier classical outcomes, and joint measurements of outputs are allowed. The alternative requires a full trace-norm separation of at least $\varepsilon$, allowing an arbitrary reference system and a mean photon number bounded by $E>0$. For an error bound $\alpha\in(0,1/4]$ of each type, set $A=\log(1/\alpha)$ and $K=16E/\varepsilon^2$. Without an additional brightness constraint, the worst-case query budget $T$ in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R082}{R082} satisfies
+\[
+       \log(T/A)=K+\mix\sqrt K+o(\sqrt K),\qquad \varepsilon\to0 .
+\]
+The second coefficient here faces a problem. Whether by studying only the precise exchange between vacuum and a specified photon layer, the same coefficient can be obtained or not?
+
+\lead{Strict separation with two bands}
+For standard Gaussian measure $\gamma$, let $f_i\in L^2(\gamma)$ be real, supported on $[r_i,\infty)$ and normalized by $\int f_i\,d\gamma=1$. Write $f_{i,n}$ for its coefficients in the orthonormal Hermite basis. For probability weights $p_i$, require
+\[
+                \sup_{n\ge1}\sum_i p_i f_{i,n}^2<1.
+\]
+Write $r_*$, $r_{\le2}$ and $\mix$ for the suprema of $\sum_i p_i r_i$ over admissible mixtures with one band, at most two bands and any finite number of bands, respectively. The certificates give
+\[
+ \boxed{\quad 1.278<r_*<1.286,\qquad \mix\ge r_{\le2}>1.31067875 .\quad}
+\]
+Thus $r_{\le2}-r_*>0.02467875$. Whether $\mix=r_{\le2}$ remains open. The spline vanishes for \(t\ge1.286\) because its largest knot is \(1.286\). The comparison function is supported on \(t\ge r\ge1.286\), so their inner product vanishes. This argument does not extend to general mixtures.
+\lead{Control of the infinite tail} The two profiles begin at $1.100$ and $1.405$, each with 58 step knots. The weights are $1237/4000$ and $2763/4000$. Through order $238\,000$ the weighted square sums are at most $0.999620773315$. For higher orders the energy estimate for the Hermite differential equation bounds their square roots by $0.929$. The resulting strict slack permits a small simultaneous shift to the right followed by renormalization. \end{document}

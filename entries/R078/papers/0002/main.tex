@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Weighted costs of differentiating binomial expectations}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Differentiating binomial expectations}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Weighted costs of differentiating\\[.22em]binomial expectations at an endpoint}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+
+
+\begin{abstract}
+A bounded scoring rule on a binomial count defines a polynomial $f$ of the success probability. We determine the weighted total variation needed to approximate its $j$th derivative at zero by a signed combination of function values, uniformly over all bounded scoring rules. For $T$ trials, accuracy $\delta T^j$ and weight $x^\beta$ with $0\le\beta\le j$, the optimal cost is of order $(T\min\{T,\log(1/\delta)\})^{j-\beta}$ for fixed $j$ and sufficiently small $\delta$. A one-sided grid of squared integers gives the upper bound. A truncated, rescaled Chebyshev polynomial times a binomial factor gives the lower bound. Two consequences explain the logarithmic loss of certain uniform interpolation steps in quantum purity lower bounds. These consequences constrain the interpolation method, without claiming a logarithmic loss for the underlying estimation problem.
+\end{abstract}
+
+\section{The approximation problem}
+For integers $T\ge j\ge1$ let
+\[
+ \mathcal B_T=\left\{ f(x)=\sum_{h=0}^T a_h
+            \binom T h x^h(1-x)^{T-h}:\ |a_h|\le1,\ a_h\in\mathbb R\right\}.
+\]
+Equivalently $f(x)=\E a_N$ for $N\sim\operatorname{Bin}(T,x)$. Thus $\mathcal B_T$ describes all expectations obtainable by applying bounded real scoring rules to $T$ independent Bernoulli observations with the same success probability. Even a score depending on the entire binary string gives a function of this form by conditioning on the count.
+
+Suppose one can evaluate $f$ at probabilities $x\in[0,1]$. We seek a signed linear rule $\int f\,d\Lambda$ for the endpoint derivative, with $\Lambda$ any finite signed Borel measure on $[0,1]$. Write
+\begin{align*}
+ E_j(\Lambda)&=\sup_{f\in\mathcal B_T}
+           \left|\int f\,d\Lambda-f^{(j)}(0)\right|,\\
+ V_\beta(\Lambda)&=\int x^\beta\,d|\Lambda|(x),\qquad 0\le\beta\le j .
+\end{align*}
+Here $x^0=1$ including at zero. For a finite rule, independent deterministic errors of absolute value at most $\eta x^\beta$ at the distinct evaluation points can change its result by exactly $\eta V_\beta(\Lambda)$ in the worst case. This makes the weighted cost a measure of stability. A second interpretation is the total size of nonnegative increments in a randomized perturbation argument, given in Section~4.
+
+\begin{theorem}\label{th:main}
+For every fixed $j\ge1$, all $T\ge j$, $0\le\beta\le j$ and $0<\delta\le j!/(2j^j)$, set
+\[
+ n_*=\min\{T,\log(1/\delta)\}.
+\]
+There are positive constants $c_j,C_j$ depending only on $j$ such that
+\[
+ c_j (T n_*)^{j-\beta}
+ \le \inf_{\Lambda:\ E_j(\Lambda)\le\delta T^j} V_\beta(\Lambda)
+ \le C_j (T n_*)^{j-\beta}.
+\]
+The upper bound uses a finite rule with $O_j(n_*)$ nodes independent of the score. The same conclusion holds for $\delta=0$ with $n_*=T$.
+\end{theorem}
+
+The result gives the cost for exact differentiation as a limiting case. At accuracy $\delta=T^{-\gamma}$ with fixed $\gamma>0$ it gives order $(T\log T)^{j-\beta}$ as $T$ tends to infinity. All logarithms are natural. The proof is elementary and needs no asymptotic equivalence or continuous approximation of the binomial counts.
+
+\section{Upper bound by one-sided interpolation}
+We first construct a grid on the nonnegative line in auxiliary coordinates. Fix a set $E$ of $j+1$ distinct positive integers that are not perfect squares, for example the first $j+1$ such integers. For $r\ge j$ an integer set
+\[
+ \mathcal S_r=\{0,1^2,2^2,\ldots,r^2\}\cup E.
+\]
+Let $\ell_u$ be the Lagrange basis polynomial for $u\in\mathcal S_r$ and $d_u=\ell_u^{(j)}(0)$. Thus for all polynomials $p$ of degree at most $r$,
+\begin{equation}\label{eq:rule}
+ \sum_{u\in\mathcal S_r}d_u p(u)=p^{(j)}(0).
+\end{equation}
+
+\begin{lemma}\label{lem:weights}
+For a constant depending only on $j$,
+\[
+ \sum_{u\in\mathcal S_r}|d_u|(1+u^j)\le C_j .
+\]
+\end{lemma}
+\begin{proof}
+At $u\ne0$,
+\[
+ \ell_u(z)=\frac{z}{u}
+ \prod_{v\ne0,u}\frac{v}{v-u}
+ \prod_{v\ne0,u}(1-z/v),
+\]
+with all products over grid points. The coefficient of $z^{j-1}$ in the last product has absolute value at most $(\sum_{v\ne0}1/v)^{j-1}/(j-1)!$, bounded in terms of $j$ since the grid consists of squares and a fixed finite set. Hence $|d_u|\le C_j|\ell_u'(0)|$. For $u=i^2$ the factors from the other positive square nodes obey
+\[
+ \prod_{\substack{1\le h\le r\\h\ne i}}\frac{h^2}{|h^2-i^2|}
+ =\frac{2(r!)^2}{(r-i)!(r+i)!}\le2 .
+\]
+The factors from $E$ have product bounded by $C_j i^{-2(j+1)}$. Including the initial factor $1/i^2$ gives $|d_{i^2}|\le C_j i^{-2j-4}$. For $u\in E$ the products over square nodes are bounded since their tail factors are $1+O_j(h^{-2})$. The weight at zero is controlled by $\sum d_u=0$ from \eqref{eq:rule}. This proves the estimate.
+\end{proof}
+
+Choose an integer $r$ between $j$ and $T$ below. Write
+\[
+ s=\frac{\eta_j}{T r},\qquad
+ \Lambda=s^{-j}\sum_{u\in\mathcal S_r} d_u\,\delta_{su},
+\]
+where $\delta_z$ denotes unit mass at $z$ and $\eta_j>0$ is a sufficiently small fixed constant. Since $\max\mathcal S_r\le B_j r^2$ for a fixed $B_j$, taking $\eta_j\le1/B_j$ ensures $0\le su\le1$. By Lemma~\ref{lem:weights} and $u^\beta\le1+u^j$,
+\[
+ V_\beta(\Lambda)\le C_j(Tr)^{j-\beta}.
+\]
+At $r=T$, \eqref{eq:rule} shows exact differentiation.
+
+For $r<T$ recall that the derivative of a degree-$T$ Bernstein polynomial has Bernstein coefficients $T(a_{h+1}-a_h)$ in degree $T-1$, by direct differentiation. Consequently
+$\sup_{[0,1]}|f^{(r+1)}|\le(2T)^{r+1}$ for $f\in\mathcal B_T$. Taylor expansion at zero through degree $r$ has remainder at any grid point $su$ bounded by
+\[
+ \frac{(2Tsu)^{r+1}}{(r+1)!}
+ \le\left(\frac{2e B_j\eta_j r}{r+1}\right)^{r+1}
+ \le 4^{-(r+1)}
+\]
+after fixing $\eta_j\le1/(8eB_j)$. The Taylor polynomial is differentiated exactly by \eqref{eq:rule} after scaling. Thus $E_j(\Lambda)\le C_j T^j r^j 4^{-(r+1)}$. For $\delta>0$ take
+\[
+ r=\min\{T,\lceil C_j'(1+\log(1/\delta))\rceil\}
+\]
+with $C_j'$ sufficiently large. This gives $j\le r=O_j(n_*)$ and the required error. Take $r=T$ for $\delta=0$. The rule is independent of $\beta$ and works simultaneously for all allowed weights.
+
+\section{Lower bound by a localized polynomial}
+The point is to construct a witness with a large derivative relative to its weighted supremum, while keeping its Bernstein coefficients small. Write $\|p\|_{B,T}$ for the largest absolute Bernstein coefficient at degree $T$.
+
+\begin{lemma}\label{lem:witness}
+For $2j\le n\le T/2$ there is a degree-at-most-$T$ real polynomial $p$ with
+\begin{align*}
+ \|p\|_{B,T}&\le6^n,\\
+ |p(x)|&\le C_j(T n x)^\beta\qquad (0\le x\le1),\\
+ |p^{(j)}(0)|&\ge b_j(Tn)^j
+\end{align*}
+where $b_j>0$ depends only on $j$.
+\end{lemma}
+\begin{proof}
+Let $\mathsf T_n$ be the Chebyshev polynomial defined by $\mathsf T_n(\cos t)=\cos(nt)$. Put
+\[
+ \mathsf T_n(1-2z)=\sum_{h=0}^n (-1)^h u_h z^h,\qquad
+ u_h=\frac{4^h}{(2h)!}\prod_{\ell=0}^{h-1}(n^2-\ell^2) .
+\]
+The formula follows by substituting the power series in
+$z(1-z)p''+(1/2-z)p'+n^2 p=0$, obtained by differentiating the cosine identity, starting with $u_0=1$. All $u_h$ are nonnegative. Their sum is $\mathsf T_n(3)\le6^n$ by the hyperbolic cosine expression of the same polynomial for arguments at least one.
+
+Use $k=\lceil\beta\rceil$ with $k=0$ for $\beta=0$. Define
+\begin{equation}\label{eq:witness}
+ z=\frac{Tx}{16n},\qquad
+ p(x)=(1-x)^{T-n}\sum_{h=k}^n(-1)^h u_h z^h .
+\end{equation}
+For each $h$, the polynomial $(1-x)^{T-n}x^h$ has one nonzero Bernstein coefficient at degree $T-n+h$, namely $1/\binom{T-n+h}{h}$. Raising the degree to $T$ cannot increase the largest coefficient magnitude. Indeed a single degree elevation replaces each interior coefficient by a convex combination of its neighbors and preserves the two endpoints. For $1\le h\le n$,
+\[
+ \binom{T-n+h}h\ge (T/(2h))^h,\qquad
+ \frac{(T/(16n))^h}{\binom{T-n+h}h}\le1 .
+\]
+For $h=0$ the ratio is one. This proves $\|p\|_{B,T}\le\sum_h u_h\le6^n$.
+
+Write $v=Tnx$. When $v\le1$, $u_h z^h\le(v/4)^h/(2h)!$, giving $|p(x)|\le C v^k\le C v^\beta$. When $v\ge1$, first use the full Chebyshev sum. Its product with $(1-x)^{T-n}$ has magnitude at most one for $z\le1$. For $z>1$, $\mathsf T_n(2z-1)\le(4z)^n$ and $(1-x)^{T-n}\le e^{-Tx/2}=e^{-8nz}$, so the same upper bound holds. The subtracted terms $0\le h<k$ contribute at most $C_j v^\beta$ by $u_h z^h\le(v/4)^h/(2h)!$ and $h\le\beta$. This proves the weighted bound including the case $k=0$.
+
+All contributions to the degree-$j$ Taylor coefficient of \eqref{eq:witness} have sign $(-1)^j$. The term $h=j$ is present since $k\le j$, so
+\[
+ |p^{(j)}(0)|\ge j!u_j\left(\frac T{16n}\right)^j
+ \ge \frac{j!}{(2j)!}\left(\frac3{16}\right)^j(Tn)^j .
+\]
+The last step uses $\ell<j\le n/2$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+For a rule of error at most $\delta T^j$, applying it to $p/6^n$ shows
+\[
+ C_j (Tn)^\beta V_\beta(\Lambda)
+ \ge b_j(Tn)^j-6^n\delta T^j .
+\]
+For $\delta>0$ take $n=\lfloor\min(T/2,\log(1/\delta)/(2\log6))\rfloor$, and for $\delta=0$ use $n=\lfloor T/2\rfloor$. When $n_*$ exceeds a sufficiently large constant depending on $j$, this gives $n\ge2j$, $n\asymp n_*$ and $6^n\delta\le\sqrt\delta\le b_j/2$. Thus $V_\beta(\Lambda)\ge c_j(T n_*)^{j-\beta}$.
+
+For bounded $n_*$ use the single count score $p(x)=\binom Tj x^j(1-x)^{T-j}$, already in $\mathcal B_T$. It is bounded by $\min(1,(Tx)^j)\le(Tx)^\beta$. Its derivative of order $j$ at zero is $T(T-1)\cdots(T-j+1)\ge (j!/j^j)T^j$. The prescribed upper bound on $\delta$ now gives $V_\beta(\Lambda)\ge c_j T^{j-\beta}$, sufficient in this range. This proves both bounds, including exact differentiation.
+\end{proof}
+
+\section{Consequences for two perturbation rules}
+These statements concern scalar derivative extraction with a uniform error requirement. A pulse is a term with a real signed weight and an evaluation at a nonnegative point. The two budgets describe a mixed derivative and a one-sided second derivative. For a distinct application of signed weights to purity estimation, see \cite{Seed}. The claims do not require that a pulse itself be a quantum state.
+
+\begin{corollary}\label{cor:mixed}
+Let $D>0$, $T\ge1$ and $0\le\delta\le1/2$. Consider rules specified by finitely many $x_i\in[0,1]$, $y_i,w_i\in\mathbb R$ satisfying
+\[
+ \sup_{f\in\mathcal B_T}\left|
+ D\sum_i w_i y_i f(x_i)-f'(0)\right|\le\delta T .
+\]
+The minimum order of the product of the two budgets
+\[
+ P=\sum_i|w_i|x_i,\qquad Q=\sum_i|w_i|y_i^2
+\]
+is $P Q=\Theta(T n_*/D^2)$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{th:main} with $j=1,\beta=1/2$ to $\Lambda=D\sum_i w_i y_i\delta_{x_i}$. Then
+\[
+ c\sqrt{T n_*}\le V_{1/2}(\Lambda)
+ \le D\sum_i|w_i y_i|\sqrt{x_i}\le D\sqrt{P Q}.
+\]
+Conversely take the finite upper-bound rule $\sum_i\lambda_i\delta_{x_i}$ of Theorem~\ref{th:main}. For $x_i>0$ take $y_i=\sqrt{x_i}$ and $w_i=\lambda_i/(D y_i)$. These terms contribute $V_{1/2}(\Lambda)/D$ to each budget. At $x_i=0$ choose $y_i$ positive and sufficiently small and again set $w_i=\lambda_i/(D y_i)$. This contributes zero to $P$ and arbitrarily little to $Q$. Thus the infimum has the asserted order.
+\end{proof}
+
+\begin{corollary}\label{cor:second}
+Let $D>0$, $T\ge2$ and $0\le\delta\le1/4$. Among finite rules with $x_i\in[0,1]$ satisfying
+\[
+ \sup_{f\in\mathcal B_T}\left|
+ D^2\sum_i w_i f(x_i)-f''(0)\right|\le\delta T^2 ,
+\]
+the infimum of $\sum_i|w_i|x_i$ is of order $T n_*/D^2$.
+\end{corollary}
+\begin{proof}
+This is Theorem~\ref{th:main} with $j=2,\beta=1$ after scaling the weights by $D^2$. The upper-bound construction is finite.
+\end{proof}
+
+\paragraph{A limitation of the uniform interpolation strategy.}
+For a mixed derivative rule tested against the separable functions $(x,y)\mapsto y f(x)$, Corollary~\ref{cor:mixed} applies directly. Suppose a proof additionally imposes budgets $P\le C$ and $Q\le C/(D m^2)$, where $m$ is a positive parameter. At precision $\delta=T^{-\gamma}$ with fixed $\gamma>0$ and large $T$ these requirements force
+\[
+ Tm^2\log T=O_{C,\gamma}(D).
+\]
+For \(m\asymp T^2/D\) this gives \(T^5\log T=O(D^3)\), with constants also depending on those in \(\asymp\). Here \(x\) may represent a nonnegative displacement and \(y\) the signed displacement in a second direction. Fixed factors in the mixed derivative can be absorbed into \(D\) in Corollary~\ref{cor:mixed}. For the one-sided second derivative at the same precision, \(n_*=\Theta(\log T)\). Corollary~\ref{cor:second} gives a cost of order \(T\log T/D^2\) per unit of signed covariance weight, or \(T\log T\) before normalization. Both conclusions follow from the scalar hypotheses just stated.
+
+\paragraph{Scope of the obstruction.}
+The lower bounds here require approximation for the entire binomial score class with respect to the indicated variables. They do not require, or establish, that all those scores arise after conditioning on a particular state and measurement frame in a quantum experiment. A proof using cancellations across measurement directions, nonuniform errors or a different family of priors could avoid the scalar obstruction. It would be invalid to infer an upper bound on the quantum sample complexity from either corollary. This manuscript is an internal paper pending independent review. No claim of priority for the approximation theorem is made.
+
+\begin{thebibliography}{9}
+\bibitem{Seed} Yang-Guang Yang. \emph{A short-seed lower bound for purity estimation}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R075/papers/0005/main.pdf}{R075, paper~0005}. Sections~5--8.
+
+\end{thebibliography}
+\end{document}

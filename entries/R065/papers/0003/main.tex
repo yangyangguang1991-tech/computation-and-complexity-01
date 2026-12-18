@@ -1,0 +1,343 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Sharp copy complexity for Pauli tomography and a budget of disjoint pairs}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Quantum state tomography}
+\fancyhead[R]{\small\color{ink}CC-01 \quad v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dt}{d_{\rm tr}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\emergencystretch=2em
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity \quad / \quad Vol. 1}}\\[1.5em]
+{\LARGE\bfseries\color{ink}Sharp copy complexity for Pauli tomography\\[.25em] and a budget of disjoint pairs}\\[1em]
+{\small Yang-Guang Yang \qquad CC-01 \quad v1.0.0}
+\end{center}
+\begin{abstract}
+Estimating an arbitrary $n$-qubit state to trace distance $\eps$ by adaptive single-qubit measurements requires $\Theta(10^n/\eps^2)$ copies. This establishes the rate conjectured by Acharya, Dharmavarapu, Liu and Yu in the small-error regime. More generally, one convex design problem characterizes the minimax rate for families closed under Pauli conjugation that can measure each Pauli sharply. The converse uses an anisotropic Gaussian perturbation and a covariance inequality for the complete adaptive transcript. For at most $m$ disjoint pairs per copy we give a uniform constant-factor formula. With unrestricted rematching, one layer of pair measurements attains $\Theta(8^n/\eps^2)$ exactly when $n-2m=O(\sqrt n)$. A fixed perfect matching has cost $\Theta(76^{n/2}/\eps^2)$. All rates hold uniformly for $0<\eps\le \eps_*<2/(3\pi)$.
+\end{abstract}
+
+\section{Problem and results}
+Let $D=2^n$, $n\ge1$. Each round uses one fresh copy of an unknown density operator $\rho$ on $\mathbb C^D$. The experimenter chooses a POVM in a specified family $\M$ using the classical history and private randomness. There is no quantum memory between rounds. Let $T_\M(\eps)$ denote the smallest worst-path copy budget with which an estimator satisfies
+\[
+  \Pr_\rho\{\dt(\widehat\rho,\rho)\le\eps\}\ge 2/3
+  \quad\text{for every }\rho,\qquad
+  \dt(\sigma,\rho)=\tfrac12\norm{\sigma-\rho}_1 .
+\]
+Throughout, fix $0<\eps_*<2/(3\pi)$ and let $0<\eps\le\eps_*$. The constants below can depend on $\eps_*$ and on the fixed success level, which may be replaced by any constant strictly between $1/2$ and $1$. No lower cutoff on $\eps$ is imposed. Our sample bounds concern information and do not assume an efficient optimizer for an abstract family.
+
+Write $\PP$ for the nonidentity Hermitian Pauli strings with letters $I,X,Y,Z$ and positive overall sign. For a POVM $M$ write its operator measure as $D E_y\,d\nu(y)$, where $\nu$ is the probability law at $I/D$ and $E_y$ has trace one and is positive almost everywhere. This follows by taking the trace measure and its entrywise Radon--Nikodym derivatives. For a discrete effect $M_y$ we simply have $E_y=M_y/\tr M_y$. Set
+\begin{equation}\label{eq:design}
+ b_P(y)=\tr(P E_y),\qquad \lambda_P(M)=\int b_P^2\,d\nu,\qquad
+ \C=\min_{\ell\in\overline{\operatorname{conv}}\{\lambda(M):M\in\M\}}
+              \sum_{P\in\PP}\ell_P^{-1}.
+\end{equation}
+A zero coordinate costs infinity. The design uses the squared response to a Pauli direction at the maximally mixed state.
+
+\begin{theorem}[Design characterization]\label{th:main}
+Suppose $\M$ is closed under conjugating all its effects by a common Pauli and
+$\sup_{M\in\M}\lambda_P(M)\ge\beta>0$ for every $P\in\PP$, with $\beta$ independent of $n$. Then
+\[
+ T_\M(\eps)=\Theta_\beta(\C/\eps^2).
+\]
+The upper bound is nonadaptive. The lower bound uses only the coordinate condition. It also applies to protocols with a uniform expected budget.
+\end{theorem}
+
+In particular the coordinate condition holds with $\beta=1$ when each Pauli is measurable by some allowed setting, possibly by grouping its outcomes. The requirement is quantitative. Informational completeness alone gives no such constant.
+
+\begin{theorem}[Disjoint pairs]\label{th:pairs}
+Let $0\le m\le\lfloor n/2\rfloor$ and $s=n-2m$. Allow all measurements whose normalized effects are convex combinations of products of states on disjoint blocks of size one or two with at most $m$ pairs. The partition may vary across terms, outcomes and histories. Define
+\begin{equation}\label{eq:saddle}
+ L_{n,m}=\max_{1\le t\le3}
+ \frac{(1+3t)^{2n}}{(1+t^2)^s(1+3t^4)^m}.
+\end{equation}
+The optimal copy budget is $\Theta(L_{n,m}/\eps^2)$, uniformly in $n,m$. For the upper bound it suffices to randomly permute sites, use independently rotated Bell bases on the pairs and single-qubit Pauli bases elsewhere. If $s=0$ the construction leaves one pair split into singles.
+\end{theorem}
+
+At $m=0$ the maximizer is $t=3$ and $L_{n,0}=10^n$. The lower bound covers arbitrary separable effects and the upper bound uses only Pauli settings. This answers the conjecture following Theorem 1.2 in \cite{ADLY} in the stated accuracy regime and closes the $\sqrt n$ gap in \cite{ADLY2}. For the full trace norm as loss, replace the allowed error by twice the trace-distance error. We make no claim for all errors approaching one.
+
+Bell bases on fixed blocks were investigated in \cite{Ippoliti}. Changing the matching restores the missing supports with a different cost. Cho and Kim \cite{ChoKim} study shallow circuits and rank-dependent recovery. Here we ask for the worst case over all states and allow only one layer of disjoint pairs. The effects in the lower bound can be more general than such circuits. Our upper bound for a variable matching assumes arbitrary connectivity.
+
+\section{Design and estimator}
+Pauli orthogonality gives $\sum_{P\in\PP}\lambda_P(M)=D\int\tr(E_y^2)\,d\nu-1\le D-1$. Hence, with $d=D^2-1$,
+\begin{equation}\label{eq:bounds}
+ d^2/(D-1)\le \C\le d^2/\beta.
+\end{equation}
+The upper inequality follows by mixing a near-best measurement for each coordinate and taking a limit. Compactness gives a minimizer $\ell$. Differentiating along every feasible segment gives
+\[
+ \sum_P \lambda_P(M)/\ell_P^2\le \C .
+\]
+Define $v_P=1/(\C\ell_P)$. These numbers satisfy
+\begin{equation}\label{eq:dual}
+ \sum_P v_P=1,\qquad \sum_P v_P^2\lambda_P(M)\le1/\C,\qquad
+ v_{\max}\le(\beta\C)^{-1/2}.
+\end{equation}
+The last inequality uses the coordinate condition separately for each $P$. In particular $D v_{\max}=O_\beta(D^{-1/2})$.
+
+For the upper bound, take a finite mixture with design $\ell'$ and cost at most $2\C$. Record the mixture index. In each trial conjugate the POVM by a uniform Pauli $Q$ and record $Q$ as well. Let $Q P Q^\dagger=\chi_P(Q)P$. Relative to the reference outcome law for this trial, the likelihood is
+\[
+ 1+\sum_{P\in\PP}\tr(P\rho)\chi_P(Q)b_P(y).
+\]
+The signs are distinct nontrivial characters on the Pauli labels modulo phase. Thus $a_P=\chi_P(Q)b_P(y)/\ell'_P$ has mean $\tr(P\rho)$ and second moment $1/\ell'_P$ for every $\rho$. For the averages $\bar a_P$ over $T$ trials put $Y=(I+\sum_P\bar a_P P)/D$. Then
+\[
+ \E\norm{Y-\rho}_F^2\le 2\C/(DT).
+\]
+Project $Y$ in Frobenius norm onto the closed convex set of states. Projection is nonexpansive, and $\norm{X}_1\le\sqrt D\norm{X}_F$. Markov's inequality proves the claimed upper bound.
+
+\section{The Gaussian prior}
+We give details of the spectral estimates because a factor growing with $n$ in the spectral norm would weaken the result at constant error. For independent standard real Gaussians $g_P$ put
+\[
+ H=H(g)=\sum_{P\in\PP}\sqrt{v_P}\,g_P P.
+\]
+\begin{lemma}\label{lem:gauss}
+Uniformly for weights as in \eqref{eq:dual}, for each fixed $\delta>0$,
+\[
+ \Pr\{\norm H_{\op}>2+\delta\}=o(1),\qquad
+ \E\norm H_1/D=8/(3\pi)+o(1).
+\]
+\end{lemma}
+\begin{proof}
+We have $\E H^2=I$. The operator norm of the covariance of the vectorized matrix is $D v_{\max}$ by orthogonality of the matrices $P/\sqrt D$. The Gaussian matrix estimate of Bandeira, Boedihardjo and van Handel \cite[Corollary 2.2 and Lemma 2.5]{BBH} gives
+\[
+ \E\norm H_{\op}\le 2+C_0(Dv_{\max})^{1/4}(\log D)^{3/4}.
+\]
+The map $g\mapsto H$ is $\sqrt{D v_{\max}}$-Lipschitz into Frobenius norm. Gaussian Poincar\'e therefore bounds the variance of the operator norm by $D v_{\max}=o(1)$.
+
+For the second assertion consider the expected empirical eigenvalue distribution. Odd moments vanish. By the Gaussian pairing identity, each pairing in moment $2k$ contributes a normalized trace averaged over independent chord labels with law $v$. Commuting equal labels together gives the product of the commutation signs over crossing pairs. A noncrossing pairing contributes one. If two chords cross, condition on all other labels. Up to a fixed sign the remaining average has matrix
+$K_{PQ}=(-1)^{[P,Q]}$ between two signed copies of $v$, where $[P,Q]$ is the binary symplectic form. Extend $v$ by zero at the identity. Character orthogonality gives $\norm K_{\op}=D$. The contribution is bounded in absolute value by $D\sum v_P^2\le Dv_{\max}$.
+
+For each fixed $k$ only noncrossing pairings survive in the limit. Their number is the Catalan number $\binom{2k}{k}/(k+1)$, by splitting at the chord containing the first endpoint. These are the even moments of the semicircle density $\sqrt{4-x^2}/(2\pi)$ on $[-2,2]$. Moment convergence gives weak convergence since the limit is compactly supported and the higher even moments are bounded. The common second moment one gives uniform integrability of $|x|$. Integrating $|x|$ yields the claimed limit. The argument works along every admissible sequence of weights.
+\end{proof}
+
+\section{A converse for the complete transcript}
+Write $V=\operatorname{diag}(\sqrt{v_P})$. If $f(g)=F(Vg)$ for a bounded Lipschitz function $F$ of Euclidean Lipschitz constant $K$, and $h$ is Lipschitz with compact support, then
+\begin{equation}\label{eq:cov}
+  |\Cov(f(g),h(g))|\le K\,\E\norm{V\nabla h(g)}_2 .
+\end{equation}
+Indeed take an independent copy $g'$ and differentiate
+$\E[f(u g+\sqrt{1-u^2}g')h(g)]$ for $0<u<1$. Integration by parts in $g$ and $g'$ cancels the two terms involving second derivatives of $f$. The derivative equals
+$\E\langle\nabla f(u g+\sqrt{1-u^2}g'),\nabla h(g)\rangle$.
+Integrating from zero to one proves \eqref{eq:cov} for smooth functions, and convolution approximation gives the Lipschitz case. The smoothing can be done in the argument of $F$ to preserve $K$. Taking the two functions equal and applying Cauchy--Schwarz also gives the Gaussian Poincar\'e inequality, by truncation for functions of at most linear growth.
+
+\subsection{Separating reliable reconstruction from an independent guess}
+Fix $c$ with $3\pi/4<c<1/(2\eps_*)$, put $a=c\eps$, and choose $\delta>0$ so that $\eta=1-c\eps_*(2+\delta)>0$. Define
+\[
+  \rho_g=(I+aH(g))/D .
+\]
+Use the cutoff $\chi(g)$ equal to one for $\norm H_{\op}\le 2+\delta/2$, zero for $\norm H_{\op}\ge 2+\delta$, and linear in the norm in between. On its support $\rho_g\ge \eta I/D$. We have $\E\chi=1-o(1)$ and
+\begin{equation}\label{eq:cut}
+ \norm{V\nabla\chi}_2\le(2/\delta)(\textstyle\sum v_P^2)^{1/2}=o(1)
+\end{equation}
+almost everywhere, since the operator norm has coordinate Lipschitz constants $\sqrt{v_P}$.
+
+For any fixed transcript $z$, including the estimator's randomness, set
+\[
+  B_z=(D\widehat\rho_z-I)/a,\qquad
+  R_z(g)=D^{-1}\norm{H(g)-B_z}_1 .
+\]
+Choose $2/c<b<8/(3\pi)$. Let $f_z$ be one up to $R_z=2/c$, zero from $R_z=b$ on, and linear in between. Success implies $f_z=1$. As a function of $Vg$, $R_z$ has Lipschitz constant one by Pauli orthogonality and the trace/Frobenius bound. Thus $K=(b-2/c)^{-1}$ works for every $f_z$. By symmetry of $H$ and convexity,
+\[
+ \E R_z\ge \E\norm H_1/D,\qquad \Var R_z\le v_{\max}.
+\]
+Lemma~\ref{lem:gauss} and Chebyshev imply $\sup_z\E_g f_z(g)=o(1)$ when the transcript is fixed independently of $g$. This comparison avoids any boundedness assumption on $B_z$.
+
+\subsection{Adaptive likelihoods}
+Use the transcript law at $I/D$ as reference measure $\nu_0$. At a fixed transcript, setting choices are fixed and the likelihood has the polynomial expression
+\[
+ L_z(g)=\prod_{j=1}^{T}q_j(g,z),\qquad
+ q_j=1+a\sum_P \sqrt{v_P}\, g_P\, b_{jP}(z).
+\]
+Here $b_{jP}$ is the normalized response of the observed effect for the POVM selected at round $j$. Randomization kernels cancel in the likelihood. One may pad a stopped protocol and ignore its extra observations. Continuous POVMs use the trace measures in Section 1, with the usual measurable conditional kernels. Outside the support of $\chi$ we use only the polynomial extension. The product $\chi L_z$ is compactly supported and Lipschitz for fixed $n,T,\eps$, since all $v_P$ are positive.
+
+On the support of $\chi$ every $q_j\ge\eta$. The weighted score is a sum of vectors with entries $a v_P b_{jP}/q_j$. Under the true transcript law at $g$, each increment has conditional mean zero by POVM completeness. Its conditional expected squared norm is bounded by
+\[
+ a^2\int\frac{\sum_P v_P^2 b_{jP}(y)^2}{q_j(g,y)}\,d\nu_j(y)
+ \le \frac{a^2}{\eta\C},
+\]
+where $\nu_j$ is the conditional reference outcome law. The bound uses \eqref{eq:dual} after fixing the entire past. Orthogonality of martingale differences gives
+\begin{equation}\label{eq:score}
+ \int L_z(g)\norm{V\nabla\log L_z(g)}_2^2\,d\nu_0(z)
+ \le Ta^2/(\eta\C).
+\end{equation}
+
+\subsection{Completing the proof}
+If the protocol succeeds uniformly, integrating the covariance in \eqref{eq:cov} over transcripts gives
+\begin{align*}
+ (2/3-o(1))\E\chi
+ &\le\int \Cov_g(f_z,\chi L_z)\,d\nu_0(z)\\
+ &\le K\E_g\int\norm{V\nabla(\chi L_z)}_2\,d\nu_0(z)\\
+ &\le K\left(o(1)+ a\sqrt{T/(\eta\C)}\right).
+\end{align*}
+For the first inequality use the success guarantee on the cutoff support, the independent-guess bound, and $\int L_z\,d\nu_0=1$ there. For the last inequality use the product rule, \eqref{eq:cut}, Cauchy--Schwarz and \eqref{eq:score}. This proves the lower bound for large $n$ uniformly in $\eps$. For a bounded range of $n$, distinguish the two commuting states supported on two basis vectors with probabilities $(1\pm3\eps)/2$ and their swaps. Their trace distance is $3\eps$, and their relative entropy per copy is $O(\eps^2)$ uniformly in the stated range. Data processing from the classical samples and Pinsker's inequality give $\Omega(\eps^{-2})$. Equation~\eqref{eq:bounds} absorbs the finite range. A uniform expected budget can be truncated at a constant multiple by Markov's inequality, retaining success strictly above $1/2$. This proves Theorem~\ref{th:main}.
+
+\paragraph{Weaker coordinate access.}
+The proof remains valid if $\beta$ in dimension $D$ is at least $D^{-1+\gamma}$ for a fixed $0<\gamma\le1$. Indeed $Dv_{\max}=O(D^{-\gamma/2})$ still controls the logarithmic error in Lemma~\ref{lem:gauss}. Constants may now depend on $\gamma$.
+
+\paragraph{Pointwise variant.}
+More generally, one may use any positive weights summing to one with $Dv_{\max}(\log D)^3=o(1)$ and any lower-bound scale $L$ satisfying $\sum_P v_P^2 b_P(E)^2\le 1/L$ for each allowed normalized effect. This gives $\Omega(L/\eps^2)$ for large $n$ and also covers a fixed-budget global POVM whose effects refine into products of these allowed one-copy effects. Indeed the same polynomial likelihood holds term by term, with $z$ now indexing fine outcomes. The reference law is the trace measure divided by $D^T$. For distinct factors $i,j$, give each copy its own Gaussian parameter. The likelihood still integrates to one by completeness. Differentiate once in parameter $g_{iP}$ and once in $g_{jP}$ and then set all parameters equal. This makes the integrated cross term of the two scores zero for each $P$. The individual squared norms are at most $a^2/(\eta^2 L)$. This proves the analogue of \eqref{eq:score} even without a time ordering. Refinements may be taken measurable, or included in the specification of the fine-grained measurement. Coarse graining cannot help.
+
+\section{The cost of a disjoint-pair budget}
+\subsection{A generating function for responses}
+For a normalized effect $E$ put
+\[
+ G_E(z)=\sum_{P\in\PP\cup\{I\}} z^{\wt(P)}\tr(PE)^2,\qquad
+ F(z)=(1+z)^s(1+3z^2)^m .
+\]
+For $z\ge1$, $G_E(z)\le F(z)$. To see this, use convexity to reduce to pure products of blocks. A pure single contributes $1+z$. For a pure pair the squared lengths of the two reduced Bloch vectors coincide, say $u\in[0,1]$. Its factor is $1+2uz+(3-2u)z^2\le1+3z^2$, by purity and orthogonality. Two singles cost at most one pair since $(1+z)^2\le1+3z^2$.
+
+Take
+\[
+ v_P=\frac{t^{\wt(P)}}{(1+3t)^n-1},\qquad 1\le t\le3 .
+\]
+The pointwise bound holds with $L=((1+3t)^n-1)^2/(F(t^2)-1)$, and $D v_{\max}=O((3/5)^n)$. Optimizing gives the desired converse, even for the cross-copy refinements described above. Equivalently, Cauchy--Schwarz in \eqref{eq:design} gives the same design lower bound.
+
+\subsection{What a random matching measures}
+First assume $s\ge1$. Draw a uniform permutation of the sites. Pair the first $2m$ consecutively and use a Bell basis on each pair. Choose uniform independent single-qubit Clifford rotations of the local axes, including on the remaining $s$ sites. A Bell basis reads $II$ and three weight-two Paulis. For example it directly reads $XX,ZZ$ and gives $YY$ as the negative product of those two signs. Each remaining site reads $I$ and one axis. Write
+\[
+ A_w=\binom nw3^w,\qquad B_w=[z^w]F(z).
+\]
+The setting therefore reads exactly $B_w$ distinct weight-$w$ Paulis. Symmetry makes the probability of reading any particular such string $B_w/A_w$. The estimator assigning its signed outcome divided by that probability, and zero when missed, is unbiased with second moment $A_w/B_w$. Thus an upper bound on the design cost is
+\begin{equation}\label{eq:sum}
+    \sum_{w=1}^n A_w^2/B_w .
+\end{equation}
+At least one single site ensures every $B_w$ is positive.
+
+\begin{lemma}\label{lem:coeff}
+For $s\ge1$ the sum in \eqref{eq:sum} is at most an absolute constant times $L_{n,m}$.
+\end{lemma}
+\begin{proof}
+Let $\alpha=s/n$ and
+\[
+ g_\alpha(x)=2\log(1+3x)-\alpha\log(1+x^2)
+             -\tfrac{1-\alpha}{2}\log(1+3x^4),\qquad x>0.
+\]
+It has a unique maximum $x_*\in[1,3]$. The sign of $g_\alpha'$ is the sign of
+\[
+ \alpha\frac{3-x}{1+x^2}+(1-\alpha)\frac{3(1-x^3)}{1+3x^4}.
+\]
+Inside $(1,3)$ the ratio $(3-x)(1+3x^4)/[3(x^3-1)(1+x^2)]$ decreases strictly from infinity to zero. Its logarithmic derivative is strictly below
+$-1/(3-x)+4/x-3/x-2x/(1+x^2)\le-1/(3-x)$.
+The derivative has a simple zero also for $\alpha=0,1$. By continuity, compactness and the simple zeros,
+\[
+ g_\alpha(x_*)-g_\alpha(x)\ge c_0(\log x-\log x_*)^2
+ \quad(1/2\le x\le4)
+\]
+uniformly in $\alpha$. Outside that interval the gap is uniformly positive by monotonicity.
+
+For $0<w<n$ choose $x>0$ so that the mean of $W=X+2Y$ is $w$, with independent variables
+\[
+ X\sim\operatorname{Bin}(s,b),\quad Y\sim\operatorname{Bin}(m,d),\quad
+ b=\frac{x^2}{1+x^2},\quad d=\frac{3x^4}{1+3x^4}.
+\]
+The mean increases strictly from zero to $n$. Write $U\sim\operatorname{Bin}(n,3x/(1+3x))$. Exponential tilting gives the identity
+\begin{equation}\label{eq:tilt}
+ \frac{A_w^2}{B_w}=\exp(ng_\alpha(x))
+              \frac{\Pr(U=w)^2}{\Pr(W=w)}.
+\end{equation}
+For $x\in[1/2,4]$ all probabilities defining the binomials are bounded away from zero and one. Stirling's bounds give $\Pr(U=w)\le C_1/\sqrt n$ and the mass of a binomial with $k$ trials at any site within a fixed multiple of $\sqrt k$ of its mean is at least $c_1/\sqrt k$ in its support.
+
+For clarity, if $s\ge n/2$, restrict $Y$ to $|Y-md|\le C_2\sqrt n$, an event of probability bounded below. The required $X$ then lies in its central window. If $s<n/2$, restrict $X$ to $|X-sb|\le C_3\sqrt s$ and parity $w$ modulo two. Each parity has probability at least $\min(b,1-b)$ since $s\ge1$, so Chebyshev gives a positive uniform lower bound after the restriction. The required $Y$ is in its central window as $m>n/4$. For sufficiently large $n$ the required values in these arguments are inside the support. The bounded remaining range follows by compactness. Hence $\Pr(W=w)\ge c_2/\sqrt n$.
+
+Let $w_*$ be the mean of $W$ at $x_*$. The derivative of the mean in $\log x$ is $2s b(1-b)+8m d(1-d)\le n$. The terms with $1/2\le x\le4$ therefore sum to at most
+\[
+ C_4 L_{n,m} n^{-1/2}\sum_w e^{-c_0(w-w_*)^2/n}=O(L_{n,m}).
+\]
+For completeness, $1/(3n)\le x^2\le n$ at every interior integer mean, by bounding the mean and its deficit using the formulas for $b,d$. The four probabilities $b,d,1-b,1-d$ are at least $c_3/n^2$. Choose an integer $j$ closest to $md$ in the interval
+\[
+ \max(0,\lceil(w-s)/2\rceil)\le j\le\min(m,\lfloor w/2\rfloor).
+\]
+It is nonempty since $s\ge1$, and the unrounded interval contains $md$. Thus $|j-md|\le1$ and $|w-2j-sb|\le2$. The binomial mode has mass at least $1/(n+1)$ and moving one step within the support costs at most a polynomial factor by the adjacent-probability ratio. The two target masses are each within three steps of a mode, also allowing a deterministic zero-trial variable. Consequently $\Pr(W=w)\ge n^{-O(1)}$ up to an absolute constant. This costs only a polynomial against the exponential gap outside $[1/2,4]$. At $w=0,n$ use the limits in \eqref{eq:tilt}, whose probability ratios equal one. This completes the proof.
+\end{proof}
+
+When $s=0$, replace one pair by two singles. The resulting ratio in \eqref{eq:saddle} increases at each $t$ by a factor $(1+3t^4)/(1+t^2)^2\le3$. This finishes Theorem~\ref{th:pairs}.
+
+
+\section{The role of the pairing pattern}
+\subsection{Moving pairs}
+Use natural logarithms and put $h_\alpha(y)=g_\alpha(e^y)$. At $y=0$ we have
+\[
+ h_\alpha(0)=\log 8,\qquad h_\alpha'(0)=\alpha/2,\qquad
+ h_\alpha''(0)=-9/8+\alpha/2 .
+\]
+Thus the maximizer is $4\alpha/9+O(\alpha^2)$ in the $y$ variable as $\alpha\downarrow0$. In particular
+\begin{equation}\label{eq:loss}
+ \log(L_{n,m}/8^n)=s^2/(9n)+O(s^3/n^2)
+ \quad\text{as }s/n\to0.
+\end{equation}
+For $\alpha$ bounded away from zero the gain over $h_\alpha(0)$ is bounded below by a positive constant by compactness. Consequently constant overhead over $8^n/\eps^2$ is equivalent to $s=O(\sqrt n)$. Polynomial overhead in $n$ is equivalent to $s=O(\sqrt{n\log n})$. At the opposite endpoint $m=0$ the maximum occurs at $t=3$.
+
+\subsection{Fixed blocks}
+Consider a fixed partition into blocks of $b_i$ qubits, $q_i=2^{b_i}$. Allow products of block measurements, or all effects separable across this partition. Their common rate is
+\[
+ \Theta\left(\frac{\prod_i [1+(q_i^2-1)(q_i+1)]-1}{\eps^2}\right).
+\]
+Indeed, drawing independent Haar bases on the blocks gives design $\ell_P=\prod_{i:P_i\ne I}(q_i+1)^{-1}$. The second moment of a Haar unit vector projected to its tensor square is the normalized symmetric projector, by unitary invariance, giving this response. To prove optimality, evaluate $\sum_{P}\lambda_P(M)/\ell_P^2$, temporarily including the identity. For a pure product effect the sum factors as $\prod_i[1+(q_i-1)(q_i+1)^2]$ by purity. The same expression upper bounds mixtures by convexity. Removing the identity gives the first-order optimality condition in Section 2. A fixed perfect matching therefore costs order $76^{n/2}/\eps^2$, even with arbitrary operations inside each pair.
+
+\subsection{Restricted connectivity}
+There is an exact finite design reduction for any downward-closed set of allowed matchings, including all submatchings of a graph. For a matching $J$ on the labeled sites define $p_J(P)$ by multiplying the following factors over its blocks.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Block & No active letter & One active letter & Two active letters\\
+\midrule
+Single site & $1$ & $1/3$ & ---\\
+Paired sites & $1$ & $0$ & $1/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The design cost is $\min_\pi\sum_{P\in\PP}(\sum_J\pi_Jp_J(P))^{-1}$ over distributions on the allowed matchings. For the lower bound average the design over independent local permutations of the axes, which can only reduce the convex objective. Refining the effects into pure block products increases each squared-response average by Jensen's inequality. On a pair with reduced Bloch length squared $u$, the averaged responses for a prescribed one-site letter and a prescribed two-site string are $u/3$ and $(3-2u)/9$. These are exactly the mixture obtained by splitting the pair with probability $u$ and using a Bell basis otherwise. Independent splittings preserve the admissible set. Conversely all displayed designs are realized by the randomized local rotations above. Theorem~\ref{th:main} shows that this classical convex program characterizes the quantum minimax rate, including adaptive protocols.
+
+\appendix
+\section{An elementary spectral estimate for the pair converse}
+For the specific tilted prior in Section 5 one can avoid the Gaussian matrix norm theorem. Include the identity and use normalized weights $t^{\wt(P)}/(1+3t)^n$ on all strings, temporarily writing the matrix as $\widetilde H$. The labels of each chord in the pairing expansion are independent across sites. At a single site each label in $\mathbb F_2^2$ has probabilities $(1,t,t,t)/(1+3t)$. Its character averages have sum of absolute values $1+3(t-1)/(1+3t)\le 8/5$.
+
+Let $A$ be the binary adjacency matrix of the chord crossing graph of a pairing and $r$ its binary rank. This alternating matrix has an invertible principal submatrix of order $r$ by successive two-by-two off-diagonal pivots. Condition on labels outside this submatrix. The sign over the remaining $r$ labels is a quadratic phase with polarization the tensor product of that principal submatrix and the two-by-two symplectic form. Its normalized Walsh coefficients have magnitude $2^{-r}$, since squaring and summing over a common shift kills every nonzero shift by nondegeneracy. Expanding against the label distribution bounds its average by $(4/5)^r$. All $n$ sites give $(4/5)^{nr}$.
+
+Here is a count that suffices even for growing moments. For a crossing pair written cyclically as $X\,A_1\,Y\,A_2\,X\,A_3\,Y\,A_4$ remove $X,Y$ and reorder the intervals to $A_3 A_2 A_1 A_4$ without reversing them. Write $e_i$ for the vector of parities of the endpoints in interval $A_i$ for the other chords. The two deleted neighbor vectors are $e_1+e_2$ and $e_2+e_3$. The change to the crossing matrix is the sum of $e_i e_j^\top+e_j e_i^\top$ over $1\le i<j\le3$, obtained by flipping the order of endpoints from distinct inverted intervals. This is precisely the correction in the Schur complement of the deleted two-by-two block. The rank drops by two. The original pairing is recovered from the new one, the starting position and the first three interval lengths. Choosing one crossing deterministically at each step gives at most $4^k(2k)^{2r}$ pairings of rank $r$ on $2k$ endpoints, since a rank-zero pairing is noncrossing.
+
+Taking $k=n^2$ bounds $\E\tr(\widetilde H^{2k})/D$ by
+$4^k\sum_{r\ge0}[(2k)^2(4/5)^n]^r=4^k(1+o(1))$.
+Markov's inequality gives the required norm bound. The scalar identity term has variance $(1+3t)^{-n}$ and removing it and renormalizing has negligible effect. The fixed-moment argument of Lemma~\ref{lem:gauss} supplies the same trace norm limit. This proof applies in particular at the conjectured Pauli endpoint.
+
+\paragraph{Status and limitations.}
+AI tools assisted the mathematical writing and verification. It treats arbitrary input states. It gives rates up to constant factors, without determining exact leading constants, and does not characterize how many distinct settings attain those rates. Computational checks in the accompanying archive test finite identities independently of the asymptotic argument.
+
+\begin{thebibliography}{9}
+\bibitem{ADLY} J.~Acharya, A.~Dharmavarapu, Y.~Liu and N.~Yu.
+\emph{Pauli measurements are not optimal for single-copy tomography}. \hx{2502.18170}. See the conjecture after Theorem 1.2.
+\bibitem{ADLY2} J.~Acharya, A.~Dharmavarapu, Y.~Liu and N.~Yu.
+\emph{Pauli Measurements Are Near-Optimal for Single-Qubit Tomography}. \hx{2507.22001}. See Theorem 1.1.
+\bibitem{BBH} A.~S. Bandeira, M.~T. Boedihardjo and R.~van Handel.
+\emph{Matrix Concentration Inequalities and Free Probability}. \hx{2108.06312}.
+\bibitem{Ippoliti} M.~Ippoliti. \emph{Classical shadows based on locally-entangled measurements}. \hx{2305.10723}.
+\bibitem{ChoKim} G.~Cho and D.~Kim. \emph{Sample-optimal single-copy quantum state tomography with shallow-depth measurements}. \hx{2509.12703}.
+\end{thebibliography}
+\end{document}

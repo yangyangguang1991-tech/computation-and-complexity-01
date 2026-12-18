@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R095. Truncated parity and the 36-bit classification},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R095}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Quantum queries \hfill Finite classification claim\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Truncated parity and the 36-bit classification\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Accept \(d,\allowbreak d+2,\allowbreak ...,\allowbreak 2N-d\) for \(d\) in \{2,3,4,5\} and \(N\ge d.\) The stated exact adaptive quantum, nonadaptive quantum and deterministic classical costs are \(N,\allowbreak\) 2N-1 and 2N.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} quantum queries, a classical adversary.}\par
+\section{Hypotheses and scope}
+The classification through positive even lengths up to 36 is separate. The figure 66,190 is the manuscript's exclusion count. The enumeration scripts have their own hashes and are not represented as independently rerun.
+\section{Mathematical argument}
+At \(d=N=2\) only weight two is accepted, with costs 2,3,4. Fourier degree bounds the adaptive cost from below. Last-bit sensitivity addresses the classical lower bound. Constructions provide the other direction.
+\paragraph{A classical adversary.} Answer the first \(2N-1\) distinct queries with a consistent string of weight \(d-1,\allowbreak\) postponing the final bit. Its two completions have weights \(d-1\) and \(d,\allowbreak\) of opposite acceptance status. This strategy works against an adaptive deterministic query order because the answers may be assigned in the order new coordinates are queried. Thus all 2N bits can be necessary. The subset-count calculation uses eigenvalues to obtain the squared lengths. A second derivation starts at terminal zeros and works backwards with pointwise evaluation, finite differences and inverse query transformations. The six parameter exclusions in the finite classification are proof obligations in their own right.\par The count \(66\,190\) refers to filtered tests at \(N=18\) and \(13\le m\le17\). It does not extend the construction for \(2\le d\le5\) to larger offsets. \par Paper 0005 excludes the six cases \(13\le m<N\le16\) by 15,772 filtered tests. Paper 0008 treats \(N=18,\ 13\le m\le17\) by 66,190 tests. Neither enumeration alone proves a claim at other lengths.\par
+\clearpage
+\section{Evidence and reproducibility}
+The certificate and its numerical output concern a finite exclusion. The count of 66,190 is a reported value. The analytic part requires separate scrutiny.
+\par\noindent The full proofs appear in \texttt{R095.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Zekun Ye, Yunqi Huang, Lvzhou Li, Shenggen Zheng. \emph{A tight lower bound on exact quantum query complexity for symmetric Boolean functions}. \href{https://arxiv.org/abs/2612.12924}{arXiv:2612.12924}.
+\item Guoliang Xu, Songyao Xue, Haoran Zhang, Mengfan Wu. \emph{Estimating Exact Quantum Query Complexity: Bounds and NP-Hardness}. \href{https://arxiv.org/abs/2612.09507}{arXiv:2612.09507}.
+\item Ashley Montanaro, Richard Jozsa, Graeme Mitchison. \emph{On exact quantum query complexity}. \href{https://arxiv.org/abs/1111.0475}{arXiv:1111.0475}.
+\item Andris Ambainis, Jānis Iraids and Juris Smotrovs. \emph{Exact quantum query complexity of EXACT and THRESHOLD}. \href{https://arxiv.org/abs/1302.1235}{arXiv:1302.1235}. These total symmetric functions provide exact query benchmarks.
+\item Guoliang Xu et al.. \emph{Exact Quantum Query Complexity of the Five-Bit Symmetric Boolean Function EXACT(3,4)}. \href{https://arxiv.org/abs/2610.24518}{arXiv:2610.24518}. Their theorem gives four queries when the accepted weights on five bits are three and four.
+\end{enumerate}\endgroup
+
+\end{document}

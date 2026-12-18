@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R035. How much independence preserves coverage},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R035}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Readout and schedules \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent How much independence preserves coverage\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+With \(q,\allowbreak\) maximum support size \(R\) and probability floor \(\eta\) fixed, 2R-wise independence per row preserves the universal first-order threshold on diverging scales. In general 2R-1 does not suffice.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} readout and schedules, the two-support moment calculation.}\par
+\section{Hypotheses and scope}
+Pairwise support matching can require less than the universal order. At bounded scales the statement is uniform tightness. Critical-window probabilities and approximate matching need additional bounds.
+\section{Mathematical argument}
+Any two local witnesses read at most 2R variables. Matching their joint law in independent rows preserves both moments of the obstruction count. Sharing a modular sum across otherwise independent R-blocks gives the lower example.
+\paragraph{The two-support moment calculation.} For a sum \(Z\) of local event indicators, the terms in \(E\) \(Z^{2}\) involve at most two supports. Their union has size at most 2R. Matching the joint row law there and using independence across rows preserves every term of the second moment. No analogous equality of the full distribution follows from these moments alone.
+\section{Evidence and reproducibility}
+Check that the union of two witness supports contains at most 2R coordinates. Distinguish the within-row independence condition from independence between rows.
+\par\noindent The full proofs appear in \texttt{R035.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \href{https://arxiv.org/abs/2611.23827}{arXiv:2611.23827}.
+\item Jason Fulman, Larry Goldstein. \emph{Stein's method and the rank distribution of random matrices over finite fields}. \href{https://arxiv.org/abs/1211.0504}{arXiv:1211.0504}.
+\item Vinayak M. Kumar, Ray Li, Jonathan Mosheiff, Gilad Shavit. \emph{A Universal Threshold Theory for Local Properties of Random Linear Codes}. \href{https://arxiv.org/pdf/2611.07661}{arXiv:2611.07661}.
+\end{enumerate}\endgroup
+
+\end{document}

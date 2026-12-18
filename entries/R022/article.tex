@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R022. An integer supremum missed at every finite copy count},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R022}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Pauli graphs and coloring \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent An integer supremum missed at every finite copy count\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For amplitudes (12,5)/13 and threshold 120 times 119 divided by \(169^{2},\allowbreak\) let \(L\ge1\) be the copy count and set \(m=\lfloor L/2\rfloor\). The fractional chromatic number is \(4(2m+1)/\allowbreak (2m+2),\allowbreak\) strictly below four for every finite \(L\).
+\end{abstract}
+\noindent{\small\textbf{Keywords.} pauli graphs and coloring, the finite-length deficit.}\par
+\section{Hypotheses and scope}
+Four is the supremum. This is fractional coloring. Ordinary and distinguishing colorings have different optimization problems.
+\section{Mathematical argument}
+The nonidentity terms are \(X\), \(Z\), \(XX\) and cross-site \(XZ\). Compare the \(XX\) and \(XZ\) marginals of a uniformly chosen set of \(x\) X-sites. Use \(x=(L+1)/\allowbreak 2\) at odd length and mix \(m\) and \(m+1\) at even length. The small cases \(L=1,\allowbreak 2\) give 2 and 3.
+\paragraph{The finite-length deficit.} For the normalized real vector (12,5)/13, the \(X\) and \(Z\) expectations are 120/169 and 119/169. Their product is the specified threshold. In the proposed expression, \(4-4(2m+1)/\allowbreak (2m+2) = 2/\allowbreak (m+1).\) The deficit is positive at every finite length and tends to zero, so a supremum of four need not be attained.
+\section{Evidence and reproducibility}
+Check \(L=1\) and \(L=2\) directly before using the general construction.
+\par\noindent The full proofs appear in \texttt{R022.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Jędrzej Stempin, Santiago Llorens, Felix Huber. \emph{Counterexamples to the fractional coloring conjecture for triply efficient shadow tomography}. \href{https://arxiv.org/abs/2608.20113}{arXiv:2608.20113}.
+\item Rafał Kalinowski, Monika Pilśniak, Magdalena Prorok. \emph{Distinguishing symmetric digraphs by proper arc-colourings of type I}. \href{https://home.agh.edu.pl/~pilsniak/56.pdf\#page=8}{p.~8}.
+\item Gábor Simonyi, Gábor Tardos. \emph{On directed local chromatic number, shift graphs, and Borsuk-like graphs}. \href{https://arxiv.org/abs/0906.2897}{arXiv:0906.2897}.
+\end{enumerate}\endgroup
+
+\end{document}

@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Exact quantum queries for even parity with both endpoints removed}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Parity with both endpoints removed}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\calT}{\mathcal T}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\un}{\mathrm{Unif}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\bz}{\boldsymbol z}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\QE}{Q_{\mathrm E}}
+\newcommand{\K}[2]{K_{#1}^{(#2)}}
+\newcommand{\Q}[2]{q_{#1}^{(#2)}}
+\newcommand{\U}[2]{U_{#1}^{(#2)}}
+\newcommand{\gam}[2]{\gamma_{#1}^{(#2)}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\sffamily COMPUTATION AND COMPLEXITY}\\[10pt]
+{\LARGE\bfseries\color{ink} Exact quantum queries for even parity\\[3pt] with both endpoints removed}\\[8pt]
+{\large A positive decomposition using a distinguished position}\\[8pt]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+Consider the total Boolean function on $2N$ bits accepting exactly weights $2,4,\ldots,2N-2$. For every $N\ge2$ its exact quantum query complexity is $N$. The number of accepting layers is unbounded. Our construction changes a single symmetric amplitude at each stage of a Krawtchouk polynomial recursion. To obtain an algorithm, one needs a nonnegative decomposition in pairs of adjacent levels. We derive this decomposition from positive semidefinite operators on subsets containing a distinguished position. The proof is analytic. A separate exact calculation checks the formulas and the algorithm on small instances.
+\end{abstract}
+
+\section{Statement}
+Set $n=2N$, $z_i=(-1)^{x_i}$ and $t=N-|x|=\tfrac12\sum_i z_i$. Let
+\[
+          f_N(x)=\mathbf 1\{0<|x|<2N,\quad |x|\text{ even}\}.
+\]
+We use standard bit queries, unrestricted workspace and input-independent unitaries between successive queries. Exact means correct on every input with probability one.
+\begin{theorem}\label{th:main}
+For every $N\ge2$ the exact quantum, exact nonadaptive quantum and deterministic classical query complexities of $f_N$ are respectively
+\[
+                     N,\qquad 2N-1,\qquad 2N .
+\]
+\end{theorem}
+The nonadaptive value is an immediate instance of Montanaro, Jozsa and Mitchison \cite[Theorem 12]{mjm}. The function is invariant under complementing all bits, nonconstant, and differs from both parities. For the classical lower bound, answer $2N-1$ distinct queries with one 1 and $2N-2$ zeros. Either value of the last bit is still possible, giving different outputs. For the quantum lower bound, the coefficient of $\prod_i z_i$ is $1/2-2^{1-n}>0$ because the two endpoint indicators are subtracted from even parity. After $T$ queries amplitudes have multilinear degree at most $T$ by induction, so the acceptance probability has degree at most $2T$. This also gives the classical bound via decision trees.
+
+The remaining assertion is the adaptive quantum upper bound. It addresses an unbounded family within the extremal-layer question of \cite[Section 5]{ye}, see also \cite[Section 3.4.2]{xu}. In the notation of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R094}{R094} this family is $B_{N,N-2}$. That paper covers $N-1\le13$ for this family. Here we remove the restriction on $N$ without a computational sign certificate.
+
+\section{Normalization and one query}
+For $2R$ signs of sum $2t$, define the elementary symmetric polynomial and its two normalizations by
+\begin{align*}
+ \U{j}{R}(t)&=[y^j](1+y)^{R+t}(1-y)^{R-t},\\
+ \K{j}{R}(t)&=\U{j}{R}(t)/\binom{2R}{j}
+             =\gam{j}{R}\Q{j}{R}(t),\qquad
+ \gam{j}{R}=\frac{2^j}{\fall{2R}{j}} .
+\end{align*}
+Here $\fall{b}{j}$ is a falling factorial. The coefficient formula is polynomial in $t$, with leading term $2^jt^j/j!$ by the formal exponential expansion. Thus $q$ is monic. The parity is $j$, and $K$ is the average sign product on a uniform $j$-subset. We use $K_0=q_0=1$ also at $R=0$. For $0\le l\le N$ write
+\[
+        s=t^2,\qquad W_l(s)=\prod_{a=0}^{l-1}((N-a)^2-s).
+\]
+
+At stage $1\le k\le N$ use levels $l=0,\ldots,k$. At level $l$ put $R=N-l$, $j=k-l$. The direction is a unit vector on ordered lists of $l$ disjoint ordered pairs, with entries proportional to $\prod_{(a,b)}(z_a-z_b)$. Its unnormalized squared length is $8^l W_l(s)$ since each nonzero pair removes opposite signs. Use the empty list at $l=0$ and omit zero-length terms. Multiply the unit vector by $\sqrt{W_l(s)}$ times a real polynomial. Levels are orthogonal.
+
+On a pair of consecutive levels $l,l+1$ with $l<k$, one query transforms their polynomials by the involution
+\begin{equation}\label{eq:query}
+       (a,b)\longmapsto \frac1R\big(ta+(R^2-s)b,\ a-tb\big).
+\end{equation}
+To see this, condition on the prefix of $l$ pairs. The remaining $2R$ positions have mean sign $t/R$. Use the uniform vector and the normalized centered sign vector as the two query directions. The second direction corresponds to the next pair by the fixed isometry $v\mapsto ((v_i-v_h)/\sqrt{4R})_{i\ne h}$ on zero-sum vectors. Multiplication by signs in these directions has diagonal entries $t/R,-t/R$ and off-diagonal entries $\sqrt{1-s/R^2}$. Accounting for $W_{l+1}/W_l$ gives \eqref{eq:query}. At $|t|=R$ only the uniform direction is needed. These encodings use fixed subspaces, regardless of the sign vector, with unitaries extended on ancillary space. A bit query with answer qubit in the minus state implements the sign multiplication. Disjoint channels can use the same query in superposition.
+
+\paragraph{The role of the coefficients.}
+Let $P_{k,l}$ be prescribed monic polynomials of degree $k-l$ and matching parity. Suppose for every stage we have a polynomial identity
+\begin{equation}\label{eq:norm}
+   1=\sum_{l=0}^{k-1} e_{k,l} W_l(s)
+        \big(P_{k,l}^2+((N-l)^2-s)P_{k,l+1}^2\big),\qquad e_{k,l}\ge0 .
+\end{equation}
+The coefficient of $W_l P_{k,l}^2$ is $\alpha_{k,l}=e_{k,l-1}+e_{k,l}$, with missing edges zero. If $P_{k,l}(N-l)\ne0$ these $\alpha$ are unique, by evaluating successively at $t=N,N-1,\ldots,N-k$.
+
+Split $\sqrt{\alpha_{k,l}}P_{k,l}$ into its two channels with lengths $\sqrt{e_{k,l-1}},\sqrt{e_{k,l}}$. Apply \eqref{eq:query} to each adjacent pair of equal lengths. If the outgoing polynomials are proportional to the prescribed directions for $k-1$ at the respective levels, they can be merged by input-independent rotations. The last output at $l=k$ must vanish. Norm preservation and uniqueness force the next squared lengths. Reaching $k=0$ gives a constant unit vector. Reversing the steps prepares the terminal state with $N$ queries.
+
+\section{A positive decomposition on subsets}\label{sec:slice}
+For $0\le l<k$ put $R=N-l$, $j=k-l$, and define
+\[
+   B_{k,l}(t)=W_l(s)\left((\Q{j}{R})^2+(R^2-s)(\Q{j-1}{R-1})^2\right).
+\]
+We first work with these ordinary Krawtchouk directions.
+\begin{lemma}\label{lem:anchor}
+For $0\le h\le k-1$ the polynomial $1-\K{2h}{N}$ is a nonnegative linear combination of the $B_{k,l}$ with $1\le l<k$. The same holds for $1-(\gam{k}{N})^2 B_{k,0}$.
+\end{lemma}
+\begin{proof}
+Choose a distinguished position $a$ uniformly. On the set of all $p=k-1$ element subsets $S$ of the other $v=n-1$ positions use the vector
+\[
+                 u_a(S)=z_a\prod_{i\in S}z_i,\qquad D=\binom vp.
+\]
+Let $A_h$ average over subsets $T$ with $|S\setminus T|=h$, and $J$ average over all subsets. Both are symmetric stochastic matrices, so $I-A_h$ and $I-J$ are positive semidefinite and kill constants. Averaging $D^{-1}u_a^\top(I-A_h)u_a$ over $a$ gives $1-\K{2h}{N}$ because the symmetric difference is a uniform $2h$-subset of the full ground set.
+
+For each $l=0,\ldots,p$ take $l$ disjoint ordered pairs $P$ in the $v$ positions and form
+\[
+      v_P(S)=\prod_{(b,c)\in P}(\mathbf 1_{b\in S}-\mathbf 1_{c\in S}),
+      \qquad M_l=\E_P v_P v_P^\top .
+\]
+Here $P$ ranges uniformly over lists. The spans for different $l$ are orthogonal. Indeed any monomial in fewer than $l$ membership indicators misses both positions of some pair, and interchanging its two positions reverses the sign of $v_P$. Each span is nonzero since $p\le v/2$. Each $M_l$ is positive semidefinite and permutation invariant. These $p+1$ matrices are independent by orthogonality and span all invariant matrices, whose entries depend only on the $p+1$ possible distances. Consequently every invariant positive semidefinite matrix is a nonnegative combination of them, by testing on their respective spans. If constants are killed the coefficient of $M_0$ vanishes.
+
+We evaluate the contribution of $M_l$. Only subsets choosing one position of each pair contribute to $u_a^\top v_P$. The sum equals
+\[
+        \prod_{(b,c)\in P}(z_b-z_c)\,
+        z_a \sum_{\substack{|L|=j-1\\ L\text{ avoids }P,a}}\prod_{i\in L}z_i.
+\]
+Equivalently sample $P$ first from all $n$ positions, then $a$ from the remaining $2R$. For nonzero pair products the remaining sum of signs is $2t$. Let $b_a$ be $z_a$ times the average of the sign products on $(j-1)$-subsets there avoiding $a$. Its average over the distinguished position is $\K{j}{R}$. Its values for opposite signs differ by
+\[
+    2\frac{\binom{2R-2}{j-1}}{\binom{2R-1}{j-1}}\K{j-1}{R-1}
+      =2\frac{2R-j}{2R-1}\K{j-1}{R-1}.
+\]
+Terms including the other distinguished position cancel in the difference. The two probabilities are $(R\pm t)/(2R)$, so the second moment is
+\begin{align}
+ \E_a b_a^2
+ &= (\K{j}{R})^2+
+ \left(1-\frac{s}{R^2}\right)
+ \left(\frac{2R-j}{2R-1}\right)^2(\K{j-1}{R-1})^2 \nonumber\\
+ &= (\gam{j}{R})^2\left((\Q{j}{R})^2+(R^2-s)(\Q{j-1}{R-1})^2\right).\label{eq:moment}
+\end{align}
+The same formula holds for unanimous signs by the zero variance. The average over $P$ of the squared pair product is $8^l W_l(s)/\fall{n}{2l}$. Thus the averaged quadratic form for $M_l$ is a positive scalar times $B_{k,l}$. This proves the first assertion. For $I-J$, the subtracted term is the second moment of the mean over $S$, precisely \eqref{eq:moment} at $l=0$. This proves the second assertion. Equality on all integer layers implies polynomial equality by degree at most $2k\le2N$.
+\end{proof}
+
+\section{Modifying one amplitude}
+The lemma allows a general replacement at level zero. Let
+\[
+       g=\rho\,\K{k}{N}+\sum_{\substack{0\le b<k\\ b\equiv k\pmod 2}}
+         p_b \K{b}{N},\qquad \rho>0,\quad p_b\ge0,\quad \rho+\sum_b p_b=1 .
+\]
+Use $P_{k,0}=g/(\rho\gam{k}{N})$, and $P_{k,l}=\Q{k-l}{N-l}$ for $l\ge1$. The monic directions are nonzero at $t=N-l$, since every normalized subset average there is one.
+\begin{lemma}\label{lem:replacement}
+These directions admit a nonnegative decomposition \eqref{eq:norm}.
+\end{lemma}
+\begin{proof}
+Draw two independent subsets according to $g$, first choosing their sizes with the specified probabilities and then drawing uniformly at that size. The product of their sign products is the sign product on the symmetric difference. Except when both sizes equal $k$, its size is even and at most $2k-2$. Thus
+\[
+             g^2=\rho^2(\K{k}{N})^2+\sum_{h=0}^{k-1}\omega_h\K{2h}{N},
+ \qquad \omega_h\ge0,\qquad \sum_h\omega_h=1-\rho^2.
+\]
+Take $e_{k,0}=(\rho\gam{k}{N})^2$. Subtracting the entire level-zero edge from one leaves
+\[
+      \rho^2\big(1-(\gam{k}{N})^2 B_{k,0}\big)
+             +\sum_{h=0}^{k-1}\omega_h(1-\K{2h}{N}).
+\]
+Both kinds of terms have the required nonnegative expansions by Lemma~\ref{lem:anchor}. All remaining edges use the ordinary directions, as required.
+\end{proof}
+
+\section{Compatibility through all query stages}
+For every $k=1,\ldots,N$ take
+\begin{equation}\label{eq:g}
+ \tau=\frac4{2^n},\qquad
+ \rho_k=1-\tau\!\!\sum_{\substack{0\le b<k\\ b\equiv k\pmod2}}\binom nb,\qquad
+ g_k=\rho_k\K{k}{N}+\tau\!\!\sum_{\substack{0\le b<k\\ b\equiv k\pmod2}}\U{b}{N}.
+\end{equation}
+At $k=N$ symmetry of the binomial coefficients in this parity class gives $\rho_N=\tau\binom nN/2>0$. At $k<N$ the sum is strictly below half the mass of its parity class. Hence every $\rho_k>0$. For $k=0$ set $g_0=1$ and $\rho_0=1$. By Lemma~\ref{lem:replacement} we may use $P_{k,0}=g_k/(\rho_k\gam{k}{N})$ with all other levels ordinary.
+
+For $j\ge1$ the two identities needed away from level zero are
+\begin{align}
+ \frac{t}{R}\K{j}{R}+\frac{\gam{j}{R}}{R}(R^2-s)\Q{j-1}{R-1}
+     &=\K{j-1}{R},\label{eq:ord1}\\
+ t\Q{j-1}{R-1}-\Q{j}{R}
+     &=\frac{R(j-1)}2\Q{j-2}{R-1}.\label{eq:ord2}
+\end{align}
+The right side in \eqref{eq:ord2} is zero for $j=1$. For \eqref{eq:ord1}, average $z_a b_a$ in the proof of \eqref{eq:moment}. Its mean is the average product on $(j-1)$-subsets. The covariance is the variance of $z_a$ times half the difference of the two conditional values of $b_a$. Substitution gives \eqref{eq:ord1}. Alternatively both identities follow from the generating polynomial. In particular differentiating it gives $j\U{j}{R}=2t\U{j-1}{R-1}-2R\U{j-2}{R-1}$, yielding \eqref{eq:ord2}. Thus the outputs in \eqref{eq:query} are proportional to the required ordinary directions.
+
+For the modified level-zero edge, work in units of $\rho_k\gam{k}{N}$. The first output of \eqref{eq:query}, in these units, is
+\[
+  \rho_k\K{k-1}{N}
+     +\frac{t}{N}\tau\!\!\sum_{\substack{0\le b<k\\ b\equiv k\pmod2}}\U{b}{N}
+       =g_{k-1}.
+\]
+Indeed multiplication by $t/N$ toggles a uniform position in the subset. For any fixed subset of size less than $k-1$ and parity $k-1$, all $n$ neighbors occurred in the previous sum with Fourier coefficient $\tau$. The remaining terms have size $k-1$ and their total mass is fixed by evaluation at $t=N$. This also works at $k=1$.
+
+For the second output use the special form of the lower modes in \eqref{eq:g}. For $k\ge2$,
+\[
+ \sum_{\substack{0\le b<k\\ b\equiv k\pmod2}}\U{b}{N}
+    =[y^{k-2}]\frac{(1+y)^{N+t}(1-y)^{N-t}}{1-y^2}
+    =\U{k-2}{N-1}.
+\]
+This identity holds as a polynomial, including the endpoints by formal power series. Thus $P_{k,0}-\Q{k}{N}$ is proportional to $\Q{k-2}{N-1}$. By \eqref{eq:ord2} the second output has the required direction. When $k=1$ the second output vanishes. The compatibility conditions after \eqref{eq:norm} are proved for every stage.
+
+\section{The final measurement}
+On even-weight inputs $\prod_i z_i=1$, hence complementary subsets have the same sign product. At $k=N$, pair lower degrees with their complements and split degree $N$ in half. This gives
+\[
+       g_N(t)=\frac{\tau}{2}\sum_{b\equiv N\pmod2}\U{b}{N}(t)
+       =\frac{\tau}{4}\left(\prod_{i=1}^n(1+z_i)+(-1)^N\prod_{i=1}^n(1-z_i)\right)
+\]
+on these inputs. It vanishes at every interior even weight and has magnitude one at the two endpoints.
+
+For $l\ge1$ with nonzero prefactor, removing $l$ mixed pairs leaves $2j=2(N-l)$ signs of weight $|x|-l$. The middle coefficient $\U{j}{j}$ vanishes when this remaining weight is odd, since complementary $j$-subsets have opposite products. Measure the level and accept exactly the even levels $l\ge2$. At an interior even weight only those levels survive. At an odd weight every accepting level vanishes. At either endpoint $W_1=0$ so only level zero survives. This proves Theorem~\ref{th:main}. \hfill$\square$
+
+\section{Explicit coefficients and independent checks}
+The proof above does not require the eigenvalues of the subset matrices. Here are formulas for checking the construction. For $v=n-1$, $p=k-1$ and $l\le p$ put
+\[
+ d_l=\binom vl-\binom v{l-1},\qquad
+ \lambda_{l,h}=\frac{\sum_{i=0}^l(-1)^i\binom li
+   \binom{p-l}{h-i}\binom{v-p-l}{h-i}}{\binom ph\binom{v-p}h}.
+\]
+Out-of-range binomial coefficients are zero. The operator $A_h$ acts on the span at $l$ by $\lambda_{l,h}$. It is scalar there because the invariant matrices are spanned by the orthogonal $M_l$ and include the identity. Evaluate it on $v_P$ at a subset containing just the first position of every pair. Flipping $i$ pairs and making $h-i$ other exchanges gives the numerator.
+
+For completeness the span has dimension $d_l$. At fixed $v$, pass from subsets of size $p-1$ to those of size $p$ by the inclusion operator $T_{p-1}u(S)=\sum_{a\in S}u(S\setminus\{a\})$. This maps each pair function at level $l<p$ to $(p-l)$ times its version on the larger slice. It is injective since
+\[
+        T_{p-1}^\top T_{p-1}=(v-2p+2)I+T_{p-2}T_{p-2}^\top ,
+\]
+by counting common supersets, with the last term zero at $p=1$. Starting at $p=0$, dimensions of the old spans are preserved and the new span has the remaining dimension, since the identity is in the span of the $M_l$. This proves the dimension formula.
+
+Write $D_l=\binom{v-2l}{p-l}$. The trace of $M_l$ is $2^l D_l$, by counting subsets choosing one position per pair. Thus the orthogonal projector onto its range is $d_l M_l/(2^l D_l)$. Combining this with \eqref{eq:moment} and Lemma~\ref{lem:replacement} gives at all levels, including $l=0$,
+\[
+ e_{k,l}=\frac{4^l d_l D_l}{\binom vp\fall{n}{2l}}(\gam{k-l}{N-l})^2
+                 \left(1-\sum_{h=0}^{k-1}\omega_h\lambda_{l,h}\right).
+\]
+The bracket is at least $\rho_k^2$ since $|\lambda_{l,h}|\le1$. For the weights $\omega_h$, sum over the two independent sizes $a,b$ in \eqref{eq:g} excluding $(k,k)$, multiplying their probabilities by
+\[
+           \binom ai\binom{n-a}{b-i}\bigg/\binom nb,\qquad i=(a+b)/2-h.
+\]
+These formulas specify the rotations through their squared lengths and the signed factors in \eqref{eq:query}.
+
+The standalone program \texttt{truncated\_verify.py} uses exact rational arithmetic. It generates the formula above from subset counts, checks normalization and final labels, and propagates the actual two-channel map, comparing the resulting lengths to fresh subset calculations at each stage down to the constant state. Running \texttt{python -I -B truncated\_verify.py 30} checks 4,959 edges and 9,918 stage and nonnegative-radius pairs over $2\le N\le30$. A second implementation, \texttt{truncated\_second.py}, starts with the terminal root products and $t\Q{N-1}{N-1}$ at level zero. It solves the norm equations at successive radii and recovers the monic outgoing directions by finite differences, without evaluating any subset spectra. Its exact edge lists match the first calculation by SHA-256 at each length. These are finite regression tests. The theorem uses the analytic identities for arbitrary $N$.
+
+\paragraph{Boundary of the argument.}
+The positive decomposition permits a general mixture at level zero. Maintaining the prescribed directions after a query also uses the equal lower Fourier coefficients in \eqref{eq:g}. Removing further boundary layers would in general affect additional levels. A proof for every centered alternating family remains open here. This paper has not received external peer review and makes no priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{mjm} A. Montanaro, R. Jozsa and G. Mitchison. \href{https://arxiv.org/pdf/1111.0475\#page=18}{On exact quantum query complexity}. Algorithmica 71 (2015), Theorem 12.
+\bibitem{ye} Z. Ye, Y. Huang, L. Li and S. Zheng. \href{https://arxiv.org/pdf/2612.12924\#page=7}{A tight lower bound on exact quantum query complexity for symmetric Boolean functions}. arXiv:2612.12924 (2026).
+\bibitem{xu} G. Xu, S. Xue, H. Zhang and M. Wu. \href{https://arxiv.org/pdf/2612.09507\#page=23}{Estimating exact quantum query complexity, bounds and NP-hardness}. arXiv:2612.09507 (2026).
+\end{thebibliography}
+\end{document}

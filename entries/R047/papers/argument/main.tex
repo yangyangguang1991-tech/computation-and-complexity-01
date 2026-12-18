@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R047. Projection coverage and faces of the cube},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R047}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Covering and coding\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R047}{R047}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Projection coverage and faces of the cube\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For \(q=2\), \(k\ge1\), \(j=n-k\ge2\) and \(2^j\) rows, the fraction of \(k\)-dimensional faces hit is at most \(5/\allowbreak 6+1/\allowbreak (3(k+1)).\) We discuss equality in the binary and ternary cases.
+\end{abstract}
+\noindent\textbf{Keywords.} covering and coding, a binary equality case.\par\medskip
+\phantomsection\label{sec:argument-1}
+For each of \(n\) qubits choose a Pauli basis \(X,\allowbreak Y\) or \(Z\). Each row of the design covers all compatible Pauli strings. We seek to cover the required fraction of strings with as few rows as possible. Chandramouli et al. asked for a deterministic construction matching the random sampling rate at bounded weight.\par
+This paper presents such an algorithm. For each weight \(j\le w,\allowbreak\) a set of \(j\) positions with a proportion of at least \(1-\delta\) simultaneously contains all \(3^{j}\) characters. When the error is fixed, only \(O(3^{w})\) rows are required. We also characterize all the equalization parameters for finite length bounds in binary and ternary alphabets.\par
+If the target includes weights, fix \(0<\delta <1,\allowbreak\) and let \(R\) be the minimum number of rows for random without replacement sampling to achieve the desired coverage \(1-\delta ,\allowbreak\) and \(O\) be the minimum number of rows for the optimal table. We prove that for a sufficiently large \(n,\allowbreak\)\par
+\par\smallskip{\centering\noindent \(R\allowbreak / 1.40 < O \le 0.965\allowbreak R\).\par}\smallskip
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}From the measurement table to the projection value}
+Let A be a table with \(K\) rows and \(n\) columns, and the alphabet size be \(q\ge 2.\) Given the position set \(S,\allowbreak\) A is the set of different projection components in these columns, which is denoted as \(A[S]\). The position set is also called support. Let \(C(n,\allowbreak j)\) be the binomial coefficient; it is zero when out of range.\par
+\par\medskip\noindent\textbf{Definition.}\enspace\nopagebreak[4]
+\par\smallskip{\centering\noindent \(F_{j}(A) = \sum _{|S|=j}\allowbreak |A[S]|\allowbreak / (C(n,\allowbreak j)\allowbreak q^{j}).\)\par}\smallskip
+In the ternary case, 0, 1, and 2 are translated as \(X,\allowbreak Y,\allowbreak\) and \(Z\). The external output operator I is supported, and the internal measurement axis coincides with a certain row, resulting in coverage. Thus, \(F_{j}\) is the proportion of the string of weights \(j\) that has been covered. As long as \(K\ge 1\) is present, empty support always results in coverage.\par
+The total weight aims to be equalized among all \(4^{n}\) non-significant Pauli strings, including all I. The layer weight is \(p_{j}=C(n,\allowbreak j)3^{j}\allowbreak / 4^{n},\allowbreak\) hence the coverage rate is \(\sum p_{j}\allowbreak F_{j}\). The bounded weight objective constrains this distribution to\par
+\par\smallskip{\centering\noindent \(j\le w.\)\par}\smallskip
+Repeated rows are allowed. Removing duplicates preserves coverage, and a budget no larger than \(q^{n}\) can always be filled with unused rows. The cost counts distinct settings. Replicates per setting, statistical precision and reconstruction error are separate resources.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Finite-length sharp upper bounds}
+\subsection*{\raggedright\color{ink}Theorem 3. For any \(q\ge 2,\allowbreak j\ge 2,\allowbreak H=n-j+2\ge q+1.\) When using \(K=q^{j},\allowbreak\) any table satisfies the condition}
+\par\smallskip{\centering\noindent \(F_{j} \le 1\allowbreak -\allowbreak (q-1)(H-q-1)\allowbreak / (q(q+1)(H-1)).\)\par}\smallskip
+If \(q\) is a prime power, \(j=2\), \(H\ge q+1\) and \(q+1\mid H\), there exists a table attaining equality. The statement is existential. For example, at \(n=3\) four identical binary rows hit only one quarter of the two-column patterns even when the upper bound is one. The cases below describe the equality parameters for binary and ternary alphabets.\par
+Take \(q=2\) and \(j=n-k;\allowbreak\) the projection marks the k-dimensional surface, and \(F_{j}\) is the proportion of the surface hit by the vertices in the table\par
+\par\smallskip{\centering\noindent \(k\ge 1,\allowbreak n\ge k+2,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(F_{n-k} \le 5/\allowbreak 6 +\allowbreak 1/\allowbreak (3(k+1)).\)\par}\smallskip
+Potapov has provided an upper bound for \(k\) and \(n\) as they tend to infinity, with the main loss term being \(1/\allowbreak \sqrt{2\pi k}.\)\par
+The above equation retains a constant loss as \(k\) increases. For \(n=k+2\) and \(k+2\) being multiples of 3, there exists a table that satisfies the above equation; therefore, across all allowed dimensions, the limit constant 5/6 cannot be reduced any further.\par
+Potapov, Partial covering arrays for data hiding and quantization\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}First, fix several columns}
+Take \(2\le r\le j,\allowbreak\) first uniformly select \(j-r\) columns, and divide the rows into \(q^{j-r}\) groups based on the text in these columns, which are called fibers, including empty groups. Then uniformly extract \(r\) columns from the remaining columns. If without replacement, the support is uniform. The projections of different fibers must be different.\par
+Study a fiber with \(s\ge 2\) rows, drawing \(r\) columns independently with replacement. Let \(V\) be the number of distinct characters after projection, and \(s-V\) be the loss. The size of the same symbol class in the ith drawn column of a row a is \(k_{i}(a).\) If the full projection multiplicity of a is \(u,\allowbreak\) then \(u\le\) each has \(k_{i}(a).\)\par
+For each projection of the same ordered skew pair \((a,\allowbreak b),\allowbreak 1/\allowbreak u\) is added, and the total equals \(s-V\). Replacing each term with the reciprocal of the geometric mean of \(k_{i}(a)\) only reduces the sum. The column sampling is independent,\par
+\[
+ \mathbb E(s-V)\ \ge\
+ \sum_{a\ne b}\left(\mathbb E_{J}
+ \frac{\mathbf1\{A_{aJ}=A_{bJ}\}}{k_J(a)^{1/r}}\right)^r ,
+\]
+where \(J\) is one sampled column and \(k_J(a)\) counts the rows in the fiber agreeing with row \(a\) in column \(J\).
+The inner layer of the right-hand side is sampled only one column at a time. This allows repeated rows, and each row is not considered as an independent random variable.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}The cost of balance for a single column}
+Let the size of the nonempty symbol class in a column be \(k_{1},\allowbreak \ldots ,\allowbreak k_{d}.\) Summing over all ordered opposite-row pairs, the total contribution inside the brackets above for this column is\par
+\par\smallskip{\centering\noindent \(\sum _{i}\allowbreak (k_{i}-1)\allowbreak k_{i}^{1-1/\allowbreak r}.\)\par}\smallskip
+The function \((u-1)u^{1-1/\allowbreak r}\) is convex on \(u>0\). The sum of this column is at least \(d\) times the value of the function at \(s/\allowbreak d.\) Since this expression is a perspective form of a convex function, after averaging the columns, the average of nonempty classes can be used instead of \(d,\allowbreak\) which is the average \(c\). Alternatively, all nonempty classes in all columns can be directly summed to form an Jensen inequality.\par
+Using the Jensen inequality on \(r\) to the power of \(s(s-1)\) ordered pairs, we obtain\par
+\par\smallskip{\centering\noindent \(E(s-V) \ge (s-c)^{r}\allowbreak / (c^{r-1}(s-1)^{r-1}).\)\par}\smallskip
+Using \(c\le \min (q,\allowbreak s),\allowbreak\) it can be generalized to \(g_{r}(s).\) Here, \(g_{r}\) is zero when \(s\le q\) occurs, and \((s-q)^{r}\allowbreak /\allowbreak (q(s-1))^{r-1}\) when \(s>q\) occurs. It is a convex function, as the right-hand side is a power of \(r\) and the right derivative at the intersection points is zero. This also holds for empty groups and single-line groups.\par
+If \(r\) is fixed and the number of remaining columns tends to infinity, the difference between the unweighted and weighted averages of \(V\) is at most \(q^{r}\) times the probability of selecting a repeated column. Next, the difference for \(r=2\) is accurately retained.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}Correction for without replacement}
+Let \(r=2,\allowbreak\) denote \(g(s)=g_{2}(s),\allowbreak L(s)\) as the tangents of \(g\) at \(q^{2}\). Differentiate directly to obtain\par
+\par\smallskip{\centering\noindent \(L(s) = (q+2)/\allowbreak (q+1)^{2}\allowbreak \cdot\allowbreak (s-q(2q+1)/\allowbreak (q+2)).\)\par}\smallskip
+In the \(H\) column, draw twice; the average loss when repeating is \(s-c\). Therefore, the no-replacement loss multiplied by \(H-1\) is at least \(H(s-c)^{2}/\allowbreak (c(s-1))-(s-c);\allowbreak\) let \(s\ge 2\) be this value for now. We need to prove that the actual expectation multiplied by \(H-1\) is not less than\par
+\par\smallskip{\centering\noindent \(H\allowbreak L(s)\allowbreak -\allowbreak (s-q).\)\par}\smallskip
+If \(L(s)\le 0\) is negative, the target is strictly negative. Since the slope of this affine function is positive, \(s>q\) reaches zero at \(L\). This argument also addresses \(s=0,\allowbreak 1.\)\par
+If \(L(s)>0,\allowbreak\) then replacing \(q\) with \(c\) results in more than \(g(s)\)\par
+\par\smallskip{\centering\noindent \((q-c)(s^{2}-qc)\allowbreak / (qc(s-1)).\)\par}\smallskip
+Its coefficient is at least \((s^{2}-q^{2})/\allowbreak (q^{2}(s-1)).\) The function is increasing, and its zero point on the tangent line equals \(3/\allowbreak (2(q+2)).\) It is strictly greater than \(1/\allowbreak H\) for \(q\ge 2.\) Thus, it can cancel out the correction term\par
+\par\smallskip{\centering\noindent \(g(s)\ge L(s).\)\par}\smallskip
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}What kind of table is required for the equivalence requirement?}
+The average size of the fibers is \(q^{2}\). By averaging the affine lower bounds above and dividing by \(q^{2}(H-1),\allowbreak\) Theorem 3 is obtained. If equality is assumed, each column and each fiber must be equal in the derivation. The tangents only touch at \(q^{2},\allowbreak\) so each fiber contains exactly \(q^{2}\) rows and \(c=q\) nonempty symbol classes in each column. The column convexity requirement implies that each letter appears exactly \(q\) times in each column.\par
+If the intersection of the symbol classes of any two columns contains at least two rows, the ordered pair weight replacement requires that the intersection size be exactly \(q\). Therefore, the two classes either coincide or intersect at most one row. If two columns share a same class, and each q-class corresponds to \(q-1\) classes of the other column, they must also share another class. By repetition, it follows that the classification of the two columns is the same. Otherwise, each intersection of the two columns contains exactly one row, which is called orthogonal.\par
+For ordered pairs, set Jensen equal to each other, and require that the signs in each pair of different rows are the same in the same number of columns. Counting by the number of identical rows per line, this number is\par
+\par\smallskip{\centering\noindent \(t = H(q-1)/\allowbreak (q^{2}-1) = H/\allowbreak (q+1).\)\par}\smallskip
+Thus each of \(q+1\) partitions occurs \(t\) times. Conversely, this multiplicity pattern gives \((q+1)\binom{t}{2}\) same-partition pairs and \(\binom{q+1}{2}t^2\) orthogonal pairs. Substitution gives equality in the upper bound. For \(q=t=2\) the counts are three and twelve.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Complete classifications of binary and ternary systems}
+\par\medskip\noindent\textbf{Theorem 4.}\enspace Using Theorem 3. The conditions given in the table below are exactly equal. All entries require \(H=t(q+1)\) and \(n=j-2+H,\allowbreak\) and \(t\) in the table is a positive integer.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Number of letters & Weight \(j\) & Allowed \(t\)\\
+\(2\) or \(3\) & \(2\) & all\\
+\(2\) & \(3,\allowbreak 4\) & \(1\) or \(2\)\\
+\(2\) & At least \(5\) & \(1\)\\
+\(3\) & \(3\) & \(2\) or \(3\)\\
+\(3\) & \(4,\allowbreak 5,\allowbreak 6\) & \(2\)\\
+\(3\) & At least \(7\) & None\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+When \(j=2,\allowbreak\) for all vectors \((u,\allowbreak v)\) in the binary or ternary field, use them as row indices. Each column contains \(u+av\) and \(v,\allowbreak\) with a traversing the field. Each column is repeated \(t\) times. This is the required orthogonal partitioning, which can be constructed for any prime power.\par
+For binary \(t=1,\allowbreak\) use all even parity words; deleting any column still allows restoration of all free bits. The remaining pages present excluded terms and several other constructions. Classification indicates whether this bound can be achieved; for strictly unequal cases, the optimal coverage requires further calculation.\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}Obtain a combinatorial design from one row}
+Let \(j\ge 3.\) Equality means that each element of any \(j-1\) column appears \(q\) times; this is a balance after fixing \(j-2\) columns and adding one more column. Fix a row a. For any set of \(j-1\) elements \(T,\allowbreak\) there are exactly \(q\) rows that match these columns with a, including a itself.\par
+By removing the column containing \(T,\allowbreak\) one enters the fiber corresponding to \(q^{2}\). The remaining column is repeated \(t\) times at each division, and other \(q-1\) rows similar to a coincide with an exactly at these columns. Any other division is orthogonal. Therefore, each such adjacent row forms a set of size \(j-2+t\) with all the same columns as a.\par
+Therefore, at \(n\) column points, there exists a set of blocks with size \(j-2+t,\allowbreak\) and each set of \(j-1\) elements lies within a single block. If another block also contains this set, its corresponding neighboring row is in the \(q\) row just mentioned; thus, the two blocks are identical. This yields a Steiner design. The argument relies solely on the equality relation between rows.\par
+Fix \(j-3\) column points, select only the blocks containing them and remove these points, resulting in \(H+1\) points, block length \(t+1,\allowbreak\) and each pair of points in a single block. Each point passes through \(H/\allowbreak t=q+1\) blocks. For points outside a block, \(t+1\) different lines are needed to connect all points of that block, so \(t\le q.\)\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}Exclude the remaining parameters using divisibility properties}
+After fixing several points and removing them, if there remain \(v\) points, a block length of \(b,\allowbreak\) and each a-element set belongs to a single block, then \(C(v,\allowbreak a)/\allowbreak C(b,\allowbreak a)\) must be an integer. Adjust the design above to the following parameters.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Excluded cases & \(v,\allowbreak b,\allowbreak a\) & Number of blocks required\\
+Binary \(t=2,\allowbreak j\ge 5\) & \(9,\allowbreak 5,\allowbreak 4\) & \(126/\allowbreak 5\)\\
+Triple \(t=3,\allowbreak j\ge 4\) & \(14,\allowbreak 5,\allowbreak 3\) & \(364/\allowbreak 10\)\\
+Triple \(t=2,\allowbreak j\ge 7\) & \(13,\allowbreak 7,\allowbreak 6\) & \(1716/\allowbreak 7\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Finally, consider the three-element sets \(t=1\) and \(j\ge 3.\) At this point, Theorem 3 requires full coverage. Fix the \(j-3\) column and its elements; for the remaining 27 row and 5 column, every set of three columns appears once. Fix one row; the other 26 rows have at most two columns in common with it. There are exactly two common columns in row \(C(5,\allowbreak 2)\cdot 2=20,\allowbreak\) and these columns have already shared the \(5\cdot 8th\) identical column, so the number of identical columns in the other rows is zero.\par
+Replace each symbol with a three-dimensional unit vector, resulting in 27 binary vectors of length 15. They are orthogonal to each other under the ordinary dot product over \(\mathbb F_2\), and their self-inner product is 1; hence they are linearly independent. This is impossible.\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}Short extremal codes}
+For binary \(t=2,\allowbreak j=4,\allowbreak\) take the values of all three-variable affine functions at eight points. For ternary \(t=3,\allowbreak j=3,\allowbreak\) take a nonzero representative sequence from each one-dimensional subspace of the three-dimensional vector space, with all linear functionals as rows. Any two columns are independent, and each projective point has four lines passing through it; each line also contains three points other than that point, thus satisfying the partition condition.\par
+Three-element \(t=2,\allowbreak j=6;\allowbreak\) an extended three-element Golay code is used. The generating matrix is \([I_{6}\allowbreak |\allowbreak P],\allowbreak\) and the six rows of \(P\) are as follows\par
+\par\smallskip{\centering\noindent \(011111\allowbreak 101221\allowbreak 110122\allowbreak 121012\allowbreak 122101\allowbreak 112210\).\par}\smallskip
+Restricting the binary affine functions to those vanishing at the origin and then deleting the origin coordinate (shortening) yields an example of \(j=3\). For the ternary code, removing the \(6-j\) column and the corresponding generating row results in an example of \(j=3,\allowbreak 4,\allowbreak 5,\allowbreak 6.\) Before shortening, it is required that the removed coordinates be zero. the calculation below provides a manually verifiable justification for the limit.\par
+Extended ternary Golay code data and original literature index; Reed–Muller code data and original literature index\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}Why is the value still equal after shortening?}
+The nonzero word weights of the binary affine code are 4 or 8, and every subset of at most three columns is independent, while the generator has rank four. The six generator rows of the ternary code are mutually orthogonal and have zero self-products. They span a six-dimensional subspace of its orthogonal complement in dimension twelve, hence the code is self-dual. The six-dimensional code is self-conjugate, and the codeword weights are divisible by 3. If there is a codeword weight 3, and let its systematic weight be \(u\). \(P\) is invertible and its inverse equals the negative transpose; each unit vector in both directions maps to a weight of 5. Therefore, neither half can equal 1 or 0, which is a contradiction. Therefore, the minimum weight is 6, and any five columns are independent.\par
+After reducing \(d\) system positions, any \(j-1\) column remains independent, as adding back the deleted \(d\) unit columns restores independence in the original code. The same reasoning applies to binary null points. Fixing \(j-2\) columns yields a two-dimensional free space, with each remaining column restricted to a nonzero linear form plus a constant.\par
+Binary remainder in column 6, ternary remainder in column 8. The multiplicity in any direction is at most 2; otherwise, a nonzero vector with zero multiplicity in that direction yields a nonzero codeword weight less than 4 or 6. Therefore, \(q+1\) directions are repeated twice, proving equality. Thus, all parameters of Theorem 4 have been addressed.\par
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}The constant difference of all weights}
+Let \(p_j=\Pr(W=j)\). Define the real counting threshold \(C\) by \(\sum_{j=0}^n p_j\min(1,C/3^j)=1-\delta\). Let \(R\) be the least integer row budget for which the expected coverage of uniform sampling without replacement reaches \(1-\delta\), where the expectation includes the random table and the target. The optimal deterministic budget is \(O\).\par \par\medskip\noindent\textbf{Theorem 5.}\enspace Fix \(0<\delta <1.\) For a sufficiently large \(n,\allowbreak\) the three thresholds defined throughout the text are satisfied\par
+\par\smallskip{\centering\noindent \(1.05\allowbreak C < O,\allowbreak R\allowbreak / 1.40 < O \le 0.965\allowbreak R\).\par}\smallskip
+The first formula excludes the measurement table that approaches the layer-by-layer counting limit. The second formula tightens the worst cost of the relative best table for random sampling, and proves that random sampling incurs avoidable losses. The latter compares the minimum budget required to achieve the desired goal, and no successive sampling outperforms a fixed table.\par
+The proof consists of three steps. First, divide the difference by the probability mass of the transition layer, so that the weights of adjacent fixed layers approach one. Then, use the new collision boundary to reduce the coverage of any table. Finally, use random affine blocks of different sizes to construct a table that is superior to row-by-row sampling.\par
+All decimal constants in the following text are taken as exact rational values. The comparison of continuous parameters only requires verification at a finite number of points, and then the convexity or interpolation error is used to cover the entire interval. 1.40, 1.05, and 0.965 are chosen to provide a clear bound with a strict margin.\par
+Original paper format: (19), (20), (25) and appendix \(C\)\par
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}Why only the transition layer needs to be considered}
+Let \(W\sim\mathrm{Bin}(n,3/4)\) and \(p_j=\Pr(W=j)\). Choose an interval \([j_-,j_+]\) about the mean with probability greater than \(1-\min(\delta,1-\delta)/2\) and width \(O_\delta(\sqrt n)\). A budget below a sufficiently small constant times \(3^{j_-}\) makes the counting upper bound uniformly small throughout this interval. Above a sufficiently large constant times \(3^{j_+}\) the random-table miss probability is uniformly small. Thus the two logarithmic budgets are \(3n/4+O_\delta(\sqrt n)\) in base three.\par
+Let \(K\) be the integer value of \(C\) or \(R\) multiplied by a fixed positive multiple, \(m=\lfloor \log _{3}\allowbreak K\rfloor ,\allowbreak x=K/\allowbreak 3^{m}.\) By the Stirling formula and the ratio of adjacent terms.\par
+\par\smallskip{\centering\noindent \(p_{m}\) and \(1/\allowbreak \sqrt{n}\) are of the same order;, \(\operatorname{sup}_{j}\allowbreak p_{j}/\allowbreak p_{m}\) is bounded;, \(p_{m+h}/\allowbreak p_{m}\allowbreak \to\allowbreak 1\).\par}\smallskip
+The last limit applies to each fixed integer \(h\). As long as the difference in coverage rates across layers is controlled by the summable function \(h,\allowbreak\) the process can be truncated first, and then \(n\) taken to infinity. Alternatively, a subsequence with \(x\) convergence can be selected along any subsequence; the limit may also take the endpoint 3. The positive residual values provided below ensure phase consistency.\par
+\phantomsection\label{sec:argument-15}
+\subsection*{\raggedright\color{ink}Random Benchmark and Rounding}
+For a given character with fixed support, \(3^{n-j}\) out of \(3^{n}\) settings will be matched. The probability of a miss in drawing \(R\) rows without replacement is\par
+\par\smallskip{\centering\noindent \(\prod _{i=0}^{R-1}\allowbreak (1-3^{n-j}/\allowbreak (3^{n}-i)),\allowbreak\)\par}\smallskip
+When the settings to avoid hits are insufficient, the value becomes zero. Its value is at most \(\exp (-R\cdot 3^{-j}).\) When \(j=m+h\) and \(h\) are fixed, \(R/\allowbreak 3^{n}\) approaches zero, and by expanding the logarithm, the error is \(O(R\cdot 3^{-2j}+R^{2}\cdot 3^{-n-j});\allowbreak\) thus, the approximation error of the exponential also approaches zero.\par
+When \(h\) is a large positive number, both hit rates are at most \(R\cdot 3^{-j}.\) When \(h\) is a large negative number, both miss rates are at most the aforementioned exponent. Therefore, the total replacement error is \(o(p_{m}).\)\par
+An additional row can introduce up to \(2^{n}\) more strings; thus, the expected value for \(R\) rows exceeds the target by at most \(2^{-n}\). Similarly, the impact on the count of the envelope or the actual number of settings is also of this magnitude. Below, the random baseline and target can be directly compared, and these errors can be ignored after division by \(p_{m}\).\par
+\phantomsection\label{sec:argument-16}
+\subsection*{\raggedright\color{ink}Weighted improvement for two-column collision}
+Now, we consider a ternary table. Within the same fiber of row \(s,\allowbreak\) two columns are drawn independently with replacement. The columns are divided into three classes based on the first column. For a class of size \(k\ge 2,\allowbreak\) the second column is further divided into \(l\) nonempty subclasses. Let \(D\) be the number of ordered pairs of different rows with identical values in the second column within a class. Let\par
+\[\tau_k=\frac{1}{\sqrt{\max(k,2k-3)}},\qquad A_k=k-1-k(k-1)\tau_k^2.\]
+Set \(k=0,\allowbreak 1\) to zero in both cases. We have \(k-l\ge A_{k}+\tau _{k}^{2}D.\) When writing \(u=k-l,\allowbreak\) the extra rows are placed in the same category to give \(D\le u(u+1),\allowbreak\) and\par
+\par\smallskip{\centering\noindent \(u-\tau _{k}^{2}u(u+1)-A_{k} = (u-k+1)(1-\tau _{k}^{2}(u+k)) \ge 0.\)\par}\smallskip
+Indeed, \(u\le k-1\) and \(u\ge \max (0,\allowbreak k-3).\) Compared to using only the maximum class size, this approach also allows for at most three nonempty classes to be distinguished in the second column.\par
+For each ordered pair of distinct rows let \(I\) indicate agreement in a random column, and let \(k\) be the size of its common class when \(I=1\). Define \(X=\tau_k I\), with \(X=0\) on disagreement. For independent columns \(X,X^\prime\), symmetrization gives \((X^2+{X^\prime}^2)/2\ge XX^\prime\) on simultaneous agreement. Taking expectations with the joint agreement indicator yields the lower bound \((\mathbb E[\tau_k I])^2\). The factor \(\tau_k\) must remain inside the square of the expectation.\par
+\phantomsection\label{sec:argument-17}
+\subsection*{\raggedright\color{ink}Rewrite the weighted form into three lines}
+For each ordered pair of non-parallel lines, apply \(v^{2}\ge 2zv-z^{2},\allowbreak\) where \(v\) is the product of a single column of same-sign indicators multiplied by the corresponding \(\tau ,\allowbreak\) and \(z\) depends solely on \(s\). As shown in the preceding argument, the expected loss is at least\par
+\par\smallskip{\centering\noindent min \(\sum _{k}\allowbreak (A_{k}+2z\allowbreak k(k-1)\tau _{k})\allowbreak -\allowbreak z^{2}s(s-1).\)\par}\smallskip
+Here, the sum of three classes in a row is minimized for the three-part decomposition of non-negative integers, including zero. Thus, three lower bounds are obtained simultaneously for all \(s\)\par
+\par\smallskip{\centering\noindent \(0.218s-0.711,\allowbreak 0.299s-1.195,\allowbreak 0.740s-5.180.\)\par}\smallskip
+\(s\le 3\) is replaced by zero, \(s\ge 15\) by \(s-9\). For \(s,\allowbreak\) from 4 to 14, and 1000z is taken as follows\par
+\par\smallskip{\centering\noindent \(118,\allowbreak 141,\allowbreak 141,\allowbreak 150,\allowbreak 149,\allowbreak 144,\allowbreak 137,\allowbreak 129,\allowbreak 122,\allowbreak 117,\allowbreak 113.\)\par}\smallskip
+The certificates enumerate each three-split value. For \(A_{k},\allowbreak\) it is calculated using exact squares; the linear term truncates \(\tau _{k}\) to twelve decimal places. All inequalities have strict slack variables. For example, for \(s=9,\allowbreak\) at least 1.499991 is obtained, and the maximum required value is 1.496.\par
+Generation and Assertion of Rational Number Certificates\par
+\phantomsection\label{sec:argument-18}
+\subsection*{\raggedright\color{ink}How much can be deducted per layer}
+Let \(y=K/\allowbreak 3^{j}.\) Average each affine function on the fiber of the preceding argument, divide by 9, and obtain a bound where 9y replaces \(s\).\par
+Take \(r=3\) again, use \(g_{3}\) on the tangent line of \(s=9,\allowbreak\) and divide by 27 to obtain \((3y-15/\allowbreak 27)/\allowbreak 32.\) Define \(L\) as the maximum value of the six terms below; the tangent notation from the second part is not used here.\par
+\par\smallskip{\centering\noindent \(0,\allowbreak y-1,\allowbreak (3y-15/\allowbreak 27)/\allowbreak 32,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(0.218y-0.711/\allowbreak 9,\allowbreak 0.299y-1.195/\allowbreak 9,\allowbreak 0.74y-5.18/\allowbreak 9.\)\par}\smallskip
+For each fixed offset in the transition region, it is replaced by a normalized error involving only \(O(1/\allowbreak n),\allowbreak i.e.,\allowbreak F_{j}\le y-L(y)+O(1/\allowbreak n).\) This representation places all external factors at the scale of each character.\par
+Compared to the linear envelope filled with \(m\) and below, and taken as \(K/\allowbreak 3^{j}\) above, the losses are only incurred in the \(m,\allowbreak m+1,\allowbreak\) and \(m+2\) layers. After division by \(p_{m},\allowbreak\) the total losses can be calculated\par
+\par\smallskip{\centering\noindent \(D(x) = 1-x+L(x)+L(x/\allowbreak 3)+L(x/\allowbreak 9).\)\par}\smallskip
+Here, it is allowed to use another center \(m;\allowbreak\) only \(m=3n/\allowbreak 4+O\delta (\sqrt{n})\) and \(x=K/\allowbreak 3^{m}\) must be bounded and far from zero.\par
+\phantomsection\label{sec:argument-19}
+\subsection*{\raggedright\color{ink}Comparison with the counting threshold}
+Let \(m=\lfloor \log _{3}\allowbreak C\rfloor ,\allowbreak K=\lfloor 1.05\allowbreak C\rfloor ,\allowbreak x=K/\allowbreak 3^{m}.\) Then the limit phase is at [1.05,3.15]. At \(C,\allowbreak\) the linear envelope above exactly equals the target. When the budget is increased to \(K,\allowbreak\) only the layers above \(m\) show growth. After normalizing with \(p_{m},\allowbreak\) the growth becomes\par
+\par\smallskip{\centering\noindent \((x-C/\allowbreak 3^{m})\allowbreak \sum _{h\ge 1}\allowbreak (p_{m+h}/\allowbreak p_{m})\allowbreak 3^{-h} = x/\allowbreak 42 +\allowbreak o(1).\)\par}\smallskip
+If \(K\) crosses the next power, a straight line is still used; \(y-1\) in \(L(y)\) will compensate for the excess.\par
+\(D(x)-x/\allowbreak 42\) is piecewise affine. The lines of \(L\) are intersected pairwise; the intersection points at the maximum value are retained, and then multiplied by 1, 3, and 9 respectively at each layer. A precise comparison is performed for these points and endpoints in [1,3.15]; the minimum value occurs at \(x=191/\allowbreak 117,\allowbreak\) exceeding 0.000758.\par
+Therefore, none of the \(K\) rows can meet the target. This yields \(O>1.05\allowbreak C\). The strict residual, after normalization, is a fixed positive number, and no selection of a favorable \(n\) subsequence is required.\par
+\phantomsection\label{sec:argument-20}
+\subsection*{\raggedright\color{ink}Compared with random budgets}
+Take \(K=\lfloor R/\allowbreak 1.40\rfloor\) and \(m=\lfloor \log _{3}\allowbreak K\rfloor\) instead. For \(1\le x\le 3,\allowbreak\) the normalization advantage of the linear envelope relative to the random reference is \(B(x)+o(1),\allowbreak\) where\par
+\[B(x)=\sum_{h\in\mathbb Z}\bigl[\exp(-1.4y_h)-1+\min(1,y_h)\bigr],\qquad y_h=x3^{-h}.\]
+
+The min terms with a fixed \(h\) are affine functions over this phase interval. \(B\) is a convex function, and the series is controlled by both the negative-side exponential tail sum and the positive-side geometric tail. Therefore, on each segment where \(D\) is affine, \(D-B\) is a concave function, and the minimum value must be attained at the endpoints.\par
+Only \(-3\le h\le 9\) is retained when computing the upper bound. The total tail of \(h\le -4\) is less than \(2^{-99},\allowbreak\) and \(e>2\) can be used to estimate each term individually.\par
+\(h\ge 10\)’s various non-positive values are determined by \(\exp (-v)\le 1-v+v^{2}/\allowbreak 2\) and \(y\le 3^{-9}.\)\par
+the calculation below lists the rational lower bounds for all endpoints. The minimum value is still greater than 0.001. Therefore, the row for \(K\) cannot strictly meet the target of the random row for \(R,\allowbreak\) resulting in \(O>R/\allowbreak 1.40.\)\par
+\phantomsection\label{sec:argument-21}
+\subsection*{\raggedright\color{ink}Seven endpoints are sufficient}
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Phase \(x\) & \(D(x)-B(x)\) lower bound\\
+\(1\) & \(0.011765\)\\
+\(3985/\allowbreak 3969\) & \(0.010706\)\\
+\(317/\allowbreak 213\) & \(0.015914\)\\
+\(191/\allowbreak 117\) & \(0.001083\)\\
+\(5/\allowbreak 3\) & \(0.005366\)\\
+\(484/\allowbreak 243\) & \(0.032245\)\\
+\(3\) & \(0.011745\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Each number in the above table is rounded down to six decimal places. The endpoint list is generated directly by the program from the six rows. Special attention is given to retaining the second endpoint that is closest to 1, as well as the fourth endpoint with the smallest margin.\par
+For \(v\ge 48\) enclose \(\exp (-v)\) in \([0,\allowbreak 2^{-48}].\) For the other cases divide \(v\) by 64 and use orders 17 and 18 of the alternating Taylor polynomial as lower and upper bounds respectively, then square six times in succession. Round outward to 22 decimal places at every step. The certificate for the opposite side below uses the same method.\par
+All rational results for splitting, turning points, and affine blocks\par
+\phantomsection\label{sec:argument-22}
+\subsection*{\raggedright\color{ink}Key choices in the construction direction}
+Now let \(K=\lfloor 0.965\allowbreak R\rfloor ,\allowbreak m=\lfloor \log _{3}\allowbreak K\rfloor ,\allowbreak s=K/\allowbreak 3^{m}.\) The table consists of several random affine blocks and remaining independent uniform rows. Each large block is a uniform independent three-dimensional matrix with \(zG+b,\allowbreak G\) as \(m\) rows and \(n\) columns, and \(b\) as an independent uniform n-dimensional translation. The small blocks are represented by \(m-1\) rows. The different blocks are independent of each other.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Phase range & Large block number a & Small number \(b\)\\
+\(1\) to \(1.21\) & \(0\) & \(3\)\\
+\(1.21\) to \(4/\allowbreak 3\) & \(1\) & \(0\)\\
+\(4/\allowbreak 3\) to \(2\) & \(1\) & \(1\)\\
+\(2\) to \(3\) & \(2\) & \(0\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+In the table, \(b\) refers only to the number of blocks. No combination exceeds the budget, and the remaining \(K-(a+b/\allowbreak 3)3^{m}\) rows are added independently. Selecting such a small number of segments enables the advantages within the entire phase interval to be directly verified. The linear constraints within each row reduce some duplicate hits, while additional blocks and extra rows help compensate for the missing elements in the lower layers.\par
+\phantomsection\label{sec:argument-23}
+\subsection*{\raggedright\color{ink}Miss rate of a block}
+Fix the weight \(j,\allowbreak\) the block generation matrix takes \(d\) rows, and after being restricted to \(j\) columns, the rank is \(\rho .\) Due to uniform translation, the conditional hit rate is exactly \(3^{\rho -j}.\) Let \(x=3^{d-j},\allowbreak y=\min (x,\allowbreak 1/\allowbreak x),\allowbreak Y=3^{\min (d,\allowbreak j)-\rho}\) be defined. Thus, the expected hit rate is \(\min (1,\allowbreak x)\allowbreak E(1/\allowbreak Y).\)\par
+The core of the shorter side is a vector space of size \(Y\). The number of ordered linearly independent \(r\) tuples is \(B_{r}(Y)=\prod _{i=0}^{r-1}(Y-3^{i}).\) The probability that any fixed independent \(r\) tuple enters the core simultaneously is \(3^{-r \max (d,\allowbreak j)}.\) Therefore, when \(d,\allowbreak j\) increases together and the difference remains constant,\par
+\par\smallskip{\centering\noindent \(E\allowbreak B_{r}(Y)\allowbreak \to\allowbreak y^{r},\allowbreak r=1,\allowbreak 2,\allowbreak 3.\)\par}\smallskip
+For all \(Y,\allowbreak\) there exists an identity of \(1-1/\allowbreak Y=(Y-1)/\allowbreak 3-B_{2}(Y)/\allowbreak (3Y).\) Using Cauchy inequalities weighted by \(B_{2},\allowbreak\) and with \(\mathrm{YB}_{2}=B_{3}+9B_{2},\allowbreak\) we obtain\par
+\par\smallskip{\centering\noindent lim sup \(E(1-1/\allowbreak Y) \le f(y) = y/\allowbreak 3-y^{2}/\allowbreak (3(9+y)).\)\par}\smallskip
+Since \(y\) is fixed as positive, the weighted denominator is ultimately nonzero. This negative correction term has a significant effect on constant savings.\par
+\phantomsection\label{sec:argument-24}
+\subsection*{\raggedright\color{ink}Summarize each layer}
+Define \(U(x)=1-x+x\allowbreak f(x)\) when \(0<x\le 1,\allowbreak\) and \(U(x)=f(1/\allowbreak x)\) when \(x\ge 1.\) It gives the upper bound on the single-piece miss rate limit above. For \(h=j-m\) and \(u=3^{-h},\allowbreak\) let \(c=193/\allowbreak 200.\) Along the same block combination and with phase convergence to \(s,\allowbreak\) the expected coverage normalized by \(p_{m}\) has a relative advantage over the random benchmark; the limit is at least\par
+\par\smallskip{\centering\noindent \(G(s) = \sum _{h}\) [ \(\exp (-su/\allowbreak c)\)\par}\smallskip
+\par\smallskip{\centering\noindent \(-\allowbreak U(u)^{a}\allowbreak U(u/\allowbreak 3)^{b}\allowbreak \exp (-(s-a-b/\allowbreak 3)u)\) ].\par}\smallskip
+Here, the sum is taken over all integers \(h\). Both positive side hit rates are controlled by a constant multiplied by \(u\). On the negative side, for each block, the negative correction term from the preceding argument is discarded, and \(E(Y-1)\le y\) is used to obtain a finite-size miss rate at most \(1/\allowbreak u.\)\par
+The random reference miss rate also has an exponential tail. Therefore, it is legal to derive it from a finite layer to a series.\par
+If \(G\) is consistently positive on each closed interval, each subsequence can be further divided to obtain another subsequence with a positive remainder, thereby eliminating infinitely many failed \(n\) instances. Finally, a table is constructed from the expected values and then duplicates are removed.\par
+\phantomsection\label{sec:argument-25}
+\subsection*{\raggedright\color{ink}From the grid to the entire interval}
+Only take \(-9\le h\le 9.\) The loss due to the negative side is at most \(1/\allowbreak (2\cdot 3^{9}).\) On the positive side, each term is at least \(-su/\allowbreak c,\allowbreak\) and the loss is at most \(3/\allowbreak (2c\cdot 3^{9}).\) For truncation and second derivative calculation, all non-positive terms are removed, leaving an upper bound of\par
+\par\smallskip{\centering\noindent \(\sum _{h}\allowbreak (u/\allowbreak c)^{2}\allowbreak \exp (-su/\allowbreak c) \le (4/\allowbreak e^{2} +\allowbreak 1/\allowbreak \ln \allowbreak 3)/\allowbreak s^{2} < 2.\)\par}\smallskip
+This is the sum of single-peaked points. Place \(t^{2}\allowbreak \exp (-t)\) on the \(\log _{3}\allowbreak t\) axis, and enclose each point with an integral on both sides; only one additional peak is required. The total integral is 1/ln 3, and the peak value is \(4/\allowbreak e^{2}.\)\par
+Each closed interval is divided into the minimum number of parts such that the step size is no larger than 1/24. The upper bound for the second derivative is 2; thus, the function is at most one quarter the square of the step size below the line connecting the endpoints. For each grid point, the aforementioned rational interval arithmetic is applied. Four segments are used to compute 7, 4, 17, and 25 nodes respectively, and the common endpoints are calculated once for each of the two combinations.\par
+The lower bound provided below has already subtracted two infinite tail sums and interpolation errors. Here, the derivative bound of the finite sum is used; there is no need to differentiate term by term of the infinite series twice.\par
+\phantomsection\label{sec:argument-26}
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.94\linewidth,height=.55\textheight,keepaspectratio]{figure-01.png}}\par\medskip
+\subsection*{\raggedright\color{ink}Strict proof of expected advantage}
+Figure 1: Each interval exceeds 0.001. The values in the figure represent the asymptotic lower bound of the coverage advantage divided by the transition layer mass, not the measured percentage for a finite sample.\par
+The narrowest margin remains positive, so for sufficiently large \(n,\allowbreak\) we have \(O\le \lfloor 0.965\allowbreak R\rfloor .\) Theorem 5 is established. At least 3.5\% can be saved in terms of the original random expectation budget. A unified finite \(n\) starting point is not provided here.\par
+
+
+\phantomsection\label{sec:argument-27}
+\subsection*{\raggedright\color{ink}How to normalize the affine scheme}
+If only the existence condition is required, the preceding argument is sufficient. To generate a specific table, the probability of unhit conditions for all \(4^{n}\) strings can be summed up. Each block and the remaining rows are independent; choose each ternary variable to make the conditional expected sum nonincreasing. A suitable value exists because the average over the choices equals the current conditional expectation.\par
+In each block fix the matrix column by column, then the translation coordinate by coordinate. While the translation is independent and uniform, a projected image of rank \(\rho\) has \(3^\rho\) elements in \(3^j\) possible positions, giving hit probability \(3^{\rho-j}\) for a fixed target. Compute the rank of the completed supported columns. For a partially assigned column, intersect its affine completion space with the current span by elimination to determine the probability of a rank increase. As soon as a translation coordinate is assigned, use the affine intersection count below instead of the uniform formula.\par
+With current rank \(r\) and column height \(d\), exactly \(3^r\) of the \(3^d\) possible new columns are in the span. A uniform free column increases the rank by one with probability \(1-3^{r-d}\) and leaves it unchanged otherwise.\par
+For a fixed matrix the probability that the target lies in a translated image follows from the intersection of affine spaces. Fill the residual rows one coordinate at a time. For a fixed budget and mixture, direct enumeration takes \(4^{n}\) times a polynomial in \(n\) and \(K,\allowbreak\) polynomial in the output budget on this scale for fixed \(\delta .\) This can be computationally prohibitive. The bounded-weight generator and the full-weight inequality certificate do not implement the large enumeration.\par
+\phantomsection\label{sec:argument-28}
+\subsection*{\raggedright\color{ink}The optimal constant remains undetermined}
+Compared with the original paper, the proven conclusions can be written as follows\par
+\par\smallskip{\centering\noindent \(1/\allowbreak 0.965 \le\) lim inf \(R/\allowbreak O \le\) lim sup \(R/\allowbreak O \le 1.40,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent lim inf \(O/\allowbreak C \ge 1.05.\)\par}\smallskip
+These bounds hold for every fixed \(0<\delta <1.\) However, it cannot be claimed that \(R/\allowbreak O\) converges to a constant independent of \(\delta .\) Integer layer phases, cross-layer compatibility, and the relaxation of collision bounds may all affect the optimal value. This part remains regarding the issue of the optimal constant in the cited paper.\par
+The finite-length equalization classification applies to the single layer of \(K=q^{j}\). The proof of the constant total weight does not require that the equalization tables for different layers coexist simultaneously. Even if Theorem 4 states that a certain parameter cannot be equalized, it does not mean that the suboptimal value of that parameter has been determined.\par
+For bounded weights, this paper fully addresses the deterministic construction problem of matching a random rate. Maintaining that rate while requiring a common near-output time bound for all error ranges, or further optimizing the minimum number of rows under any precision, requires new proofs.\par
+\phantomsection\label{sec:argument-29}
+\subsection*{\raggedright\color{ink}Appendix: Multi-station Combined Readout Positions}
+The argument continues the clock issue related to the phase-decoding criterion. Given \(k\) periodic characters, station \(i\) reports \(w_{i}(t+a_{i}),\allowbreak\) with a number of letters \(q_{i}\ge 1,\allowbreak\) and \(N=\prod\allowbreak q_{i}\). Under any initial phase, each combined character appears exactly once within period \(N,\allowbreak\) which is called a tight coverage. By querying the given initial phase and target, the unique moment can be restored.\par
+The remainder of the known time modulo \(d\). For a set of stations, only those stations whose time falls within the coset satisfy the congruence. If their remainders modulo dp are the same, one bit can be read, where \(p\) is a prime factor of \(N/\allowbreak d.\) Up to \(b\) stations can be combined per step, \(1\le b\le k.\) Stop when no readable bits remain.\par
+The termination modulus for the same query is independent of the selection order. If \(d\) can be replaced by \(p,\allowbreak\) and it is known that the finer modulus \(e\) is a multiple of \(d,\allowbreak\) then the original witness group still forces the original remainder in \(e\). If dp does not divide \(e,\allowbreak\) the least common multiple ep becomes the new step. Different initial steps can therefore merge together; by induction, this follows.\par
+Only whether there exists a table and a query with a specified stop point is being asked. The conclusion of the union rule does not require every query on the table to be blocked.\par
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \href{https://arxiv.org/abs/2611.23827}{arXiv:2611.23827}.
+\item Vladimir N. Potapov. \emph{Partial covering arrays for data hiding and quantization}. \href{https://arxiv.org/abs/1512.09287v2}{arXiv:1512.09287v2}.
+\item Shagnik Das, Tamás Mészáros. \emph{A Semi-Random Construction of Small Covering Arrays}. \href{https://arxiv.org/abs/1703.05252}{arXiv:1703.05252}.
+\end{enumerate}\endgroup
+\end{document}

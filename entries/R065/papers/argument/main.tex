@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R065. Adaptive single-qubit tomography in the worst case},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R065}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Quantum tomography\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R065}{R065}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Adaptive single-qubit tomography in the worst case\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For every \(n\)-qubit state, require success probability at least a fixed \(1/2<s<1\) at trace distance \(0<\varepsilon\le\varepsilon_0<2/(3\pi)\). Each normalized measurement effect on one copy must be separable across its qubits. The measurement may depend on the classical history. Under these hypotheses the proposed copy complexity is \(\Theta(10^n/\varepsilon^2)\).
+\end{abstract}
+\noindent\textbf{Keywords.} quantum tomography, summing the pauli costs.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Optimal number of copies for quantum state tomography}
+The tight bound for per-bit measurement and the complete trade-off of single-layer pairing\par
+The unknown n-bit quantum state can only be measured one by one. If each bit can be measured individually, how many copies are needed to reliably reconstruct any input? If some bits are allowed to be measured in pairs, what changes in the answer?\par
+This paper proves that the worst case sample complexity of per-bit measurement is \(\Theta (10^{n}/\allowbreak \varepsilon ^{2}),\allowbreak\) allowing the measurement to be adjusted based on all previous results. Existing upper bounds of Pauli reach this level. The proof also fills the lower bound missing in the tightness conjecture proposed by Acharya et al., within common small error ranges.\par
+When pairing may change each time, one layer of disjoint two-qubit measurements attains the \(\Theta (8^{n}/\allowbreak \varepsilon ^{2})\) scaling of arbitrary single-copy measurements. Constant overhead is possible exactly when the maximum number of qubits that can be paired at once differs from \(n\) by \(O(\sqrt{n}).\) With fixed partners the cost still grows exponentially even if every site has a partner.\par
+\subsection*{\raggedright\color{ink}Uniformity of the tomography guarantee}
+The worst-case statement is uniform over all density operators on \(n\) qubits. It requires a fixed success probability strictly above one half and half trace-norm error \(\varepsilon\) in the stated small-error range. Measurements may use classical information from earlier copies. They act one qubit at a time in the single-site model. The known uniform Pauli upper bound and the proposed adaptive lower bound play different roles. A one-layer matching that may change from copy to copy leads to a separate optimization.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Conjectures, quantifiers, and existing boundaries}
+Let \(D=2^n\). On each independent copy of the same unknown state, perform a positive operator-valued measurement (POVM) with effects separable across the qubits. Only classical information, including a random seed and the past outcomes, can influence the next choice. A single procedure must satisfy the following guarantee for every density operator \(\rho\).\par
+\par\smallskip{\centering\noindent \(\operatorname{Pr}\{\Vert \widehat{\rho }-\rho \Vert _{1}/\allowbreak 2\le \varepsilon \}\ge 2/\allowbreak 3.\)\par}\smallskip
+This paper defines the trace distance using the half trace norm. Fixing any \(\varepsilon _{0}<2/\allowbreak (3\pi ),\allowbreak\) the conclusion holds for \(0<\varepsilon \le \varepsilon _{0}\) uniformly.\par
+For example, take \(\varepsilon _{0}=1/\allowbreak 5.\) If the full trace norm is used, the error range doubles accordingly. The success rate can be 0.9, 0.99, or any fixed number between half and one. The constant for \(\Theta\) can depend on these choices.\par
+Acharya, Dharmavarapu, Liu, and Yu conjecture that the upper bound \(10^{n}/\allowbreak \varepsilon ^{2}\) set by Pauli is compact after Theorem 1.2. The next article proves \(\Omega (10^{n}/\allowbreak (\sqrt{n}\allowbreak \varepsilon ^{2}))\) using bit-by-bit measurements. Here, the \(\sqrt{n}\) loss is omitted.\par
+The small-error result does not extend by this argument to trace distances near one. Averaging over random eigenbases and ranks can yield a different exponent from taking the worst case over all inputs.\par
+Acharya, et al., the compactness conjecture after Theorem 1.2 by co-authors, the bit-by-bit lower bound theorem 1.1\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Pairing Budget Theorem}
+Each copy can have at most \(m\) pairs of pairwise disjoint bits that can be measured separately, \(0\le m\le \lfloor n/\allowbreak 2\rfloor ,\allowbreak\) and the rest measured individually. Let \(s=n-2m\). The pairing can be changed per copy, with no geometric edge constraints. Write\par
+\par\smallskip{\centering\noindent \(F(z)=(1+z)^{s}(1+3z^{2})^{m},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(L(n,\allowbreak m)=\max _{1\le t\le 3}\allowbreak (1+3t)^{2n}/\allowbreak F(t^{2}).\)\par}\smallskip
+The minimum number of copies is \(\Theta (L(n,\allowbreak m)/\allowbreak \varepsilon ^{2}),\allowbreak\) and the constants are consistent for \(n\) and \(m\). The upper bound uses only nonadaptive random pairs, Bell bases after local axis transformations for each pair, and single-qubit Pauli bases. The lower bound allows any normalization effect to be a convex combination of the aforementioned block product states, and even different pairs per item. The subsequent text also presents a broader class of measurements for which the lower bound applies.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Measurement model & Order of magnitude of the copies, omitting \(1/\allowbreak \varepsilon ^{2}\)\\
+Each individual was measured separately & \(10^{n}\)\\
+Fix the perfect matching, \(n\) is even & \(76^{n/\allowbreak 2}\)\\
+At most \(n/\allowbreak 2\) pairs; partners can be replaced & \(8^{n}\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+A fixed perfect match row allows any measurement in each pair. A free pairing row allows using fewer pairs. Coherent quantum joint operations between single copies belong to another model.\par
+Ippoliti, classical shadows of local entanglement Cho and Kim, single tomography under shallow circuits\par
+\phantomsection\label{sec:argument-4}
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.94\linewidth,height=.55\textheight,keepaspectratio]{figure-01.png}}\par\medskip
+\subsection*{\raggedright\color{ink}The benefit of a paired layer}
+Let \(\alpha =s/\allowbreak n;\allowbreak\) the number of bits is increased proportionally. The green curve in the figure represents the \(n\) root of \(L(n,\allowbreak m).\) At the far left, even though each bit can be measured together with another bit, fixing the partners in advance still increases the cost.\par
+Figure 1: The scale of the brown points is \(\sqrt{76}.\) The slope of the green curve at the left end is zero, thus a small amount of bits can be reserved for individual measurements per unit. The specific margin is provided later in the text.\par
+Replot the graph using the one-dimensional extremum formula\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}The convex optimization quantities of general measurement families}
+Let \(P\) traverse \(D^{2}-1\) nonidentity Hermitian Pauli strings, with letters I, \(X,\allowbreak Y,\allowbreak\) and \(Z,\allowbreak\) and overall positive. For a measurement \(M,\allowbreak\) use the result distribution under the maximum mixed state as the reference measure \(\nu .\) The measurement can be written as \(D\allowbreak E_{y}\allowbreak d\nu (y),\allowbreak\) where \(E_{y}\) is positive semidefinite and its trace is one. In the discrete case, the nonzero effects are divided by their trace; in the continuous case, the derivative with respect to the trace measure is taken for each matrix element. Define\par
+\par\smallskip{\centering\noindent \(b_{P}(y)=\operatorname{Tr}(P\allowbreak E_{y}),\allowbreak \lambda _{P}(M)=\int\allowbreak b_{P}(y)^{2}\allowbreak d\nu (y).\)\par}\smallskip
+The \(\lambda\) vector of all available measurements forms a set. Take its closed convex hull, and find within it\par
+\par\smallskip{\centering\noindent \(C=\min _{\ell}\allowbreak \sum _{P}\allowbreak 1/\allowbreak \ell _{P}.\)\par}\smallskip
+The cost at the zero coordinate is infinite. Assume that any Pauli-conjugate of all effects of a measurement is allowed, and there is an \(\beta >0\) independent of \(n\) such that each \(P\) satisfies \(\operatorname{sup}_{M}\allowbreak \lambda _{P}(M)\ge \beta .\) If each Pauli can be accurately read from a measurement result, then \(\beta =1\) can be taken.\par
+\par\medskip\noindent\textbf{Theorem.}\enspace The number of copies required for the worst input is \(\Theta (C/\allowbreak \varepsilon ^{2}).\) The upper bound is nonadaptive. The lower bound does not require conjugate closedness, and applies to a unified budget for expected copies. For any given abstract measurement family, no assumption is made that the computation of the optimal design is efficient.\par
+\phantomsection\label{sec:argument-6}
+The challenging prior setting \(d=D^{2}-1\) is obtained from the optimal measurement design. The orthogonality of Pauli provides.\par
+\par\smallskip{\centering\noindent \(\sum _{P}\allowbreak \lambda _{P}(M)=D\int \operatorname{Tr}(E_{y}^{2})d\nu (y)-1\le D-1.\)\par}\smallskip
+By the Cauchy inequality, and uniform mixing after approximating the optimal measurements in each direction, we obtain\par
+\par\smallskip{\centering\noindent \(d^{2}/\allowbreak (D-1)\le C\le d^{2}/\allowbreak \beta .\)\par}\smallskip
+All allowed design coordinates lie between zero and one, hence the closed convex hull is compact in this finite-dimensional space. The upper bound is finite, and there exists a minimal point \(\ell\) with all coordinates positive. Taking the right derivative along the line segment from \(\ell\) to any allowed vector yields.\par
+\par\smallskip{\centering\noindent \(\sum _{P}\allowbreak \lambda _{P}(M)/\allowbreak \ell _{P}^{2} \le C.\)\par}\smallskip
+\par\smallskip{\centering\noindent Let \(v_{P}=1/\allowbreak (C\ell _{P}).\) Thus\par}\smallskip
+\par\smallskip{\centering\noindent \(\sum v_{P}=1,\allowbreak \sum\allowbreak v_{P}^{2}\allowbreak \lambda _{P}(M)\le 1/\allowbreak C,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent max \(v_{P} \le (\beta C)^{-1/\allowbreak 2}.\)\par}\smallskip
+In the final case, only \(\beta\) conditions need to be applied for each direction, specifically \(D\) max \(v_{P}=O_{\beta}(D^{-1/\allowbreak 2}).\) Later, \(v\) is used as the variance of random disturbance, giving higher weight to difficult directions. For each allowed measurement, the weighted information of all directions is controlled simultaneously, thereby preserving all weight layers.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}An unbiased upper bound for any input}
+Choose a finite mixture such that the cost of designing \(\ell \prime\) is at most 2C. The mixture indices are incorporated into the record. Before each measurement, a common uniform random Pauli is generated and conjugate with \(Q,\allowbreak\) and \(Q\) is recorded. Write \(\mathrm{QPQ}^{\dagger} =\chi _{P}(Q)P;\allowbreak\) relative to the reference distribution, the density of the true input is\par
+\par\smallskip{\centering\noindent \(1+\sum _{P}\allowbreak \operatorname{Tr}(P\rho )\chi _{P}(Q)b_{P}(y).\)\par}\smallskip
+Each \(\chi _{P}\) is a distinct non-trivial binary feature. For \(Q,\allowbreak\) a average can be computed\par
+\par\smallskip{\centering\noindent \(A_{P}=\chi _{P}(Q)b_{P}(y)/\allowbreak \ell \prime _{P},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(E\allowbreak A_{P}=\operatorname{Tr}(P\rho ),\allowbreak E\allowbreak A_{P}^{2}=1/\allowbreak \ell \prime _{P}.\)\par}\smallskip
+The sample mean is calculated using \(T\) independent records, and then reconstructed with \(Y=(I+\sum\allowbreak \bar{A}\allowbreak {}_{P}\allowbreak P)/\allowbreak D.\) Utilizing orthogonality, there is no need for independent coordinates; it is already done\par
+\par\smallskip{\centering\noindent \(E\Vert Y-\rho \Vert _{F}^{2} \le 2C/\allowbreak (\mathrm{DT}).\)\par}\smallskip
+Projected onto the set of density matrices according to Frobenius distance. The projection onto a closed convex set does not increase the distance to the true state. From the \(\Vert X\Vert _{1}\le \sqrt{D}\Vert X\Vert _{F}\) and Markov inequalities, an upper bound for \(O(C/\allowbreak \varepsilon ^{2})\) under a fixed success probability can be obtained.\par
+This argument only relies on the fact that the optimal point can be approximated by a finite mixture, and the allowed set of measurements does not need to be closed.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}The largest eigenvalue of the random perturbation}
+Take independent standard real Gaussian variables \(g_{P},\allowbreak\) and let\par
+\par\smallskip{\centering\noindent \(H=\sum _{P}\allowbreak \sqrt{v_{P}}\allowbreak g_{P}\allowbreak P,\allowbreak v*=\max \allowbreak v_{P}\).\par}\smallskip
+It is agreed that the square root operates only on \(v_{P}\). We need to determine each constant \(\delta >0\)\par
+\par\smallskip{\centering\noindent \(\operatorname{Pr}\{\Vert H\Vert >2+\delta \}=o(1),\allowbreak E\Vert H\Vert _{1}/\allowbreak D=8/\allowbreak (3\pi )+o(1).\)\par}\smallskip
+An unsubscripted matrix norm denotes the operator norm. First consider the first formula. Clearly \(E\allowbreak H^{2}=I\). Vectorize the matrix as a complex column of dimension \(D^{2}\). Its covariance matrix has operator norm Dv* because the normalized Pauli strings form an orthonormal basis. Applying Corollary 2.2 and Lemma 2.5 of Bandeira, Boedihardjo and van Handel gives\par
+\par\smallskip{\centering\noindent \(E\Vert H\Vert \le 2+c(Dv*)^{1/\allowbreak 4}(\log  D)^{3/\allowbreak 4}.\)\par}\smallskip
+The Lipschitz constant of \(H\) with respect to the Frobenius norm on \(g\) is \(\sqrt{Dv*}.\) The Gaussian Poincaré inequality bounds the variance of the operator norm by Dv*. Thus Dv*(log \(D)^{3}=o(1)\) suffices for the first formula here.\par
+The general argument uses the preceding matrix theorem. For the elementary moment proof for the single-qubit and pairing priors see the appendix to \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R065/papers/0003/main.pdf}{the accompanying proof}.\par
+Spectrum bounds of Gaussian matrix series, theorem 2.2 and lemma 2.5\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}Crossed pairs do not affect the limit}
+Consider the expectation of the empirical distribution of eigenvalues. The odd-order moments are zero. For even-order 2k, use the Gaussian pairing formula to pair up 2k positions on the circle, with each pair of chords selected independently from the distribution \(v\) to assign a label Pauli. Perform matrix multiplication along the circle and divide by \(D\) to take the trace. Combine the two factors with the same label to eliminate them, and each crossing contributes a minus sign exactly when the two labels anticommute. When there are no crossings, the contribution is one.\par
+If there is intersection, select one pair of chords and fix the remaining labels. The remaining average equals the bilinear form of two signed \(v\) vectors and matrix \(K,\allowbreak\) and the overall sign may differ. Zero out the probabilities on the unit label, then\par
+\par\smallskip{\centering\noindent \(K_{\mathrm{PQ}}=(-1)^{[P,\allowbreak Q]},\allowbreak \Vert K\Vert =D.\)\par}\smallskip
+Here, \([P,\allowbreak Q]\) represents the binary cyclic pairing of anticommute. Due to non-degeneracy, each row is orthogonal to the others. Therefore, the absolute value of the cross contributions is at most \(D\sum\allowbreak v_{P}^{2}\le Dv*.\)\par
+Holding \(k\) fixed and taking the limit leaves only noncrossing pairings. Splitting at the first chord gives the Catalan number \(C(2k,\allowbreak k)/\allowbreak (k+1),\allowbreak\) precisely the even moment of density \(\sqrt{4-x^{2}}/\allowbreak (2\pi )\) on \([-2,\allowbreak 2].\) The limiting support is compact and every higher even moment is bounded, so moment convergence implies weak convergence. A second moment identically equal to one ensures uniform integrability of the absolute value. Integrating \(|x|\) yields \(8/\allowbreak (3\pi )\) and proves the claim.\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}Write the probability of success as a weighted covariance}
+Write \(V=\operatorname{diag}(\sqrt{v_{P}}).\) If \(f(g)=F(Vg)\) and \(F\) are bounded, and the constant of the Euclidean norm Lipschitz is \(K,\allowbreak\) and \(h\) is a support-constrained Lipschitz function, then\par
+\par\smallskip{\centering\noindent \(|\)Cov\((f(g),\allowbreak h(g))|\le K\allowbreak E\Vert V\nabla h(g)\Vert _{2}.\)\par}\smallskip
+Take independent and identically distributed \(g' ,\allowbreak\) and integrate the derivative with respect to \(u\) from 0 to 1 for the following expression\par
+\par\smallskip{\centering\noindent \(E[f(ug+\sqrt{1-u^{2}}g' )h(g)].\)\par}\smallskip
+Let the function be smooth first. Perform Gaussian partial integrations on \(g\) and \(g'\) respectively; the second derivative term involving \(f\) cancels out.\par
+The remaining derivatives are\par
+\par\smallskip{\centering\noindent \(E\langle \nabla f(ug+\sqrt{1-u^{2}}g' ),\allowbreak \nabla h(g)\rangle .\)\par}\smallskip
+The first term gradient is \(V\) multiplied by a vector whose norm does not exceed \(K\). By moving \(V\) to the second term, the inequality is obtained. Approximating \(F\)’s variable with a smooth convolution preserves \(K,\allowbreak\) and \(h\) can also be smoothed first; taking the limit yields the general case. By making the two functions identical and applying the Cauchy inequality, the Gaussian inequality Poincaré obtained earlier is derived. For an Lipschitz function that grows at most linearly, it can be truncated first and then taken as a limit.\par
+This step controls the variation in the variable \(F,\allowbreak\) and then \(v_{P}^{2}\) is obtained from the information content. It enables each weight layer to participate in the lower bound.\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}The physical state is retained after truncation}
+Take the constant \(3\pi /\allowbreak 4<c<1/\allowbreak (2\varepsilon _{0}),\allowbreak\) let \(a=c\varepsilon .\) Choose a fixed \(\delta >0,\allowbreak\) so that \(\eta =1-c\varepsilon _{0}(2+\delta )>0.\) Consider\par
+\par\smallskip{\centering\noindent \(\rho _{g}=(I+aH)/\allowbreak D.\)\par}\smallskip
+Let \(\chi\) be one when \(\Vert H\Vert \le 2+\delta /\allowbreak 2\) is present, and zero when \(\Vert H\Vert \ge 2+\delta\) is present; perform linear interpolation according to the operator norm. Due to Tr \(H=0,\allowbreak\) on the support \(\chi ,\allowbreak \rho _{g}\) is a legal state, and \(\rho _{g}\ge \eta\allowbreak I/\allowbreak D.\) By spectral estimation, \(E\chi =1-o(1).\) Along the \(g_{P}\) coordinate, the constant Lipschitz of the operator norm is \(\sqrt{v_{P}}.\) Therefore, almost everywhere\par
+\par\smallskip{\centering\noindent \(\Vert V\nabla \chi \Vert _{2}\le (2/\allowbreak \delta )\sqrt{\sum_P v_P^2}=o(1).\)\par}\smallskip
+Fix any record \(z,\allowbreak\) including the randomness of the estimator. Let\par
+\par\smallskip{\centering\noindent \(B_{z}=(D\widehat{\rho }_{z}-I)/\allowbreak a,\allowbreak R_{z}(g)=\Vert H-B_{z}\Vert _{1}/\allowbreak D.\)\par}\smallskip
+Due to the central symmetry and norm-convexity of \(H,\allowbreak E\allowbreak R_{z}\ge E\Vert H\Vert _{1}/\allowbreak D.\) Due to orthogonality, \(R_{z}\) as a function of Vg has a constant Lipschitz. Therefore, Var \(R_{z}\le v*.\)\par
+Take \(2/\allowbreak c<b<8/\allowbreak (3\pi ).\) Let \(f_{z}\) be one when \(R_{z}\le 2/\allowbreak c\) and zero when \(R_{z}\ge b,\allowbreak\) and be linear in between. When there is true success, \(f_{z}=1\) must exist. When \(z\) is fixed and \(g\) is drawn independently, the Chebyshev inequality gives \(\operatorname{sup}_{z}\allowbreak E\allowbreak f_{z}=o(1).\) The \(K\) in the covariance bound can be uniformly taken as \(1/\allowbreak (b-2/\allowbreak c).\)\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}Adaptive log-likelihood gradient}
+Use the complete distribution \(\nu _{0}\) with true state \(I/\allowbreak D\) as a reference. After fixing one record \(z,\allowbreak\) each measurement is determined accordingly, and all randomly chosen conditional kernels cancel out when computing the likelihood ratio. Let the normalized effect response read in each step be \(b_{jP}(z).\) The density of the record is\par
+\par\smallskip{\centering\noindent \(L_{z}(g)=\prod _{j=1}^{T}\allowbreak q_{j},\allowbreak q_{j}=1+a\sum _{P}\allowbreak \sqrt{v_{P}}\allowbreak g_{P}\allowbreak b_{jP}(z).\)\par}\smallskip
+Outside the truncated support, only the right side is used for polynomial extension. If \(v_{P}\) is positive and \(\Vert H\Vert\) is bounded, then \(g\) is bounded; hence \(\chi L_{z}\) has tight support and is a function of Lipschitz. At early stopping, the measurement can be extended to a fixed number of samples and redundant readings can be ignored.\par
+On the support \(q_{j}\ge \eta .\) The weighted score \(V\nabla \log \allowbreak L_{z}\) is the sum of the step vectors, and the \(P\) coordinate at step \(j\) is a \(v_{P}\allowbreak b_{jP}/\allowbreak q_{j}.\) Given previous records, under the true distribution the conditional mean for this step is zero, because the sum of measurement effects is I. Write \(\nu _{j}\) as the conditional distribution at the maximum mixed state for this measurement, and the conditional second moment is at most\par
+\par\smallskip{\centering\noindent \(a^{2}\int\allowbreak (\sum\allowbreak v_{P}^{2}\allowbreak b_{jP}^{2})/\allowbreak q_{j}\allowbreak d\nu _{j} \le a^{2}/\allowbreak (\eta\allowbreak C).\)\par}\smallskip
+Each step is a martingale difference, and the expectation of the cross-term is zero. Thus\par
+\par\smallskip{\centering\noindent \(\int L_{z}\allowbreak \Vert V\nabla \log \allowbreak L_{z}\Vert _{2}^{2}\allowbreak d\nu _{0}(z) \le T\allowbreak a^{2}/\allowbreak (\eta\allowbreak C).\)\par}\smallskip
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}The lower bound of the sum of all records}
+Use the covariance inequality for each \(z,\allowbreak\) and then integrate over \(z\). From the success probability, the bound on independent guesses, and \(\int L_{z}\allowbreak d\nu _{0}=1\) on the support, we obtain\par
+\par\smallskip{\centering\noindent \((2/\allowbreak 3-o(1))E\chi \le \int\)Cov\({}_{g}(f_{z},\allowbreak \chi L_{z})d\nu _{0}(z)\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\le\allowbreak K\allowbreak E_{g}\int \Vert V\nabla (\chi L_{z})\Vert _{2}\allowbreak d\nu _{0}(z)\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\le\allowbreak K[o(1)+a\sqrt{T/\allowbreak (\eta C)}].\)\par}\smallskip
+In the final step, distribute the gradients to \(\chi\) and \(L_{z}\). The first term uses the truncation bound, while the second term employs the Cauchy inequality and the score bound. This yields \(\Omega (C/\allowbreak \varepsilon ^{2})\) under large \(n,\allowbreak\) and all zeroing quantities can be uniformly selected for \(\varepsilon .\)\par
+A finite lower dimension can be covered by two commuting states. The probabilities on the two basis vectors are respectively \((1\pm 3\varepsilon )/\allowbreak 2,\allowbreak\) and then swapped. The trace distance of the two states is \(3\varepsilon ,\allowbreak\) and the relative entropy per measurement is \(O(\varepsilon ^{2}).\) Any measurement can be simulated from this set of classical samples. Based on data processing and the Pinsker inequality, reliable discrimination requires at least \(\Omega (1/\allowbreak \varepsilon ^{2})\) measurements. The bound on the finite dimension using \(C\) suffices to absorb the situation. If only the expected budget is ensured, truncation at a constant multiple of the budget can be performed, ensuring that the success rate remains greater than half.\par
+The proof also allows the lower bound \(\beta\) to decrease to \(D^{-1+\gamma},\allowbreak\) where \(\gamma >0\) is fixed and at most one. In this case, \(Dv*=O(D^{-\gamma /\allowbreak 2})\) is still sufficient to control the logarithmic term of the matrix estimate. The constant can depend on \(\gamma .\)\par
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}Interleaved operations and item-by-item scoring boundary}
+Sometimes it is possible to directly prove each allowed normalization effect \(E\)\par
+\par\smallskip{\centering\noindent \(\sum _{P}\allowbreak v_{P}^{2}\allowbreak \operatorname{Tr}(\mathrm{PE})^{2} \le 1/\allowbreak L.\)\par}\smallskip
+If \(v\) is positive, their sum is one, and Dv*(log \(D)^{3}=o(1)\) is given, then there is also a lower bound for \(\Omega (L/\allowbreak \varepsilon ^{2}).\) In fact, a global POVM can be defined for all copies, provided it can be decomposed into products of individual permitted effects. The sums of each block and the internal pairings do not have to be identical. The following presents the expressions based on the refined results; in continuous cases, a measurable decomposition is used.\par
+For outcome \(z\), divide the trace of its joint effect by \(D^T\) to obtain the reference law \(\mu\). Give copy \(j\) its own parameter \(g_j\). Completeness gives \(\int\prod_j q_j(g_j,z)\,d\mu(z)=1\). Differentiate in a coordinate of \(g_i\) and one of \(g_j\), with \(i\ne j\), then set the parameters equal. For \(S_j=\nabla_{g_j}\log q_j\), this gives \(\mathbb E[S_i S_j^{\mathsf T}]=0\) under the outcome law with density \(\prod_j q_j\) relative to \(\mu\). The cancellation holds in expectation. Each weighted second moment is bounded by \(a^2/(\eta^2 L)\), so the sum of the scores has weighted second moment at most \(Ta^2/(\eta^2 L)\).\par
+Here, this reasoning is applied only to the decomposed product form. If the effect itself is entangled across components, the likelihood may not necessarily follow this product expansion. Any allowed classical entangled measurements are also subject to the lower bound, as long as each subrecord satisfies the above conditions.\par
+\phantomsection\label{sec:argument-15}
+\subsection*{\raggedright\color{ink}Weight generation of normalization effect}
+Here, \(|P|\) represents the number of non-unit-letter characters in the Pauli string. Include the unit string as well. For any normalization effect \(E,\allowbreak\) define\par
+\par\smallskip{\centering\noindent \(G_{E}(z)=\sum _{P}\allowbreak z^{|P|}\allowbreak \operatorname{Tr}(\mathrm{PE})^{2}.\)\par}\smallskip
+If \(E\) comes from at most \(m\) pairs of models, then for all \(z\ge 1\)\par
+\par\smallskip{\centering\noindent \(G_{E}(z)\le F(z)=(1+z)^{s}(1+3z^{2})^{m}.\)\par}\smallskip
+Due to squaring, it is first divided into the product of blocks of pure states. A single-qubit pure state contributes \(1+z\). The two reduced Bloch vectors of a two-qubit pure state have equal length squared, denoted as \(u\in [0,\allowbreak 1].\) By the purity identity, its factor is \(1+2uz+(3-2u)z^{2}\le 1+3z^{2}.\) If the budget is not fully utilized, only \((1+z)^{2}\le 1+3z^{2}\) needs to be considered.\par
+Take any \(1\le t\le 3,\allowbreak\) and take it in a non-unit direction\par
+\par\smallskip{\centering\noindent \(v_{P}=t^{|P|}/\allowbreak [(1+3t)^{n}-1].\)\par}\smallskip
+Then \(Dv*=O((3/\allowbreak 5)^{n}).\) Each term satisfies the boundary condition, and \(L\) can be taken as \([(1+3t)^{n}-1]^{2}/\allowbreak [F(t^{2})-1].\) Maximizing yields the lower bound of the pairing budget theorem. Especially for \(t=3\) and \(m=0,\allowbreak L=10^{n}-1.\) The simultaneous upper bound for all budgets is proved in Section~5 of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R065/papers/0003/main.pdf}{the accompanying proof}.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Jayadev Acharya, Abhilash Dharmavarapu, Yuhan Liu, Nengkun Yu. \emph{Pauli measurements are not optimal for single-copy tomography}. \url{https://arxiv.org/pdf/2502.18170#page=2}
+\item Jayadev Acharya, Abhilash Dharmavarapu, Yuhan Liu, Nengkun Yu. \emph{Pauli Measurements Are Near-Optimal for Single-Qubit Tomography}. \url{https://arxiv.org/pdf/2507.22001#page=2}
+\item Afonso S. Bandeira, March T. Boedihardjo, Ramon van Handel. \emph{Matrix Concentration Inequalities and Free Probability}. \url{https://arxiv.org/pdf/2108.06312#page=10}
+\item Jayadev Acharya, Abhilash Dharmavarapu, Yuhan Liu, Nengkun Yu. \emph{Pauli Measurements Are Near-Optimal for Single-Qubit Tomography}. \url{https://arxiv.org/abs/2507.22001}
+\item Jayadev Acharya, Abhilash Dharmavarapu, Yuhan Liu, Nengkun Yu. \emph{Pauli measurements are not optimal for single-copy tomography}. \url{https://arxiv.org/abs/2502.18170}
+\item Afonso S. Bandeira, March T. Boedihardjo, Ramon van Handel. \emph{Matrix Concentration Inequalities and Free Probability}. \url{https://arxiv.org/abs/2108.06312}
+\end{enumerate}\endgroup
+\end{document}

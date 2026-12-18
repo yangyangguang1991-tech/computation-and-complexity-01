@@ -1,0 +1,313 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R041. A graph test for shortest schedules},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R041}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Clocks and combinatorics\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R041}{R041}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}A graph test for shortest schedules\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For independent stationary sites on r-uniform requests, a \(q^{r}-\)row schedule requires and, under the stated model, is realized by an \(a_{p}-\)fold coloring with at most \(r\allowbreak a_{p}\) colors for every prime exponent \(a_{p}\) in \(q\).
+\end{abstract}
+\noindent\textbf{Keywords.} clocks and combinatorics, sliding the shortest window.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}General finite state theorem}\par Site \(v\) has \(q_v\) symbols and at most \(S_v\) hidden states. Sites run independent stationary finite-state generators with uniform one-time outputs. Given the state just before a step, a fixed kernel generates the output and the next state, independently of the past. Write \(N_e=\prod_{v\in e}q_v\) and \(D=\operatorname{lcm}_e N_e\), using one for an empty product or list. The requirement is that each edge see every tuple in its first \(N_e\) steps almost surely.
+Let \(a_{vp}\) be the exponent of the prime \(p\) in \(q_v\), and set \(h_{ep}=\sum_{v\in e}a_{vp}\). For each active site \(v\) and each \(p\mid q_v\) choose a set \(J_{vp}\) of positive integer levels.\par
+The following three conditions provide the necessary and sufficient condition for all edges to be covered within the \(N_{e}\) cycle.\par
+\par\smallskip{\centering\noindent \((1)\allowbreak |J_{vp}|=a_{vp}\).\par}\smallskip
+\((2)\) On each \(e\) the sets \(J_{vp}\) are pairwise disjoint, and have union \(\{1,\allowbreak \ldots ,\allowbreak h_{ep}\}.\)\par
+(iii) Each site satisfies \(S_{v}\ge M_{v},\allowbreak\) where \(M_{v}\) is the product over \(p\) of \(p^{\max  J_{vp}}.\)\par
+For a prime not dividing \(q_v\), the corresponding set of layers is empty. We use zero as its maximum layer index. One state suffices at an active site with \(q_v=1\). An isolated site can emit a uniform symbol using one state. The deadline for an empty edge is one. All state budgets are positive integers.\par\par By stationarity and countable intersection, every consecutive window of length \(N_e\) on the edge is a permutation of its tuples. Comparing successive windows proves \(N_e\)-periodicity on the edge. Consequently the last \(D\) outputs of an active site determine its future. Given the present hidden state the past and future are independent, so a positive-probability state cannot occur after pasts forcing distinct futures. A word of least period \(T\) therefore needs at least \(T\) states, since all its phases occur and have distinct futures. A uniform phase on a deterministic \(T\)-cycle attains that cost.
+The theorem concerns budget feasibility. A feasible support word in a general composite alphabet may also contain frequencies of mixed orders, with a least period greater than \(M_{v}\). To determine the budget, one need not first classify all mixed frequencies; instead, one can use constructions that achieve this lower bound to prove the following bounds.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}What layers must each prime factor be divided into?}
+Use a length-D mask of type 0–1 for a given setting in a supported word and write \(F(X)=\sum\allowbreak f(t)\allowbreak X^{t}\). For any two distinct sites on one edge and any two masks, the periodic cross-correlation is identically \(D/\allowbreak (q_{u}q_{v})\) because every relative shift is allowed. The cyclic Fourier transform excludes simultaneous nonzero values at a nonzero frequency. Integer coefficients ensure that vanishing is the same at primitive roots of equal order.\par
+Fix \(p,\allowbreak\) and write \(h=v_{p}(D).\) Let \(s\) count the layers on which \(F\) is nonzero among the exact orders \(p,\allowbreak p^{2},\allowbreak \ldots ,\allowbreak\) and \(p^{h}\). The cyclotomic polynomials of all other layers are coprime and prime, and their product divides \(F\) in the integer-coefficient polynomial ring. At 1, each factor takes the value \(p,\allowbreak\) while \(F(1)=D/\allowbreak q_{v}.\) Hence \(h-s\le h-a_{vp},\allowbreak\) that is \(s\ge a_{vp}.\)\par
+Take the union of all nonzero pure \(p\) powers of the support symbols and all letters on this site into \(J_{vp}\). The union of all sites on the same edge still does not intersect.\par
+Each minimal period divides \(N_{e},\allowbreak\) so all layers within the edge are in \(\{1,\allowbreak \ldots ,\allowbreak h_{ep}\}.\) The sum of the lower bounds of each site equals \(h_{ep},\allowbreak\) forcing the size of each union to be \(a_{vp},\allowbreak\) and all layers are distributed along the edge. Each mask of a supporting word also contains exactly these pure layers. Therefore, its period is divisible by \(M_{v},\allowbreak\) and \((3)\) can be obtained using the lower bound in the hidden state.\par
+Shum, Chen, Sung, and Wong: Spectrum of a shift-invariant sequence and prime power periodic results\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}How each edge independently decodes within its own deadline}
+Give site \(v\) a register with a phase cycle modulo \(M_{v},\allowbreak\) initialized uniformly independently. In round \(t,\allowbreak\) the site reads \(t+\tau _{v},\allowbreak\) and extracts the number of digits belonging to \(J_{vp}\) in each base \(p\) expansion, encoding them in a fixed order as a setting of \(q_{v}\) elements. All prime components are coprime, and the marginal probabilities for each symbol are equal. Each update only requires adding 1 to the phase.\par
+Fix one edge and any phase, as well as any desired output. For each \(p,\allowbreak\) find \(t\) mod \(p^{h}\) from the lowest bit upwards, where \(h=h_{ep}\).\par
+The current bit belongs to a specific site. The lower bits are known, so the phase of that site and the carry caused by \(t\) are also known. Therefore, the target digit corresponding to this site uniquely determines the current bit of \(t\). The solutions for each \(p\) are combined using the Chinese Remainder Theorem to obtain a unique \(t\) mod \(N_{e}\).\par
+The same site can appear in edges with different durations, using a local clock. Each edge is repeated with its own shortest duration. With this construction, the register of each site has exactly \(M_{v}\) states, and the changes in the highest bits ensure that the shortest period of the original word is indeed \(M_{v}\).\par
+Exact solver for the number of heterogeneous settings, different edge durations, and state budgets\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}All optimal period configurations on a single target}
+Let us temporarily consider a target with \(r\) sites, each having \(q\) configurations. Write \(q=\prod _{p}p^{a_p}.\) Fix \(p;\allowbreak\) then arrange the maximum value of the layers for these \(r\) sites in ascending order as \(m_{1},\allowbreak \ldots ,\allowbreak m_{r}.\) The first \(j\) sites select a total of aj distinct layers, all of which do not exceed \(m_{j},\allowbreak\) hence \(m_{j}\ge aj.\) By reassigning the adjacent a layers according to this site order, the cycle factors for each site will only decrease.\par
+Thus, the period vectors that are not improved at each site by other configurations are as follows. For each \(p,\allowbreak\) arbitrarily choose an arrangement \(d_{vp}\) of 1 to \(r;\allowbreak\) the period at site \(v\) is the product of all \((p^{a})^{d},\allowbreak\) and the prime factors \(d\) use their respective positions assigned to \(v\). All such vectors have the same component product, and they cannot strictly dominate each other. The construction above can also be implemented one by one. Any other feasible budget must include at least one of them.\par
+\par\smallskip{\centering\noindent \(\prod _{v}\allowbreak T_{v} \ge q^{r(r+1)/\allowbreak 2}.\)\par}\smallskip
+Therefore, the independent initial phase entropy of the orbit is at least \(r(r+1)\log _{2}q/\allowbreak 2\) bits, which is achieved under compact layering. For clocks supporting multiple orbits, the lower bound at each site on the preceding argument applies to each orbit, and mixing cannot reduce this minimum value.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}There is a closed-form solution for the optimal number of states of two prime factors}
+Let \(q=P\allowbreak Q,\allowbreak\) where \(P\) and \(Q\) are positive integer powers of distinct prime numbers, denoted as \(P\le Q.\) On a single target, the hierarchy of \(P\) is ordered ascendingly, and that of \(Q\) is ordered descendingly, resulting in the cycle \(M_{j}=P^{j}Q^{r+1-j}\). This configuration also minimizes the maximum site status count and the total status count of all sites.\par
+On the target graph where \(r\) can be strongly colored, each color uses the same period, and the same minimum unified upper limit can be achieved.\par
+The minimum maximum number of states is \(P\allowbreak Q^{r}\). The total minimum number of states is \(P\allowbreak Q\allowbreak (Q^{r}-P^{r})/\allowbreak (Q-P).\)\par
+Use a pairwise exchange. Order the powers of \(P\) as \(x\le y.\) If the corresponding powers of \(Q\) are also ordered as \(a\le b,\allowbreak\) replace xa and yb by xb and ya. Neither new product exceeds the previous maximum yb, and the old sum minus the new sum is \((y-x)(b-a)\ge 0.\) Repeat until the pairing is fully reversed.\par
+If the compact hierarchical configuration is not used, it can be reduced first according to the previous section, and the conclusion applies to all controllers.\par
+\phantomsection\label{sec:argument-6}
+On a set of qubits, each round selects one measurement axis from \(X,\allowbreak Y,\allowbreak\) and \(Z\). To ensure a single matching measurement setting for a two-body Pauli term, the endpoints must select the corresponding axis simultaneously. Without a shared random seed, each endpoint can only choose the next axis based on its own axis history, thereby reducing the number of rounds by one? This paper provides exact answers for the first occurrence of directed axis pairs and the coverage of all axis pairs.\par
+{\small\noindent\hspace*{1em}Question The optimal value under the model in the text\par}
+The single smallest missing probability 193/336, which is the most difficult to hit after four rounds with a single memory step, is obtained from the optimal transitions in all four groups, as shown in Theorem 1\par
+Two-step memory, a bipartite graph in which all nine axis pairs appear 15, a graph with a chromatic number of three 30, and no finite guarantee for the number of rounds when the chromatic number is at least four\par
+{\small\noindent\hspace*{1em}\(q\) settings; each superedge has \(r\) nodes The lower bound of the count \(q^{r}\) is reached if and only if a specified multiple coloring exists for each prime factor\par}
+The first result determines short-term design; the second result applies to any finite target graph and any real probability transition; the third result allows any stationary process. All three propositions are precise problems proposed by this paper within the same experimental constraints.\par
+The program implemented independently by the author can reproduce limited certificates.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Axis pairs and graph coverage}
+Let \(G=(V,\allowbreak E)\) be a finite simple graph whose vertices are sites. At integer time \(t\ge 1,\allowbreak\) site \(v\) outputs \(X_{v}(t).\) The site processes are independent. Each is stationary with a uniform marginal at every time. Order the endpoints of each undirected edge uv once and for all. For a two-site request \((i,\allowbreak j)\) on this edge, define \(T_{ij}\) as the first \(t\ge 1\) for which \((X_{u}(t),\allowbreak X_{v}(t))=(i,\allowbreak j).\)\par
+A one-step memory represents a stationary homogeneous Markov chain with a doubly stochastic transition matrix. A two-step memory indicates that, given all past information, the conditional distribution of the next state depends only on the last two states, and the rule remains constant over time. Zero probability, multiple closed classes, and random initial histories are allowed. Different rules can be applied to each vertex of the graph, and the rules for nodes can be pre-configured based on the graph.\par
+\[V_4=\min_{K,L}\ \max_{i,j}\Pr(T_{ij}>4).\]
+Let \(D_2(G)\) be the minimum integer \(n\ge0\) for which some assignment of admissible stationary two-step processes makes all nine ordered pairs occur on every edge by time \(n\), with probability one.\par
+Set \(D_2(G)=\infty\) if no such assignment exists and \(D_2(G)=0\) for an edgeless graph. The statistic \(V_4\) concerns the worst individual target. The deadline \(D_2\) requires simultaneous coverage. Neither quantity specifies the repetitions needed for a prescribed estimation accuracy.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Theorem 1. The four-round minimax probability and all optimizers}
+Let \(C\) denote the forward three-cycle, \(I\) the identity, and \(M=(C+C^2)/2\). Over all ordered pairs of doubly stochastic matrices, \(V_4=193/336\). The corresponding worst-target hit probability is \(143/336\). Exactly four ordered pairs attain the optimum. They are the following two and their reversals.\par
+\[\left(M,\frac{3I+11C}{14}\right),\qquad \left(M,\frac{3I+11C^2}{14}\right).\]
+One endpoint always changes axis, choosing uniformly between the other two axes. The other endpoint stays with probability 3/14 and otherwise advances one step in a fixed direction. Every axis pair has the same miss probability. At time four the long-run optimum has worst miss probability 7/12. The rule specialized to time four reduces it by 1/112.\par
+In each of the first three trials the specified axis pair has probability 1/9. The union bound gives miss probability at least \(1-n/\allowbreak 9.\) With one endpoint cycling deterministically, a fixed pair occurs at most once in any three consecutive trials. This attains the bound. Time four is the first deadline at which equality is impossible.\par
+Simultaneous attainment on all edges is equivalent to bipartiteness. Each optimal pair uses \(M\) at exactly one endpoint, giving the requisite bipartition. Conversely, choose \(M\) on one side and \((3I+11C)/14\) on the other.\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}The path probability is eliminated using the intersection formula for four paths}
+Fix a target \(w=(i,j)\). Its conditional return probabilities after one, two and three steps are \(x=K_{ii}L_{jj}\), \(y=(K^2)_{ii}(L^2)_{jj}\) and \(z=(K^3)_{ii}(L^3)_{jj}\). For any nonempty subset of four observation times the probability of visiting \(w\) at all specified times equals \(1/9\) times the product of the return probabilities for the successive gaps. Inclusion--exclusion gives\par
+\[9\Pr(T_w>4)=5+F,\qquad F=z+2(1-x)y+x(3-2x+x^2).\]
+For any matrix that may achieve or exceed the candidate performance, all targets have \(F\le 19/\allowbreak 112.\) Due to \(x\in [0,\allowbreak 1]\) and \(3-2x+x^{2}\ge 2,\allowbreak x\le 19/\allowbreak 224<1/\allowbreak 8\) is obtained, and from \(2(1-x)y\le 19/\allowbreak 112,\allowbreak y<1/\allowbreak 7\) is derived. Thus\par
+\par\smallskip{\centering\noindent \(F-(2x+2y+z) = x[(1-x)^{2}-2y] \ge 0.\)\par}\smallskip
+Define \(m_{k}(K)=\operatorname{tr}(K^{k})/\allowbreak 3,\allowbreak\) take the average of the nine targets evenly, and the endpoint decomposition yields \(G\). Prove \(G\ge 19/\allowbreak 112\) and trace the equality, which is sufficient to exclude all other matrices. The upper bound is given by direct substitution of the four rules.\par
+\par\smallskip{\centering\noindent \(G = 2m_{1}(K)m_{1}(L)+2m_{2}(K)m_{2}(L)+m_{3}(K)m_{3}(L).\)\par}\smallskip
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}All doubly stochastic matrices are enclosed between three algebraic curves}
+In an orthonormal basis of the plane perpendicular to the constant vector write the restriction of \(K\) as \(tI+S+\omega J\). Here \(S\) is symmetric and traceless with eigenvalues \(\pm b\), \(b\ge0\), and \(J\) is a quarter-turn. Put \(\delta=b^2-\omega^2\). The nontrivial eigenvalues are \(t\pm\sqrt\delta\). Write \(m_\ell=\operatorname{tr}(K^\ell)/3\) and \(h=m_1=(1+2t)/3\). The trace identities remain valid for a repeated eigenvalue.\par
+\[m_2=\frac{1+2t^2+2\delta}{3},\qquad m_3=\frac{1+2t^3+6t\delta}{3}.\]
+The average of the cyclic conjugates eliminates \(S,\allowbreak\) and the sum of the forward and reverse probabilities for the remaining transfer is \(1-h\). The difference between them controls \(|\omega |\le \sqrt{3}(1-h)/\allowbreak 2.\) Thus, \(\delta \ge -(1-t)^{2}/\allowbreak 3.\) The projections of the three coordinate directions in the two-dimensional plane are equal in length with an angle of \(120^{\circ},\allowbreak\) and the diagonal deviations are \((2b/\allowbreak 3)\cos (\theta +2k\pi /\allowbreak 3),\allowbreak\) at least one of which is \(\le -b/\allowbreak 3.\) Non-negative diagonals imply \(b\le 3h.\)\par
+If \(\delta \ge 0,\allowbreak\) the modulus of the eigenvalue of the random matrix does not exceed 1, and there is also \(\sqrt{\delta}\le 1-|t|.\) Thus \(t\le 0\) is represented by \(\delta \le (1+2t)^{2},\allowbreak\) and \(t\ge 0\) by \(\delta \le (1-t)^{2}.\) If \(\delta <0,\allowbreak\) the two upper bounds automatically hold.\par
+Given both ends \(h,\allowbreak G\) is affine with respect to \(\delta\) at both ends; simply check at the endpoints of each closed interval. This interval may be larger than the actual feasible region. On the calculation below, a similar upper bound is proved over the entire interval.\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}Rational lower bound certificates and equality}
+{\small\noindent\hspace*{1em}Curve and Range \(m_{2}\allowbreak m_{3}\)\par}
+{\small\noindent\hspace*{1em}\(H\allowbreak 0\le h\le 1\allowbreak h^{2}\allowbreak 1-3h+3h^{2}\)\par}
+{\small\noindent\hspace*{1em}\(N\allowbreak 0\le h\le 1/\allowbreak 3\allowbreak (1-2h+15h^{2})/\allowbreak 2\allowbreak (1+3h-45h^{2}+117h^{3})/\allowbreak 4\)\par}
+{\small\noindent\hspace*{1em}\(P\allowbreak 1/\allowbreak 3\le h\le 1\allowbreak [2+(3h-2)^{2}]/\allowbreak 3\allowbreak [2+(3h-2)^{3}]/\allowbreak 3\)\par}
+Split \(H\) at 3/14 and 1/2, split \(N\) at 1/6 and 1/5, and keep the interval for \(P\) intact. The seven subintervals give 28 unordered pairs, allowing repetitions. On each rectangle expand \(G-19/\allowbreak 112\) in the tensor product of the two cubic Bernstein bases. All 448 rational coefficients are nonnegative. The smallest positive coefficient is 37/25200. The four zero coefficients occur in just two rectangles. Analyzing the positive basis weights in the interior and on every boundary face gives a single unordered equality pair, \(H(3/\allowbreak 14)\) and \(N(0).\)\par
+For each coordinate polynomial \(f,\allowbreak\) the four coefficients at \([a,\allowbreak b]\) are \(f(a),\allowbreak f(a)+(b-a)f' (a)/\allowbreak 3,\allowbreak f(b)-(b-a)f' (b)/\allowbreak 3,\allowbreak\) and \(f(b)\) respectively. By sequentially using both coordinates, the certificate is reconstructed. The program also performs tensor interpolation using the exact fractions of the four grid points at each coordinate, and computes the same set of coefficients from the original trace formula. The basis weights on both edges and inside are checked according to positive support, hence the zeros occur only at the listed corners.\par
+Endpoint interpolation provides a strict lower bound for any other \(\delta\) to obtain a positive weight. At \(N(0),\allowbreak b\le 3h=0\) and \(\delta =0\) force \(\omega =0,\allowbreak\) and the unique matrix is \(M\). At \(H(3/\allowbreak 14),\allowbreak \delta=b^2-\omega^2\) reaches its lower bound, so \(b=0\) and \(|\omega |\) attains its upper bound; one of the forward or backward transitions is zero, which exactly corresponds to the two directed matrices in the theorem. Substituting the path probabilities of the nine targets completes the equality verification.\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}Theorem 2: The number of rounds ensuring two-step memory}
+For a finite simple graph \(G\), optimize over time-homogeneous two-step rules with arbitrary real transition probabilities and stationary initial histories giving uniform one-site marginals. The optimal guaranteed deadline depends only on the chromatic number and on whether the graph has an edge.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Target graph & \(D_2(G)\) & Construction or obstruction\\
+Edgeless & \(0\) & No pairs required\\
+Bipartite with an edge & \(15\) & Rules \(0,23\)\\
+Chromatic number three & \(30\) & Rules \(15,20,23\)\\
+Chromatic number at least four & \(\infty\) & No finite guarantee\\ 
+
+
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+An infinite deadline means that for every fixed finite horizon the target can still be missed with positive probability. Under independent uniform resampling every pair on a finite graph eventually appears almost surely. This last assertion need not hold for an arbitrary kernel, as the identity kernel illustrates.\par
+We reduce the continuous choice of transition probabilities to a finite list of supports, compute the deadline for each pair of supports and color the resulting compatibility graph. Each reduction preserves the existence of a feasible rule.\par
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}From stationary transitions to finite supports}
+A history is an ordered pair \((a,b)\). A triple \(e=(a,b,c)\) gives a directed edge from \((a,b)\) to \((b,c)\). In stationarity the triple probabilities \(f_e\) form a nonnegative circulation. For each current symbol \(b\), the weights sum to \(1/3\) over the triples with that middle symbol. Conversely, given such a circulation, take the outflow at each history as its stationary mass. Dividing the outgoing weights by this mass at positive-mass histories gives the required transition probabilities.\par
+Every finite path in the active support has positive probability. Restricting to a feasible subsupport can only remove paths.\par
+Consequently, if all edges are covered within \(n\) rounds, one can reduce the support at each site independently to an inclusion-minimal feasible support. A directed cycle omitting a letter excludes a finite guarantee on every incident edge, since the site can follow that cycle for arbitrarily many steps.\par
+Decompose the circulation into nonnegative flows on simple directed cycles. Their normalized symbol counts lie in a two-dimensional simplex. By Carathéodory's theorem, at most three such vectors suffice to represent the uniform marginal as a convex combination.\par
+For a cycle of length \(\ell\) with counts \(c_0,c_1,c_2\), form the integer vector \((3c_0-\ell,3c_1-\ell)\). The marginal condition is equivalent to the origin lying in the convex hull of these vectors. Indeed, subtracting the uniform vector and dropping the redundant third coordinate gives the centered vectors divided by \(3\ell\). Positive rescaling preserves containment of the origin, since one can rescale and renormalize the convex coefficients.\par
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}Independent enumeration of minimal supports}
+There are \(148\) simple directed cycles up to cyclic rotation. Of these, \(15\) omit a symbol and \(34\) have uniform symbol frequencies. Enumerating one, two or three cycles, testing convex-hull membership, discarding unions containing a cycle that omits a symbol and removing duplicates leaves \(1{,}524\) candidate unions. Exactly \(148\) are inclusion-minimal. The six permutations of the alphabet reduce them to \(28\) representatives.\par
+A separate enumeration selects active histories and their nonempty successor sets directly. The nine flow-balance equations sum to zero, so together with the three marginal equations the system has rank at most eleven. The columns in a minimal positive support must be independent. Otherwise one can follow a nonzero kernel direction until a positive coordinate first vanishes, preserving feasibility. Conversely, a strictly positive solution on independent columns is unique on that support, excluding any feasible proper subsupport.\par
+The second procedure uses integer elimination with explicit checks on the numerical range and positivity of each solution. A simple cycle omitting a symbol has at most four histories, since only two symbols remain. All such cycles can therefore be generated independently by considering lengths one to four. The two endpoints may be relabeled separately, permuting the nine targets and preserving the worst deadline. The two enumerations agree on all representative pairs.\par
+A support is encoded by a 27-bit integer, with bit \(9a+3b+c\) corresponding to the triple \((a,b,c)\). Each orbit is represented by its least encoding. The representatives are sorted in increasing order and indexed from zero. The tables of representatives and pairs with finite deadlines determine the values below.\par
+\phantomsection\label{sec:argument-15}
+\subsection*{\raggedright\color{ink}The problem of turning omissions into directed paths}
+Form the direct product of the two active history graphs. For a fixed target \(w\) delete every vertex whose two current outputs equal \(w\). A directed cycle in the remaining graph gives positive-probability paths avoiding \(w\) for arbitrarily long times. Otherwise let \(\ell\) be the largest number of vertices on a directed path in the remaining graph, with \(\ell =0\) for the empty graph. The latest first occurrence is \(\ell +1.\) The initial history may be any active vertex, so this count includes time 1. The maximum over the nine words is the deadline for this pair of supports.\par
+The first implementation uses depth search to detect cycles and longest paths. The independent implementation starts iteration from all vertices that avoid \(w,\allowbreak\) and only vertices with subsequent elements remaining in the previous set are retained. An empty set indicates a finite number of iterations, while reaching a nonempty fixed point indicates infinity. The two algorithms compare all 406 unordered pairs (including self-pairs) item by item.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Deadline & Number of pairs & Deadline & Number of pairs\\
+\(15\) & \(3\) & \(30\) & \(4\)\\
+\(18\) & \(12\) & \(35\) & \(4\)\\
+\(20\) & \(1\) & \(36\) & \(8\)\\
+\(25\) & \(8\) & \(37\) & \(4\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The counts sum to \(44\). The other \(362\) pairs have infinite deadline. For a threshold \(n\) form the graph on the 28 representatives with an edge for each pair whose deadline is at most \(n\). Feasible local rules on a target graph give a homomorphism into this compatibility graph by the support reduction above. Conversely, assign a feasible stationary rule for the representative at each image vertex and use independent realizations at the sites. The edge guarantees hold simultaneously, since there are finitely many edges.\par
+\phantomsection\label{sec:argument-16}
+\subsection*{\raggedright\color{ink}Classification by the chromatic number}
+Below \(15\) the compatibility graph is edgeless. Below \(30\), coloring \(B\) with color one and its complement with color zero gives a proper coloring by direct inspection of the edge list. For the graph of all finite pairs, recolor the vertices of \(A\subseteq B\) with color two. The resulting coloring is proper, where\par
+\par\smallskip{\centering\noindent \(B = \{3,\allowbreak 4,\allowbreak 6,\allowbreak 7,\allowbreak 8,\allowbreak 9,\allowbreak 12,\allowbreak 16,\allowbreak 20,\allowbreak 21,\allowbreak 22,\allowbreak 23,\allowbreak 26\},\allowbreak\) A \(=\allowbreak \{20,\allowbreak 21,\allowbreak 22,\allowbreak 26\}.\)\par}\smallskip
+For the converse, representatives 0 and 23 have deadline 15. Mapping the two color classes to them realizes any bipartite graph in 15 steps. Representatives 15, 20 and 23 form a triangle. The deadlines on the pairs (15,20), (15,23) and (20,23) are 18, 25 and 30, respectively. Every three-colorable graph maps to this triangle.\par
+Composing the homomorphism with a coloring of the compatibility graph gives the lower bounds. A graph with an edge cannot map to an edgeless graph. A graph of chromatic number three cannot map to a bipartite graph, and a graph of chromatic number at least four cannot map to the graph of all finite pairs. The support reduction allows arbitrary feasible transition probabilities and closed classes.\par
+\phantomsection\label{sec:argument-17}
+\subsection*{\raggedright\color{ink}Four site rules that can be implemented directly}
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Representative & Circular words & Stationary initialization\\
+\(0\) & \(120\) & Uniform over three phases\\
+\(15\) & \(011220\) & Uniform over six phases\\
+\(20\) & \(011210220\) & Uniform over nine phases\\
+\(23\) & \(0210,\ 11220\) & Masses \(4/9,5/9\), uniform within each cycle\\
+
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+At each site choose a cycle and a phase independently of all other sites, then advance one letter per step. For each representative the ordered pair of consecutive symbols determines its successor. In particular, the two words for rule 23 have disjoint sets of ordered pairs. The four-letter word has symbol counts \((2,1,1)\) and the five-letter word has counts \((1,2,2)\). A uniform choice among the nine phases thus gives each symbol probability \(1/3\) at every time.\par
+If each site is restricted to having only one fixed path, the uniform margin requires that the path itself is balanced. In class 28, when only a single balanced simple cycle remains, all finite edges are the four edges between the center 15 and 20, 21, 22, 26, all with duration 18. Thus, in this restricted class, the optimal value for a nonempty bipartite graph is 18, and there is no finite guarantee for other edge-containing graphs.\par
+The supporting schedule program accepts either a plain graph or a pre-defined three-coloring. For the graph, a breadth-first search two-coloring is performed first, and if necessary, precise backtracking for three-coloring is used. The program outputs the initial two-word history of each site and the subsequent letter. The construction of the optimal rule only requires experimenting with independent selection of initial phases for each site.\par
+\phantomsection\label{sec:argument-18}
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.94\linewidth,height=.55\textheight,keepaspectratio]{figure-01.png}}\par\medskip
+\subsection*{\raggedright\color{ink}When does one axis pair appear, and when do all nine axis pairs appear?}
+Figure 1: Single-sided coverage distributions for four distinct transfer combinations. The endpoints of the curves correspond to the 15, 18, 25, and 30 rounds. In the legend, 4/5 refers to a site that selects tracks of respective lengths via 4/9 and 5/9.\par
+Representatives 0 and 23 give 27 equally likely pairs of initial histories. The counts of pairs that complete a single edge at times 10, 11, 12, 13, 14 and 15 are 3, 6, 9, 3, 3 and 3, respectively. The probability of completion by time 14 is 8/9.\par
+For \(m\) vertex-disjoint edges using this rule, the probability of completing all edges by time 14 is \((8/\allowbreak 9)^{m}.\) Thus the median completion time of this scheme is exactly 15 for \(m\ge 6.\) This gives an upper bound on the optimum over two-step rules. With only one step of memory the optimum median for one million independent edges is between 78 and 105.\par
+\phantomsection\label{sec:argument-19}
+\subsection*{\raggedright\color{ink}The guarantee period has implications for numerous independent copies}
+Fix a finite graph and a finite alphabet, and limit the output length that can be remembered at each site. Let \(D\) be the minimum guarantee period for such a rule. For any fixed confidence level \(\alpha \in (0,\allowbreak 1),\allowbreak\) if \(D\) is finite, then when considering a sufficient number of pairwise disjoint copies, the optimal global \(\alpha\) partition rounds equal to \(D\). If \(D\) is infinite, this optimal partition number tends to infinity as the number of copies increases. Allow each copy to use different rules.\par
+\par\medskip\noindent\textbf{Proof.}\enspace The local rule is parameterized by finite-row random transitions and stationary prior distribution parameters. The zero-mass history is also retained in the parameter space. The row sum, stationarity, and uniform margin are closed constraints, and the entire feasible region is compact. Given \(n,\allowbreak\) the completion probability obtained through the sum of finite paths is a continuous function of the parameters. If \(n<D,\allowbreak\) then the maximum value \(s_{n}\) strictly less than 1; otherwise, the maximum achievable point yields the deadline \(n\).\par
+The optimal probability \(=\allowbreak (s_{n})^{m},\allowbreak\) where \(m\) copies are completed within \(n\) rounds.\par
+Independence provides a product bound, which can be achieved by using the same maximum point in each copy. If \(D\) is finite, then as \(n=D-1\) approaches zero, the \(D\) iteration can ensure completion. If \(D\) is infinite, the same argument applies for any fixed \(n\). This theorem does not specify the exact number of copies required for the transition.\par
+\phantomsection\label{sec:argument-20}
+\subsection*{\raggedright\color{ink}Theorem 3: The necessary and sufficient condition for reaching the counting lower bound}
+Let \(H\) be a finite \(r\)-uniform hypergraph with at least one edge, where \(r\ge 2\). Each site has \(q\ge 2\) settings. The site processes are independent and stationary, with uniform one-round marginals and arbitrary memory. Two distinct vertices of the shadow graph \(G\) are adjacent if and only if they belong to a common hyperedge. A single edge already requires at least \(N=q^r\) rounds to realize every ordered setting tuple.\par
+Let \(a_{p}\) be the exponent of the prime \(p\) in the factorization of \(q\). The entire \(H\) can be covered with probability one in exactly \(N\) rounds if and only if for each \(p\mid q\) we can assign each vertex an \(a_{p}-\)element subset of \([r\allowbreak a_{p}]\) so adjacent vertices receive disjoint sets. Different primes may use different assignments. Equivalently, for every \(p\) the shadow graph admits a homomorphism to the Kneser graph \(\mathrm{KG}(r\allowbreak a_{p},\allowbreak a_{p}).\)\par
+\par\smallskip{\centering\noindent For each \(p\mid q,\allowbreak \chi _{ap}(G) \le r\allowbreak a_{p}\).\par}\smallskip
+Here \(\chi_a\) is the smallest size of a common palette from which each vertex receives \(a\) distinct colors, adjacent vertices receiving disjoint sets. Isolated vertices that do not participate in any experimental goal can choose any assignment. This criterion is used for existence, and it also provides an explicit method for generating the shortest schedule.\par
+\phantomsection\label{sec:argument-21}
+\subsection*{\raggedright\color{ink}One necessity: the stability forcing period and arbitrary phase}
+In a scheme that reaches the lower bound of \(N\) rounds, each superedge appears once in each of \(q^{r}\) distinct tuples within the first window. By stability, each shifted window has the same property, and these hold simultaneously after countable intersection. The adjacent windows differ by one tuple at both ends, and the multisets of tuples between the two windows are identical, so the leaving tuple must equal the entering tuple.\par
+For each targeted vertex, \(X_{v}(t+N)=X_{v}(t),\allowbreak\) it is almost certainly.\par
+Therefore, the process distribution for each such site supports occurrence on a finite number of N-periodic words. All cyclic shifts of words with positive mass also have positive mass. Site independence means that by choosing any support word and phase on a given edge, the combination has a positive probability, and thus must succeed. Each letter in each word appears exactly \(N/\allowbreak q\) times.\par
+Take any supported word and the specified letter from two adjacent sites. Write the position of the letter as 0–1, and indicate the sequence as \(f,\allowbreak g.\) In the superedge containing the two sites, the projection of the uniform tuple table yields \(\sum _{t}\allowbreak f(t)g(t+k)=N/\allowbreak q^{2}\) for any phase offset \(k\). The cyclic-related Fourier transform then gives that for each nonzero frequency, at least one of the transformations of \(f\) and \(g\) is zero. This step is exactly the frequency-domain conclusion known in the shift-invariant protocol sequence.\par
+\phantomsection\label{sec:argument-22}
+\subsection*{\raggedright\color{ink}Second necessity: each prime factor must have a sufficient number of digits}
+The set of positions of a letter is expressed as an integer-coefficient polynomial \(F(x)=\sum _{t}\allowbreak f(t)x^{t}.\) At the \(N-th\) root of unity, every primitive root of order \(d\) is its Galois conjugate. \(F\) is zero at a certain point if and only if it is divisible by the corresponding cyclotomic polynomial \(\Phi d;\allowbreak\) thus, it is zero at all primitive roots of that order.\par
+Fix \(p\mid q\) and write \(a=v_p(q)\). Suppose the indicator polynomial \(F\) is nonzero at primitive roots of exactly \(s\) of the orders \(p,p^2,\ldots,p^{ra}\). For each remaining order \(p^j\), irreducibility gives \(\Phi_{p^j}\mid F\) over \(\mathbb Q\). These distinct cyclotomic polynomials are pairwise coprime in \(\mathbb Q[x]\). Their product divides \(F\) in \(\mathbb Z[x]\) by monicity. At \(x=1\) each factor contributes \(p\). Also\par
+\par\smallskip{\centering\noindent \(F(1)=N/\allowbreak q.\)\par}\smallskip
+\par\smallskip{\centering\noindent \(p^{ra-s}\allowbreak \mid\allowbreak N/\allowbreak q = q^{r-1},\allowbreak\) Therefore \(ra-s \le (r-1)a,\allowbreak s \ge\) a.\par}\smallskip
+For a vertex incident with an edge, take the union of the active pure \(p\)-power layers over its admissible words and symbols. Its size is at least \(a\). Adjacent vertices have disjoint unions, since their words and phases can be chosen independently. An edge has \(r\) vertices in a universe of \(ra\) layers, so every vertex on it occupies exactly \(a\) layers and the edge union occupies all \(ra\). This gives the required multiple coloring.\par
+\phantomsection\label{sec:argument-23}
+\subsection*{\raggedright\color{ink}Sufficiency is achieved by constructing the schedule using local phases and bit-by-bit carry}
+For each prime \(p\) index the assigned layers by digit positions \(0,\ldots,ra-1\), where \(a\) is the exponent of \(p\) in \(q\). Each site \(v\) independently draws a uniform phase \(\tau_v\) modulo \(N\). At time \(t\) read its assigned base-\(p\) digits of \(t+\tau_v\) modulo \(p^{ra}\) in the prescribed order. A fixed bijection maps the tuple of all prime components to one of the \(q\) symbols. Uniform independent phases give stationary independent site processes with uniform marginals.\par
+Fix one hyperedge, the phases and the target letters. For each \(p\), recover the base-\(p\) digits of \(t\) in increasing order of significance. At each position its owner, the prescribed digit, the local phase and the carry are known. Subtraction determines the next digit uniquely. This recovers \(t\bmod p^{ra}\).\par
+The moduli \(p^{ra}\) for the different \(p\) are pairwise coprime, and their product is \(N\).\par
+The Chinese Remainder Theorem provides a unique value of \(t\) modulo \(N,\allowbreak\) and each target tuple appears exactly once within any consecutive \(N\) rounds. This argument allows for arbitrary phase offsets between sites, while the common round number \(t\) serves only as a theoretical index. In implementation, each site can independently initialize and run its own periodic sequence.\par
+\phantomsection\label{sec:argument-24}
+\subsection*{\raggedright\color{ink}Under the prime power alphabet, which periodic words can be used directly}
+If \(q=p^{a},\allowbreak\) then the order of all non-trivial roles belongs to the above pure prime power layer. Thus, the family of support words for all shortest schemes can also be classified. Each target vertex is assigned to the a layer, where all letter masks are balanced, and the non-constant Fourier support is entirely contained in the allocation layer—this is both a necessary and sufficient condition. The stationary distribution of the site can be mixed among eligible periodic orbits.\par
+For sufficiency, fix a hyperedge, target letters and phases \(\phi_j\). With \(f_j\) the corresponding single-letter indicators the count is \(\sum_{t=0}^{N-1}\prod_{j=1}^r f_j(t+\phi_j)\). Expand the product in characters. The constant contribution is \(N/q^r=1\). For a nonconstant choice of frequencies, choose a prime with a nontrivial component. Among the selected components the largest power of this prime occurs at just one site by the disjoint layer assignment. Lower orders cannot cancel it. Thus the product character is nontrivial and sums to zero over one period.\par
+In particular, \(q=p\) is a prime number. Each site is divided into one layer of \(d,\allowbreak\) and the period of the words is \(p^{d}\). For any given low \(d-1\) bit, among the \(p\) possible high bits, each letter appears exactly once. This is because the fibers along that low bit average out all roles with exact order \(p^{d},\allowbreak\) leaving only the DC mean value \(1/\allowbreak p.\)\par
+\par\smallskip{\centering\noindent \(w(t)=\pi _{s}(\lfloor t/\allowbreak p^{d-1}\rfloor\) mod \(p),\allowbreak s=t\) mod \(p^{d-1},\allowbreak\) and \(\pi _{s}\) are arbitrary letter permutations.\par}\smallskip
+On a alphabet containing multiple prime factors, the words may also have mixed exponents. Theorem 3 provides a complete existence criterion. The stronger characterization here for all supported word families is limited to prime powers.\par
+\phantomsection\label{sec:argument-25}
+\subsection*{\raggedright\color{ink}Three steps of memory suffice for a nine-round schedule}
+For \(r=2\), every vertex of \(\mathrm{KG}(2a,a)\) is adjacent only to its complement. The target is therefore a disjoint union of edges. A schedule of length \(q^2\) exists for a graph precisely when the graph is bipartite, for every \(q\ge2\). More generally, if some prime divides \(q\) to exponent one, the condition for \(r\)-uniform hypergraphs is a coloring with \(r\) colors in which each edge uses all \(r\) colors. Necessity follows from that prime. For sufficiency, for each prime of exponent \(a\), split its \(ra\) layers into \(r\) disjoint blocks of size \(a\).\par
+For \(q=3\), take a bipartite graph with at least one edge. At each vertex on one side repeat \(012\). On the other side repeat \(000111222\). Choose all initial phases independently and uniformly. The three occurrences of each slow symbol form consecutive positions on the cycle of length nine. Each fast symbol occurs there exactly once. Thus every nine consecutive rounds cover all nine ordered pairs for every choice of phases.\par
+The slower endpoint advances to the next axis exactly when its last three axes agree. Otherwise it repeats its current axis. One preceding symbol suffices for the faster endpoint. Initialize each site from its stationary history law, independently of the other sites. By the two-step lower bound above, even a single edge requires at least 15 rounds if both endpoints have memory at most two. Thus the smallest common memory cap permitting completion in nine rounds is three.\par
+Independence and stationary initialization are essential. A central controller can achieve nine rounds on some nonbipartite graphs. For example, on a triangle, broadcast the three symbols \(i,j,i+j\pmod3\) as \((i,j)\) runs through \(\mathbb F_3^2\). Every two coordinates give a bijection.\par
+
+\phantomsection\label{sec:argument-26}
+\subsection*{\raggedright\color{ink}A 64-round example with four settings and three-site targets}
+The vertices are the fifteen two-element subsets of \(\{1,\ldots,6\}\). Each of the fifteen partitions into three pairs is a hyperedge.\par
+Two distinct pairs occur together precisely when they are disjoint, so the shadow graph is \(\mathrm{KG}(6,2)\). Its chromatic number is four.\par
+Indeed, an intersecting family of pairs is a star or a subfamily of a triangle. To see this, take two pairs \(\{a,b\}\) and \(\{a,c\}\). Any pair avoiding \(a\) must be \(\{b,c\}\), and every pair meeting all three belongs to that triangle. A color class therefore has at most five vertices, with equality only for a full star. Three colors would partition the fifteen vertices into three full stars. This is impossible because the stars centered at \(a\) and \(b\) both contain \(\{a,b\}\). For the upper bound, color each pair by its smaller element if this is at most three, and use a fourth color for the remaining pairs.\par
+Now let \(q=4=2^2\) and \(r=3\). Assign to each vertex the \emph{two} bit positions indexed by its pair. The three vertices of a hyperedge together use all six bit positions once. The layer construction thus gives a schedule of length \(2^6=64\). For each hyperedge the finite check fixes one phase by translation and tests all \(64^2\) relative phase pairs over all 64 time positions.\par
+This attains the counting bound even though the shadow graph has no three-coloring. When \(q=6\), a separate two-site example assigns the binary and ternary digit layers in opposite orders and covers all ordered pairs for every one of the 36 relative phases.\par
+\phantomsection\label{sec:argument-27}
+The four-round comparison uses exact arithmetic on 28 rectangles in the Bernstein basis. The two independent support enumerations and product-graph procedures check the memory-two deadline. The following enumerations test the periodic constructions for particular alphabets.\par
+\paragraph{Exhaustive phase checks.}
+\begin{description}
+\item[\(q=3,\ r=2\).] Among the \(1{,}680\) balanced words of length nine, the two compatible layers have sizes six and \(216\). Their cross product gives \(1{,}296\) feasible unordered pairs.
+\item[\(q=2,\ r=3\).] Start from the seventy balanced words of length eight. Filtering by every relative phase leaves \(128\) unordered feasible triples. The layers of minimum periods two, four and eight contain two, four and sixteen participating words, respectively. Candidate words need not be compatible. For instance, \(00001111\) and \(00010111\) at equal phase contain three occurrences of \(11\) instead of two.
+\item[\(q=4,\ r=3\).] On fifteen specified hyperedges there are \(15\cdot64^2=61{,}440\) relative phase pairs. Every tested configuration covers exactly \(64\) tuples.
+\end{description}
+
+
+
+
+
+
+
+
+
+
+
+
+
+A repeated word cannot occur at two sites of a feasible tuple. Equal phases at those sites would exclude all pairs of distinct symbols. This justifies the restriction to distinct words in the enumerations.\par
+\phantomsection\label{sec:argument-28}
+\subsection*{\raggedright\color{ink}Relation to prior work}
+Hansenne et al.\ connect overlapping Pauli tomography with covering arrays. Ma et al.\ study higher-dimensional systems and measurement ordering. The local alphabet size \(q\) counts settings and can differ from the dimension of the measured system. Our local processes start independently in stationarity and use a bounded history of observed settings.\par
+Meagher and Stevens give a graph homomorphism formulation of covering arrays. In the present problem the target graph is computed from the feasible supports of the local Markov chains.\par
+
+
+
+
+Theorem 9 of Shum, Chen, Sung and Wong already gives disjointness of nonzero-frequency spectra. Theorems 10 and 11 imply the layer structure for prime-power periods and the shortest sequence construction. Zhang, Shum and Wong specifically studied pairwise shift-invariant sequences. Fiber permutations over prime alphabets also correspond to \((1,\allowbreak p^{d-1})\) perfect necklaces. Credit for these foundational results belongs to the original authors.\par
+
+\phantomsection\label{sec:argument-29}
+For a fixed sampling design, the probability of coverage by time \(n\) is a property of that design. In our optimization the transition kernel at each site is also a variable. The distinction matters even for a single edge.\par
+
+
+
+\phantomsection\label{sec:argument-30}
+\paragraph{Scope and open questions.}
+The results concern the guaranteed deadline, the four-round probability for a specified target and the existence of a shortest window. Two further questions are the one-step minimax value at general horizons \(n\ge5\) and the optimal median for one million independent edges under unrestricted memory-two rules.\par
+
+
+
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Sándor Szabó. \emph{Completing codes and the Rédei property of groups}. \url{https://doi.org/10.1016/j.tcs.2006.02.002}
+\item Kiara Hansenne et al. \emph{Optimal Overlapping Tomography}. \href{https://arxiv.org/abs/2408.05730}{arXiv:2408.05730}.
+\item Shuowei Ma, Qianfan Wang, Lvzhou Li and Fei Shi. \emph{Optimal qudit overlapping tomography and optimal measurement order}. \href{https://arxiv.org/abs/2601.10059}{arXiv:2601.10059}.
+\item Karen Meagher and Brett Stevens. \emph{Covering arrays on graphs}. \href{https://doi.org/10.1016/j.jctb.2005.03.005}{doi:10.1016/j.jctb.2005.03.005}.
+\item Kenneth W. Shum, Chung Shue Chen, Chi Wan Sung and Wing Shing Wong. \emph{Shift-Invariant Protocol Sequences for the Collision Channel Without Feedback}. \href{https://doi.org/10.1109/TIT.2009.2021335}{doi:10.1109/TIT.2009.2021335}.
+\item Y. Zhang, K. W. Shum and W. S. Wong. \emph{On pairwise shift-invariant protocol sequences}. \href{https://doi.org/10.1109/LCOMM.2009.081993}{doi:10.1109/LCOMM.2009.081993}.
+\item Nicolás Álvarez, Verónica Becher, Pablo A. Ferrari and Sergio A. Yuhjtman. \emph{Perfect Necklaces}. \href{https://doi.org/10.1016/j.aam.2016.05.002}{doi:10.1016/j.aam.2016.05.002}.
+\end{enumerate}\endgroup
+\end{document}

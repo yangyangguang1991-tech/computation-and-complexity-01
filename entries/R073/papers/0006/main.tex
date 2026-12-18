@@ -1,0 +1,118 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={An independent dual bound for five columns}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Five-column pair sum}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\alt}{\operatorname{Alt}}
+\newcommand{\CB}{\mathrm{CB}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\av}[1]{\left\langle #1\right\rangle_{\!R}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\newcommand{\dd}{\,d\mu}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\w}{\omega}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}An independent dual bound\\[.25em]for five columns}\\[.85em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+
+
+\begin{abstract}
+This short paper records an independent proof of the proposed sharper upper estimate for \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R073}{R073}. We work in the relaxation of the companion supplement. The proof gives a cap-dependent bound and a universal bound by two choices of a scalar multiplier. It does not establish attainment. The same upper estimates apply to genuine Pauli measures.
+\end{abstract}
+\section{The estimate}
+Adopt the block notation, upper-entry norm and local congruence of \cite[Section 1]{N}. At each sample set $t=|r_{12}|$ and take the two squared singular values $p\le q$ of the cross block. Write $b=(p+q)/2$, $R=1-t^2$, $v=V_{12}$ after congruence. Write $\br{\cdot}$ for integration. We use
+\[
+ \br{t^2}=1,\qquad\br b=5,\qquad x=\br{t^2\|V\|^2},\qquad
+ M+x=\br{pq},\qquad M-x=\br{-t\sqrt{pq}\operatorname{Re}v}.
+\]
+These hold in the relaxation of \cite{O}. Let $a\le1$ be an upper bound on $t$.
+
+\begin{theorem}
+Let $t_*$ be the unique root of $3t^3-9t^2+t+1=0$ in $(1/3,1/2)$. Then
+\[
+     M\le2+\frac{\min(a,t_*)}{1+3\min(a,t_*)}.
+\]
+\end{theorem}
+\begin{proof}
+For $R>0$ set
+\[
+ f=\frac{\sqrt{p(R-q)}}R,\qquad g=\frac{\sqrt{q(R-p)}}R .
+\]
+Then $0\le f\le g$, $f+g\le1$ by Cauchy--Schwarz. Also $b-p=R(g^2-f^2)/2$. Set $f=g=0$ when $R=0$, in which case $p=q=0$.
+
+Define three real quantities
+\[
+ U=-t\sqrt{pq}\operatorname{Re}v-t^2p,\qquad
+ D=t^2(2-p-\|V\|^2),\qquad C=p(R-q)+b-p .
+\]
+By the block decomposition of \cite[Section 1]{N}, some $w\in[-1,1]$ satisfies
+\[
+ U=tR f(gw-t f),\qquad D\ge t^2(gw-t f)^2,\qquad
+ C=R^2 f^2+R(g^2-f^2)/2 .
+\]
+Indeed $w$ is the negative real part of the first upper entry of the auxiliary skew contraction. Dropping the imaginary part in the completed square gives the bound on $D$. For $R=0$ the formulas hold with $w=0$. With $c=M-2$, these variables integrate to
+\[
+ \br D=\br U-c,\qquad \br C=1-2c+\br U .
+\]
+For $0\le \rho\le1$ define $F=U-(1-\rho)D-\rho C$. Thus
+\begin{equation}\label{eq:dual}
+             \br F=(1+\rho)c-\rho.
+\end{equation}
+
+To majorize $F$, substitute the lower bound for $D$. If $gw\le f$, the part depending on $\xi=gw$ is nondecreasing up to $f$. Indeed the derivative at $\xi=f$ is $tf(1-t)(1-t+2\rho t)\ge0$ and the quadratic is concave. Thus replace $\xi$ by $f$ and reduce $g$ to $f$, which can only increase the bound. If $gw>f$, instead reduce $g$ to $gw$ and put $w=1$, preserving $\xi$ and decreasing $C$. We have reduced to $w=1$ in either case.
+
+Set $h=(f+g)/2\le1/2$ and $e=(g-f)/2$. Direct expansion gives the majorant
+\begin{align*}
+ &tR f(g-t f)-(1-\rho)t^2(g-t f)^2
+      -\rho R^2 f^2-\rho R(g^2-f^2)/2\\
+ &=h^2(1-t)^2[t-\rho(1+2t)]\\
+ &\quad-e^2\big[tR(1+t)+(1-\rho)t^2(1+t)^2+\rho R^2\big].
+\end{align*}
+In particular
+\[
+       F\le\tfrac14 (1-t)^2\max(0,t-\rho(1+2t)).
+\]
+Taking $\rho=a/(1+2a)$ makes the right side zero. Hence \eqref{eq:dual} gives $c\le a/(1+3a)$.
+
+For the universal estimate choose $u=t_*$ and $\rho=u(1+u)/(2(1+u+u^2))$. The root lies in the displayed interval by substitution and strict decrease there. At $t=0$ we have $F\le0$. For positive $t\le1$ put
+\[
+  \phi(t)=\frac{(1-t)^2}{4t^2}[(1-2\rho)t-\rho].
+\]
+The derivative has the sign of $2\rho-(1-2\rho)t(1+t)$ on $(0,1)$, so $\phi$ is maximized at $u$. Also $\phi(u)>0$. Thus $\br F\le\phi(u)\br{t^2}=\phi(u)$. Substitution gives
+\[
+ \frac{\phi(u)+\rho}{1+\rho}-\frac{u}{1+3u}
+     =\frac{(1-u)(3u^3-9u^2+u+1)}{4u(1+3u)(2+3u+3u^2)} .
+\]
+The right side vanishes by the choice of $u$. This proves the theorem.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{N} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R073}{R073}, \emph{A universal estimate for the five-column pair sum}. Section 1.
+\bibitem{O} Yang-Guang Yang. \emph{Endpoint of the relaxed five-column bound}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R073/papers/0004/main.pdf}{R073, paper~0004}. Sections~4--6.
+\end{thebibliography}
+\end{document}

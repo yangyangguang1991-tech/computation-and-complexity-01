@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R104. Small maximal pure codes correcting one or two errors},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R104}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Quantum error correction \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Small maximal pure codes correcting one or two errors\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For \(t=1,\allowbreak 2\) and sufficiently large physical length \(p,\allowbreak\) the claimed smallest maximal pure dimension is \(\Theta (2^{p}/\allowbreak p^{2t})\) for bit flips and for all Pauli errors.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} quantum error correction, counting products of errors.}\par
+\section{Hypotheses and scope}
+The example has dimension \(2^{290}\). The leading constants for maximal pure codes remain open. Allowing arbitrary nonzero degenerate codes gives minimum maximal dimension one.
+\section{Mathematical argument}
+Products of two correctable errors have weight at most \(2t\). Image coverage supplies constructions, while the negative spectrum argument bounds maximal pure codes from below. A 320-qubit example has 30 independent checks and encodes 290 logical qubits.
+\paragraph{Counting products of errors.} Each product of two errors of weight at most \(t\) has support of size at most \(2t\). Conversely, a label of weight at most \(2t\) can be split across two disjoint supports of size at most \(t\). Up to phases this gives \(\sum _{j\le 2t}\allowbreak C(p,\allowbreak j)c^{j}\) labels with \(c = 1\) for flips and \(c = 3\) for full Pauli errors. For fixed \(t\) this has order \(p^{2t}\).\par Maximality is essential. A one-dimensional subspace of a pure code remains pure and in general fails the dimension lower bound.\par \clearpage\paragraph{The unrestricted degenerate case.} For bit flips take the line spanned by \(\lvert+\rangle^{\otimes p}\), and for arbitrary Pauli errors take the line spanned by \(\lvert0\rangle^{\otimes p}\). A reset recovers the sole state. On any correctable extension each single-site \(X_i\) in the first case, or \(Z_i\) in the second, must compress to a scalar. Its expectation on the original line fixes that scalar at one. Every unit vector of the extension therefore belongs to the common positive eigenspace, which is just the line. A growing lower bound requires extra hypotheses.
+\section{Evidence and reproducibility}
+For every product of two correctable errors, check the weight bound. Locate which part of the proof uses purity and which part only counts distinct images.
+\par\noindent The full proofs appear in \texttt{R104.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Daniel Gottesman. \emph{Stabilizer Codes and Quantum Error Correction}. \href{https://arxiv.org/abs/quant-ph/9705052}{arXiv:quant-ph/9705052}.
+\item Bowei Liu. \emph{Rank-two scalar compressions and the dimension threshold for a correctable qubit}. \href{https://arxiv.org/abs/2612.14414}{arXiv:2612.14414}.
+\item Emanuel Knill, Raymond Laflamme. \emph{A Theory of Quantum Error-Correcting Codes}. \href{https://arxiv.org/abs/quant-ph/9604034}{arXiv:quant-ph/9604034}.
+\end{enumerate}\endgroup
+
+\end{document}

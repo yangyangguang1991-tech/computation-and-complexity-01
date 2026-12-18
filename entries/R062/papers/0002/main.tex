@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R061. Affine projections and strength-three covering arrays},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R061}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Finite fields and tensors\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R061}{R061}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Affine projections and strength-three covering arrays\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For \(s,m\ge2\), in the stated extension-field projection class at least \(s(m-1)+1\) maps are required to preserve every affine basis somewhere. Equality in this class requires and suffices that \(q\ge s(m-1).\)
+\end{abstract}
+\noindent\textbf{Keywords.} finite fields and tensors, a spanning obstruction.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}A covering array constructed by a field extension projection}
+In this section, each character on each designated support must appear. Given \(q\) letters and \(k\) columns, the strength \(t\) coverage array is a table that provides all \(q^{t}\) characters for every \(t\) distinct column. The minimum number of rows is denoted as \(\mathrm{CAN}(t,\allowbreak k,\allowbreak q).\) In a three-element Pauli setting, each row of the array provides a measurement setting, allowing measurement of any support size up to \(t\) for Pauli strings.\par
+Let \(q\) be a prime power. A covering perfect hash family \(\mathrm{CPHF}(r;k,q,t)\) is an \(r\times k\) array of nonzero vectors in \(\mathbb F_q^t\). For every set of \(t\) columns, at least one row must have linearly independent entries in those columns. Scaling any entry by a nonzero scalar preserves this property. In a Sherwood family the first coordinate of every vector is one.\par
+See \href{https://arxiv.org/pdf/2612.15106v1\#page=4}{Shokri, Moura and Stevens, Construction 2.2 and Theorem 2.3}, and their Table 1. Their construction uses \(q\ge(n-1)(t-1)+1\) and \(q^n+1\ge t\ge2\).\par
+\subsection*{\raggedright\color{ink}The projection step}
+The extension-field Vandermonde construction of Shokri, Moura and Stevens provides a covering perfect hash family. The projection argument uses the existence of an independent row for each prescribed set of columns. It therefore applies to an arbitrary family with that property. A lower bound within the affine projection model gives no lower bound for unrestricted covering arrays. The numerical comparison concerns the strength-three entries of the cited table.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Projection on the projective line}
+\par\smallskip{\centering\noindent Let \(Q=q^{m},\allowbreak m\ge 1,\allowbreak s=t-1,\allowbreak D=s(m-1).\) If \(D\le q,\allowbreak\) then\par}\smallskip
+from any \(\mathrm{CPHF}(r;k,Q,t)\) one can construct a \(\mathrm{CPHF}(r(D+1);k,q,t)\).\par
+Take \(\mathbb F_Q=\mathbb F_q[\theta]\). Each element has a unique expansion \(\sum_{i=0}^{m-1}c_i\theta^i\), with \(c_i\in\mathbb F_q\). Rescale every source vector whose first coordinate is nonzero to make that coordinate one. Leave the first coordinate unchanged thereafter and replace each remaining coordinate by \(\sum_{i=0}^{m-1}c_i X^iY^{m-1-i}\). Choose representatives of \(D+1\) distinct points of \(\mathbb P^1(\mathbb F_q)\), and for each row evaluate at these points to obtain \(D+1\) new rows. Replace each zero vector by the last standard basis vector. A Sherwood input remains Sherwood, since then no zero vector can occur.\par
+Fix \(t\) columns and a row witnessing their independence. Each term in the determinant uses one constant first coordinate and \(s\) homogeneous factors of degree \(m-1\). This homogeneous form of degree \(D\) is nonzero at \((\theta,1)\). It has at most \(D\) projective zeros, since a zero at \((1,0)\) lowers the degree after setting \(Y=1\) to at most \(D-1\). Thus some evaluation has nonzero determinant. No vector in this minor requires replacement.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}The lower bound for all affine linear projections}
+Consider fixed \(\mathbb F_q\)-affine maps \(\mathbb F_Q^s\to\mathbb F_q^s\) with the following property. Every \(s+1\) points affinely independent over \(\mathbb F_Q\) have affinely independent images over \(\mathbb F_q\) under at least one of the maps. At least \(s(m-1)+1\) maps are necessary. The coordinate projections above are linear over \(\mathbb F_q\), so they attain this bound when \(D\le q\).\par
+Suppose there are at most \(s(m-1)\) maps. Affine independence depends only on differences, so drop the translation parts and divide the linear maps into \(s\) groups of at most \(m-1\) maps each. We inductively choose \(\mathbb F_Q\)-linearly independent vectors \(x_1,\ldots,x_s\).\par
+When selecting \(x_{j},\allowbreak\) for each mapping \(L\) in group \(j,\allowbreak\) if \(Lx_{1},\allowbreak \ldots ,\allowbreak Lx_{j-1}\) is linearly dependent, no constraint is required. Otherwise, it is required that \(Lx_{j}\) lies in the \(F_{q}\) span of these images. This yields at most \(s-j+1\) linear constraints. The \(F_{q}\) dimension of the common solution space of all constraints is at least\par
+\par\smallskip{\centering\noindent \(sm-(m-1)(s-j+1)=(j-1)m+s-j+1.\)\par}\smallskip
+This is strictly greater than the \(F_{q}-\)dimensional dimension of the span of the previous \(x\)’s on \(F_{Q},\allowbreak\) so a new vector can be selected at each step. Thus, \(0,\allowbreak x_{1},\allowbreak \ldots ,\allowbreak x_{s}\) forms an affine basis in the source space, but loses independence under each mapping. This lower bound holds for the projection that handles all affine bases simultaneously, without requiring the mapping derived from a specific source table to satisfy it as well.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Save measurements by using overlapping rows}
+Compute the inner product of each of the \(k\) vectors in a row of CPHF with a common coefficient vector. By varying all \(q^{t}\) coefficients, the \(t\) columns of independence in each row yield all the results. Just stack all rows together; duplicate rows are kept only once.\par
+For the preceding projection family, the \(D+1\) rows generated from one source row have the same first-coordinate pattern. When the coefficient ranges over the \(q\) multiples of the first standard basis vector, the corresponding inner-product rows obtained from these rows agree individually. All source rows also share the zero row, so\par
+\par\smallskip{\centering\noindent \(\mathrm{CAN}(t,\allowbreak k,\allowbreak q) \le r(D+1)(q^{t}-q)+r(q-1)+1.\)\par}\smallskip
+If the coordinate patterns at the beginning of each source line are consistent, the last two items can be combined into \(q\).\par
+In particular, the source table uses a single row, with columns \((1,\allowbreak z,\allowbreak \ldots ,\allowbreak z^{t-1})\) and \(z\in F_{Q},\allowbreak\) plus a standard base vector at the last position.\par
+Vandermonde formula ensures the required independence. When \(t=3\) and \(q\) is even, a standard basis vector at an intermediate position can be added, because the squares of two different parameters remain different. Assuming the number of columns is at least \(t,\allowbreak\) then in column \(Q+1\) and the corresponding column \(Q+2,\allowbreak\) such a vector can be used\par
+\((D+1)(q^{t}-q)+q\) row.\par
+Within the scope applicable to the original paper, there are \(D(q-1)\) fewer rows than \((D+1)(q^{t}-1)+1\) given for these column numbers in Section 3. \(D=q\) is also allowed here. This improvement requires the initial coordinate pattern to be the same, without the requirement that the pattern must always be one.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Two lines of source table for intensity three}
+In the cubic extension field \(F_{Q^{3}},\allowbreak\) take all one-dimensional \(F_{Q}\) subspaces; represent them as three-component vectors according to a fixed \(F_{Q}\) basis. Each projective point corresponds to a column: the first row uses the point \(z,\allowbreak\) and the second row uses \(z^{-1}\). This is the known orthogonal oval projective plane pairing. To make the subsequent parameter derivations self-contained, list them for direct verification.\par
+Different projective points remain different after inversion. If the first row of three distinct points is related, they lie in some two-dimensional \(F_{Q}\) space, so they can be represented as \(a,\allowbreak b,\allowbreak a+b,\allowbreak\) where \(a,\allowbreak b\) is linearly independent. All three vectors in the second row are multiplied simultaneously by \(ab(a+b),\allowbreak\) which is an invertible \(F_{Q}\) linear operation, resulting in\par
+\par\smallskip{\centering\noindent \(b^{2}+ab,\allowbreak a^{2}+ab,\allowbreak\) ab.\par}\smallskip
+They are linearly independent, since \(a/\allowbreak b\) does not belong to \(F_{Q},\allowbreak\) and must have degree three in the cubic extension field; thus, 1, \(a/\allowbreak b,\allowbreak\) and \((a/\allowbreak b)^{2}\) are linearly independent. This holds for both parity properties.\par
+Take these two rows, with the \(Q^{2}+Q+1\) column as the source table, and obtain a conclusion for \(2m-2\le q\)\par
+\par\smallskip{\centering\noindent \(\mathrm{CAN}(3,\allowbreak q^{2m}+q^{m}+1,\allowbreak q) \le (4m-2)(q^{3}-q)+2q-1.\)\par}\smallskip
+Colbourn et al., the known relationship between the projective plane and the intensity three-fold coverage array\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}Entrywise comparison with Table 1 of the December preprint}
+Take \(m=2\). The third column contains the formulas from the preceding argument, the fourth column shows the number of rows in Table 1 in column \(q^{4}+1\). The second column represents \(q^{4}+q^{2}+1,\allowbreak\) the maximum number of columns that the new table can accommodate; these columns can be removed and transferred to the reference table.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Number of letters & Number of new table columns & Number of rows in the new table & Number of lines in the argument\\
+\(11\) & \(14763\) & \(7941\) & \(9311\)\\
+\(13\) & \(28731\) & \(13129\) & \(15373\)\\
+\(16\) & \(65793\) & \(24511\) & \(28666\)\\
+\(17\) & \(83811\) & \(29409\) & \(34385\)\\
+\(19\) & \(130683\) & \(41077\) & \(48007\)\\
+\(23\) & \(280371\) & \(72909\) & \(85163\)\\
+\(25\) & \(391251\) & \(93649\) & \(109369\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Table one shows \(7(q^{3}-q)+q\) in column \(q^{4},\allowbreak\) which also exceeds the construction in this paper, as the difference is \(q^{3}-2q+1\). Additionally, for column \(q=16\) in row 65,538 and row 28,672, it can also be reduced to row 24,511.\par
+Direct use of an extension field of degree 2m in that paper requires \(4m-1\) hash rows and the condition \(q\ge 4m-1.\) Here we use \(4m-2\) rows, require only \(q\ge 2m-2\) and accommodate more columns. This comparison is independent of the prior table values used in that paper.\par
+The comparison framework in Section 3 of the cited paper and Table 1\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Direct generation and word-by-word review}
+The appendix program uses only the Python standard library. Field operations are performed step by step using these two polynomials. For each nonzero projective representation, the multiplicative inverse is taken directly, and each multiplication is verified to result in one, followed by vector normalization. The three projection points are set to zero, one, and infinity.\par
+In row 39 of \(q=2,\allowbreak\) column 21, and row 149 of \(q=3,\allowbreak\) column 91, the program actually generates a complete array, and the set of characters in all three columns is checked one by one using the original letters. A total of 1,330 and 121,485 sets of three columns are examined, covering 10,640 and 3,280,095 items respectively. Using parameter --csv 3, a ternary table can be directly output; 0, 1, and 2 can be replaced by three Pauli axes. These examples are used to verify the algorithm, and no minimality claim is made.\par
+Additionally, six hash rows are generated using \(q\) as 5, 7, 11, and 13, and a determinant is sampled on each of the 16,215 three-column groups. The coverage of large parameters is guaranteed by the proof, and no all three-column groups have been enumerated.\par
+Strength three construction and direct inspection\par
+Parameter comparison and verification results\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}When can the lower bound of the projection row count be achieved?}
+Let \(m,s\ge 2\), \(Q=q^m\), and \(r=s(m-1)+1\). There is a family of \(r\) maps \(\mathbb F_Q^s\to\mathbb F_q^s\), affine over \(\mathbb F_q\), such that each affine basis in the domain maps to an affine basis under at least one member of the family if and only if\par
+\par\smallskip{\centering\noindent \(q\ge s(m-1).\)\par}\smallskip
+Every family attaining equality is equivalent to the projective evaluation construction above for a generator \(\theta\) of degree \(m\) over \(\mathbb F_q\) and \(r\) distinct projective evaluation points. The allowed operations are a common invertible \(\mathbb F_Q\)-linear change of source coordinates, independent invertible \(\mathbb F_q\)-affine changes of target coordinates, and a permutation of the maps.\par
+Remove the translations and denote the linear parts by \(L_1,\ldots,L_r\). Any \(m\) of these maps are jointly injective. Otherwise, a nonzero \(x\) belongs to all \(m\) kernels, leaving \((s-1)(m-1)\) maps. Start with \(x\) and apply steps two through \(s\) of the lower-bound argument above. All remaining maps lose rank as well, a contradiction.\par
+Therefore, any combination of \(m\allowbreak L\) is a linear isomorphism of \(F_{q}\). Let \(H\) be a set of \(m-1\) indices, write\par
+\par\smallskip{\centering\noindent \(U_{H}=\bigcap _{h\in H}\) ker \(L_{h}\).\par}\smallskip
+It is an s-dimensional \(F_{q}-\)space; when any \(i\) is not in \(H,\allowbreak L_{i}\) is isomorphic there.\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}The equilibrium state yields a one-dimensional image}
+The fixed nonzero \(x\in U_{H}\) and \(i\) are not present in \(H\). It is asserted that \(L_{i}\) sends \(F_{Q}\allowbreak x\) into \(F_{q}\allowbreak L_{i}x\). Additionally, \(m-1\) indicators that avoid \(H\) and \(i\) are combined to form \(G,\allowbreak\) which can be achieved by \(s\ge 2.\) Consider the variable \(y\in F_{Q}^{s}\) to satisfy\par
+\par\smallskip{\centering\noindent \(L_{j}y\in F_{q}\allowbreak L_{j}x,\allowbreak j\in G\cup \{i\}.\)\par}\smallskip
+Each of these \(m\) groups of conditions involves at most \(s-1\) dimensions, due to \(L_{j}x\ne 0.\) Therefore, the \(F_{q}\) dimension of the common solution space is at least \(sm-m(s-1)=m.\)\par
+If a solution \(y\) does not belong to \(F_{Q}\allowbreak x,\allowbreak\) then the first two vectors \(x,\allowbreak y\) have caused the \(2m-1\) mappings within \(H\cup G\cup \{i\}\) to lose rank.\par
+The remaining \((s-2)(m-1)\) steps, which can be proven using the lower bound, can be handled together in \(s-2\) steps; this is a contradiction. Thus, the solution space is exactly \(F_{Q}\allowbreak x,\allowbreak\) and the assertion holds.\par
+For each \(\lambda \in F_{Q},\allowbreak\) the mapping \(x\mapsto L_{i}(\lambda x)\) from \(U_{H}\) to \(F_{q}^{s},\allowbreak\) after being identified via the inverse mapping through \(L_{i}\) on \(U_{H},\allowbreak\) preserves each one-dimensional subspace. Such a linear operator must be a scalar, because each basis vector is an eigenvector, and any sum of two such vectors is also an eigenvector. Hence, there exists a linear functional \(p_{i}\) for \(F_{q}\)\par
+\par\smallskip{\centering\noindent \(L_{i}(\lambda x)=p_{i}(\lambda )L_{i}x,\allowbreak x\in U_{H}.\)\par}\smallskip
+Here, we fix \(H\) for now. The functional is temporarily defined only for indices other than \(H\).\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}The same source base applies to all rows}
+Choose an \(F_{q}\) basis \(e_{1},\allowbreak \ldots ,\allowbreak e_{s}\) of \(U_{H}\). It is also an extension-field basis of \(F_{Q}^{s}\). If \(\sum \lambda _{j}e_{j}=0\) then for each \(i\) outside \(H\) the images \(L_{i}e_{j}\) form a basis, giving \(p_{i}(\lambda _{j})=0.\) There are at least \(m\) maps outside \(H\). Joint injectivity of any \(m\) of them gives \(\lambda _{j}e_{j}=0.\) This proves the claim.\par
+Using this extension field basis and their images, all mappings outside \(H\) have the form\par
+\par\smallskip{\centering\noindent \((x_{1},\allowbreak \ldots ,\allowbreak x_{s})\allowbreak \mapsto\allowbreak (p_{i}(x_{1}),\allowbreak \ldots ,\allowbreak p_{i}(x_{s})).\)\par}\smallskip
+Here, any \(m\) functions are independent; otherwise, a nonzero common kernel exists. Then, \(m-1\) indicators labeled \(H'\) outside \(H\) correspond to a common kernel of the functions, which is a \(F_{q}\) line \(F_{q}\allowbreak u\). Thus, the basis for \(U_{H}'\) can be taken as \(ue_{1},\allowbreak \ldots ,\allowbreak ue_{s}.\) By using \(H'\) to repeat the argument above, the mapping within the original \(H\) also takes a coordinate-wise form with this new basis. When converting back to \(e_{j},\allowbreak\) only the corresponding function \(p(\lambda )\) is changed to \(p(\lambda /\allowbreak u).\) Therefore, all mappings can be expressed in the above form simultaneously, and the functional obtained from any \(m\) elements is independent.\par
+Next, we study the zeros of these scalar functionals. Let [a] denote the class of nonzero element \(a\in F_{Q}\) identified by a nonzero multiple of \(F_{q},\allowbreak\) and multiplication and division are performed in the quotient group.\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}How do determinant constraints transform into product identities?}
+If the two sets of extension elements \(a_{1},\allowbreak \ldots ,\allowbreak a_{s}\) and \(b_{1},\allowbreak \ldots ,\allowbreak b_{s}\) satisfy\par
+\par\smallskip{\centering\noindent \(\prod _{j}\allowbreak p_{i}(a_{j})=\prod _{j}\allowbreak p_{i}(b_{j})\) for all \(i,\allowbreak\)\par}\smallskip
+There must be \(\prod a_{j}=\prod\allowbreak b_{j}\). Indeed, take a matrix of size \(s,\allowbreak\) place a on the diagonal, \(b\) on the cyclic superdiagonal, and include the first column of the last row. Multiply one of the bs by \((-1)^{s},\allowbreak\) and all other positions are zero. The determinant is the difference of two products, and becomes zero after applying any \(p_{i}\) to each term. Due to the required independence, the original determinant is also zero.\par
+For any set of \(H\) elements with \(m-1\) indices, choose \(u_{H}\) as a nonzero element in the corresponding functional common kernel.\par
+\(p_{i}(u_{H})=0\) is appropriate; \(i\in H.\) Omit a fixed index \(l,\allowbreak\) and divide the remaining \(r-1\) indicators into \(s\) sets of size \(m-1:\allowbreak\allowbreak H_{1},\allowbreak \ldots ,\allowbreak H_{s}.\) Normalize each \(u_{H}\) by \(p_{l}(u_{H}),\allowbreak\) so that the product of the elements in each group equals one at \(l,\allowbreak\) and zero in all other positions.\par
+Therefore, for a fixed \(l,\allowbreak\) the normalized products obtained for all groups are identical. In particular, when no normalization is performed, the class \([\prod\allowbreak u_{H}]\) corresponding to the product does not change with the grouping.\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}The intersection of two points determines all common kernels}
+For different indicators \(i,\allowbreak j,\allowbreak\) take the set \(S\) of \(m-2\) elements that avoids them. Consider\par
+\par\smallskip{\centering\noindent \(R_{ij}(S)=[u_{S\cup \{i\}}/\allowbreak u_{S\cup \{j\}}].\)\par}\smallskip
+If \(S\) does not intersect with another candidate \(T,\allowbreak\) then \(S\cup \{i\}\) and \(T\cup \{j\}\) are combined to form a group for the preceding argument, and subsequently \(i\) and \(j\) are exchanged. The classes of the two products are the same, hence \(R_{ij}(S)=R_{ij}(T).\) The base set of the candidate set contains at least \(2(m-2)+1\) elements.\par
+If the two candidates differ by only one replacement, the candidate that does not intersect both can be identified. By replacing each one individually, it is found that the ratio has nothing to do with \(S\). When \(m=2,\allowbreak\) there is only an empty set.\par
+Three indicators can always share a common \(S\) that avoids the three, hence \(R_{ij}R_{jk}=R_{ik}\). With a fixed reference indicator, choose a nonzero \(a_{i}\) such that \(R_{ij}=[a_{i}/\allowbreak a_{j}].\) These classes are distinct from each other; otherwise, two common kernels would be identical, violating the independence of any \(m\) functional.\par
+Then replace the elements in \(H\) one by one, and there exists a common \(c\ne 0\) such that for all \(H,\allowbreak\)\par
+\par\smallskip{\centering\noindent \([u_{H}]=[c\allowbreak \prod _{i\in H}\allowbreak a_{i}]\).\par}\smallskip
+This relationship is obtained solely from the fact that each group of independent vectors maintains independence in at least one row; no linear combination can be used to reconstruct any extension field product yet.\par
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}All evaluation points lie on a projective line}
+Fix \(S,\allowbreak\) with a size of \(m-2\). All \(u_{S\cup \{i\}}\) lie within the common kernel of the functional corresponding to \(S;\allowbreak\) this is the two-dimensional \(F_{q}\) space. Dividing by \(c\allowbreak \prod _{j\in S}\allowbreak a_{j}\) reveals that all \(a_{i}\) except \(S\) reside in the same two-dimensional \(F_{q}\) space. Any three indices can simultaneously avoid \(S,\allowbreak\) hence any three \(a_{i}\) are linearly dependent. Since any two are independent, all \(a_{i}\) share the same two-dimensional space, leading to \(r\le q+1.\)\par
+After multiplying all \(a_{i}\) by a common constant and adjusting \(c\) accordingly, take this space to be \(\operatorname{span}_{F_{q}}(1,\allowbreak \theta ).\) There are distinct \(z_{i}\in F_{q}\cup \{\infty \}\) satisfying \([a_{i}]=[\theta -z_{i}],\allowbreak\) with infinity corresponding to [1]. All \(u_{H}\) span \(F_{Q}\). Indeed, choose any \(m\) indices. Omitting one at a time gives \(m\) kernel vectors that yield a diagonal matrix with nonzero diagonal entries under these \(m\) functionals. Thus 1, \(\theta ,\allowbreak \ldots\) and \(\theta ^{m-1}\) span \(F_{Q}\) and \(\theta\) has degree exactly \(m\).\par
+Express \(x\) in terms of \(c\allowbreak f(\theta )\) and deg \(f\le m-1.\) Each \(u_{H}\) corresponds to a multiple of the nonzero base field of \(\prod _{i\in H,\allowbreak z_{i}\ne \infty}(X-z_{i}).\) The vectors \(u_H\) for all \(H\) containing \(i\) together span \(\ker p_i\), as can be seen from the above diagonal matrix. Thus, \(p_{i}\) differs from the following functional by only a nonzero multiple, \(i.e.,\allowbreak\) the evaluation at \(z_{i};\allowbreak\) if \(z_{i}=\infty ,\allowbreak\) then take the coefficient of \(X^{m-1}\) in \(f\), which is zero if \(\deg f<m-1\). All multiples can be absorbed into the image basis and classified accordingly.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kianoosh Shokri, Lucia Moura, Brett Stevens. \emph{Covering Perfect Hash Families from a Generalization of Bush's Orthogonal Array Construction}. \url{https://arxiv.org/abs/2612.15106}
+\item IRSI. \emph{Strength-3 covering arrays}. \url{https://irsi.ai/notes/ca-strength3-note/}
+\end{enumerate}\endgroup
+\end{document}

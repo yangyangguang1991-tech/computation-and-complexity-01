@@ -1,0 +1,119 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,fancyhdr,xcolor,microtype}
+\usepackage[margin=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{RGB}{18,45,68}
+\definecolor{teal}{RGB}{0,99,96}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={Yang-Guang Yang}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Computation and Complexity\quad / \quad First edition}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\fancyfoot[R]{\small\thepage}
+\raggedbottom\setlength\parindent{0em}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\quad}
+\newcommand{\arxiv}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\heading}[1]{{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}{\small Yang-Guang Yang\quad $\cdot$\quad First edition\quad $\cdot$\quad CC BY 4.0\par}\medskip}
+\newcommand{\record}{\href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R065}{R065}}
+\hypersetup{pdftitle={A weighted prior for adaptive single-qubit tomography}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+{\noindent\small\textbf{Related entries}\quad\record\par\medskip}
+\heading{A weighted prior for adaptive single-qubit tomography}
+\lead{Claim under review}Let $D=2^n$ and fix $1/2<s<1$ and $0<\varepsilon_0<2/(3\pi)$. For every $0<\varepsilon\le\varepsilon_0$ estimate an arbitrary $n$-qubit density matrix from independent copies, with
+\[
+ \Pr_\rho\{\|\widehat\rho-\rho\|_1/2\le\varepsilon\}\ge s
+ \quad\text{for every }\rho.
+\]
+Each copy may use a different measurement based on the full classical history and independent randomization. Only classical records survive between copies. We allow every one-copy POVM whose normalized effects are mixtures of single-site product states. We assume product Pauli settings are available for achievability. The proposed worst-case number of copies is $\Theta(10^n/\varepsilon^2)$ with constants depending only on $s,\varepsilon_0$. A single-qubit sequential protocol with classical feedback is included since conditioning on a leaf gives a product effect and merging leaves gives a mixture.
+
+\lead{Comparison}The upper rate is already in \href{https://arxiv.org/pdf/2502.18170\#page=2}{Acharya et al., Theorem 1.2}. The \href{https://arxiv.org/pdf/2507.22001\#page=2}{subsequent Theorem 1.1} allows adaptation and gives $\Omega(10^n/(\sqrt n\,\varepsilon^2))$. The claim to review here is removal of the $\sqrt n$ loss. We give the single-site argument explicitly. All trace-distance thresholds below include the factor $1/2$.
+
+\section{Design and upper bound}
+Let $P$ range over positive-phase nonidentity Pauli strings, with weight $w(P)$. At each trial choose each single-site basis uniformly and independently among $X,Y,Z$. If all nonidentity sites agree with $P$, output their sign product times $3^{w(P)}$, otherwise zero. The mean is $\Tr(P\rho)$ and the second moment is $3^{w(P)}$. Thus
+\[
+ C=\sum_{P\ne I}3^{w(P)}=\sum_{w=1}^n\binom nw9^w=10^n-1 .
+\]
+From sample averages $\bar A_P$ set $Y=(I+\sum_P\bar A_PP)/D$. Orthogonality gives $\mathbb E\|Y-\rho\|_F^2\le C/(DT)$ for $T$ copies, regardless of within-trial correlations. Project in Frobenius norm onto density matrices. Projection is nonexpansive, $\|X\|_1\le\sqrt D\|X\|_F$, and Markov's inequality gives the desired upper bound.
+
+For a measurement $M$, let $\nu$ be its outcome distribution at $I/D$. Write the operator measure as $D E_y\,d\nu(y)$ with $E_y$ positive of trace one. In finite dimension the trace measure dominates each matrix entry, allowing the same notation for continuous outcomes. Put $b_P(y)=\Tr(PE_y)$ and $\lambda_P(M)=\int b_P^2\,d\nu$. Set
+\[
+ v_P=3^{w(P)}/C,\quad \sum_P v_P=1,\quad v_*=\max v_P=3^n/C.
+\]
+For each pure product effect the sum $\sum_{P\ {\rm including}\ I}9^{w(P)} b_P^2$ factors into $n$ terms $1+9\|\vec r_i\|^2=10$, using unit Bloch vectors. Convexity gives the upper bound $10^n$ for mixtures. Subtracting identity yields
+\[
+      \sum_P v_P^2 b_P(y)^2\le C^{-1},\qquad
+      \sum_P v_P^2\lambda_P(M)\le C^{-1}. \tag{1}
+\]
+For any mixture of allowed measurements with design vector $\ell$, Cauchy--Schwarz gives $1=(\sum v_P)^2\le(\sum v_P^2\ell_P)(\sum1/\ell_P)$, so the Pauli design is optimal for this functional. The statistical lower bound still requires the following argument.
+
+\section{Spectrum of the weighted Gaussian series}
+For independent standard real Gaussians $g_P$ write
+\[
+ V=\operatorname{diag}(\sqrt{v_P}),\qquad H=\sum_P\sqrt{v_P}g_PP .
+\]
+We need, for every fixed $\delta>0$,
+\[
+ \Pr\{\|H\|_{\op}>2+\delta\}=o(1),\qquad
+ \mathbb E\|H\|_1/D=8/(3\pi)+o(1). \tag{2}
+\]
+Indeed $\mathbb E H^2=I$. The vectorized covariance is a sum of orthogonal rank-one matrices $v_P\,{\rm vec}(P){\rm vec}(P)^*$, with norm $Dv_*$. Apply \href{https://arxiv.org/pdf/2108.06312}{Bandeira, Boedihardjo and van Handel, Corollary 2.2 and Lemma 2.5} in the self-adjoint Gaussian case. The bound on the expected norm is
+$2+O((Dv_*)^{1/4}(\log D)^{3/4})$. The map $g\mapsto H$ has Euclidean-to-Frobenius Lipschitz constant $\sqrt{Dv_*}$. Gaussian Poincare bounds the variance of its operator norm by $Dv_*$. Since $Dv_*=6^n/(10^n-1)$ the first assertion follows.
+
+For the second, compute expected normalized trace moments. Odd moments vanish. At order $2k$, Wick expansion pairs the positions around a circle. Each chord independently draws a Pauli label from $v$. Moving equal factors together contributes the product of commutation signs over crossing chords. Noncrossing pairings contribute one. For a crossing pair, fix every other label. Up to an overall sign, the residual average is a bilinear form between two signed copies of $v$ with matrix $K_{PQ}=(-1)^{[P,Q]}$, where the bracket is the binary symplectic pairing. Extend $v$ by zero at identity. The character rows are orthogonal and $\|K\|_{\op}=D$, so the crossing contribution has absolute value at most $D\sum_P v_P^2\le Dv_*$. At fixed $k$ only the Catalan many noncrossing pairings remain in the limit. They are the moments of the semicircle density $\sqrt{4-x^2}/(2\pi)$ on $[-2,2]$. Higher even moments are bounded at every fixed order, and the compactly supported limit is determinate. The second moment is one, giving uniform integrability of absolute value. Its integral is $8/(3\pi)$.
+
+\section{Covariance and a physical cutoff}
+If $f(g)=F(Vg)$ with bounded $K$-Lipschitz $F$ and $h$ is compactly supported Lipschitz, then
+\[
+ |\operatorname{Cov}(f,h)|\le K\,\mathbb E\|V\nabla h(g)\|_2 . \tag{3}
+\]
+For smooth functions differentiate $\mathbb E[f(ug+\sqrt{1-u^2}g')h(g)]$ from zero to one with $g'$ independent. Integration by parts in $g,g'$ cancels the second derivatives. The remaining derivative is $\mathbb E\langle\nabla f(ug+\sqrt{1-u^2}g'),\nabla h(g)\rangle$. Move $V$ from the first gradient to the second and integrate. Convolve $F$ in its own coordinates and smooth $h$ on a common compact neighborhood. The Lipschitz bounds persist and dominated convergence gives (3).
+
+Choose $3\pi/4<c<1/(2\varepsilon_0)$ and put $a=c\varepsilon$. Choose $\delta>0$ with $\eta=1-c\varepsilon_0(2+\delta)>0$. Let $\chi$ be one up to norm $2+\delta/2$, zero from $2+\delta$ on, linear between, evaluated at $\|H\|_{\op}$. On its support $\rho_g=(I+aH)/D$ is a state with $\rho_g\ge\eta I/D$. By (2), $\mathbb E\chi=1-o(1)$. Coordinate Lipschitz bounds give almost everywhere
+\[
+ \|V\nabla\chi\|_2\le(2/\delta)\sqrt{\sum_P v_P^2}=o(1).
+\]
+For each fixed complete transcript $z$, including estimator randomness, let $B_z=(D\widehat\rho_z-I)/a$, $R_z=\|H-B_z\|_1/D$. Central symmetry and convexity give $\mathbb E R_z\ge\mathbb E\|H\|_1/D$. Trace versus Frobenius norm and Pauli orthogonality show that $R_z$ is 1-Lipschitz in $Vg$. Hence $\operatorname{Var}(R_z)\le v_*$. Choose $2/c<b<8/(3\pi)$. Let $f_z$ equal one below $2/c$, zero above $b$, linearly interpolated in $R_z$. Success forces $f_z=1$. For $g$ independent of $z$, Chebyshev gives $\sup_z\mathbb E f_z=o(1)$. The common Lipschitz constant in (3) is $K=1/(b-2/c)$.
+
+\section{Adaptive transcripts and the final bound}
+Use transcript law $\nu_0$ at $I/D$ as reference. With $z$ fixed, the selected measurements are fixed and the state-independent randomization kernels cancel. The likelihood on the physical support is
+\[
+ L_z=\prod_{j=1}^T q_j,\qquad q_j=1+a\sum_P\sqrt{v_P}g_P b_{jP}(z).
+\]
+Use the polynomial expression outside the cutoff only as an extension. All $v_P$ are positive, so $\|H\|_{\op}\le2+\delta$ bounds $g$ at each fixed $n$. The product $\chi L_z$ is compactly supported Lipschitz. Every factor on that support is between $\eta$ and $2-\eta$, and $|b_{jP}|\le1$. For finite $n,T$ these give finite common bounds for the likelihood and its first derivatives. This justifies integrating (3) over transcripts even with continuous outcomes.
+
+The $j$th increment of $V\nabla\log L_z$ has coordinates $av_P b_{jP}/q_j$. Given the past, the true outcome law is $q_j\,d\nu_j$ with $\nu_j$ the conditional maximally mixed law. The increment has conditional mean zero since $\int E_y\,d\nu_j=I/D$. Its conditional squared norm has expectation at most
+\[
+ a^2\int \sum_P v_P^2 b_{jP}^2/q_j\,d\nu_j\le a^2/(\eta C)
+\]
+by (1). Martingale differences remove the cross terms. Thus
+$\int L_z\|V\nabla\log L_z\|_2^2\,d\nu_0(z)\le Ta^2/(\eta C)$.
+Integrate (3) for $f_z,\chi L_z$. Since $\int L_z\,d\nu_0=1$ on the support, the success guarantee, product rule and Cauchy--Schwarz yield
+\[
+ \begin{aligned}
+ (s-o(1))\mathbb E\chi
+ &\le\int\operatorname{Cov}_g(f_z,\chi L_z)\,d\nu_0(z)\\
+ &\le K\mathbb E_g\int\|V\nabla(\chi L_z)\|_2\,d\nu_0(z)\\
+ &\le K\left[o(1)+a\sqrt{T/(\eta C)}\right].
+ \end{aligned}
+\]
+Every vanishing term comes from $v_*$, the spectral estimate or the fixed cutoff constants, uniformly over $0<\varepsilon\le\varepsilon_0$. This gives $T=\Omega(C/\varepsilon^2)$.
+
+For finitely many remaining dimensions take two commuting states with probabilities $(1\pm3\varepsilon)/2$ on two basis vectors, interchanged between states. Their distance is $3\varepsilon$ and one-copy relative entropy is $O(\varepsilon^2)$ uniformly. Classical samples simulate each measurement. Data processing and Pinsker give $\Omega(\varepsilon^{-2})$, absorbing the bounded dimension factor. Pad early stopping for a fixed cap. A uniform expected budget can first be truncated at a constant multiple by Markov, keeping success above one half.
+
+\lead{Review priorities}Check the Gaussian covariance normalization against the cited norm theorem, the uniform cutoff as $\varepsilon$ decreases, and the conditional likelihood for adaptive continuous-outcome measurements. The result is a proposed statistical lower bound with these dependencies. Finite evaluations of the design polynomial alone test only Section 1.
+\end{document}

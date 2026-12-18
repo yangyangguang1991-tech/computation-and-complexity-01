@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R001. Worst coordinate variance with noisy readout},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R001}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}
+  {-1.65ex \@plus -.25ex \@minus -.2ex}
+  {.8ex \@plus .15ex}
+  {\normalfont\Large\bfseries}}
+\makeatother
+\setlength{\parskip}{1pt}
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Measurements and circuits \hfill Mathematical result\par}
+\vspace{4pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Worst coordinate variance with noisy readout\par}
+\vspace{4pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For \(N\) independent copies and estimators unbiased at every state, the minimax weighted variance is \(1/(N\tau)\) when \(\tau>0\). Conditional on the setting, the readout noise has a known law independent of the state, the ideal outcome and the past. If \(\tau=0\), no globally unbiased estimator of the full target vector exists. In the example, repeating one fixed product distribution costs \(3/N\), compared with \(5/(2N)\) for general designs.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} measurements and circuits, the score bound.}\par
+\enlargethispage{0.65\baselineskip}
+\section{Hypotheses and scope}
+The rule selecting a setting may use the observed classical past, without access to the unknown state. Readout errors on the same copy may be correlated. Simultaneous confidence bounds require a separate argument.
+\section{Mathematical argument}
+Multiply each coverage indicator by the squared mean of its noise parity. Maximize the minimum weighted average of this array over setting frequencies to get \(\tau .\) At the maximally mixed state, a martingale score and a common mean allocation yield the converse.
+\paragraph{The score bound.} At the maximally mixed state, the conditional score in direction \(P\) has mean zero and second moment \(a_{sP}=h_{sP}r_{sP}^2\). Here \(h_{sP}\) indicates coverage and \(r_{sP}\) is the expected parity of the readout errors on the support. A simultaneous flip on both sites with probability \(1/4\) gives \(a_{s,XI}=1/4\) even under full coverage. By conditioning on the later history the increments are orthogonal. Differentiating unbiasedness gives covariance one with their sum. Cauchy--Schwarz therefore bounds the variance below by \(1/\sum_t\mathbb E a_{s_tP}\). Every direction uses the same distribution of settings at this state.
+\section{Evidence and reproducibility}
+Compare Nie et al., Appendix A.2, Corollary 8, for the fixed doubly stochastic design. The minimax bound requires a separate converse for the adaptive setting.
+\par\noindent\small For proofs see \texttt{R001.pdf}. \texttt{EVIDENCE.md} lists sources and pages. \texttt{REPRODUCE.md} describes the checks.
+\par\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\normalsize\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item Zhen-Peng Xu, Qi Ye, Jie Wang, Gereon Koßmann, Andreas Winter, René Schwonnek. \emph{Optimal strategies for shadow tomography with limited resources}. \href{https://arxiv.org/abs/2608.08429}{arXiv:2608.08429}\enspace \href{https://arxiv.org/pdf/2608.08429}{Alternate link}.
+\item Xiaotian Nie, Tao Zhang, Yadong Wu, Linghui Chen. \emph{Exact Clifford Optimality for Two-Sided Locally Randomized Classical Shadows}. \href{https://arxiv.org/pdf/2610.04621}{arXiv:2610.04621}.
+\item Senrui Chen, Weiyuan Gong, Sisi Zhou. \emph{Instance-optimal high-precision shadow tomography with few-copy measurements: A metrological approach}. \href{https://arxiv.org/pdf/2602.04952}{arXiv:2602.04952}.
+\end{enumerate}\endgroup
+
+\end{document}

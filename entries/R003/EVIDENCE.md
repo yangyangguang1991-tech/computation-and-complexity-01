@@ -1,0 +1,12 @@
+# CC-01-R003 · Evidence and page map
+
+[CC-01-R003](README.md) · Computation and Complexity, Vol. 1
+
+Open the [primary argument](R003.pdf#page=3). Page numbers in the table count from the start of the [complete reading copy](R003.pdf). Each source retains its own page numbering.
+
+| Pages | Content | Local file | Source |
+| --- | --- | --- | --- |
+| 1–2 | One noisy ancillary qubit in channel discrimination | [PDF](article.pdf) | [xelatex](article.tex) |
+| 3–30 | Definitions and proofs | [PDF](papers/argument/main.pdf) | [xelatex](papers/argument/main.tex) |
+
+The [data and program index](code/INDEX.md) identifies the local materials. See the [test instructions](REPRODUCE.md) for the checks designated for this entry.

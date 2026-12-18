@@ -1,0 +1,392 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Exact quantum queries for interior odd weights starting at five}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Odd weights from five to the length minus five}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\calT}{\mathcal T}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\un}{\mathrm{Unif}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\bz}{\boldsymbol z}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\QE}{Q_{\mathrm E}}
+\newcommand{\K}[2]{K_{#1}^{(#2)}}
+\newcommand{\Q}[2]{q_{#1}^{(#2)}}
+\newcommand{\U}[2]{U_{#1}^{(#2)}}
+\newcommand{\gam}[2]{\gamma_{#1}^{(#2)}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\sffamily COMPUTATION AND COMPLEXITY}\\[10pt]
+{\LARGE\bfseries\color{ink} Exact quantum queries for odd weights\\[3pt] from five to the length minus five}\\[8pt]
+{\large Ordering the Fourier distributions and controlling three moments}\\[8pt]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+We give an exact $N$-query algorithm on $2N$ bits for the function accepting precisely the weights $5,7,\ldots,2N-5$, for every $N\ge5$. The associated deterministic and nonadaptive exact quantum costs are $2N$ and $2N-1$. We prove two results for arbitrary centered progressions. Adjacent polynomial directions have ordered top Fourier masses, and the first four edges in the inverse query construction are positive. For the fourth edge we apply a biased product input to the polynomial normalization and bound moments of a random symmetric difference. The remaining inequalities have rational certificates. We also extend the classification of symmetric total functions attaining the half-length bound to every positive even length through 36.
+\end{abstract}
+
+\section{Statement and reduction to four coefficients}
+In the standard bit oracle model define, for $1\le d\le N$,
+\[
+ B_{N,N-d}(x)=\mathbf 1\{|x|\in\{d,d+2,\ldots,2N-d\}\},\qquad x\in\{0,1\}^{2N}.
+\]
+\begin{theorem}\label{th:main}
+For every $N\ge5$ the function $B_{N,N-5}$ has exact quantum query complexity $N$, deterministic query complexity $2N$ and nonadaptive exact quantum query complexity $2N-1$.
+\end{theorem}
+Write $n=2N$. The full parity Fourier coefficient is $-1/2+2(n+\binom n3)/2^n<0$ for even $n\ge10$. The acceptance polynomial has degree $n$, giving the lower bound $N$. Answering the first $n-1$ distinct classical queries with four ones and $n-5$ zeros leaves both answers possible. The nonadaptive value follows from \cite[Theorem 12]{mjm} by bitwise complement symmetry and the fact that this is neither constant nor a parity function up to output negation. The new construction is in the model of unrestricted input-independent unitaries. It concerns the total, even-length part of the extremal-layer questions of \cite[Section 5]{ye} and \cite[Section 3.4.2]{xu}. Its $N-4$ accepting layers exceed the range of \cite[Theorem 1]{d77} from $N=18$ on.
+
+\paragraph{Notation for arbitrary $d$.}
+Put $t=N-|x|$, $m=N-d$. On $2R$ signs of sum $2t$ use
+\[
+ \U jR=[v^j](1+v)^{R+t}(1-v)^{R-t},\quad
+ \K jR=\frac{\U jR}{\binom{2R}j}=\gam jR\Q jR,\quad
+ \gam jR=\frac{2^j}{\fall{2R}j}.
+\]
+Thus $q$ is monic in $t$, $K$ is the mean sign product over a uniform $j$-subset, and $\fall a j$ is a falling factorial. At stage $1\le k\le N$ of the reverse construction use levels $0\le i\le k$. Set
+\[
+ R_i=N-i,\quad n_i=2R_i,\quad b_i=k-i,\quad r=N-k,\qquad
+ W_i(t)=\prod_{a=0}^{i-1}((N-a)^2-t^2).
+\]
+Let $P_i$ denote the monic polynomial of degree $b_i$ at that level and stage. At $k=N$ it is $t^{d-1-i}\Q{m+1}{m+1}$ for $i<d-1$ and $\Q{R_i}{R_i}$ otherwise. Lowering $k$ by one replaces $P_i$ by the monic normalization of $tP_i+(R_i^2-t^2)P_{i+1}$, for $i<k$. The levels $i\ge d-1$ always have $P_i=\Q{b_i}{R_i}$. At $i\le d-1$ the roots lie in $[-m,m]$, by the interlacing in \cite[Lemma 5]{d77}. If $b_i\ge m+1$ the direction is $t^{b_i-m-1}\Q{m+1}{m+1}$. When $m=0$ all directions are monomials. In particular $P_i(R_i)>0$ throughout.
+
+\paragraph{Edges and the role of the preceding manuscripts.}
+At each stage define real coefficients by
+\begin{equation}\label{eq:norm}
+ 1=\sum_{i=0}^k \alpha_i W_iP_i^2,\qquad
+ \alpha_i=e_{i-1}+e_i,\qquad e_{-1}=e_k=0 .
+\end{equation}
+The $\alpha_i$ are unique by triangular evaluation at $t=R_i$ and polynomial interpolation in $t^2$. Vanishing of the highest coefficient gives the final boundary condition. We call $e_i$ the edge at index $i$. Its nonnegativity makes it the squared length of the channel pairing levels $i,i+1$.
+
+The inverse query construction of \cite[Lemma 5]{d77} and \cite[Sections 1--2]{d81} requires precisely these signs for the given directions. With factors $\sqrt{W_i}$ suppressed the paired map is
+\[
+ (a,b)\longmapsto R_i^{-1}(ta+(R_i^2-t^2)b,\ a-tb).
+\]
+The two contributions at each next level agree up to scalars and can be merged by fixed rotations. Uniqueness in \eqref{eq:norm} gives the new coefficients. At $k=0$ only a constant unit vector remains, so the queries can be reversed. At the terminal row accept levels $i\ge d$ of parity $d$. The first $d$ levels vanish at each target weight by the roots of $\Q{m+1}{m+1}$. A nonzero ordinary level requires $|x|-i$ even by complementary pairing of the remaining signs. Outside $[d,n-d]$ all $W_i$ with $i\ge d$ vanish.
+
+Normalize $g_i=P_i/P_i(R_i)$. By \cite[Section 1]{d82} it is a probability mixture of $\K j{R_i}$ with $j\le b_i$ of parity $b_i$. Write $\rho_i>0$ for the top mass and put
+\[
+             y_i=1/P_i(R_i)=\rho_i\gam{b_i}{R_i}.
+\]
+For ordinary directions the mass is one.
+\begin{lemma}\label{lem:tail}
+It suffices to have $e_i\ge0$ for $0\le i\le\min(k-1,d-2)$ in \eqref{eq:norm}.
+\end{lemma}
+\begin{proof}
+Start with $P_0$ and ordinary directions at positive levels. The mixture construction of \cite[Lemma 3]{d78} gives nonnegative edges. Change the other exceptional levels $i=1,\ldots,d-2$ in order, omitting levels of degree below two. The algebraic update in \cite[equation (4)]{d81} changes the edge at $i+j$ by $-\eta_i C_{i,j}\lambda_j$ with $C_{i,j}>0$. Here $\eta_i$ is the coefficient at level $i$ just before the change. The $\lambda_j$ are the eigenvalues on the order $j$ subset spaces of the correction from $g_i^2-\rho_i^2(\K{b_i}{R_i})^2$. The updated coefficient at $i$ is $\rho_i^2\eta_i$ and never changes again. Thus $\eta_i=\alpha_i/\rho_i^2\ge0$ by the hypothesized signs in the final identity. The argument allows signed intermediate edges.
+
+The local boundary parameter is $d-i$. By \cite[Section 2]{d82}, $\lambda_j<0$ for $j\ge d-i-1$ when the corresponding space is present. Hence no edge with index at least $d-1$ decreases. If $k<d$ the claim already includes every edge.
+\end{proof}
+We prove the required four signs for $d=5$ using estimates that hold for all $d\ge5$.
+
+\section{Ordering adjacent Fourier distributions}
+Let $J_i$ be the size of a subset in the mixture $g_i$, and $u_i=\E J_i$.
+\begin{theorem}\label{th:order}
+For every $N\ge d\ge2$, every stage $k$, and $0\le i<\min(k,d-1)$,
+\[
+               \rho_i\le\rho_{i+1},\qquad u_i\le u_{i+1}+1 .
+\]
+\end{theorem}
+\begin{proof}
+Relabel the first of the adjacent levels as level zero, with its own local $N,d,k$. This preserves $r=N-k$ and $m=N-d$. When $d=2$ the next direction is ordinary and both conclusions are immediate. Assume $d\ge3$ and put $L=d-2$.
+
+\paragraph{The common root product.}
+If $r\le L$, then $k\ge m+2$ and $P_0=tP_1$. All roots of $P_1$ occur in opposite pairs with a possible zero. As $m\le N-3$,
+\[
+ \frac{P_0(N)}{P_1(N-1)}
+ \ge N\left(\frac N{N-1}\right)^{k-1}
+ \ge \frac{N(n-1)}{n-k}=\frac{\gam{k-1}{N-1}}{\gam kN}.
+\]
+The second inequality follows by Bernoulli's inequality and $n-k\ge N$. This gives the mass inequality. The endpoint with one negative sign satisfies $g_i(R_i-1)=1-u_i/R_i$. Log concavity of $P_1$ to the right of all its roots gives
+\[
+ g_0(N-1)=\frac{N-1}N\,\frac{P_1(N-1)}{P_1(N)}
+       \ge\frac{N-1}N g_1(N-2),
+\]
+which gives the mean inequality.
+
+\paragraph{The central discrete measure.}
+Suppose $r\ge L+1$. Use the grid $x=-r,-r+2,\ldots,r$. Put
+\[
+ \mu(x)=\frac{\binom{2N}{N-x}}{\binom{2N}k},\qquad
+ \nu(x)=(r^2-x^2)\mu(x),\qquad
+ \mu'(x)=\frac{N^2-x^2}{N^2-r^2}\mu(x).
+\]
+Here $\mu'$ is the corresponding normalized binomial weight of the adjacent, smaller problem. By \cite[Section 1, equation (1)]{d82}, the per-subset coefficients, normalized to one at the top, at sizes $k-2a$ and $k-1-2a$ for $a\ge1$ are respectively $w(r+2a)$ and $v(r+2a)$. The polynomials $w,v$ have positive leading coefficients, degrees $L,L-1$, and matching parities. Their moment identities read
+\begin{align*}
+ \sum_x\mu(x) w(x)Q(x)&=Q(r)+(-1)^L Q(-r) &&(\deg Q\le L),\\
+ \sum_x\mu'(x) v(x)Q(x)&=Q(r)+(-1)^{L-1}Q(-r) &&(\deg Q\le L-1).
+\end{align*}
+Thus $w$ and $v$ are orthogonal to all lower degrees for the weights $\nu$ and $(N^2-x^2)\nu$, respectively. Indeed insert a test polynomial divisible by $r^2-x^2$ and use parity for the last degree. There are $r-1\ge L$ interior nodes. With exactly $L$ nodes, the degree $L$ orthogonal polynomial vanishes at them all. In every case the roots are real, simple and in $(-r,r)$, by the usual sign-change argument.
+
+For polynomials of parity $L$, degree at most $L$, and value one at $r$, the minimum of $\sum_x\mu(x)Q(x)^2$ is $2/w(r)$, attained by $w/w(r)$. This follows from the moment identity by subtracting the minimizer. The corresponding minimum for $\mu'$ is $2/v(r)$. The test polynomial $xv(x)/(rv(r))$ in the first problem and $\mu'\ge\mu$ show $w(r)\ge v(r)>0$.
+
+\paragraph{Interlacing and the distributional comparison.}
+Let $p_L,p_{L-1}$ be monic orthogonal polynomials for $\nu$, and let $v_*$ be the monic version of $v$. The polynomial
+\[
+            (N^2-x^2)v_*(x)+x p_L(x)
+\]
+has degree at most $L-1$ by parity and leading cancellation. It is orthogonal to degrees through $L-2$, hence is a positive multiple of $p_{L-1}$, as is seen at $x=N$. The roots of $p_{L-1}$ strictly interlace those of $p_L$, including the case of $L$ support points. For example the monic three-term recurrence has positive subdiagonal coefficients up to degree $L$ since the norms through degree $L-1$ are positive. Evaluation at the roots of $p_L$ now gives the same interlacing for $v_*$. In particular $w/v$ increases for $x\ge r$. This follows by pairing each root of $v$ with the next larger root of $w$ in the logarithmic derivative and retaining the smallest root of $w$.
+
+Compare the probability distributions of the deficits $(k-J_0)/2$ and $(k-1-J_1)/2$. Relative to their values at zero, the ratio of their probabilities at a common index $a\ge1$ is
+\[
+ \frac{w(r+2a)}{v(r+2a)}
+ \frac{\fall{k}{2a}}{\fall{k-1}{2a}}
+ \frac{(n-k)^{\overline{2a}}}{(n-k+1)^{\overline{2a}}}.
+\]
+Here the overline denotes a rising factorial. The product of the last two ratios equals $k(n-k)/((k-2a)(n-k+2a))$. It is increasing and at least one since $n-k\ge k$. The first ratio is increasing and starts at least at one. Any extra support of the first distribution is at its upper end. Normalizing, the first distribution therefore has less or equal mass at zero and larger or equal mean, by the single crossing of the probability differences. This proves both assertions.
+\end{proof}
+
+\section{Normalization as a generating function}
+Let $S_i,S_i'$ be independent random subsets of $n_i$ positions, with sizes distributed as $J_i$ and uniform conditional on size. Define the integer random variable and two of its normalized moments by
+\[
+ H_i=\tfrac12|S_i\triangle S_i'|,\quad M_i=\E H_i,\quad
+ V_i=\frac{\E\binom{H_i}2}{M_i},\qquad Z_i=\frac{\E\binom{H_i}3}{M_i}.
+\]
+We only divide by $M_i$ for $b_i\ge1$. All sizes have the same parity and $0\le H_i\le b_i$. In this section we use the first four levels for $d\ge5$ whenever present.
+\begin{lemma}\label{lem:pgf}
+Set $h_i=4^i y_i^2/\fall n{2i}$ and $t_i=\alpha_i/h_i$. Then
+\begin{equation}\label{eq:pgf}
+       1=\sum_{i=0}^k t_i(1-z)^i\,\E z^{H_i}.
+\end{equation}
+In particular, omitting nonexistent indices,
+\begin{align}
+ t_0&=1,\quad t_1=M_0,\quad t_2=M_0(M_1-V_0),\nonumber\\
+ t_3&=M_0\big((M_1-V_0)M_2-M_1V_1+Z_0\big).\label{eq:first}
+\end{align}
+For $i=0,1,2$ with $i<k$ define
+\[
+ \delta_i=\frac{(n-k-i)^2}{n_i(n_i-1)},\qquad
+ D_i=\frac{h_i}{h_{i+1}}=\delta_i\frac{\rho_i^2}{\rho_{i+1}^2}\le\delta_i\le1 .
+\]
+\end{lemma}
+\begin{proof}
+Average \eqref{eq:norm} over independent bits with one probability $p$ and let $z=(1-2p)^2$. On an input of weight $w$, the factor $W_i=\fall w i\fall{n-w}i$ counts ordered choices of $i$ ones and $i$ zeros. Fixing these positions leaves the same centered coordinate on $n_i$ independent bits. Each pair of sign products in $g_i^2$ has expectation $z^{H_i}$ on them. Thus the term in \eqref{eq:norm} averages to
+$\alpha_i y_i^{-2}\fall n{2i}(p(1-p))^i\E z^{H_i}$. This proves \eqref{eq:pgf} since $4p(1-p)=1-z$. Compare powers of $1-z$. The formula for $D_i$ follows by cancellation of factorials and Theorem~\ref{th:order}.
+\end{proof}
+
+\begin{lemma}\label{lem:bounds}
+For each indicated level with $b_i\ge1$,
+\begin{align}
+ M_i&=u_i(1-u_i/n_i),\qquad
+ L_i:=\frac{R_i}2\left(1-\left(1-\frac1{R_i}\right)^{2b_i}\right)
+       \le M_i\le U_i:=b_i(1-b_i/n_i),\label{eq:ML}\\
+ M_i&\le M_{i+1}+1-\frac{2M_{i+1}+1}{n_i},\qquad
+ \rho_i\ge\frac{\fall{n_i}{b_i}}{n_i^{b_i}},\label{eq:next}\\
+ Z_i&\ge V_i(2V_i-1)/3,\qquad
+ 0\le V_i\le\min\left\{\frac{b_i-1}2,\ \frac{M_i-1/2}2\right\} .\label{eq:V}
+\end{align}
+The adjacent bound in \eqref{eq:next} uses Theorem~\ref{th:order}. For $i=0,1$ and $k\ge5$ we will also use
+\begin{align}
+ V_i&\le B_i(M_i),\nonumber\\
+ B_i(x)&=\min\left\{\frac{b_i-1}2,\
+  \frac{(1-1/n_i)x}2-\frac14
+   -\frac{n_i(n_i-1)}{32x}\left(1-\frac{4x}{n_i}\right)^2
+       \left[1-\left(1-\frac1{(R_i-1)^2}\right)^{2b_i}\right]\right\}.
+ \label{eq:sharp}
+\end{align}
+The function $B_i$ is nondecreasing for $0<x\le n_i/4$.
+\end{lemma}
+\begin{proof}
+The expected intersection size of the two subsets is $u_i^2/n_i$. Thus
+$M_i=u_i(1-u_i/n_i)=n_i(1-g_i(R_i-1)^2)/4$. Since $u_i\le b_i\le n_i/2$, the upper bound follows. The lower bound follows from
+$0\le g_i(R_i-1)\le(1-1/R_i)^{b_i}$ by pairing opposite roots. Also $P_i(R_i)\le R_i^{b_i}$, giving the lower bound on $\rho_i$. Substituting $u_{i+1}+1$ for $u_i$ in the increasing quadratic on $[0,n_i/2]$ gives \eqref{eq:next} exactly.
+
+Under size bias by $H_i/M_i$, the variable $H_i-1$ has mean $2V_i$ and second factorial moment $6Z_i$. Nonnegative variance gives the first inequality of \eqref{eq:V}. Its upper support bound gives $V_i\le(b_i-1)/2$.
+
+For the other bound put $a=g_i(R_i-1)$, $b=g_i(R_i-2)$. In the ranges where we use these estimates, $R_i-2\ge m$ for $i\le3$ and $d\ge5$. For each root $\lambda$ the contribution to $b/a^2$ is $1-1/(R_i-1-\lambda)^2$. The product for each opposite pair is at most the square of the value at $\lambda=0$, by concavity of $\log(1-x^{-2})$ for $x>1$ and continuity at the boundary. Consequently
+\[
+      b^2\le a^4 \left(1-\frac1{(R_i-1)^2}\right)^{2b_i}.
+\]
+The value of $g_i^2$ on a pattern with one or two negative signs is also the mean sign product on $S_i\triangle S_i'$. Inclusion and exclusion at two specified positions give
+\[
+ \E[(2H_i)(2H_i-1)]=\frac{n_i(n_i-1)}4(1-2a^2+b^2)=8M_i V_i+2M_i .
+\]
+Using $a^2=1-4M_i/n_i$ proves \eqref{eq:sharp} and its weaker version in \eqref{eq:V}. Monotonicity follows since $(1-4x/n_i)^2/x$ decreases on the given interval.
+\end{proof}
+
+\section{The first four edge signs}
+\begin{theorem}\label{th:edges}
+For all $N\ge d\ge5$ and $1\le k\le N$, the coefficients in \eqref{eq:norm} satisfy $e_i>0$ for $0\le i\le\min(3,k-1)$.
+\end{theorem}
+\begin{proof}
+Always $e_0=h_0>0$. If $k\ge2$, then $M_0\ge L_0\ge 2-3/N>1$, by the quadratic Taylor lower bound on $1-(1-1/N)^4$. Hence $e_1=h_1(M_0-D_0)>0$.
+
+For $k\ge4$, write $M=M_1$. By Lemma~\ref{lem:bounds}, $M_0\le M+1$ and $V_0\le(M+1/2)/2$. Thus
+\[
+ \frac{t_2}{t_1}=M-V_0\ge (L_1-1/2)/2>\delta_1,
+\]
+where the last step can be checked at $k=4$, since the left bound increases and $\delta_1$ decreases with $k$. To verify it put $R=N-1\ge4$. Multiplying the difference by $4R^5(2R-1)$ gives
+\[
+ (R^6-(R-1)^6-R^5)(2R-1)-2R^4(2R-3)^2.
+\]
+The coefficients at $\binom{R-4}j$, $0\le j\le6$, are $3601,10785,20682,25374,19128,8040,1440$. Hence $\alpha_2>\alpha_1$ and $e_2>0$.
+
+\paragraph{The short stages.}
+For $k=3$, $P_1=t^2-a$ with $0\le a\le (N-1)/2$. Indeed its roots are real and its lower Fourier coefficient is nonnegative. At $t=0$, \eqref{eq:norm} gives
+\[
+ 1=\alpha_1N^2a^2+e_2N^2(N-1)^2(N-2)^2,\quad
+ \alpha_1N^2a^2\le\frac{N^2}{(n-1)(2N-3)^2}<1,
+\]
+using $\alpha_1=(1-g_0(N-1)^2)y_1^2/(n-1)$.
+
+For $k=4$, write $P_0=t^4-bt^2+c$ and $P_2=t^2-a$. Real roots give $0\le c\le b^2/4$. Nonnegative lower Fourier coefficients give $b\le3N-2$ and $a\le (N-2)/2$ by comparison with $\Q4N$ and $\Q2{N-2}$. At $t=N-2$, the terms before level two are nonnegative, so $\alpha_2\le y_2^2/(2(n-2)(n-3))$. At $t=0$,
+\[
+  1=\alpha_0 c^2+\alpha_2N^2(N-1)^2a^2+e_3W_4(0).
+\]
+The first two terms are bounded respectively by
+\[
+ \left(\frac{(3N-2)^2}{4N^2(N^2-3N+2)}\right)^2,\qquad
+ \frac{N^2(N-1)}{4(2N-3)(2N-5)^2}.
+\]
+Their sum is below one for $N\ge5$, for instance by $3N-2\le3N$, $N^2-3N+2\ge12$ and $2N-5\ge N$. Thus $e_3>0$. A direct extension of $\alpha_i\ge\alpha_{i-1}$ would fail here. For $N=8,d=5,k=4$ triangular evaluation gives
+$\alpha_3/\alpha_2=29995327411/32994139975<1$ but $e_3=256163/743528362500>0$.
+
+\paragraph{The third edge at $k\ge5$.}
+Since $e_2>0$, replacing $D_2$ by any $D_2\le D\le1$ in $e_3/h_3=t_3-D_2 e_2/h_2$ gives a lower bound. By \eqref{eq:first}--\eqref{eq:V} we obtain
+\begin{equation}\label{eq:third}
+ \frac{e_3}{h_3M_0}\ge
+ (M-V_0)(M_2-D)-MV_1+\frac{V_0(2V_0-1)}3
+ +D\delta_1\,\rho_1^2\left(1-\frac{\delta_0}{L_0}\right).
+\end{equation}
+Indeed $e_2/(h_2M_0)=M-V_0-D_1(1-D_0/M_0)$, and $D_1\ge\delta_1\rho_1^2$.
+
+If $M\ge6$, use $D=1$, discard the last positive term and take $M_2\ge M-1$, $V_1\le (M-1/2)/2$. The remaining lower bound is
+\[
+ (M-v)(M-2)-M(M-1/2)/2+v(2v-1)/3,\qquad v=V_0 .
+\]
+It decreases on $0\le v\le(M+1/2)/2$ since the derivative at the right endpoint is $2-M/3$. Its minimum is $(M-1/2)(M-11/2)/6>0$.
+
+For $k\ge15$ we always have $M\ge L_1\ge(k-1)(1-\exp(-2))/2>6$, since $(1-\exp(-2x))/x$ decreases for $0<x\le1$. For $N\ge80$ it remains to consider $8\le k\le14$. In this range
+\[
+ M\ge (k-1)\left(1-\frac{2k-3}{2(N-1)}\right)>6.
+\]
+The lower bound increases with $N$ for each such $k$. At $N=80$ it is concave in $k$, with endpoint values $1015/158$ at $8$ and $1729/158$ at $14$. Both exceed $6$. The large-$k$ estimate above is essential, since the quadratic expression equals $1/2$ at $k=N$.
+
+\paragraph{The unbounded remainder with $k=5,6,7$.}
+For $N\ge80$ put
+\[
+ l_i=(k-i)\left(1-\frac{2(k-i)-1}{2(80-i)}\right),\quad
+ A=l_2-1,\quad b=(k-1)/2,\quad v=\min\{b,(3A+1)/4\}.
+\]
+The same quadratic Taylor bound gives $L_i\ge l_i$. Use $D=1$ in \eqref{eq:third},
+$M\le k-1$, $V_1\le(k-2)/2$, and
+\[
+ \delta_1\ge (1-(k-1)/158)^2,\qquad
+ \rho_1\ge 1-(k-1)(k-2)/316
+\]
+by \eqref{eq:next} and the product bound $\prod(1-a_j)\ge1-\sum a_j$ for $0\le a_j\le1$. Minimizing the quadratic in $V_0$ on $[0,b]$ gives the lower bound
+\begin{align*}
+ (l_1-v)A-\frac{(k-1)(k-2)}2+\frac{v(2v-1)}3+
+ \left[\left(1-\frac{k-1}{158}\right)
+ \left(1-\frac{(k-1)(k-2)}{316}\right)\right]^2(1-1/l_0).
+\end{align*}
+For $k=5,6,7$ it exceeds $9/100,24/100,22/100$, respectively.
+
+\paragraph{A rational certificate for the finite remaining range.}
+For $5\le k\le14$ and $k\le N<80$, divide $[L_1,U_1]$ into eight equal closed subintervals. For one such interval $x\le M\le y$ choose $D=\delta_2$ and set
+\begin{align*}
+ z&=\min\{U_0,y+1-(2y+1)/n\},\\
+ A&=\max\{L_2,x-1+(2x-1)/(n-4)\}-\delta_2,\\
+ v&=\min\{B_0(z),(3A+1)/4\},\qquad
+ P=\fall{n-2}{k-1}/(n-2)^{k-1}.
+\end{align*}
+Equation \eqref{eq:next} gives $M_0\le z$ and $M_2-\delta_2\ge A$. Check $A>0$, $0<z\le n/4$, $0<y\le(n-2)/4$, and both upper bounds for $V_i$ nonnegative. Since $M-V_0>0$, \eqref{eq:third} is bounded below by
+\begin{equation}\label{eq:box}
+       (x-v)A-y B_1(y)+\frac{v(2v-1)}3+
+       \delta_2\delta_1 P^2(1-\delta_0/L_0).
+\end{equation}
+The value $v$ minimizes the quadratic on $[0,B_0(z)]$. This bound uses no assumption about how $M$ depends on $d$. Here are the floors of $10^4$ times the smallest rational bound, minimizing over all $N$ and all eight intervals at each $k$.
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+$k$ &5&6&7&8&9&10&11&12&13&14\\
+\midrule
+Floor &477&3240&6405&9701&13219&17596&22532&27730&33451&39694\\
+\bottomrule
+\end{tabular}
+\end{center}
+For clarity, the entire finite loop consists of taking $k=5,\ldots,14$, $N=k,\ldots,79$ and $a=0,\ldots,7$, forming $x=L_1+a(U_1-L_1)/8$ and $y=x+(U_1-L_1)/8$, and testing the conditions and \eqref{eq:box}. The script \texttt{congruence\_certificate.py} uses only fractions, exactly as in these formulas.
+
+A second implementation \texttt{congruence\_boxes.py} bounds the second moment through the ordered-pair count and verifies the quadratic in $V_0$ by its Bernstein coefficients. On rescaling an interval to $[0,1]$, a quadratic $a+bt+ct^2$ has coefficients $a,a+b/2,a+b+c$. Positivity of all three suffices. Otherwise bisect the interval and repeat. The 5,640 intervals required 5,644 subintervals of the quadratic variable, with maximum bisection depth one. A separate run with eleven intervals in $M$ verifies all 7,755 without bisection. The three bounds for the infinite tail were also checked by this method. This proves the remaining inequalities, completing Theorem~\ref{th:edges}.
+\end{proof}
+
+For $d=5$, Lemma~\ref{lem:tail} now covers every edge after the first four, and Theorem~\ref{th:edges} covers the rest. The reverse construction proves Theorem~\ref{th:main}. \hfill$\square$
+
+\newpage
+\section{Classification through 36 bits}
+\begin{corollary}\label{cor:36}
+For each $1\le N\le18$, exactly $2N$ nonconstant symmetric total Boolean functions on $2N$ bits have exact quantum query complexity $N$. They are precisely those whose minority weights, counted by distinct weights and allowing either output orientation, form
+\[
+                      N-m,N-m+2,\ldots,N+m,\qquad 0\le m<N.
+\]
+\end{corollary}
+\begin{proof}
+By \cite[Corollary 5]{d81} only $N=18$ remains, and by \cite[Theorem 1]{d77} only $m\ge13$. For $m=13,14,15,16,17$ respectively, the proposed arrangements are realized by Theorem~\ref{th:main}, \cite[Theorem 1]{d81}, \cite[Theorem 1]{d79}, \cite[Theorem 1]{d78} and ordinary parity.
+
+For necessity use the obstruction from \cite[Sections 2--4]{d77}. In the coordinate $t=N-|x|$ the minority set $A$ of size $m+1$ must have endpoints $-m,m$, and the interior products of $m+a$ and $m-a$ over $a\in A\setminus\{-m,m\}$ must agree. After removing the target progression, eliminate sets with the first three points at each end by strict log concavity. For each remaining asymmetric set, test the required vanishing of the leading Hermite coefficient. For each symmetric one, test the first departure from alternating labels by the triangular equations. Here and below the counts are for $N=18$ alone.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & Product & Concavity & Asymmetric & Symmetric & Survive\\
+\midrule
+13 & 2127 & 278 & 1136 & 713 & 0\\
+14 & 3507 & 414 & 1708 & 1385 & 0\\
+15 & 4943 & 904 & 1400 & 2639 & 0\\
+16 & 13616 & 1833 & 6636 & 5147 & 0\\
+17 & 52297 & 6871 & 35560 & 9866 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 66,190 post-filter zero tests fail. In \texttt{congruence\_mod.py}, subset ratios match the endpoint products, and confluent Newton interpolation and forward substitution are performed modulo $1000000007$. Every denominator is verified invertible, so each nonzero residue certifies rational nonvanishing. The separate \texttt{congruence\_small.py} uses the generator and transposed system of \texttt{symmetric\_exclude.py}, clearing rational denominators and evaluating an integer dot product. Both yield the displayed counts. The $N$ possible progressions each allow two output orientations.
+\end{proof}
+
+\newpage
+\section{Scope and independent checks}
+The two finite calculations have different purposes. The rational bounds in Section 4 close a bounded region of an otherwise unbounded theorem. The exclusion in Section 5 is specific to length 36. Neither calculation extrapolates from sampled sizes.
+
+Two additional checks are supplied. The program \texttt{congruence\_build.py} independently derives each row by finite differences from the terminal root products. It tests every edge, both channels of each query, the measurement and the constant state. It verifies 8,416 strictly positive edges for $5\le N\le36$ with $d=5$. The program \texttt{congruence\_moments.py 22} independently counts ordered pairs of subsets by intersection and compares their factorial moments with triangular evaluations of \eqref{eq:norm} for $5\le d\le N\le22$. It checks 2,793 stages, 19,836 adjacent distribution comparisons and 10,146 early edges. All scripts use standard Python with assertions enabled.
+
+For general $d\ge6$, the edges at indices $4,\ldots,\min(d-2,k-1)$ are not all controlled by these results. A complete characterization for arbitrary input length, and the general promise problem of \cite{ye}, remain open here. The manuscript has not undergone external peer review or full proof-assistant verification. No priority claim is made.
+
+\paragraph{An identity for further stages.}
+The proof of Lemma~\ref{lem:pgf} needs no bound on $i$. For every $1\le l\le k$ it gives the exact recurrence
+\[
+          t_l=\sum_{i=0}^{l-1}(-1)^{l-i-1}t_i\,\E\binom{H_i}{l-i}.
+\]
+All moments here are taken with respect to ordinary distributions of random subsets. The fourth-order recurrence includes a negative contribution from $\E\binom{H_0}{4}$. A lower bound on that moment alone cannot prove positivity of the next edge. This identifies a specific limitation of the estimates in Section 4.
+
+\begin{thebibliography}{9}
+\bibitem{mjm} A. Montanaro, R. Jozsa and G. Mitchison. \href{https://arxiv.org/pdf/1111.0475\#page=18}{On exact quantum query complexity}. Algorithmica 71 (2015), Theorem 12.
+\bibitem{ye} Z. Ye, Y. Huang, L. Li and S. Zheng. \href{https://arxiv.org/pdf/2612.12924\#page=7}{A tight lower bound on exact quantum query complexity for symmetric Boolean functions}. arXiv:2612.12924 (2026).
+\bibitem{xu} G. Xu, S. Xue, H. Zhang and M. Wu. \href{https://arxiv.org/pdf/2612.09507\#page=23}{Estimating exact quantum query complexity, bounds and NP-hardness}. arXiv:2612.09507 (2026).
+\bibitem{d77} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R094}{R094}. \emph{Which symmetric total functions attain the exact quantum query bound?} Lemma 5.
+\bibitem{d78} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R095}{R095}. \emph{Exact quantum queries for even parity with both endpoints removed}. Sections 2--5 and 7.
+\bibitem{d79} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R095}{R095}. \emph{Exact quantum queries for odd parity without the outer two odd layers}. Sections 2--6.
+\bibitem{d81} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R095}{R095}. \emph{Exact quantum queries for even weights from four to the length minus four}. Includes the linear-space sign reversal of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R095}{R095}.
+\bibitem{d82} Yang-Guang Yang. \emph{Fourier coefficients and higher-order corrections}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R096/papers/0006/main.pdf}{R096, paper~0006}. Sections~1--2.
+\end{thebibliography}
+\end{document}

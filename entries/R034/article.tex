@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R034. Completion-time fluctuations with and without a common core},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R034}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Readout and schedules \hfill Separated limit regimes\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Completion-time fluctuations with and without a common core\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Suppose \(k_{\min } \ge c\) \(n_{0}\) for a fixed \(c>0\). With independent identically distributed rows, two fixed interior quantiles of the completion time differ by \(O(\sqrt{n_{0}}).\) Here \(n_{0}\) is the first \(n\) at which the expected minimum normalized count reaches one.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} readout and schedules, effect of one row.}\par
+\section{Hypotheses and scope}
+For a star with one million edges, independent uniform axes and quota 14, the 5th, 50th and 95th percentiles are 275, 318 and 369 for one specified pattern, and 333, 358 and 398 for all nine. Each threshold is certified at two adjacent integers.
+\section{Mathematical argument}
+Resampling a row changes the minimum normalized count by at most \(1/\allowbreak k_{\min }.\) With a fixed nonempty shared core, condition on core counts. After centering the limit is the maximum of correlated Gaussian coordinates. The quota-dependent lattice and continuous extreme-value regimes belong to independent blocks with no core.
+\paragraph{Effect of one row.} Replacing a single row changes each count by at most one. After dividing by its quota each coordinate changes by at most \(1/\allowbreak k_{\min }.\) The minimum of the normalized coordinates is Lipschitz with constant one in the maximum norm. Hence the sum of squared row sensitivities for \(t\) independent rows is at most \(t/\allowbreak k_{\min }^{2}.\)
+\clearpage
+\section{Evidence and reproducibility}
+In the sunflower model \(m\) counts supports. A nonempty common core gives shared multinomial fluctuations. The quota transition between the lattice and continuous extreme-value laws requires a zero-size core. The integer calculation separately brackets six quantiles, using outward rounding at every multiplication.
+\par\noindent The full proofs appear in \texttt{R034.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \href{https://arxiv.org/abs/2611.23827}{arXiv:2611.23827}\enspace \href{https://arxiv.org/pdf/2611.23827}{Alternate link}.
+\item B. T. Swapna, Atilla Eryilmaz, Ness B. Shroff. \emph{Throughput-Delay Analysis of Random Linear Network Coding for Wireless Broadcasting}. \href{https://arxiv.org/pdf/1101.3724}{arXiv:1101.3724}.
+\end{enumerate}\endgroup
+
+\end{document}

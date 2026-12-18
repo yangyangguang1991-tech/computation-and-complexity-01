@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R109. Exactly five missing syndromes at fixed length},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R109}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Quantum error correction \hfill Fixed-length extremal claim\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Exactly five missing syndromes at fixed length\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Let \(m\ge 11\) and \(N=2^{m-1}\). For \(N\) physical qubits and detection through weight six, the claimed maximum number of nonzero m-subspace targets hit by one or two errors is \(N-5\).
+\end{abstract}
+\noindent{\small\textbf{Keywords.} quantum error correction, a finite consistency check.}\par
+\section{Hypotheses and scope}
+For \(m=11\) the shortest binary translation construction reaching this count uses 2,037 positions. In general the expression is \(2(N-5)-1\), giving 4,085 at \(m=12\). Matrix replay gives the lower witness.
+\section{Mathematical argument}
+At \(N=1,\allowbreak 024\) the witness has check rank 375 and 649 logical qubits. It hits 1,019 targets at weight two and misses labels 1,024 through 1,028 in the upper half. The matrix audit and the upper combinatorial enumeration are separate.
+\paragraph{A finite consistency check.} At \(m = 11\) one has \(N = 2^{10} = 1024\). Check rank 375 leaves 649 logical qubits. Hitting 1019 nonzero targets gives \(N-5,\allowbreak\) while the full 11-dimensional binary target space has 2047 nonzero labels. The deficit five is measured from \(N\).\par A cycle uses as many vertices as edges. Each retained path uses one more vertex than edges. This counts \(1{,}023\) vertices for the \(1{,}019\)-edge template before the last site is added.
+\section{Evidence and reproducibility}
+The independent verifier checks the rank-375 matrix, commutation and 4,717,056 labels from one or two sites. It obtains 1,019 hits. Exclusion of a 1,020th hit depends separately on the upper enumeration.
+\par\noindent The full proofs appear in \texttt{R109.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Isaac Barouch Essayag, Aryeh Lev Zabokritskiy (Yohananov). \emph{The Exact Second Generalized Covering Radius of Binary Primitive Triple-Error-Correcting BCH Codes}. \href{https://arxiv.org/abs/2608.07215}{arXiv:2608.07215}.
+\item Alexander A. Davydov, Stefano Marcugini, Fernanda Pambianco, Stephen Wu. \emph{Further results on binary linear covering codes and saturating sets in projective spaces}. \href{https://arxiv.org/abs/2609.16078}{arXiv:2609.16078}.
+\end{enumerate}\endgroup
+
+\end{document}

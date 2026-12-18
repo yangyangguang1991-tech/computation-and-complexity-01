@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Purity lower bounds for incoherent measurement directions}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Incoherent measurement directions}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Purity lower bounds for incoherent\\[.22em]measurement directions}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+Consider nonadaptive single-copy measurements whose effects are nonnegative combinations of rank-one projectors. Suppose that the squared overlap of any two distinct directions is at most $C/D$, for fixed $C$ in dimension $D$. For estimating purity or a two-state inner product to small constant additive error, we prove a lower bound of order $D^{2/3}R^{-1/3}$ when the union of the measurement directions across $R$ seed values has this property. In particular, any schedule using any number of mutually unbiased bases requires $\Omega(D^{2/3})$ copies without a common seed. The proof compares a Haar pure state and a mixed state with independent fluctuations in frequently measured directions. A third probability law predicts outcomes by increasing the weight of each previously seen direction.
+\end{abstract}
+
+\section{Model and result}
+Let $P_i=v_i v_i^*$ be rank-one orthogonal projectors in dimension $D$ indexed by a finite set $\mathcal I$, with no two equal. The only geometric hypothesis is
+\begin{equation}\label{eq:coh}
+ |\langle v_i,v_j\rangle|^2\le C/D\qquad(i\ne j),
+\end{equation}
+where $C\ge1$ is fixed. Every outcome effect of every allowed measurement is a nonnegative linear combination of these projectors. All measurements are prescribed in advance conditional on a common seed with at most $R$ possible values. Each acts on one fresh copy and gives a classical outcome. Private randomization can be included in the local POVMs. The referee may use arbitrary randomized postprocessing. There is no entanglement and no communication between senders.
+
+\begin{theorem}\label{th:lower}
+For every fixed $C$ and $0<\eps\le1/8$, to estimate $\tr(\rho^2)$ to additive error $\eps$ with probability at least $2/3$ for all states one needs
+\[
+ T=\Omega_C\big(D^{2/3}R^{-1/3}\big)
+\]
+copies. The same conclusion holds for estimating $\tr(\rho\sigma)$ given copies of two unknown states, with $T$ their total number. There is no balance condition on the schedule or the seed probabilities.
+\end{theorem}
+
+This includes any collection of mutually unbiased bases, with arbitrary repetitions. The directions must satisfy \eqref{eq:coh} across different seeds as well as within each seed. A separate result \cite{Dictionary} gives a stronger bound for a bounded number of incoherent bases. The unrestricted classical protocol of \cite{Pairs} uses correlated directions outside \eqref{eq:coh}. Theorem~\ref{th:lower} does not establish a converse for that unrestricted model. Giving the same input to both groups reduces purity estimation to the two-state problem. We therefore work with purity.
+
+By revealing the rank-one components of each effect and then forgetting which original outcome they came from, it suffices to analyze the POVM with effects $w_{ti} P_i$ at step $t$ for each fixed seed. Indeed the original outcome can be generated from $i$ by the proportions of its coefficients in $w_{ti}$. Thus
+\[
+ 0\le w_{ti}\le1,\qquad \sum_i w_{ti}P_i=I,\qquad
+ b_{ti}=w_{ti}/D,\qquad \sum_i b_{ti}=1 .
+\]
+When summing over all seeds we add a seed index. Throughout the proof $T\ge1$ and $T\le D^{2/3}$, and $D$ is sufficiently large. Constants in $O_C(\cdot)$ may depend on $C$.
+
+\section{A comparison process}
+For a fixed seed let $P$ be the outcome law on a common Haar pure state. Write $N_i(t)$ for the number of occurrences of $i$ up to time $t$ and $N_i=N_i(T)$. Introduce a law $Q$ by the transition probabilities
+\begin{equation}\label{eq:q}
+ q_{ti}=\frac{b_{ti}(1+N_i(t-1))}{1+d_t},
+ \qquad d_t=\sum_j b_{tj}N_j(t-1)\le T/D.
+\end{equation}
+We first compare $Q$ with $P$. Put $a_i=\sum_t b_{ti}$, so $\sum_i a_i=T$ and $\max_i a_i\le T/D$.
+
+\begin{lemma}\label{lem:mom}
+Under $Q$ and uniformly for prefixes,
+\[
+ \E\binom{N_i(t)}r\le (1+O(T/D))\left(\sum_{s\le t}b_{si}\right)^r
+ \quad (r=1,2,3),\qquad
+ \E N_i(t)=(1+O(T/D))\sum_{s\le t} b_{si}.
+\]
+\end{lemma}
+\begin{proof}
+For $m=N_i(t-1)$, the increment of the conditional binomial moment is at most $b_{ti}(1+m)\binom m{r-1}=r b_{ti}(\binom mr+\binom m{r-1})$. Write $A_t=\sum_{s\le t}b_{si}$. Induction in $r$ and $t$ gives the upper bound $e^{r A_t} A_t^r$, since
+\[
+ (1+r b_{ti}) A_{t-1}^r +r b_{ti} A_{t-1}^{r-1}
+ \le e^{r b_{ti}} A_t^r .
+\]
+The case $r=0$ is one. The first moment lower bound follows by $q_{ti}\ge b_{ti}/(1+T/D)$.
+\end{proof}
+
+\begin{lemma}\label{lem:gram}
+For any fixed $\delta>0$, with $Q$-probability $1-o(1)$ the Gram matrix of all distinct observed directions is within operator norm $\delta$ of the identity. This is uniform in the schedule and in $T\le D^{2/3}$.
+\end{lemma}
+\begin{proof}
+At each time of a new direction append its unit vector, multiplied by an independent uniform sign. At repeat times append a zero column. Let $V$ contain the previous columns with the remaining columns zero, in a matrix with $T$ columns. The off-diagonal Gram update at time $t$ is
+\[
+ X_t=z e_t^*+e_t z^*,\qquad z=V^*v,
+\]
+where $v$ is the new signed column and $e_t$ is the corresponding coordinate vector. It has conditional mean zero by the sign. Its norm is at most $\sqrt{CT/D}$ by \eqref{eq:coh} and $e_t^*z=0$. Further, conditional on the past,
+\[
+ \E vv^*=\sum_{i:\,N_i(t-1)=0} q_{ti}P_i
+       \preceq \sum_i b_{ti}P_i=I/D,\qquad
+ \E X_t^2\preceq V^*V/D+(CT/D)e_t e_t^* .
+\]
+Stop after the first time the off-diagonal sum has norm greater than $\delta$ and set later increments to zero. Before any live update $\|V^*V\|_{\op}\le1+\delta$ since the diagonal is bounded by the identity. The predictable sum of squares is at most $(1+\delta+C)T I/D$. Matrix Freedman \cite[Theorem 1.2]{Tropp}, applied to both signs, gives crossing probability at most
+\[
+ 2T\exp\left(-\frac{\delta^2/2}
+ {(1+\delta+C)T/D+\delta\sqrt{CT/D}/3}\right)=o(1).
+\]
+Removing zero columns and undoing signs preserves the desired bound.
+\end{proof}
+
+\section{Prediction on a Haar pure state}
+We use the following fact about the posterior density of observed Gaussian coordinates. A standard circular complex Gaussian has density $\pi^{-1}e^{-|z|^2}$.
+
+\begin{lemma}\label{lem:tilt}
+There are absolute $\delta>0$ and $K<\infty$ with the following property. Let $z$ be a centered circular complex Gaussian vector with covariance $G$ satisfying $\|G-I\|_{\op}\le\delta$. Reweight its law by $\prod_j |z_j|^{2m_j}$, with $m_j\in\{1,2\}$, and normalize. Under this law
+\[
+ \E|u^* z|^{2r}\le K\|u\|^{2r},\qquad r=1,2,3.
+\]
+\end{lemma}
+\begin{proof}
+Let $\sigma^2=1-\delta$ and $H=G-\sigma^2 I$, so $0\preceq H\preceq2\delta I$. In the original law write $z=\sigma x+H^{1/2}y$ for independent standard Gaussian vectors. With original expectations define
+\[
+ F(b)=\E\prod_j|z_j+b_j|^{2m_j}.
+\]
+Integrating $x$ out gives an integral in $y$ with exponent
+\[
+ -\|y\|^2+\sum_j f_{m_j}\big((H^{1/2}y)_j+b_j\big),
+\]
+up to a constant. Here $f_1(w)=\log(\sigma^2+|w|^2)$ and
+$f_2(w)=\log(2\sigma^4+4\sigma^2|w|^2+|w|^4)$. Their real Hessians are bounded above by $A I$ for an absolute $A$ throughout $\sigma^2\in[1/2,1]$, by differentiation or compactness and uniform decay at infinity. The second derivative of the sum in directions $(u,v)$ for $(y,b)$ is at most $4A\delta\|u\|^2+2A\|v\|^2$. Choose $\delta$ so that $4A\delta\le1$. Subtracting $A\|b\|^2$ from the exponent makes it jointly concave. By Pr\'ekopa's marginal theorem \cite[Theorem 3.3]{SW}, $F(b)e^{-A\|b\|^2}$ is log-concave and even, so its maximum is at zero.
+
+Completing the square in the original complex Gaussian gives the tilted moment generating function of $\Re(u^*z)$ at real $t$ as
+\[
+ e^{t^2 u^*Gu/4}\,\frac{F(tGu/2)}{F(0)}
+ \le e^{K' t^2\|u\|^2}.
+\]
+The same bound holds for the imaginary part. Integration of the resulting Gaussian tails proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:p}
+For every fixed seed,
+\[
+ \TV(P,Q)\le O_C\left(\sqrt{T^3/D^2}+T^3/D^2\right)+o(1).
+\]
+\end{lemma}
+\begin{proof}
+Stop on the first triple occurrence of a direction or the first violation of the Gram bound with $\delta$ from Lemma~\ref{lem:tilt}. Under $Q$ the probability of stopping is at most $o(1)+O(\sum_i a_i^3)=o(1)+O(T^3/D^2)$ by Lemmas~\ref{lem:mom} and \ref{lem:gram}. For this use of the Gram bound, each prefix matrix is a principal submatrix of the final one.
+
+Consider a history of length $t-1$ before stopping. Write the common Haar state vector as $g/\|g\|$ for standard complex Gaussian $g$ in dimension $D$. Reweight the Gaussian law by the product of $|v_j^*g|^{2N_j(t-1)}$ and normalize. The angular law is the posterior law of the pure state. By homogeneity the radius remains independent of the angle and its squared expectation is $D+t-1$ from the gamma integral. The $P$ transition probability for outcome $i$ is therefore
+\[
+ \frac{w_{ti}}{D+t-1}\,\E_{\rm tilted}|v_i^*g|^2 .
+\]
+
+Temporarily remove all $r=N_i(t-1)\le2$ occurrences of $i$ from this tilt. For the remaining distinct directions let $z$ be their Gaussian coordinates, $G$ their original covariance, and $c$ their vector of original covariances with $v_i^*g$. Then $\|c\|^2\le CT/D$ by \eqref{eq:coh}. With the reduced tilt in force, Gaussian regression still gives
+\[
+ v_i^*g=c^*G^{-1}z+\sqrt{1-c^*G^{-1}c}\,\xi,
+\]
+where $\xi$ is independent standard Gaussian, since the reduced tilt depends on $z$ alone. Empty sets give a zero first term. Lemma~\ref{lem:tilt} bounds the $2j$th absolute moment of the first term by $O_C((T/D)^j)$ for $j=1,2,3$. Expanding the absolute even powers and using circular symmetry of $\xi$, the moments of $v_i^*g$ of orders $2j$ are $j!+O_C(T/D)$, also for $j=0$. Restoring the $r$ factors takes the ratio of moments of orders $2r+2$ and $2r$. Hence
+\[
+ \E_{\rm tilted}|v_i^*g|^2=1+r+O_C(T/D).
+\]
+At every positive weight the $P$ and $Q$ transition probabilities are within a relative $O_C(T/D)$ of each other. Thus their conditional relative entropy is at most $O_C(T^2/D^2)$ by the chi-square upper bound. The chain rule for the stopped laws and Pinsker's inequality yield total variation $O_C(\sqrt{T^3/D^2})$ for these laws. Coupling their stopped histories first, the full variation distance is at most this bound plus the stopping probability under $Q$.
+\end{proof}
+
+\section{A common mixed-state prior}
+Fix a small constant $\theta>0$. For the union of all seed schedules let
+\[
+ A_i=\sum_{s=1}^{R}\sum_{t=1}^T b_{sti},\qquad
+ \mathcal J=\{i:A_i\ge\theta/T\}.
+\]
+We can repeat a schedule to fill unused seed slots. Then $\sum_i A_i=RT$, $\sum_i A_i P_i=(RT/D)I$ and $|\mathcal J|\le RT^2/\theta$. For $i\in\mathcal J$ put
+\[
+ \eta_i=\frac{D A_i}{4RT}\le\frac14 .
+\]
+Independently take $X_i=-\eta_i$ with probability $1/(1+\eta_i^2)$ and $X_i=1/\eta_i$ otherwise. For $i\notin\mathcal J$ put $X_i=0$. On $\mathcal J$ we have $\E X_i=0$, $\E X_i^2=1$, $\E|X_i|^3\le 2/\eta_i$. Define
+\begin{equation}\label{eq:rho}
+ B=I+\sum_i X_i P_i,\qquad \rho=B/\tr B .
+\end{equation}
+This is the same prior at every seed. Indeed $B\succeq 3I/4$ pointwise by the bound on $\sum_i \eta_i P_i$ over $\mathcal J$. In expectation,
+\[
+ \E\tr(\rho^2)\le\frac{16}{9D^2}\big(D+|\mathcal J|\big).
+\]
+
+For a fixed seed, let $P_0$ be the law of the observations on this mixed-state prior. Introduce a law $M$ with the same latent variables $X_i$, using independent draws conditional on them with probabilities
+\begin{equation}\label{eq:model}
+ m_{ti}=\frac{b_{ti}(1+X_i)}{\sum_j b_{tj}(1+X_j)}.
+\end{equation}
+This omits the influence of other directions.
+
+\begin{lemma}\label{lem:mix}
+For every seed,
+\[
+ \TV(P_0,M)\le O_C\left(\sqrt{\frac{RT^3}{\theta D^2}}\right).
+\]
+\end{lemma}
+\begin{proof}
+Before normalization the physical and ideal probabilities have weights, respectively,
+\[
+ b_{ti}(1+X_i+\Delta_i),\qquad b_{ti}(1+X_i),\qquad
+ \Delta_i=\sum_{j\ne i}X_j|\langle v_i,v_j\rangle|^2.
+\]
+Both factors multiplying $b_{ti}$ are at least $3/4$. The squared Euclidean distance between the unnormalized square roots is bounded by a constant times $\sum_i b_{ti}\Delta_i^2$. Normalizing the two square root vectors increases this by at most an absolute factor since their norms are bounded below. By independence and \eqref{eq:coh},
+$\E\Delta_i^2\le C^2|\mathcal J|/D^2$. Squared Hellinger distance is subadditive over independent draws and jointly convex under mixing. Summing over $t$ and taking a square root gives the stated total variation bound.
+\end{proof}
+
+\section{Comparison of the two predictions}
+We now show that $M$ approximates the process $Q$ from \eqref{eq:q} even though $M$ is a mixture of product laws. In this section we use $RT/D\le1/100$, which will hold whenever the claimed lower bound is nontrivial in the range of seed counts treated below.
+
+\begin{lemma}\label{lem:kl}
+Uniformly in the seed, for $RT/D\le1/100$,
+\[
+ {\rm KL}(Q\|M)\le O\left(\theta+T/D+RT^3/D^2\right).
+\]
+\end{lemma}
+\begin{proof}
+Fix a path $(i_1,\ldots,i_T)$ with positive weight under the independent base law $U$ of probabilities $b_{ti}$. Since $\log(1+x)\le x$ for $x>-1$, \eqref{eq:model} and independence give the pointwise lower bound
+\begin{align*}
+ \frac{M}{U}
+ &=\E_X\frac{\prod_i(1+X_i)^{N_i}}
+                  {\prod_t(1+\sum_j b_{tj}X_j)}\\
+ &\ge \prod_i r_i(N_i),\qquad
+ r_i(m)=\E_X (1+X_i)^m e^{-a_iX_i}.
+\end{align*}
+On the other hand $Q/U=\prod_i N_i!/\prod_t(1+d_t)$. Thus
+\begin{equation}\label{eq:decomp}
+ {\rm KL}(Q\|M)\le
+ \sum_i\E_Q\log\frac{N_i!}{r_i(N_i)}-\sum_t\E_Q\log(1+d_t).
+\end{equation}
+
+For $i\notin\mathcal J$, $r_i(m)=1$ and $\log(m!)\le\binom m2$. Lemma~\ref{lem:mom} bounds the total contribution of these terms by
+$O(\sum_{i\notin\mathcal J} a_i^2)\le O(\theta)$ because $a_i\le A_i<\theta/T$ there.
+
+For $i\in\mathcal J$, abbreviate $a=a_i,\eta=\eta_i$. We have $a/\eta\le4RT/D\le 1/25$. The following estimates hold with absolute constants:
+\begin{align*}
+ -\log r_i(0)&\le -a^2/2+O(a^3/\eta),\\
+ -\log r_i(1)&\le a+O(a^2),\\
+ \log(2/r_i(2))&\le O(a/\eta),\\
+ \log(m!/r_i(m))&\le O\left(\binom m3\right),\qquad m\ge3 .
+\end{align*}
+For the first expand $e^{-aX_i}$ through order two, using $|aX_i|\le1/25$ and $\E|X_i|^3\le2/\eta$, then take the logarithm. For the second and third use $e^{-aX_i}\ge1-aX_i$, giving $r_i(1)\ge1-a$ and $r_i(2)\ge2-a(2+2/\eta)$. For the last keep just $X_i=-\eta$, with probability at least $1/2$ and $1+X_i\ge3/4$.
+
+By Lemma~\ref{lem:mom}, $\Pr_Q(N_i=0)\ge1-O(a)$ and $\Pr_Q(N_i=1)\le a(1+O(T/D))$. The probability of two hits is $O(a^2)$ and the expected third binomial moment is $O(a^3)$. Hence
+\[
+ \E_Q\log\frac{N_i!}{r_i(N_i)}
+ \le \frac{a_i^2}2+O\left(\frac T D a_i^2+\frac{a_i^3}{\eta_i}\right)\qquad (i\in\mathcal J).
+\]
+Since $\sum_i a_i^2\le T^2/D$ and $a_i/\eta_i\le4RT/D$ on $\mathcal J$, the first sum of \eqref{eq:decomp} is at most
+$\tfrac12\sum_i a_i^2+O(\theta+RT^3/D^2)$.
+
+For the second sum, $d_t\le T/D$ gives $\log(1+d_t)\ge (1-T/D)d_t$. Lemma~\ref{lem:mom} yields
+\begin{align*}
+ \sum_t\E_Q\log(1+d_t)
+ &\ge (1-O(T/D))\sum_{s<t,i} b_{si}b_{ti}\\
+ &\ge \tfrac12\sum_i a_i^2-O(T^3/D^2+T/D),
+\end{align*}
+where $\sum_{t,i}b_{ti}^2\le T/D$. This cancels the leading term of the first sum and proves the lemma.
+\end{proof}
+
+\section{Conclusion and the large-seed range}
+For completeness we give a short square-root lower bound directly in this model. For every seed the independent law $U$ has probabilities $b_{ti}$ and is the observation law on $I/D$. In \eqref{eq:q} multiplying previous weights by $1+N_i(t-1)$ and normalizing changes the original distribution in total variation by at most $d_t\le T/D$. Thus
+\[
+ \TV(P,U)\le\TV(P,Q)+T^2/D.
+\]
+Lemma~\ref{lem:p} implies that if $T\le c\sqrt D$ for a sufficiently small constant, this distance is below $1/4$ for all large $D$. Averaging over the common seed preserves this conclusion for the joint law including the seed. Estimating purity at error $1/8$ would distinguish the Haar state from $I/D$ by thresholding at $1/2$, which requires variation distance at least $1/3$. This proves $\Omega_C(\sqrt D)$, sufficient for Theorem~\ref{th:lower} when $R\ge\sqrt D$.
+
+Suppose then $1\le R\le\sqrt D$ and $T\le cD^{2/3}R^{-1/3}$. We have $RT/D\le c$ and $RT^3/D^2\le c^3$. Choose $\theta>0$ sufficiently small and then $c>0$ sufficiently small depending on $C,\theta$. Lemmas~\ref{lem:p}, \ref{lem:mix} and \ref{lem:kl} and Pinsker's inequality give
+\[
+ \TV(P,P_0)\le O_C\big(c^{3/2}+c^3+c^{3/2}/\sqrt\theta\big)
+                 +O(\sqrt{\theta+c^3+T/D})+o(1)<1/4.
+\]
+Both priors are chosen independently of the seed, so the same bound holds after including it. Under the mixed prior \eqref{eq:rho}, $\Pr(\tr(\rho^2)>1/4)=o(1)$ since $RT^2/D^2\le c^2 R^{1/3}D^{-2/3}$. Under the Haar prior the purity is one. Thresholding any estimator of accuracy $1/8$ at $1/2$ would distinguish these priors with variation distance at least $1/3-o(1)$. This contradiction proves Theorem~\ref{th:lower}.
+
+\paragraph{Scope.}
+The mixed prior depends on the entire list of settings through the weights $A_i$. The argument uses no upper bound on the size of the dictionary. It requires a prescribed measurement schedule and the global overlap condition \eqref{eq:coh}. It does not address adaptively changing that schedule, sending quantum registers, or dictionaries with large overlaps. This paper awaits independent review.
+
+\begin{thebibliography}{9}
+\bibitem{Tropp}
+J.~A. Tropp. \emph{Freedman's inequality for matrix martingales}.
+Electronic Communications in Probability 16 (2011), 262--270.
+\href{https://doi.org/10.1214/ECP.v16-1624}{Theorem 1.2}.
+\bibitem{SW}
+A. Saumard and J.~A. Wellner.
+\emph{Log-concavity and strong log-concavity: a review}.
+Statistics Surveys 8 (2014), 45--114.
+\href{https://doi.org/10.1214/14-SS107}{Theorem 3.3}.
+\bibitem{Dictionary}
+Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R074}{R074}, \emph{The cost of estimating purity from a fixed collection of bases}.
+\bibitem{Pairs}
+Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R074}{R074}, \emph{Estimating quantum purity by matching block labels}.
+\end{thebibliography}
+\end{document}

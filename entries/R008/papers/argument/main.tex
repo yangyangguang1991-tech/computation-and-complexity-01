@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R008. Spreading two Pauli generators on a tree},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R008}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Measurements and circuits\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R008}{R008}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Spreading two Pauli generators on a tree\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+Local Cliffords are free, wires are fixed, there are no ancillas and other generator images are free. For odd \(n\) the tree cost is \(2(n-1)\) and the complete-graph cost is \(3(n-1)/\allowbreak 2.\) Even \(n\) is impossible.
+\end{abstract}
+\noindent\textbf{Keywords.} measurements and circuits, rank across a fixed cut.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Exact CNOT costs for spreading \(X\) and \(Z\) simultaneously on trees and complete graphs}
+For odd \(n,\allowbreak\) every tree on \(n\) vertices and every specified root require exactly \(2n-2\) CNOTs. With complete connectivity the minimum is \(3(n-1)/\allowbreak 2.\) For even \(n\) the task is impossible. The lower bounds and the corresponding Clifford constructions follow.\par
+\subsection*{\raggedright\color{ink}Definition}
+On \(n\) fixed physical qubits choose a root \(r\) and seek a Clifford unitary \(V\) satisfying \(V\allowbreak X_{r}\allowbreak V^{\dagger} = \pm X{}^{\otimes n}\) and \(V\allowbreak Z_{r}\allowbreak V^{\dagger} = \pm Z{}^{\otimes n}.\) Single-qubit Cliffords are free. We count only CNOT gates on edges of the specified graph. No extra qubits, measurements, postselection or free wire permutations are allowed. Images of other input generators are unrestricted. Local Pauli gates can correct the two final signs.\par
+These are identities under conjugation by the full unitary. No assumption is made about the initial state of the other qubits. An empty site has the identity in both operator images. It need not contain an initialized \(|0\rangle\) ancilla. Optimizing the classical shadow score is a different problem. These counts cannot determine the minimum gate count for all shadow circuits.\par
+\par\medskip\noindent\textbf{Theorem.}\enspace\nopagebreak[4]
+For even \(n\) no such \(V\) exists on any connected graph.\par
+For odd \(n\) the exact counts are as follows.\par
+For every tree \(T\) and root \(r,\allowbreak\) the minimum CNOT count \(=\allowbreak 2(n-1).\)\par
+For complete connectivity \(K_{n}\) and every root \(r,\allowbreak\) the minimum CNOT count \(=\allowbreak 3(n-1)/\allowbreak 2.\)\par
+Both formulas give 0 when \(n=1\).\par
+The even case follows at once from anticommutation. \(X_{r}\) and \(Z_{r}\) anticommute, while the commutation sign of \(X{}^{\otimes n}\) and \(Z{}^{\otimes n}\) is \((-1)^{n}.\) Unitary conjugation preserves this sign.\par
+\subsection*{\raggedright\color{ink}A counting lower bound for any interaction graph}
+Let \(U\) denote the circuit prefix and set \(P=U\allowbreak X_{r}\allowbreak U^{\dagger}\) and \(Q=U\allowbreak Z_{r}\allowbreak U^{\dagger} .\) Let \(k\) count sites where at least one image is nonidentity and let a count sites where \(P_{i}\) and \(Q_{i}\) anticommute. Local Cliffords preserve both counts. Initially \((k,\allowbreak a)=(1,\allowbreak 1).\) The target is\par
+\par\smallskip{\centering\noindent \((n,\allowbreak n).\)\par}\smallskip
+A two-qubit Clifford increases \(k\) by at most one. If both sites are empty, both restrictions are II and remain so. One nonempty site permits at most one additional occupied site, and two nonempty sites permit none.\par
+A two-qubit Clifford can raise a by at most two. A gate that raises a by two cannot increase \(k\). Indeed, if one endpoint is empty and the local factors at the other anticommute, the two-qubit restrictions anticommute. The number of locally anticommuting output sites must stay odd and therefore equals one. If the factors at the occupied endpoint are linearly dependent, they coincide or one is I. Their dependence survives conjugation, so neither output site can carry an anticommuting pair. Two empty sites stay empty. Thus raising a by two requires two initially occupied sites, which precludes increasing \(k\).\par
+Raising \(k\) from 1 to \(n\) requires at least \(n-1\) gates increasing \(k\). Raising a from 1 to \(n\) requires at least \((n-1)/\allowbreak 2\) gates increasing a. Any intervening decrease only raises the required count. The two classes of gates are disjoint, giving\par
+\par\smallskip{\centering\noindent CNOT number \(\ge\allowbreak (n-1)+(n-1)/\allowbreak 2 = 3(n-1)/\allowbreak 2.\)\par}\smallskip
+The argument allows any two-qubit Clifford as a counted gate and therefore applies to CNOT gates with free local Cliffords. The reasoning requires intermediate images to remain single Pauli operators and does not cover general non-Clifford gate sets.\par
+\subsection*{\raggedright\color{ink}All-to-all upper bound with three gates per pair of new sites}
+\phantomsection\label{sec:argument-2}
+{\small\noindent\hspace*{1em}\(\mathrm{CNOT}(a\to b),\allowbreak \mathrm{CNOT}(c\to a),\allowbreak \mathrm{CNOT}(b\to c).\)\par}
+\(X_{a}:\allowbreak\) XII \(\to\) XXI \(\to\) XXI \(\to\) XXX; \(Z_{a}:\allowbreak\) ZII \(\to\) ZII \(\to\) ZIZ \(\to\) ZZZ.\par
+Pair the other \(n-1\) sites arbitrarily. With the original root each pair forms a triangle on which we repeat the three-site construction. This operation leaves previously reached sites unchanged, and the root retains its local \(X\) and \(Z\) factors. The total cost is \(3(n-1)/\allowbreak 2\) gates, attaining the lower bound from the support argument.\par
+See the discussion of inflationary Clifford circuits below for the three-qubit case.\par
+\subsection*{\raggedright\color{ink}Tree lower bound. Every edge must be used at least twice}
+Remove a tree edge \(e\) to obtain the cut \(A|B\) with the root \(r\in A.\) Represent the Clifford by its binary symplectic matrix \(M\). The block \(M_{\mathrm{BA}}\) sends input Pauli labels on A to output coordinates on \(B\). Initially \(M_{\mathrm{BA}} = 0\). At the end its columns indexed by \(X_{r}\) and \(Z_{r}\) restrict to all \(X\) and all \(Z\) on \(B\). These columns are linearly independent, so\par
+\par\smallskip{\centering\noindent \(\operatorname{rank}(M_{\mathrm{BA}}) \ge 2.\)\par}\smallskip
+Gates within either side of the cut perform invertible local row operations and preserve the indicated rank. For a crossing CNOT with binary symplectic matrix \(G,\allowbreak\) the full difference \(G\allowbreak -\) I has rank 2. The directed block \(G_{\mathrm{BA}}\) has rank at most 1. Since \((\mathrm{GM})_{\mathrm{BA}} = G_{\mathrm{BA}}\allowbreak M_{\mathrm{AA}} +\allowbreak G_{\mathrm{BB}}\allowbreak M_{\mathrm{BA}},\allowbreak\) its rank is at most 1 \(+\allowbreak \operatorname{rank}(M_{\mathrm{BA}}).\) Thus at least two gates must cross the cut. Only \(e\) crosses that fundamental cut of the tree. Summing over the \(n-1\) edges gives at least \(2(n-1)\) gates. This sum never counts the same gate for two cuts, since every allowed gate acts on just one tree edge.\par
+\subsection*{\raggedright\color{ink}A matching construction for every root on every tree of odd order}
+Pruning lemma. In a rooted tree of odd order with at least three vertices we can delete two nonroot vertices while retaining a connected tree. The deleted vertices are either two leaf children of the same parent or a two-edge pendant path beyond a retained vertex.\par
+Choose a deepest vertex \(v\) with children. All its children are leaves. If it has at least two children, delete any two. If it has only one, it cannot be the root, since the tree would then have just two vertices. Delete \(v\) and its sole leaf child. This reduces the order by two while preserving the root. Iterate until only the root remains. Reverse these steps, each time spreading the two images from an already reached site to two new sites.\par
+Two local four-gate extensions. Classify the two local factors at one site up to a single-qubit Clifford, using the following five representatives.\par
+\par\smallskip{\centering\noindent \(0=(I,\allowbreak I),\allowbreak 1=(X,\allowbreak I),\allowbreak 2=(I,\allowbreak X),\allowbreak 3=(X,\allowbreak X),\allowbreak 4=(X,\allowbreak Z).\)\par}\smallskip
+Immediately after each two-qubit gate apply a local Clifford to return the actual factors to their chosen representatives.\par
+Each rotation \(R(\mathrm{PQ}) = \exp (i\pi\allowbreak P\otimes Q/\allowbreak 4)\) costs one CNOT together with local Clifford operations.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Edges and root & \(|\) Rotations in time order & \(|\) Normalized types\\
+Path \(0-1-2,\allowbreak\) root \(0\) & \(R(X_{0}X_{1}),\allowbreak R(Z_{1}X_{2}),\allowbreak R(Z_{0}X_{1}),\allowbreak R(Z_{1}Z_{2})\) & \(400\allowbreak \to\allowbreak 420\allowbreak \to\allowbreak 422\allowbreak \to\allowbreak 432\allowbreak \to\allowbreak 444\)\\
+Edges \(0-1,\allowbreak 0-2,\allowbreak\) root \(0\) & \(R(X_{0}X_{1}),\allowbreak R(X_{0}X_{2}),\allowbreak R(Z_{0}Z_{1}),\allowbreak R(Z_{0}Z_{2})\) & \(400\allowbreak \to\allowbreak 420\allowbreak \to\allowbreak 422\allowbreak \to\allowbreak 142\allowbreak \to\allowbreak 444\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The rotation axes in the table are defined after each normalization. The intermediate local gates are essential. A nonidentity factor alone can always be sent to \(X\) and an ordered anticommuting pair to \((X,\allowbreak Z),\allowbreak\) since single-qubit Cliffords realize every permutation of the three nonidentity Pauli axes.\par
+There are \((n-1)/\allowbreak 2\) reverse pruning steps, each using one four-gate extension, so the total cost is \(2(n-1)\) gates. Each edge is used exactly twice, meeting the lower bound edge by edge. The physical root is arbitrary and no input or output wires need to be swapped.\par
+The construction and verification code includes an exact search on the five types. The constructor explicitly records each two-body rotation and local axis permutation, applies them to all 2n Pauli generators and checks the target images and every commutation relation. The certificate thus realizes the paths in the type graph.\par
+Finite checks include 80 rooted-tree constructions covering \(n = 1\), 3, 5, 7, 9, 15, 21, 31 with random trees and roots, eight fully connected sizes and 225 local transition checks for the lower bound. Exact breadth-first search gives 3, 6 and 9 gates for \(n = 3\), 5 and 7 respectively. These checks aid debugging. The lower bound and the matching construction apply to arbitrary admissible sizes.\par
+Signs on the two final Pauli images can be corrected separately. The binary symplectic calculation tracks unsigned Pauli labels and makes no assertion about the global phase.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Literature Attribution and Unsolved Boundaries}
+We use Pauli propagation through Clifford gates, the binary symplectic representation and cut ranks. Chamon, Mucciolo, Ruckenstein and Yang study inflationary gates and routing on trees in \emph{Fast Pseudorandom Quantum State Generators via Inflationary Quantum Gates}. Their analysis distinguishes the propagation capabilities of two- and three-qubit gates. Our cost problem fixes an input site and minimizes the CNOT count subject to support constraints on two specified images. Objectives involving all inputs, random routing or circuit depth impose different conditions.\par
+A related three-qubit CNOT decomposition appears in \href{https://patents.google.com/patent/US20240411937A1/en}{US20240411937A1}, Section~6 and Figure~6. We make no priority claim for the local gadget. The cost statements below concern the specified tree and complete-graph models.\par
+Generally, the exact cost of cyclic connected graphs is not classified; any non-Clifford intermediate gate, resource model replacement, and the minimum number of shadow measurements are also not resolved.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Scope of the proposition}
+Given \(n\) physical bits and root \(r,\allowbreak\) we require the same Clifford \(V\) to satisfy\par
+\[V X_r V^\dagger=X^{\otimes n},\qquad V Z_r V^\dagger=Z^{\otimes n}.\]
+The possible two-symbol difference can be eliminated using the final single-qubit Pauli, while the CNOT cost remains unchanged. The single-qubit Clifford is free; no additional auxiliary gates, arbitrary non-Clifford intermediate gates, measurement / selection, or free physical SWAP should be added.\par
+Even number \(n\) cannot commute: if the anticommute is input, it commutes with \(n\) due to its evenness, and any unitary conjugate preserves the commutation relation.\par
+Odd number \(n:\allowbreak\) The minimum value of CNOT for any tree and any root is 2n-2; the minimum value of CNOT for fully connected interactions is \(3(n-1)/\allowbreak 2.\) Both expressions for \(n=1\) are equal to 0.\par
+Directed cut rank and the tree lower bound\par
+Delete any edge of the tree, obtaining a cut \(A|B\) with root \(r\in A.\) In the final binary symplectic matrix, the block from inputs in A to outputs in \(B\) has rank at least two. The columns indexed by \(X_{r}\) and \(Z_{r}\) restrict to all \(X\) and all \(Z\) on the nonempty component \(B\). These are independent nonzero binary vectors. Initially the block has rank zero.\par
+Gates on one side cannot increase this rank. If \(G\) is a CNOT across the cut, the directed block \(G_{B,\allowbreak A}\) has rank one, even though \(\operatorname{rank}(G-I)=2.\) Matrix multiplication gives\par
+\par\smallskip{\centering\noindent \(\operatorname{rank}((\mathrm{GM})_{B,\allowbreak A}) \le \operatorname{rank}(G_{B,\allowbreak B}\allowbreak M_{B,\allowbreak A}) +\allowbreak \operatorname{rank}(G_{B,\allowbreak A}\allowbreak M_{A,\allowbreak A})\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\le\allowbreak \operatorname{rank}(M_{B,\allowbreak A}) +\allowbreak 1\).\par}\smallskip
+Therefore, there are at least two CNOT in this cut. The only allowed physical edge in the tree that crosses this cut is the deleted edge; the sum of the \(n-1\) edges gives \(2(n-1).\) This is not only applicable to path endpoints, but also holds for the root at any position.\par
+\subsection*{\raggedright\color{ink}Upper bound on trees. The induction by pruning two vertices while retaining the root is valid}
+Root the current odd-order tree at \(r\). While at least three vertices remain, choose a deepest vertex \(p\) among those that have children. The root is eligible. Every child of \(p\) is a leaf, since an internal child would be deeper.\par
+If \(p\) has at least two children, delete two sibling leaves. The remaining tree is connected, has odd order and retains \(r\). The inverse operation adds two leaves at \(p\) using the four-CNOT expansion rooted at the middle vertex of a three-vertex path.\par
+If \(p\) has exactly one child \(u,\allowbreak p\) cannot be the root. Otherwise, the root's only child is a leaf, and the entire current tree can have only two nodes, which contradicts the requirement of an odd number and at least three nodes. Therefore, \(p\) and \(u\) are removed, and the remaining tree remains connected, has an odd order, and retains \(r;\allowbreak\) the reverse operation involves adding a long 2 path pendant at the parent node of \(p,\allowbreak\) using a four CNOT extension at the endpoints of the three-node path.\par
+Each round removes exactly two points, so ultimately only one point remains. The \((n-1)/\allowbreak 2\) reverse recoveries, each involving four gates, with a total cost of 2n-2. The induction does not depend on random tree experiments; the experiments merely verify the program implementation.\par
+IV. Lower bound of full connectivity: Two necessary growth processes cannot be achieved by the same mechanism; this is correct\par
+At each stage track \(A=VX_rV^\dagger\) and \(B=VZ_rV^\dagger\). Let \(k\) be the size of the union of their supports and let \(a\) count the sites where both local factors are nonidentity and distinct. These are exactly the local anticommutation sites. The initial pair \((X,Z)\) at the root contributes one, whereas \((X,X)\) contributes zero. The counts start at \((1,1)\) and end at \((n,n)\).\par
+A single-qubit Clifford preserves \(k\) and \(a\). A CNOT acts on only two sites.\par
+1. \(k\) can increase by at most 1 at a time. Two empty sites cannot provide nonempty support; one empty and one nonempty yields one to multiple nonempty sites; two nonempty sites cannot be further increased.\par
+2. a can increase by at most 2 at a time, and the transformation is even. It remains unchanged outside the action sites, and the Pauli of the two action sites has commuting parity preserved by the unitary conjugate.\par
+\phantomsection\label{sec:argument-5}
+3. If a increases by 2, then \(k\) cannot increase. To make \(k\) increase, it originally must be one empty and one nonempty. If the two factors at the nonempty site anticommute, then before action, \(a=1,\allowbreak\) and parity conservation prohibits \(a=2\) after action. If they do not anticommute, then the two Pauli constraints at the two sites are linearly related: one is the identity, or both are the same. Conjugation preserves this relationship, and no two local anticommute sites can be produced. Thus a single gate cannot increase \(k\) and also raise a by 2.\par
+\(k\) from 1 to \(n\) requires at least \(n-1\) growth gates, even if there is a decline along the way. a from 1 to \(n\) requires at least \((n-1)/\allowbreak 2\) increase 2 gates; a decline along the way only increases demand. The two sets do not intersect, so the total number is at least \(3(n-1)/\allowbreak 2.\)\par
+This count does not depend on specific three-qubit instances or search graphs, and it does not duplicate the counting due to the increase in total support and the increase in local anticommute.\par
+\subsection*{\raggedright\color{ink}The full connectivity upper bound and three-qubit baseline}
+On the triangle, three CNOTs (each combined with appropriate local Cliffords) can anticommute a single-point anticommute pair to three sites; select the root and two new sites each time, and repeat this process \((n-1)/\allowbreak 2\) times to obtain \(3(n-1)/\allowbreak 2.\)\par
+Breadth-first search on the five local types gives distance four for a three-vertex path with either endpoint or center as root, and distance three for a triangle with any root.\par
+The five local types are \(0=(I,\allowbreak I),\allowbreak 1=(X,\allowbreak I),\allowbreak 2=(I,\allowbreak X),\allowbreak 3=(X,\allowbreak X),\allowbreak\) and \(4=(X,\allowbreak Z).\) After ignoring the symbols, they are precisely five orbitals of single-qubit Clifford paired with ordered Pauli pairs. The nine weights of each edge, denoted as Pauli \(\pi /\allowbreak 4,\allowbreak\) cover the possible actions of CNOT and the two ends' local Clifford. Thus, the finite quotient graph used for finding the above baseline does not miss any relevant gates, nor does it introduce unnecessary two-qubit gates.\par
+Finite instances include 80 trees with up to 31 vertices and varying roots, eight complete-graph sizes, 225 local potential transitions and exhaustive complete-graph searches at \(n = 3\), 5, 7. The general formula rests on the analytic bounds.\par
+\subsection*{\raggedright\color{ink}Which rank enters the tree bound?}
+Represent a Clifford by its binary symplectic action on the \(2n\) Pauli generators, ignoring phases. Fix a tree edge. Project the two columns for the root qubit onto the rows in the component opposite the root. A gate confined to this component acts by invertible left multiplication, while a gate confined to the root component leaves the projection unchanged. A CNOT with control \(c\) and target \(t\) performs \(x_t\leftarrow x_t+x_c\) and \(z_c\leftarrow z_c+z_t\) over \(\mathbb F_2\). Exactly one of the two modified rows belongs to the projected component. Thus the difference of the projected matrices has rank at most one, in either orientation. In contrast, the two independent updates on the full space give \(\operatorname{rank}(S_{\mathrm{CNOT}}-I)=2\). Changes of local basis preserve the cut rank.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}Exact cost on a nearest-neighbor chain}
+\par\medskip\noindent\textbf{Theorem.}\enspace On an n-site nearest-neighbor chain, let \(V\) be an ancilla-free Clifford circuit satisfying \(\mathrm{VX}_{1}V^{\dagger} = X^{\otimes n}\) and \(\mathrm{VZ}_{1}V^{\dagger} = Z^{\otimes n},\allowbreak\) allowing final local Pauli corrections of the signs. For even \(n\) this is impossible. For odd \(n \ge 1\) the exact minimum is \(2n-2\) CNOT gates.\par
+For even \(n\) the two inputs anticommute and the two targets commute. Unitary conjugation preserves commutation signs, so the required transformation is impossible.\par
+Odd upper bound: The three-site expander \(W\) uses four rotations XXI,IZX,ZYI,IXZ, followed by localization frame(3,2,4). The intermediate table is (XII,ZII) \(\to (\mathrm{XII},\allowbreak \mathrm{YXI})\allowbreak \to\) (XII,YYX) \(\to\) (YYI,XIX) \(\to\) (YZZ,XXY) \(\to\) (XXX,ZZZ). Subsequently, \(W\) is applied to (1,2,3), (3,4,5), and \(\ldots ,\allowbreak\) gradually extending the two endpoint operators simultaneously. Every addition of two sites uses four gates, totaling \(4(n-1)/\allowbreak 2=2n-2.\) The symbol is processed by the final single-qubit Pauli, without additional increase\par
+\par\smallskip{\centering\noindent CNOT.\par}\smallskip
+Odd lower bound: Take any chain cut \(A=\{1,\allowbreak ...,\allowbreak j\},\allowbreak B=\{j+1,\allowbreak ...,\allowbreak n\}.\) The cross-block \(M_{B,\allowbreak A}\) of the symplectic matrix has at least rank two, as the two input columns \(X_{1},\allowbreak Z_{1}\) project onto \(B\) as different nonzero independent vectors that are full \(X\) and full \(Z\) respectively. The initial cross-block rank is zero. The gates within the cut do not increase this rank; a cross-cut CNOT has a cross-block rank of one, due to matrix multiplication \(\operatorname{rank}((\mathrm{GM})_{B,\allowbreak A}) \le \operatorname{rank}(M_{B,\allowbreak A})+1.\) Thus, each chain edge is crossed by at least two CNOTs. Each nearest neighbor CNOT crosses only one cut, and their sum yields at least \(2(n-1).\) Boundary matching.\par
+This theorem fully solves all defined \(n;\allowbreak\) it is not an extrapolation based on \(n\le 15\) experiments. It also proves that the three-site \(W\) cannot be reduced to three CNOT; simply compressing this local expander cannot improve the overhead of the original bilateral conjugate recursion of every two bits.\par
+The construction is for the specified auxiliary circuit family. Its cost does not give a universal optimum for arbitrary shadow circuits.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Xiaotian Nie, Tao Zhang, Yadong Wu, Linghui Chen. \emph{Exact Clifford Optimality for Two-Sided Locally Randomized Classical Shadows}. \url{https://arxiv.org/abs/2610.04621}
+\item M. Webster and collaborators. \emph{CliffordOpt. Optimisation of Clifford circuits}. \url{https://github.com/m-webster/CliffordOpt}
+\item Claudio Chamon, Eduardo R. Mucciolo, Andrei E. Ruckenstein, Zhi-Cheng Yang. \emph{Fast pseudorandom quantum state generators via inflationary quantum gates}. \url{https://arxiv.org/pdf/2304.09885}
+\item Xiaotian Nie, Tao Zhang, Yadong Wu, Linghui Chen. \emph{Exact Clifford Optimality for Two-Sided Locally Randomized Classical Shadows}. \url{https://arxiv.org/pdf/2610.04621}
+\item Jonathan Nemirovsky, Lee Peleg, Amit Ben Kish, Yotam Shapira. \emph{Efficient optimal Clifford synthesis with global interactions}. \url{https://arxiv.org/abs/2612.06108}
+\end{enumerate}\endgroup
+\end{document}

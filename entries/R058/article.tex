@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R058. A proposed sub-bit approximation for E27},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R058}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Nonlocal stabilizer entropy \hfill Approximation bound\par}
+\vspace{4pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent A proposed sub-bit approximation for E27\par}
+\vspace{4pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For arbitrary bipartite qubit registers and Schmidt spectra the claimed entropy loss of sorted computational pairing is at most \(\log _{2}(500/\allowbreak 251),\allowbreak\) approximately 0.994241 bits.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} nonlocal stabilizer entropy, from coefficient inequalities to entropy.}\par
+\enlargethispage{0.65\baselineskip}
+\section{Hypotheses and scope}
+The arithmetic and the full grid covering are different checks. The entry includes supporting scripts. No independent replay of the entire interval cover or public Lean development is claimed.
+\paragraph{Prior work and scope.} The E27 problem record and its references describe independent approximation and restricted-rank results. The present bound is not presented as the best available bound.
+\paragraph{Known exact cases.} The \href{https://open-quantum-problems.vercel.app/p/E27}{E27 catalogue} attributes the result for all spectra on two registers of at most three qubits each to DaegeonKang. The \href{https://github.com/shunyaekam/oo-research/blob/cd5bb4358a701eebdc31cc91c9b916bfb16f232b/papers/schmidt-rank-seven.tex}{oo research note directed by Aryan Singh} also treats rank seven on two three-qubit registers. Its result on two exceptional amplitudes assumes equal local dimensions \(d=2^n\) and at least \(d-2\) identical entries among all \(d\) amplitudes, including zeros. These exact cases are separate from a uniform approximation estimate.\par
+\section{Mathematical argument}
+The desired purity comparison follows by summing the inequalities \(251Q\le 500N\) with nonnegative spectral coefficients. The recorded grid has 96,352 \(+\) 8,576 \(+\) 1,968 \(=\) 106,896 nodes. The endpoint and leaf arguments matter beyond the small-rank estimates.
+\paragraph{From coefficient inequalities to entropy.} If each local inequality is \(251Q_{i} \le 500N_{i}\) and the expansion coefficients are nonnegative, multiplication by these coefficients and summation preserves the inequality. For positive totals \(Q\) and \(N\) it gives \(\log _{2}(Q/\allowbreak N) \le \log _{2}(500/\allowbreak 251).\) This last operation requires the purity normalization to be common to the two expansions.
+\section{Evidence and reproducibility}
+The supplied grid verifier and independent arithmetic test cover specific reductions of the approximation problem. The E27 source record also discusses a formalized bound and a separate numerical estimate. This approximation leaves the zero-gap question open.
+\par\noindent\small For proofs see \texttt{R058.pdf}. \texttt{EVIDENCE.md} lists sources and pages. \texttt{REPRODUCE.md} describes the checks.
+\par\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\normalsize\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item Open Quantum Problems. \emph{E27 · Computational-basis optimality of nonlocal stabilizer entropy}. \href{https://openquantumproblems.com/p/E27}{Online text}.
+\item Piotr Sierant. \emph{Spectral geometry of nonlocal stabilizer entropy}. \href{https://arxiv.org/abs/2609.13106}{arXiv:2609.13106}.
+\end{enumerate}\endgroup
+
+\end{document}

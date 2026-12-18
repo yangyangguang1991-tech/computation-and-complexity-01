@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R087. Exact tails for private four-output sampling},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R087}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Classical protocols \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Exact tails for private four-output sampling\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For independent uniform inputs and symmetric bias a, one geometric protocol optimizes every completion deadline under almost sure completion. Its expected message count is \(2+1/\allowbreak (2a).\)
+\end{abstract}
+\noindent{\small\textbf{Keywords.} classical protocols, the tail-sum identity.}\par
+\section{Hypotheses and scope}
+For independent uniform signs \(s,t\), \(0<a<1\), the four labels are \(z=(x,y)\in\{(1,a),(-a,1),(-1,-a),(a,-1)\}\). On every input the prescribed output law is \(K(z\mid s,t)=(1+sx)(1+ty)/4\). The parties have private randomness.\par Each optimization has its own feasible set. An abandoned branch supplies no exact sample. Asymmetric inputs and the information cost of a deadline require separate formulas.
+\section{Mathematical argument}
+Stopping is public and one message counts as one round. Conditional on the public output, the transcript must reveal no additional information about the inputs. At \(a=1/\allowbreak 3\) and \(m=2\) the least timeout probability under eventual completion is 3/4. Allowing abandonment instead gives minimum abort probability 1/4.
+\clearpage\paragraph{The tail-sum identity.} For an almost surely finite nonnegative integer message count \(M,\allowbreak\) write \(M\) as the sum over \(j \ge 0\) of the indicators of \(M > j\). Monotone convergence gives \(E\) \(M = \sum\allowbreak P(M > j).\) A single protocol minimizing every deadline tail therefore minimizes the expected count as well. Separate optimizers at different deadlines would not yield this conclusion.\par Inputs are independent and uniform, \(0<a<1\), and stopping is public. The option of abandoning an output is distinct from exceeding a time limit.
+\section{Evidence and reproducibility}
+For two messages at \(a=1/\allowbreak 3,\allowbreak\) follow all public stopping branches. Separate timeout with eventual completion from abandonment of the task.
+\par\noindent The full proofs appear in \texttt{R087.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Saugata Basu, Hamidreza Amini Khorasgani, Hemanta K. Maji, Hai H. Nguyen. \emph{Geometry of Secure Two-Party Computation}. \href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN22.pdf}{Online text}.
+\item Saugata Basu, Hamidreza Amini Khorasgani, Hemanta K. Maji, Hai H. Nguyen. \emph{Randomized Functions with High Round Complexity}. \href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN23.pdf\#page=5}{p.~5}.
+\item Robert J. Aumann and Sergiu Hart. \emph{Bi-convexity and Bi-martingales}. \href{https://math.huji.ac.il/hart/papers/bi-co.pdf}{Online text}.
+\end{enumerate}\endgroup
+
+\end{document}

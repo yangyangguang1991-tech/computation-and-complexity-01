@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R047. Projection coverage and faces of the cube},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R047}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Covering and coding \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Projection coverage and faces of the cube\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For \(q=2\), \(k\ge1\), \(j=n-k\ge2\) and \(2^j\) rows, the fraction of \(k\)-dimensional faces hit is at most \(5/\allowbreak 6+1/\allowbreak (3(k+1)).\) We discuss equality in the binary and ternary cases.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} covering and coding, a binary equality case.}\par
+\section{Hypotheses and scope}
+Potapov studies the same face-hitting object. The order of limits matters. The condition \(j\ge2\) is essential. At \(n=4,k=3\), the two rows \(0000,1111\) hit every face and exceed \(11/12\). This example does not settle all fixed dimensions. The remaining equality exclusions require the corresponding finite cases.
+\section{Mathematical argument}
+At \(n=6,\allowbreak j=2\) and \(k=4,\allowbreak\) repeat the three nonzero binary directions twice each. Twelve column pairs realize four patterns and three realize two. The coverage ratio is \(54/\allowbreak 60=9/\allowbreak 10,\allowbreak\) attaining the bound.
+\paragraph{A binary equality case.} With two copies of each of the three nonzero binary directions, three out of fifteen column pairs are parallel. Each parallel pair covers half its words and each remaining pair covers all four. The average is \((12+3/\allowbreak 2)/\allowbreak 15 =\) 9/10, equal to \(5/\allowbreak 6+1/\allowbreak 15.\)
+\section{Evidence and reproducibility}
+Count the three repeated directions among the fifteen column pairs. The other twelve pairs must each realize all four patterns to attain the stated fraction.
+\par\noindent The full proofs appear in \texttt{R047.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \href{https://arxiv.org/abs/2611.23827}{arXiv:2611.23827}.
+\item Vladimir N. Potapov. \emph{Partial covering arrays for data hiding and quantization}. \href{https://arxiv.org/abs/1512.09287v2}{arXiv:1512.09287v2}.
+\item Shagnik Das, Tamás Mészáros. \emph{A Semi-Random Construction of Small Covering Arrays}. \href{https://arxiv.org/abs/1703.05252}{arXiv:1703.05252}.
+\end{enumerate}\endgroup
+
+\end{document}

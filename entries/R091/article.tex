@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R091. Semi-honest feasibility without shared setup under a fixed worst-case message bound},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R091}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Classical protocols \hfill Fixed-round decidability\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Semi-honest feasibility without shared setup under a fixed worst-case message bound\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For finite alphabets, symmetric targets, semi-honest parties, private coins and no shared setup, feasibility including equality at the error threshold is Turing decidable for rational or real algebraic input and a given worst-case round cap.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} classical protocols, closed error constraints.}\par
+\section{Hypotheses and scope}
+The input alphabets have sizes \(n,p\), and the common output alphabet in the symmetric case has size \(d\).\par Arbitrary real parameters need exact real comparisons. There is no unbounded-round or efficient-algorithm claim. For zero messages and a fair common target, allowing disagreement costs \(\sqrt{2}-1,\allowbreak\) forced agreement costs 1/2 and a preshared fair bit costs zero.
+\section{Mathematical argument}
+At each step the proposed compressed alphabet has size at most \(\max (n,\allowbreak p)+(n+p)d+np(d+2).\) Preserve honest outputs and the same pair of simulators by reweighting all three masses together. Finite trees lead to a real closed field decision problem.
+\paragraph{Closed error constraints.} For probability vectors \(p\) and \(q\) on a finite alphabet, total variation at most \(\varepsilon\) is equivalent to the existence of real numbers \(z_{i}\) satisfying \(z_{i}\ge p_{i}-q_{i},\allowbreak z_{i}\ge q_{i}-p_{i}\) and \(\sum _{i}\allowbreak z_{i}\le 2\varepsilon .\) Necessity follows by taking absolute differences. Conversely every feasible \(z\) dominates those differences componentwise. These non-strict inequalities include the boundary \(\varepsilon\) exactly. When \(p\) and \(q\) are polynomial expressions in protocol and simulator probabilities, the resulting constraints are semialgebraic. The finite alphabet bound is essential to turning them into a finite decision problem.\par Decidability here uses finite alphabets, private randomness and a worst-case round budget. Real input parameters require exact comparisons, with no efficiency guarantee for numerical approximations.
+\clearpage
+\section{Evidence and reproducibility}
+For independent Bernoulli outputs with probabilities \(x\) and \(y\) of one, the common mass with the ideal fair diagonal law is \(\min (xy,\allowbreak 1/\allowbreak 2)+\min ((1-x)(1-y),\allowbreak 1/\allowbreak 2).\) Cauchy-Schwarz gives \(\sqrt{xy}+\sqrt{(1-x)(1-y)}\) at most one. The maximum capped sum occurs at \(x=y=1/\allowbreak \sqrt{2},\allowbreak\) giving error \(\sqrt{2}-1.\) Forced agreement with independent coins forces a constant output.
+\par\noindent The full proofs appear in \texttt{R091.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Saugata Basu, Hamidreza Amini Khorasgani, Hemanta K. Maji, Hai H. Nguyen. \emph{Randomized Functions with High Round Complexity}. \href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN23.pdf\#page=5}{p.~5}.
+\item Saugata Basu, Hamidreza Amini Khorasgani, Hemanta K. Maji, Hai H. Nguyen. \emph{Geometry of Secure Two-Party Computation}. \href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN22.pdf}{Online text}.
+\item Saugata Basu, Hamidreza Amini Khorasgani, Hemanta K. Maji, Hai H. Nguyen. \emph{Solving Linear Inequalities over Convex Sets and Its Applications to Cryptography and Hydrodynamics}. \href{https://www.cs.purdue.edu/homes/hmaji/papers/FOCS:BKMN25.pdf}{Online text}.
+\item Saugata Basu, Hamidreza Amini Khorasgani, Hemanta K. Maji, Hai H. Nguyen. \emph{Solving polynomial inequalities over spaces of convex sets and applications}. \href{https://arxiv.org/abs/2608.07794}{arXiv:2608.07794}.
+\end{enumerate}\endgroup
+
+\end{document}

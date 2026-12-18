@@ -1,0 +1,806 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Two-site syndromes under six-site detection}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Two-site syndromes under six-site detection}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\B}{\mathbf b}
+\newcommand{\ep}{\boldsymbol\epsilon}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Span}{\operatorname{span}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\Dg}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cut}{\mathcal T}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\hc}{\mathcal H}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\wal}{\mathcal W}
+\newcommand{\sfile}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\raggedbottom
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\fn}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\cstar}{2\sqrt{3}-3}
+\newcommand{\ddp}{\mathcal{P}}
+\newcommand{\syn}{\operatorname{syn}}
+\newcommand{\absTr}{\operatorname{Tr}_{F/2}}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\vp}{\mathbf v}
+\newcommand{\lb}{\mathbf l}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Pois}{\operatorname{Poisson}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\bino}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\Ulaw}{\mathsf U}
+\newcommand{\nt}{\mathcal N}
+\newcommand{\Fq}{\mathbb F_q}
+\newcommand{\half}{\tfrac12}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pa}{\mathsf P}
+\newcommand{\bin}{\mathsf B}
+\newcommand{\xor}{\mathbin{\oplus}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\large\color{teal}COMPUTATION AND COMPLEXITY}\\[12pt]
+{\LARGE\bfseries Five missing syndromes at the length threshold}\\[8pt]
+{\large Two-site coverage in binary and qubit codes}\\[7pt]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\section{The result in brief}\label{sec:brief}
+A check device detects every nonidentity error on up to six sites. Take an
+$m$-dimensional subspace of the resulting binary syndromes. How many of its
+nonzero outcomes can be produced by changing just one or two sites?
+
+Write $N=2^{m-1}$. With unlimited length, the ceiling is $N$ for $m\ge11$.
+Our question concerns the cost of approaching that ceiling. With exactly
+$N$ qubits, the answer is
+\[
+\boxed{\quad N-5 \qquad (m\ge 11).\quad}
+\]
+For example, among the 2,047 nonzero points of an 11-dimensional subspace,
+the optimum at 1,024 qubits is 1,019. The five missing points count only
+the deficit from the attainable half. The other half already lies outside
+the dense affine set, apart from the excluded zero.
+
+The following leading costs are the minimum lengths divided by $N$ in
+the limit $m\to\infty$. The error in length in each column is bounded
+independently of $m$.
+\begin{center}
+\begin{tabular}{lcccccc}\toprule
+Allowed deficit & 0 & 1 & 2 & 3 & 4 & 5\\\midrule
+Binary shifts &2&2&2&2&2&2\\
+Full qubit Pauli errors &$3/2$&$4/3$&$5/4$&$7/6$&$17/16$&$1$\\\bottomrule
+\end{tabular}
+\end{center}
+The key distinction is physical. At a binary site there is just one
+nonzero symbol. A qubit can share a site between two hits by assigning
+different Pauli symbols. Such sharing forces identities among the
+syndromes. Four missing values still constrain the possible cycles
+of shared sites. Five allow almost all sites to lie on cycles.
+
+Sections \ref{sec:model}--\ref{sec:cost} prove the obstruction, including
+a reproducible finite enumeration. Sections \ref{sec:recipe}--\ref{sec:lift}
+give matching constructions. Section \ref{sec:matrix} checks a concrete
+matrix. The problem is self-posed. We make no priority claim and give
+no determination of the general minimum size of a maximal pure code.
+\clearpage
+\section{Model and exact statements}\label{sec:model}
+All vector spaces are binary. A physical label is in
+$E=(\F_2^w)^n$ and its weight counts occupied sites. For $w=1$ we
+allow any surjective linear syndrome map $P:E\to\F_2^r$.
+For $w=2$ write $e=(x,z)$, ignoring Pauli phases. The entries of $Pe$
+are $[g_i,e]$, where
+\[
+ [(x,z),(x',z')]=x\cdot z'+z\cdot x',\qquad [g_i,g_j]=0
+\]
+and the $r$ checks are independent. We require
+\begin{equation}\label{eq:pure}
+Pe\ne 0\quad\text{whenever }1\le\wt(e)\le6 .
+\end{equation}
+This is the pure version of three-error correction. Even a nonidentity
+stabilizer of weight at most six is forbidden. Equivalently, $P$ is
+injective on the radius-three ball, by splitting a support into halves.
+
+For a linear $m$-space $U\le\im P$, let
+$T=\{Pe\in U:1\le\wt(e)\le2\}$ and $M=|T|$. The rank $r$ is free.
+Let $L_w(m,d)$ minimize $n$ over the indicated maps and spaces with
+$M\ge N-d$, where $\ell=m-1$ and $N=2^\ell$.
+\begin{theorem}\label{th:main}
+For every $m\ge11$ the unrestricted maximum of $M$ is $N$ for either
+alphabet. With exactly $n=N$ sites it is $N-5$ for $w=2$.
+For $0\le d\le5$,
+\[
+ L_1(m,d)=2(N-d)-1,\qquad L_2(m,0)=3N/2 .
+\]
+Writing $M_1=N-1$, one has
+\[
+ L_2(m,1)=
+ \begin{cases}
+  4M_1/3-1 &\ell\text{ even},\\
+  (4M_1+2)/3 &\ell\text{ odd}.
+ \end{cases}
+\]
+For $d=2,3,4,5$ respectively, $L_2(m,d)=c_dN+O(1)$ with
+$c_d=5/4,7/6,17/16,1$. All statements about minimum lengths also
+hold if one requires exactly $N-d$ hits, with the same precision.
+\end{theorem}
+Here the two versions of an asymptotic statement can have different
+bounded remainders. We give finite bounds for both. No full-space
+covering or constraint on check weights is implicit. In particular $m$
+is the dimension of the target subspace, independent of how many extra
+check bits are used to protect the remaining errors.
+\clearpage
+\section{Concentration in one affine half}\label{sec:half}
+Assume $M\ge N-5$. Put $B=2N$ and $D=6+(6B)^{1/3}$.
+Every coset of $U$ contains the syndromes of at most $D$ single-site
+labels. Indeed, if there are $b>6$ such labels, taking triples on
+distinct sites gives at least $b(b-3)(b-6)/6$ different physical
+labels. At most three letters use a given site. All triple syndromes
+are in the same coset and are distinct by \eqref{eq:pure}, proving the bound.
+
+Denote by $e(t)$ the unique short representative of a hit $t$.
+If $g,x,x+g\in T$, then
+\[
+ e(x)+e(x+g)=e(g)
+\]
+by \eqref{eq:pure}. Outside the support of $e(g)$ the two summands
+agree, with common weight at most one. If the common part vanishes,
+there are at most 16 choices of $e(x)$. Otherwise at most four inside
+parts are possible. On a single site this is immediate. On two sites
+the two summands must take complementary single sites with the
+prescribed letters. For each choice the outside syndrome belongs to
+one prescribed coset of $U$. Thus
+\[
+ |T\cap(T+g)|\le 16+4D.
+\]
+If $u,v,u+v\in T$, the union of $T,T+u,T+v$ has size at least
+$3(N-5)-3(16+4D)>2N$. The last inequality holds at $N=1024$
+and the difference is increasing thereafter. This is impossible,
+so $T$ is sum-free.
+
+For completeness set $H=T+T$. It avoids $T$, hence
+$|H|\le B-M$. For $t=a+b\in H$ the intersection of $T+a$ and
+$T+b$ has size at least $2M-|H|\ge3M-B>M/2$.
+Equivalently more than half the points $x$ of $T$ satisfy $x+t\in T$.
+For any $t,t'\in H$ choose an $x$ valid for both. Then
+$t+t'=(x+t)+(x+t')\in H$. Thus $H$ is a proper subspace of size
+at least $M>B/4$, necessarily of size $N$.
+
+All hits lie in a single coset of $H$ disjoint from zero. In suitable
+coordinates inside $U$ they are exactly
+\[
+ T=\{(1,x):x\in\F_2^\ell\setminus Z\},\qquad d'=|Z|=N-M\in[0,5].
+\]
+For nonempty $Z$ a shear $(b,x)\mapsto(b,x+ba)$ puts $0$ in $Z$.
+Below we write $d$ for the actual deficit until we minimize again.
+\clearpage
+\section{The graph forced by radius three}\label{sec:graph}
+Distinct representatives have distance at least three. Otherwise their
+sum is a nonzero short representative in $H$, contradicting
+Section \ref{sec:half}. At most one representative is a singleton
+and its site is disjoint from every pair. Draw each pair as an edge
+on the $n$ sites and write $x$ for its label $(1,x)$ with the leading
+bit suppressed. The graph is simple. Letters on incident edges differ
+at their common site. Thus its maximum degree is one for shifts and
+three for Paulis. Already $n\ge2M-1$ in the shift case.
+
+\paragraph{Short physical relations.}
+In the Pauli graph a nonempty edge set with zero physical sum would have
+degree three at every touched site. Indeed, one or two distinct
+nonzero letters do not cancel. A simple cubic graph has at least six
+edges, with equality only for $K_4$. This observation will distinguish
+equality of physical labels from equality of their syndromes.
+
+\paragraph{Wedges.}
+A pair of incident edges is a wedge. Its physical sum has weight three.
+Two distinct wedges cannot have equal sums as physical labels, since
+their symmetric difference contains at most four edges. By the
+radius-three property all wedge values $x+y$ are therefore distinct,
+even in different components.
+
+\paragraph{Triples and holes.}
+Any connected set of three edges has physical weight at most four.
+Its syndrome is in the affine half. If that value were a hit, subtracting
+the representative would give a nonzero label of weight at most six
+and zero syndrome. A singleton has disjoint support, and a pair would
+give a physical relation on at most four edges. Both are impossible.
+Consequently
+\begin{equation}\label{eq:windows}
+ x+y+z\in Z\qquad\text{for every connected triple.}
+\end{equation}
+Both a triangle and a three-edge star have physical weight three.
+Different star centers give different holes. Indeed, for equality their
+physical sums must agree. Adjacent centers share an edge, leaving at
+most four edges in the difference. Nonadjacent centers would require
+a $K_4$, which would have to contain the edge between them, absent
+from both stars. Hence there are at most $d$ degree-three vertices.
+Disjoint triangles likewise consume distinct holes.
+
+These restrictions are simultaneous. In particular uniqueness of
+wedge values is global. Keeping that condition across components
+will rule out too many cycles when $d=4$.
+\clearpage
+\section{Zero or one missing value}\label{sec:one}
+We first sharpen the counting in the two smallest cases.
+
+\paragraph{No holes.}
+By \eqref{eq:windows}, every component has at most two edges.
+If a singleton and a wedge coexist, their sum has weight four and
+syndrome in the affine half, which is full. A representative of weight
+at most two for that sum would violate \eqref{eq:pure}.
+With the singleton we therefore need $2N-1$ sites. Without it, each
+two hits cost at least three sites. This proves $n\ge3N/2$.
+
+\paragraph{One hole.}
+Normalize $Z=\{0\}$. With a singleton, every wedge combined with it
+must give the hole by the preceding argument. Distinct wedge values
+allow at most one wedge, hence at least $2M-2$ sites, more than the
+claimed minimum. Suppose now that there is no singleton.
+
+A connected component of four or more edges has two different connected
+triples sharing two edges. To see this, take a tree on four connected
+vertices of the line graph and remove two different leaves, one at a
+time from the original tree. The two triples would force the two
+remaining labels to agree. Thus all components have at most three edges.
+Each three-edge component has labels $a,b,a+b$. All but at most one
+need four sites, since two disjoint triangles would consume two holes.
+
+Let $p$ count three-edge components and put $u=M-3p$. The others
+are single edges or wedges. Counting gives
+\[
+ n\ \ge\ 4p-1+2u-\lfloor u/2\rfloor
+ =4M/3-1+2u/3-\lfloor u/2\rfloor .
+\]
+For even $\ell$ this gives the claimed bound. For odd $\ell$ we have
+$u\equiv1\pmod3$. The sum of the remaining labels is zero, since the
+sum of all nonzero vectors is zero and the removed triples sum to zero.
+Thus $u\ne1$. At $u=4$ there is at most one wedge, as two would have
+equal sums. Replacing $\lfloor u/2\rfloor$ by 1 gives
+$n\ge(4M+2)/3$. At $u=7$ the same bound follows directly, and at
+$u\ge10$ use $2u/3-\lfloor u/2\rfloor\ge u/6$.
+
+These bounds will be met in Section \ref{sec:small}. For more holes
+we need a method that also controls long cycles.
+\clearpage
+\section{Reduction to finite words}\label{sec:words}
+For $1\le d\le5$ put $K=\Span Z$ and $q=|K|\le2^{d-1}$.
+Remove the singleton if present, every edge incident with a degree-three
+vertex, then all remaining triangles. Finally remove edges labelled in
+$K$. With $M'$ edges retained, the loss satisfies
+\[
+ b=M-M'\le 1+3d+3d+q-d\le
+ \begin{cases}29&d\le4,\\42&d=5.\end{cases}
+\]
+The remaining graph is a union of paths and cycles, ignoring isolated
+vertices. If $p$ counts its nonempty path components,
+\begin{equation}\label{eq:cost}
+ n\ge M'+p .
+\end{equation}
+This alone gives $n\ge M-42$ for five holes.
+
+Now take $d\le4$ and split the space of edge labels as a complement
+of $K$ plus $K$. On a path of length at least three the residues
+outside $K$ repeat in the order $A,B,A+B$ by \eqref{eq:windows}.
+All three are nonzero and distinct. The same holds cyclically, forcing
+length a multiple of three. Identify $K$ with integers $0,\ldots,q-1$
+using bitwise XOR as addition. By choice of basis the possible hole
+sets are
+\[
+ \{0\},\quad\{0,1\},\quad\{0,1,2\},\quad
+ \{0,1,2,3\},\quad\{0,1,2,4\}.
+\]
+Indeed the three nonzero elements in the last two cases have rank
+two or three. On each component, adding $u,v,u+v$ to the respective
+low coordinates at the three residues preserves every triple sum
+and translates every wedge value by the shift at its output residue.
+Hence we may take the first two low coordinates to be zero.
+
+Write $a_i$ for a low coordinate, with indices starting at 0. For
+each residue $j$ maintain two subsets $V_j,P_j$ of $K$. The first
+collects edge labels at that residue. The second collects the low
+parts of wedge sums landing there. No repetition is permitted within
+either set. The two sets at one residue may overlap. Every extension
+is of the form
+\[
+ a_i=a_{i-1}+a_{i-2}+z,\qquad z\in Z.
+\]
+The normalization is per component. When comparing components we must
+allow all translations of both sets together.
+\clearpage
+\section{A finite certificate for the path costs}\label{sec:cert}
+Start with $a=(0,0)$, $V_0=V_1=P_2=\{0\}$, all other sets empty.
+At index $i$ try each $z$ as above. With $j=i\bmod 3$, accept the
+extension exactly when both inserts below are fresh, and undo them on
+return.
+\[
+ V_j\gets V_j\cup\{a_i\},\qquad
+ P_{(j+1)\bmod3}\gets P_{(j+1)\bmod3}\cup\{a_i+a_{i-1}\}.
+\]
+Record all prefixes of length at least three. The length is at most
+$3q$. For cycles require length a multiple of three at least six,
+a fresh closing wedge in $P_1$ and both wrapping triples in $Z$.
+At length six also require nonzero total XOR, since the cycle has
+physical weight six. These tests include every possible component.
+
+\begin{center}\small
+\begin{tabular}{@{}ccrlrr@{}}\toprule
+$d$ & $q$ & longest & cycles (length $\times$ count)& profiles & max score\\\midrule
+1&1&3&none&0&3\\
+2&2&4&none&0&4\\
+3&4&6&none&0&6\\
+4&4&9&$9\times72$&16&12\\
+4&8&14&$12\times24$&24&16\\\bottomrule
+\end{tabular}
+\end{center}
+For an audit, path counts starting at length three, in row order, are
+\[
+\begin{gathered}
+(1),\quad (2,2),\quad (3,6,6,6),\quad (4,12,24,48,72,72,72),\\
+(4,12,24,48,72,96,144,192,168,168,120,24).
+\end{gathered}
+\]
+Counts use all first triple sums and distinguish ordered words.
+
+\paragraph{How to reproduce the last columns.}
+For each cycle, collect $(V_j+t,P_j+t)$ for all three roles $j$ and
+all $t\in K$, dropping duplicates. Call this list $\mathcal C$.
+Two pairs are compatible if both corresponding intersections are
+empty. In each row no two members of $\mathcal C$ are compatible.
+For each path and each role test whether its pair is compatible with
+some member of $\mathcal C$. Multiply $|V_j|$ by 4 for a positive
+test in row four, by 2 in row five and by 1 otherwise. Sum over the
+three roles to get its score. Paths of lengths one and two have
+scores at most twice the largest multiplier. The script
+\sfile{gap_bounds.py} reproduces the table, then independently tries
+every low letter with all windows rebuilt from the full labels
+$q+a,2q+a,3q+a$ in turn. It compares the actual sets of words,
+translated profiles and complete score histograms.
+\clearpage
+\section{Why four holes still cost extra sites}\label{sec:cost}
+For $d=1,2,3$ there are no surviving cycles. The maximum path lengths
+$\kappa=3,4,6$ give $n\ge(1+1/\kappa)(M-29)$ by \eqref{eq:cost}.
+For $d=4$ the bound on paths alone would leave the possibility of a
+graph filled with cycles.
+
+Mark a nonzero residue modulo $K$ if some retained cycle visits it.
+At most one cycle can visit it. Two would give compatible translated
+profiles, excluded by Section \ref{sec:cert}. In the rank-two case
+a marked residue has three cycle labels out of four. In rank three
+it has four out of eight. Write $\lambda=4$ or $2$, respectively.
+Give a retained path edge weight $\lambda$ at a marked residue,
+and 1 elsewhere.
+
+The weight on any one path is at most its score. A marked role must
+pass the compatibility test, since edge and wedge labels cannot repeat.
+Translating both pairs by the negative of the path shift simply changes
+the cycle shift, already included in $\mathcal C$. The independent
+tests may overestimate the possible simultaneous markings, which
+preserves the upper bound. Thus every path has weight at most 16.
+
+Each nonzero residue originally contained all $q$ labels. If $b_R$
+labels have since been removed there, an unmarked residue contributes
+$q-b_R$ to path weight. A marked residue contributes
+$\lambda(q/\lambda-b_R)=q-\lambda b_R$. Summing and allowing also
+the losses in the zero residue gives
+\[
+ 16p\ \ge\ M'-3b\ \ge\ M-116 .
+\]
+Consequently
+\[
+ n\ge M-29+(M-116)/16=17M/16-145/4.
+\]
+For $M\ge N-4$ this exceeds $N$ at $N=1024$ and thereafter.
+The preceding bounds for smaller deficits are at least as strong
+in this range.
+
+Combining the estimates, the lower bounds for $d=2,3,4,5$ in the
+minimum-length problem are, respectively,
+\[
+ \tfrac54(N-2-29),\quad \tfrac76(N-3-29),\quad
+ \tfrac{17}{16}(N-4)-\tfrac{145}4,\quad N-5-42 .
+\]
+They remain valid when the deficit is at most $d$, by applying the
+bound at the actual deficit, which can only strengthen these inequalities.
+In particular, no length-$N$ Pauli design satisfying \eqref{eq:pure}
+can hit more than $N-5$ points.
+\clearpage
+\section{Building short representatives}\label{sec:recipe}
+\paragraph{Binary shifts.}
+Choose $M=N-d$ different targets in the affine half. Assign one to
+a singleton and all others to disjoint pairs on $2M-1$ positions.
+On the span $W$ of these independent labels prescribe the linear map
+to their targets. The image spans $U$, since a proper linear subspace
+contains at most $N/2$ points of this affine half. Add independent
+checks cutting out $W$ and extend the prescribed rows arbitrarily.
+The target subspace consists of the syndromes whose extra check bits
+vanish. An odd sum has leading bit one, two distinct targets have
+nonzero sum, and four or more representatives use at least seven
+sites. Only the assigned representatives have weight one or two in
+$W$. This attains the lower bound in Section \ref{sec:graph}.
+
+\paragraph{Pauli templates.}
+Use disjoint paths and cycles, directing the edges along each component.
+An edge $i\to j$ represents $X_iZ_j$. These vectors are independent
+since each has a private $X$ coordinate. Write $W$ for their span and
+$\varphi:W\to U$ for the map sending each edge to its designated $(1,x)$.
+A selected subset of edges has physical weight
+\[
+  \#\text{selected edges}+\#\text{nonempty path pieces},
+\]
+where a wholly selected cycle is not a path piece. A vertex with both
+incident edges selected carries the nonzero letter $Y$.
+
+All constructions use cycles of length 12 and at most one triangle.
+It suffices to verify that the $x$ labels are distinct, that all wedge
+values are distinct and that all consecutive triples (including
+wraparound) sum into the hole set. Indeed, a nonempty zero syndrome
+of weight at most six requires an even number of edges.
+Two are impossible. Four have at most two path pieces. If some three
+are consecutive, their sum is missing and cannot equal the fourth
+label. This includes a triangle with an extra edge. The only remaining
+case consists of two wedges, with unequal values. Six edges would
+have to be a union of complete cycles, impossible with the allowed
+lengths and number of triangles.
+
+Thus $\varphi$ has no nonzero kernel element of weight at most six,
+and the only nonzero labels in $W$ of weight at most two are the edges.
+Its image spans $U$ by the same affine count. Section \ref{sec:lift}
+turns this prescription into commuting checks at the stated length.
+\clearpage
+\section{Templates with at most three holes}\label{sec:small}
+Use bitwise XOR for vector sums. Let $J$ on a binary space of dimension
+at least two be linear with $J$ and $I+J$ invertible. Take blocks of
+dimension two and, if necessary, one of dimension three, multiplying
+by $t$ modulo $t^2+t+1$ and $t^3+t+1$, respectively.
+A line means the three nonzero points in a binary plane. On adjoining
+two new high bits to a space, the lines
+\[
+  ((1,a),(2,Ja),(3,a+Ja))
+\]
+partition all points outside the old space. Starting with a plane or
+a three-space and the line $1,2,3$ partitions all nonzero points
+except, in odd dimension, the four points $4,5,6,7$.
+
+\paragraph{Zero and one.}
+With zero holes use two-edge paths $((0,a),(1,Ja))$ with one high bit.
+All sums differ, giving $3N/2$ sites. For one hole at zero use a line
+partition, one triangle and otherwise three-edge paths. In odd dimension
+use a wedge on $4,5$ and separate edges on $6,7$. Put the wedge sum 1
+in the middle of its own line's three-edge path, so the two wedges
+there avoid 1. Take a different line for the triangle. Each line's
+wedges stay on that line. These counts meet Section \ref{sec:one}.
+
+\paragraph{Two.}
+Take holes $0,1$. Write labels as a high bit, a field element in
+$F=\F_{2^{\ell-2}}$, and a low bit. Order $F^\times$ as successive
+powers of a primitive element, starting at 1. For each successive
+pair $x,y$ without wraparound, alternate a bit $j=0,1,0,\ldots$ and use
+\[
+ (0,x+y,j),\quad (1,x,0),\quad (1,y,1),\quad (0,x+y,1-j).
+\]
+The $x+y$ are distinct nonzero elements, so the edges are distinct.
+The two triples give the two holes. Wedge outputs are $(1,y,j)$,
+$(0,x+y,1)$ and $(1,x,j)$, distinct globally by alternation.
+There are $|F|-2$ paths and six unused target labels, placed on
+separate edges. This gives $5N/4+2$ sites.
+
+\paragraph{Three.}
+For holes $0,1,2$ use two low bits and partition the nonzero quotient
+into lines as above. On each ordered line write $4i+a$ for its $i$th
+residue with low part $a$, numbering from 1. Use paths
+\[
+ (4,8,12,5,11,14),\qquad (9,6,13,10,7,15).
+\]
+The ten wedge outputs are $12,4,9,14,5,15,11,7,13,8$.
+All triple sums are holes. At most 17 remaining labels including 3
+are placed on separate edges, giving $7N/6+O(1)$ sites.
+\clearpage
+\section{Four holes and a mixture of paths and cycles}\label{sec:four}
+Use low bits $K=\F_2^3$ and $Z=\{0,1,2,4\}$. A word on an ordered
+residue line cycles through its three roles starting at role 0. Its
+digits give the low coordinates. In this table each entry $(v,p)$
+encodes edge and wedge sets as masks $\sum_{a\in S}2^a$.
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}}\toprule
+Type & Low word & role 0 & role 1 & role 2\\\midrule
+$C$&\texttt{334505166020}&$(43,165)$&$(77,90)$&$(113,165)$\\
+$P_0$&\texttt{572121760444}&$(178,105)$&$(212,88)$&$(23,15)$\\
+$P_1$&\texttt{640011472554}&$(113,51)$&$(178,161)$&$(23,15)$\\
+$P_2$&\texttt{022471230114}&$(23,105)$&$(142,74)$&$(23,15)$\\\bottomrule
+\end{tabular}
+\end{center}
+$C$ is cyclic and the others are paths. Reading triples verifies
+\eqref{eq:windows}. For each $j$, role 1 of $P_j$ fits role $j$ of
+$C$ and fills the unused edge labels there. At roles 0 and 2 of each
+path, translating the low coordinates by 7 gives complementary masks
+for both sets. Translating these two roles together leaves role 1 and
+all triple sums unchanged.
+
+Write residues as $(X,b,u)$ with $X$ of dimension $\ell-6$, one bit $b$
+and two bits $u$. Partition the nonzero $X$ into lines with at most
+four leftovers. Fix a line $(X_0,X_1,X_2)$. For each $u$ put a cycle
+$C$ on
+\[
+ ((X_0,0,u),(X_1,0,Ju),(X_2,0,u+Ju)).
+\]
+For $j=0,1,2$ take $a=j+1$, $b'=j+2$ modulo three. In each group
+$(X_i,1,*)$ partition the four last coordinates into the pair
+$\{0,i+1\}$ and its complement, where $i+1$ is the two-bit integer.
+Choose $x$ in the first pair for group $a$ and $y$ in the second
+pair for group $b'$. Use $P_j$ on $(y,x+y,x)$ for each of the four
+choices. Order the two elements of each pair consistently and translate
+roles 0 and 2 by 7 if the two choice indices differ.
+
+The two directions are distinct, so $x+y$ runs through the four
+residues at $(X_j,0,*)$ once. Each residue with middle bit one occurs
+twice in the same path role, once shifted and once unshifted. Thus all
+masks fit. Each line uses four cycles and twelve paths, covering 192
+labels on 204 sites. The zero and leftover $X$ groups have at most
+$5\cdot64$ labels. Use separate edges for all remaining targets.
+This gives $17N/16+O(1)$.
+\clearpage
+\section{Five holes and full cycles}\label{sec:five}
+Take $Z=\{0,1,2,3,4\}$ in three low bits. In the zero residue use one
+triangle with labels $5,6,7$. Its triple gives 4 and its wedge values
+are $1,2,3$. The quotient has dimension $h=\ell-3=m-4$.
+
+For even $h$, partition all nonzero residues into lines. For odd $h$,
+partition those outside the initial three-space. Use both of the
+following 12-cycles on each line in the same order. The masks are
+given in the convention of Section \ref{sec:four}.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Low word & role 0 & role 1 & role 2\\\midrule
+\texttt{365257123011}&$(15,15)$&$(102,204)$&$(170,170)$\\
+\texttt{404536642770}&$(240,240)$&$(153,51)$&$(85,85)$\\\bottomrule
+\end{tabular}
+\end{center}
+The masks are complementary at every residue. In the remaining
+three-space for odd $h$, use four further cycles. The first column
+gives the actual cyclic order of the residues.
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}}\toprule
+Order & Low word & role 0 & role 1 & role 2\\\midrule
+$2,3,1$&\texttt{000123541462}&$(51,51)$&$(85,102)$&$(15,15)$\\
+$5,4,1$&\texttt{044167505426}&$(51,51)$&$(85,102)$&$(240,240)$\\
+$2,4,6$&\texttt{213330752671}&$(204,204)$&$(170,153)$&$(15,15)$\\
+$5,3,6$&\texttt{257374716635}&$(204,204)$&$(170,153)$&$(240,240)$\\\bottomrule
+\end{tabular}
+\end{center}
+Each residue 1 through 6 appears twice with complementary masks.
+In both tables, taking the XOR of every cyclic window of three digits
+gives one of $0,1,2,3,4$. In residue 7 use four paths of two edges
+with low labels $a,4+Ja$ for $a=0,1,2,3$. The four wedge values
+are $4,5,6,7$, disjoint from the triangle's and in the zero residue.
+All other wedges land in nonzero residues.
+
+This covers exactly $N-5$ targets with
+\[
+ n_0=N-5+4\ind_{\{m\ {\rm odd}\}} .
+\]
+Add $N-n_0$ unused sites before completing the checks to obtain
+exact length $N$. In particular the smallest case $m=11$ consists
+of 84 twelve-cycles, a triangle, four two-edge paths and one unused
+site. No assumption about preservation of distance by naive padding
+is needed, since the completion includes all unused sites.
+\clearpage
+\section{Commuting checks at the prescribed length}\label{sec:lift}
+We now complete the Pauli constructions without extra sites.
+Let $a=\dim W$ be the number of edges, $R=W\cap W^\perp$ and
+$2s=2n-a-\dim R$. Then $W^\perp/R$ is symplectic of dimension $2s$.
+On the edge basis of $W$, the Gram matrix has ones precisely between
+consecutive edges. A null vector obeys $v_{i-1}=v_{i+1}$ at internal
+indices. Thus a path contributes nullity at most one and a cycle at
+most two. A path of length $l$ uses $l+1$ sites, and cycles have
+length at least three. Summing componentwise, including unused sites,
+gives $s\ge n/6$.
+
+Set $D_n=\sum_{i=0}^6 3^i\binom ni$ and $k=\lceil\log_2D_n\rceil$.
+We have $s\ge k+m$, since $n\ge N-5\ge1019$ and
+$2+6\log_2(1+3n)+\log_2(n+5)<n/6$ there and thereafter.
+Choose a uniform ordered independent isotropic $k$-frame in
+$W^\perp/R$, and lift its vectors with independent uniform radical
+parts. Denote the lifted span by $J_0$. It meets $W$ trivially.
+
+For any $e\notin W$ the functional $[e,\cdot]$ on $W^\perp$ is
+nonzero. If nonzero on $R$, the probability it vanishes on $J_0$ is
+$2^{-k}$. Otherwise it descends to a nonzero functional on the
+quotient. Symplectic transitivity on nonzero vectors gives probability
+\[
+ (2^{2s-k}-1)/(2^{2s}-1)\le2^{-k},
+\]
+by counting nonzero vectors perpendicular to each frame. The union
+bound over at most $D_n-1$ nonzero short labels gives a choice for
+which every label of weight at most six outside $W$ has a nonzero tag.
+
+Extend the quotient frame to a symplectic basis by taking successive
+dual partners and orthogonal complements. Lift $m$ unused hyperbolic
+pairs $(g_i,h_i)$ orthogonal to $J_0$ into $W^\perp$. Their span,
+$J_0$ and $W$ form a direct sum. By nondegeneracy take $p_i$ inducing
+the $i$th bit of $\varphi$ on $W$ and vanishing on the other two
+summands. Replace them by
+\[
+ p_i+g_i+\sum_{j<i}[p_j,p_i]h_j .
+\]
+These rows commute with one another and the tags, and induce the same
+map on $W$. Surjectivity there gives independence together with the
+tags. With $U$ the zero-tag subspace, Section \ref{sec:recipe} proves
+\eqref{eq:pure} and the exact hit set. This completes Theorem \ref{th:main}.
+\clearpage
+\section{A checkable 1,024-qubit example}\label{sec:matrix}
+The file \sfile{gap_matrix.json} contains 375 independent commuting
+Pauli rows on 1,024 sites. Each row is a hexadecimal integer with $X$
+in the lower 1,024 bits and $Z$ in the upper half. Physical sites
+start at bit zero. Rows 1 through 364 are tags in seven blocks of
+52. The last 11 give the target coordinates, least significant first.
+This yields a pure $[[1024,649,\ge7]]_2$ code. We make no claim that
+its dimension is optimal.
+
+The generator groups twelve 12-cycles in each of seven blocks and
+puts the remaining 16 sites in the last block. In each block it uses
+symplectic elimination in $W^\perp$ to produce 60 pairs. It takes
+the first member of 52 pairs for local tags and uses eleven of the
+remaining pairs across blocks for the Gram correction. The fixed
+seed describes a search outcome. The certificate is the matrix itself.
+
+\paragraph{Independent matrix audit.}
+The script \sfile{gap_audit.py} takes only this JSON as input.
+It verifies rank by binary elimination, all 70,125 mutual pairings,
+the block support of the tags and the syndrome of each assigned edge.
+Let $W_j$ be the edge space in block $j$. The tags there vanish on
+$W_j$, so they factor through the quotient by $W_j$. On the image of
+the radius-three ball in this quotient it suffices to check injectivity.
+
+One count reduces a label modulo each edge using its private $X$
+coordinate. It keeps the least cost to reach each quotient element
+through cost three and multiplies the resulting polynomials over
+components, truncating above degree three. A second count enumerates
+the physical radius-three ball and sorts all tag values. The number
+of distinct tags equals the sum of the four quotient counts in each
+block.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Block & Physical labels & cost 0 & cost 1 & cost 2 & cost 3\\\midrule
+Each of 1--6 &13,251,385&1&288&40,608&3,736,320\\
+7 &18,202,801&1&325&51,861&5,416,265\\\bottomrule
+\end{tabular}
+\end{center}
+Thus any label of weight at most six with zero tags is in $W$.
+Indeed, in each block split its restriction into two labels of weight
+at most three. Their tags agree, hence their quotient elements agree.
+Taking the direct sum proves the assertion for the full label.
+The 97,711,111 labels counted here are local tests including the
+empty label in each block.
+\clearpage
+\section{Cross-block audit and reproducibility}\label{sec:replay}
+A separate calculation verifies the remaining errors in $W$.
+Within each connected component enumerate all edge subsets, including
+the empty one. Each set of edges has a physical weight equal to its
+number of incident sites. Let $B_i$ contain the 11-bit sums reached
+at exact weight $i$ within that component, for $0\le i\le6$.
+Begin with $A_0=\{0\}$ and $A_i=\varnothing$ otherwise. Update via
+\[
+ A'_i=\bigcup_{j=0}^i\{u+v:u\in A_{i-j},\ v\in B_j\}.
+\]
+Component supports are disjoint. Therefore the recurrence is exact
+by induction, including combinations of edges from different blocks.
+The final counts are
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Physical weight &0&1&2&3&4&5&6\\\midrule
+Distinct sums &1&0&1,019&1,016&1,028&2,040&2,047\\\bottomrule
+\end{tabular}
+\end{center}
+No positive-weight set contains 0. The weight-two set is exactly the
+integers 1029 to 2047 inclusive. In particular the five missing values
+in the affine half are 1024 through 1028. This finishes the matrix
+check independently of the general existence argument.
+
+\paragraph{Reproduction.}
+In the code directory, use Python with NumPy, enable assertions
+and run \sfile{python matrix_replay.py}.
+The driver copies four scripts into a temporary directory,
+recomputes their JSON outputs and compares the data with the
+supplied records. For the matrix the check disregards line endings. For a separate audit run \sfile{python gap_audit.py}
+with the matrix file alongside. Its verification uses no template
+generator, random sampling or proposed minimum-distance value.
+
+The word enumeration and the construction tests have different
+logical roles. The first exhausts a bounded state space for every
+dimension in the theorem. The second instantiates the six constructions
+for $m=11,\ldots,15$. Their extension to all dimensions follows from
+the line partitions, masks and completion argument. Neither test
+constitutes formal verification of the whole paper.
+
+\paragraph{Finite length example.}
+At $m=11$ the six unpadded Pauli templates, in order $d=0$ through 5,
+have lengths $1536,1363,1282,1192,1140,1023$. Only the first two
+are asserted to be exact minima here. At length 1024 the optimum hit
+count follows from the four-hole obstruction together with the last
+template and the explicit matrix.
+\clearpage
+\section{Context and limits of the conclusion}\label{sec:context}
+\paragraph{Physical model.}
+The standard correction criterion is due to
+\paper{quant-ph/9604034}{Knill and Laflamme}.
+For the binary symplectic formalism and stabilizer codes see
+\paper{quant-ph/9705052}{Gottesman}. Geometric descriptions of
+stabilizers appear in
+\paper{2401.06618}{Ball, Moreno and Simoens} and
+\paper{2611.05489}{Ball, G\"unay, Simoens and Vilar}.
+Here a graph edge denotes a specific two-site representative in an
+already chosen target space. No graph-state representation of the
+whole code is needed.
+
+\paragraph{Related covering questions.}
+\paper{2609.16078}{Davydov, Marcugini, Pambianco and Wu}
+study binary covering length and saturating sets.
+\paper{2608.07215}{Barouch Essayag and Lev Zabokritskiy}
+determine a generalized covering radius for a triple-error-correcting
+BCH family, using a common column set to span a syndrome plane.
+\paper{2609.25115}{Li, Li, Luo and Sun} consider subspace coverings
+for Zetterberg codes. In our optimization each target can use its own
+support, all supports have size at most two and arbitrary extra check
+bits are permitted. The six-site detection constraint is essential.
+The affine extensions in
+\paper{2612.18678}{Grauman and Sobolev} concern binary distance five.
+The arguments above use injectivity up to weight three.
+
+\paragraph{What changes from the companion paper.}
+\href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R108}{R108} treated the ceiling with free length. For $(k,s)=(2,6)$
+the ceiling is half the subspace size. The present paper proves a
+finite threshold for that specialization and asks how much physical
+length is needed to approach it. The distinction between $N-4$ and
+$N-5$ at length $N$ depends both on cycle incidence and on completing
+the commuting checks without extra sites.
+
+\paragraph{Limits.}
+The length laws with two through five allowed holes have bounded
+additive uncertainty. They do not determine optimal check rank,
+sparse measurement circuits, or the minimum size of maximal pure
+codes correcting three or more errors under unrestricted design.
+The literature screen and computational audits support a research
+paper. External review, formal verification and a determination of
+priority remain outstanding.
+\end{document}

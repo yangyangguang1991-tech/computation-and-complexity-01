@@ -1,0 +1,51 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec,adjustbox}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{RGB}{20,48,68}
+\definecolor{sea}{RGB}{5,100,98}
+\definecolor{slate}{RGB}{65,81,94}
+\hypersetup{pdftitle={Mathematical overview},pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0},colorlinks=true,linkcolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\footnotesize Computation and Complexity}
+\fancyhead[R]{\footnotesize First edition v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}
+\newcommand{\lead}[1]{\par{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{ink}#1}\par\vspace{.5em}}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\loc}{P_{\overline{\rm LOCC}}}
+\newcommand{\sep}{P_{\rm SEP}}
+\newcommand{\one}{P_{\to}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\begin{document}
+\titleline{A common criterion for heterogeneous communication budgets with fixed crossing directions}
+\lead{Problems and applicable conditions}
+Each sender in group $A$ or $B$ receives an independent copy of the unknown state $\rho$ or $\sigma$, respectively, and sends a classical label and a quantum register simultaneously. Public randomness and joint decoding are allowed. Interaction, feedback and prior shared entanglement are excluded. The receiver distinguishes $\rho=\sigma$ from $\|\rho-\sigma\|_1\ge\varepsilon$ with success probability at least $2/3$ in dimension $D\ge2$.
+
+Write $u_i$ for quantum dimension and $v_i$ for the product of the label count and quantum dimension, after truncation and dyadic rounding as in the proof. The crossing direction is fixed if $u_i\le u_j$ and $v_i\ge v_j$ for every $i\in A$ and $j\in B$, or if these inequalities hold after swapping the groups. Budgets and group sizes may vary arbitrarily.
+
+\lead{Criterion for constant factor under small gaps}
+For any two subsets, denote
+\[
+ W(X,Y)=\sum_{i\in X,\ j\in Y}\min(u_i,u_j)\min(v_i,v_j).
+\]
+Take the minimum values on $A_0\subseteq A$ and $B_0\subseteq B$ to obtain
+\[
+ \Phi=\min\big\{W(A_0,A_0)+W(B_0,B_0)
+                 +W(A\setminus A_0,B\setminus B_0)\big\}.
+\]
+For $0<\varepsilon\le\min(1/16384,c_0/\sqrt D)$ success requires $\Phi\ge c D^4/\varepsilon^4$. Conversely, $\Phi\ge C D^4/\varepsilon^4$ suffices with $O(\log D)$ public random bits. The constants are independent of the number of budget types. The proof also gives an equivalent expression for the minimum cut in terms of type counts.
+
+The key approach is to divide the available qubits into blocks of $1,2,4,\ldots$ width, leaving a remainder block. Different quantum dimensions are achieved by selecting whole blocks. Classical label bits are stored separately. In this way, even if the adjacent budgets differ by only a factor of two, enough Pauli measurement directions can be shared. If the crossing directions change depending on the sender, or if comparable pairs are also included, this theorem does not provide a general criterion.
+\end{document}

@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R078. How many brightness levels resolve a photon response},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R078}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Optical channels \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent How many brightness levels resolve a photon response\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For single-mode order \(J\ge 1,\allowbreak\) at most \(m\le J\) intensities cannot guarantee arbitrary accuracy. With fixed \(m>J,\allowbreak\) fixed peak and fixed risk the proposed query order is \(\varepsilon ^{-2-2J/\allowbreak (m-J)}.\)
+\end{abstract}
+\noindent{\small\textbf{Keywords.} optical channels, balancing two powers.}\par
+\section{Hypotheses and scope}
+Number of distinct settings, peak intensity, risk and calls are distinct resources. The six-point bound is an achievable rate. Its optimality is unassigned.
+\section{Mathematical argument}
+At \(J=1\) the two- and three-level exponents are four and three. Adaptive lower bounds must follow the actual brightness path. A six-point rational formula is a feasible estimator for its specified target.
+\paragraph{Balancing two powers.} If a spacing \(h\) gives deterministic error of order \(h^{m-J}\) and noise of order \(h^{-J}/\allowbreak \sqrt{T},\allowbreak\) then \(h\) of order \(\varepsilon ^{1/\allowbreak (m-J)}\) makes the first term of order \(\varepsilon .\) The second requires \(T\) of order \(\varepsilon ^{-2-2J/\allowbreak (m-J)}.\) For \(J = 1\) this gives exponents four and three at \(m = 2\) and \(m = 3\). The argument uses \(m > J\).\par The cap counts distinct scalar intensities on each execution path, including adaptive paths. A count of multimode vectors is a different constraint.
+\section{Evidence and reproducibility}
+For \(J=1\) compare the predicted rates at two and three brightness levels. In the adaptive argument, condition on the actual observations before bounding the next probe.
+\par\noindent The full proofs appear in \texttt{R078.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Xiao Yuan, Zhen Zhang, Norbert Lutkenhaus, Xiongfeng Ma. \emph{Simulating single photons with realistic photon sources}. \href{https://arxiv.org/abs/1609.06799}{arXiv:1609.06799}.
+\item Jason L. Pereira, Quntao Zhuang, Leonardo Banchi. \emph{Out-of-distribution generalisation for learning quantum channels with low-energy coherent states}. \href{https://arxiv.org/abs/2502.04454}{arXiv:2502.04454}.
+\item Wenyuan Wang, H. F. Chau. \emph{Decoy-state optical quantum information processing with coherent states}. \href{https://arxiv.org/abs/2610.04581}{arXiv:2610.04581}.
+\end{enumerate}\endgroup
+
+\end{document}

@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R017. Lift ranks and extended formulations for stretched cliques},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R017}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Classical graph algorithms \hfill Local proof correction\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Lift ranks and extended formulations for stretched cliques\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Starting from FRAC, for \(d\ge 0\) and \(s,\allowbreak t\ge 1\) both linear ranks are \(d+s+t-2\). The proposed semidefinite rank is \(d\) when \(s=t=1\) and \(d+1\) otherwise. The formulation has linear size.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} classical graph algorithms, the sign test.}\par
+\section{Hypotheses and scope}
+The relevant results are in arXiv:2501.07413v3, Lemma 13, Proposition 20 and Theorem 21. The local sign correction does not by itself justify the induction for the lower bound. The finite test does not disprove the cited theorem.
+\paragraph{Prior work and scope.} The lift lower bound uses the cited work of Au and Tunçel. The sign check concerns the displayed local perturbation and does not resolve the truth of their theorem.
+\section{Mathematical argument}
+Au and Tuncel's lower-bound framework is prior work. The printed sign in Lemma 13 gives 2780/1391 \(<\) 2 in the six-vertex test. The proposed sign yields 2780/1389 \(>\) 2. All seven leading principal minors and twelve cone columns can be tested separately.
+\paragraph{The sign test.} The two denominators are positive. Subtracting two from the two ratios gives \(-2/\allowbreak 1391\) and 2/1389, respectively. A strict lower-bound step requiring a ratio above two must use the latter sign in this example. This calculation is local to the perturbation and leaves the global induction as a distinct assertion.
+\clearpage
+\section{Evidence and reproducibility}
+In Lemma 13 of arXiv:2501.07413v3 the two perturbation signs give 2780/1391 \(<\) 2 and 2780/1389 \(>\) 2 on the six-vertex example. The cone-column calculation addresses this local step. The general induction still requires a separate check and no conclusion about the falsity of the theorem follows.
+\par\noindent The full proofs appear in \texttt{R017.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Yu Hin (Gary) Au and Levent Tunçel. \emph{Stable set polytopes with rank \textbar{}V(G)\textbar{}/3}. \href{https://arxiv.org/pdf/2501.07413v3\#page=11}{p.~11}\enspace \href{https://arxiv.org/pdf/2501.07413v3}{arXiv:2501.07413v3}.
+\item Yu Hin Au, Levent Tunçel. \emph{A Computational Search for Minimal Obstruction Graphs for the Lovász--Schrijver SDP Hierarchy}. \href{https://arxiv.org/abs/2505.24735v2}{arXiv:2505.24735v2}.
+\item Yu Hin Au and Levent Tunçel. \emph{Stable Set Polytopes with High Lift-and-Project Ranks for the Lovász-Schrijver SDP Operator}. \href{https://arxiv.org/abs/2303.08971}{arXiv:2303.08971}. This work develops constructions with high lift-and-project rank.
+\item Yu Hin Au and Levent Tunçel. \emph{On Rank-Monotone Graph Operations and Minimal Obstruction Graphs for the Lovász--Schrijver SDP Hierarchy}. \href{https://arxiv.org/abs/2401.01476}{arXiv:2401.01476}. See the rank-monotonicity results for graph operations.
+\end{enumerate}\endgroup
+
+\end{document}

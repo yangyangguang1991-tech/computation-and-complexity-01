@@ -1,0 +1,15 @@
+# CC-01-R098 · Evidence and page map
+
+[CC-01-R098](README.md) · Computation and Complexity, Vol. 1
+
+Open the [primary argument](R098.pdf#page=2). Page numbers in the table count from the start of the [complete reading copy](R098.pdf). Each source retains its own page numbering.
+
+| Pages | Content | Local file | Source |
+| --- | --- | --- | --- |
+| 1 | Unique completion at binary Hamming lengths | [PDF](article.pdf) | [xelatex](article.tex) |
+| 2 | Exact completion threshold for binary single-error-correcting codes | [PDF](papers/0001/main.pdf) | [xelatex](papers/0001/main.tex) |
+| 3–8 | The lattice of pair counts in even binary codes | [PDF](papers/0002/main.pdf) | [pdflatex](papers/0002/main.tex) |
+| 9–17 | A sharp completion threshold for binary one-error-correcting codes of length fifteen | [PDF](papers/0003/main.pdf) | [pdflatex](papers/0003/main.tex) |
+| 18–27 | Sharp completion of binary codes at all Hamming lengths | [PDF](papers/0004/main.pdf) | [pdflatex](papers/0004/main.tex) |
+
+The [data and program index](code/INDEX.md) identifies the local materials. See the [test instructions](REPRODUCE.md) for the checks designated for this entry.

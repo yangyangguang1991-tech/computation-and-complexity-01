@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R027. Linear hashing and balanced simulation},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R027}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Distributed computation \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Linear hashing and balanced simulation\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For \(q=2^{B}>1\) nodes and the full quadratic Majorana sector with even \(m,\allowbreak\) exact balance requires and suffices that \(m\) be a square and \(q\) divide its square root. Transverse-field Ising potential exchange reduces to a cut.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} distributed computation, a character coefficient.}\par
+\section{Hypotheses and scope}
+A single node is trivial. The premise uses the full independent generator set. A fixed parity sector needs a separate count. Cross-color tree gates, coupled terms and measured byte traffic are distinct metrics.
+\section{Mathematical argument}
+Every nontrivial character has load coefficient \((S_\chi^2-m)/2\). Vanishing forces \(m=s^{2}\). Inversion gives \(q\) \(n(y)=s(s+T)\) with \(T\) odd. Even \(s\) then forces \(q\) to divide \(s\). The uniform correction construction attains balance.\par For \(b\) bichromatic tree edges, counting one gate per edge gives \(b(m-2)\) crossing pairs, hence \(2b(m-2)\) term occurrences.
+\paragraph{A character coefficient.} Let \(z_{i}\) be the sign of a nontrivial character on the label of item \(i\). Expanding the square gives \(2\sum _{i<j}z_{i}\) \(z_{j} = (\sum\allowbreak z_{i})^{2}-m.\) A uniform load on the group has zero coefficient at every nontrivial character. Thus any exact balance in this sector forces \(m\) to be an integer square. Let \(u=\sqrt{m}.\) Each nontrivial Walsh coefficient is \(\pm u.\) Fourier inversion yields \(q\) times each label count as \(u(u+S),\allowbreak\) where \(S\) is a sum of \(q-1\) signs. For even \(m,\allowbreak u\) is even and \(S\) is odd. Since \(q\) is a power of two, divisibility forces \(q\) to divide \(u\). Conversely placing \(u\) extra copies at zero and \((m-u)/\allowbreak q\) copies at every label gives each nontrivial character sum \(u,\allowbreak\) so the unordered pair counts are uniform.
+\clearpage
+\section{Evidence and reproducibility}
+Compute the coefficient for each nontrivial character. Check the parity of the inverse transform and identify exactly where the assumption that the square root is even is used.
+\par\noindent The full proofs appear in \texttt{R027.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Alev Orfi, Andrew Kille, J. Clayton Peacock, Jack Dunham, Lukas Devos. \emph{Scalable Pauli propagation through F2-linear partitioning}. \href{https://arxiv.org/abs/2611.17262}{arXiv:2611.17262}.
+\item OpenAI. \emph{Ten advances in mathematics and theoretical computer science}. \href{https://openai.com/index/ten-advances-in-mathematics/}{Online text}.
+\item Denis Krotov (Sobolev Institute of Mathematics, Novosibirsk, Russia). \emph{On weight distributions of perfect colorings and completely regular codes}. \href{https://arxiv.org/abs/0907.0001}{arXiv:0907.0001}. \item Victor K. Wei. \emph{Generalized Hamming weights for linear codes}. \href{https://doi.org/10.1109/18.133259}{doi:10.1109/18.133259}. \item Sora Harada, Ryo Kuroiwa, Shin Nishio and Takeaki Uno. \emph{Optimizing locally equivalent graph states in quantum computing using greedy best-first search}. \href{https://arxiv.org/abs/2611.30738}{arXiv:2611.30738}.
+\end{enumerate}\endgroup
+
+\end{document}

@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R030. Settings on powers of cycles},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R030}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Readout and schedules\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R030}{R030}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Settings on powers of cycles\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+We give the setting numbers for third, fourth and fifth neighbors. For fourth neighbors and \(n\ge 10\) the answer is eleven if 5 divides \(n\) and twelve otherwise.
+\end{abstract}
+\noindent\textbf{Keywords.} readout and schedules, the divisibility obstruction.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Product measurement and intersection window}
+Now, each setting assigns \(X,\allowbreak Y,\allowbreak\) or \(Z\) bases to each bit. The edges of the simple graph \(G\) represent the reduced two-body states that need to be reconstructed.\par
+To determine the total two-body Pauli expectation on an edge, all nine ordered pairs of endpoints must occur. Let \(\varphi (G)\) be the minimum number of settings required.\par
+Use one row per global setting and one column per vertex. The three axes partition the rows of each column into three classes. An edge is covered if and only if all nine pairwise intersections between the endpoint classes are nonempty, since these intersections are precisely the row sets witnessing the nine ordered axis pairs.\par
+For \(n\ge3\), the graph \(C_n^s\) joins vertices at cyclic distance at most \(s\). If \(n\le 2s+1\), every pair is adjacent, so use the complete-graph counts below. In the noncomplete range the local windows must also agree across the end of the cycle.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Vertices \(k\)& Settings \(\varphi(K_k)\)\\\midrule
+\(3,\allowbreak 4\) & \(9\)\\
+\(5\) & \(11\)\\
+\(6,\allowbreak 7\) & \(12\)\\
+\(8,\allowbreak 9\) & \(13\)\\
+\(10\) & \(14\)\\
+\(11\) to \(13\) & \(15\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+We prove two window constraints. Suppose that a family of 5-cliques covers every edge of \(G\) and is connected by chains with four shared vertices at every step. Then 11 rows suffice exactly when \(G\) is 5-colorable. Likewise, if 7-cliques cover all edges and are connected by six-vertex overlaps, 12 rows suffice exactly when \(G\) is 7-colorable. Isolated vertices can receive any color.\par
+Hansenne et al., Optimal Overlapping Tomography, supplementary material, \(p\). 9, equation (9), for the optimal number of settings on the complete graph.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Extension of columns and fourth-nearest neighbor periodic chains}
+After fixing the two columns, each cell in their \(3\times 3\) pairing table contains at least one row. First, place one row in each cell, then assign \(N-9\) rows, and repeat this for all tables after renaming both columns. For each representative, divide the entire set into three groups. Select the remaining columns that are mutually compatible one by one, in increasing order to avoid duplicates, and retain all common neighbors from the last step.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Fixed columns and rows & Counts of normalized instances\\\midrule
+Four columns on 11 rows & 1,476 with no extension and 60 with two extensions\\
+Six columns on 12 rows & 10,960 with no extension and 1,680 with one extension\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+For each of the 60 extendible four-column instances on 11 rows, both possible new columns have class sizes \(3,4,4\). The two classes of size three use the same three rows.\par
+Deleting any column from the five-clique shows that each column has exactly one such small block. Compatible columns cannot share that block, since some intersection would be empty. The five small blocks are therefore distinct. Two five-cliques sharing four columns use the same five small blocks. They give a five-coloring of the entire coverage graph. With 12 rows the unique completion of six columns propagates the seven columns from clique to clique and gives a seven-coloring.\par
+Conversely, a proper five-colouring lifts the five columns of an optimal complete-graph design to the vertices of the graph.\par
+For \(n\ge3\), \(C_n^r\) joins distinct vertices of the cycle whose cyclic distance is at most \(r\).\par
+For fourth neighbours and \(n\ge10\), every consecutive window of five vertices is a clique. Adjacent windows share four vertices, so the incoming vertex must take the colour of the departing one. The colouring has period five, and the wraparound condition gives \(5\mid n\). Thus 11 rows suffice exactly at these multiples. Otherwise 12 rows are necessary and sufficient. Indeed, every \(n\ge10\) is a sum of fives, sixes and sevens, by checking \(10,\ldots,14\) and then adding five. For a block of length \(b\), use the colours \(0,\ldots,b-1\) in order. Consecutive appearances of a colour are separated by at least five positions, including across the closing boundary. The seven-column design then gives 12 rows.\par
+For the covering-array parameters used here see Colbourn et al., \emph{Covering and radius-covering arrays}, Table~5.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}The full-length formula of the fifth nearest neighbor}
+When \(n\le 11,\allowbreak\) then \(C_{n}^{5}=K_{n}\). For all \(n\ge 12,\allowbreak\) the exact minimum number of settings for the fifth nearest neighbor periodic chain is as follows.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Ring length & \(\varphi (C_{n}^{5})\)\\
+\(15,\allowbreak 16,\allowbreak 17,\allowbreak 22,\allowbreak 23,\allowbreak 29\) & \(13\)\\
+All other \(n\ge 12\) & \(12\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Any six consecutive points forms \(K_{6},\allowbreak\) so at least 12 rows are required. If \(n=6a+7b,\allowbreak\) a, and \(b\) are non-negative integers, the color blocks of 6 and 7 can be concatenated; seven colors are sufficient. 30 through 35 can each be formed by five such blocks, and by adding 6 sequentially, all larger ring lengths can be obtained. The values that cannot be represented between 12 and 29 are exactly the six numbers in the table, which can all be formed using the blocks of 6 through 9. Therefore, 13 rows are sufficient.\par
+The 12 rows that exclude six possible ring lengths require processing whether the row number can close after wrapping around the ring. We take the ordered last five columns as the state, and when adding a new column, it must be compatible with all five columns. The rows can be permuted entirely, and the symbols can be renumbered column by column. Under this equivalence, there are 4,330 extendable states and 6,640 directed transitions, and the transitions preserve the actual row permutation. When returning to the initial orbit along a loop, it is also necessary to ensure that the overall permutation maintains the original five divisions for each column. Upon verification using the two algorithms in the next section, none of the six lengths can be closed.\par
+Boundary of the Sixth Nearest Neighbor\par
+For \(n\le 13\) the graph is complete. For \(n\ge 14,\allowbreak\) unique extension of seven-clique windows shows that 12 rows suffice exactly when 7 divides \(n\). Color blocks of lengths 7, 8 and 9 give an upper bound of 13 rows for 14 through 18 and all \(n\ge 21,\allowbreak\) since 21 through 27 can be assembled from three blocks. Thus every value in that range indivisible by 7 has optimum 13. Each of \(n=19\) and 20 has \(13\le \varphi (C_{n}^{6})\le 14,\allowbreak\) with upper bounds using blocks \(9+10\) and \(10+10\) respectively. Their exact values remain open.\par
+\phantomsection\label{sec:argument-4}
+Fix a contingency table for the first two columns. Under its row-permutation stabilizer, enumerate the third, fourth and fifth columns successively, taking one representative of each remaining orbit. At every step restrict the group to the stabilizer of the newly chosen column. Reject five-column windows without a common neighbor. Every ordered window in a cycle has a representative in this enumeration. Transport both forward and reverse transitions back to the original row indices and check the four overlapping columns together with every actual extension. This checks that canonicalization preserves the transitions.\par
+The first closed-loop search is cut at the minimum-numbered state of the ring. Approximately half of the distance is taken at each end of the fixed ring length, and when reaching the same intermediate track, the row permutations of the two paths are compared. Let \(p\) move the intermediate representative back to its original row number. The method corresponding to the same actual window is exactly pH, where \(H\) is the permutation group that maintains the intermediate representative column by column. Matching the cosets on both sides is the necessary and sufficient condition for the specific window to close. The program searches all 4,330 possible starting points, and there is no match for any of the six exceptional lengths.\par
+The second algorithm moves only in the forward direction. It tracks the future reachable positions for each of the three rows, and only uses these necessary conditions for pruning. Each retained complete path restores the twelve actual row numbers column by column, and directly checks whether the five-column division is the same as the initial window.\par
+It excludes 15, 22, and 29 respectively. After extending any five columns, first add a supplementary column, and then sequentially add the original five columns back, thereby increasing by six steps and returning to the original window. Therefore, excluding 22 and 29 also means excluding 16, 23, and 17.\par
+Lengths 6, 7, 12, 13, 14, and 18 serve as positive controls. Each schedule obtained from bidirectional search is checked for nine types of axes per ring and edge. Both search methods share underlying columns and tracks, and the closed-loop algorithm along with the final equivalence check are implemented separately.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Full-length solution for the three-nearest-neighbor periodic chain}
+Arrange \(n\ge 3\) bits in a ring. When the shortest distance between two bits along the ring is 1, 2, or 3, the reconstruction to its two-body reduced state is required.\par
+The demand graph is denoted as \(C_{n}^{3}\). The small cycles \(n=3,\allowbreak\) 4, 5, 6, and 7 require sets of 9, 9, 11, 12, and 12 respectively, and their demand graphs are all complete graphs. [1]\par
+The ring length of \(n\ge 8\) Minimum number of settings\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+\(n\) is a multiple of \(4\) & \(9\)\\
+\(n\allowbreak \equiv\allowbreak 1\) (mod \(4)\) & \(n\ge 29\) is used in the \(10\) group; for shorter lengths, use the \(11\) group\\
+\(n\allowbreak \equiv\allowbreak 2\) (mod \(4)\) & \(n\ge 22\) is used in the \(10\) group; for shorter lengths, use the \(11\) group\\
+\(n\allowbreak \equiv\allowbreak 3\) (mod \(4)\) & \(n\ge 27\) is used in the \(10\) group; for shorter lengths, use the \(11\) group\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+For third neighbors at lengths at least 26 the choice between nine and ten settings depends only on divisibility by four. The eleven-site cycle needs eleven settings. A color class contains at most two sites, since three sites of one color would require three cyclic gaps of length at least four. Pair each site \(i\) from 0 through 4 with \(i+5\) and leave site 10 alone. This gives six colors, so the coloring template uses twelve settings.\par
+The boundaries of Group 9 and Group 11\par
+Four consecutive vertices form a clique. With nine rows, three consecutive columns have a unique common completion. Each column must therefore induce the same partition as the column four places later. If four does not divide \(n,\allowbreak\) the period drops to one or two, contradicting the requirements on adjacent sites. When four divides the length, repeat a four-column array.\par
+For \(n=8,\allowbreak\) 9, 10, and all \(n\ge 12,\allowbreak n\) can be written as \(4a+5b,\allowbreak\) where a and \(b\) are non-negative integers. The colored blocks 0123 and 01234 are connected into a cycle, and there are at least four steps between points of the same color. Twelve to fifteen can be represented directly, and thereafter each value is incremented by four. Therefore, the 11 group of the five-color complete graph is always sufficient. The upper bound for \(n=11\) is given by the explicit schedule.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}The three critical ring lengths of ten sets of measurements}
+In a ten-row partition, the ordered triple \((A,\allowbreak B,\allowbreak C)\) records the last three positions, which are pairwise compatible. The necessary and sufficient condition for transitioning to \((B,\allowbreak C,\allowbreak D)\) is that \(D\) is compatible with A, \(B,\allowbreak\) and \(C\). The ten schedules for the ring length \(n\) are equivalent to a closed walk of length \(n\) in this finite directed graph. Taking the first column of each state along the closed walk restores the schedule on the ring.\par
+Extend from a finite length to all lengths\par
+Each valid transfer belongs to a four-step closed walk, and a cyclic rotation of A, \(B,\allowbreak C,\allowbreak\) and \(D\) returns to \((A,\allowbreak B,\allowbreak C).\) By inserting these four steps into an existing closed walk, the cycle length is increased by four. Therefore, each of the three nonzero cosets only needs to compute the first feasible length. The evidence provides ten rows of measurement tables for the respective bits of 22, 27, and 29.\par
+Complete exclusion with shorter ring lengths\par
+After fixing the two columns of starting directed edges, only one type remains, with 12 states in the third column. Starting from each starting triple, the forward reachable sets \(F_{i}\) and the reverse reachable sets \(B_{j}\) are constructed layer by layer. If \(i+j=n\) exists, and there is a return path of length \(n,\allowbreak\) it is only possible when these two sets intersect. Each layer retains all states that can be reached after exactly the corresponding number of steps.\par
+Let \(i\) be the floor of \(n/\allowbreak 2,\allowbreak j=n-i.\) For \(n=9,\allowbreak\) 10, 11, 13, 14, 15, 17, 18, 19, 21, 23, and 25, all 12 starting points result in an empty intersection. For 22, 27, and 29, the measurement tables can be directly read pair by pair to verify the return path. Combining the four-step extension, a conclusion can be drawn for the lengths of all rings above.\par
+The search identifies equivalent starting points under row permutations and axis relabeling. The independent verifier retains all 12 possible third columns and checks the directed set recurrence step by step, for up to thirteen steps forward or backward.\par\par The two closure checks use a common orbit table. Agreement of their outputs checks the recurrence conditional on that table. An independent generation of the orbit table would be a separate test.
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}A unique extension of thirteen rows of deterministic measurements}
+At each site consider a thirteen-row three-axis measurement column, allowing independent relabeling of the site's \(X,\allowbreak Y\) and \(Z\). Thus a column is a partition of the thirteen row positions into three blocks. Two columns are compatible if all nine pairwise intersections of their blocks are nonempty. A clique is a set of distinct pairwise compatible columns. Each of the three blocks of a column with a compatible neighbor has at least three row positions.\par
+The complete classification of Kokkala and others yields five inequivalent eight-column arrays, four nine-column arrays, and no thirteen-row array with ten columns.\par
+We test compatibility for each of the 158,301 admissible unlabeled partitions into three blocks. Each of the five 8-clique representatives has exactly one new column compatible with all its members. For all 144 seven-element subsets of the four 9-clique representatives, the only two common neighbors in the entire column space are the remaining two columns of the original 9-clique.\par
+Thus every 8-clique lies in a unique 9-clique. Any column compatible with at least seven distinct members of a given 9-clique belongs to that clique. The result is invariant under row permutations, independent relabeling of symbols within columns and column permutations, so the complete representatives cover all labelings.\par
+Assume the edges admit a cover by eight-cliques whose overlap graph is connected, where two cliques are adjacent if they share at least seven vertices. Coverage alone does not imply this connectivity. A thirteen-row schedule sends the first eight-clique into a nine-clique. Through overlapping propagation, each new column is compatible with seven of them, so all non-isolated vertices are sent into the same nine-clique. Conversely, nine coloring combined with any thirteen-row nine-column array yields a schedule. Consequently, under the connected overlap hypothesis, a thirteen-row schedule exists if and only if the graph admits a proper nine-coloring.\par
+The extension computation uses the classification of Kokkala et al., \emph{On the structure of small strength-2 covering arrays}, \href{https://doi.org/10.5281/zenodo.1476059}{Zenodo record 1476059}. The code tests compatible columns and their restrictions to the cyclic windows.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Feasibility boundary of periodic chains}
+Join distinct vertices at cyclic distance at most \(r\). For \(n\ge2r+2\) an independent set has at most \(s=\lfloor n/(r+1)\rfloor\) members by the cyclic gap condition. Write \(n=as+b,\ 0\le b<s\). Use \(b\) blocks of length \(a+1\) and \(s-b\) of length \(a\), each of length at least \(r+1\). Color each block in order starting at 1. Consecutive occurrences of a color, including the last and first around the circle, are separated by at least one whole block length. The first color occurs \(s\) times, so \(\alpha=s\), and the construction attains the counting lower bound \(\chi=\lceil n/s\rceil\). For \(n=19,r=6\) the block lengths are 9 and 10.\par
+Successive cliques of eight consecutive sites in the seventh power \(n\ge 16\) of the cycle share seven sites. Thirteen rows suffice exactly when \(\lceil n/\allowbreak \lfloor n/\allowbreak 8\rfloor \rceil \le 9.\) In the eighth power \(n\ge 18\) of the cycle successive cliques of nine sites share eight. The same proof shows that thirteen rows suffice if and only if 9 divides \(n\). Both contain an eight-clique, so the optimum in the feasible cases is exactly 13.\par
+Sixth neighbors, cycle lengths 19 and 20. Both graphs have independence number 2. If a column partition appears twice, every third site is adjacent to at least one occurrence. That partition is therefore compatible with all other distinct partitions. If \(R\) partitions repeat, each appears exactly twice and together they form an R-clique. Under \(R\ge 8,\allowbreak\) unique extension forces every distinct column into a single nine-clique, yet at least \(\lceil n/\allowbreak 2\rceil \ge 10\) distinct columns are required.\par
+For \(1\le R\le 7\) enumerate sets of 2R repeated positions without fixing the pairing. All remaining sites have distinct columns. For any seven consecutive sites, their single-occurrence columns together with all \(R\) repeated columns form a clique. A total of eight determines a unique nine-clique. Thereafter mark an unmarked single-occurrence site as belonging to this clique whenever the number of adjacent marked single-occurrence sites plus \(R\) reaches seven. As soon as more than nine distinct columns are marked in the same nine-clique, this set of positions is impossible.\par
+For the 261,155 sets at site 19 and the 519,251 sets at site 20, each set position has at least one starting window that causes a contradiction. Thus, thirteen feasible necessary conditions are derived. The columns of all sites are distinct from each other, and this remains true even after independently reassigning the symbols of the same site. The optimal values of these two cycles still belong to \{13,14\} respectively.\par
+\clearpage
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kiara Hansenne, Rui Qu, Lisa T. Weinbrenner, Carlos de Gois, Haifei Wang, Yang Ming, Zhengning Yang, Paweł Horodecki, Weibo Gao, Otfried Gühne. \emph{Optimal Overlapping Tomography}. \url{https://arxiv.org/abs/2408.05730}
+\item C. J. Colbourn, G. Kéri, P. P. Rivas Soriano and J.-C. Schlage-Puchta. \emph{Covering and radius-covering arrays: Constructions and classification}. \url{https://doi.org/10.1016/j.dam.2010.03.008}
+\item Janne I. Kokkala, Karen Meagher, Reza Naserasr, Kari J. Nurmela, Patric R. J. Östergård, Brett Stevens. \emph{On the Structure of Small Strength-2 Covering Arrays}. \url{https://arxiv.org/abs/1901.03594}
+\item Bruna G. M. Araújo, Márcio M. Taddei, Daniel Cavalcanti and Antonio Acín. \emph{Local quantum overlapping tomography}. \url{https://doi.org/10.1103/PhysRevA.106.062441}
+\end{enumerate}\endgroup
+\end{document}

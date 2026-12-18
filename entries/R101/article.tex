@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R101. One dimension short and still unextendible},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R101}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Quantum error correction \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent One dimension short and still unextendible\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For \(p=2^{t}-1\ge 15\) and \(A=2^{p}/\allowbreak (p+1),\allowbreak\) a phase conflict yields an inclusion-maximal single-flip code of dimension A-1.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} quantum error correction, deletion versus maximality.}\par
+\section{Hypotheses and scope}
+For the specified affine block class the lower endpoint is 4 times \(2^{p}/\allowbreak (p+1)^{2},\allowbreak\) equal to 512 at \(p=15\).
+\section{Mathematical argument}
+At \(p=15,\allowbreak\) deleting one direction from a perfect code leaves a completable dimension 2,047. The separate construction forces contradictory phases across the allowed orthogonal complement at the same dimension.
+\paragraph{Deletion versus maximality.} A codimension-one subspace of a perfect correcting code satisfies the same compression identities by restriction. It has a strict extension, namely the original code. Consequently the dimension \(2^{p}/\allowbreak (p+1)-1\) by itself cannot imply maximality. At \(p = 15\) this dimension is 2047.\par The lower endpoint applies to the indicated affine block class. Dimension \(A-1\) alone does not decide extendibility, since removing a dimension from a perfect code leaves a completion.
+\section{Evidence and reproducibility}
+Compare the orthogonal complements of the two spaces of the same dimension. Check the phase constraints for a prospective additional vector in the unextendible construction.
+\par\noindent The full proofs appear in \texttt{R101.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Daniel Gottesman. \emph{Stabilizer Codes and Quantum Error Correction}. \href{https://arxiv.org/abs/quant-ph/9705052}{arXiv:quant-ph/9705052}.
+\item Bowei Liu. \emph{Rank-two scalar compressions and the dimension threshold for a correctable qubit}. \href{https://arxiv.org/abs/2612.14414}{arXiv:2612.14414}.
+\end{enumerate}\endgroup
+
+\end{document}

@@ -1,0 +1,375 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Eight labels suffice for the largest feedback gain}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Local discrimination with unequal priors}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\LO}{\overline{\mathrm{LOCC}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\G}{\Delta_{\rm unif}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Eight labels suffice for the largest feedback gain}\\[.8em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+We study minimum-error discrimination of one maximally entangled two-qubit state from a finite ensemble with arbitrary positive prior probabilities and no additional shared entanglement. We bound the difference between the best separable and one-way success probabilities by $0.01610$. The proof combines a spectral upper bound, a simplex of at most five vectors, and lower bounds from its triangular faces. A separate count argument bounds the number of labels needed in an extremal ensemble. The last step uses integer interval arithmetic.
+\end{abstract}
+
+\begin{theorem}
+Let $P_{\mathrm{LO}}$ be the supremum over local protocols with finitely many rounds of classical communication. Define $P_{\mathrm{SEP}}$ as the separable optimum and $P_\to$ as the optimal success with one classical message. For either $V=P_{\mathrm{LO}}$ or $V=P_{\mathrm{SEP}}$, the maximum of $V-P_\to$ over finite ensembles occurs on at most eight labels. Its value lies in
+\[
+ \left(0.00959450751079356,\ 0.01610\right).
+\]
+In particular, for at least nine positive priors and a gap of at least $0.00958650$, some deletion followed by renormalization strictly increases the gap.
+\end{theorem}
+The lower endpoint follows from the exact example in \cite{orth}. We first derive an upper bound analytically. Section 7 strengthens it and proves the deletion claim by an interval certificate. Compactness here concerns the input ensemble, with a supremum over the finite depths for the local objective.
+
+\section{A bound without interval arithmetic}
+For every such ensemble,
+\[
+ P_{\mathrm{LO}}-P_\to\ \le\ P_{\mathrm{SEP}}-P_\to\
+ \le \frac{1-\sqrt{5/6}}{5}<0.017426.
+\]
+More precisely, the scalar spectral relaxation of the separable optimum exceeds the one-message optimum by at most this amount. For a spectral witness supported on at most four labels the bound improves to
+\[
+                \frac{1-\sqrt{8/9}}4<0.014298.
+\]
+All estimates below are analytic. These are upper bounds and do not determine the sharp value.
+
+\section{Active vectors and an auxiliary sphere}
+
+Let \(q_i\) be unit real quaternions, \(N(\rho)=\sum\rho_i q_iq_i^{\mathsf T}\) for any probability vector, and \(\lambda_1\ge\cdots\ge\lambda_4\) its eigenvalues. By the companion spectral lemma \cite[Section 2]{feedback},
+\[
+ T=\max_\rho\frac{1+\sqrt{1-\max(0,2\lambda_1-1)^2}}{\sum_i\rho_i/p_i}
+       \ \ge P_{\mathrm{SEP}},
+ \qquad
+ P_\to=\max_\rho\frac{1+\sqrt{1-(2\lambda_1+2\lambda_4-1)^2}}{\sum_i\rho_i/p_i}.
+\]
+Fix a maximizing \(\rho\) for \(T\) and write \(L=\lambda_1\). At \(L=1\) the gap vanishes by the vertex tests. At \(L\le1/2\) all active priors equal \(p_{\max}\), by the zero directional derivative of the numerator. On that uniform subensemble the bound in Section 5 of \cite{feedback} applies also to the scalar relaxation. Indeed, if each triple has squared cap radius greater than \(1/2\) in the notation there, orient the quaternions with positive pairwise dots and take the nearest convex combination with squared norm \(b\). Here \(b\le L\le1/2\) by its separating unit vector, and some triple has radius at most \(b+(1-b)/9\le5/9\) by deleting the smallest of at most four weights. The resulting gap is at most \(p_{\max}(1-\sqrt{1-1/81})\). If a triple has radius at most \(1/2\), its one-message value reaches \(2p_{\max}\) as in the companion. At most three active labels with \(L\le1/2\) also give zero gap by interpolation. Henceforth \(1/2<L<1\).
+
+Choose the top eigenvector as the real axis, orient all active quaternions with nonnegative real part and write
+\[
+ q_i=\left(\sqrt{(1+c_i)/2},\,\sqrt{(1-c_i)/2}\ n_i\right),
+ \quad |n_i|=1,\qquad c=2L-1,\quad s=\sqrt{1-c^2},
+\]
+\[
+ r=\frac{c}{1+s},\quad m=\frac{s}{1+s}=\frac{1-r^2}{2}.
+\]
+An arbitrary axis is allowed for a zero imaginary part. The eigenvector equation gives
+\(\sum \rho_i c_i=c,\ \sum\rho_i\sqrt{1-c_i^2}\,n_i=0\).
+The top eigenvalue is simple. Equality of the derivative conditions along all active labels gives
+\[
+      T/p_i=(1+s-c c_i)/s.
+\]
+Define unit four-vectors \(v_i=(f_i,y_i)\) and positive weights by
+\[
+ f_i=\frac{c_i-c}{1-c c_i},\quad
+ y_i=\frac{s\sqrt{1-c_i^2}}{1-c c_i}n_i,\qquad
+ \eta_i=\frac{\rho_i(1-c c_i)}{s^2}.
+\]
+Then \(\sum\eta_i=1,\ \sum\eta_i v_i=0\). Conversely, any convex representation of zero by the active \(v_i\) gives a maximizing spectral witness via \(\rho_i=\eta_i(1+c f_i)\). Indeed these weights preserve both eigenvector equations, so the real axis still has eigenvalue \(L>1/2\) and the denominator is unchanged. Choose a minimal such representation. Its \(n\le5\) vertices form a simplex of dimension \(n-1\) containing zero in its relative interior. This is a reduction of the upper-bound witness only. It does not require that a feedback protocol use at most five labels.
+
+For \(n\le3\) the same witness reaches \(T\) in the one-message formula. We treat \(n=4,5\). Since the selected priors sum to at most one,
+\[
+ \frac{1}{T}\ge\sum_{i=1}^n\left(1-\frac{m}{1+r f_i}\right)
+   \ge\frac n2(1-r t),\qquad t=\left|\frac1n\sum_i f_i\right|.
+\]
+The second inequality uses \(1-m/(1+a)-(1+a)/2=(r^2-a^2)/(2(1+a))\) at \(a=r f_i\).
+All \(\eta_i\le1/2\) by the unit lengths and the zero mean. Thus
+\[
+        0\le t\le\left\|\frac1n\sum v_i\right\|
+         =\left\|\frac1n\sum(1-2\eta_i)v_i\right\|
+         \le (n-2)/n\le3/5 .
+\]
+
+\section{A necessary exterior condition for every triangle}
+
+For any probabilities \(\beta_i\) on at most three of these vertices, write \(w=(f,y)=\sum\beta_i v_i\) and \(B=1+c f\). Test the actual one-message formula at \(\rho'_i=\beta_i(1+c f_i)/B\). Then \(\lambda_4=0\). The matrix \(B(2N(\rho')-I)\) is
+\[
+ \begin{pmatrix}
+       c+f & s y^{\mathsf T}\\
+       s y & (1-c)\sum_i\beta_i(1-f_i)n_i n_i^{\mathsf T}-BI
+ \end{pmatrix}.
+\]
+The lower block is bounded above in positive semidefinite order by \(-(c+f)I\), because the displayed sum has trace \(1-f\). The largest eigenvalue lies between \(c+f\) and \(\sqrt{(c+f)^2+s^2\|y\|^2}\), and is therefore bounded in absolute value by the latter even when \(c+f<0\). Using \(B^2-(c+f)^2=s^2(1-f^2)\) and \(\sum\rho'_i/p_i=(B+s)/(BT)\) gives
+\[
+        P_\to\ge T\,\frac{B+s\sqrt{1-\|w\|^2}}{B+s}.
+\]
+Consequently \(G=(T-P_\to)/(mT)\) satisfies
+\[
+       0\le G(1+r f)\le 1-\sqrt{1-\|w\|^2}.
+\]
+In particular \(G\le1\) by testing a vertex with nonnegative \(f_i\). Squaring gives the following necessary condition on the entire union of triangles,
+\[
+   Q(w):=w^{\mathsf T}A w-2G(1-G)r f\ \ge 2G-G^2,\qquad
+             A=I+G^2r^2 e_0e_0^{\mathsf T}.
+ \tag{1}
+\]
+
+\section{Deleting a vertex while preserving a prescribed mean in expectation}
+
+Take \(k\ge2\) unit vectors \(v_i\), strictly positive weights \(a_i\) of sum one, a weighted mean \(w\), and a positive definite matrix \(A\). Put \(H=\sum 1/a_i\), \(b_i=1/k\) and \(v_b=\sum b_i v_i\). Choose index \(i\) with probability \(1/(Ha_i)\) and replace the weights by
+\[
+          a'=a-\frac{k a_i}{k-1}(e_i-b).
+\]
+These are probabilities on the remaining vertices. Their expectation is \(a\). For the resulting mean \(w'\),
+\[
+ \mathbb E\|w'-w\|_A^2
+  =\frac{k^2}{(k-1)^2H}\sum_i a_i\|v_i-v_b\|_A^2
+  \le \frac{1}{(k-1)^2}\sum_i a_i\|v_i-w\|_A^2.
+ \tag{2}
+\]
+Indeed \(\|v_b-w\|_A^2\le(H/k^2-1)\sum a_i\|v_i-w\|_A^2\) by weighted Cauchy--Schwarz on \(\sum (b_i-a_i)(v_i-w)\). Adding this to the centered second moment proves (2).
+
+For \(n=5\) apply (2) to every four-vertex face. By (1) the mean after deletion has \(Q(w')\ge 2G-G^2\). Since \(\|v_i\|_A^2\le1+G^2 r^2\), it follows that
+\[
+    w^{\mathsf T} A w-\tfrac94 G(1-G)r f
+        \ \ge\frac{9(2G-G^2)-(1+G^2r^2)}8 .
+\]
+This also holds on each subface by continuity. Thus for either \(n=4\) or \(5\), on the entire simplex boundary,
+\[
+      w^{\mathsf T} A w-2 b f\ge R,\quad
+ (b,R)=\begin{cases}
+ (G(1-G)r,\ 2G-G^2),& n=4,\\
+ (\tfrac98 G(1-G)r,\ [9(2G-G^2)-(1+G^2r^2)]/8),&n=5 .
+ \end{cases}
+ \tag{3}
+\]
+
+\section{A quantitative simplex bound}
+
+If \(R>0\), the open ellipsoid given by reversing (3) strictly in the span of the vertices contains zero and misses the boundary. It lies in the simplex by convexity. On this span write \(A_0\) for the compression of \(A\), and put \(a=A_0^{-1}b\,\mathrm{proj}(e_0)\). The ellipsoid has center \(a\) and squared radius \(R+\|a\|_{A_0}^2\) in that metric.
+
+Put \(C=\sum_i\eta_i v_i v_i^{\mathsf T}\) on this span, and \(h_i=-C^{-1}v_i\). Then \(h_i\cdot v_j=1-\mathbf 1_{i=j}/\eta_i\). Indeed the matrix with columns \(\sqrt{\eta_i}v_i\) has kernel spanned by the unit vector \((\sqrt{\eta_i})\), so the corresponding row-space projection is \(I-\sqrt\eta\sqrt\eta^{\,\mathsf T}\). Thus \(h_i\cdot w\le1\) are precisely the supporting inequalities. Ellipsoid containment implies
+\[
+        \sqrt{R+\|a\|_{A_0}^2}\,\|h_i\|_{A_0^{-1}}\le1-h_i\cdot a.
+\]
+Square, average with weights \(\eta_i\), and use \(\sum\eta_i h_i=0\) and \((h_i\cdot a)^2\le\|a\|_{A_0}^2\|h_i\|_{A_0^{-1}}^2\). This gives \(R\sum\eta_i\|h_i\|^2\le1+G^2r^2\). Also
+\[
+ \sum\eta_i\|h_i\|^2
+ \ge\sum\eta_i(1-1/\eta_i)^2
+ =\sum 1/\eta_i-2n+1
+ \ge (n-1)^2+n^2t^2 .
+\]
+The final inequality follows from Cauchy--Schwarz applied to \(\sum_i(1/n-\eta_i) f_i\), using \(\sum\eta_i f_i=0\).
+Consequently for both signs of \(R\),
+\[
+  2G-G^2\le (1+G^2r^2)\,B_n(t),\qquad
+  B_4(t)=\frac1{9+16t^2},\qquad
+  B_5(t)=\frac19+\frac8{9(16+25t^2)}.
+ \tag{4}
+\]
+
+\section{Closing the scalar optimization}
+
+Put \(B_0=B_n(0)\), which is \(1/9\) or \(1/6\), and \(G_0=1-\sqrt{1-B_0}\). Since \(0\le G\le1\), the smaller-root branch of (4) gives
+\[
+ G\le \frac{B_n(t)}{1+\sqrt{1-(1+r^2)B_n(t)}}
+ \le G_0\left(1-\frac{t^2}{3}\right)\left(1+\frac{r^2}{16}\right).
+\]
+Indeed \(B_n(t)/B_0\le1-t^2/3\) for \(t\le3/5\) by substitution. The possible increase of the reciprocal denominator relative to its value at \((0,0)\) is bounded by the ratio
+\[
+ \frac{1+\sqrt{1-B_0}}{1+\sqrt{1-(1+r^2)B_0}}
+ \le 1+\frac{r^2 B_0}{2\sqrt{2/3}(1+\sqrt{2/3})}
+ \le 1+r^2/16.
+\]
+Now \((1-r^2)(1+r^2/16)\le1-15r^2/16\), and
+\[
+      (1-t^2/3)(1-15r^2/16)\le 1-rt
+\]
+by the arithmetic-geometric mean inequality, since \(4(1/3)(15/16)(1-t^2/3)\ge1\). Combining with the prior bound yields
+\[
+        T-P_\to=mTG\le\frac{1-r^2}{n(1-rt)}G\le G_0/n .
+\]
+This proves both asserted upper bounds. The five-vertex case is the larger one. Any improvement from the faces with four active labels or a sharper estimate of the largest eigenvalue in the block matrix could lower these constants.
+
+\section{A sharper certificate and a bound of eight labels}
+
+The following refinement uses the same simplex and a quantitative correction on triangles. It partly overlaps \cite{count} in the transformation, the prior-price identities and the deletion argument. The estimates here give both
+\[
+                 T-P_\to < \delta_* =0.01610
+\]
+and the following size result. For either \(V=P_{\mathrm{SEP}}\) or \(P_{\mathrm{LO}}\), any ensemble of \(k\ge9\) labels with \(V-P_\to\ge d_*=0.00958650\) admits a label deletion and renormalization strictly increasing this gap. The four-state example cited in \cite{count} gives \((35-4\sqrt{69})/185 > d_*\), verified by squaring. Thus the maximum is attained on at most eight labels for each measurement class. The last conclusion uses continuity and compactness for a fixed number of labels including zero priors.
+
+\subsection{Two target inequalities}
+
+Use \(u=\frac1n\sum f_i\), \(V_f=\frac1n\sum f_i^2\) on the selected active simplex. Put
+\[
+       J=u+\frac{r(1-V_f)}{1+r(u+V_f)/(1+u)} .
+\]
+Then
+\[
+               \frac1n\sum_{i\in I} 2p_i/T\ \ge 1+rJ .
+ \tag{5}
+\]
+Indeed the summands equal \(1+r f_i+r^2(1-f_i^2)/(1+r f_i)\). For the uniform average on the simplex vertices,
+\(\mathbb E f_i^3+V_f\ge (u+V_f)^2/(1+u)\) by Cauchy--Schwarz applied with weight \(1+f_i\). Thus the mean of \(f_i\) under weights proportional to \(1-f_i^2\) is at most \((u+V_f)/(1+u)\). Jensen gives (5), including \(V_f=1\) by the zero coefficient in that case.
+
+Suppose no deletion increases the gap \(\Delta=V-P_\to\). Under an optimal protocol, taking closure for the local class, each label's conditional success is at least \(\Delta\). Otherwise delete the label, reassign its guesses and divide by the retained prior mass. The old one-way optimum bounds the new one multiplied by that mass. Refine the optimal measurement into product effects with probabilities given by trace over four. An effect's conditional success contribution is at most twice its probability, so each label is guessed with total probability at least \(\Delta/2\). Correct each terminal reward \(p_i(1-B\cdot R_i A)\) by \(Tr B\cdot A\), which has zero expectation by completeness. The result is at most both \(T\) and \(2p_i+Tr\), since the spectral prices give \(p_i+\|p_i R_i-Tr I\|_{\mathrm{op}}\le T\) for every label. Here \(Tr\) denotes the product of \(T\) and \(r\). This is the argument of \cite{count}. Hence
+\[
+       2(T-P_\to)\ \ge\ \Delta\sum_{j=1}^k\max\{T(1-r),2p_j\}.
+\]
+In particular \((1+r)G/\Delta\ge k + n r(1+J)/(1-r)\) by (5).
+
+Cases \(L\le 1/2\), \(L=1\), or \(n\le3\) already give a smaller gap than \(d_*\). If \(n=4\), (4) implies \(G<0.06\). For \(G\le0.06\) we have the desired gap bound for \(n=4,5\) by \((1-r^2)/(1-3r/5)\le10/9\). In those cases \(n(1+J)\ge 2\) and the preceding count inequality gives
+\[
+ k\le (1+r)\,0.06/d_* -2r/(1-r)<9
+\]
+by maximizing the scalar expression. Consequently we may take \(n=5\), \(0.06\le G\le0.09\) by (4). Also \(r\ge0.9\) is impossible for either counterexample by the same estimates with \(0.09\).
+
+Since \(1/T\ge5(1+rJ)/2\), either failure of the gap bound or failure of the deletion claim would imply
+\[
+   rJ \le B_*:=\max\left\{\frac{(1-r^2)G/\delta_*-5}{5},
+       \ \frac{(1+r)G/d_*-9}{5}(1-r)-r\right\}.
+ \tag{6}
+\]
+
+\subsection{A ball in the four-dimensional simplex}
+
+Use the quantities
+\[
+ F=G(2-G),\quad A_*=1+G^2r^2,\quad R=(9F-A_*)/8,\quad
+ a=\frac{9G(1-G)r}{8A_*},\qquad d=\sqrt{R/A_*+a^2}.
+\]
+Here \(R>0\), and \(16R\le A_*\) by (4). By (3) the closed ball of radius \(d\) centered at \(a e_0\) lies in the simplex. Let \(\pi_i\) denote the center's barycentric probabilities. Removing vertex \(i\) along its line through the center gives the bounds
+\[
+ \pi_i\ge\frac{d}{d+\|v_i-a e_0\|}\ge p=\frac{d}{1+a+d},\qquad E=1-5p\ge0 .
+\]
+In particular
+\[
+ \|(1-E)\bar v-a e_0\|\le E,\quad
+ u\ge(a-E)/(1-E),\quad
+ \|\bar v\|\le v_*=(E+a)/(1-E),\quad
+ \bar v=\tfrac15\sum v_i .
+ \tag{7}
+\]
+For a further constraint, \(d/(d+\sqrt{1+a^2-2af})\) is convex in \(f\). Its tangent at zero is \(p_0+t_0 f\) with
+\[
+ p_0=\frac{d}{d+\sqrt{1+a^2}},\qquad
+ t_0=\frac{p_0 a}{\sqrt{1+a^2}(d+\sqrt{1+a^2})}.
+\]
+Use \(1-a=\sum\pi_i(1-f_i)\) to get
+\[
+                  u\ge \frac{a-1+5p_0-5t_0 V_f}{5(p_0-t_0)} .
+ \tag{8}
+\]
+
+The ball gives a one-way trial using all five active labels at the point \(w=(-x,0)\), \(x=d-a\). For any mixture representing this point, take the weights proportional to \(\beta_i(1+c f_i)\) as in the triangle argument. The rotation sum before dividing by \(1-cx\) equals
+\[
+          (c-x)I+(1-c)\sum_i\beta_i(1-f_i)n_i n_i^{\mathsf T},
+\]
+since the skew part vanishes. Its smallest ordinary eigenvalue lies between \(c-x\) and \(c-x+(1-c)(1+x)/3\) by the trace. Therefore its smallest singular value is at most the larger of the absolute endpoint values. Substitution into the one-way formula in terms of this singular value gives the necessary inequality
+\[
+ G(1-rx)\big(2-G(1-rx)\big)\le
+ x^2+\frac{(1+x)\max(0,1+5c-(5+c)x)}{9(1+c)} .
+ \tag{9}
+\]
+Here the denominator in the variational formula uses the same prices as before. The square comes from subtracting \((c-x)^2\) from the upper bound on the squared singular value and dividing by \(s^2\).
+
+\subsection{Unweighted second moments}
+
+Let \(Z=\tfrac15\sum(v_i-\bar v)(v_i-\bar v)^{\mathsf T}\), \(S=\tfrac15\sum v_i v_i^{\mathsf T}\). Write \(b_i\) for the gradient of the \(i\)th affine barycentric coordinate. From ball containment \(\|b_i\|\le\pi_i/d\). As in the row-space projection argument above, \(b_i=Z^{-1}(v_i-\bar v)/5\). Since the \(\pi_i-p\) are nonnegative with sum \(E\),
+\[
+ \operatorname{tr}S^{-1}\le\operatorname{tr}Z^{-1}
+       =5\sum\|b_i\|^2\le (1+4E^2)/d^2=:H .
+\]
+The trace of \(S\) is one. Thus \(H\ge16\) and its largest eigenvalue is at most
+\[
+      M=\frac{H-8+\sqrt{(H-16)(H-4)}}{2H}
+\]
+by bounding the other three reciprocal eigenvalues below by \(9/(1-\lambda_{\max})\) in sum. In particular \(V_f\le M\). Any centroid of three vertices has norm at most
+\[
+                 W=\min(1,v_*+\sqrt{2M/3}).
+\]
+In fact the coefficient vector of the difference between a triangle centroid and \(\bar v\) has squared norm \(2/15\), and the squared operator norm of the matrix with columns \(v_i\) is \(5\lambda_{\max}(S)\).
+
+Let \(Y=\tfrac15\sum y_i y_i^{\mathsf T}\) with eigenvalues \(\nu_1\ge\nu_2\ge\nu_3\) and put \(L_y=\nu_2+\nu_3\). Use an orthonormal basis diagonalizing the lower block in \(S\). Each inverse diagonal entry is at least the reciprocal of the corresponding original diagonal entry. Hence
+\[
+   H\ge \frac1{V_f}+\frac1{1-V_f-L_y}+\frac4{L_y}
+      \ge\frac4{1-L_y}+\frac4{L_y}.
+\]
+Thus \(L_y\ge L_0=(1-\sqrt{1-16/H})/2\). On a range \(V_f\ge l\) with \(2l+L_0>1\) the first two terms are nondecreasing as a function of \(V_f\). Replace \(V_f\) by \(l\), put \(J'=H-1/l\), \(B'=J'(1-l)+3\), and obtain
+\[
+      L_y\ge\frac{B'-\sqrt{(B')^2-16J'(1-l)}}{2J'}.
+ \tag{10}
+\]
+A negative discriminant excludes the range. All these bounds remain valid if \(H\) is increased.
+
+
+\subsection{A correction for triangular faces}
+
+For any of the ten uniform three-vertex means \(w=(f,y)\), set \(q=c+f\), \(B=1+c f\),
+\[
+      D_\beta=\sum_i\beta_i(1-f_i)(I-n_i n_i^{\mathsf T}),
+          \qquad K=\frac{1-c}{1+cW+c+W}.
+\]
+The lower block in the triangle argument is exactly \(-qI-(1-c)D_\beta\). If the largest eigenvalue \(\lambda\) of the block matrix exceeds \(|q|\), the Schur complement gives
+\[
+ \lambda^2-q^2
+ =s^2 y^{\mathsf T}\big[I-(1-c)D_\beta
+        ((\lambda+q)I+(1-c)D_\beta)^{-1}\big]y
+ \le s^2(\|y\|^2-K y^{\mathsf T}D_\beta y).
+\]
+Indeed \((\lambda+q)I+(1-c)D_\beta\preceq(\lambda+B)I\), and \(\lambda+B\le c+W+1+cW\) from the original two-dimensional Rayleigh bound. When \(\lambda\le|q|\) the same final inequality holds since \(\lambda\ge q\) and \(K D_\beta\preceq I\). For the latter assertion, \(D_\beta\preceq(1-f)I\) and \(1-f\le1+W\). Substitution as in (1) shows
+\[
+             F\le Q(w)-K y^{\mathsf T}D_\beta y.
+ \tag{11}
+\]
+
+Average over all ten unordered triples with equal probabilities. Conditional on inclusion of label \(i\), the other labels \(j,k\) form a uniform pair among four. For four vectors \(z_j\),
+\[
+       \sum_{j<k}\|z_j+z_k\|^2=2\sum_j\|z_j\|^2+\Big\|\sum_j z_j\Big\|^2.
+\]
+Apply this with \(z_j=(I-n_i n_i^{\mathsf T})y_j\), using that the same projection kills \(y_i\). The label inclusion probability is \(3/5\), its coefficient in \(D_\beta\) is \((1-f_i)/3\), and the average squared projected \(y\) conditioned on inclusion is at least \(\sum_j\|z_j\|^2/27\). Thus
+\[
+ \mathbb E\,y^{\mathsf T}D_\beta y
+ \ge \frac5{27}\,\frac15\sum_i(1-f_i)
+       (\operatorname{tr}Y-n_i^{\mathsf T}Yn_i)
+ \ge \frac5{27}(1-u)L_y .
+\]
+The second moment of the uniform three-vertex means is
+\(\mathbb E\|w\|^2=1/6+(5/6)\|\bar v\|^2\), by counting diagonal and off-diagonal terms. Using (7) in (11) therefore yields the necessary inequality
+\[
+ F\le \frac{A_*}6+\frac{5A_*}{6}\frac{E^2-a^2}{(1-E)^2}
+     +\left(\frac{15}{8(1-E)}-2\right)G(1-G)r u
+     -\frac5{27}K L_y(1-u).
+ \tag{12}
+\]
+
+\subsection{Exact finite check}
+
+The companion checker excludes the remaining rectangle in \((r,G)\) by rational interval bisection. It does not use random samples. All finite decimals are exact. It first uses (6), \(16R\le A_*\), (9), (7) and \(H\ge16\). For surviving boxes it partitions \(0\le V_f\le M\) into intervals \([l,h]\) and lower bounds \(u\) by (7), (8) and \(-3/5\). For \(r>0\) an initial upper bound \(u_{\max}\) comes from (6), (7) and \(3/5\). Because \((u+V_f)/(1+u)\) is nondecreasing in each variable for \(V_f\le1\), (6) permits repeated updates
+\[
+     u_{\max}\ \leftarrow\
+       \min\left(u_{\max},\ B_*/r-
+        \frac{r(1-h)}{1+r(u_{\max}+h)/(1+u_{\max})}\right).
+\]
+A box requiring division by an interval containing zero is subdivided. The remaining tests are (10) and (12). The final expression is affine in \(u\), so the larger of the two endpoint values suffices. The tested ranges include their endpoints. The integer scale is \(10^{13}\), with arithmetic rounded outward, including integer square roots. A square root over a range crossing zero uses only its nonnegative part, as the root is known to be real for any feasible point. The full source is supplied as \texttt{pe\_four\_global\_check.py}. Run it with Python 3 and assertions enabled. The interval bisection terminated on 2,369 leaves at maximum depth 22. All were excluded, proving the strict upper bound and the deletion statement.
+
+\paragraph{What remains.}
+The method gives no equivalence between local and separable measurements. Whether four labels suffice for either maximum is open. The optimal constants may differ.
+\begin{thebibliography}{9}\raggedright
+\bibitem{feedback} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R085}{R085}. \emph{Unequal priors increase the largest gain from feedback}.
+\bibitem{orth} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R085}{R085}. \emph{The exact price of one-way communication with an orthogonal outlier}.
+\bibitem{count} Yang-Guang Yang. \emph{Nine labels suffice for maximizing feedback gains}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R086/papers/0011/main.pdf}{R086, paper~0011}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R031. Balanced stabilizer-basis coverings},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{7em}
+\tolerance=2400\relax \hfuzz=0pt
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R031}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Readout and schedules\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R031}{R031}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Balanced stabilizer-basis coverings\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+If every commuting subgroup of rank \(n-1\) occurs equally often, the proposed least positive multiplicities for \(n=2,\allowbreak 3,\allowbreak 4\) and \(n\ge 5\) are 1,2,2,3. There are 378 labelled optimal schedules on three qubits.
+\end{abstract}
+\noindent\textbf{Keywords.} readout and schedules, counting extensions.\par\medskip
+\phantomsection\label{sec:argument-1}
+Balanced coverage by stabilizer bases\par
+A stabilizer basis measures a maximal commuting Pauli subgroup. Suppose that every commuting subgroup of rank \(n-1\) must be covered equally often. We minimize the total number of basis uses for \(n\ge 2,\allowbreak\) at equal sampling cost per use.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Qubits & Minimum multiplicity & Basis uses\\
+\(n=2\) & \(1\) & \(5\)\\
+\(n=3\) & \(2\) & \(90\)\\
+\(n=4\) & \(2\) & \(1,\allowbreak 530\)\\
+\(n\ge 5\) & \(3\) & Each stabilizer basis once\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+There are exactly 378 labeled optimal schedules for three qubits. A putative double cover for five qubits would partition the 155 two-dimensional subspaces of a fixed five-dimensional space into classes of size seven. The resulting contradiction also rules out double covers for larger \(n\).\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Measurement model and main theorem}
+Modulo global phases the n-qubit Pauli group is \(V=F_{2}^{2n}\). Its symplectic pairing on \((x,\allowbreak z)\) and \((x' ,\allowbreak z' )\) is \(x\cdot z' +z\cdot x' .\)\par
+Two operators commute precisely when their pairing vanishes. A commuting subgroup of rank \(t\) corresponds to a totally isotropic subspace of dimension \(t\). A stabilizer basis corresponds to a Lagrangian subspace \(L\) of dimension \(n\) and measures all its subgroups.\par
+Give each \(L\) a nonnegative integer multiplicity \(m(L).\) For every totally isotropic \((n-1)-\)space \(U,\allowbreak\) require that the sum of \(m(L)\) over \(L\) containing \(U\) equal the same positive integer \(\lambda .\) The symplectic plane \(U^{\perp} /\allowbreak U\) has three lines, so each \(U\) lies in three Lagrangians. Write \(v_{n}\) for the number of Lagrangians and \(T\) for the cost.\par
+\par\smallskip{\centering\noindent \(v_{0}=1,\allowbreak v_{n}=(2^{n}+1)v_{n-1},\allowbreak T=\lambda v_{n}/\allowbreak 3.\)\par}\smallskip
+Count incident pairs of nonzero points and Lagrangians. Each point belongs to \(v_{n-1}\) Lagrangians by reduction modulo that point. Each Lagrangian has \(2^{n}-1\) nonzero points, and \(V\) has \(2^{2n}-1\). This proves the recurrence. Counting incidences with hyperplanes gives \(T\) since each Lagrangian has \(2^{n}-1\) hyperplanes and every target has three extensions.\par
+Using each basis exactly once gives \(\lambda =3.\)\par
+A solution for \(\lambda =1\) would be a Steiner system in a binary symplectic polar space. Theorem 1.1 of Schmidt and Weiß excludes \(t=n-1\) when \(n\ge 3.\) For \(n=2\) take the trace to \(F_{2}\) of the alternating form on \(F_{4}^{2}\). Its five one-dimensional \(F_{4}\) subspaces are totally isotropic over \(F_{2}\) and partition the nonzero vectors.\par
+See Schmidt and Weiß, Packings and Steiner Systems in Polar Spaces, Theorem 1.1, and Kiermaier, Schmidt and Wassermann, Designs in Finite Classical Polar Spaces.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}The three possible weight patterns at a point}
+For \(\lambda =2\) each basis has multiplicity zero, one or two. Call a basis repeated if its multiplicity is two. Repeated bases cannot share a target. In dimension six, if no basis were repeated, the multiplicities \(1-m(L)\) would give a single cover. Hence at least one basis is repeated.\par
+Fix a nonzero vector \(p\). Project all bases and constraints through \(p\) to \(p^{\perp} /\allowbreak \langle p\rangle .\) The quotient geometry is the self-dual generalized quadrangle GQ(2,2). In its dual six-point model the fifteen bases are edges of \(K_{6}\) and the fifteen constraints are perfect matchings. The edge weights in each perfect matching sum to two.\par
+Write \(w_{ij}\) for an edge weight. All three pairings of any four vertices extend by the same remaining edge. Their pair sums therefore agree. It follows that \(w_{ij}=u_{i}+u_{j}\). Solve first on a triangle and use \(w_{1j}\) for the remaining vertices. The \(u_{i}\) are either all integral or all strict half-integers, and sum to two. A negative integer would force the five others to be at least its absolute value, making the sum at least four. In the half-integral case at most one term is negative. To have sum two it must be \(-1/\allowbreak 2\) and all the others must be 1/2.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Coefficients up to permutation & Multiplicities on bases through \(p\)\\
+\(2,\allowbreak 0,\allowbreak 0,\allowbreak 0,\allowbreak 0,\allowbreak 0\) & Five repeated, the rest unused\\
+\(1,\allowbreak 1,\allowbreak 0,\allowbreak 0,\allowbreak 0,\allowbreak 0\) & One repeated, eight used once\\
+\(-1/\allowbreak 2,\allowbreak 1/\allowbreak 2,\allowbreak 1/\allowbreak 2,\allowbreak 1/\allowbreak 2,\allowbreak 1/\allowbreak 2,\allowbreak 1/\allowbreak 2\) & Ten used once, none repeated\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+In the first row the five repeated bases partition the fifteen nonzero quotient points and hence form a spread. The six stars of \(K_{6}\) give all six spreads. In the second row all eight bases disjoint from the unique repeated basis in the quotient occur once.\par
+The six-point model and its Pauli interpretation are described by Saniga et al.\par \par See \href{https://arxiv.org/abs/quant-ph/0703154}{Saniga et al.} for the Pauli model. The duad--syntheme model has the 15 edges of \(K_6\) as points and its perfect matchings as lines, with incidence by containment. The dual description interchanges the roles of the two classes of objects. The six choices at each of 63 centers give 378 labeled multiplicity vectors. Permuting the execution order does not produce a new vector.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}A unique common point of the repeated bases}
+Call a point on five repeated bases a center. Fix a repeated basis \(C\). If a point \(p\) of \(C\) belongs to just one repeated basis, every basis meeting \(C\) exactly in \(p\) occurs once, by the second row. For a basis \(L\) disjoint from \(C,\allowbreak\) the basis \(\langle p,\allowbreak L\cap p^{\perp} \rangle\) meets \(C\) exactly in \(p\) and shares a two-dimensional subspace with \(L\). Hence \(m(L)\le 1.\)\par
+Every repeated basis contains a center. Otherwise all seven points of \(C\) belong to just one repeated basis. Choose a complementary Lagrangian and dual coordinates. The bases disjoint from \(C\) are graphs of symmetric binary 3 by 3 matrices A. The graphs of A and \(A+pp^{T}\) share a two-dimensional subspace. Its third extension meets \(C\) exactly in \(p\) and has weight one. Thus \(m(A+pp^{T})=1-m(A).\) Apply this to all seven nonzero \(p\). Each diagonal position of the sum of \(pp^{T}\) occurs four times and every off-diagonal position twice. We return to A after seven complementations, impossible for an integer weight.\par
+Suppose every point of every repeated basis is a center. The spread through any such \(p\) shows that every nonzero point of \(p^{\perp}\) is a center. For \(q\) outside \(p^{\perp} ,\allowbreak\) choose a nonzero point of \(p^{\perp} \cap q^{\perp}\) and apply the same argument. All points would be centers. The first row then excludes multiplicity one everywhere, and halving all multiplicities gives a forbidden single cover.\par
+Consequently some repeated \(C\) contains points of both kinds. No repeated basis is disjoint from \(C\). A center \(q\) outside \(C\) would have five repeated bases through it, at most three of which could meet \(C,\allowbreak\) since \(C\cap q^{\perp}\) has three nonzero points and these bases share only \(q\). Thus all centers lie in \(C\). If \(C\) contained distinct centers \(p,\allowbreak q,\allowbreak\) take another repeated \(C'\) through \(p\). It cannot contain \(q\). At most three of the five repeated bases through \(q\) meet \(C' ,\allowbreak\) so some repeated basis misses \(C' \). By the first paragraph every point of \(C'\) would then be a center, including points outside \(C\). This contradiction proves uniqueness. Every repeated basis passes through that center.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Construction from a center and a spread}
+Fix \(p\ne 0\) and a spread \(S\) of \(p^{\perp} /\allowbreak \langle p\rangle\) with quotient map \(\pi .\) For \(L\) containing \(p,\allowbreak\) set \(m(L)=2\) when \(\pi L\) belongs to \(S\) and zero otherwise. For \(L\) missing \(p,\allowbreak\) put \(W=\pi (L\cap p^{\perp} ).\) Set \(m(L)=0\) when \(W\) belongs to \(S\) and one otherwise.\par
+If \(U\) contains \(p,\allowbreak\) its extensions project to three lines through a point. Exactly one belongs to \(S\). If \(p\) is outside \(U\) and \(U\) lies in \(p^{\perp} ,\allowbreak\) one extension contains \(p\) and the others have \(W=\pi U,\allowbreak\) giving weights (2,0,0) or (0,1,1). Finally, if \(U\not\subseteq p^\perp\), take \(f\) in \(U\) with \([f,\allowbreak p]=1.\) The three projections \(W\) are distinct lines through \(\pi (U\cap p^{\perp} ).\) Indeed, the preimage of each such line intersects \(f^\perp\) in a unique plane. Adjoining \(f\) gives the unique corresponding extension. Again exactly one projected line belongs to \(S\).\par
+Conversely, the center and spread fix all weights through \(p\). For \(L\) missing \(p,\allowbreak\) the plane \(L\cap p^{\perp}\) has one extension through \(p\) and two extensions that cannot be repeated. Their prescribed sum forces those two weights to be both zero or both one.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Labeled three-qubit schedules & Count\\
+Centers times spreads per center & \(63 \times 6 = 378\)\\
+Bases used twice, once, or never & \(5,\allowbreak 80,\allowbreak 50\)\\
+Distinct bases and total uses & \(85\) and \(90\)\\
+Constraints by weight triple & \(35\) of type \((2,\allowbreak 0,\allowbreak 0),\allowbreak 280\) of type \((0,\allowbreak 1,\allowbreak 1)\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+For example, take \(p=\mathrm{ZII}\) and on the last two qubits use the five commuting generator pairs (XI,IX), (YI,IY), (ZI,IZ), (XZ,ZY) and (XY,YZ). The accompanying schedule lists three generators and the multiplicity for each of the 85 bases.\par
+The computation in \texttt{verify\_pauli\_balance\_balance.py} reduces the three-qubit incidence equations modulo two. The binary kernel has dimension \(15\), so there are \(2^{15}=32{,}768\) candidate parity supports. After pruning, \(514\) remain for the exact-cover step. Independently, \texttt{verify\_three\_qubit\_lines.cjs} propagates the permutations of \((2,0,0)\) and \((0,1,1)\) at each constraint. It visits \(800\) search nodes and returns the same \(378\) schedules. The four-qubit check below uses a separate finite-field construction.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}A double cover on four qubits}
+Let \(F_{4}=F_{2}(\omega ),\allowbreak\) with \(\omega ^{2}=\omega +1.\) Choose a nondegenerate alternating form \(h\) on \(F_{4}^{4}\). On the underlying eight-dimensional binary space put \(B(x,\allowbreak y)=\operatorname{Tr}\allowbreak h(x,\allowbreak y),\allowbreak\) with trace to \(F_{2},\allowbreak\) and \(B' (x,\allowbreak y)=B(\omega x,\allowbreak y).\) For every B-Lagrangian \(L\) the radical of \(B'\) restricted to \(L\) consists of \(x\) in \(L\) with \(\omega x\) in \(L,\allowbreak\) since \(L^{\perp} =L.\) It is an \(F_{4}-\)subspace. Let \(j\) be its dimension over \(F_{4}\).\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+\(j\) & Weight & Number of bases\\
+\(0\) & \(1\) & \(1,\allowbreak 360\)\\
+\(1\) & \(0\) & \(850\)\\
+\(2\) & \(2\) & \(85\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Fix a totally isotropic three-space \(U\) and let \(R\) be the radical of \(B'\) restricted to \(U\). The map \(r\mapsto \omega r+U\) takes \(R\) to \(U^{\perp} /\allowbreak U.\) Its kernel is the set of \(r\) in \(U\) with \(\omega r\) in \(U,\allowbreak\) of even binary dimension 2k. The radical \(R\) has odd dimension since alternating forms have even rank. For \(r,\allowbreak s\) in \(R,\allowbreak\) we have \(B(\omega r,\allowbreak \omega s)=B(\omega ^{2}r,\allowbreak s)=B' (r,\allowbreak s)+B(r,\allowbreak s)=0.\) The image is isotropic in a symplectic plane and odd-dimensional, hence a line.\par
+Every line in the alternating plane is self-orthogonal. Of the three lines, only the given image line is orthogonal to that image line, since its orthogonal complement is itself. Adding a representative of it pairs trivially with \(R\) under \(B' \). The pairing functional therefore lies in the row space of the old alternating form, so the rank is unchanged and the radical has dimension \(2k+2\). Either remaining line increases rank by two, leaving radical dimension 2k. Thus the indices are \(k+1,\allowbreak k,\allowbreak k\) for \(k=0\) or 1. Both triples have total weight two.\par
+Enumeration of 2,295 bases and 11,475 three-dimensional targets gives 1,275 constraints of type (2,0,0) and 10,200 of type (0,1,1). The schedule uses 1,530 measurements.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}The obstruction from 155 subspaces}
+Suppose a double cover exists on five qubits. Some basis \(L\) is repeated, since otherwise complementation gives a single cover. For any two-space \(U\) in \(L,\allowbreak\) reduce all bases containing \(U\) modulo \(U\) in \(U^{\perp} .\) Every quotient constraint retains its three extensions. The three-qubit classification gives five repeated bases through \(U\) with common intersection a unique three-space \(A(U)\) contained in \(L\).\par
+For every two-space \(U'\) in \(A(U),\allowbreak\) the same five bases contain \(U' \). Since there are exactly five repeated bases through \(U' ,\allowbreak\) the two lists coincide and \(A(U' )=A(U).\) This partitions the two-spaces in \(L\) into classes, each consisting of all two-spaces of one three-space.\par
+\par\smallskip{\centering\noindent \((2^{5}-1)(2^{5}-2)/\allowbreak ((2^{2}-1)(2^{2}-2))=155.\)\par}\smallskip
+Every three-space contains seven two-spaces. Yet 155 leaves remainder one modulo seven. For \(n>5,\allowbreak\) fix a totally isotropic \((n-5)-\)space \(S\) and reduce the bases containing it to \(S^{\perp} /\allowbreak S.\) Every four-dimensional target there lifts to an \((n-1)-\)dimensional target containing \(S\). A double cover would induce the excluded five-qubit double cover.\par
+Multiplicities and the cost model\par
+The minimum positive multiplicities are therefore one at \(n=2,\allowbreak\) two at \(n=3,\allowbreak 4\) and three at \(n\ge 5.\) If repetition is forbidden, complementation rules out a double cover for every \(n\ge 3\) and the minimum is three. At \(n=3,\allowbreak 4\) all multiplicities \(\lambda \ge 2\) are attainable by adding double and triple covers.\par
+The cost counts basis uses under the balance constraint. Ordinary coverage permits different counts for different targets. Only at \(n=3\) are the \(\operatorname{rank}-(n-1)\) targets exactly those generated by independent commuting Pauli pairs.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}The counting bound and a related sequence}
+Substituting \(s=2^{n}-2,\allowbreak t=2^{n-1}\) and \(\alpha =2^{n-1}-1\) from \href{https://www.astro.sk/~msaniga/pub/ftp/ICSSUR2007_oral.pdf\#page=29}{Planat and Saniga, Table~5, ICSSUR presentation} into the formal line count \((t+1)(st+\alpha )/\allowbreak \alpha\) yields the expression recorded for OEIS A127069.\par
+\par\smallskip{\centering\noindent \(a_{n} = (2^{n} +\allowbreak 1)(2^{n-1} +\allowbreak 1),\allowbreak n \ge 2.\)\par}\smallskip
+Expanding gives a linear combination of 1, \(2^{n}\) and \(4^{n}\). The characteristic polynomial \((z-1)(z-2)(z-4)\) gives \(a_{n}=7a_{n-1}-14a_{n-2}+8a_{n-3}\) for \(n\ge 5.\) From the initial values 15, 45 and 153 we obtain the generating function \(3x^{2}(5-20x+16x^{2})/\allowbreak [(1-x)(1-2x)(1-4x)].\) The three identities proposed by Colin Barker follow from the published parameters.\par
+This formal line count is also the ratio of the number of totally isotropic two-spaces to the number in one basis. At \(n=3\) there are 315 two-spaces and 135 maximal bases. The ratio \(315/\allowbreak 7=45\) gives a counting lower bound for single coverage. It does not prove attainability.\par
+Kiermaier and coauthors consider simple designs in polar spaces. Schmidt and Weiß exclude the single design in the relevant range. Allowing integer multiplicities changes the optimum at three and four qubits.\par
+\clearpage
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kiara Hansenne, Rui Qu, Lisa T. Weinbrenner, Carlos de Gois, Haifei Wang, Yang Ming, Zhengning Yang, Paweł Horodecki, Weibo Gao, Otfried Gühne. \emph{Optimal Overlapping Tomography}. \url{https://arxiv.org/abs/2408.05730}
+\item Kai-Uwe Schmidt, Charlene Weiß. \emph{Packings and Steiner systems in polar spaces}. \url{https://arxiv.org/pdf/2203.06709}
+\item Lei Xu, Tao Feng, Shikang Yu. \emph{On the nonexistence of Steiner systems in finite classical polar spaces}. \url{https://arxiv.org/pdf/2612.10412}
+\item Michael Kiermaier, Kai-Uwe Schmidt and Alfred Wassermann. \emph{Designs in finite classical polar spaces}. \url{https://doi.org/10.1007/s10623-024-01491-x}
+\end{enumerate}\endgroup
+\end{document}

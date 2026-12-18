@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Nine labels suffice for maximizing feedback gains}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Local discrimination of maximally entangled states}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\LO}{\overline{\mathrm{LOCC}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Nine labels suffice for maximizing\\[.18em]feedback gains with unequal priors}\\[.8em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+For discrimination of a single maximally entangled two-qubit state, consider the largest additive advantage over the optimal one-way protocol, allowing all finite ensembles and all priors. We prove that nine labels suffice both for the closure of finite-round local operations and classical communication and for separable measurements. A dual correction bounds the cost of retaining low-prior labels. A change of variables sends the active quaternion constraints to a simplex of unit vectors in four dimensions. Approximating a displaced center by triangular faces then controls the one-way value. The proof does not change a local measurement into an arbitrary separable one.
+\end{abstract}
+
+\section{Statement and dual correction}
+Use the model of \cite{Feedback}. Write $V=P_{\LO}$ or $V=P_{\SEP}$ and $W=P_\to$ for the best one-way value in either direction. Priors $p_i$ are positive after removing any zero-prior labels. The states are $(I\otimes U_i)|S\rangle$, with $|S\rangle$ the singlet and $U_i$ represented up to phase by unit real quaternions $q_i$. Denote their rotations by $R_i$ and the number of labels by $k$. No extra shared entanglement is available.
+
+\begin{theorem}
+Any finite ensemble with gain $\Delta=V-W\ge d_0=0.00958$ and $k\ge10$ admits a deletion of one label followed by renormalization that strictly increases the gain. Consequently if any finite example attains at least $d_0$, the supremum over all finite ensembles is a maximum with at most nine labels. This applies to both measurement classes by the four-state example of gain $(35-4\sqrt{69})/185>d_0$ in \cite{Example}.
+\end{theorem}
+
+\begin{proof}
+Fix an optimal measurement for $V$, using closure for local protocols. If the conditional success $s_i$ on any label is below $\Delta$, deleting the label and retaining this measurement with its obsolete guess reassigned gives
+\[
+ V'\ge (V-p_i s_i)/(1-p_i),\qquad W'\le W/(1-p_i).
+\]
+The latter follows by ignoring the deleted label in the original problem. Thus assume $s_i\ge\Delta$ for all $i$. As the measurement is separable, refine its effects into $4w\Pi(A)\otimes\Pi(B)$ with unit Bloch vectors, where $\Pi(A)=(I+A\cdot\sigma)/2$. The $w$ sum to one and $\E AB^{\mathsf T}=0$. The conditional success on a label is at most twice the total weight guessing it. Therefore each label has weight at least $\Delta/2$. The refinement is used solely for inequalities.
+
+For $\rho$ in the label simplex, put $N(\rho)=\sum_i\rho_i q_i q_i^{\mathsf T}$ and $D(\rho)=\sum_i\rho_i/p_i$. Let $\lambda_1\ge\cdots\ge\lambda_4$ be the eigenvalues of $N$. Define $f(x)=1+2\sqrt{x(1-x)}$, with $g(x)=f(x)$ above $1/2$ and $g(x)=2$ below or at $1/2$. We use the variational lemmas of \cite[Section 2]{Feedback},
+\[
+ W=\max_\rho f(\lambda_1+\lambda_4)/D(\rho),\qquad
+ V\le T=\max_\rho g(\lambda_1)/D(\rho).
+\]
+We recall precisely the properties of an optimizer needed below. One may take a maximizing $\rho$ for $T$ with $1/2\le l=\lambda_1<1$. Indeed if $l\le1/2$, the first derivative of $g$ vanishes there, so the support has maximum prior. Interpolation to a supported vertex gives $l=1/2$ with the same value. At $l=1$ an off-line quaternion would improve the objective by order square root of its new weight. Collinear quaternions cannot give a positive gap.
+
+Place a top eigenvector on the real axis by common left quaternion multiplication, and write $q_i=(a_i,b_i)$ with $b_i\in\R^3$. Define
+\[
+ c=2l-1,\quad s=\sqrt{1-c^2},\quad
+ r=\sqrt{(1-c)/(1+c)},\quad \eta=\frac c{1+s}=\frac{1-r}{1+r}.
+\]
+Here $0<r\le1$ and $0\le\eta<1$. By the vertex derivatives of $g(\lambda_1)-TD$ at the optimum,
+\begin{equation}\label{eq:prices}
+ T/p_i\ \ge\ (1+r)a_i^2+(1+1/r)|b_i|^2,
+\end{equation}
+with equality on the support. For $l>1/2$ the top eigenvalue is simple and its derivative toward $i$ is $a_i^2-l$. For $l=1/2$ the inequality follows from $T=2\max_i p_i$. In particular $p_i+\|p_i R_i-T\eta I\|_{\rm op}\le T$, by squaring using the angle cosine $2a_i^2-1$.
+
+At each terminal effect guessing $i$ add $T\eta B\cdot A$ to $p_i(1-B\cdot R_i A)$. This preserves the expected reward by completeness and bounds the corrected reward by both $T$ and $2p_i+T\eta$. As every guess has weight at least $\Delta/2$, we get
+\begin{align}
+ T-W &\ge \Delta+\frac{\Delta}{2}\sum_i\big(T(1-\eta)-2p_i\big)_+
+      =\frac{\Delta}{2}\sum_i\max\{T(1-\eta),2p_i\}.
+ \label{eq:mass}
+\end{align}
+
+\section{A four-dimensional simplex}
+For each supported label define $d_i=r^2a_i^2+|b_i|^2$ and the unit vector
+\[
+ y_i=(m_i,h_i)=\frac{(2r a_i b_i,\ r^2a_i^2-|b_i|^2)}{d_i}
+                    \in\R^3\times\R.
+\]
+The origin lies in their convex hull with weights proportional to $\rho_i d_i$. Indeed the off-diagonal block of $N$ vanishes and $r^2 l=1-l$. Select an affinely independent sublist $I$ of at most five points still containing zero in its convex hull $K$. Equality in \eqref{eq:prices} gives
+\[
+   \frac{2p_i}{T}=\frac{1+\eta^2+2\eta h_i}{1+\eta h_i}
+        \quad (i\in I).
+\]
+Consequently the normalized mass correction in \eqref{eq:mass} implies
+\begin{equation}\label{eq:count}
+ k+\frac{\eta}{1-\eta}\sum_{i\in I}(1+h_i)
+       \le \frac{2(T-W)}{\Delta T(1-\eta)} .
+\end{equation}
+Here $(1+\eta)/(1+\eta h_i)\ge1$. The sum on the left is at least one because some $h_i\ge0$.
+
+Take a convex combination $y=(m,h)=\sum_{i\in I}\xi_i y_i$ using at most three labels. Apply the formula for $W$ with weights proportional to $\xi_i/d_i$. The unnormalized moment matrix
+\[
+ P=\sum_i(2r^2\xi_i/d_i)q_iq_i^{\mathsf T}
+     =\begin{pmatrix} A&r m^{\mathsf T}\\r m&C\end{pmatrix},
+ \quad A=1+h,\qquad B=\tr C=r^2(1-h),
+\]
+has rank at most three. Its top eigenvalue $\lambda$ satisfies
+\[
+             \lambda(A+B-\lambda)\ge AB-r^2|m|^2=r^2(1-|y|^2).
+\]
+Indeed $\lambda\ge A$ and $\lambda$ is at most the top eigenvalue of the two by two matrix with diagonal $A,B$ and off-diagonal $r|m|$, by the Rayleigh quotient. It is at least the smaller eigenvalue of that matrix. By \eqref{eq:prices}, $T\sum_i 2r^2\xi_i/(d_i p_i)=A+B+2r$. Thus
+\begin{equation}\label{eq:triangle}
+ \frac WT\ge\frac{A+B+2r\sqrt{1-|y|^2}}{A+B+2r},
+ \qquad
+ \frac{2(T-W)}{T(1-\eta)}
+       \le (1+\eta)\frac{1-\sqrt{1-|y|^2}}{1+\eta h}.
+\end{equation}
+In particular there is no singularity at $a_i=0$.
+
+
+\section{Displaced centers and triangular faces}
+Let $e$ denote the unit vector in the last coordinate and write $C_I=\sum_{i\in I}(1+h_i)$. Choose the last row of the table for which $C_I\ge b$. The finite decimals in the table denote exact rationals.
+\[
+\begin{array}{rrrr}
+\toprule
+ b& \beta & d & \text{upper bound on }2A_0+b-2\sqrt{A_0 b}\\
+\midrule
+1    &0.067&0.135&9.70\\
+1.59 &0.073&0.170&9.87\\
+3.11 &0.079&0.200&9.48\\
+4    &0.084&0.220&9.70\\
+4.45 &0.087&0.235&9.90\\
+4.74 &0.088&0.250&9.92\\
+\bottomrule
+\end{array}
+\qquad A_0=\beta/d_0 .
+\]
+The last column is checked by squaring rational numbers. We claim that some $y=(m,h)\in K$ using at most three vertices satisfies
+\begin{equation}\label{eq:goal}
+               1-\sqrt{1-|y|^2}\le\beta(1+\eta h).
+\end{equation}
+Set $J=1+\beta^2\eta^2$ and $t=\beta(1-\beta)\eta/J$. Since $\beta(1+\eta h)<1$, squaring and completing the square shows that it suffices to have
+\begin{equation}\label{eq:radius}
+             J^2|y-te|^2\le 2\beta-\beta^2+\beta^2\eta^2.
+\end{equation}
+Indeed the exact condition after completing the square is
+$J(|m|^2+J(h-t)^2)\le2\beta-\beta^2+\beta^2\eta^2$.
+
+\paragraph{A simplex distance fact.}
+For an $n$-simplex with vertices on a sphere of radius $R$ in its affine span, every interior point $z$ is at distance at most $R/n$ from the boundary. With barycentric weights $w_i$ and vertices $v_i$, the distance $\delta$ to the boundary satisfies $\delta(1-w_i)\le w_i|v_i-z|$ by renormalizing the other weights. Sum and use Cauchy--Schwarz to obtain $n\delta\le(\sum_i w_i|v_i-z|^2)^{1/2}\le R$. A nearest boundary point in the interior of a facet is the perpendicular projection onto its affine span.
+
+If $te$ is outside $K$, on its boundary, or $K$ has dimension at most three, project onto $K$. The distance is at most $t$ since $0\in K$. The projection lies in the relative interior of a face of dimension at most three, allowing $K$ itself when it has dimension at most three. The displacement is orthogonal to that face. If the face is a tetrahedron, move to its boundary at additional squared distance at most $1/9$ by the simplex fact, since its circumradius is at most one. Thus we can achieve $|y-te|^2\le t^2+1/9$, which satisfies \eqref{eq:radius}. For example $t<0.081$, $J<1.008$ and the right side is at least $2(0.067)-(0.067)^2$.
+
+Otherwise $K$ has five vertices and $te$ is interior. Let $\delta$ be its boundary distance. The preceding fact gives $\delta\le1/4$. Moreover the barycentric weights satisfy $w_i\ge\delta/(1+t+\delta)$ since $|y_i-te|\le1+t$. Hence
+\[
+ 1-t=\sum_i w_i(1-h_i)
+     \ge\frac{\delta}{1+t+\delta}\,(10-C_I),
+ \qquad C_I\ge9+t-\frac{1-t^2}{\delta}\ge9-\frac1\delta.
+\]
+Thus $\delta\le d$ in the selected row, because for each of the first five rows $9-1/d$ is at least the next row's $b$.
+
+Project to a nearest boundary point. If this point is already on a triangle or a smaller face we are done with the projection step. Otherwise its tetrahedral facet lies on an affine hyperplane at distance at least $(\delta-t)_+$ from zero, by the reverse triangle inequality for distances to the hyperplane. Thus the facet's circumradius is at most $\sqrt{1-(\delta-t)_+^2}$. Applying the simplex fact in that facet gives
+\[
+             |y-te|^2\le\delta^2+\frac{1-(\delta-t)_+^2}{9}.
+\]
+For the first five rows $d^2+1/9\le2\beta-\beta^2$. This implies \eqref{eq:radius} since $J^2\le1+(2+\beta^2)\beta^2\eta^2$ and $(2+\beta^2)(2\beta-\beta^2)<1$.
+
+For the last row the bound on squared distance is increasing in $\delta$, and at $1/4$ it is at most $1/6+t/18<0.172$. Write $\beta=0.088$. The right side in \eqref{eq:radius} minus the required left side is at least
+\[
+  2\beta-\beta^2-\tfrac16-\frac{\beta(1-\beta)}{18}\eta
+       +\left[\beta^2-0.172(2\beta^2+\beta^4)\right]\eta^2 .
+\]
+This quadratic is strictly positive since its leading coefficient is positive and its discriminant is less than $-10^{-5}$. This proves \eqref{eq:goal} for every row.
+
+\paragraph{Conclusion.}
+Combining \eqref{eq:count}, \eqref{eq:triangle} and \eqref{eq:goal} yields
+\[
+ k\le A_0(1+\eta)-b\frac{\eta}{1-\eta}
+   =2A_0+b-A_0(1-\eta)-\frac{b}{1-\eta}
+   \le 2A_0+b-2\sqrt{A_0 b}<10 .
+\]
+This contradicts $k\ge10$. Repeated deletion reduces any such ensemble with gain at least $d_0$ to at most nine labels. For fixed size the objective is continuous in the states and priors, since probabilities are optimized over bounded sets of effects independent of these parameters. Compactness including zero weights proves attainment.
+\end{proof}
+
+\paragraph{Scope.}
+The earlier deletion argument in \cite{Sizes} gave 108 labels for local protocols and ten for separable measurements. The present proof uses the same measurement class throughout deletion. Its geometric argument requires a distribution on at most five active labels only for the relaxation and a distribution on at most three labels for a one-way lower bound. Neither assertion reduces the support of an optimal local measurement to these sizes. The sharp number of labels remains open. This is a paper for independent review.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Feedback} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R085}{R085}. \emph{Unequal priors increase the largest gain from feedback}.
+\bibitem{Sizes} Yang-Guang Yang. \emph{An arbitrarily small bias increases the sharp uniform feedback gain}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R085/papers/0006/main.pdf}{R085, paper~0006}. See the deletion argument for the bounds of 108 and ten labels.
+\bibitem{Example} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R085}{R085}. \emph{The exact price of one-way communication with an orthogonal outlier}.
+\end{thebibliography}
+\end{document}

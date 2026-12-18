@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R040. Short horizons and two-step memory},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R040}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Readout and schedules\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R040}{R040}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Short horizons and two-step memory\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+With one-step memory the four-row minimax single-word miss probability is 193/336. With two-step memory the guaranteed completion times are 0 for no edges, 15 for nonempty bipartite graphs and 30 at chromatic number three. At four or more colors there is no finite uniform guarantee.
+\end{abstract}
+\noindent\textbf{Keywords.} readout and schedules, four observations of a fixed word.\par\medskip
+\phantomsection\label{sec:argument-1}
+On a set of qubits, each round selects one measurement axis from \(X,\allowbreak Y,\allowbreak\) and \(Z\). To ensure a single matching measurement setting for a two-body Pauli term, the endpoints must select the corresponding axis simultaneously. Without a shared random seed, each endpoint can only choose the next axis based on its own axis history, thereby reducing the number of rounds by one? This paper provides exact answers for the first occurrence of directed axis pairs and the coverage of all axis pairs.\par
+{\small\noindent\hspace*{1em}Question The optimal value under the model in the text\par}
+For one-step memory the optimal four-round worst-target miss probability is \(193/336\). Theorem 1 describes the four groups of optimal transitions.\par
+For two-step memory the exact worst-case deadlines for all nine pairs are 15 on nonempty bipartite graphs and 30 at chromatic number three. No finite guarantee is possible at chromatic number at least four.\par
+The third, stationary-process formulation belongs to \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R041}{R041}. For \(q\) settings at every vertex of an \(r\)-uniform hypergraph, the counting bound \(q^r\) is attained precisely under the prescribed multiple-coloring condition for each prime divisor of \(q\). The following arguments concern the first two models.\par
+
+The program implemented independently by the author can reproduce limited certificates.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Axis pairs and graph coverage}
+Let \(G=(V,\allowbreak E)\) be a finite simple graph whose vertices are sites. At integer time \(t\ge 1,\allowbreak\) site \(v\) outputs \(X_{v}(t).\) The site processes are independent. Each is stationary with a uniform marginal at every time. Order the endpoints of each undirected edge uv once and for all. For a two-site request \((i,\allowbreak j)\) on this edge, define \(T_{ij}\) as the first \(t\ge 1\) for which \((X_{u}(t),\allowbreak X_{v}(t))=(i,\allowbreak j).\)\par
+A one-step memory represents a stationary homogeneous Markov chain with a doubly stochastic transition matrix. A two-step memory indicates that, given all past information, the conditional distribution of the next state depends only on the last two states, and the rule remains constant over time. Zero probability, multiple closed classes, and random initial histories are allowed. Different rules can be applied to each vertex of the graph, and the rules for nodes can be pre-configured based on the graph.\par
+\[V_4=\min_{K,L}\ \max_{i,j}\Pr(T_{ij}>4).\]
+Let \(D_2(G)\) be the minimum integer \(n\ge0\) for which some assignment of admissible stationary two-step processes makes all nine ordered pairs occur on every edge by time \(n\), with probability one.\par
+Set \(D_2(G)=\infty\) if no such assignment exists and \(D_2(G)=0\) for an edgeless graph. The statistic \(V_4\) concerns the worst individual target. The deadline \(D_2\) requires simultaneous coverage. Neither quantity specifies the repetitions needed for a prescribed estimation accuracy.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Theorem 1. The four-round minimax probability and all optimizers}
+Let \(C\) denote the forward three-cycle, \(I\) the identity, and \(M=(C+C^2)/2\). Over all ordered pairs of doubly stochastic matrices, \(V_4=193/336\). The corresponding worst-target hit probability is \(143/336\). Exactly four ordered pairs attain the optimum. They are the following two and their reversals.\par
+\[\left(M,\frac{3I+11C}{14}\right),\qquad \left(M,\frac{3I+11C^2}{14}\right).\]
+One endpoint always changes axis, choosing uniformly between the other two axes. The other endpoint stays with probability 3/14 and otherwise advances one step in a fixed direction. Every axis pair has the same miss probability. At time four the long-run optimum has worst miss probability 7/12. The rule specialized to time four reduces it by 1/112.\par
+In each of the first three trials the specified axis pair has probability 1/9. The union bound gives miss probability at least \(1-n/\allowbreak 9.\) With one endpoint cycling deterministically, a fixed pair occurs at most once in any three consecutive trials. This attains the bound. Time four is the first deadline at which equality is impossible.\par
+Simultaneous attainment on all edges is equivalent to bipartiteness. Each optimal pair uses \(M\) at exactly one endpoint, giving the requisite bipartition. Conversely, choose \(M\) on one side and \((3I+11C)/14\) on the other.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}The path probability is eliminated using the intersection formula for four paths}
+Fix a target \(w=(i,j)\). Its conditional return probabilities after one, two and three steps are \(x=K_{ii}L_{jj}\), \(y=(K^2)_{ii}(L^2)_{jj}\) and \(z=(K^3)_{ii}(L^3)_{jj}\). For any nonempty subset of four observation times the probability of visiting \(w\) at all specified times equals \(1/9\) times the product of the return probabilities for the successive gaps. Inclusion--exclusion gives\par
+\[9\Pr(T_w>4)=5+F,\qquad F=z+2(1-x)y+x(3-2x+x^2).\]
+For any matrix that may achieve or exceed the candidate performance, all targets have \(F\le 19/\allowbreak 112.\) Due to \(x\in [0,\allowbreak 1]\) and \(3-2x+x^{2}\ge 2,\allowbreak x\le 19/\allowbreak 224<1/\allowbreak 8\) is obtained, and from \(2(1-x)y\le 19/\allowbreak 112,\allowbreak y<1/\allowbreak 7\) is derived. Thus\par
+\par\smallskip{\centering\noindent \(F-(2x+2y+z) = x[(1-x)^{2}-2y] \ge 0.\)\par}\smallskip
+Define \(m_{k}(K)=\operatorname{tr}(K^{k})/\allowbreak 3,\allowbreak\) take the average of the nine targets evenly, and the endpoint decomposition yields \(G\). Prove \(G\ge 19/\allowbreak 112\) and trace the equality, which is sufficient to exclude all other matrices. The upper bound is given by direct substitution of the four rules.\par
+\par\smallskip{\centering\noindent \(G = 2m_{1}(K)m_{1}(L)+2m_{2}(K)m_{2}(L)+m_{3}(K)m_{3}(L).\)\par}\smallskip
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}All doubly stochastic matrices are enclosed between three algebraic curves}
+In an orthonormal basis of the plane perpendicular to the constant vector write the restriction of \(K\) as \(tI+S+\omega J\). Here \(S\) is symmetric and traceless with eigenvalues \(\pm b\), \(b\ge0\), and \(J\) is a quarter-turn. Put \(\delta=b^2-\omega^2\). The nontrivial eigenvalues are \(t\pm\sqrt\delta\). Write \(m_\ell=\operatorname{tr}(K^\ell)/3\) and \(h=m_1=(1+2t)/3\). The trace identities remain valid for a repeated eigenvalue.\par
+\[m_2=\frac{1+2t^2+2\delta}{3},\qquad m_3=\frac{1+2t^3+6t\delta}{3}.\]
+The average of the cyclic conjugates eliminates \(S,\allowbreak\) and the sum of the forward and reverse probabilities for the remaining transfer is \(1-h\). The difference between them controls \(|\omega |\le \sqrt{3}(1-h)/\allowbreak 2.\) Thus, \(\delta \ge -(1-t)^{2}/\allowbreak 3.\) The projections of the three coordinate directions in the two-dimensional plane are equal in length with an angle of \(120^{\circ},\allowbreak\) and the diagonal deviations are \((2b/\allowbreak 3)\cos (\theta +2k\pi /\allowbreak 3),\allowbreak\) at least one of which is \(\le -b/\allowbreak 3.\) Non-negative diagonals imply \(b\le 3h.\)\par
+If \(\delta \ge 0,\allowbreak\) the modulus of the eigenvalue of the random matrix does not exceed 1, and there is also \(\sqrt{\delta}\le 1-|t|.\) Thus \(t\le 0\) is represented by \(\delta \le (1+2t)^{2},\allowbreak\) and \(t\ge 0\) by \(\delta \le (1-t)^{2}.\) If \(\delta <0,\allowbreak\) the two upper bounds automatically hold.\par
+Given both ends \(h,\allowbreak G\) is affine with respect to \(\delta\) at both ends; simply check at the endpoints of each closed interval. This interval may be larger than the actual feasible region. On the calculation below, a similar upper bound is proved over the entire interval.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}Rational lower bound certificates and equality}
+\begin{center}\small\begin{tabular}{@{}cccc@{}}\toprule Curve&Range of \(h\)&\(m_2\)&\(m_3\)\\\midrule H&\([0,1]\)&\(h^2\)&\(1-3h+3h^2\)\\ N&\([0,1/3]\)&\((1-2h+15h^2)/2\)&\((1+3h-45h^2+117h^3)/4\)\\ P&\([1/3,1]\)&\((2+(3h-2)^2)/3\)&\((2+(3h-2)^3)/3\)\\\bottomrule\end{tabular}\end{center}
+
+
+
+Split \(H\) at 3/14 and 1/2, split \(N\) at 1/6 and 1/5, and keep the interval for \(P\) intact. The seven subintervals give 28 unordered pairs, allowing repetitions. On each rectangle expand \(G-19/\allowbreak 112\) in the tensor product of the two cubic Bernstein bases. All 448 rational coefficients are nonnegative. The smallest positive coefficient is 37/25200. The four zero coefficients occur in just two rectangles. Analyzing the positive basis weights in the interior and on every boundary face gives a single unordered equality pair, \(H(3/\allowbreak 14)\) and \(N(0).\)\par
+For each coordinate polynomial \(f,\allowbreak\) the four coefficients at \([a,\allowbreak b]\) are \(f(a),\allowbreak f(a)+(b-a)f' (a)/\allowbreak 3,\allowbreak f(b)-(b-a)f' (b)/\allowbreak 3,\allowbreak\) and \(f(b)\) respectively. By sequentially using both coordinates, the certificate is reconstructed. The program also performs tensor interpolation using the exact fractions of the four grid points at each coordinate, and computes the same set of coefficients from the original trace formula. The basis weights on both edges and inside are checked according to positive support, hence the zeros occur only at the listed corners.\par
+Endpoint interpolation provides a strict lower bound for any other \(\delta\) to obtain a positive weight. At \(N(0),\allowbreak b\le 3h=0\) and \(\delta =0\) force \(\omega =0,\allowbreak\) and the unique matrix is \(M\). At \(H(3/\allowbreak 14),\allowbreak \delta=b^2-\omega^2\) reaches its lower bound, so \(b=0\) and \(|\omega |\) attains its upper bound; one of the forward or backward transitions is zero, which exactly corresponds to the two directed matrices in the theorem. Substituting the path probabilities of the nine targets completes the equality verification.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Theorem 2: The number of rounds ensuring two-step memory}
+For a finite simple graph \(G\), optimize over time-homogeneous two-step rules with arbitrary real transition probabilities and stationary initial histories giving uniform one-site marginals. The optimal guaranteed deadline depends only on the chromatic number and on whether the graph has an edge.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Target graph & \(D_2(G)\) & Construction or obstruction\\
+Edgeless & \(0\) & No pairs required\\
+Bipartite with an edge & \(15\) & Rules \(0,23\)\\
+Chromatic number three & \(30\) & Rules \(15,20,23\)\\
+Chromatic number at least four & \(\infty\) & No finite guarantee\\
+
+
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+An infinite deadline means that for every fixed finite horizon the target can still be missed with positive probability. Under independent uniform resampling every pair on a finite graph eventually appears almost surely. This last assertion need not hold for an arbitrary kernel, as the identity kernel illustrates.\par
+We reduce the continuous choice of transition probabilities to a finite list of supports, compute the deadline for each pair of supports and color the resulting compatibility graph. Each reduction preserves the existence of a feasible rule.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}From stationary transitions to finite supports}
+A history is an ordered pair \((a,b)\). A triple \(e=(a,b,c)\) gives a directed edge from \((a,b)\) to \((b,c)\). In stationarity the triple probabilities \(f_e\) form a nonnegative circulation. For each current symbol \(b\), the weights sum to \(1/3\) over the triples with that middle symbol. Conversely, given such a circulation, take the outflow at each history as its stationary mass. Dividing the outgoing weights by this mass at positive-mass histories gives the required transition probabilities.\par
+Every finite path in the active support has positive probability. Restricting to a feasible subsupport can only remove paths.\par
+Consequently, if all edges are covered within \(n\) rounds, one can reduce the support at each site independently to an inclusion-minimal feasible support. A directed cycle omitting a letter excludes a finite guarantee on every incident edge, since the site can follow that cycle for arbitrarily many steps.\par
+Decompose the circulation into nonnegative flows on simple directed cycles. Their normalized symbol counts lie in a two-dimensional simplex. By Carathéodory's theorem, at most three such vectors suffice to represent the uniform marginal as a convex combination.\par
+For a cycle of length \(\ell\) with counts \(c_0,c_1,c_2\), form the integer vector \((3c_0-\ell,3c_1-\ell)\). The marginal condition is equivalent to the origin lying in the convex hull of these vectors. Indeed, subtracting the uniform vector and dropping the redundant third coordinate gives the centered vectors divided by \(3\ell\). Positive rescaling preserves containment of the origin, since one can rescale and renormalize the convex coefficients.\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}Independent enumeration of minimal supports}
+There are \(148\) simple directed cycles up to cyclic rotation. Of these, \(15\) omit a symbol and \(34\) have uniform symbol frequencies. Enumerating one, two or three cycles, testing convex-hull membership, discarding unions containing a cycle that omits a symbol and removing duplicates leaves \(1{,}524\) candidate unions. Exactly \(148\) are inclusion-minimal. The six permutations of the alphabet reduce them to \(28\) representatives.\par
+A separate enumeration selects active histories and their nonempty successor sets directly. The nine flow-balance equations sum to zero, so together with the three marginal equations the system has rank at most eleven. The columns in a minimal positive support must be independent. Otherwise one can follow a nonzero kernel direction until a positive coordinate first vanishes, preserving feasibility. Conversely, a strictly positive solution on independent columns is unique on that support, excluding any feasible proper subsupport.\par
+The second procedure uses integer elimination with explicit checks on the numerical range and positivity of each solution. A simple cycle omitting a symbol has at most four histories, since only two symbols remain. All such cycles can therefore be generated independently by considering lengths one to four. The two endpoints may be relabeled separately, permuting the nine targets and preserving the worst deadline. The two enumerations agree on all representative pairs.\par
+A support is encoded by a 27-bit integer, with bit \(9a+3b+c\) corresponding to the triple \((a,b,c)\). Each orbit is represented by its least encoding. The representatives are sorted in increasing order and indexed from zero. The tables of representatives and pairs with finite deadlines determine the values below.\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}The problem of turning omissions into directed paths}
+Form the direct product of the two active history graphs. For a fixed target \(w\) delete every vertex whose two current outputs equal \(w\). A directed cycle in the remaining graph gives positive-probability paths avoiding \(w\) for arbitrarily long times. Otherwise let \(\ell\) be the largest number of vertices on a directed path in the remaining graph, with \(\ell =0\) for the empty graph. The latest first occurrence is \(\ell +1.\) The initial history may be any active vertex, so this count includes time 1. The maximum over the nine words is the deadline for this pair of supports.\par
+The first implementation uses depth search to detect cycles and longest paths. The independent implementation starts iteration from all vertices that avoid \(w,\allowbreak\) and only vertices with subsequent elements remaining in the previous set are retained. An empty set indicates a finite number of iterations, while reaching a nonempty fixed point indicates infinity. The two algorithms compare all 406 unordered pairs (including self-pairs) item by item.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Deadline & Number of pairs & Deadline & Number of pairs\\
+\(15\) & \(3\) & \(30\) & \(4\)\\
+\(18\) & \(12\) & \(35\) & \(4\)\\
+\(20\) & \(1\) & \(36\) & \(8\)\\
+\(25\) & \(8\) & \(37\) & \(4\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The counts sum to \(44\). The other \(362\) pairs have infinite deadline. For a threshold \(n\) form the graph on the 28 representatives with an edge for each pair whose deadline is at most \(n\). A target graph admits simultaneous feasible local rules if and only if it has a homomorphism to this compatibility graph. The support reduction above gives the forward implication. Conversely, assign a feasible stationary rule for the representative at each image vertex and use independent realizations at the sites. The edge guarantees hold simultaneously, since there are finitely many edges.\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}Classification by the chromatic number}
+Below \(15\) the compatibility graph is edgeless. Below \(30\), coloring \(B\) with color one and its complement with color zero gives a proper coloring by direct inspection of the edge list. For the graph of all finite pairs, recolor the vertices of \(A\subseteq B\) with color two. The resulting coloring is proper, where\par
+\par\smallskip{\centering\noindent \(B = \{3,\allowbreak 4,\allowbreak 6,\allowbreak 7,\allowbreak 8,\allowbreak 9,\allowbreak 12,\allowbreak 16,\allowbreak 20,\allowbreak 21,\allowbreak 22,\allowbreak 23,\allowbreak 26\},\allowbreak\) A \(=\allowbreak \{20,\allowbreak 21,\allowbreak 22,\allowbreak 26\}.\)\par}\smallskip
+For the converse, representatives 0 and 23 have deadline 15. Mapping the two color classes to them realizes any bipartite graph in 15 steps. Representatives 15, 20 and 23 form a triangle. The deadlines on the pairs (15,20), (15,23) and (20,23) are 18, 25 and 30, respectively. Every three-colorable graph maps to this triangle.\par
+Composing the homomorphism with a coloring of the compatibility graph gives the lower bounds. A graph with an edge cannot map to an edgeless graph. A graph of chromatic number three cannot map to a bipartite graph, and a graph of chromatic number at least four cannot map to the graph of all finite pairs. The support reduction allows arbitrary feasible transition probabilities and closed classes.\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}Four site rules that can be implemented directly}
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Representative & Circular words & Stationary initialization\\
+\(0\) & \(120\) & Uniform over three phases\\
+\(15\) & \(011220\) & Uniform over six phases\\
+\(20\) & \(011210220\) & Uniform over nine phases\\
+\(23\) & \(0210,\ 11220\) & Masses \(4/9,5/9\), uniform within each cycle\\ 
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Read forward along each cyclic word; the two adjacent letters determine the next one. Within each rule, the two words that are active have a unique history, and the two tracks representing 23 do not share any common words. After each site is initialized independently according to the table, it is updated step by step according to the specified rules. The tracks representing 23 are not balanced individually, but their smooth mixture occurs uniformly along a single axis.\par
+If each site is restricted to having only one fixed path, the uniform margin requires that the path itself is balanced. In class 28, when only a single balanced simple cycle remains, all finite edges are the four edges between the center 15 and 20, 21, 22, 26, all with duration 18. Thus, in this restricted class, the optimal value for a nonempty bipartite graph is 18, and there is no finite guarantee for other edge-containing graphs.\par
+The supporting schedule program accepts either a plain graph or a pre-defined three-coloring. For the graph, a breadth-first search two-coloring is performed first, and if necessary, precise backtracking for three-coloring is used. The program outputs the initial two-word history of each site and the subsequent letter. The construction of the optimal rule only requires experimenting with independent selection of initial phases for each site.\par
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}Two optimization objectives can be distinguished using just four rounds}
+Under a finite number of cutoff rounds, the optimal tail exponent does not guarantee the minimum missing probability every time. A pair of rational rules is provided: at the first end, each round moves forward or backward with equal probability; at the second end, it stays with probability 1/4 and retreats with probability 3/4. Both ends continue to update independently, starting from a uniform distribution.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Rounds & Clock and fair partner & Alternative pair\\
+\(4\) & \(7/\allowbreak 12\) & \(331/\allowbreak 576\)\\
+\(5\) & \(1/\allowbreak 2\) & \(9157/\allowbreak 18432\)\\
+\(6\) & \(5/\allowbreak 12\) & \(63019/\allowbreak 147456\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The kernels in both pairs are circulant, so the table applies to every one of the nine targets. The alternative lowers the miss probability by 5/576 at time four and by 59/18432 at time five. The comparison reverses at time six. Thus an asymptotically optimal pair need not dominate at every deadline.\par
+For an exact calculation, delete the target state from the joint transition matrix of the alternative pair. Multiplying the resulting \(8\times 8\) substochastic matrix by \(8\) gives an integer matrix \(D\).\par
+Starting from the uniform law on the nine states, the miss probability through round \(n\ge1\) is \(\mathbf{1}^{\mathsf T}D^{n-1}\mathbf{1}/(9\cdot8^{n-1})\). The comparison requires no assumption about which pair minimizes the finite-time miss probability.\par
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}The optimal number of rounds for a large number of independent sites}
+This asymptotic argument uses only independent stationary one-step Markov chains, with uniform marginals and the transition constraints above. Put \(\alpha=(5/8)^{1/3}\). By the one-edge spectral theorem of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R039}{R039}, for every pair of admissible kernels at least one target has killed transition matrix of spectral radius at least \(\alpha\). With the Perron vector normalized to maximum coordinate one, comparison with the all-ones vector gives a miss probability at least \(\alpha^{n-1}/9\). Each of \(m\) disjoint pairs must hit all nine targets, and the pair trajectories are independent.\par
+For the optimal clock and fair partner of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R039}{R039}, \(S_n\) is the survival probability of any fixed target after \(n\) rounds. It equals \(1-n/9\) for \(0\le n\le2\), and \(S_{3j+r}=(2/3)(5/8)^{j-1}(1-r/8)\) for \(j\ge1\), \(0\le r\le2\). Hence success is at most \((1-\alpha^{n-1}/9)^m\) under any admissible rules, while the clock construction has failure probability at most \(9mS_n\). This gives the following asymptotic formula at each fixed quantile \(0<q<1\), with an additive constant depending on \(q\).\par
+\par\smallskip{\centering\noindent \(\ln (m)/\allowbreak [-\ln \allowbreak \alpha ] +\allowbreak O(1) = [3/\allowbreak \ln (8/\allowbreak 5)]\allowbreak \ln (m) +\allowbreak O_{q}(1).\)\par}\smallskip
+For one million disjoint pairs any one-step-memory scheme has median at least 78. Indeed \(\alpha >17/\allowbreak 20\) and \(10^{6}(17/\allowbreak 20)(5/\allowbreak 8)^{25}/\allowbreak 9>7/\allowbreak 10>\ln \) 2. At \(n=77\) the preceding upper bound on the completion probability is below one half. The clock construction attains median 105. Thus the optimum with both endpoints free lies in [78,105].\par
+For this layout the optimal common kernel gives median 126. Independent uniform sampling at both endpoints gives 140. In a growing graph with overlapping edges, shared sites introduce dependence. The additive-constant bound uses independence of the pairs.\par
+Each exact quantile refers to a specified scheme. For one million pairs and two unrestricted endpoints the bounds on the optimal median give the integer interval \([78,105]\). They do not identify a minimizing kernel.\par
+\phantomsection\label{sec:argument-15}
+\subsection*{\raggedright\color{ink}The response of the clock partner to coin deviation}
+When there is stable rotation at one end, the two increments of the partner occur with probabilities \(1/\allowbreak 2+\varepsilon\) and \(1/\allowbreak 2-\varepsilon ,\allowbreak\) respectively, where \(|\varepsilon |\le 1/\allowbreak 2.\) The overall translation of the two increments does not change the total increment after three steps; the opposite only swaps the directions. They can be considered as staying and moving forward. Let\par
+\par\smallskip{\centering\noindent \(v=1/\allowbreak 4-\varepsilon ^{2}.\)\par}\smallskip
+The probability of returning to the original letter in three steps is \(1-3v,\allowbreak\) and the geometric mean of the probabilities of two nonzero increments is \(3v\sqrt{v}.\) The matrix after removing one letter is a second-order non-negative matrix with identical diagonal elements, and its Perron root is the sum of the two terms. Hence, there exists a precise formula and a local expansion\par
+\par\smallskip{\centering\noindent \(R^{3} = 1-3v+3v\sqrt{v},\allowbreak R = \alpha +\allowbreak \varepsilon ^{2}/\allowbreak (4\alpha ^{2}) +\allowbreak O(\varepsilon ^{4}).\)\par}\smallskip
+With one deterministic clock, a small perturbation of the other coin bias changes the leading worst-case tail factor quadratically. If both rules vary, compactness gives the qualitative conclusion that any sequence approaching equality must approach the set of twelve equality cases.\par
+The model uses the previous axis at each site and an independent local source of randomness. Additional memory, a common clock or shared randomness enlarges the schedule class. Estimating expectation values to prescribed accuracy also requires sample counts and a noise model.\par
+\phantomsection\label{sec:argument-16}
+\subsection*{\raggedright\color{ink}Comparison with covering arrays and product chains}
+Hansenne et al.\ study global Pauli settings for overlapping tomography. Ma et al.\ treat qudit systems and measurement order. Meagher and Stevens relate graph covering arrays to graph homomorphisms. The random coverage problem of Chandramouli et al.\ concerns sampling thresholds. Here each site chooses a transition rule, and we optimize coverage within a fixed time window.\par
+George, Patel and Bullo use product chains to study the meeting times of random walks. Verbeken and Ginis study the spectra of doubly stochastic matrices near roots of unity. We consider avoidance of a specified word by two synchronized chains whose one-step transition matrices are doubly stochastic. The lower bound ranges over the whole admissible class, including transitions with zero entries.\par
+
+
+
+
+
+
+
+\phantomsection\label{sec:argument-17}
+\subsection*{\raggedright\color{ink}Transition probabilities and support}
+A deterministic deadline must hold for every positive-probability path from the support of the prescribed stationary initial law. A finite path has positive probability precisely when its initial mass and all transition probabilities along it are positive. It is therefore enough for the impossibility direction to identify a missed word on one such path. The support argument admits arbitrary real transition probabilities and multiple recurrent classes.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \url{https://arxiv.org/abs/2611.23827}
+\item Karen Meagher and Brett Stevens. \emph{Covering arrays on graphs}. \href{https://doi.org/10.1016/j.jctb.2005.03.005}{doi:10.1016/j.jctb.2005.03.005}.
+\item C. S. Chang, J. P. Sheu and Y. J. Lin. \emph{On the Theoretical Gap of Channel Hopping Sequences With Maximum Rendezvous Diversity in the Multichannel Rendezvous Problem}. \url{https://doi.org/10.1109/tnet.2021.3067643}
+\item Shuowei Ma, Qianfan Wang, Lvzhou Li, Fei Shi. \emph{Optimal qudit overlapping tomography and optimal measurement order}. \url{https://arxiv.org/abs/2601.10059}
+\item Kiara Hansenne et al. \emph{Optimal Overlapping Tomography}. \href{https://arxiv.org/abs/2408.05730}{arXiv:2408.05730}.
+\item Mishel George, Rushabh Patel and Francesco Bullo. \emph{The Meeting Time of Multiple Random Walks}. \href{https://arxiv.org/abs/1806.08843}{arXiv:1806.08843}.
+\item Brecht Verbeken and Vincent Ginis. \emph{The eigenvalue region of doubly stochastic matrices near roots of unity}. \href{https://arxiv.org/abs/2611.35235}{arXiv:2611.35235}.
+\end{enumerate}\endgroup
+\end{document}

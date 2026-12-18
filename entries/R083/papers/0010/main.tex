@@ -1,0 +1,107 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{Hermite certificates for one exact exchange}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\thepage}
+\newcommand{\He}{\mathrm{He}}
+\newcommand{\dd}{\,\mathrm d}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{1.2em}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\Large\bfseries A narrower interval for the Hermite exchange threshold}\\[.7em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+Let $\mu$ be standard normal measure, with density $\varphi$ and distribution function $\Phi$.
+Write $u_n=\int u(t)\He_n(t)\dd\mu(t)/\sqrt{n!}$ using the probabilists' Hermite polynomials.
+The single-exchange constant $r_*$ is the supremum of the $r$ admitting a real $u\in L^2(\mu)$ supported on $[r,\infty)$ with $u_0=1$ and $\sup_{n\ge1}|u_n|<1$.
+
+\begin{theorem}
+The strict bounds $1.278<r_*<1.286$ hold.
+\end{theorem}
+\begin{proof}
+For each integer pair $(m,a)$ in \texttt{optics\_analytic\_dual.py} put $x=m/1000$ and $c=a/10^{10}$. Use the two tables \texttt{STEPS} and \texttt{KNOTS} in that order to form
+\[
+ f(t)=\sum_{i}c_i e^{x_i^2/4}\mathbf1_{\{t\ge x_i\}},
+ \qquad
+ g(t)=\sum_{i}c_i e^{x_i^2/4}(x_i-t)_+^2 .
+\]
+The two sets of $x_i,c_i$ differ. The minimum step location is $1.278$, and the maximum spline knot is $1.286$. Both functions are in Gaussian $L^2$. The arithmetic below certifies
+\[
+ f_0-\sup_{n\ge1}|f_n|>0.00030439,\qquad
+ g_0-\sum_{n\ge1}|g_n|>0.00012059 .
+\]
+Normalizing $f$ by its mean proves feasibility. Translating $f$ slightly to the right preserves the strict gap by $L^2$ continuity, proving the lower bound. For any feasible $u$ with $r\ge1.286$, Parseval would imply
+$0=\int ug\dd\mu\ge g_0-\sum_{n\ge1}|g_n|>0$.
+Translating $g$ slightly to the left preserves its strict gap too. Indeed both $g$ and its second weak derivative converge under translations in $L^2(\mu)$ by polynomial domination. For their function difference $v$, integration by parts and Bessel give
+$\sum_{n\ge0}|v_n|\le\sqrt2\|v\|_2+\|v''\|_2$, as detailed below.
+\end{proof}
+
+\paragraph{Coefficient formulas.}
+Put $H_j(x)=\varphi(0)e^{-x^2/4}\He_j(x)/\sqrt{j!}$.
+Integrating the Hermite derivative identity gives
+\[
+ f_0=\sum_i c_i e^{x_i^2/4}\Phi(-x_i),\qquad
+ f_n=\frac{\sum_i c_i H_{n-1}(x_i)}{\sqrt n}\quad(n\ge1).
+\]
+For the spline take $A(x)=e^{x^2/4}\Phi(x)$, $B(x)=xA(x)+H_0(x)$ and $C(x)=xB(x)+A(x)$. Integration by parts gives
+\[
+ (g_0,g_1,g_2)=\sum_i c_i\big(C(x_i),-2B(x_i),\sqrt2 A(x_i)\big),\quad
+ g_n=\frac{-2\sum_i c_iH_{n-3}(x_i)}{\sqrt{n(n-1)(n-2)}}\quad(n\ge3).
+\]
+Floating point linear programs suggested both tables. The certificates use just the listed integers and outward rational bounds. The comparison concerns one prescribed exchange. The companion note \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R083}{R083} \emph{analytic} proves that mixing strictly increases this coefficient.
+
+\newpage
+\section*{Infinite tails and finite verification}
+\paragraph{Primal tail.}
+Set $Y=e^{-x^2/4}\He_{n-1}(x)/\sqrt{(n-1)!}$ and $q=n-1/2-x^2/4$.
+Then $Y''+qY=0$, so $Y'^2+qY^2$ is nonincreasing for $x\ge0$.
+Its initial value is at most $\sqrt n$ by
+$\binom{2j}j/4^j\le(2j+1)^{-1/2}$, which follows by induction.
+Indeed for odd $n$ the derivative vanishes at zero, and for even $n$ the value vanishes and the derivative is $\sqrt{n-1}\He_{n-2}(0)/\sqrt{(n-2)!}$.
+Consequently, for $n>M=430000$ and $x_{\max}=\max_i x_i$ in the step table,
+\[
+ |f_n|\le
+ \frac{\varphi(0)\sum_i|c_i|}
+ {n^{1/4}\sqrt{n-1/2-x_{\max}^2/4}}.
+\]
+The right side decreases, so evaluate it at $M+1$.
+
+\paragraph{Dual tail.}
+The derivative $g'$ is continuous. The weak derivative
+$g''=2\sum_i c_i e^{x_i^2/4}\mathbf1_{\{t<x_i\}}$ has squared norm
+\[
+ V=4\sum_{i,j}c_ic_j e^{(x_i^2+x_j^2)/4}\Phi(\min(x_i,x_j)).
+\]
+The coefficient of $g''$ at $n-2$ is $\sqrt{n(n-1)}g_n$ for $n\ge2$. By Bessel and Cauchy--Schwarz with $\sum_{n>N}1/(n(n-1))=1/N$,
+\[
+ \sum_{n>N}|g_n|\le
+    \left(\frac{V-\sum_{n=2}^{N} n(n-1)|g_n|^2}{N}\right)^{1/2}.
+\]
+Use $N=130000$ in the certificate. Taking $N=1$ gives the continuity estimate in the proof.
+
+\paragraph{Stable rational enclosures.}
+The program uses Machin's identity with alternating sums for $\pi$, and alternating Taylor sums through indices 500 and 501 for $e^{-v}$ and $\int_0^1 e^{-vt^2}\dd t$ with $0\le v\le72$. Through degree 144 it computes the exact integers $1000^j\He_j(m/1000)$ before rounding the normalized functions. For later degrees use
+\[
+ \sqrt{j+1}H_{j+1}(x)=xH_j(x)-\sqrt j H_{j-1}(x).
+\]
+With fixed scale $b=10^{28}$, the initial normalized errors are at most $1/b$.
+Square roots are rounded down with error at most $1/b^2$. The local error of each step is at most $3/b$ including the final rounding because the computed values have modulus at most 10, verified at every step. For $j\ge144$ and $|x|\le12$ the quadratic form
+\[
+ E_j=e_j^2+e_{j-1}^2-\frac{x}{\sqrt j}e_je_{j-1}
+\]
+lies between one half and three halves of the squared Euclidean norm. For the errors before a fresh rounding,
+$E_{j+1}=jE_j/(j+1)+e_j^2/(j+1)\le (1+1/(j+1)) E_j$.
+The local error increases $\sqrt{E_{j+1}}$ by at most $3/b$ by the triangle inequality. Thus $|e_j|\le \sqrt{2(j+1)}(4+3j)/b<10^{10}/b$ through degree $10^6$.
+
+Run \texttt{python -I -B optics\_analytic\_dual.py} to reproduce \texttt{optics\_analytic\_dual.json}. The script requires only the Python standard library.
+\end{document}

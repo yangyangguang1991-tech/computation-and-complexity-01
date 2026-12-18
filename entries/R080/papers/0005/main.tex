@@ -1,0 +1,364 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={How many intensities are needed to estimate a photon yield?}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Photon yields with few intensities}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}How many intensities are needed\\[.22em]to estimate a photon yield?}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+
+
+
+
+\begin{abstract}
+Suppose a source supplies Poisson-distributed photon numbers at controllable mean intensities, and a memoryless device returns a bit of unknown probability conditional on the photon number. We estimate its response to exactly $J$ photons. We give a minimax tradeoff between the number of distinct intensities, a cap on the intensity, and the number of shots. For fixed $m>J$ intensities and fixed positive cap, the shot complexity at constant confidence is of order $\eps^{-2-2J/(m-J)}$. The full result allows $m$ and the cap to vary with accuracy, and permits the settings to depend on previous outcomes. The proof constructs a polynomial after conditioning on an observation path and compares translated parameter boxes along that path. With several modes the same tradeoff holds for the number of distinct total intensities. For distinct intensity vectors we give bounds and determine the exact threshold for arbitrarily accurate recovery.
+\end{abstract}
+
+\section{The experiment}
+Let $J\ge1$ be fixed. For any unknown sequence $0\le Y_h\le1$, a query at $x\in[0,L]$ returns a fresh bit with success probability
+\begin{equation}\label{eq:experiment}
+              f_Y(x)=e^{-x}\sum_{h=0}^\infty Y_h x^h/h!.
+\end{equation}
+Here $0<L\le\infty$ and $x$ is always finite. The target is $Y_J$. This includes a phase-randomized coherent pulse followed by any fixed two-outcome quantum measurement, where $Y_h$ is the probability of one outcome on a number state. Every sequence in the model is physically attainable using a diagonal effect. Simulating single photons and more general Fock-state statistics with coherent probes has been investigated in \cite{Yuan,Mik,Wang}. The unrestricted setting-count problem is treated in the companion paper \cite{Light}. We give a self-contained treatment for the Poisson experiment.
+
+Allow adaptive classical randomization, with at most $m$ distinct values of $x$ used on every realization. A new value can be chosen using all previous observations and private coins. The cap applies to each shot. Let $N_{J,m}$ be the infimum of the worst-case expected shot count of procedures that stop almost surely, with error at most $\eps$ and failure probability at most $\alpha$ for every $Y$. The upper bounds will use fixed sample counts. Let $V_{J,m}$ be the infimum of $\sum_i |w_i|$ over real signed rules using at most $m$ settings such that
+\[
+        \sup_{Y\in[0,1]^{\mathbb N_0}}
+          \left|\sum_i w_i f_Y(x_i)-Y_J\right|\le\eps .
+\]
+We suppress $\eps,\alpha,L$ when unambiguous.
+
+Put $H=\log(1/\eps)$, $z=H/L$ and
+\begin{equation}\label{eq:R}
+ n=\max\{1,H/\log(e+z)\},\quad
+ R=n+n^2/L,\quad
+ K_m=\min_{1\le r\le m-J} r e^{H/r},\quad
+ M_m=\max(R,K_m),
+\end{equation}
+where $r$ is integral, $1/\infty=0$, and $K_m=\infty$ when $m\le J$.
+
+\begin{theorem}\label{th:single}
+For sufficiently small $0<\eps\le\eps_J$ and $0<\alpha\le1/4$, uniformly in $L$ and $m>J$,
+\[
+      V_{J,m}\asymp_J M_m^J,\qquad
+      N_{J,m}\asymp_J \eps^{-2}\log(1/\alpha)\,M_m^{2J}.
+\]
+For $m\le J$ no estimator meets the requirement and no feasible linear rule exists. The upper bounds use a fixed list of settings and hold also with $\sum_i w_i=1$.
+\end{theorem}
+
+For $m-J\le H$, $K_m=(m-J)e^{H/(m-J)}$ since $r e^{H/r}$ is decreasing up to $H$. Thus with fixed $m>J$ and $L>0$ the shot count scales as $\eps^{-2-2J/(m-J)}\log(1/\alpha)$. For sufficiently many intensities the extra factor disappears and $M_m\asymp R$. In the absence of a cap, $R=H$. For a fixed finite cap, $R\asymp_L(H/\log H)^2$ for large $H$. All logarithms are natural.
+
+\section{A rule with a prescribed number of settings}
+We may assume $H\ge2$. Put
+\[
+        r=\min(m-J,\lceil 4n\rceil,\lceil H\rceil),\quad
+        k=r+J-1,\quad
+        M=A_J\max(k^2/L,k e^{H/r}),
+\]
+where $A_J$ is a large constant. Then $M\le C_J M_m$. To see this, $k=O_J(n)$ and $k=O_J(r)$. If $r=m-J$ then $r e^{H/r}$ is the minimum defining $K_m$ unless $r=\lceil H\rceil$, in which case it is $O(H)$. If $r=\lceil H\rceil$, use $R\ge cH$, which follows from
+\[
+              R/H\ge \frac1{\log(e+z)}
+                           +\frac{z}{\log^2(e+z)}\ge c>0.
+\]
+If $r=\lceil4n\rceil$, then $e^{H/r}\le(e+z)^{1/4}\le C(1+z/\log(e+z))\le C(1+n/L)$ as needed.
+
+Use the $k+1\le m$ settings $x_i=i^2/M$, $0\le i\le k$. They obey $x_i\le L$. Write $\ell_i$ for the Lagrange polynomial of node $i^2$ in the unscaled grid and $d_i=\ell_i^{(J)}(0)$. The signed rule uses
+\[
+                       w_i=M^J d_i e^{x_i}.
+\]
+This exactly extracts $Y_J$ when $e^x f_Y(x)$ is truncated at degree $k$. At nonzero nodes, factor $\ell_i(t)$ as a constant times $t\prod_{1\le h\le k,\ h\ne i}(1-t/h^2)$. The absolute value of the constant is
+\[
+ \frac1{i^2}\prod_{\substack{1\le h\le k\\h\ne i}}\frac{h^2}{|h^2-i^2|}
+ =\frac{2(k!)^2}{i^2(k-i)!(k+i)!}
+ \le\frac2{i^2}e^{-i^2/(2k)} .
+\]
+The inequality uses $\prod_{a=1}^i(1-i/(k+a))\le e^{-i^2/(2k)}$. The remaining product has sum of absolute coefficients bounded by $\prod_{h\ge1}(1+h^{-2})$. The same bound holds for $\ell_0$. Thus $|d_i|\le C_J i^{-2}e^{-i^2/(2k)}$ for $i\ge1$, and $|d_0|\le C_J$. Since $M\ge4k$, the total variation is at most $C_J M^J$.
+
+For $x\le k^2/M\le k/4$ the exponential series tail after degree $k$ is at most $2(ex/(k+1))^{k+1}$, by summing a geometric bound on successive terms. The rule's worst-case bias is at most
+\[
+ C_J M^J (e k/M)^{k+1}
+        \le C'_J k^J(e/A_J)^r \eps .
+\]
+Since $k=r+J-1$, a sufficiently large fixed $A_J$ makes this at most $\eps/4$ for all $r\ge1$. Applying the rule to the constant sequence $Y_h=1$ shows that adding mass $1-\sum_i w_i$ at $x=0$ at most doubles the bias. To obtain an estimator, independently sample $i$ with probability $|w_i|/\sum_j|w_j|$, and multiply the output bit by $\operatorname{sgn}(w_i)\sum_j|w_j|$. The mean of these signed samples equals the rule and Hoeffding's inequality proves the upper bound in Theorem~\ref{th:single}.
+
+\section{A lower bound valid for adaptive settings}
+We record a statistical argument that permits the witness to be chosen separately for each realized path. It applies to a bit model $f_Y(x)=\sum_h a_h(x)Y_h$ with $a_h(x)\ge0$, $\sum_h a_h(x)=1$ and a countable index set. The target is one coordinate $Y_*$.
+
+\begin{lemma}\label{lem:path}
+Suppose that for every permitted finite list of distinct settings one can find a real vector $D$ supported on a fixed set of $p$ coordinates, with
+\[
+ D_*=1,\qquad \|D\|_\infty\le A,\qquad
+ |f_D(x)|\le u\ \text{on the list},\qquad
+                 16p\eps A\le1/16.
+\]
+Every procedure meeting the accuracy requirement and using only permitted lists on realized paths satisfies
+\[
+           N\ge c\,\eps^{-2}u^{-2}\log(1/\alpha)
+\]
+for its worst-case expected shot count $N$. Any signed rule meeting the same accuracy in worst-case bias has total variation at least $1/(2u)$. If $u=0$ both requirements are impossible, even for an almost surely finite stopping time without an expectation bound.
+\end{lemma}
+\begin{proof}
+For a fixed linear rule use the two sequences $Y^\pm=\tfrac12\mathbf 1\pm D/(2A)$. Subtracting their bias inequalities yields $|\sum_i w_i f_D(x_i)-1|\le2\eps A$. This proves the linear assertion.
+
+For a statistical procedure, give the $p$ parameters independent uniform priors on $[1/4,3/4]$ and set all others to $1/2$. With prior probability at least $15/16$ all coordinates are at distance at least $4\eps A$ from the respective endpoints, by a union bound. Average success under this prior is at least $1-\alpha$. When $N<\infty$, the event of at most $16N$ shots has probability at least $15/16$ by Markov's inequality. Thus with probability at least $5/8$ all three conditions hold.
+
+Condition on a complete private random tape. For a fixed finite stopped binary record, its settings, output estimate and stopping time $s$ are then fixed. Write $\mathcal L(Y)$ for its likelihood. On the part of the parameter box where the estimate is correct and the margin condition holds, consider both translations
+\[
+                              Y\longmapsto Y\pm4\eps D .
+\]
+They remain in the box and preserve volume. Their images are disjoint and consist entirely of parameters for which the same record gives an incorrect estimate, since the target changes by $\pm4\eps$. Along these segments the log likelihood is a sum of logs of affine bit probabilities between $1/4$ and $3/4$. Its second derivative along $D$ has magnitude at most $16s u^2$. Hence
+\[
+ \mathcal L(Y+4\eps D)+\mathcal L(Y-4\eps D)
+       \ge 2\mathcal L(Y)\exp(-128 s\eps^2 u^2)
+\]
+by Taylor's inequality in both directions and the arithmetic-geometric mean inequality. The first derivative cancels irrespective of the selected settings. Integrate over the valid parameters, sum over stopped records of length at most $16N$, then average over the random tape. The inequality after integration for each record no longer contains $D$, so a measurable simultaneous selection of witnesses is unnecessary. The resulting average failure probability satisfies
+\[
+                  \alpha\ge(5/4)\exp(-2048 N\eps^2 u^2).
+\]
+If $u=0$, omit the stopping-time bound and sum over all finite stopped records to obtain a contradiction. This proves the lemma.
+\end{proof}
+
+\section{Polynomial witnesses}
+A real polynomial $Q(x)=\sum_h D_h x^h/h!$ defines a perturbation with $f_D(x)=e^{-x}Q(x)$. Write $\|Q\|_!=\max_h h!|[x^h]Q|$. We normalize to $D_J=1$ when using Lemma~\ref{lem:path}.
+
+\subsection{A witness for unrestricted settings}
+For clarity we give the scalar form of the witness of \cite{Light}. It also gives the necessary uniformity of constants in $L$. If $n$ in \eqref{eq:R} is bounded by a sufficiently large fixed constant depending on $J$, take $Q=x^J/J!$. Then $\|Q\|_!=1$ and $e^{-x}|Q(x)|\le\min(1,L^J)\le C_J/R^J$ for all allowed intensities. This gives $u=C_J/R^J$ in Lemma~\ref{lem:path}.
+
+For larger $n$ let $a=\lfloor n/8\rfloor\ge2J$ and $B=\min(L,4a)$. With $\mathsf T_a(\cos t)=\cos(at)$ the Chebyshev polynomial satisfies
+\begin{equation}\label{eq:cheb}
+ \mathsf T_a(1-2y)=\sum_{h=0}^a(-1)^h c_h y^h,\qquad
+ c_h=\frac{4^h}{(2h)!}\prod_{b=0}^{h-1}(a^2-b^2).
+\end{equation}
+This follows by substitution in $y(1-y)P''+(1/2-y)P'+a^2P=0$, obtained from the cosine identity. Also $\sum_h c_h=\mathsf T_a(3)\le6^a$. Set $Q=\mathsf T_a(1-2x/B)$. For $x\le B$ we have $e^{-x}|Q(x)|\le1$. If $B<x\le L$ then $B=4a$ and $e^{-x}|Q(x)|\le e^{-x}(4x/B)^a\le1$. Furthermore
+\[
+ |D_J|=J! c_J/B^J\ge b_J(a^2/B)^J\ge b'_J R^J,\qquad
+ \|Q\|_!\le6^a\max(1,a/B)^a\le e^{H/2}.
+\]
+Indeed $a^2/B\asymp R$ and $a(\log6+\log(e+z))\le(1+\log6)H/8$. Divide by $D_J$ to normalize. The parameters in Lemma~\ref{lem:path} satisfy $u\le C_J/R^J$, $p=a+1\le H+1$ and $p\eps A\le C_J(H+1)e^{-H/2}$, sufficient for small $\eps$. This proves the lower bounds coming from $R$.
+
+\subsection{A witness adapted to any short list}
+We next treat $m>J$. Fix an elementary small constant $\gamma_J\in(0,1)$ below. When $m-J\le H/\log(1/\gamma_J)$ put
+\[
+                       M=\gamma_J m e^{H/(m-J)}\ge m.
+\]
+We take $\log(1/\gamma_J)>1$, so $M\asymp_J K_m$ in this range. Order the settings $0\le x_1\le\cdots\le x_m$, padding with zeroes if needed. For any polynomial define the submultiplicative norm
+\[
+                  S(Q)=\sum_h |[x^h]Q|(2m)^h.
+\]
+For degree at most $2m$, $\|Q\|_!\le S(Q)$.
+
+\paragraph{Case 1.}
+Suppose some $j\ge J+1$ satisfies $x_j\le j^2/M$. Take the largest such $j$, so $x_i>i^2/M$ for $i>j$. Set
+\[
+    Q(x)=\mathsf T_{j-1}(1-2Mx/j^2)
+                 \prod_{i=j+1}^m(1-x/x_i).
+\]
+Its absolute value at any of the settings is at most one. For the first $j$ settings the Chebyshev argument belongs to $[-1,1]$ and the remaining factors lie in $[0,1]$. At every other setting one factor vanishes. All contributions to $[x^J]Q$ have sign $(-1)^J$. By \eqref{eq:cheb} the Chebyshev term alone gives $|D_J|\ge b_J M^J$ since $\prod_{b=0}^{J-1}((j-1)^2-b^2)/j^{2J}$ is bounded below by a positive constant depending only on $J$ for $j\ge J+1$.
+
+Using $M\ge m$ and \eqref{eq:cheb},
+\begin{align*}
+ S(Q)&\le 6^{j-1}(2mM/j^2)^{j-1}\prod_{i=j+1}^m(1+2mM/i^2)\\
+     &\le6^m\prod_{i=2}^m(3mM/i^2)
+      \le C^m(M/m)^{m-1}.
+\end{align*}
+The last bound uses $m!\ge(m/e)^m$. After normalization the size of the largest factorial coefficient is thus at most $C_J^m(M/m)^{m-J}$, while the absolute value of the response on the list is at most $C_J/M^J$.
+
+\paragraph{Case 2.}
+Suppose $x_i>i^2/M$ for every $i>J$. Among the first $J$ settings let $a$ be the number at most one. Set
+\[
+ Q(x)=x^{J-a}\prod_{i=1}^a(x-x_i)\prod_{i=a+1}^m(1-x/x_i).
+\]
+The denominators are positive, all settings are roots, and the degree is at most $m+J$. The coefficient at $x^J$ is at least one since selecting all leading terms from the first product and constant terms from the second contributes one, and every other contribution is nonnegative. Also
+\[
+ S(Q)\le (1+2m)^{2J}\prod_{i=J+1}^m(3mM/i^2)
+       \le C_J^m (M/m)^{m-J}.
+\]
+This uses $x_i>1$ for $a<i\le J$, and again the factorial bound. The normalized polynomial satisfies the same coefficient bound.
+
+In both cases take $p=2m+1$ in Lemma~\ref{lem:path}. With a common $C_J$ independent of $\gamma_J$, the normalized coefficient bound satisfies
+\[
+              \eps A\le C_J^m \gamma_J^{m-J}.
+\]
+One can choose $\gamma_J$ so small that $16(2m+1)C_J^m\gamma_J^{m-J}\le1/16$ for every $m\ge J+1$, since $m/(m-J)\le J+1$. This proves the lower bounds coming from $K_m$ in the indicated range.
+
+When $m-J>H/\log(1/\gamma_J)$, one has $K_m=O_J(H)=O_J(R)$, as seen by choosing an integer $r$ of order $H/\log(1/\gamma_J)$ in \eqref{eq:R}. The unrestricted-setting lower bound then suffices. For $m\le J$ pad the list to length $J$ and use Case 2 with $m=J$. The product over $i>J$ in the estimate for $S(Q)$ is empty, so the normalized coefficient bound depends only on $J$. The polynomial vanishes on the list. Apply Lemma~\ref{lem:path} with $u=0$. This completes the proof of Theorem~\ref{th:single}.
+
+\section{Several modes}
+For $\mathbf x=(x_1,\ldots,x_d)\ge0$ with $|\mathbf x|=\sum_i x_i\le L$, the success probability is
+\[
+             f_Y(\mathbf x)=e^{-|\mathbf x|}
+                  \sum_{\mathbf h\in\mathbb N_0^d}
+                       Y_{\mathbf h}\frac{\mathbf x^{\mathbf h}}{\mathbf h!},
+        \qquad 0\le Y_{\mathbf h}\le1 .
+\]
+This is the result of independently randomized phases, with each component having the indicated mean photon number. The target is $Y_{\mathbf j}$ where $J=|\mathbf j|\ge1$. The uniform lower bounds also hold for an arbitrary unknown optical effect with target diagonal entry $\mathbf j$, even if the probes are coherent and their phases are controllable, since diagonal effects suffice for the lower bounds. Phase randomization in the upper bounds is free when counting intensity vectors.
+
+\begin{theorem}\label{th:multi}
+If at most $m$ distinct values of $|\mathbf x|$ may be used, with arbitrarily many directions at each value, the conclusions of Theorem~\ref{th:single} hold with constants depending on $\mathbf j,d$. In fact the upper bounds use at most
+\[
+                        B=\binom{d+J-1}{J}
+\]
+directions at each intensity.
+\end{theorem}
+\begin{proof}
+For a lower bound restrict to $Y_{\mathbf h}=Y_{|\mathbf h|}$. Then the experiment depends only on $|\mathbf x|$ and has exactly the form \eqref{eq:experiment}. For the upper bound fix a direction $\mathbf v\ge0$ with $|\mathbf v|=1$. Along $\mathbf x=t\mathbf v$, the order-$J$ univariate coefficient is
+\[
+               a_J(\mathbf v)=\sum_{|\mathbf h|=J}
+                        \frac{J!}{\mathbf h!}\mathbf v^{\mathbf h}Y_{\mathbf h}.
+\]
+The corresponding homogeneous monomials are linearly independent on the simplex, since a vanishing combination extends by homogeneity to the positive orthant. Hence there exist $B$ directions for which the evaluation matrix is invertible. Express $Y_{\mathbf j}$ as a fixed linear combination of those $B$ univariate coefficients and apply the same univariate signed rule in each direction. The bias can be reduced by a fixed factor with the same grid size by increasing $A_J$ in Section~2 to a constant depending on the chosen linear combination. The total variation grows by at most a fixed factor. The sampling argument applies to the combined rule.
+\end{proof}
+
+\begin{theorem}\label{th:vector}
+Suppose now that at most $m$ distinct vectors $\mathbf x$ may be used. The sharp threshold for arbitrarily accurate estimation at failure probability $\alpha\le1/4$ is
+\[
+                         m_0=\prod_i(j_i+1).
+\]
+For $m<m_0$ and sufficiently small $\eps$ the target cannot be recovered, even with an almost surely finite adaptive procedure and arbitrarily many shots. For $m\ge m_0$ it can be recovered to every positive accuracy with finitely many shots at any positive failure probability. For $m>J$ the lower bounds in Theorem~\ref{th:single} hold with $m$ as given. For $\widetilde m=1+\lfloor(m-1)/B\rfloor>J$, its upper bounds hold with $\widetilde m$ in place of $m$.
+\end{theorem}
+\begin{proof}
+Suppose $m<m_0$. For any realized list there exists a nonzero real polynomial $P$ vanishing at all listed vectors and having degree at most $j_i$ in each coordinate $i$. This follows from $m$ homogeneous linear conditions in $m_0$ unknowns. Choose a monomial $\mathbf x^{\boldsymbol\ell}$ with largest absolute coefficient and rescale $P$ so that this coefficient is one. Define
+\[
+                     Q(\mathbf x)=
+            \mathbf x^{\mathbf j-\boldsymbol\ell}P(\mathbf x)/\mathbf j! .
+\]
+In the basis $\mathbf x^{\mathbf h}/\mathbf h!$ its coefficient at $\mathbf j$ is one, every coefficient is bounded in magnitude by $\prod_i(2j_i)!/\mathbf j!$, and the support lies in the fixed box $0\le h_i\le2j_i$. Its response $e^{-|\mathbf x|}Q(\mathbf x)$ vanishes on the list. Lemma~\ref{lem:path} with $p=\prod_i(2j_i+1)$ gives the impossibility.
+
+Conversely put $F(\mathbf x)=e^{|\mathbf x|}f_Y(\mathbf x)$ and use the grid $\mathbf x=t\boldsymbol\ell$ with $0\le\ell_i\le j_i$ and $0<t\le\min(1,L/J)$. The expression
+\[
+       t^{-J}\sum_{\boldsymbol\ell\le\mathbf j}
+             (-1)^{J-|\boldsymbol\ell|}
+             \binom{\mathbf j}{\boldsymbol\ell}\, F(t\boldsymbol\ell)
+\]
+equals $Y_{\mathbf j}+O_{\mathbf j}(t)$ uniformly in $Y$. Indeed every term of total degree at most $J$ except $\mathbf x^{\mathbf j}$ vanishes under the product of forward differences. The target monomial contributes exactly $Y_{\mathbf j}$. At each node the tail of total degree above $J$ is bounded by $\sum_{h>J}(Jt)^h/h!=O_J(t^{J+1})$. Taking $t$ small controls the bias and the total variation is finite, $O_J(t^{-J})$. The sampling argument gives the claimed sufficiency.
+
+Finally any $m$ vectors have at most $m$ total intensities. Conversely the construction in Theorem~\ref{th:multi} uses a common vacuum and at most $B(\widetilde m-1)$ other distinct vectors. These observations prove the quantitative bounds.
+\end{proof}
+
+
+\subsection{A stronger bound for a fixed number of vectors}
+The distinction between intensity vectors and their sums gives an additional obstruction. The following bound is uniform over the cap but its constants may depend on the fixed number of settings.
+
+\begin{theorem}\label{th:fixed}
+Fix $d,\mathbf j$ and $m=m_0+h$ with $h\ge0$. For sufficiently small $\eps$ depending on these fixed parameters, put $t=\min(L,\eps^{1/(h+1)})$. In the model with at most $m$ distinct vectors,
+\[
+           V\ \gtrsim_{d,\mathbf j,m}\ t^{-J},\qquad
+           N\ \gtrsim_{d,\mathbf j,m}\ \eps^{-2} t^{-2J}\log(1/\alpha).
+\]
+At $h=0$ both bounds hold with matching upper bounds.
+\end{theorem}
+\begin{proof}
+A list with fewer than $m$ points can be enlarged to $m$ distinct points. Fix such a list $\mathbf x_a$, $1\le a\le m$. We will apply Lemma~\ref{lem:path} with perturbations supported on all multi-indices of degree at most $m+J$, a set of fixed size $p$. A polynomial $Q(\mathbf x)$ with coefficient at $\mathbf x^{\mathbf j}$ equal to $1/\mathbf j!$ defines a normalized perturbation $D_{\mathbf b}=\mathbf b![\mathbf x^{\mathbf b}]Q$. All constants in this proof may depend on $d,\mathbf j,m$.
+
+Compactify the settings by
+\[
+               \mathbf z_a=\frac{\mathbf x_a}{1+|\mathbf x_a|}.
+\]
+These remain distinct and have nonnegative coordinates summing to less than one. Write $\mathcal B=\{\mathbf b:0\le b_i\le j_i\}$ for the exponent box. For a polynomial $P$ in $\mathbf z$ of degree at most $m$, let $\|P\|$ be its maximum absolute coefficient and $\|P\|_{\mathcal B}$ the corresponding maximum within the box. Consider
+\[
+               U(P)(\mathbf x)=(1+|\mathbf x|)^m
+                         P\big(\mathbf x/(1+|\mathbf x|)\big),
+\]
+where $|\mathbf x|=\sum_i x_i$ in polynomial identities. The maximum coefficient of $U(P)$ is at most $C\|P\|$. The transformation of coefficients in the box uses only box coefficients, since exponents only increase. In total-degree order it is triangular with diagonal one. Its inverse on the box is bounded, so $\|U(P)\|_{\mathcal B}\ge c\|P\|_{\mathcal B}$.
+
+Suppose a nonzero $P$ of degree at most $m$ vanishes on the compactified list and satisfies
+$\|P\|_{\mathcal B}\ge A_0\eps\|P\|$ for a sufficiently large fixed $A_0$. Choose a largest box coefficient of $U(P)$ at $\mathbf b$ and form
+\[
+         Q=\frac{\mathbf x^{\mathbf j-\mathbf b} U(P)}
+                        {\mathbf j!\,[\mathbf x^{\mathbf b}]U(P)}.
+\]
+This gives a vanishing response on the original list, with normalized factorial coefficients of magnitude at most $C/(A_0\eps)$. Fix $A_0$ so large that $16pC/A_0\le1/16$. This settles this list for Lemma~\ref{lem:path}.
+
+Otherwise every polynomial of degree at most $m$ vanishing on the compactified list satisfies
+\begin{equation}\label{eq:box}
+                   \|P\|_{\mathcal B}\le A_0\eps\|P\| .
+\end{equation}
+The box monomials have independent evaluation vectors in $\mathbb R^m$ by \eqref{eq:box}, since $J\le m-1$ and $A_0\eps<1$. All monomials of degree at most $m-1$ together span this space upon evaluation. Indeed a product of $m-1$ affine functions can vanish at every point except a prescribed one, by choosing one factor for each other point. Complete the box columns to a basis of evaluation vectors by adjoining $h$ monomials of degree at most $m-1$, maximizing the absolute determinant among all such completions.
+
+For a monomial of degree at most $m-1$, the coefficients along the extra $h$ columns of its evaluation vector are bounded by one by Cramer's rule. For a degree-$m$ monomial $\prod_{a=1}^m z_{i_a}$ these coefficients are bounded by $2^m$ since the polynomial $\prod_{a=1}^m(z_{i_a}-z_{a,i_a})$ vanishes on the list and all its lower terms have sum of absolute coefficients at most $2^m$. Thus a monomial of degree at most $m$ outside the box has basis expansion with bounded extra coefficients. Subtract the expansion from the monomial to obtain a vanishing polynomial. If $b$ is the maximum size of its box coefficients, \eqref{eq:box} gives $b\le A_0\eps\max(b,1+2^m)$ and therefore $b=O(\eps)$.
+
+Consider multiplication on evaluation vectors by the coordinate sum, the diagonal operator with entries $\lambda_a=|\mathbf z_a|$ in the point basis. In the chosen monomial basis, with the box first in increasing total-degree order, it has matrix
+\[
+                      \begin{pmatrix}
+                        B+O(\eps)&O(\eps)\\ O(1)&O(1)
+                      \end{pmatrix}.
+\]
+Here $B$ is strictly lower triangular. Indeed a monomial in the box times one coordinate either goes to a higher-degree box monomial or has only $O(\eps)$ box coefficients after reduction. A monomial outside the box stays outside before reduction. The bounds are entrywise. Every principal minor of size $h+1$ is $O(\eps)$. Setting the indicated $O(\eps)$ entries to zero gives a block triangular principal submatrix with a nonempty strictly triangular diagonal block, hence determinant zero.
+
+The sum of these minors equals the elementary symmetric polynomial $e_{h+1}(\lambda_1,\ldots,\lambda_m)$, by expansion of the characteristic polynomial. It is nonnegative and at most $C\eps$. Order the points by increasing intensity. Then $\lambda_{m_0}^{h+1}\le e_{h+1}(\lambda_1,\ldots,\lambda_m)$ by considering the product of the largest $h+1$ entries. Since $|\mathbf x_a|=\lambda_a/(1-\lambda_a)$, at most $h$ points have intensity greater than $s=C'\eps^{1/(h+1)}$ for a sufficiently large constant $C'$ and sufficiently small $\eps$.
+
+Finally choose
+\[
+ Q(\mathbf x)=\frac{\mathbf x^{\mathbf j}}{\mathbf j!}
+      \prod_{a:\,|\mathbf x_a|>s}
+                 (1-|\mathbf x|/|\mathbf x_a|).
+\]
+Its normalized factorial coefficients are bounded by $C s^{-h}$, so the size condition of Lemma~\ref{lem:path} holds since $\eps s^{-h}=O(\eps^{1/(h+1)})$. Its response vanishes at the large points, while at the remaining points each additional factor belongs to $[0,1]$. Thus its absolute response on the list is bounded by $C t^J$. Both cases obey the common bounds $A=1/(256p\eps)$ and $u=C t^J$, so Lemma~\ref{lem:path} proves the lower bounds. For $h=0$, choose the step of the finite-difference rule in Theorem~\ref{th:vector} to be a small constant times $\min(L,\eps)$ to obtain the matching upper bounds.
+\end{proof}
+
+\paragraph{Two modes and one photon in each.}
+Here $J=2$, $m_0=4$ and $B=3$. At the threshold, the four vectors $(0,0),(t,0),(0,t),(t,t)$ suffice. For larger lists use the three directions $(1,0),(0,1),(1/2,1/2)$ and the identity
+\[
+      Y_{1,1}=2a_2(1/2,1/2)
+                  -\tfrac12a_2(1,0)-\tfrac12a_2(0,1).
+\]
+For $m$ distinct \emph{total} intensities the full curve of Theorem~\ref{th:single} is sharp. For $m$ distinct \emph{vectors}, the additional fixed-$m$ lower bound from Theorem~\ref{th:fixed} uses $t=\min(L,\eps^{1/(m-3)})$. Theorem~\ref{th:vector} gives a lower bound involving $K_m$ and, for $m\ge7$, an upper bound involving $K_{1+\lfloor(m-1)/3\rfloor}$. The dependence on $m$ in the interval between the exact identifiability threshold and the unrestricted regime may therefore still differ in the exponent of $1/\eps$. We leave this finer question open.
+
+
+At the four-vector threshold the shot count is of order $\eps^{-2}\min(L,\eps)^{-4}\log(1/\alpha)$. For fixed $r\ge2$, a further upper bound with $3r$ vectors uses the directions $(1,1/2),(1/2,1),(1,1)$, each with $r$ positive radii $s_i$. On each ray take the coefficients $c_i=\ell_i(0)/s_i^2$ where $\ell_i$ interpolate at these radii. Thus $\sum_i c_i s_i^k=\mathbf 1_{k=2}$ for $2\le k\le r+1$. Also
+\[
+ \sum_i c_i s_i=a,\qquad \sum_i c_i=b,\qquad
+ a=\sum_i s_i^{-1},\qquad b=(a^2+\sum_i s_i^{-2})/2 .
+\]
+Indeed $\sum_i\ell_i(0)/(1-t/s_i)=\prod_i(1-t/s_i)^{-1}$ by partial fractions. Choose $(a,b)=(1,0.81)$ on each outer ray and $(a,b)=(6/5,0.9(6/5)^2)$ on the middle diagonal. This is possible since positive distinct numbers of sum one can have sum of squares $0.62$ or $0.8$ for every $r\ge2$, by continuity in the ordered open simplex. Weight the rays by $-1,-1,5/4$ respectively. The constant and linear moments vanish, as do both pure quadratic moments, while the mixed moment is $1/4$. Applying the rule to $F$ at radii $t s_i$ and multiplying by $4/t^2$ therefore gives bias $O_r(t^r)$ and total variation $O_r(t^{-2})$ by the exponential tail bound. Taking $t$ a small constant times $\min(L,\eps^{1/r})$ suffices. In particular six settings attain shot cost $O(\eps^{-4}\log(1/\alpha))$ for fixed positive $L$.
+
+\paragraph{Scope.}
+All settings are real numbers known with arbitrary precision. The model assumes fresh observations from a fixed response and exact control of the intended intensity. The number of settings counts distinct values on a realized path. This differs from bounding the expected number of settings or allowing additional information about the realized photon count. This manuscript is a paper awaiting independent review. No claim of priority is made.
+\begin{thebibliography}{9}
+\bibitem{Yuan}
+X.~Yuan, Z.~Zhang, N.~L\"utkenhaus and X.~Ma,
+\emph{Simulating single photons with realistic photon sources},
+Phys.\ Rev.\ A \textbf{94}, 062305 (2016). \hx{1609.06799}.
+\bibitem{Mik}
+A.~Mikhalychev, Y.~S.~Teo, H.~Jeong, A.~Stefanov and D.~Mogilevtsev,
+\emph{Emulation of quantum measurements with mixtures of coherent states},
+Phys.\ Rev.\ A \textbf{105}, 052206 (2022). \hx{2104.15014}.
+\bibitem{Wang}
+W.~Wang and H.~F.~Chau,
+\emph{Decoy-state optical quantum information processing with coherent states},
+preprint (2026). \hx{2610.04581}.
+\bibitem{Light} companion paper \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R076}{R076}, \emph{Estimating finite-photon measurement statistics with coherent probes}.
+\end{thebibliography}
+\end{document}

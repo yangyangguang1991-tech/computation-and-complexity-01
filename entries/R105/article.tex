@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R105. A gain from extensions outside the stabilizer class},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R105}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Quantum error correction \hfill Finite extension examples\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent A gain from extensions outside the stabilizer class\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For correction of one error at an arbitrary position, two examples on 172 physical and 158 logical qubits allow a largest stabilizer extension of 2K. The respective claimed complex extension optima are 5K/2 and 3K for initial dimension \(K\).
+\end{abstract}
+\noindent{\small\textbf{Keywords.} quantum error correction, the stabilizer dimension constraint.}\par
+\section{Hypotheses and scope}
+The matrix audit and the analytical cross-operator upper bounds are distinct. The comparison retains the original code. It does not optimize all codes at the given length.
+\section{Mathematical argument}
+The first has three missing syndromes and no triangle. The second has five and one triangle. The corresponding gains of 25 and 50 percent use 2K as the baseline. The systematic records also contain the parallel 236-bit examples.
+\paragraph{The stabilizer dimension constraint.} A stabilizer code on 172 physical qubits with 158 logical qubits has dimension \(K = 2^{158}\). Strict stabilizer extensions have dimensions that are larger powers of two. Both 5K/2 and 3K lie strictly between 2K and 4K. Thus a complex upper bound below 4K excludes every stabilizer extension larger than 2K.
+\section{Evidence and reproducibility}
+Use \nolinkurl{witness_systematic.json} for the 172- and 236-site examples. The \nolinkurl{witness_audit.py} check covers the recorded syndrome sets. The complex extension upper bounds need separate arguments.
+\par\noindent The full proofs appear in \texttt{R105.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Daniel Gottesman. \emph{Stabilizer Codes and Quantum Error Correction}. \href{https://arxiv.org/abs/quant-ph/9705052}{arXiv:quant-ph/9705052}.
+\item Bowei Liu. \emph{Rank-two scalar compressions and the dimension threshold for a correctable qubit}. \href{https://arxiv.org/abs/2612.14414}{arXiv:2612.14414}.
+\end{enumerate}\endgroup
+
+\end{document}

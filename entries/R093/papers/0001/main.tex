@@ -1,0 +1,89 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec,adjustbox}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{RGB}{20,48,68}
+\definecolor{sea}{RGB}{5,100,98}
+\definecolor{slate}{RGB}{67,81,94}
+\hypersetup{pdftitle={Mathematical overview},pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0},colorlinks=true,linkcolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\footnotesize Computation and Complexity}
+\fancyhead[R]{\footnotesize First edition v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}
+\newcommand{\lead}[1]{\par{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\titleline}[1]{\par\noindent{\LARGE\bfseries\color{ink}#1\par}\nobreak\vspace{.5em}\nobreak}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\loc}{P_{\overline{\rm LOCC}}}
+\newcommand{\sep}{P_{\rm SEP}}
+\newcommand{\one}{P_{\to}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\begin{document}
+\titleline{Extremal promises for exact quantum queries}
+
+\lead{The problem arises from the preprint }
+A quantum query to an $n$-bit string can access positions in superposition. The promise consists of specified Hamming weights, and the answer depends only on weight. We require zero error on every promised input and impose no condition on the remaining inputs.
+
+\href{https://arxiv.org/pdf/2612.12924\#page=7}{Ye, Huang, Li and Zheng, Section 5} ask which nonconstant functions on exactly $2T+1$ weight layers admit an exact algorithm using $T$ queries. They give a lower bound and classify the case of one accepting layer. See also \href{https://arxiv.org/pdf/2612.09507}{Xu, Xue, Zhang and Wu, Section 3.4.2} for the equality case.
+
+\lead{Finitely many exceptions at each fixed query budget}
+Complement the output if necessary so that there are fewer accepting layers than rejecting layers. Put
+\[
+ E_j=\{0,\ldots,j-1\}\cup\{n-j+1,\ldots,n\}.
+\]
+The generalized Deutsch--Jozsa family exists for every even $n\ge2T$. It accepts $n/2$ and rejects $E_T$. Given only $T$, the algorithm of Theorem 1 lists all remaining triples $(n,\text{accepting layers},\text{rejecting layers})$ over all input lengths. For $T\ge2$ there are at most $T^{O(T)}$ such triples. For each fixed $T$ and all sufficiently large $n$, counting both output orientations gives exactly two functions at even lengths and none at odd lengths.
+
+\lead{All exceptions through four queries}
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cll}
+\toprule
+$T$ & Accepting weights for total functions at $n=2T$ & Exceptions for $n>2T$\\
+\midrule
+1 & None & None\\
+2 & $\{1,3\}$ & $n=6$, accept $\{1,5\}$, reject $\{0,3,6\}$\\
+3 & $\{2,4\}$, $\{1,3,5\}$ & None\\
+4 & $\{3,5\}$, $\{2,4,6\}$, $\{1,3,5,7\}$ & None\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{center}
+The complete two-accepting-layer classification holds for all $T\ge2$. Apart from the six-bit exception in the table, the only case is the total function on $n=2T$ bits accepting $T-1,T+1$. Its algorithm is known. The proof here establishes necessity and gives the six-bit construction.
+
+\lead{Scope of the conclusions}
+The algorithm terminates. The bound on the number of exceptions is not a matching bound on running time. A short closed-form list for all $T$ remains open. Higher budgets could still admit new exceptions on partial domains.
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8\baselineskip\newpage\else\medskip\fi
+\titleline{Controlling infinitely many input lengths at once}
+
+\lead{Step one \quad Forced alternation}
+Suppose the smaller side has $m+1\ge2$ accepting weights and put $d=T-m$. The rejecting weights consist of $E_d$ and a further set $C$ of $m$ weights. In particular there are $2d+m$ rejecting weights. The sum-of-squares decompositions for both outcomes and a count of derivative roots force all of $C$ strictly between the outermost accepting weights. For $n>8T^3$ the acceptance polynomial must be
+\[
+       P(x)=\theta\prod_{j=0}^{d-1}(x-j)(n-j-x)\prod_{c\in C}(x-c)^2,
+       \qquad\theta>0.
+\]
+Moreover $0\le P\le1$ throughout the real interval from $d-1$ to $n-d+1$. Each peak between consecutive zeros must reach one. Minimax alternation determines the interior zeros and contact points uniquely. For $d=1$ the normalized outer contact point is irrational, precluding an integer promise.
+
+\lead{Step two \quad The total displacement of the derivative roots}
+For $d\ge2$, set $h=(d-1)/2$ and $S=n/2-h$ and vary $S$ continuously. After centering and squaring the coordinate, locate the derivative roots between successive outer zeros. Let $\Delta(S)$ be the sum of the changes in their positions when the interior squared factors are included.
+
+Polynomial division over the integers implies $12T\Delta(S)\in\mathbb Z$ at admissible integer promises. On the full real domain $S>h$ the function $\Delta$ is bounded, real analytic and semialgebraic. Lemma 8 gives
+\[
+ \lim_{S\downarrow h}\Delta(S)=\frac{m(d-1)(2d-1)}{6T}
+ <\frac{m(d^2-1)}{3d}\le \lim_{S\to\infty}\Delta(S).
+\]
+Thus $\Delta$ is nonconstant and by analyticity cannot be constant on any open interval. Boundedness leaves finitely many lattice values. The preimage of each is a semialgebraic subset of the line with no interval, hence finite. This rules out even a discrete sequence escaping to infinity.
+
+\lead{Step three \quad Testing exact realizability}
+Enumerate the short lengths directly and use real algebraic sampling for the remaining finite systems of lattice equations. For integer solutions, test whether Gram matrices of Fourier coefficients before and after a query admit the required decomposition by queried position. Permutation symmetry and the orbits of a row stabilizer give a description polynomial in $T$ and $\log(n+1)$. Real polynomial constraints express positive semidefiniteness, permitting an exact zero-error test.
+\lead{Four queries and four accepted weights} The analytic bounds give $8\le n\le112$. Of $18\,697$ candidate configurations of interior zeros, five satisfy the derivative tests and four of these violate an explicit value bound. The survivor is parity on eight bits. Section~10 separately constructs the algorithm accepting weights $2,4,6$ on eight bits. \par For a complement-invariant probability table vanishing on the outer layers $E_{T-1}$, the companion criterion requires an interpolating polynomial of degree at most $2T$ with values in $[0,1]$ throughout $[T-1,n-T+1]$. A sequential query construction proves sufficiency. 
+\lead{Independent calculations}
+For two accepting layers, the long-interval argument uses prime-power valuations and the Sylvester--Schur theorem. The short-interval proof bounds the midpoint quadrature remainder on both sides. Twelve symbolic certificates for fixed low degrees cover the corresponding unbounded parameter ranges. The eight-bit calculation reconstructs the normalizing coefficients, tests the full Gram matrices of polynomial coefficients at every step and checks the final answer on all 256 inputs. Direct small-set enumeration tests orbit counts. Rational intervals test derivative-root displacements at 28 parameter choices. Eight further instances check query matrices and all layer probabilities for the companion criterion.
+\end{document}

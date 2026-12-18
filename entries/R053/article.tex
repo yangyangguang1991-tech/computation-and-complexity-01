@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R053. A critical-window loss for one linear block},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R053}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Covering and coding \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent A critical-window loss for one linear block\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For a fixed prime power \(q\), as \(n\to\infty\), fix \(p\) in (0,1) and take \(q^{m}\) rows with \(m=np+O(\sqrt{n}).\) The mean coverage of independent uniform rows exceeds the optimum single linear block for \(q=2,\allowbreak 3.\) The proposed mean comparison reverses for \(q\ge 4.\)
+\end{abstract}
+\noindent{\small\textbf{Keywords.} covering and coding, the central layer.}\par
+\section{Hypotheses and scope}
+The reverse mean comparison does not preclude a better specific table. The comparison depends on a uniform error estimate for the optimal single-block expansion. Multiple blocks remain open.
+\section{Mathematical argument}
+At a j-position request the independent miss probability is \((1-q^{-j})^{q^{m}}.\) Normalizing by central binomial layer mass gives approximate differences 0.332747, 0.025632 and -0.083705 for \(q=2,\allowbreak 3,\allowbreak 4.\)
+\paragraph{The central layer.} When \(j = m\) and the number of rows is \(q^{m},\allowbreak\) the independent-row miss probability is \((1-q^{-m})^{q^{m}}.\) It converges to \(\exp (-1).\) This limit alone has no dependence on the field size. A comparison of signs for different alphabets must include the neighboring layers and the linear rank distribution.
+\section{Evidence and reproducibility}
+Weight the miss probabilities of the two schemes by the same layer masses. Verify the change of sign between \(q=3\) and \(q=4\) with the same normalization.
+\par\noindent The full proofs appear in \texttt{R053.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \href{https://arxiv.org/abs/2611.23827}{arXiv:2611.23827}.
+\item Dean Doron, Tal Leonov, Jonathan Mosheiff, Henrique Navas, Nicolas Resch, João Ribeiro. \emph{Discrepancy for Random Linear Codes}. \href{https://arxiv.org/abs/2606.24471}{arXiv:2606.24471}.
+\end{enumerate}\endgroup
+
+\end{document}

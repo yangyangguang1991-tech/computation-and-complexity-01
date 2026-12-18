@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R124. The length spectrum for one stabilizer space},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.15pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R124}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-1.8ex plus -.4ex minus -.2ex}{.7ex plus .14ex}%
+ {\normalfont\large\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+ {1.5ex plus .2ex minus .1ex}{-.9em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlist[enumerate]{itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Quantum error correction \hfill Spectrum and finite checks\par}
+\vspace{5pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent The length spectrum for one stabilizer space\par}
+\vspace{5pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For rank \(r\ge 3\) put \(b_r=\lceil (2^r-1)/3\rceil\). A pure stabilizer code detecting every single-site Pauli and maximal against arbitrary complex extensions is proposed to exist exactly at \(n=b_{r}\) or \(n\ge b_{r}+2.\)
+\end{abstract}
+\noindent{\small\textbf{Keywords.} quantum error correction, a syndrome count.}\par
+\section{Hypotheses and scope}
+The ranks-three and four computations are finite tests. This is a distance-two detection problem. Along \(b_{r}\) and \(b_{r}+1\) the ratio to the unrestricted minimum has lower and upper limits two and four respectively, using the asymptotic value of the unrestricted minimum.
+\paragraph{Comparison with distance three.} \href{https://pages.mtu.edu/~jbierbra/HOMEZEUGS/Quantd321Jan09.pdf#page=2}{Bierbrauer, Theorem 1, p.~2}, classifies the lengths of distance-three stabilizer codes with prescribed redundancy. Detecting single-site Pauli errors requires distance two. Maximality under extension imposes a separate requirement and does not follow just from a length spectrum.\par
+\section{Mathematical argument}
+Syndrome lines cover every nonzero label and their alternating forms sum to zero. At rank three the multiset counts for lengths two, three, four and five are 0,7,0,49. Adding two or three lines supplies all larger increments.
+\paragraph{A syndrome count.} Each site contributes at most three nonzero binary syndromes, one for each nonidentity Pauli. To cover all \(2^{r}-1\) nonzero syndromes therefore requires \(n\ge\lceil(2^r-1)/3\rceil\). For \(r = 3\) and \(r = 4\) these lower bounds are three and five. The additional alternating-form constraint is needed for the exceptional length.\par For rank at least three, maximality is against arbitrary complex extensions. Syndrome coverage is necessary, while the alternating-form condition rules out the excess of one position.
+\section{Evidence and reproducibility} \par The argument assumes rank at least three. The small-rank enumeration checks only the listed finite instances.\par
+The test enumerates repeated lines as multisets. The spectrum itself uses the form-sum obstruction and a construction by rank recursion, followed by increments two and three.
+\par\noindent The full proofs appear in \texttt{R124.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+\item Daniel Gottesman. \emph{Stabilizer Codes and Quantum Error Correction}. \href{https://arxiv.org/abs/quant-ph/9705052}{arXiv:quant-ph/9705052}.
+\item Sixia Yu, Juergen Bierbrauer, Ying Dong, Qing Chen, C.H. Oh. \emph{All the stabilizer codes of distance 3}. \href{https://arxiv.org/abs/0901.1968}{arXiv:0901.1968}.
+\item Valery (Binyamin)Grishin, Aryeh Lev Zabokritskiy (Yohananov). \emph{The strengthened quantum Hamming bound of Yu, Lai, and Oh}. \href{https://arxiv.org/abs/2610.30088}{arXiv:2610.30088}.
+\end{enumerate}\endgroup
+
+\end{document}

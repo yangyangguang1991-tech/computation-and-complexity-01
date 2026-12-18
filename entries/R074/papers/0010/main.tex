@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Private-coin quantum testing with arbitrary communication budgets}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Testing with private coins}
+\fancyhead[R]{\small\color{ink}CC-01 \quad v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dt}{d_{\rm tr}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\newcommand{\HS}{\mathrm F}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\I}{I}
+\newcommand{\Prob}{\mathbb P}
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\emergencystretch=2em
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity \quad / \quad Vol. 1}}\\[1.3em]
+{\LARGE\bfseries\color{ink}Private-coin quantum testing with\\[.18em]arbitrary communication budgets}\\[.9em]
+{\small Yang-Guang Yang \qquad CC-01 \quad v1.0.0}
+\end{center}
+
+\begin{abstract}
+Suppose that one copy is available at each sender, that communication takes place simultaneously, and that there is no common seed. We give a single additive resource criterion for testing identity to a known quantum state or equality of two unknown states under an arbitrary list of per-sender budgets. The criterion permits a separate bounded entangled pair with the referee at each sender. The proof combines a pilot-weighted reconstruction frame, a one-count exchange under the multinomial law and a swap contraction between two different factorizations of the input. The construction does not search for a single homogeneous subpopulation of senders.
+\end{abstract}
+
+\section{Result}
+The dimension of the input is $D\ge2$. The known finite list of senders has different positive integer label counts $k_i$, quantum dimensions $q_i$ and optional resource dimensions $e_i$. Delete the entries with $k_iq_i=1$. Each sender gets a fresh copy of the unknown state and sends one classical label and one quantum register to the referee. There is no feedback or inter-sender communication. Independent private coins are allowed. The protocol can supply each sender with one part of a known pure state of Schmidt rank at most $e_i$, with the other part held by the referee. These states are input-independent and form a product across senders. There is no other shared resource. Set
+\[
+ K_i=\min\{k_iq_i^2,Dq_i e_i,D^2\},\qquad S=\sum_i K_i .
+\]
+The ordinary unassisted problem has $e_i=1$. In certification, the target $\sigma$ is known and we test $\rho=\sigma$ versus $\|\rho-\sigma\|_1\ge\eps$ in the worst case over both states. For two-state closeness there is an independent second list providing $\sigma$ instead, with arbitrary capacities and any number of senders. Compute $S_\rho,S_\sigma$ separately and use $S=\min(S_\rho,S_\sigma)$ for this task. The decoder can measure the messages jointly.
+
+\begin{theorem}\label{th:private}
+For $0<\eps\le1/16384$ at success probability $2/3$, in both problems
+\[
+ S\ge C D^3/\eps^2\quad\text{is sufficient},\qquad
+ S\ge c D^3/\eps^2\quad\text{is necessary},
+\]
+with absolute constants. All encoders in the sufficient direction can be fixed in advance.
+\end{theorem}
+
+The communication model follows \cite{CDSW}. For the classical Gaussian comparison see \cite{CN}. The two lists need not agree in any parameter. The companion papers \cite{R55,R56} treat homogeneous limited randomness, and obtain a different, pairwise threshold for heterogeneous testing with unrestricted public coins in the unassisted case. In the homogeneous private case the theorem reproduces the bound in those papers. The extension to arbitrary lists requires combining quadratic tests across incompatible quantum dimensions. Adding separate cell-wise tests would instead incur a sum of squared cell resources. We first establish a weighted frame lemma which uses a number of pilot observations proportional to the number of labels, even if there are very many distinct settings.
+
+\section{A pilot-weighted dual frame}
+Let $\mathcal H$ be a real Hilbert space of finite dimension. For each setting $i$ let $a_{ij}\in\mathcal H$ be fixed frame vectors indexed by $b$ possible labels $j$. They may include zero vectors. Let $m$ be the number of settings. For each setting read $b$ independent pilot labels with probabilities $p_{ij}$, independently across settings, and write $N_{ij}$ for the respective counts. Suppose that for \emph{every} table of such counts one has
+\[
+ w_{ij}=(1+N_{ij})^{-1},\qquad
+ G=\sum_{ij}w_{ij}|a_{ij}\rangle\langle a_{ij}|\succeq \kappa I,\qquad \kappa>0.
+\]
+Define $B_{ij}=w_{ij}G^{-1}a_{ij}$. In particular $\sum |B_{ij}\rangle\langle a_{ij}|=I$ holds exactly, for every pilot outcome.
+
+\begin{lemma}\label{lem:exchange}
+Uniformly over the label distributions,
+\[
+ \E\sum_{ij} p_{ij}|B_{ij}\rangle\langle B_{ij}|
+ \preceq \frac{C_0}{b\kappa} I
+\]
+for an absolute constant $C_0$. There is no upper frame hypothesis.
+\end{lemma}
+\begin{proof}
+Fix a vector $z$ and write $r=(i,j)$ for a label in setting $i$. Let $s$ run through labels in the same setting. Exchange the distinguished draw of one observation with an independent draw in that setting. Equivalently, conditioning on each of the $b$ draws in turn gives, for any scalar function $f_r$ of the entire table,
+\begin{equation}\label{eq:exch}
+ p_r\E f_r(N)=\frac1b\E\left[N_r\sum_{s:\,i(s)=i(r)}
+ p_s f_r(N-\mathbf e_r+\mathbf e_s)\right].
+\end{equation}
+Terms with $N_r=0$ are zero and need no shifted evaluation. For instance on the right, before the replacement, each distinguished observation has probability $p_r$ of being $r$. Replacing that observation by an independent one recovers the original product law.
+
+For the fixed unshifted table define $u_r=\sqrt{w_r}\,a_r$, $h_r=\langle z,G^{-1}u_r\rangle$ and $P_{sr}=\langle u_s,G^{-1}u_r\rangle$. Then $P$ is an orthogonal projection and
+$\sum_r h_r^2=\langle z,G^{-1}z\rangle$. When $r\ne s$ and $N_r>0$, the shifted Gram is
+\[
+ G'=G+\lambda u_r u_r^\top-\gamma u_s u_s^\top,\qquad
+ 0\le\lambda=1/N_r\le1,\quad 0\le\gamma=1/(N_s+2)\le1/2 .
+\]
+Thus $G'\succeq G/2$. Applying the rank-one inverse formula for the addition and then the subtraction gives
+\[
+ |\langle u_s,(G')^{-1}u_r\rangle|
+ =\frac{|P_{sr}|}{(1+\lambda P_{rr})
+  (1-\gamma\langle u_s,(G+\lambda u_ru_r^\top)^{-1}u_s\rangle)}
+ \le 2|P_{sr}|.
+\]
+Also $\langle u_r,(G')^{-1}u_r\rangle\le2$. Expanding
+$(G')^{-1}=G^{-1}-G^{-1}(G'-G)(G')^{-1}$ on the vector $u_r$ shows
+\[
+ |\langle z,(G')^{-1}u_r\rangle|\le3|h_r|+|P_{sr}h_s|.
+\]
+For $f_r(N)=|\langle z,B_r\rangle|^2$, we therefore have
+\[
+ N_r f_r(N-\mathbf e_r+\mathbf e_s)
+ \le 72h_r^2+8P_{sr}^2 h_s^2 ,
+\]
+since $w'_r\le2w_r$ and $N_rw_r\le1$. The same bound holds without change when $r=s$. Sum \eqref{eq:exch} over $r$, using $\sum_{s:\,i(s)=i(r)}p_s=1$ and $\sum_r P_{sr}^2=P_{ss}\le1$. The result is bounded by $80\|z\|^2/(b\kappa)$. This proves the lemma.
+\end{proof}
+
+\section{A common virtual reconstruction}
+We first reduce each entanglement link to an ordinary capacity. When $q_i\ge D$, transmit the entire state. Otherwise let
+$f=\min\{e_i,\lfloor\sqrt{k_i}\rfloor,\lfloor D/q_i\rfloor\}$.
+Teleporting an $f$-factor simulates $\lfloor k_i/f^2\rfloor$ labels and a $q_i f$-dimensional quantum register. The resulting unassisted resource is at least $K_i/2$ by \cite[Section 4]{DIPE}. All these simulations use independent links and cost no shared seed.
+
+Put $N=2^{\lceil\log_2D\rceil}$ and pad the input to $N$ with zeros in the same embedding for every sender. Round the unassisted capacities to dyadic cells $(u,b)$ as follows. Take $u$ the largest power of two at most $\min(q,N)$ and $b$ the largest power of two at most $\min(k,N/u)$. If $b=1$, then $u\ge2$ and one may replace $(u,b)$ by $(u/2,2)$ by tagging two orthogonal subspaces. In all cases $b\ge2$, $bu\le N$ and $bu^2\asymp K_i$ for an original member. Indeed $u$ before retagging is within a factor two of the available capped quantum dimension and $bu$ within a factor four of the capped joint dimension. Replacing $D$ by $N<2D$ costs another absolute factor. Combine cells with identical final parameters. Write $n_g$ for each count. In a cell put $L=N/u$. All tensor factorizations split the same ordered qubit string into a prefix of dimension $L$ and suffix of dimension $u$.
+
+Use the robust POVM lemma \cite[Lemma 2.1]{R55} at one seed. We state precisely what is required. There are $m=\lceil C_1 L^2/b\rceil$ settings each having $b$ effects $E_{ij}$ on the prefix. The first $b/2$ are active. Set $a_{ij}=E_{ij}$ on active labels and zero otherwise, in the real Hermitian space with ordinary Frobenius inner product. After omitting up to $\gamma b$ active labels per setting, the retained frame operator is at least $c_1(m/L) I$ for absolute $\gamma,c_1>0$. For any pilot table, at most $\gamma b$ labels per setting have count above $1/\gamma$. Thus $G\succeq c_2(m/L)I$ by retaining just the other labels. Lemma~\ref{lem:exchange} gives, for every input state,
+\begin{equation}\label{eq:frame}
+ \E\sum_r p_r|B_r\rangle\langle B_r|\preceq C_2 I/L,\qquad
+ \E\sum_r p_r\|B_r\|_{\rm F}^2\le C_2 L.
+\end{equation}
+The second bound is the trace of the first. The first also holds on the complex matrix space by complexification. All constants here and below are absolute.
+
+For each of two independent halves of the experiment, use $b$ pilot copies per setting to choose the dual. Use $t$ fresh copies per setting for data. Given label $r=(i,j)$ the retained quantum register is the suffix of dimension $u$. Write $\rho_r=\tr_L[(E_r\otimes I)\rho]$ for the subnormalized block with trace $p_r$. The virtual reconstruction is the sum over settings of the $t$-sample averages of $B_r\otimes\text{(suffix state)}$. Inactive labels contribute zero. Conditionally on the pilots its expectation is exactly the padded $\rho$, since
+\[
+ \sum_r B_r\otimes\rho_r=\rho .
+\]
+This follows by expanding $\rho$ in a Hermitian basis of the suffix and applying the dual identity to each coefficient. No copy of the reduced quantum state is being learned classically. We now specify how to use these linear expressions as observables.
+
+\section{Cross contractions at different quantum dimensions}
+Use a common Frobenius orthonormal Hermitian basis $(H_a)_{a=1}^{N^2}$, including all directions. For a fresh message in setting $i$ define the observable $Y_a$ with label blocks
+\[
+ (Y_a)_r=\tr_L[(B_r\otimes I_u)H_a],\qquad r=(i,j).
+\]
+This is Hermitian by cyclicity in the traced factor. The virtual reconstruction $Z$ is the vector of these observables averaged over $t$ copies per setting and summed across settings. Its mean vector is $(\tr(\rho H_a))_a$ for every pilot table. Its centered covariance $C$ has entries $\E_{\rm data}[(Z_a-\E_{\rm data} Z_a)(Z_b-\E_{\rm data}Z_b)]$ at fixed pilots. The expectation here means quantum expectation in the product message state. The ordering is important. The matrix is Hermitian positive semidefinite but can have imaginary entries. Let $\bar C$ in this paragraph only denote the pilot average of $C$.
+
+For a real vector $x$ and $H=\sum x_a H_a$, discarding the squared mean bounds the averaged directional variance by
+\[
+ x^\top\bar C x\le \frac1t\E\sum_r p_r
+    \|\tr_L[(B_r\otimes I_u)H]\|_{\rm F}^2
+ \le \frac{C_2}{tL}\|H\|_{\rm F}^2.
+\]
+The last step uses \eqref{eq:frame} on each matrix entry of the suffix. We next give the quadratic bound, now using $\overline M$ to denote entrywise complex conjugation only.
+
+\begin{lemma}\label{lem:cross57}
+Let $g,h$ be any two cells, possibly identical, applied to independent data and pilots from possibly different states. Their centered covariance matrices satisfy
+\[
+ \E_{\rm pilots}\tr(C_g\overline{C_h})\le C_2^2/(t_g t_h).
+\]
+\end{lemma}
+\begin{proof}
+For a setting $i$, let $Q_i$ be the uncentered second moment matrix of its single-message vector $Y$. It is positive semidefinite. Independence of messages conditional on pilots gives $C_g\preceq t_g^{-1}\sum_i Q_i$. Complex conjugation preserves positivity, so we can substitute both uncentered upper bounds under the trace. For two settings $i,j$ from opposite sides the resulting $\tr(Q_i\overline{Q'_j})$ is precisely the expectation of the square of
+$\sum_a Y_a\otimes Y'_a$. This follows by expanding the square using the same order of multiplication in each factor.
+
+Suppose without loss of generality that the suffix dimensions are $u\le v$. Write $d=v/u$, $L=N/u$, $L'=N/v$, so $L=dL'$. Use labels $r,s$ on the two sides and the notation $B_r,B'_s$ for their duals. Identify the smaller suffix as the final factor of the larger one, with input space
+$\mathbb C^{L'}\otimes\mathbb C^d\otimes\mathbb C^u$. On the label pair the observable is, up to register ordering,
+\[
+ M_{rs}\otimes {\rm SWAP}_u,\qquad
+ M_{rs}=\tr_{L'}[(B'_s\otimes I_d)B_r] .
+\]
+Indeed we can choose a product basis on the three factors for this contraction, since orthogonal basis changes leave the summed tensor unchanged. The prefix basis contracts to the stated partial trace and $\sum_a H_a\otimes H_a$ on the common suffix is the swap. The observable square is $M_{rs}^2$ tensored with identities. Denote by $\nu_s$ the subnormalized $d$-dimensional state obtained on label $s$ after discarding the last $u$ dimensions of the second message. The sum of these second moments across all pairs of settings equals
+\[
+ \sum_{r,s} p_r\tr(\nu_s M_{rs}^2).
+\]
+
+For fixed $s$ and fixed pilots on the second side, apply \eqref{eq:frame} to the first side. For a unit vector $y$ on the $d$-factor, $\|M_{rs}y\|^2$ is a sum of $d$ squared matrix coefficients of $B_r$, each tested against a matrix of squared Frobenius norm $\|B'_s\|_{\rm F}^2$ (tensor with a rank-one matrix formed from $y$ and one basis vector). Hence
+\[
+ \E_g\sum_r p_r M_{rs}^2\preceq
+        \frac{C_2 d}{L}\|B'_s\|_{\rm F}^2 I_d.
+\]
+Now $\tr\nu_s=p'_s$. Use the second bound of \eqref{eq:frame} on the other side. The averaged sum is at most $C_2^2 d L'/L=C_2^2$. Restoring the two averaging factors proves the result.
+\end{proof}
+The factor $d$ from summing matrix coefficients cancels precisely against the ratio of prefix dimensions. Treating both covariance matrices as arbitrary real symmetric matrices would lose the common swap cancellation.
+
+\section{The collective test}
+Process the two lists separately. In cell $g$ of either list allocate two independent halves with $b_g$ pilots per setting per half and
+$t_g=\lfloor n_g/(2m_g)\rfloor-b_g$ data messages per setting per half. Drop the cell if $n_g<8m_g b_g$. Then on every retained cell $t_g\asymp n_g b_g u_g^2/N^2$. The lost resource is at most
+\[
+ O\left(N^2\sum_g b_g\right)=O(N^3)
+\]
+since, for each dyadic $u$, the sum of the powers of two $b\le N/u$ is at most $2N/u$. Under the sufficient hypothesis with a large enough constant, $T_\tau=\sum_{g\text{ in list }\tau}t_g\asymp S_\tau/D^2$ for $\tau=\rho,\sigma$. Write $T_0=\min(T_\rho,T_\sigma)$.
+
+Within each half first combine the reconstructed vectors for each source $\tau$ with its own weights $w_g=t_g/T_\tau$, and then subtract the two combined estimates. Use separate independent pilot samples for every source and half. Denote the resulting vectors of observables by $Z^{(1)},Z^{(2)}$. Conditional on all pilots each has the deterministic mean $x$ of $X=\rho-\sigma$ and $\mu=\|x\|^2=\|X\|_{\rm F}^2$. Measure the single Hermitian observable
+\[
+ Y=\sum_a Z_a^{(1)}\otimes Z_a^{(2)} .
+\]
+The entries of a vector need not commute and are never measured individually. If $C_1',C_2'$ are the two conditional centered covariances, expansion on the independent halves gives
+\[
+ \E[Y\mid{\rm pilots}]=\mu,\qquad
+ \Var(Y\mid{\rm pilots})=
+ x^\top(C_1'+C_2')x+\tr(C_1'\overline{C_2'}).
+\]
+The covariance within a half is the sum of cell covariances for both sources with squared weights. By the linear bound and Lemma~\ref{lem:cross57}, taking pilot expectations gives
+\[
+ \Var Y\le C_3\left(\mu\sum_g\frac{w_g^2}{t_g}
+       +\left[\sum_g\frac{w_g^2}{t_g}\right]^2\right)
+       \le C_5(\mu/T_0+1/T_0^2).
+\]
+Here the sums range over both lists, so $\sum_g w_g^2/t_g=1/T_\rho+1/T_\sigma$. In the null case $\mu=0$. In the alternative $\mu\ge\eps^2/D$ by the trace norm promise. With $T_0\ge C_4D/\eps^2$, thresholding at $\eps^2/(2D)$ works by Chebyshev in both cases. For certification the second list can be simulated by the referee. The pilots need no feedback and the encoders never see the other messages.
+
+\section{Converse and limitations}
+For clarity we include the short reduction to the information bounds of \cite{DIPE,R55}. Use traceless Hermitian coordinates orthonormal under $\tr(AB)/D$ in dimension $d=D^2-1$ and let $H(x)$ be their linear realization. For each effective channel $\Lambda_i$ and $\omega_i=\Lambda_i(I/D)$ define
+\[
+ x^\top F_i x=\tr(\omega_i^{-1/2}\Lambda_i(H(x)/D)
+                  \omega_i^{-1/2}\Lambda_i(H(x)/D)).
+\]
+The product-link lemma \cite[Lemma 2.1]{DIPE} gives $F_i\succeq0$ and $\tr F_i\le K_i$. Set $G=\sum_i F_i$. Project by $P$ onto the smallest $h=\lfloor d/2\rfloor$ eigenvectors of $G$. Then $\|PGP\|_{\rm F}^2\le 2S^2/d$ since its largest remaining eigenvalue is at most $2S/d$. This projection is fixed before sampling the alternative, as there is no public seed.
+
+For a standard real Gaussian $z$ put $H=H(Pz)/\sqrt h$ and condition on the event $E$ that $\|H\|_{\rm op}\le32$ and $\tr H^2/D\ge1/2$. The event has probability $1-o(1)$ as $D$ grows, by a $1/4$-net with at most $9^{2D}$ points and quadratic form variance at most $D/h$ for the first assertion, and chi-square concentration for the second. Take $\alpha=128\eps$. Then $(I+\alpha H)/D$ is a state at full trace norm at least $2\eps$ from $I/D$. For the mixture output $\Psi$ and null output $\Omega$, Schatten H\"older and the expansion into single-sender factors for two independent conditional draws give
+\begin{align*}
+ 1+\|\Psi-\Omega\|_1^2
+ &\le \tr[(\Omega^{-1/2}\Psi)^2]\\
+ &\le \Pr(E)^{-2}\E\exp(z^\top M z')
+ =\Pr(E)^{-2}\det(I-M^2)^{-1/2},\qquad
+ M=\alpha^2 PGP/h.
+\end{align*}
+Each factor before exponentiation is nonnegative with linear terms zero by trace preservation. Drop both indicators after exponentiating and integrate two independent Gaussians for the equality, when $\|M\|_{\rm op}<1$. For $S<cD^3/\eps^2$ with sufficiently small $c$ we have $\|M\|_{\rm F}\le1/20$, so half the trace norm distance is below $1/3$ for large $D$. This contradicts uniform success. In the bounded remaining dimensions two diagonal binary states separated by $2\eps$ in their first probability require $\Omega(\eps^{-2})$ informative copies by Pinsker. This proves the stated threshold. For closeness we can fix either source to the known target and simulate all of its messages locally at the referee. The other source must then separately meet the certification lower bound.
+
+The result does not assume that the same quantum dimension is sent by each node. The entanglement resources must factor across the independent links. The proof is information-theoretic. In particular it does not give an efficient spectral measurement algorithm or a deterministic efficient search for the robust frame. The companion script \texttt{verify\_public\_private.py} checks finite count-exchange and tensor-swap identities. AI tools assisted the mathematical writing and verification.
+
+\begin{thebibliography}{9}
+\bibitem{CDSW} K.~Chen, M.~Doosti, R.~Sweke and C.~Wadhwa. \emph{Distributed quantum property testing with quantum carrier pigeons}. \hx{2609.08864}, Section 1.5.
+\bibitem{CN} C.~L.~Canonne and Nimitt. \emph{Distributed Gaussian mean testing under communication constraints}. \hx{2605.29426}, Theorem 1.3.
+\bibitem{R55} Y.-G. Yang. \emph{Distributed quantum certification, closeness testing and tomography}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R069/papers/0002/main.pdf}{CC-01, R069, v1.0.0}.
+\bibitem{DIPE} Y.-G. Yang. \emph{Distributed inner product estimation with classical and quantum messages}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R071/papers/0005/main.pdf}{CC-01, R071, v1.0.0}.
+\bibitem{R56} Y.-G. Yang. \emph{Heterogeneous communication for quantum certification and tomography}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R072/papers/0005/main.pdf}{CC-01, R072, v1.0.0}.
+\end{thebibliography}
+\end{document}

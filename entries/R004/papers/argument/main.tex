@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R004. The five-vertex path revisited},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R004}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Classical graph algorithms\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R004}{R004}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}The five-vertex path revisited\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+We reproduce Fairfax-Ball’s result for the five-vertex path. Uniform output is in the closure, and no finite strictly positive rate vector attains it. The classification through order four is also prior work.
+\end{abstract}
+\noindent\textbf{Keywords.} Random greedy sampling, exponential races, paths, total variation distance.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}The five-vertex obstruction}
+Fairfax-Ball classifies all graphs of order at most five. The unique exception to exact uniformity, up to isomorphism, is \(P_5\). We give an endpoint-event proof and reproduce his approximating rates and total variation formula.\par
+\par\medskip\noindent\textbf{Question.}\enspace
+Can fixed positive rates on every finite simple graph make the output of greedy sampling uniform on its maximal independent sets?\par
+\textbf{Theorem 1 (Fairfax-Ball, minimum order).} The answer is negative. The path \(P_5\) is a counterexample of minimum order.\par
+A maximal independent set is maximal under inclusion. Draw independent exponential clocks with rates fixed before any arrivals. Scan vertices by increasing time and accept a vertex if no neighbor has already been accepted. We make no assertion about dependent clocks or adaptive rates.\par
+\textbf{Theorem 2 (module substitution).} Start with a single vertex and close the class under disjoint union, join and substitution into the four-vertex path. For any positive activities \(z_v\), one can choose rates so the probability of each maximal independent set \(I\) is proportional to \(\prod_{v\in I}z_v\).\par
+\subsection*{\raggedright\color{ink}An endpoint-event proof on the five-vertex path}
+Number the vertices of \(P_5\) consecutively. Write \(a,b,c,d,e>0\) for the rates and \(S=a+b+c+d+e\). There are four maximal independent sets,\par
+\[\begin{aligned} A&=\{1,3,5\},&
+B&=\{1,4\},\\
+C&=\{2,4\},&
+D&=\{2,5\}.\end{aligned}\]
+Conditioning on the first vertex gives\par
+\[\begin{aligned} P(B)&=\frac{ad}{S}\left(\frac{1}{c+d+e}+\frac1{a+b}\right),\\
+P(C)&=\frac{bd}{S}\left(\frac1{d+e}+\frac1{a+b}\right),\\
+P(D)&=\frac{be}{S}\left(\frac1{d+e}+\frac1{a+b+c}\right).\end{aligned}\]
+For \(B\), vertex \(1\) or \(4\) must arrive first. If \(1\) wins, the residual path \(3,4,5\) must select \(4\), which occurs with probability \(d/(c+d+e)\). If \(4\) wins, the edge \(1,2\) must select \(1\), with probability \(a/(a+b)\). Weight the cases by \(a/S\) and \(d/S\). For \(C\) the first vertex is \(2\) or \(4\), leaving the edge \(4,5\) or \(1,2\), respectively. Reflection gives the formula for \(D\).\par
+Uniformity implies \(P(B)=P(C)=P(D)=1/4\). In particular,\par
+\phantomsection\label{sec:argument-2}
+\[ \frac ab=\frac{1/(d+e)+1/(a+b)}{1/(c+d+e)+1/(a+b)}>1.\]
+The inequality is strict because \(c>0\). Comparing \(D\) and \(C\) also gives\par
+\[ \frac ed=\frac{1/(d+e)+1/(a+b)}{1/(d+e)+1/(a+b+c)}>1.\]
+Hence \(a>b\) and \(e>d\).\par
+For \(C\) to occur, \(T_2<T_1\) and \(T_4<T_5\) are necessary. For example, if \(T_1<T_2\), the only neighbor of \(1\) has yet to arrive, so \(1\) must be accepted. The argument at vertex \(5\) is identical.\par
+These two events involve disjoint pairs of independent clocks. Consequently,\par
+\[ P(C)\le\Pr(T_2<T_1)\Pr(T_4<T_5)=\frac b{a+b}\frac d{d+e}<\frac14.\]
+This contradicts uniformity. \hfill\(\square\)\par
+The proof allows arbitrary positive real rates, including asymmetric choices.\par
+\par\medskip\noindent\textbf{Minimality.}\enspace
+The disjoint union of graphs admitting a uniform law also admits one, since the outputs in the components are independent. At a join, rescale the child rates so their sums are proportional to their numbers of maximal independent sets. The first child selected blocks all others. Within each child the minimum arrival time is independent of its order by memorylessness.\par
+Thus induction applies when the graph or its complement is disconnected. The base case of one vertex is immediate.\par
+If both are connected and \(2\le n\le4\), then \(2(n-1)\le\binom n2\), forcing \(n=4\).\par
+Both graphs must then be trees. A four-vertex tree is a star or a path. A star has disconnected complement, leaving only the path.\par
+On \(P_4\), rates \((14,10,9,12)\) work. Conditioning on the first vertex gives\par
+\[\begin{aligned}P(\{1,3\})&=\frac{9+14\cdot9/(9+12)}{45}=\frac13,\\
+P(\{1,4\})&=\frac{14\cdot12}{45}\left(\frac1{9+12}+\frac1{14+10}\right)=\frac13,\\
+P(\{2,4\})&=\frac{10+12\cdot10/(14+10)}{45}=\frac13.\end{aligned}\]
+This proves minimality. Uniqueness among the five-vertex graphs follows from the cited classification and is unnecessary for the argument here.\par
+\subsection*{\raggedright\color{ink}Approximating uniformity}
+Use Fairfax-Ball's rates \((1,1,\varepsilon,1,1)\) with \(\varepsilon>0\). Substitution gives\par
+\[ P(B)=P(D)=\frac1{2(\varepsilon+2)},\qquad P(C)=\frac1{\varepsilon+4},\]
+\[ P(A)=\frac{\varepsilon^2+4\varepsilon+2}{(\varepsilon+2)(\varepsilon+4)}.\]
+Only \(A\) has probability above \(1/4\). The total variation distance from the uniform law \(U\) is therefore its excess,\par
+\[ d_{\mathrm{TV}}(P_\varepsilon,U)=P(A)-\frac14=\frac{\varepsilon(3\varepsilon+10)}{4(\varepsilon+2)(\varepsilon+4)}.\]
+This equals \(5\varepsilon/16+O(\varepsilon^2)\) as \(\varepsilon\downarrow0\). The uniform law belongs to the closure of the attainable laws, and no positive rate vector attains it.\par
+\subsection*{\raggedright\color{ink}Prescribing a law on the four-vertex path}
+Let \(p,q,r>0\) sum to one. In order, these are the desired probabilities of \(\{1,3\},\{1,4\},\{2,4\}\).\par
+For rates \(a,b,c,d\) write \(\alpha=a/(a+b)\), \(\beta=d/(c+d)\), \(t=(a+b)/(a+b+c+d)\). Expanding over the possible first vertices gives\par
+\[ P(\{1,4\})=\alpha\beta,\]
+\phantomsection\label{sec:argument-3}
+\[ P(\{1,3\})=(1-\beta)[1-(1-\alpha)t],\]
+\[ P(\{2,4\})=1-P(\{1,4\})-P(\{1,3\}).\]
+Choose \(\alpha\) strictly between \(q/(q+r)\) and \(p+q\). Such a choice exists since\par
+\[ (p+q)-\frac{q}{q+r}=\frac{pr}{q+r}>0.\]
+\[ \text{Set}\qquad\beta=\frac q\alpha,\qquad t=\frac{1-\beta-p}{(1-\beta)(1-\alpha)}.\]
+The lower bound on \(\alpha\) gives \(1-\beta>p\), so \(t>0\). The upper bound gives \(p>\alpha-q=\alpha(1-\beta)\), so \(t<1\). Also \(0<\alpha,\beta<1\). Thus the rates\par
+\[ (a,b,c,d)=\bigl(\alpha t,(1-\alpha)t,(1-\beta)(1-t),\beta(1-t)\bigr)\]
+are strictly positive and sum to one. Substitution gives the required probabilities. For rational targets the midpoint choice gives rational rates, which may be scaled to integers.\par
+\subsection*{\raggedright\color{ink}Substitution of modules}
+Let \(H\) have vertices \(1,\ldots,k\). Replace \(i\) by a nonempty graph \(G_i\) and preserve its edges. Add all edges between \(G_i\) and \(G_j\) precisely when \(ij\in E(H)\).\par
+Write \(R_i\) for the sum of rates in module \(i\), \(M_i\) for its first arrival and \(\Pi_i\) for its internal order. Subtracting \(t\) conditional on all times exceeding \(t\) leaves independent clocks with their original rates. Hence for every order event \(E\),\par
+\[ \Pr(M_i>t,\Pi_i\in E)=e^{-R_it}\Pr(\Pi_i\in E)\qquad(t\ge0).\]
+The pairs \((M_i,\Pi_i)\) are independent across modules. Run greedy sampling on \(H\) in increasing order of \(M_i\). A module whose first vertex is accepted blocks every neighboring module completely. A blocked module accepts no vertex. Induction over the minima shows that the selected template set \(S\) consists precisely of the modules contributing to the final output.\par
+The event specifying \(S\) depends only on the minima. Hence the internal orders conditional on \(S\) retain their original independent laws.\par
+A maximal independent set in the substituted graph \(G\) is uniquely given by a maximal independent set \(S\) of \(H\) and maximal independent sets \(I_i\) of \(G_i\) for \(i\in S\). Indeed, a missing undominated module or a nonmaximal internal set would allow an additional vertex. Conversely, these maximality conditions block every excluded vertex. With \(Z_i=\sum_{I_i\in\mathcal M(G_i)}\prod_{v\in I_i}z_v\), we obtain\par
+\[ Z(G)=\sum_{S\in\mathcal M(H)}\prod_{i\in S} Z_i.\]
+Choose template rates \(R_i\) implementing the law for activities \(Z_i\). Rescale the internal rates of each module to total \(R_i\), preserving its order law. For \(I=\bigcup_{i\in S}I_i\) the probability is\par
+\[\frac{\prod_{i\in S}Z_i}{Z(G)}\prod_{i\in S}\frac{\prod_{v\in I_i}z_v}{Z_i}
+=\frac{\prod_{v\in I}z_v}{Z(G)}.\]
+The singleton and edgeless templates are deterministic. For a complete template take rates proportional to the activities. For \(P_4\) use the inversion just proved. Induction under substitution now proves Theorem 2 without claiming that these templates exhaust all attainable graphs. \hfill\(\square\)\par
+\subsection*{\raggedright\color{ink}Exact checks by permutation enumeration}
+For each permutation \(\pi\) compute its Plackett--Luce probability \(\prod_{j=1}^n\lambda_{\pi_j}/(\sum_{h=j}^n\lambda_{\pi_h})\) and add this mass to its greedy output. This calculation is independent of the first-vertex expansion.\par
+On \(P_5\), sum over all \(120\) orders for each of \(1{,}024\) rate vectors in \(\{1,2,3,4\}^5\). The checks cover the three displayed formulas and the endpoint bound. On \(P_4\) the inversion is tested on \(216\) positive rational weight triples and on \((14,10,9,12)\). The total variation formula is checked at \(\varepsilon=10^{-j}\) for \(0\le j\le4\).\par
+\phantomsection\label{sec:argument-4}
+Finite tests illustrate the output distribution. The impossibility proof uses relations that hold at every strictly positive rate vector.\par
+Ordering independent exponential clocks produces a Plackett–Luce ranking. At each step a remaining vertex is chosen with probability proportional to its rate.\par
+On a graph, accepting a vertex precisely when it has no previously accepted neighbor gives a random greedy maximal independent set. This process also appears in the literature on parking and random sequential adsorption.\par
+Meyfroyt’s work on degree-dependent threshold rules in random sequential adsorption on trees tunes activation probabilities. Here the graph is finite and the parameters are positive exponential rates. The prescribed object is the joint output law on all maximal independent sets.\par
+The five-vertex path refutes the assertion that every graph admits uniform sampling by a fixed positive rate vector. This restriction leaves the complexity of general uniform sampling open. The approximating family and its exact total variation distance are due to Fairfax-Ball.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}An algebraic certificate and checks on the boundary}
+The endpoint argument can also be written as a strict determinant inequality. This recovers the obstruction used in the classification by Fairfax-Ball.\par
+\paragraph{Conditional probabilities.} Partition the vertices into the two outer pairs and the central vertex. Set \(L=a+b\) and \(R=d+e\), so \(S=L+R+c\). The three two-vertex outcomes have probabilities
+\[\begin{aligned}P(B)&=\frac{ad}{L(R+c)}, & P(D)&=\frac{be}{R(L+c)},\\ P(C)&=\frac{bd(L+R)}{SLR}, &P(A)&=1-P(B)-P(C)-P(D).\end{aligned}\]
+To verify the factorizations, use \(1/(R+c)+1/L=S/[L(R+c)]\) and \(1/R+1/(L+c)=S/[R(L+c)]\). All denominators are positive.\par
+Condition on the event that vertex \(3\) is not accepted. The remaining accepted pair must be \(B,C\) or \(D\). In particular equality of these three probabilities forces
+\[\frac ab=\frac{(R+c)(L+R)}{SR}=1+\frac{cL}{SR},\qquad \frac ed=\frac{(L+c)(L+R)}{SL}=1+\frac{cR}{SL}.\]
+These identities imply \(bd/(LR)<1/4\). Since \(P(C)=(bd/LR)(L+R)/S\), we obtain the strict inequality \(P(C)<1/4\) even before using the value of \(P(A)\).\par
+
+
+\paragraph{Determinant form.} Let \(x=P(B)\), \(y=P(C)\), \(z=P(D)\). Then \(P(A)y-xz=y-(x+y)(y+z)\). The event that vertex \(4\) is accepted is contained in \(T_4<T_5\) and the analogous containment holds at vertex \(2\).\par
+
+
+The direct endpoint comparison already excludes a uniform law. For a comparison of the two methods, the determinant can be evaluated without assuming \(x=y=z\).\par
+
+
+Set \(u=b/L\), \(v=d/R\), and \(h=(L+R)/S\). Since \(c>0\), we have \(0<h<1\) and both \(R/(R+c)<h\) and \(L/(L+c)<h\). Moreover, \(y=uvh\).\par
+\[x+y=v\left((1-u)\frac{R}{R+c}+uh\right)<vh,\]
+\[y+z=u\left(vh+(1-v)\frac{L}{L+c}\right)<uh.\]
+
+Multiplication yields \((x+y)(y+z)<uvh^2<uvh=y\). Thus
+
+\[P(A)P(C)-P(B)P(D)>0.\]
+\phantomsection\label{sec:argument-6}
+This strict inequality rules out the uniform law for all positive rates. At the boundary \(c=0\), the argument requiring strict positivity no longer applies.\par
+\paragraph{Boundary law.} As \(c\) tends to zero with all other rates fixed, the two outer pairs decide the output. The expressions simplify to
+\[(P(A),P(B),P(C),P(D))\longrightarrow\frac1{LR}(ae,ad,bd,be).\]
+For a direct coupling, first sample the four outer arrival times and choose an independent unit exponential variable \(E\). Set \(T_3=E/c\). Almost surely \(T_3\) eventually exceeds all four outer arrival times. Each endpoint pair has accepted its earlier vertex by then, and \(3\) is accepted exactly when both endpoints \(1,5\) were selected.\par
+The four boundary probabilities are equal precisely when \(a=b\) and \(d=e\). In the symmetric family \(a=b=d=e=1\), the exact deviation is
+\[d_{\mathrm{TV}}(P_c,U)=\frac{c(3c+10)}{4(c+2)(c+4)}.\]
+
+
+The derivative at zero is \(5/16\), in agreement with the linear term. No positive \(c\) gives equality.\par
+
+
+
+\paragraph{Consistency of the four-vertex inversion.} On \(P_4\) the two parameters \(\alpha,\beta\) control choices within the two outer pairs, and \(t\) controls their relative total rates. The relation \(q=\alpha\beta\) determines \(\beta\) once \(\alpha\) has been chosen.\par
+For \(p=q=r=1/3\), the permitted interval is \((1/2,2/3)\). Its midpoint is \(7/12\), so \(\beta=4/7\) and \(t=8/15\). Scaling the resulting vector by \(45\) gives \((14,10,9,12)\).\par
+
+
+
+
+More generally, the length \(pr/(q+r)\) is positive for every strictly positive triple. Rationality of the midpoint then explains why integer rates suffice for positive rational target laws.\par
+
+
+\phantomsection\label{sec:argument-7}
+\paragraph{Checking a substitution.} Conditional on the selected template set \(S\), the probability of the internal sets is \(\prod_{i\in S}w(I_i)/Z_i\). The template probability is \(\prod_{i\in S}Z_i/Z(G)\). Multiplication cancels the internal partition functions, including when a selected module is a singleton.\par
+
+
+The permutation computation uses exact rational weights. For each rate vector the probabilities over all orders sum to one by successive normalization of the exponential race. Aggregation over orders is thus a direct check of the formulas for the four outcomes.\par
+
+
+
+
+\paragraph{Related models.} The product of successive choice probabilities is the Plackett--Luce law. See R.~L. Plackett, \href{https://doi.org/10.2307/2346567}{\emph{The Analysis of Permutations}}, \emph{Applied Statistics} \textbf{24}(2), 193--202. Guiver and Snelson study inference under this ranking model. Here the exponential race supplies the order, and the greedy map then sends several different orders to the same independent set.\par
+
+
+Bermolen, Jonckheere and Moyal analyze a random sequential adsorption model on random graphs. The local acceptance rule connects that model to greedy independent sets.\par
+
+
+Meyfroyt studies threshold rules on random trees. The adjustable parameters in the present problem are the positive rates of independent clocks on a fixed finite graph.\par
+\phantomsection\label{sec:argument-8}
+The inverse problem prescribes a complete distribution over maximal independent sets. Prescribing the activation probability of an individual vertex is a different constraint.\par
+\phantomsection\label{sec:argument-9}
+\paragraph{Conclusion.} The obstruction is specific to the class of laws produced by static exponential clocks.\par
+On the five-vertex path let \(a,\allowbreak b,\allowbreak c,\allowbreak d,\allowbreak e\) denote the strictly positive rates in order. Equal probabilities for the four maximal independent sets force \(a>b\) and \(e>d\). To obtain \{2,4\}, the second clock must precede the first and the fourth must precede the fifth. These independent events have joint probability strictly below 1/4, a contradiction.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item John Fairfax-Ball. \emph{Uniformising random greedy maximal independent sets on graphs with at most five vertices}. \url{https://arxiv.org/abs/2611.26675}
+\item John Fairfax-Ball. \emph{Uniform sampling on cographs by joins and disjoint unions}. \url{https://github.com/jfairfaxball-348/Inverse-Greedy/blob/147660f8b53ffdd412417ba9282a605c4c31b507/proof/JOIN_COGRAPHS.md}
+\item John Fairfax-Ball. \emph{Approximate uniformity on the five-vertex path}. \url{https://github.com/jfairfaxball-348/Inverse-Greedy/blob/9d9287177e4c9fd96099d9d429c698c4537142f8/proof/P5_APPROXIMATE_UNIFORMITY.md}
+\item J. Guiver and E. Snelson. \emph{Bayesian inference for Plackett-Luce ranking models}. \url{https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/plackett.pdf}
+\item P. Bermolen, M. Jonckheere and P. Moyal. \emph{The jamming constant of uniform random graphs}. \url{https://doi.org/10.1016/j.spa.2016.10.005}
+\item T. M. M. Meyfroyt. \emph{Degree-dependent threshold-based random sequential adsorption on random trees}. \url{https://doi.org/10.1017/apr.2018.14}
+\end{enumerate}\endgroup
+\end{document}

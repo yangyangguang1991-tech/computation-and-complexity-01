@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R093. Finite exceptions at the symmetric query limit},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.15pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R093}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-1.8ex plus -.4ex minus -.2ex}{.7ex plus .14ex}%
+ {\normalfont\large\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+ {1.5ex plus .2ex minus .1ex}{-.9em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlist[enumerate]{itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Quantum queries \hfill Mathematical result\par}
+\vspace{4pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Finite exceptions at the symmetric query limit\par}
+\vspace{4pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For fixed exact budget \(T\) and a nonconstant symmetric promise on exactly \(2T+1\) weights, only finitely many cases beyond generalized Deutsch-Jozsa and complements are proposed. At \(T\ge 2\) the list size is at most \(T^{O(T)}.\)
+\end{abstract}
+\noindent{\small\textbf{Keywords.} quantum queries, uniqueness on the promised weights.}\par
+\enlargethispage{0.65\baselineskip}
+\section{Hypotheses and scope}
+The function is defined only on the promised layers. The cardinality estimate concerns exceptional cases at fixed query budget and gives no bound on the time required to generate the complete list.
+\section{Mathematical argument}
+Generate candidate lengths and accepted weights from the root constraints, identify complements by a fixed label convention and test quantum realizability. For \(T=2\) on six bits, accepting weights \(1,5\) and rejecting \(0,3,6\) leaves \(2,4\) outside the promise.
+\paragraph{Uniqueness on the promised weights.} A real polynomial of degree at most \(2T\) is uniquely determined by its values on \(2T+1\) distinct weights. The difference of two interpolants would have more roots than its degree. This proves uniqueness of the candidate polynomial, leaving realizability by a query algorithm as an independent requirement. Twelve symbolic certificates at fixed small degrees apply on their entire parameter intervals. The finite exclusions involve 18,697 candidate configurations of interior zeros. Rational interval checks of the displacement of derivative roots for 28 parameter choices serve a different purpose from the exclusion. Checks of the query matrices and all weight probabilities in eight cases are finite tests.
+\section{Evidence and reproducibility}
+Check candidate root sets before identifying complementary labels. For each remaining set, distinguish the polynomial constraints from the conditions for quantum realizability.
+\par\noindent\small For proofs see \texttt{R093.pdf}. \texttt{EVIDENCE.md} lists sources and pages. \texttt{REPRODUCE.md} describes the checks.
+\par\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\normalsize\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item Zekun Ye, Yunqi Huang, Lvzhou Li, Shenggen Zheng. \emph{A tight lower bound on exact quantum query complexity for symmetric Boolean functions}. \href{https://arxiv.org/abs/2612.12924}{arXiv:2612.12924}.
+\item Guoliang Xu, Songyao Xue, Haoran Zhang, Mengfan Wu. \emph{Estimating Exact Quantum Query Complexity: Bounds and NP-Hardness}. \href{https://arxiv.org/abs/2612.09507}{arXiv:2612.09507}.
+\item Daowen Qiu and Shenggen Zheng. \emph{Characterizations of symmetrically partial Boolean functions with exact quantum query complexity}. \href{https://arxiv.org/abs/1603.06505}{arXiv:1603.06505}. The generalized Deutsch--Jozsa family provides an exact promise-problem benchmark.
+\item Andris Ambainis, Jānis Iraids and Juris Smotrovs. \emph{Exact quantum query complexity of EXACT and THRESHOLD}. \href{https://arxiv.org/abs/1302.1235}{arXiv:1302.1235}. These total symmetric functions provide exact query benchmarks.
+\item Guoliang Xu et al.. \emph{Exact Quantum Query Complexity of the Five-Bit Symmetric Boolean Function EXACT(3,4)}. \href{https://arxiv.org/abs/2610.24518}{arXiv:2610.24518}. Their theorem gives four queries when the accepted weights on five bits are three and four.
+\end{enumerate}\endgroup
+
+\end{document}

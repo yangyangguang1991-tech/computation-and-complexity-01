@@ -1,0 +1,159 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Purity lower bounds from weighted measurement overlaps}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Weighted measurement overlaps}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Purity lower bounds\\[.22em]from weighted measurement overlaps}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+This addendum to \cite{Main} replaces a uniform overlap hypothesis by a weighted fourth moment. The bounds now cover randomly drawn schedules of bases and, by a separate criterion, the balanced local basis construction of \cite{Pairs} in dimensions requiring no padding. We retain the nonadaptive single-copy model with classical messages.
+\end{abstract}
+
+\section{Schedules and results}
+Use the model and notation of \cite{Main}. Write $P_i=v_iv_i^*$ for the distinct rank-one projectors in a refinement of every prescribed measurement. At seed $s$ and position $t\in[T]$ the refined measurement has effects $w_{sti}P_i$, with $\sum_i w_{sti}P_i=I$ in dimension $D$. Set
+\[
+ b_{sti}=w_{sti}/D,\qquad a_{si}=\sum_t b_{sti},\qquad
+ K_{ij}=|\langle v_i,v_j\rangle|^2,\qquad
+ \Gamma_{ss'}=\sum_{i\ne j}a_{si}a_{s'j}K_{ij}^2 .
+\]
+The weights $a_{si}/T$ are probabilities obtained by picking a position uniformly and measuring the maximally mixed state.
+
+\begin{theorem}\label{th:lower}
+Suppose that $\Gamma_{ss'}\le C T^2/D^2$ for every pair of seeds, including equal seeds, with fixed $C\ge1$. For $0<\eps\le1/8$, estimating $\tr(\rho^2)$ to additive error $\eps$ with probability at least $2/3$ for every state requires
+\[
+ T=\Omega_C\left(\max\{\sqrt D,D^{2/3}R^{-1/3}\}\right)
+\]
+copies, where $R$ is the seed count. The same conclusion holds for estimating $\tr(\rho\sigma)$ on two arbitrary states, with $T$ their total copy count.
+\end{theorem}
+
+The hypothesis includes any collection of mutually unbiased bases. It also covers, with probability at least $1-\delta$ for $R=1$ and $C=2/\delta$, arbitrary prescribed repetitions of independently Haar-drawn bases. Indeed a pair of vectors from independent such bases has expected fourth overlap $2/(D(D+1))$, so Markov's inequality suffices. The schedule must be fixed before the input is chosen.
+
+\begin{theorem}\label{th:full}
+Suppose instead that the full sums, including identical directions, satisfy
+\[
+ \Gamma_{ss}+\sum_i a_{si}^2\le C T^2/D^{4/3}
+\]
+for each seed. Then both problems at the same accuracy and success probability require $\Omega_C(D^{2/3})$ copies for any seed count.
+\end{theorem}
+
+Here is a concrete example related to \cite{Pairs}. Suppose $D=Ld$ with $d\asymp D^{1/3}$. For each orthogonal decomposition into $L$ blocks of dimension $d$, use $\ell\asymp d$ mutually unbiased bases within each block, with a common setting number across the blocks. A measurement reads the block and the local basis outcome, possibly followed by coarsening. Within each decomposition the settings are used equally often. There can be arbitrary proportions across decompositions and any number of them. If a decomposition has $t$ measurements, the refined weights are $t/(D\ell)$ per ray. Identical rays contribute $t^2/(D\ell)$ to the full sum. Different settings in the same block contribute $L\ell(\ell-1)(t/(D\ell))^2$ in total, and all other terms vanish. Thus the full sum is $O(t^2/(Dd))$. The square root of the full sum is the Frobenius norm of $\sum_i a_{si}|P_i\rangle\langle P_i|$ on the matrix space with Frobenius inner product. By the triangle inequality, summing over decompositions gives the hypothesis of Theorem~\ref{th:full}. This matches the order of the deterministic endpoint construction of \cite{Pairs} for the indicated dimensions and balanced schedules, even allowing arbitrary postprocessing.
+
+\section{The Gram matrix of observed directions}
+Fix a seed, omit its index and set $\Gamma=\Gamma_{ss}$. Throughout $T\le D^{2/3}$. Use the comparison process $Q$ of \cite{Main}, with count $N_i(t)$ through time $t$ and transition probabilities
+\[
+ q_{ti}=\frac{b_{ti}(1+N_i(t-1))}{1+d_t},\qquad
+ d_t=\sum_j b_{tj}N_j(t-1)\le T/D.
+\]
+Its count bounds in \cite[Lemma 2.1]{Main} do not use the uniform overlap condition.
+
+\begin{lemma}\label{lem:gram}
+For each fixed $\delta>0$, under $Q$ the probability that the Gram matrix of the distinct observed directions differs from the identity by operator norm more than $\delta$ is
+\[
+ O_\delta(\Gamma+T^4/D^3).
+\]
+\end{lemma}
+\begin{proof}
+Generate an independent proposal $Y_t$ at every step with probabilities $b_{ti}$. The transition can be realized by using that proposal with probability $1/(1+d_t)$ or otherwise repeating an old observation with probabilities proportional to $b_{ti}N_i(t-1)$. Every distinct observation occurs among the proposals. Define a Hermitian matrix
+\[
+ M_{rt}=L(Y_r,Y_t),\qquad L(i,j)=\mathbf 1_{\{i\ne j\}}\,v_i^*v_j .
+\]
+The off-diagonal Gram matrix of the distinct observed directions is a principal submatrix of $M$. We bound $\E\tr M^6$ by expanding over closed walks of length six in the time indices. Adjacent indices, including across the closing edge, must be different. Repetitions in the following argument refer to time indices, irrespective of whether their proposed rays coincide.
+
+First note that the matrix with entries $\sqrt{b_{ri}}L(i,j)\sqrt{b_{tj}}$ has operator norm at most $2/D$ and Frobenius norm at most $1/\sqrt D$. Without the indicator the operator bound is $1/D$ by $\sum_i b_{ri}P_i=I/D$ on each side. The removed diagonal has operator norm at most $1/D$. The Frobenius estimate follows by averaging $K_{ij}$. Similarly, for every fixed $i$, $\sum_j b_{tj}|L(i,j)|^2\le1/D$. Therefore any path of length $h\ge2$ whose internal vertices are singleton time indices has, after averaging over these internal proposals, magnitude at most
+\[
+ D^{-1}(2/D)^{h-2}
+\]
+for fixed endpoint proposals. This follows from the Euclidean norms at the ends and the operator norms for the middle edges.
+
+Classify the walks by the number of distinct time indices. The number of patterns for each case is an absolute constant.
+\begin{itemize}
+\item With six indices, the average is a trace of six weighted matrices as above. Two Frobenius and four operator norms give $O(D^{-5})$. With five indices there is just one repeated vertex. Split into two paths starting and ending at that vertex to get $O(D^{-4})$.
+\item With four indices the multiplicities are $3,1,1,1$ or $2,2,1,1$. In the first pattern three length-two paths give $O(D^{-3})$. In the second, collapse the two singleton vertices along their paths. Their elimination contributes $O(D^{-2})$ and leaves at least two direct edges between the two repeated vertices. The expectation of the product of the absolute values of these two edges is at most $1/D$.
+\item With three indices the multiplicities are $3,2,1$ or $2,2,2$. In the first case the triply visited vertex alternates with the others. Integrating the singleton gives $1/D$ as a bound and leaves a fourth power of an edge magnitude. Summing over all assignments gives $O((T/D)\Gamma)$. In the second case every pair has two edges. Bound the product of two squared edge magnitudes by the average of their fourth powers. For each resulting term integrate the vertex absent from that fourth power using the remaining squared edge. The same summed bound follows.
+\item With two indices the sixth power of an edge magnitude is at most its fourth power, so the sum is at most $\Gamma$.
+\end{itemize}
+Consequently $\E\tr M^6=O(T^6/D^5+T^5/D^4+T^4/D^3+(T/D)\Gamma+\Gamma)$. Markov's inequality proves the lemma.
+\end{proof}
+
+\section{Prediction and completion}
+Let $P$ be the transcript law for a common Haar pure state. We claim that
+\begin{equation}\label{eq:tv}
+ \TV(P,Q)=O\left(\sqrt{T^3/D^2+\Gamma}+T^3/D^2+\Gamma\right).
+\end{equation}
+As in the proof of \cite[Lemma 3.2]{Main}, stop at the first triple or violation of the Gram bound with the constant $\delta$ of the tilted Gaussian lemma \cite[Lemma 3.1]{Main}. The stopping probability under $Q$ is $O(T^3/D^2+\Gamma)$ by Lemma~\ref{lem:gram} and the count estimates. For a history before stopping and a candidate next ray $i$ define
+\[
+ u_{ti}=\sum_{j\ne i:\,N_j(t-1)>0}K_{ij}.
+\]
+The $P$ transition is $p_{ti}=w_{ti}\E_{\rm tilt}|v_i^*g|^2/(D+t-1)$ for standard complex Gaussian $g$ reweighted by the squared absolute value of the product of its previously observed linear forms.
+
+We give the details needed for large individual overlaps. Temporarily remove all $r=N_i(t-1)\le2$ occurrences of $i$ from the tilt. With $z$ the remaining distinct Gaussian coordinates, $G$ their original covariance, and $c$ their vector of original covariances with $v_i^*g$, we have $\|c\|^2=u_{ti}\le1+\delta$ by the Gram bound. Regression gives
+\[
+ v_i^*g=c^*G^{-1}z+\sqrt{1-c^*G^{-1}c}\,\xi
+\]
+under the reduced tilt, with $\xi$ an independent standard Gaussian. The tilted Gaussian lemma bounds the $2j$th moment of the first term in absolute value by $O(u_{ti}^j)$ for $j=1,2,3$. Expansion and circular symmetry give $j!+O(u_{ti})$ for the corresponding absolute moments of $v_i^*g$. Taking the ratio for $j=r+1$ and $j=r$ restores the original tilt. Its denominator is at least $r!$. Indeed for any polynomial tilt $|f(g)|^2$ with holomorphic $f$, rotate $v_i^*g$ to the first coordinate and expand $f$ in that coordinate. The squared norms of the monomials after an additional factor $|g_1|^{2r}$ change from $k!$ to $(k+r)!$, with distinct monomials orthogonal. This argument also gives a lower bound of one for the fully tilted second moment. Consequently
+\[
+ p_{ti}=b_{ti}\big(1+r+O(u_{ti}+T/D)\big),\qquad p_{ti}\ge b_{ti}/2 .
+\]
+The conditional relative entropy of $Q$ against $P$ is at most $\sum_{i:b_{ti}>0}(q_{ti}-p_{ti})^2/p_{ti}$, hence at most $O((T/D)^2+\sum_i b_{ti}u_{ti}^2)$.
+
+By the proposal construction in Lemma~\ref{lem:gram}, $u_{ti}$ is bounded by the sum over $s<t$ of $|L(i,Y_s)|^2$. This sum has mean at most $T/D$ and variance at most $\sum_{j\ne i}a_j K_{ij}^2$. It follows that $\sum_{t,i} b_{ti}\E_Q u_{ti}^2\le T^3/D^2+\Gamma$. Summing the relative entropies up to the stopping time, applying Pinsker's inequality and adding the stopping probability under $Q$ proves \eqref{eq:tv}.
+
+\begin{proof}[Proof of Theorem~\ref{th:lower}]
+The mixed prior, artificial product mixture $M$ and estimate of $\mathrm{KL}(Q\|M)$ in \cite[Sections 4 and 5]{Main} are unchanged. In the comparison of that prior to $M$, let $\mathcal J=\{j:\sum_{s'}a_{s'j}\ge\theta/T\}$ for the small constant $\theta$ of \cite{Main}. The cross-direction fluctuation $\Delta_i=\sum_{j\in\mathcal J,j\ne i}X_j K_{ij}$ uses independent mean-zero variance-one variables $X_j$. At seed $s$ the squared Hellinger estimate in \cite[Lemma 4.1]{Main} uses the sum
+\[
+ \sum_i a_{si}\E\Delta_i^2
+ =\sum_i a_{si}\sum_{j\in\mathcal J,j\ne i}K_{ij}^2
+ \le\frac T\theta\sum_{s'}\Gamma_{ss'}
+ \le\frac{C RT^3}{\theta D^2}.
+\]
+This is the required bound. In \eqref{eq:tv} the term $\Gamma$ is at most $CT^2/D^2$. The final comparison of priors in \cite[Section 6]{Main} now applies unchanged, including its square-root bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:full}]
+Write $U$ for the independent law with probabilities $b_{ti}$, obtained on $I/D$. By the formula for $q_{ti}$ and \cite[Lemma 2.1]{Main},
+\[
+ {\rm KL}(Q\|U)\le\sum_i\E_Q\log(N_i(T)!)\le
+ \sum_i\E_Q\binom{N_i(T)}2=O\left(\sum_i a_i^2\right).
+\]
+If $T\le c D^{2/3}$, Pinsker's inequality and \eqref{eq:tv} give $\TV(P,U)<1/4$ for $c$ sufficiently small depending on $C$. This holds for each seed and hence also for the joint transcript including the seed. Estimating purity would distinguish these priors at variation distance at least $1/3$, a contradiction. Both theorems extend to two-state estimation by using identical inputs.
+\end{proof}
+
+Neither criterion gives the full unrestricted nonadaptive lower bound. This addendum is an alternative extension of the main note and does not alter its proof.
+\begin{thebibliography}{9}
+\bibitem{Main} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R074}{R074}, \emph{Purity lower bounds for incoherent measurement directions}.
+\bibitem{Pairs} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R074}{R074}, \emph{Estimating quantum purity by matching block labels}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,571 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Extremal promises in exact quantum query complexity}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Extremal symmetric promises}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\calT}{\mathcal T}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\un}{\mathrm{Unif}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\bz}{\boldsymbol z}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\DJob}{\mathrm{DJ}}
+\newcommand{\QE}{Q_{\rm E}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\sffamily COMPUTATION AND COMPLEXITY}\\[10pt]
+{\LARGE\bfseries\color{ink} Extremal promises in exact quantum\\[3pt]query complexity}\\[9pt]
+{\large A finite list of exceptions at each query budget}\\[6pt]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+We study symmetric partial Boolean functions on exactly $2T+1$ Hamming layers computable with $T$ exact quantum queries. At every fixed $T$, the generalized Deutsch--Jozsa family and its output complement account for all but finitely many such promises across all input lengths. We give an algorithm that takes $T$ alone and produces the complete exceptional list. Its cardinality is at most $T^{O(T)}$ for $T\ge2$. The key invariant is a sum of exterior critical points in the squared coordinate. Integrality puts the sum, after centering, on a fixed lattice. Weighted polynomial approximation makes it a bounded, nonconstant, analytic semialgebraic function of length. An exact Gram matrix test resolves the remaining feasibility questions. We also give explicit lists through four queries and for two accepting layers at every budget. The general result is an effective classification. It leaves open a simple uniform description of the exceptional lists.
+\end{abstract}
+
+\section{Question and answer}
+A promise consists of disjoint nonempty sets $A,D\subseteq\{0,\ldots,n\}$ of accepting and rejecting Hamming weights. At each listed weight all strings are promised and have the same answer. The task uses the usual bit oracle, with unrestricted input-independent unitaries and workspace. Write $\QE$ for the minimum number of queries giving certainty on every promised input. Throughout,
+\[
+                 |A|+|D|=2T+1,\qquad T\ge1,\qquad n\ge 2T.
+\]
+We may exchange the two answers to arrange $v=|A|\le T$. Put
+\[
+ E_j=\{0,\ldots,j-1\}\cup\{n-j+1,\ldots,n\},
+ \qquad w_j(x)=\prod_{i=0}^{j-1}(x-i)(n-i-x).
+\]
+The empty set and product apply at $j=0$. Write $\DJob_{n,T}$ for $A=\{n/2\}$, $D=E_T$ when $n$ is even.
+
+Ye, Huang, Li and Zheng \cite[Theorems 1.1, 1.3 and Section 5]{ye} established the layer bound, characterized $v=1$ and asked for the characterization without that restriction. Xu, Xue, Zhang and Wu \cite[Section 3.4.2]{xu} also study the equality case. The exact query lower bound is $T$ here. The upper bound on $\DJob_{n,T}$ is known \cite{qiu,ye}.
+
+\begin{theorem}[Classification by finite lists]\label{th:main}
+There is a terminating algorithm with sole input $T$ producing a finite list $\mathcal L_T$ of triples $(n,A,D)$ with $2\le |A|\le T$. In the above orientation,
+\[
+ \QE=T\quad\Longleftrightarrow\quad
+ (A,D)=\DJob_{n,T}\ \text{for even }n
+ \quad\text{or}\quad(n,A,D)\in\mathcal L_T .
+\]
+For $T\ge2$, $|\mathcal L_T|\le T^{O(T)}$. Consequently, at every fixed $T$, for all sufficiently large $n$ the number of extremal functions, counting both orientations, is two for even $n$ and zero for odd $n$.
+\end{theorem}
+The algorithm in Section~\ref{sec:list} gives the list over unbounded $n$ before a particular instance is supplied. It uses sampling over the reals and a finite exact test. The bound on the number of triples is separate from runtime. No assertion of efficient exact semidefinite programming is needed.
+
+\begin{theorem}[Explicit cases]\label{th:small}
+The two-accepting-layer part of $\mathcal L_T$ consists of the total function $n=2T$, $A=\{T-1,T+1\}$ for each $T\ge2$, and one additional triple at $T=2$, namely $(6,\{1,5\},\{0,3,6\})$. All of $\mathcal L_T$ for $T\le4$ is as follows. Each set in the last column specifies one total function.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+$T$ & proper partial exceptions & total exceptions at $n=2T$, given by $A$\\
+\midrule
+1 & none & none\\
+2 & the six-bit triple above & $\{1,3\}$\\
+3 & none & $\{2,4\}$, $\{1,3,5\}$\\
+4 & none & $\{3,5\}$, $\{2,4,6\}$, $\{1,3,5,7\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+For $T=1$ the case with two accepting weights in the original orientation is the complement of $\DJob_{n,1}$. The proof of Theorem~\ref{th:small} is independent of the real algebraic sampling step.
+
+\section{Geometry forced by equality}\label{sec:geom}
+Set
+\[
+                 m=v-1,\qquad d=T-m,\qquad |D|=2d+m .
+\]
+We use the symmetric sum-of-squares decomposition as in \cite[Lemmas 2.3 and 3.1]{ye}. A $T$-query algorithm gives degree at most $2T$ polynomials
+\begin{equation}\label{eq:sos}
+ P=\sum_{j=0}^T w_j A_j,\qquad R=\sum_{j=0}^T w_j B_j,
+ \qquad P+R=1 ,
+\end{equation}
+where $A_j,B_j$ are sums of squares of real polynomials of degree at most $T-j$. These are the average acceptance and rejection probabilities on integer layers. The last identity holds polynomially since $n+1\ge2T+1$. All weights $w_j$ are nonnegative at integer arguments in $[0,n]$ and on the real interval $[T-1,n-T+1]$. The integer points with $P\in\{0,1\}$ are exactly $A\cup D$ by the layer bound applied to the extended promise. Indeed an average equal to an endpoint forces every input in its layer to have that probability.
+
+\begin{lemma}\label{lem:inside}
+One has $D=E_d\cup C$ with $|C|=m$. Every point of $C$ lies strictly between $\min A$ and $\max A$.
+\end{lemma}
+\begin{proof}
+For $j<d$, at least $2d+m-2j>T-j$ points of $D$ are outside $E_j$, so every polynomial squared in $A_j$ vanishes identically. Hence $P$ vanishes on $E_d$. Also $B_d=0$ since all $m+1$ points of $A$ are outside $E_d$. Write
+\[
+                         G=\sum_{j<d} w_j B_j.
+\]
+It equals 1 on $E_d$ and has at least double zeros on $A$. Rolle's theorem supplies $2(d-1)$ distinct derivative roots in the gaps between consecutive points of the two end runs, another $m+1$ at $A$, and $m$ between successive points of $A$. Their total is $2T-1$, exhausting the degree. Thus $G$ decreases strictly from 1 to 0 between $d-1$ and $\min A$ and increases strictly from 0 to 1 between $\max A$ and $n-d+1$.
+
+If $j>d$ and $B_j\ne0$, at least $j-d+1$ members of $A$ must be in $E_j$ by the root bound $T-j$. Each side holds at most $j-d$ of them, so both sides are represented. Any integer in $[d,n-d]$ strictly outside the span of $A$ then belongs to $E_j$. Consequently $R=G$ at every such integer and cannot equal 1 there.
+\end{proof}
+
+\begin{lemma}\label{lem:pure}
+If $A\subseteq[T,n-T]$, then
+\[
+          P(x)=\theta w_d(x)\prod_{c\in C}(x-c)^2,\qquad
+          \theta>0,\qquad 0\le P\le1\ \text{on }[d-1,n-d+1].
+\]
+This hypothesis always holds for $n>8T^3$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:inside}, the points in $C$ are also central. Root counting kills $B_j$ for $j\ge d$ and $A_j$ for $j>d$, and gives the displayed factorization for $A_d$. Now $R=G\ge0$ on the stated interval. For the length bound write $M=\|P\|_{\infty,[0,n]}$. Markov's polynomial inequality gives $\|P'\|_\infty\le 8T^2 M/n$. A maximizing point is within $1/2$ of a grid point, so $M\le1+4T^2M/n$. When $n>8T^3$,
+$\|P'\|_\infty\le8T^2/(n-4T^2)$. Since $P(0)=P(n)=0$, the distance from any point of $A$ to either end is greater than $T-1/2$.
+\end{proof}
+
+\section{The continuous family}\label{sec:family}
+Assume $m\ge1$. Translate the weight coordinate by $n/2$, setting $t=x-n/2$. Let
+\[
+ h=(d-1)/2,\quad h_j=j-h\ (0\le j<d),\quad S=n/2-h,\quad
+ b_j=(S+h_j)^2,\quad L=S-h.
+\]
+We now allow any real $S>h$. The translated weight is
+$W_S(t)=\prod_{j=0}^{d-1}(b_j-t^2)$, positive on $(-L,L)$ and zero at its endpoints. For a monic polynomial $p$ of degree $m$ consider the norm of $\sqrt{W_S}\,p$ on $[-L,L]$.
+\begin{lemma}\label{lem:alt}
+There is a unique minimizer $p_S$. Its parity is $m$ modulo two. It has $m$ simple roots $c_1<\cdots<c_m$ interlacing exactly $m+1$ norm contacts $\alpha_1<\cdots<\alpha_{m+1}$ starting and ending with a contact. The derivative of $F_S=W_Sp_S^2$ has only simple real roots. In Lemma~\ref{lem:pure}, the centered $C$ and $A$ are these roots of $p_S$ and contacts, respectively.
+\end{lemma}
+\begin{proof}
+Bounded norms bound the coefficients by evaluating at $m$ fixed interior points after subtracting the leading monomial. Compactness gives a minimizer. Its norm is positive and the contact set is finite since $W_Sp^2$ is a nonconstant polynomial. If the ordered contacts have fewer than $m$ changes of sign of $p$, put one zero in each gap across a sign change and choose the overall sign of their product to agree with $p$ on the contacts. This polynomial has degree $<m$. Subtracting a small positive multiple decreases the norm, by uniform sign agreement in neighborhoods of the contacts and strict slack on their compact complement. Conversely, at $m+1$ alternating contacts a strictly better monic polynomial would force at least $m$ zeros of the difference. The average of two minimizers is also a minimizer. At its alternating contacts both summands agree, proving uniqueness. Reflection now gives parity.
+
+The alternating contacts and the $m$ intervening roots yield $2m+1$ distinct roots of $F_S'$. Another $2(d-1)$ occur in the gaps between adjacent outer zeros on the two sides. This exhausts $2T-1$. For the candidate in Lemma~\ref{lem:pure} each gap between successive zeros on $[-L,L]$ has exactly one maximum by the same derivative count, or by strict concavity of the logarithm in each gap. The $m+1$ accepting points must be all these maxima. They alternate in sign for the unsquared polynomial.
+\end{proof}
+
+When $d=1$, $p_S$ is proportional to $U_m(t/S)$, where $U_m(\cos u)=\sin((m+1)u)/\sin u$. This follows directly by alternation. The largest contact divided by $S$ is $\cos(\pi/(2m+2))$. Twice this number is an algebraic integer (a root of unity plus its inverse) strictly between 1 and 2. It cannot be rational, ruling out this case whenever Lemma~\ref{lem:pure} applies.
+
+\section{A discrete obstruction from exterior critical points}\label{sec:trace}
+Henceforth $d\ge2$ and $m\ge1$. In the squared coordinate $y=t^2$, parity gives the monic polynomial
+\[
+ D_S(y)=\prod_{j=0}^{d-1}(y-b_j)\prod_{i=1}^{m}(y-c_i^2),
+ \qquad F_S(t)=(-1)^d D_S(t^2).
+\]
+The paired roots $c_i$ give the appropriate multiplicities. In $(b_j,b_{j+1})$ let $y_j$ be the unique root of $D_S'$, and $y_j^0$ the corresponding derivative root for the product over $b_j$ alone. Define the displacement
+\begin{align}
+ \Delta(S)&=\sum_{j=0}^{d-2}(y_j-y_j^0)
+ =\sum_{j=0}^{d-2}y_j-(d-1)S^2-\frac{(d-1)(d^2-1)}{12}. \label{eq:trace}
+\end{align}
+Indeed the derivative of a degree $d$ polynomial has root sum $(d-1)/d$ times the original root sum, and $V:=\sum_jh_j^2=d(d^2-1)/12$.
+
+\begin{lemma}[Fixed lattice and bounded range]\label{lem:lattice}
+On $(h,\infty)$ one has $0\le\Delta(S)\le32T^4$. At any integral promise satisfying Lemma~\ref{lem:pure}, $12T\Delta(S)\in\ZZ$.
+\end{lemma}
+\begin{proof}
+Let $M_b(y)=\sum_\ell 1/(y-b_\ell)$. On each outer gap it decreases from positive to negative infinity. Adding $\sum_i1/(y-c_i^2)>0$ moves its zero rightward. For $S\le2h$ the total displacement is at most $(d-1)(3h)^2$. Otherwise normalize $F_S$ by its maximum on $[-L,L]$. Its derivative has norm at most $4T^2/L$ by Markov's inequality. The first and last contacts are each at least $L/(4T^2)$ from the closer endpoint. All $c_i$ lie between them, so $b_0-c_i^2\ge L^2/(4T^2)$. The added sum is at most $4mT^2/L^2$. On a gap of length $g$ the two neighboring poles give $-M_b'\ge8/g^2$, and $g\le4S$. Since $S/L\le2$, the displacement per gap is at most $32mT^2$.
+
+For lattice membership differentiate the integer polynomial
+$w_d(x)\prod_{c\in C}(x-c)^2$ in the original coordinate. Divide by the monic integer polynomial $\prod_{u\in A\cup C}(x-u)$. The division is exact by Lemma~\ref{lem:alt}. Its quotient in $\ZZ[x]$ equals
+\[
+      (-1)^d 2T \prod_{j=0}^{d-2}\big((x-n/2)^2-y_j\big).
+\]
+The coefficient two degrees below the leading one shows that $4T\sum_j y_j$ is integral, since the corresponding coefficient inside the product is
+$\binom{2d-2}{2}n^2/4-\sum_j y_j$. Finally $2S$ is integral and \eqref{eq:trace} gives the assertion.
+\end{proof}
+
+\begin{lemma}[Dependence on length]\label{lem:analytic}
+The function $\Delta$ is real analytic and semialgebraic on $(h,\infty)$.
+\end{lemma}
+\begin{proof}
+For analyticity use the $m$ coefficients below the leading term of $p_S$, its positive weighted norm $H$, and the $m+1$ contacts as variables. At the contacts impose
+\[
+ (\sqrt{W_S}\,p_S)(\alpha_i)=(-1)^{m+1-i}H,\qquad
+ (\sqrt{W_S}\,p_S)'(\alpha_i)=0.
+\]
+In the first equations the derivatives in the contact variables vanish. The block in the coefficients and $H$ is invertible. A kernel element would be a polynomial of degree $\le m-1$ whose weighted values alternate with equal magnitude at $m+1$ points. Nonzero magnitude forces at least $m$ zeros and zero magnitude forces the zero polynomial. The remaining diagonal block is invertible by simplicity in Lemma~\ref{lem:alt} and nonzero contact values. The analytic implicit function theorem applies. The local solutions keep the interlacing and, by the count of derivative roots, remain global minimizers. Uniqueness identifies the branches. The exterior roots are also simple.
+
+For semialgebraicity use the following polynomial conditions with real variables $S,c_i,\alpha_i,u_j,B$. Set $F=W_S\prod_i(t-c_i)^2$ and impose
+\begin{align}
+ S&>h,\quad B>0,\quad -L<\alpha_1<c_1<\alpha_2<\cdots<c_m<\alpha_{m+1}<L,\nonumber\\
+ F(\alpha_i)&=B,\qquad F'(\alpha_i)=0\quad(1\le i\le m+1),\label{eq:system}\\
+ S+h_j&<u_j<S+h_{j+1},\qquad F'(u_j)=0\quad(0\le j\le d-2).\nonumber
+\end{align}
+The derivative count on both sides, including the negative exterior gaps by Rolle's theorem, leaves no other critical points. Hence the specified contacts are equal global peaks on the inner interval, their signs before squaring alternate, and Lemma~\ref{lem:alt} implies uniqueness for each $S$. We have $u_j^2=y_j$. Projecting this system with \eqref{eq:trace} gives the graph by real quantifier elimination.
+\end{proof}
+
+\begin{lemma}[Separation of the two limits]\label{lem:limits}
+For $d\ge2$, $m\ge1$,
+\[
+ \lim_{S\downarrow h}\Delta(S)=\frac{m(d-1)(2d-1)}{6T}
+ \quad<\quad\frac{m(d^2-1)}{3d}
+ \quad\le\quad \lim_{S\to\infty}\Delta(S).
+\]
+\end{lemma}
+\begin{proof}
+As $S\downarrow h$, $L\downarrow0$, all $c_i^2$ tend to zero, and the $m$ nonexterior derivative roots of $D_S$ are in $[0,L^2]$ by interlacing with multiplicities. Subtracting the two derivative root sums leaves in the limit
+\[
+ \left(\frac{T-1}{T}-\frac{d-1}{d}\right)\sum_{j=0}^{d-1} j^2.
+\]
+This is the first expression.
+
+For the other limit set $t=Lx$. The weight $\sqrt{W_S(Lx)}/S^d$ converges uniformly on $[-1,1]$ to $(1-x^2)^{d/2}$. The monic polynomials $p_S(Lx)/L^m$ converge coefficientwise to the unique monic minimizer for this limiting weight. Indeed a monic trial polynomial gives a uniform norm bound. Evaluation at $m$ fixed interior points gives coefficient compactness. Every subsequential limit minimizes the limiting norm, and the alternation proof still applies. Thus $c_i/S\to\rho_i$ for $m$ simple interior roots $\rho_i$. Put $K=\sum_i(1-\rho_i^2)^{-1}\ge m$.
+
+Scale $y=S^2+2S\xi$. The exterior poles become $h_\ell+h_\ell^2/(2S)$. Write $M_S(\xi)$ for the sum of their simple reciprocals, with limit $M(\xi)=\sum_\ell1/(\xi-h_\ell)$. In each gap the rescaled $y_j^0$ solves $M_S=0$ and the rescaled $y_j$ solves
+\[
+        M_S(\xi)+\sum_i\frac{2S}{S^2+2S\xi-c_i^2}=0 .
+\]
+The extra term equals $(2/S)(K+o(1))$ uniformly on compact subintervals of the limiting gaps. Both roots converge to the unique zero $\gamma_j$ of $M$ there, by bracketing it from either side. The mean value theorem and local convergence of the derivatives give
+\[
+          y_j-y_j^0\ \longrightarrow\
+          \frac{4K}{\sum_\ell(\gamma_j-h_\ell)^{-2}} .
+\]
+To sum, the rational function $1/M(x)$ has simple poles at the $\gamma_j$ with residues $-1/\sum_\ell(\gamma_j-h_\ell)^{-2}$. Since $\sum h_\ell=0$, its expansion at infinity starts with $x/d-V/(d^2 x)+O(x^{-2})$. Matching the coefficient of $1/x$ gives the limit $4KV/d^2$. The strict comparison follows from $T=d+m>d$.
+\end{proof}
+
+\section{Generating the list from the query budget}\label{sec:list}
+For $m=1,\ldots,T-1$, take $d=T-m$.
+\begin{enumerate}
+\item For $2T\le n\le 8T^3$ enumerate all disjoint sets of the required sizes, using Lemma~\ref{lem:inside} to prune them.
+\item For $n>8T^3$ skip $d=1$ by Section~\ref{sec:family}. For $d\ge2$ and each integer $0\le k\le384T^5$, solve \eqref{eq:system} together with
+\[
+      12T\left(\sum_{j=0}^{d-2}u_j^2-(d-1)S^2-
+                       \frac{(d-1)(d^2-1)}{12}\right)=k.
+\]
+Retain $n=2(S+h)>8T^3$, $A=\{n/2+\alpha_i\}_i$ and $D=E_d\cup\{n/2+c_i\}_i$ only when $n$ and all weights are integral and in range.
+\item Apply the exact feasibility test of Section~\ref{sec:test} to each triple. Output the ones passing the test.
+\end{enumerate}
+Here the second step is a finite enumeration. A level set of $\Delta$ is semialgebraic in one variable, hence a finite union of points and intervals. A nondegenerate interval is impossible by analyticity, connectedness and Lemma~\ref{lem:limits}. This also rules out infinite discrete sequences approaching either boundary. For each permitted $S$ the variables in \eqref{eq:system} are unique. Algorithms sampling all connected components therefore give every solution exactly as real algebraic numbers, for which integrality is decidable. The system has $O(T)$ variables and polynomials of degree $O(T)$. The singly exponential component bound and sampling results in \cite[Theorems 2.16--2.17]{basu} give a bound $T^{O(T)}$ on the total number of points even after summing over $m,k$. The short-length step also contributes at most $T^{O(T)}$ triples. Lemmas~\ref{lem:pure} and \ref{lem:lattice} prove exhaustiveness.
+
+\section{An exact test with polynomial description size}\label{sec:test}
+We spell out the last filter to avoid equating the two sum-of-squares conditions with quantum realizability in general. It uses the Gram matrix method for query algorithms \cite{mjm} in a Fourier basis. For an arbitrary symmetric promise of size $2T+1$ it has description size polynomial in $T$ and $\log(n+1)$.
+
+Use signs $z_i=(-1)^{x_i}$ and a dummy index with phase 1. This is the usual bit query after a basis change on the answer qubit, with an extra register to retain indices on the trivial phase subspace. After $t$ queries expand the state as
+$\sum_{|U|\le t}v_U\chi_U(z)$, where $\chi_U=\prod_{i\in U}z_i$. Let $H_t$ be the matrix of inner products of the coefficient vectors, indexed by subsets of size at most $t$. Start with $H_0=[1]$. For each $t=1,\ldots,T$ impose
+\begin{equation}\label{eq:gram}
+ H_{t-1}=J_t+\sum_{i=1}^n M_{t,i},\qquad
+ H_t=X_0J_t X_0^\top+\sum_{i=1}^n X_i M_{t,i} X_i^\top .
+\end{equation}
+All summands before embedding are positive semidefinite. The map $X_i$ sends coordinate $U$ to $U\triangle\{i\}$ in the next index space and $X_0$ simply embeds. At the end split $H_T=H^0+H^1$ into two positive semidefinite matrices.
+
+These requirements describe exactly the attainable coefficient Grams. A projection onto prequery indices gives the split, and the phase query toggles subsets. Conversely, choose vector realizations of the split in orthogonal spaces. Their direct sums have exactly the previous Gram, so an input-independent isometry sends every previous coefficient vector to its required direct sum simultaneously. With extra space it extends to a unitary. The final split works the same way for the measurement. Real parts of Hermitian solutions preserve all real equations and positivity on real vectors. A simultaneous permutation average preserves feasibility, including the layer probabilities, with $M_{t,i}$ transported to $M_{t,\pi(i)}$.
+
+Consequently invariant real entries are indexed by
+$a=|U|$, $b=|V|$, $c=|U\cap V|$, and for $M_{t,i}$ also the membership of $i$ in each set. In the sum over $i$ the four multiplicities are $c,a-c,b-c,n-a-b+c$. For the second equality in \eqref{eq:gram}, toggle the two memberships first when looking up the entry and take zero for an absent index. Let $h_{abc}$ be the entry of $H^1$. Put $e=a+b-2c$ and
+\[
+ K_e(w)=\sum_{\ell=0}^e(-1)^\ell\binom w\ell\binom{n-w}{e-\ell}.
+\]
+At each listed weight $w$ require
+\begin{equation}\label{eq:prob}
+     \sum_{a,b,c} h_{abc}\binom{e}{a-c}\binom{n-e}{c}K_e(w)=f(w)
+\end{equation}
+over feasible triples. For a fixed symmetric difference of size $e$ the two binomials count ordered pairs with that difference. Summing its character over differences gives $K_e(w)$. This proves the formula, equivalently for the layer average. Since the algorithm is normalized on every input, the endpoint equations suffice for exactness.
+
+\paragraph{Testing positivity in small dimension.}
+For a symmetric real invariant matrix $M$ take one row $U$ per group orbit. For each such row form the matrix $Z_U$ whose columns are the indicator vectors of the orbits of the stabilizer of $U$ on the index set. Test
+\[
+                         Z_U^\top M Z_U\succeq0
+\]
+for all these representatives. If $M$ has a negative eigenvalue, translate an eigenvector nonzero at a chosen coordinate so that it is nonzero at its representative $U$. Average over the stabilizer of $U$. Its coordinate there is unchanged, so the negative eigenvalue is witnessed in this smaller space. The reverse implication follows by restriction.
+
+For a distinguished index $i$ use permutations of the other $n-1$ elements, with membership of $i$ as a flag. In either case, on the remaining ground set an orbit of the stabilizer is determined by the subset sizes inside and outside the fixed row. Thus each test has dimension $O((T+1)^2)$. Inside a region of size $q$ the number of pairs of respective sizes $a',b'$ and intersection $c'$ is
+\[
+ \binom q{a'}\binom{a'}{c'}\binom{q-a'}{b'-c'}.
+\]
+Multiply the counts for the two regions, adjust for the flags and sum over the two intersection sizes to obtain each reduced entry. Infeasible choices have count zero. This gives polynomially many entries and equations with coefficients of polynomial bit length, since only $O(T)$ elements need be selected in any binomial. Writing each smaller matrix as $Y^\top Y$ with a square real matrix $Y$ gives an existential polynomial system, decidable exactly over the reals. This proves the filter and completes Theorem~\ref{th:main}. \hfill$\square$
+
+\section{Two accepting weights at any query budget}\label{sec:two}
+Here $m=1$, $d=T-1\ge1$. By Lemma~\ref{lem:inside}, the extra zero $c$ is strictly between the two accepting weights. This forces $A_T=0$ and
+$P(x)=\theta w_d(x)(x-c)^2$ with $\theta>0$. It is bounded by 1 on $[d,n-d]$. If $c>n/2$, reflection of the larger accepting point increases $P$ strictly, a contradiction. Reflecting the smaller handles $c<n/2$. Thus $c=N=n/2$ is integral, and symmetry forces $A=\{N-z,N+z\}$ with $1\le z\le r=N-d$. The function
+\[
+                  s\prod_{j=r+1}^{r+d}(j^2-s)
+\]
+is maximized on $[0,r^2]$ at $s=z^2$. At the endpoint $z=r$ the left derivative gives $\sum_{j=r+1}^{r+d} r^2/(j^2-r^2)\le1$. The first term rules out $r\ge3$, and the first two rule out $r=2,d\ge2$. This leaves $r=1$ and $(r,d)=(2,1)$. We prove below that the interior equation
+\begin{equation}\label{eq:arith}
+            \sum_{j=r+1}^{r+d}\frac{z^2}{j^2-z^2}=1,\qquad r>z\ge1,
+\end{equation}
+has no solution in integers $r,z,d$ with $d\ge1$.
+
+\subsection{Long intervals}
+Let $k=2z$, $u=r+1-z$, and $H(u,k)=\sum_{i=0}^{k-1}1/(u+i)$. Partial fractions and cancellation turn \eqref{eq:arith} into
+\begin{equation}\label{eq:H}
+                        H(u,k)-H(u+d,k)=4/k.
+\end{equation}
+By strict convexity of $f(x)=z^2/(x^2-z^2)$ on $x>z$, midpoint integration gives
+\[
+  1<\int_{r+1/2}^\infty f(x)\,dx=z\operatorname{arctanh}(z/(r+1/2)).
+\]
+Hence $r+1/2<z\coth(1/z)<z^2+1/3$, so $r\le z^2-1$. Here and below we use
+\begin{equation}\label{eq:coth}
+ 1+t^2/3-t^4/45<t\coth t<1+t^2/3\qquad(t>0).
+\end{equation}
+Multiply by $\sinh t$ and expand. After multiplication by $(2i+1)!$, the coefficients at $t^{2i+1}$ of the positive differences are $2i(2i-2)((2i+1)(2i-1)-15)/45$ for the lower inequality and $2i(2i-2)/3$ for the upper.
+
+The integer intervals $I=[u,u+k-1]$, $J=I+d$ have the same least common multiple. Indeed for any prime $p$ both maximum valuations are at least $\lfloor\log_p k\rfloor$. If different, the higher value $e$ has $p^e>k$, producing exactly one term of valuation $-e$ in \eqref{eq:H}, impossible. Therefore the multiplicities of multiples of each $p^i>k$ in the two intervals coincide, and for $p^i\le k$ they differ by at most one. It follows that
+\[
+       (1+d/(r+z))^k\le\frac{\prod_{j\in J}j}{\prod_{j\in I}j}
+       \le \mathrm{lcm}(1,\ldots,k)\le4^k .
+\]
+For the last bound, writing $L_j=\mathrm{lcm}(1,\ldots,j)$, we have
+$L_{2b}/L_b\mid\binom{2b}{b}$ and $L_{2b+1}/L_{b+1}\mid\binom{2b+1}{b}$ by counting prime powers in factorials. Both binomials are at most $2^{2b}$, giving induction from $L_1=1$. Thus
+\[
+               d+k-1\le 3z^2+5z-4<(k+1)^2.
+\]
+If $d\ge k$, every member of $J$ exceeds $k$. The Sylvester--Schur theorem \cite{erdos} gives a prime $p>k$ dividing a member $y$ of $J$. It divides a unique member $x$ of $I$ as well. By \eqref{eq:H}, $1/x-1/y$ is $p$-integral, forcing $p^2\mid y-x$. But $0<y-x\le d+k-1<p^2$.
+
+\subsection{Short intervals}
+Now $d\le 2z$. For $d=1$ one would need $(r+1)^2=2z^2$. For $d\ge2$ set
+\[
+ J=r+(d+1)/2,\quad X=J^2-(d+1)z^2,\quad B_0=\tfrac14+\tfrac1{3d},
+ \quad X_0=\frac{d^2}4+\frac d3-B_0.
+\]
+For real $X$, use the positive square root for $J$ and define
+\[
+ S_0(X)=\sum_{h=-(d-1)/2}^{(d-1)/2}\frac{z^2}{(J+h)^2-z^2}
+\]
+in unit steps. This decreases strictly on $J-(d-1)/2>z$. An integer solution requires
+\begin{equation}\label{eq:Xlattice}
+ X-(d+1)^2/4\in\ZZ,\qquad
+ X_0-(d+1)^2/4=-d/6-1/2-1/(3d).
+\end{equation}
+For $d\ge8$ put $X_1=X_0-1/10$. We will show
+\begin{equation}\label{eq:bracket}
+                         S_0(X_0)<1<S_0(X_1).
+\end{equation}
+This excludes all lattice points. If $d/6+1/2$ is integral, $X_0$ is just below a lattice point. Otherwise the distance downwards is at least $1/6-1/(3d)\ge1/8$.
+
+For $X\ge X_1$ let $l=J-d/2$, $b=J+d/2$, $A_*=dz^2+X-d^2/4$ and $C_*=A_*^2-d^2z^2$. We have $l-z\ge z(\sqrt{d+1}-2)\ge z$ and $z\ge4$. Set
+\[
+ I(X)=\int_l^b f(x)\,dx=\frac z2\log\frac{A_*+dz}{A_*-dz},\qquad
+ D(X)=-I'(X)=\frac{dz^2}{C_*},\qquad E(X)=I(X)-S_0(X).
+\]
+Then $D$ is positive and decreasing. The solution $X_*$ to $I(X_*)=1$ satisfies, by \eqref{eq:coth},
+\[
+ X_*=\frac{d^2}4+dz(\coth(1/z)-z),\qquad
+ B_0-\frac{d}{45z^2}<X_*-X_0<B_0 .
+\]
+The midpoint error obeys
+\begin{equation}\label{eq:mid}
+ \frac{f'(b)-f'(l)}{24}-\frac{7(f'''(b)-f'''(l))}{5760}
+ \le E(X)\le\frac{f'(b)-f'(l)}{24}.
+\end{equation}
+Indeed $f(x)=z\int_0^\infty e^{-tx}\sinh(zt)\,dt$. For each exponential the ratio of midpoint sum to integral is $t/(2\sinh(t/2))$ and
+\[
+ \frac{t^2}{24}-\frac{7t^4}{5760}
+       \le 1-\frac{t}{2\sinh(t/2)}\le\frac{t^2}{24}.
+\]
+For $w=t/2$ expand $(1-w^2/6)\sinh w\le w\le (1-w^2/6+7w^4/360)\sinh w$. The first series has nonpositive higher coefficients. The second has vanishing cubic and quintic coefficients and positive higher odd coefficients. Integration with the positive weight gives \eqref{eq:mid}.
+
+For $v=(x-z)/(x+z)$,
+$f^{(4)}(x)/f''(x)=12(1-v^5)/((1-v^3)(x-z)^2)\le20/(x-z)^2$. Hence
+\begin{align*}
+ (1-7/(12z^2))R_0(X)&\le E(X)/D(X)\le R_0(X),\\
+ R_0(X)&=\frac{f'(b)-f'(l)}{24D(X)}
+ =\frac14+\frac{d^2+4z^2}{12A_*}
+   +\frac{d^2 z^2(4+(d^2+4z^2)/A_*)}{12C_*}.
+\end{align*}
+At $X_0$ put $t_0=d/3-B_0$, so $A_*=dz^2+t_0$, $0<t_0<d/3$. Then
+\[
+ R_0(X_0)>B_0+\frac{d^2-4t_0/d}{12A_*}\ge B_0+\frac d{13z^2}.
+\]
+Here $d^2-4/3\ge47d^2/48$ and $A_*\le49dz^2/48$. Since $B_0\le7/24$, $d\ge8$, $z\ge4$, we obtain $E(X_0)/D(X_0)>B_0>(I(X_0)-1)/D(X_0)$.
+
+At $X_1$ we have $A_*>dz^2$. Thus
+\[
+ R_0(X_1)\le B_0+\frac d{12z^2}
+     +\frac{4+(d+4/d)/z^2}{12(z^2-1)}
+ <B_0+\frac{67}{1000},
+\]
+where both corrections are bounded using $z\ge d/2$, then $d\ge8$. With $a=X_*-X_1$, we have $B_0+1/10-1/90<a<2/5$. Consequently
+\[
+ \frac{D(X_*)}{D(X_1)}
+ =1-\frac{2A_*(X_*)a-a^2}{A_*(X_*)^2-d^2z^2}
+ \ge1-\frac4{5d(z^2-1)}\ge\frac{149}{150}.
+\]
+It follows that $(I(X_1)-1)/D(X_1)\ge aD(X_*)/D(X_1)>B_0+67/1000$, proving \eqref{eq:bracket}.
+
+For $2\le d\le5$ take $X_1=X_0-1/2$, and for $6\le d\le7$ take $X_1=X_0-1/4$. Again $(X_1,X_0)$ contains no point of \eqref{eq:Xlattice}. To verify \eqref{eq:bracket}, put $y=4z^2-d^2\ge0$, $x=(d^2+y)/4$, $D_h=dx+X+h^2$. Pair the terms $h,-h$ to give
+\[
+             \frac{2xD_h}{D_h^2-4h^2((d+1)x+X)}\quad(h>0)
+\]
+and use $x/D_0$ for $h=0$. At both endpoints $J-(d-1)/2>z$ (check at $z=d/2$ and use monotonicity of $dz^2-(d-1)z$). Starting from $(N,Q)=(-1,1)$, replace it by $(NL+QV,QL)$ for each fraction $V/L$. At $X_0$ the nonzero numerator coefficients in ascending powers of $y$ consist of $d-1$ negative entries, including the constant term. At $X_1$ they consist of $d$ positive entries, including the constant term. The exact twelve computations and integer coefficients are supplied in \texttt{profile\_two\_check.py} and its JSON file. This finishes the exclusion of \eqref{eq:arith}.
+
+\subsection{Realization of the two remaining cases}
+The total case at $n=2T$ is the distance-two theorem of Ambainis, Iraids and Nagaj \cite[Theorem 2]{ain}. For the six-bit promise we give a direct construction. Use six query blocks, each containing a unit vector $b_j$ and, orthogonal to it, a regular simplex of five unit vectors $v_{j,i}$ indexed by $i\ne j$, with mutual inner products $-1/4$. Define
+\[
+ a_i=\frac2{\sqrt6}b_i+
+       \sum_{j\ne i}\left(-\frac2{5\sqrt6}b_j+\frac15 v_{j,i}\right),
+ \qquad b=\frac1{\sqrt6}\sum_j b_j .
+\]
+The $a_i$ sum to zero, have norm one and pairwise inner product $-1/5$ by symmetry. Let $O_i$ flip block $i$. For $i\ne j$,
+$\langle O_i a_i,O_j a_j\rangle=-1/5+4\cdot4/30=1/3=\langle O_i b,O_j b\rangle$.
+Thus an isometry sends the six $O_i b$ to the $O_i a_i$. On their domain, the span of all $b_j$ by nonsingularity of the Gram, it intertwines coordinate permutations. Extend to a unitary. Starting from $b$, query, apply this unitary, query again, and project onto the span of the $a_i$. Weight one gives $a_i$, and complementing the input preserves the final state. At weights zero, three and six the group preserving the string up to complement acts transitively on positions and fixes the final state. Its inner products with the $a_i$ are therefore equal, hence zero by their sum. This verifies the promised outcomes.
+
+\section{Three accepting weights for three or four queries}\label{sec:three}
+Suppose $v=3$, $d=T-2\in\{1,2\}$. Write $C=\{c,c'\}$ with $c<c'$. By Lemma~\ref{lem:inside}, $C\subseteq[d+1,n-d-1]$. Root counting gives $A_{d+1}=0$ and
+\begin{equation}\label{eq:three}
+   P=\theta w_d(x)(x-c)^2(x-c')^2+\nu w_T(x),\qquad \theta,\nu\ge0.
+\end{equation}
+If $\nu>0$, then $C=\{d+1,n-d-1\}$.
+
+We first show $B_T=0$. Otherwise the three points of $A$ must be chosen from $d,d+1,n-d-1,n-d$. They include a reflected pair and one unpaired point. Write $G=1-w_d h_0$ as in Lemma~\ref{lem:inside}, where $\deg h_0\le4$ by divisibility at the $2d$ endpoints. At the three points $h_0$ agrees with $g=1/w_d$ in values and first derivatives. Thus the fifth divided difference of $g$ on the three doubled nodes is zero. On $[d,n-d]$ one has $g^{(6)}>0$ by the positive even power series about $n/2$. The divided difference increases strictly when any one node increases, since the change is the increment times a positive sixth divided difference, including repeated nodes by continuity and the mean value formula. Reflecting all nodes reverses its sign, yet the reflected multiset changes only the unpaired point and its duplicate in the same direction. This contradicts zero. Hence $R\ge0$ on $[d,n-d]$ since all terms left in $R$ have index at most $d+1$.
+
+\paragraph{The pure square.}
+When $\nu=0$, strict concavity of $\log P$ on each zero-free part of $[d,n-d]$ places at most one accepting point on each side of $C$ and one between its two members. The three are alternating contacts for the weighted monic quadratic on this smaller interval. The uniqueness proof of Lemma~\ref{lem:alt} works with positive endpoint weights, including contacts at endpoints. Hence both sets are symmetric, $N=n/2$ is an integer and
+\[
+ A=\{N-z,N,N+z\},\quad C=\{N-y,N+y\},\quad 1\le y<z\le r=N-d.
+\]
+Set $s=(x-N)^2$ and $W(s)=\prod_{j=r+1}^{r+d}(j^2-s)$. Then
+\begin{equation}\label{eq:heights}
+ W(0)y^4=W(z^2)(z^2-y^2)^2,\qquad y^2<z^2/2 .
+\end{equation}
+
+For $d=1$ and $z<r$ Lemma~\ref{lem:pure} and the irrational contact in Section~\ref{sec:family} apply. For $z=r$, \eqref{eq:heights} implies $u=\sqrt{2r+1}$ is rational, hence an odd integer. Taking positive square roots and using $r=(u^2-1)/2$ gives $y^2=u(u-1)^2/2$, of odd 2-adic valuation.
+
+For $d=2$ and $z=r$ the left derivative at the maximum and \eqref{eq:heights} imply
+\[
+ \frac{r^2}{2r+1}+\frac{r^2}{4r+4}
+       \le\frac{2r^2}{r^2-y^2}<4.
+\]
+Thus $2\le r\le5$. For each of these four integers $(2r+1)(r+1)$ is a nonsquare, whereas $W(r^2)=4(2r+1)(r+1)$ must be a square by \eqref{eq:heights}.
+
+For $d=2$ and $z<r$ put $S=N-1/2$, $M=S^2+1/4$, so $M$ is a half-integer, $M\ge 25/2$ and $W(s)=(M-s)^2-S^2$. Stationarity at $s=z^2$ gives
+\[
+                 (s-M)(2s-M-y^2)=S^2 .
+\]
+The other root is $M+\delta$, with
+\[
+ \delta=(M+y^2)/2-z^2\in\tfrac14+\tfrac12\ZZ,\qquad
+       \delta(2\delta+M-y^2)=M-\tfrac14 .
+\]
+There is a root beyond $M$, so $\delta>0$. At $\delta=3/4$ the left side is at most $(3/4)(M+1/2)<M-1/4$. Since $z^2<(M+y^2)/2$ and $y^2<z^2/2$, one has $y^2<M/3$, giving $\delta<3/2$. Thus $\delta=5/4$, forcing
+\[
+       y^2=M/5+27/10,\qquad z^2=3M/5+1/10.
+\]
+Now the right side of \eqref{eq:heights} is less than $(2M/5)^4$, and the left side is greater than $(M/5)^2(24M/25)^2$ since $W(0)=(M-1/2)^2$. This is impossible.
+
+\paragraph{The highest term is present.}
+For $\nu>0$, \eqref{eq:three} is symmetric, so $N$ is integral and accepts. Set $r=N-d\ge2$ and $y=r-1$. Then
+\[
+              P=W(s)\{\theta(s-y^2)^2+\nu(r^2-s)(y^2-s)\}.
+\]
+On $0\le s\le y^2$ this decreases strictly from 1 to 0. The only remaining possible integer contacts are $N\pm r$. Hence
+\[
+              1=\theta W(r^2)(2r-1)^2,\qquad
+              1\ge\theta W(0)(r-1)^4 .
+\]
+For $r\ge3$ the ratio of the second right side to the first is at least
+\[
+        \frac{(r+1)^2}{2r+1}\left(\frac{(r-1)^2}{2r-1}\right)^2
+        \ge\frac{256}{175}>1 ,
+\]
+using just the first factor of $W(0)/W(r^2)$. Thus $r=2$ and $n=2T$. At $T=3$ the answer is parity. At $T=4$ it accepts $2,4,6$ and will be realized in Section~\ref{sec:realize}.
+
+\section{Four accepting weights for four queries}\label{sec:four}
+Here $d=1$. If the four points of $A$ were all in $[4,n-4]$, the $d=1$ obstruction in Section~\ref{sec:family} would apply. Reflecting if needed write $A=\{a,b,c,e\}$ in increasing order with $a\le n-e$, so $a\le3$. Since $G=B_0$ in Lemma~\ref{lem:inside}, all the quartics in that sum of squares are proportional to $g(x)=\prod_{u\in A}(x-u)$. Thus $G=(g/g(0))^2$, $g(n)=g(0)$ and $|g/g(0)|\le1$ on the integer grid. The nearest-integer Markov argument for degree four gives derivative norm at most $32/(n-16)$ for $n>16$. Comparing $0$ and $a$ yields $n\le112$.
+
+The following finite calculation uses integers and rational numbers throughout. Its full implementation is \texttt{profile\_four\_check.py}.
+\begin{enumerate}
+\item Loop over $8\le n\le112$, $1\le a\le3$, $a<b<c\le n-2$. Put $p=abc$, $q=(n-a)(n-b)(n-c)$ and $e=nq/(p+q)$ by $g(n)=g(0)$. Keep integral $c<e<n$ and $a\le n-e$. There are 10,214 such tuples, of which 1,054 pass the grid bound.
+\item If $|A\cap E_j|<j$ for every $2\le j\le4$, then $B_j=0$ for all these $j$ and $R=G$. Require exactly five grid points with $|g|=g(0)$ in that case. There remain 69 tuples.
+\item Enumerate the three-element subsets $C$ strictly inside $(a,e)$ avoiding $A$. This gives 18,697 possibilities. Put $D=C\cup\{0,n\}$, $U=A\cup D$, and $d_i=\prod_{j\in U\setminus\{i\}}(i-j)$. Interpolate $P$ on $U$, uniquely since $\deg P\le8$. At $x\in U$ strictly inside $(3,n-3)$ require $P'(x)=0$ since $0\le P\le1$ on that interval. By the Lagrange formula this is equivalent to
+\[
+             \sum_{i\in U:\, f(i)\ne f(x)}\frac1{(x-i)d_i}=0 .
+\]
+Here one interpolates $P$ or $1-P$ so that the value at $x$ is zero. Clearing denominators gives the five rows below.
+\end{enumerate}
+\begin{center}
+\begin{tabular}{rllcc}
+\toprule
+$n$ & $A$ & $C$ & witness $x$ & $P(x)$\\
+\midrule
+8 & $1,2,6,7$ & $3,4,5$ & $13/4$ & $-41249/1048576$\\
+8 & $1,3,5,7$ & $2,4,6$ & \multicolumn{2}{c}{parity}\\
+10 & $1,2,8,9$ & $3,5,7$ & $4$ & $-1/6$\\
+10 & $1,3,7,9$ & $2,5,8$ & $13/4$ & $4424511/4194304$\\
+12 & $1,3,9,11$ & $2,6,10$ & $4$ & $2048/1485$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All four witnesses lie in $[3,n-3]$. The surviving parity function is invariant under the reflection used at the start. On $2T$ bits, grouping into $T$ pairs and querying each pair in a uniform superposition obtains its XOR with one query per pair. Taking the XOR of these answers computes parity.
+
+\section{A four-query algorithm for weights two, four and six}\label{sec:realize}
+We give a direct synthesis certificate. Let $n=2N$, $z_i=(-1)^{x_i}$, $t=N-|x|$, and $W_l(t)=\prod_{j=0}^{l-1}((N-j)^2-t^2)$. Represent an algorithmic state by vector polynomials $p_l$ in orthogonal levels whose amplitudes are
+\[
+                      \sqrt{W_l(t)}\,\phi_l(x)\otimes p_l(t).
+\]
+Here $\phi_0$ is a fixed unit vector. At level $l$ use the normalized vector on ordered lists of $l$ disjoint ordered pairs of distinct indices, with entries proportional to $\prod_{(i,j)}(z_i-z_j)$. Its sign convention is given by that product. When $W_l=0$ the entire level has zero amplitude.
+
+\begin{lemma}[One query between adjacent levels]\label{lem:edge}
+One query on a channel at levels $l,l+1$ with $R=N-l>0$ implements the involution
+\[
+        (p_l,p_{l+1})\ \longmapsto\
+        \frac1R\big(t p_l+(R^2-t^2)p_{l+1},\ p_l-tp_{l+1}\big).
+\]
+Any number of such channels can be used simultaneously on separate workspace labels.
+\end{lemma}
+\begin{proof}
+For each list of nonzero amplitude the remaining $q=2R$ positions have average sign $\mu=t/R$, since the removed pairs are mixed. Encode the lower state by the uniform vector $u$ on these positions. In the zero-sum subspace use the isometry
+\[
+             v\longmapsto ((v_i-v_j)/\sqrt{2q})_{i\ne j}.
+\]
+The norm identity follows by summing squared differences. The normalized centered sign vector $v=(z_i-\mu)_i/\sqrt{q(1-\mu^2)}$ maps to the normalized pair differences on the remaining indices. The normalization is common to every nonzero prefix. Thus, by the inverse isometry, the upper state is encoded by $v$, orthogonal to $u$. These encodings depend only on the prefix indices, since the linear map itself is fixed. Extend them on unused subspaces with ancillary space. The phase oracle on $u,v$ has matrix
+\[
+                  \begin{pmatrix}\mu&\sqrt{1-\mu^2}\\
+                  \sqrt{1-\mu^2}&-\mu\end{pmatrix}
+\]
+by direct multiplication. Decoding and using $W_{l+1}=(R^2-t^2)W_l$ gives the formula. For $|\mu|=1$ only the uniform direction is used. If the prefix level is absent both amplitudes vanish. Workspace labels control only the encodings before and after the common oracle call.
+\end{proof}
+
+\paragraph{Running the formula backwards.}
+At stage $k\le N$ suppose $\sum_l W_l\|p_l\|^2=1$ as polynomials, $\deg p_l\le k-l$, and $p_l$ has parity $k-l$. There are no levels beyond $k$. Let $\alpha_l$ be the squared norm of the coefficient of $t^{k-l}$. If
+\begin{equation}\label{eq:edge}
+             \alpha_l=e_{l-1}+e_l,\qquad e_{-1}=e_k=0,\qquad e_l\ge0,
+\end{equation}
+we can reduce the stage to $k-1$. At each level an input-independent isometry sends its leading vector to two orthogonal coordinates of lengths $\sqrt{e_{l-1}}$ and $\sqrt{e_l}$, both positive in sign when nonzero. Pair the second coordinate at $l$ with the first at $l+1$. All residual coordinates have degree at most $k-l-2$ by parity, so they may be paired with empty upper partners on additional channels. In Lemma~\ref{lem:edge} the matching leading coefficients cancel in both entries. The resulting degrees are at most $k-1-l$ at each level $l$, with the required parity. The polynomial norm is preserved. The zero top level drops out. All these operations on actual states extend to unitaries and can be reversed. At stage zero the state is a fixed unit vector. For $k=1,2$, \eqref{eq:edge} always holds since the coefficient of $t^{2k}$ in the norm gives $\sum_l(-1)^l\alpha_l=0$.
+
+\paragraph{Eight-bit certificate.}
+Take $N=k=4$. In order $l=0,\ldots,4$ choose scalar $p_l$ equal to $\sqrt{g_l}$ times the corresponding entry of
+\[
+   (t^2(t^2-4),\ t(t^2-4),\ t^2-1,\ t,\ 1),\qquad
+   g=\left(\tfrac1{36864},\tfrac{553}{921600},\tfrac1{540},
+            \tfrac{49}{19200},\tfrac{11}{8640}\right).
+\]
+Substitution at $t=0,\pm1,\ldots,\pm4$ gives norm squared one, hence the polynomial identity by degree eight. The sum at levels 2 and 4 is one at $t=0,\pm2$ and zero at the other grid points. The first edge vector in \eqref{eq:edge} is
+\[
+ e=\left(\tfrac1{36864},\tfrac{11}{19200},\tfrac{221}{172800},
+             \tfrac{11}{8640}\right).
+\]
+To check the next step let $b=(-4,-4,-1,0,0)$ be the coefficients two degrees below the leading ones in the unscaled entries, using zero when absent. For $v=b_l-b_{l+1}$ the contributions of edge $l$ to the next two squared leading norms are $e_l(R^2+v)^2/R^2$ and $e_l v^2/R^2$. Summing gives
+\[
+ \alpha^{(3)}=\left(\tfrac1{2304},\tfrac{11}{4800},\tfrac{53}{15360},
+             \tfrac{367}{230400}\right),\qquad
+ e^{(3)}=\left(\tfrac1{2304},\tfrac{107}{57600},\tfrac{367}{230400}\right).
+\]
+The remaining reductions are automatic. Reversing constructs the desired four-query algorithm. This proves Theorem~\ref{th:small}. \hfill$\square$
+
+\section{Scope and checks}
+Theorem~\ref{th:main} replaces a search over all lengths by a finite construction for each query budget. The procedure still involves real algebraic sampling and exact feasibility. The explicit enumerations in this paper stop at four queries. In particular, whether there are further proper partial exceptions at higher budgets is open here. The associated note on continuous profiles gives a separate construction for complement-invariant probabilities vanishing on $E_{T-1}$.
+
+The arithmetic and finite classification scripts use integer or rational arithmetic. In a separate check, \texttt{profile\_independent.py} recomputes the eight-bit weights by successive normalization at decreasing $t$ and propagates the full coefficient Grams of the vector polynomials in reverse. The last two edge vectors are $(81/16384,7/1024)$ and $(1/16)$. It checks all 256 input strings at the final projection. For $4\le n\le8$ it compares the orbit counts and Fourier sums with direct subset enumeration. For $m=1$, $2\le d\le8$ it uses rational bisection to compare the sum of exterior root displacements with the trace computed from the single interior critical point at four lengths per $d$.
+
+These finite checks do not verify the full analytic or sampling arguments. No external peer review, machine-checked proof or comprehensive priority determination is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{ye} Z. Ye, Y. Huang, L. Li and S. Zheng.
+\href{https://arxiv.org/pdf/2612.12924}{A tight lower bound on exact quantum query complexity for symmetric Boolean functions}. arXiv:2612.12924 (2026), especially pp.~5--7.
+\bibitem{xu} G. Xu, S. Xue, H. Zhang and M. Wu.
+\href{https://arxiv.org/pdf/2612.09507}{Estimating exact quantum query complexity. Bounds and NP-hardness}. arXiv:2612.09507 (2026).
+\bibitem{qiu} D. Qiu and S. Zheng.
+\href{https://doi.org/10.1103/PhysRevA.97.062331}{Generalized Deutsch--Jozsa problem and the optimal quantum algorithm}. Phys. Rev. A 97, 062331 (2018).
+\bibitem{ain} A. Ambainis, J. Iraids and D. Nagaj.
+\href{https://arxiv.org/pdf/1608.02374}{Exact quantum query complexity of $\mathrm{EXACT}_{k,l}^n$}. arXiv:1608.02374 (2016).
+\bibitem{mjm} A. Montanaro, R. Jozsa and G. Mitchison.
+\href{https://arxiv.org/pdf/1111.0475}{On exact quantum query complexity}. arXiv:1111.0475, Section 3, on the Barnum--Saks--Szegedy formulation.
+\bibitem{basu} S. Basu. \href{https://arxiv.org/pdf/1409.1534}{Algorithms in real algebraic geometry, a survey}. arXiv:1409.1534, Section 2.
+\bibitem{erdos} P. Erd\H{o}s. \href{https://old.renyi.hu/~p_erdos/1955-04.pdf}{Statement of the Sylvester--Schur theorem on consecutive integers}. Nieuw Archief voor Wiskunde (3) III, 124--128 (1955), p.~124.
+\end{thebibliography}
+\end{document}

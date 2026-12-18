@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R048. Full-weight budgets and a missing-pattern exponent},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R048}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Covering and coding \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Full-weight budgets and a missing-pattern exponent\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Each site is required independently with probability \(p\), and the required symbols are independent uniform letters independent of the site set. For ternary tables the claimed upper limit of \(R/\allowbreak O\) is below 1.26 and the lower limit of \(O/\allowbreak M\) exceeds 1.15. \(R\) is the expected-target budget for sampling without replacement, \(O\) the optimal budget and \(M\) the counting relaxation.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} covering and coding, order of the two limits.}\par
+\section{Hypotheses and scope}
+The median error has a variational upper bound. Decimal estimates such as 0.233 require interval certification before use as sharp bounds. The exact numerical value of the variational exponent remains open.
+\section{Mathematical argument}
+The variational reduction first sends both the selected and omitted coordinate counts to infinity, then the row multiplier to infinity. The ternary construction improves the independent-row exponent in that order of limits.
+\paragraph{Order of the two limits.} For a fixed request of size \(j,\allowbreak K\) uniform ternary rows give hit probability \(1-(1-3^{-j})^{K}.\) If \(j\) tends to infinity and \(K/\allowbreak 3^{j}\) tends to a finite \(c,\allowbreak\) logarithmic expansion gives the limit \(1-\exp (-c).\) For bounded \(j\) the original binomial expression must be kept. The two regimes cannot be identified through this limit.
+\section{Evidence and reproducibility}
+Keep the order of the three limits explicit. Compare the exponent of the ternary construction and that of independent rows at the same row multiplier.
+\par\noindent The full proofs appear in \texttt{R048.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \href{https://arxiv.org/abs/2611.23827}{arXiv:2611.23827}.
+\item Kaushik Sarkar, Charles J. Colbourn, Annalisa De Bonis, Ugo Vaccaro. \emph{Partial Covering Arrays: Algorithms and Asymptotics}. \href{https://arxiv.org/abs/1605.02131}{arXiv:1605.02131}.
+\end{enumerate}\endgroup
+
+\end{document}

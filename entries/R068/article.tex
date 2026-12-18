@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R068. Growth of a restricted multiplication recursion},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R068}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Finite fields and tensors \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Growth of a restricted multiplication recursion\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Among the specified grouping recursions processing at most six inputs per step, the proposed optimal growth root solves \(\lambda ^{6}=18+3\) \(\lambda\) and is about 1.687126.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} finite fields and tensors, the positive growth root.}\par
+\section{Hypotheses and scope}
+An improved finite length, optimality within the restricted recursion and unrestricted asymptotic growth are three different statements. Only the middle one has this optimality claim.
+\section{Mathematical argument}
+Local group enumeration and equivalence reduction produce expansion splits 3,6,18. Verification must keep the output position marked and quotient only by the permitted coordinate and symbol actions.
+\paragraph{The positive growth root.} The polynomial \(x^{6}-3x-18\) is negative at one and positive at two. Its derivative \(6x^{5}-3\) is strictly positive on \([1,\allowbreak \infty ),\allowbreak\) and the polynomial is negative throughout [0,1]. Hence the positive root is unique. Comparing a proposed recursion against this root requires its own list of admissible splits.
+\section{Evidence and reproducibility}
+Keep the output coordinate distinguished when enumerating orbits. Substitute the three resulting expansion sizes back into the restricted recursion.
+\par\noindent The full proofs appear in \texttt{R068.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Hugues Randriambololona. \emph{Bilinear complexity of algebras and the Chudnovsky-Chudnovsky interpolation method}. \href{https://arxiv.org/abs/1107.0336}{arXiv:1107.0336}.
+\item Stéphane Ballet, Robert Rolland. \emph{Chaining Multiplications in Finite Fields with Chudnovsky-type Algorithms and Tensor Rank of the k-multiplication}. \href{https://arxiv.org/abs/2410.12383}{arXiv:2410.12383}.
+\end{enumerate}\endgroup
+
+\end{document}

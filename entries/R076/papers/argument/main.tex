@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R076. Corner derivatives of a black-box quantum measurement},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R076}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Measurements and circuits\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R076}{R076}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Corner derivatives of a black-box quantum measurement\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For \(0<\alpha\le1/4\), sufficiently small normalized error \(\varepsilon>0\), fixed mixed derivative order \(J,\allowbreak T\ge J\) copies per call, absolute error \(\varepsilon\allowbreak T^{J}\) and failure probability \(\alpha ,\allowbreak\) the proposed expected call cost is \(\Theta (\varepsilon ^{-2} \ln (1/\allowbreak \alpha ) \min (T,\allowbreak \ln (1/\allowbreak \varepsilon ))^{2J}).\)
+\end{abstract}
+\noindent\textbf{Keywords.} measurements and circuits, the truncation crossover.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}The minimum weighted cost of derivative evaluation at endpoints}
+Let \(N\sim\mathrm{Bin}(T,x)\), where \(x\) is the success probability of a single trial. For a scoring rule \(g\colon\{0,\ldots,T\}\to[-1,1]\) define \(f(x)=\mathbb E[g(N)]\). We approximate \(f^{(j)}(0)\) by a signed linear combination of values of \(f\), uniformly over scoring rules, to error at most \(\delta T^j\).\par
+Fix the positive integer \(j,\allowbreak\) let \(T\ge j,\allowbreak\) and take \(0\le \beta \le j.\) The cost of each weight is its absolute value multiplied by the node's \(\beta\) power; zero power is treated as one. Let \(n\) be the smaller of \(T\) and \(\log (1/\allowbreak \delta ),\allowbreak\) and use \(n=T\) for precise differentiation. At \(0\le \delta \le j!/\allowbreak (2j^{j}),\allowbreak\)\par
+The infimum of the weighted cost has order \((Tn)^{j-\beta}\), and finite rules attain this order up to a constant. A minimizer need not exist. For \(T=j=\beta=2,\delta=0\), exactness requires \(\sum wx=0\) and \(\sum wx^2=2\). Equality in \(\sum|w|x^2\ge2\) would make all positive-node weights nonnegative, contradicting these moments. At nodes \(0,h,1\), the weights \(2/h,-2/[h(1-h)],2/(1-h)\) are exact and give cost \(2(1+h)/(1-h)\to2\).\par
+The upper bound uses zeros, squares of positive integers, and a few fixed non-square numbers as nodes, and then uniformly scaled. Additional nodes ensure that the weights at distant positions decay sufficiently quickly. \(f\) is expanded to the same order as \(n,\allowbreak\) and lower-order terms are accurately handled by interpolation. The difference between adjacent scores in a binomial distribution is bounded, and sequential differentiation can control the remaining error.\par
+\subsection*{\raggedright\color{ink}Endpoint interpolation bounds}
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Why it is difficult to eliminate the logarithmic term merely by modifying the interpolation grid}
+The lower bound requires a scoring rule in which the function value is very small while the derivative at the endpoints is large. Shift the Chebyshev polynomial near the endpoints, remove the terms with degree less than \(\beta ,\allowbreak\) and multiply by an appropriate integer power of one minus \(x,\allowbreak\) thereby reducing the growth away from zero. Appropriate scaling can ensure that the scoring coefficient remains within the allowed range. This example also restricts any sign-based rule for integration at continuous nodes.\par
+For mixed second derivatives suppose the rule uses \(D\sum_{i}w_{i}y_{i}f(x_{i})\) to approximate the first derivative of \(f\) at zero. The cost \(P\) of nonnegative displacement is \(\sum_{i}|w_{i}|x_{i},\allowbreak\) and the cost \(Q\) in the other direction is \(\sum_{i}|w_{i}|y_{i}^{2}.\) Taking \(\beta\) equal to one half and applying the Cauchy inequality gives the optimal order of PQ as \(Tn/\allowbreak D^{2}.\)\par
+When \(\delta\) decreases according to a fixed negative power with respect to \(T,\allowbreak n\) and log \(T\) are of the same order. Therefore, ensuring uniformity of validity for all scoring rules indeed involves a logarithmic cost. The functions produced by quantum experiments may be subject to additional constraints.\par
+
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Use the same input to probe unknown binary measurements}
+Consider a memoryless device. On each call the experimenter chooses a state \(\sigma ,\allowbreak\) and the device performs a fixed joint measurement on \(T\) independent copies of \(\sigma ,\allowbreak\) returning only a sign. Future choices may depend on this sign. Within a call one cannot choose different states at different positions, and no quantum output is accessible.\par
+On a basis set, let \(p\) represent the probability vectors of each nonzero label, while the remaining probabilities correspond to label zero. Under diagonal input, the output expectation \(f\) is the average score of a multinomial distribution. Given the occurrence count \(j_{i}\) of each nonzero label, the corresponding score is the average diagonal element of the measurement observable on such a basis string. Let \(J\) be the sum of these positive integers, and let \(T\ge J\) be.\par
+The estimated error of this score is \(\varepsilon ,\allowbreak\) or the estimated \(f\) of the J-order mixed partial derivative at the zero vertex is \(\varepsilon T^{J}.\) The optimal number of calls is also\par
+\par\smallskip{\centering\noindent \(\Theta (\varepsilon ^{-2}\allowbreak \log (1/\allowbreak \alpha )\allowbreak \min \{T,\allowbreak \log (1/\allowbreak \varepsilon )\}^{2J}).\)\par}\smallskip
+Here, fix all \(j_{i},\allowbreak\) take a sufficiently small positive error \(\varepsilon ,\allowbreak\) and let \(0<\alpha \le 1/\allowbreak 4\) and \(\alpha\) be allowed failure probabilities. The actual number of copies used equals the number of calls multiplied by \(T\).\par
+Exact number of calls for binary measuring devices\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Adaptive selection also has the same cost}
+Using an endpoint grid per coordinate, all combinations after scaling fall within the probability simplex. Mixed partial derivatives of various orders can be converted into counting scores via binomial inversion. Inputs are extracted based on the ratio of absolute weights, the output is assigned corresponding symbols and multiplied by the sum of absolute weights, and the sample mean yields an upper bound.\par
+For the lower bound, group the \(T\) positions into groups, and count only one label per group. Use the aforementioned polynomial construction for each group, and multiply the scores. Both positive and negative scaling yields two valid diagonal measurements, with distinct target values, and the output probabilities for each input are very close. By adding the upper bounds of the relative entropy for each call and comparing them with the relative entropy required for successful discrimination, we obtain a lower bound of the same order. This also holds when charging based on the expected number of calls in the worst case.\par
+If we directly read the function values, let the deterministic error at each point not exceed the product of \(\eta\) and the \(\beta _{i}th\) power of each coordinate, where \(0\le \beta _{i}\le j_{i}\) is present. Let \(B\) be the sum of all \(\beta _{i},\allowbreak u=\eta /\allowbreak T^{B},\allowbreak\) and \(m=\min \{T,\allowbreak \log (e+1/\allowbreak u)\}.\) When \(\eta >0\) occurs, the optimal error magnitude for the mixed partial derivative is\par
+\par\smallskip{\centering\noindent \(T^{J}\allowbreak \min \{1,\allowbreak u\allowbreak m^{J-B}\}.\)\par}\smallskip
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Jason L. Pereira, Quntao Zhuang, Leonardo Banchi. \emph{Out-of-distribution generalisation for learning quantum channels with low-energy coherent states}. \url{https://arxiv.org/abs/2502.04454}
+\end{enumerate}\endgroup
+\end{document}

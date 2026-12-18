@@ -1,0 +1,154 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Matching block labels with a quantum register}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Matching with a quantum register}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Matching block labels\\[.22em]with a quantum register}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+A sender holding one copy of a $D$-dimensional state can send a classical label and a $q$-dimensional register. We extend the classical matching protocol by leaving a factor of dimension $q$ unmeasured and multiplying each paired score by a swap measurement. The resulting upper bound is the classical one with $D$ replaced by $\lceil D/q\rceil$. The key step controls the bias of the same fixed table on all states entangled across the two factors. This note is an appendix to the classical manuscript \cite{Pairs}.
+\end{abstract}
+
+\section{Statement}
+The model and accuracy criterion are as in \cite{Pairs}. Each of the two independent input groups for inner product estimation, or the single input group for purity, consists of senders with one copy each. Each sender may send one of $k$ labels and one quantum register of dimension $q$. There is no prior entanglement, feedback or communication among senders. A common seed takes at most $R$ values. The referee can perform joint measurements.
+
+\begin{theorem}\label{th:q}
+Suppose $2\le kq\le D$ and $R\ge1$. Write $n=\lceil D/q\rceil$. At any fixed $0<\eps\le1/1024$, purity and two-state inner product estimation to additive error $\eps$ with success probability at least $2/3$ are possible with
+\[
+ O_\eps\left(\max\left\{\frac{n}{\sqrt k},
+ \frac{n^{3/2}}{k\sqrt R},\frac{n}{(kR)^{1/3}}\right\}\right)
+\]
+senders. In particular the cost is $O_\eps(k^{2/3})$ for $D=kq$ with no shared randomness.
+\end{theorem}
+
+The unrestricted public-seed lower bound is $\Omega_\eps(n/\sqrt k)$ in this range \cite{R56}. Thus the theorem is tight when $R\ge\max\{\sqrt k,n/k\}$. The earlier finite-seed upper bound \cite{R56} can be stronger for other parameter choices. Both constructions are available and one may choose the cheaper one before the protocol. The first term need not dominate for small $R$. We do not give a matching general lower bound here.
+
+\section{A local table that permits an untouched register}
+We recall the Gaussian table from the local measurements section of \cite{Pairs}. For $s\ge2$, $1\le b,R_i\le s$, the table has a uniform seed $v\in[R_i]$ and $\ell=\lceil C_0 s/R_i\rceil$ settings $l$. Write $h=\lfloor s/b\rfloor$ and $C=C_1s$. The $b$ active effects in setting $(v,l)$ are $G_{vlj}^*G_{vlj}/C$ with $G_{vlj}$ of size $h$ by $s$. The remaining effect is the complement of their sum. For an arbitrary complex matrix $X$ on $\mathbb C^s$ put
+\[
+ f_{vlj}(X)=\tr\big((G_{vlj}^*G_{vlj}-h I)X\big),\qquad
+ B_v(X,Y)=\frac1{\ell bh}\sum_{l,j}f_{vlj}(X)f_{vlj}(Y)-\tr(XY).
+\]
+
+\begin{lemma}\label{lem:complex}
+For every $\delta>0$ the table may be chosen, with constants depending only on $\delta$, so that
+\[
+ \E_v |B_v(X,Y)|\le\delta\|X\|_1\|Y\|_1
+\]
+for every pair of complex matrices. The same table has the scalar second moment bound of the Gaussian table lemma in \cite{Pairs}.
+\end{lemma}
+\begin{proof}
+The Gaussian table lemma gives $\E_v|B_v(\tau,\tau)|\le\delta/12$ on all density matrices $\tau$ by using tolerance $\delta/12$. For two density matrices $\tau,\xi$, bilinearity gives
+\[
+ B_v(\tau,\xi)=
+ 2 B_v((\tau+\xi)/2,(\tau+\xi)/2)
+ -\tfrac12 B_v(\tau,\tau)-\tfrac12 B_v(\xi,\xi).
+\]
+This bounds the expected absolute value by $\delta/4$. Decompose each Hermitian argument into positive and negative parts. By homogeneity their traces contribute its trace norm. Then write each complex argument as its Hermitian real part plus $\mathrm i$ times its Hermitian imaginary part. Each part has trace norm at most the original trace norm, so the two decompositions cost at most a factor four together.
+\end{proof}
+
+Let $\omega$ be a density matrix on $\mathbb C^s\otimes\mathbb C^q$. A sender applies the chosen table setting on the first factor, transmits the outcome and forwards the second factor. For an active label $j$ the resulting subnormalized state on the register is
+\[
+ A_j=\tr_s\big[(G_{vlj}^*G_{vlj}/C\otimes I_q)\omega\big],
+ \qquad A=\tr_s\omega.
+\]
+Here $\tr_s$ traces out the entire $s$-dimensional factor. Summing the subnormalized states over all outcomes, including the complement, gives $A$.
+
+For two copies of $\omega$ with independent uniform settings, use zero when the settings differ. When both settings equal $l$, let $y,y'$ denote the outcomes and let $I(y)$ indicate an active outcome. Form the scalar
+\[
+ Z_{\rm cl}=\frac{\ell C^2}{bh}
+ \left(\mathbf 1_{\{y=y'\ {\rm active}\}}
+ -\frac hC (I(y)+I(y'))+\frac{bh^2}{C^2}\right).
+\]
+Measure the swap on the two registers with outcome $S\in\{-1,1\}$. Use $Z=Z_{\rm cl} S$. This measurement uses the register even on an inactive local outcome when the scalar is nonzero.
+
+\begin{lemma}\label{lem:q}
+The mean at each fixed pair of settings is nonnegative. If $e_v(\omega)$ denotes the mean over both settings and all outcomes, then uniformly for every $\omega$
+\[
+ \E_v|e_v(\omega)-\tr(\omega^2)|\le\delta,\qquad
+ \E_{v,\mathrm{settings},\mathrm{outcomes}} Z^2
+       \le C_2 s^2\ell/b
+\]
+for $0<\delta\le1$, where $C_2$ depends only on $\delta$.
+\end{lemma}
+\begin{proof}
+At equal settings the mean is
+\[
+ \frac{\ell}{bh}\sum_{j=1}^b \tr\big[(C A_j-h A)^2\big]\ge0 .
+\]
+Indeed the swap on two subnormalized outcomes of states $U,V$ contributes $\tr(UV)$ with the probability weights already included. In the linear terms the opposite outcome ranges over all outcomes, giving $A$. The last term uses all outcomes on both sides. The matrices inside the squares are Hermitian.
+
+In the standard basis of the second factor write $\omega=\sum_{a,c}X_{ac}\otimes|a\rangle\langle c|$. The $(a,c)$ entry of $C A_j-h A$ is $f_{vlj}(X_{ac})$. Averaging over the two settings gives
+\[
+ e_v(\omega)-\tr(\omega^2)=\sum_{a,c}B_v(X_{ac},X_{ca}).
+\]
+Factor $\omega=VV^*$ and put $V_a=(I_s\otimes\langle a|)V$. Then $X_{ac}=V_aV_c^*$, and Schatten H\"older gives
+\[
+ \sum_{a,c}\|X_{ac}\|_1\|X_{ca}\|_1
+ \le\sum_{a,c}\|V_a\|_{\HS}^2\|V_c\|_{\HS}^2=1.
+\]
+Apply Lemma~\ref{lem:complex}. This controls the first moment without any factor depending on the size of the untouched register.
+
+Since $S^2=1$, the second moment is the classical one for the reduced state $\tau=\tr_q\omega$. The classical table bound at fixed seed is at most $C_3 s^2\ell(1+e_v^{\rm cl}(\tau))/b$. Here $e_v^{\rm cl}(\tau)=\tr(\tau^2)+B_v(\tau,\tau)$, whose average is at most $1+\delta$. This proves the second claim.
+\end{proof}
+
+\section{Global matching}
+For $k\ge3$ apply the allocation section of \cite{Pairs} with nominal dimension $n$ and alphabet $k$. In that allocation let $s$ denote the local classical dimension, $L=R_g L_0$ the global block count, $m$ the number of global unitaries and $t$ the length of each list. Thus $sL\ge n$, $R_iR_g\le R$, $\ell=O_\delta(L)$ and $s^2\ell/b=O_\delta(L_0)$. Embed the actual input in dimension $sqL$ by padding with zeros. Use the uniform conditional purity lemma of \cite{Pairs} in this larger space with $L$ blocks of dimension $sq$, identifying each block with $\mathbb C^s\otimes\mathbb C^q$. That lemma holds simultaneously for all states since $sq\ge s$ exceeds its size cutoff. Within every selected block use Lemma~\ref{lem:q}. When the global block lies outside the relevant subset, send the global failure label with a disposable register. No extra label is required for the quantum data.
+
+For clarity we check the one change to the matching proof. Conditional on both seeds and the block counts, matched positions again sample settings without replacement from two independent balanced lists. The state of the registers for disjoint pairs is a product conditional on their settings and block assignments. The swap measurements are on disjoint positions. The nonnegative means at fixed settings therefore give the same covariance bound $6e_{aj}e_{a'j'}/t$ for distinct pairs from the same lists. Here $a$ denotes a global unitary, $j$ a global block, and $e_{aj}$ its local mean at the given inner seed. Distinct lists remain conditionally independent.
+
+Let $M_{aj}$ count the matched pairs in this block, and let $w_{aj,v}$ be the second moment with the two settings averaged at inner seed $v$. The diagonal contribution to conditional variance is bounded by $\sum_{a,j}M_{aj}w_{aj,v}$ over active blocks. The counts do not depend on $v$, so by Lemma~\ref{lem:q}
+\[
+ \E\sum_{a,j}M_{aj}w_{aj,v}\le
+ \frac{mt}{R_g}\, C_2 s^2\ell/b .
+\]
+This uses $\E M_{aj}\le t p_{aj}$ conditional on activation, with $p_{aj}$ the global label probability and each block active with probability $1/R_g$. After normalization by $R_g/(mt)$ the mean absolute fluctuation from this term is at most
+\[
+ \sqrt{\frac{R_g C_2 s^2\ell}{mtb}}=O_\delta(\sqrt{L/t}) .
+\]
+Thus an average second moment bound in the inner seed suffices. The count replacement, local mean and global uniformity estimates of \cite{Pairs} are unchanged with offset zero. Choosing $\delta$ small enough in terms of $\eps$ and $t$ a sufficiently large multiple of $L$ rounded up to a multiple of $\ell$ gives mean absolute purity error at most $\eps/100$. The allocation has the cost in Theorem~\ref{th:q} with $D$ in the classical formula replaced by $n$.
+
+\clearpage
+For $k=1,2$ and $q\ge4$ encode three labels with a register of dimension $q'=\lfloor q/4\rfloor$ into three orthogonal subspaces of the transmitted register. Then $3q'\le D$ and $\lceil D/q'\rceil=O(n)$. Applying the preceding construction with three labels changes the cost by at most an absolute factor for fixed $\eps$. If $q\le3$ and $k\le2$, then $kq\ge2$ permits at least one classical bit. Use the binary classical protocol in \cite{Pairs} on dimension $D\le3n$.
+
+Finally use independent sets of senders for the three purities of $\rho,\sigma$ and $(\rho+\sigma)/2$ under the same seed. To prepare data from the mixture, the referee selects one of two identically scheduled senders with opposite inputs independently and uniformly at each position. The label and the register must come from the same selected sender. The resulting message state is exactly the scheduled channel on the mixture by linearity. The polarization identity and success analysis in \cite{Pairs} now give the inner product claim.
+
+
+\begin{thebibliography}{9}
+\bibitem{Pairs} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R074}{R074}, \emph{Estimating quantum purity by matching block labels}. Sections 2, 3, 5 and 6.
+\bibitem{R56} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R071}{R071}, \emph{Distributed inner product estimation with classical and quantum messages}. Sections on the public-coin lower bound and short seeds.
+\end{thebibliography}
+\end{document}

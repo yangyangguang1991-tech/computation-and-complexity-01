@@ -1,0 +1,927 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Random codes and their largest extensions}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Random codes and their largest extensions}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\B}{\mathbf b}
+\newcommand{\ep}{\boldsymbol\epsilon}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Span}{\operatorname{span}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\Dg}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cut}{\mathcal T}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\hc}{\mathcal H}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\wal}{\mathcal W}
+\newcommand{\sfile}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\raggedbottom
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\fn}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\cstar}{2\sqrt{3}-3}
+\newcommand{\ddp}{\mathcal{P}}
+\newcommand{\syn}{\operatorname{syn}}
+\newcommand{\absTr}{\operatorname{Tr}_{F/2}}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\vp}{\mathbf v}
+\newcommand{\lb}{\mathbf l}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Pois}{\operatorname{Poisson}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\bino}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\Ulaw}{\mathsf U}
+\newcommand{\nt}{\mathcal N}
+\newcommand{\Fq}{\mathbb F_q}
+\newcommand{\half}{\tfrac12}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\noindent{\small\color{teal}\textbf{QUANTUM AND CLASSICAL CODING}\hfill }\par
+\vspace{4mm}
+{\noindent\color{ink}\LARGE\bfseries Random codes and their largest extensions\par}
+\vspace{2mm}
+{\noindent\large A two-rank stopping law and the gain from nonadditive extensions\par}
+\vspace{5mm}
+\noindent\textbf{Abstract.}
+Starting with a pure code, drop a uniformly chosen admissible check at
+each step, retaining all old code states. We locate the stopping rank
+on two adjacent integers and give the probabilities, for linear codes
+and finite-field stabilizers. For a binary code near this threshold we
+also determine, with high probability, its largest possible extension
+among arbitrary complex subspaces. If there are three missing syndromes,
+the typical unrestricted size is $5/2$ times the starting size, compared
+with two for linear or stabilizer extensions. We identify a further
+transition at which triangles of single errors change the answer.
+
+\section{Questions and scope}
+A code may be very difficult to enlarge even when a much bigger code
+could be designed from scratch. In this paper the old code must be
+contained in the new one. We address the following questions.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item When do random admissible check deletions stop, and is the
+result maximal even against unrestricted extensions?
+\item For a random pure binary code in the critical window, how much
+larger can an unrestricted extension be than the best check deletion?
+\end{enumerate}
+For the first question our models include arbitrary fixed prime-power
+alphabets and any fixed number $t$ of erroneous sites. The result also
+allows some growing $t$. For the second question we allow all complex
+subspaces, including nonadditive codes, and also obtain the exact
+answer for unrestricted classical extensions in the binary shift model.
+
+\paragraph{A finite illustration.}
+Both stabilizer codes below correct one arbitrary qubit error and
+encode 158 logical qubits on 172 sites. The initial dimension is
+$K=2^{158}$. The last column gives the \emph{maximum} over all
+correcting extensions containing the respective initial code.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{rrrr}
+\toprule
+Missing syndromes & Triangles & Best stabilizer & Best unrestricted\\
+\midrule
+3 & 0 & $2K$ & $5K/2$\\
+5 & 1 & $2K$ & $3K$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The examples are certified in Section~\ref{sec:examples}. We do not
+claim an advantage over codes free to discard the starting code.
+Nor do the results settle the minimum size of a maximal code for every
+fixed $t\ge3$.
+
+\clearpage
+\section{Two models and one maximality test}\label{sec:models}
+Let $q$ be a fixed prime power. There are $n$ sites, and weight counts
+nonzero sites. Errors of weight at most $t$ are to be corrected. Put
+$s=2t\le n$. We use two syndrome maps $\syn$ to $G=\Fq^r$, of full rank
+$r$. All dimensions of check spaces are over $\Fq$.
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item In the shift model, error labels are $e\in\Fq^n$, and
+$\syn(e)$ is multiplication by a parity-check matrix. The classical
+code is its kernel. Its quantum version is the complex span of the
+corresponding computational basis states, with errors the shifts by $e$.
+Here $\nu=q-1$ counts nonidentity labels per site.
+\item In the Pauli model, labels are $(x,z)\in\Fq^{2n}$, and
+$\nu=q^2-1$. The rows are a basis of a totally isotropic $r$-space
+for the form $[(x,z),(u,v)]=z\cdot u-x\cdot v$. Syndromes are pairings
+with those rows. Choose any consistent stabilizer eigenvalues.
+\end{itemize}
+In the second model $X(x)$ translates basis labels by $x$ and $Z(z)$
+multiplies the basis vector at $u$ by $\chi(z\cdot u)$ for a fixed
+nontrivial additive character $\chi$. Commutation phases are characters
+of the pairing. Using all scalar multiples of the rows detects the
+whole field-valued syndrome. The common eigenspaces have dimension
+$K=q^{n-r}$, as in the standard stabilizer construction
+\cite{Gott,Ketkar}. Indeed choose phases on independent generators
+over the prime field to give the required orders. Character averaging
+gives projectors of trace $q^{n-r}$ because nonidentity Paulis are
+traceless. Translating a fixed eigenspace by an error gives the entire
+space indexed by its syndrome. The shift model has the identical
+coset decomposition. Denote these orthogonal spaces by $Q_u$, $u\in G$,
+with the initial code $Q_0$.
+
+\paragraph{Purity and maximality.}
+Let $B$ be the syndromes of all errors of weight at most $s$, including
+zero. Purity means no nonzero such label maps to zero. Equivalently
+the images of $Q_0$ under the listed errors of weight at most $t$ are
+pairwise orthogonal, since every error of weight at most $s$ splits
+as a difference of two listed errors, up to phase. By the
+Knill--Laflamme criterion \cite{KL}, a correcting extension has scalar
+compressions of these products. Restricting back to $Q_0$ forces zero
+for every nonidentity product.
+
+Consequently every added orthogonal direction belongs to
+$\bigoplus_{u\notin B}Q_u$. Conversely, if $u\notin B$, its entire
+nonzero line is missing, and taking all $Q_v$ along this line, including
+$Q_0$, is a pure extension. Thus $B=G$ is equivalent to maximality
+even against arbitrary complex extensions. The classical analogue
+holds by disjoint translates of a distance-$(s+1)$ code, where distance
+at least $s+1$ is understood.
+
+\clearpage
+\section{The random model and the results}\label{sec:results}
+Write
+\[
+ D=\sum_{i=1}^s\binom ni\nu^i,\quad L=\log D,\quad
+ N=q^r,\quad M=\frac{N-1}{q-1},\quad
+ \lambda=D/N,\quad \rho=e^{-\lambda},\quad \mu=M\rho .
+\]
+Logs without a base are natural. A \emph{hole} is a one-dimensional
+subspace of $G$ missing all its nonzero vectors from $B$. Let $H$ be
+the set of holes and $h=|H|$. For $q=2$ identify holes with vectors.
+
+At rank $r$, sample a uniformly random full-rank check space
+(isotropic in the Pauli model) conditional on purity. Denote this law by
+$\Ulaw_r$. A basis may be chosen uniformly. A deletion selects a uniform
+hole and quotients the syndrome map by its line, reducing rank by one.
+Equivalently choose uniformly among admissible hyperplanes of the row
+space. Retain the old eigenvalues on these checks. Stop when $h=0$.
+In particular, an instruction to drop a check allows a change of row
+basis first.
+
+\begin{theorem}[Stopping law]\label{th:greedy}
+Assume $sL^2=o(\sqrt n)$, which holds for every fixed $t\ge1$. Start
+with $\Ulaw_{r_0}$ at $r_0=\lceil2\log_q D\rceil$. Put
+\[
+ j=\left\lfloor\log_q(D/L)+\half\right\rfloor,\qquad
+ \mu_j=\frac{q^j-1}{q-1}\exp(-D/q^j).
+\]
+For the terminal rank $R$,
+\[
+ \pr(R=j)=e^{-\mu_j}+o(1),\qquad
+ \pr(R=j-1)=1-e^{-\mu_j}+o(1).
+\]
+At termination the code is maximal. With probability tending to one
+its dimension or cardinality is $\Theta(q^n L/D)$.
+\end{theorem}
+
+\begin{theorem}[Binary critical window]\label{th:binary}
+Let $q=2$, $t$ fixed and $\lambda-\log(N-1)\to c\in\R$ under $\Ulaw_r$,
+where $N\to\infty$. Then $h$ tends in law to $\Pois(e^{-c})$.
+With probability tending to one the largest stabilizer or linear
+extension has size $K$ for $h=0$ and $2K$ otherwise. The largest
+unrestricted extension has size
+\[
+ K f(h),\qquad f(0)=1,\quad f(1)=2,\quad
+ f(h)=1+h/2\quad(h\ge2).
+\]
+This holds also for arbitrary classical extensions of the binary kernel
+in the shift model.
+\end{theorem}
+The strict gain thus has limiting probability
+$1-e^{-u}(1+u+u^2/2)$ where $u=e^{-c}$. Section~\ref{sec:strong}
+extends the dimension formula to growing $h$ and gives the first
+triangle correction.
+
+\clearpage
+\section{Avoiding specified syndromes}\label{sec:avoid}
+We first sample each check entry independently and uniformly. Each
+site supplies one syndrome column, or two in the Pauli model. There
+are $D/(q-1)$ projective source labels of weights one through $s$.
+Choose one representative per line. For a set $T\subseteq G$ consisting
+of zero and the nonzero vectors of $b$ specified lines, put
+$\theta=|T|/N$. Let $A_e$ be the event that the representative $e$
+maps into $T$.
+
+\begin{lemma}[Avoidance]\label{lem:avoid}
+Suppose $r=\Theta(L)$, $\lambda=O(L)$ and $sL^2=o(\sqrt n)$. In the
+full-rank ensemble before conditioning on purity, for fixed $b\ge0$,
+\[
+ \pr(\text{pure and these }b\text{ lines are holes})
+ =\exp\left[-\lambda\left(b+\frac1{q-1}\right)\right]
+ \left(1+O(s^2L^2/n)\right).
+\]
+The estimate is uniform over the choice of the lines, including dependent
+configurations.
+\end{lemma}
+
+\begin{proof}[Proof for independent entries]
+Each event has probability $\theta$. Two distinct representatives
+are linearly independent, so any two events are independent. Larger
+collections can have dependencies. Join events whose supports intersect.
+An event is independent of the collection of all its nonneighbors,
+and a pair together is independent of all events outside both
+neighborhoods. By symmetry a given site occurs in at most the fraction
+$s/n$ of the list. A bound for the neighborhood size is
+$\Delta=s^2D/((q-1)n)$. Set $\delta=\Delta\theta=o(1)$.
+
+For any set of other events conditioned absent, the conditional probability
+of $A_e$ is at most $2\theta$. Induct on the conditioning size. First
+condition on absence of nonneighbors. The numerator is bounded by
+$\theta$ and the conditional probability of avoiding all remaining
+neighbors is at least $1-2\delta$ by the induction hypothesis and
+the union bound. If there are no neighbors the probability is exactly
+$\theta$. This also ensures positivity of every conditioning event.
+
+For the lower bound, still conditional on avoiding the nonneighbors,
+subtract the probability of $A_e$ together with any neighbor $A_f$.
+Each such term is at most $\theta^2/(1-2\delta)$, by first removing
+the conditioned events touching $f$ and then restoring them using
+the bound just proved. The remaining events are independent of the
+pair. Thus each conditional probability is $\theta(1+O(\delta))$.
+
+Multiply the successive avoidance probabilities. The logarithm is
+$-D\theta/(q-1)+O(D\theta(\theta+\delta))$.
+This gives the claimed error. The argument applies unchanged on any
+subset of the sites with $D$ replaced by the corresponding volume.
+\end{proof}
+
+\clearpage
+\section{Imposing commutation and exposing sites}\label{sec:reserve}
+For the Pauli model the columns at site $i$ are $a_i,b_i\in\Fq^r$.
+Commutation requires the alternating matrix
+$\sum_i(a_i b_i^T-b_i a_i^T)$ to vanish. Take a reserve of
+$u=\lceil4r+10\log_q n\rceil$ sites. For a character of alternating
+matrices represented on the upper triangle by coefficients of a
+nonzero alternating matrix $C$, the corresponding single-site Fourier
+coefficient is
+\[
+ \E_{a,b}\chi(a^TCb)=q^{-\rank C}.
+\]
+This follows by averaging over $b$ first. There are at most $q^{2rd}$
+matrices of rank $d$ by rank factorization. Fourier inversion therefore
+bounds the relative deviation of the reserve sum from the uniform
+mass at \emph{every} matrix by
+\[
+ \sum_{d=1}^r q^{(2r-u)d}=O(n^{-10}).
+\]
+This holds in characteristic two as well, using zero diagonal. The
+same bound holds with more reserve sites. After conditioning on
+commutation, the marginal on any coordinates leaving $u$ sites unused
+has density $1+O(n^{-10})$ relative to the independent model.
+
+\begin{proof}[Completion of Lemma~\ref{lem:avoid}]
+Impose avoidance first outside the reserve. The volume lost is at
+most $usD/n$, so the exponent changes by $O(sL^2/n)$. This proves
+the upper bound. For a lower bound subtract, for each source
+representative touching the reserve, its hit probability jointly with
+avoidance outside the reserve. In this term keep avoidance only on
+the sites outside the reserve and the representative's support,
+omitting a further $u$ arbitrary sites if needed. This leaves enough
+unused sites for the marginal estimate. Under independent sampling
+the hit now has probability $\theta$ independently of the retained
+avoidance. The latter probability is at most a factor
+$1+O(s^2L^2/n)$ above the desired expression since at most $2u+s$
+sites were omitted and $s=O(L)$. Summing these relative losses costs
+$O(usD\theta/n)=O(sL^2/n)$.
+
+Before conditioning, the probability of deficient rank is at most
+$q^{r-n}$ by a union bound over row combinations. Conditioning on
+commutation costs at most $O(q^{r(r-1)/2})$ by the same Fourier
+estimate. The result is exponentially small even relative to the
+avoidance probabilities. Full rank now gives uniform ordered bases
+and hence uniform row spaces. For shifts only the rank step is needed.
+\end{proof}
+
+\clearpage
+\section{Local conditioning and the Poisson threshold}\label{sec:poisson}
+Taking the ratio with $b=0$ in Lemma~\ref{lem:avoid} yields
+\begin{equation}\label{eq:void}
+ \pr_{\Ulaw_r}(B_0\subseteq H)=
+ \rho^b(1+O(s^2L^2/n))
+\end{equation}
+for any prescribed set $B_0$ of $b$ projective target points. We will
+need a local form for fixed $s$.
+
+\begin{lemma}[Local measurements]\label{lem:local}
+For fixed $s$, in the range of Lemma~\ref{lem:avoid}, expose all
+columns on $O(\log n)$ specified sites and prescribe $b=O(\log n)$
+holes. For each assignment that locally avoids zero and the prescribed
+holes on all nonzero errors of weight at most $s$ supported there,
+the joint probability under $\Ulaw_r$ equals
+\[
+ (1+O((\log n)^4/n))\,\rho^b
+ \ \times\ \text{the independent probability of the assignment}.
+\]
+For incompatible assignments the probability is zero.
+\end{lemma}
+\begin{proof}
+Omit the exposed sites and a reserve from the initial avoidance check.
+For $b=O(\log n)$, $D\theta=O((\log n)^2)$ and
+$\delta=O((\log n)^2/n)$. The independent logarithmic error is
+$O((\log n)^4/n)$. The terms touching omitted sites cost a relative
+$O((\log n)^3/n)$ by the same subtraction as before. A label entirely
+on exposed sites cannot hit by hypothesis. Otherwise there is at least
+one independent free column on its support, so the conditional hit
+probability in the subtraction is $\theta$. The reserve estimate holds
+pointwise. Rank failure is negligible compared to probabilities of
+order $\exp(-O((\log n)^2))$. Divide by the purity probability.
+The constants are uniform for any fixed bounds on the two multiples
+of $\log n$.
+\end{proof}
+
+By \eqref{eq:void}, the $b$th falling factorial moment of $h$ is
+$(M)_b\rho^b(1+O_b(s^2L^2/n))$. Thus if $\mu\to u<\infty$, the
+factorial moment criterion gives $h\Rightarrow\Pois(u)$. If $\mu\to\infty$,
+\begin{equation}\label{eq:var}
+ \frac{\Var h}{(\E h)^2}\le O(1/\mu+s^2L^2/n)
+\end{equation}
+and $h/\mu\to1$ in probability. In particular
+$\pr(h=0)=e^{-\mu}+o(1)$, by subsequences even when $\mu$ oscillates.
+This proves the distribution assertion of Theorem~\ref{th:binary}.
+
+\clearpage
+\section{Deleting checks without assuming uniformity}\label{sec:greedy}
+\begin{proof}[Proof of Theorem~\ref{th:greedy}]
+A deletion is a downward edge between pure row spaces of consecutive
+ranks. A rank-$r$ vertex has $h$ choices. All lower vertices have the
+same number of lifts to rank $r$. Indeed, adding an independent check
+cannot destroy purity. For a fixed lower row space $V$ of dimension
+$r-1$, the lifts are the lines of $\Fq^n/V$ for shifts and of
+$V^\perp/V$ for Pauli checks, with the symplectic orthogonal complement
+in the latter case. Every line is isotropic. These counts do not
+depend on $V$. Eigenvalues inherited by restriction do not affect any
+subsequent choice.
+
+Biasing $\Ulaw_r$ by $h/\E h$ and then taking a uniform downward edge
+therefore gives exactly $\Ulaw_{r-1}$. With an absorbing state for
+premature stopping, the usual unweighted transition from $\Ulaw_r$
+has total variation error at most
+\[
+ \frac{\E|h-\E h|}{2\E h}\le\frac{\sqrt{\Var h}}{2\E h}.
+\]
+This compares the whole one-step laws, including the chance of stopping.
+
+For $j<r\le r_0$, $\lambda\le L/\sqrt q$ and
+$\mu\ge c_q D^{1-1/\sqrt q}/L$ for an absolute positive constant
+depending on $q$. Iterating by contraction in total variation and
+\eqref{eq:var}, the error on reaching $j$ is bounded by
+\[
+ O_q\left(L^{3/2}D^{-(1-1/\sqrt q)/2}
+       +sL^2/\sqrt n\right)=o(1).
+\]
+All laws used here exist for large $n$ by Lemma~\ref{lem:avoid}.
+
+At rank $j$, $L/\sqrt q\le \lambda\le\sqrt q\,L$.
+The expected number of two-dimensional subspaces with every one of
+their $q+1$ lines missing is, by \eqref{eq:void}, at most
+\[
+ O_q\bigl((D/L)^2 e^{-(q+1)L/\sqrt q}\bigr)=o(1)
+\]
+because $q+1>2\sqrt q$. A second deletion would require just such a
+subspace, namely the kernel of the composite quotient. Thus the
+process stops at $j$ if there is no hole and otherwise at $j-1$,
+apart from an event of probability $o(1)$. Section~\ref{sec:poisson}
+gives the two probabilities. Section~\ref{sec:models} proves terminal
+maximality.
+\end{proof}
+
+For fixed $t$ this is a randomized construction using polynomial time
+in expectation. One can sample an ordered isotropic frame successively
+from the orthogonal complement of its span, rejecting dependent rows.
+The number of choices at each step is constant across frames. Initial
+purity has probability tending to one. Even enumerating all $q^{r_0}$
+syndromes at each step takes polynomial time.
+
+\clearpage
+\section{Thresholds for several simultaneous deletions}\label{sec:planes}
+For fixed $k\ge1$ let $X_k$ count $k$-dimensional syndrome subspaces
+whose nonzero elements are all missing. They are precisely the kernels
+of admissible rank-$k$ reductions. Such a reduction multiplies the
+dimension by $q^k$. For linear codes the dual checks of any linear
+extension form a subspace of the original checks. The same holds for
+$\Fq$-linear stabilizers. A Pauli acting as a scalar on the old code
+must have label in its stabilizer row space, since otherwise its trace
+against the character projector is zero by Pauli orthogonality.
+
+\begin{theorem}\label{th:planes}
+In the range of Lemma~\ref{lem:avoid}, put
+$b_d=(q^d-1)/(q-1)$ and $c_n=b_k\lambda-k\log N$. If $c_n\to c\in\R$,
+\[
+ X_k \ \Rightarrow\
+ \Pois\!\left(\frac{e^{-c}}{|\GL(k,q)|}\right).
+\]
+If $c_n\to+\infty$ or $-\infty$, the probability of $X_k>0$
+tends to zero or one, respectively.
+\end{theorem}
+\begin{proof}
+The number of candidate subspaces is
+$\bino{r}{k}=\prod_{i=0}^{k-1}(N-q^i)/|\GL(k,q)|$.
+This gives the mean by \eqref{eq:void} and the upper tail by Markov.
+
+At bounded $c_n$ compute each fixed factorial moment using ordered
+tuples of distinct subspaces. Direct-sum tuples account for a fraction
+$1-o(1)$ of all tuples, and have disjoint point sets. They give the
+claimed limiting moments. For other tuples, add subspaces in order.
+If the next space meets the previous span in dimension $d$, there
+are $O(N^{k-d})$ choices, with constants depending only on the tuple
+size, $k$ and $q$. At least $b_k-b_d$ new points must be missing.
+The resulting factor is at most a constant times
+\[
+ N^{k-d}e^{-\lambda(b_k-b_d)}=O(N^{-d+k b_d/b_k}).
+\]
+This tends to zero when $0<d<k$ by strict increase of $b_d/d$.
+At $d=k$ it is bounded. If the first failure of directness has $d=k$,
+at least one point is new. A linear space contained in the union of
+direct summands lies in one of them, by adding vectors in different
+summands. The tuple entries are distinct. Thus even in this case
+there is an extra factor $\rho=o(1)$. The estimates use
+\eqref{eq:void} for the full union and there are only finitely many
+dimension patterns.
+
+When $c_n\to-\infty$ use the same calculation for pairs. Relative to
+the square of the mean, a $d$-intersection with $0<d<k$ costs
+$O(N^{-d}e^{b_d\lambda})=o(1)$. The diagonal contribution vanishes
+relatively because the mean diverges. The second moment bound finishes.
+\end{proof}
+
+\clearpage
+\section{An upper bound for every complex extension}\label{sec:deterministic}
+Now take $q=2$. A binary check reduction of dimension $k$ corresponds
+to a $k$-space of holes with zero adjoined. For a binary stabilizer
+this exhausts stabilizer extensions, by Section~\ref{sec:planes}.
+In the shift model the original stabilizer consists only of $Z$ checks.
+
+Assume that the sums of pairs of distinct elements of $H$ are mutually
+distinct and lie outside $H$. In particular there is no plane of holes.
+Let $Q'$ be an arbitrary correcting extension. We have
+\[
+ Q'=Q_0\oplus W,\qquad W\subseteq\bigoplus_{a\in H} Q_a.
+\]
+Write $w_a$ for the component of $w\in W$ in $Q_a$ and $P_A$ for
+projection onto the summands in $A\subset H$.
+
+\paragraph{Pairs.}
+For distinct holes $a,b$, choose a Hermitian error $E$ of weight
+at most $s$ and syndrome $a+b$. Its compression to $Q'$ is zero.
+On the hole summands the only two-way transition with this syndrome
+is $a\leftrightarrow b$. Consequently
+\[
+ \ip{v_a}{Ew_b}+\ip{v_b}{Ew_a}=0\qquad(v,w\in W).
+\]
+Thus $P_{\{a,b\}}W$ is orthogonal to its image under a unitary on the
+two summands, giving $\dim P_{\{a,b\}}W\le K$.
+
+\paragraph{Triangles for one error.}
+For $s=2$, call an unordered set of three single errors on distinct sites
+together with a center $u$ a triangle if their three syndromes, translated
+by $u$, are holes $a,b,c$. Write $E_a,E_b,E_c$ for these Hermitian
+single errors. The map
+\[
+ (w_a,w_b,w_c)\longmapsto E_aw_a+E_bw_b+E_cw_c\in Q_u
+\]
+is an isometry on $P_{\{a,b,c\}}W$. Indeed every cross term in the
+squared norm vanishes after taking real parts by the pair identity
+for $E_aE_b$ and its analogues. The errors commute because their
+sites are distinct. Hence $\dim P_{\{a,b,c\}}W\le K$.
+
+\paragraph{Combining bounds.}
+Choose a basis of $W^*$ among ordinary coordinate functionals restricted
+to $W$, with $d_a$ chosen from block $a$. For every $A$,
+$\sum_{a\in A}d_a\le\dim P_AW$. In particular the joint projection gives $d_a+d_b\le K$ for each relevant pair, with no assumption that a single block has dimension at most $K/2$. Charge $K$ per disjoint triangle. For $r=h-3T\ge2$ remaining holes sum the $\binom r2$ pair inequalities and divide by $r-1$. If $T$ triangles are disjoint on holes and $h-3T\ge2$, then
+
+
+\begin{equation}\label{eq:ub}
+ \dim W \le TK+(h-3T)K/2=(h-T)K/2 .
+\end{equation}
+
+\clearpage
+\section{Achieving the bound and a second transition}\label{sec:strong}
+Remove one hole per chosen triangle. Let $J$ be the remaining holes.
+Call a nonzero physical label of weight at most $s$ a crossing error for
+$J$ if its syndrome equals $a+b$ for some distinct $a,b\in J$.
+Suppose a Hermitian Pauli $D_*$ commutes with the checks, lies outside
+their span modulo phase, and anticommutes with every crossing error for
+$J$. In the shift model require $D_*$ to be a $Z$ string.
+
+Each $Q_a$ then splits into two equal eigenspaces of $D_*$, by zero trace
+against its stabilizer projector. Keep the positive half for each $a\in J$
+and all of $Q_0$. A nonidentity error of weight at most $s$ has no
+within-sector compression and cannot connect $Q_0$ to those sectors.
+A crossing error switches the two eigenspaces. Thus every required
+compression vanishes and the new size is $K+(h-T)K/2$, attaining
+\eqref{eq:ub}. In the shift case the chosen halves are spans of sets
+of computational basis words, proving the classical lower bound as well.
+For zero or one hole the answer follows directly from Section~\ref{sec:models}.
+
+\begin{theorem}[Growth and triangle correction]\label{th:gain}
+Let $q=2$, $s=2t$ fixed, $\lambda=\Theta(\log n)$, under $\Ulaw_r$.
+Use either of the following ranges.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item For $s\ge4$ assume $\mu^2\lambda/n=o(1)$, and put $T=0$.
+\item For $s=2$ assume $\mu^3\lambda^2/n=O(1)$, and let $T$ count all
+triangles as in Section~\ref{sec:deterministic}.
+\end{itemize}
+With probability tending to one the largest unrestricted extension
+has size $K f(h-T)$, whereas the best stabilizer or linear extension has
+size $K$ if $h=0$ and $2K$ otherwise. In the second range, if
+\[
+ \tau_n=\binom n3\nu^3N\rho^3
+       \ \sim\ \frac{2\lambda^2\mu^3}{3\nu n}
+       \ \longrightarrow\ \tau,
+\]
+then $T\Rightarrow\Pois(\tau)$. Here $\nu=1$ or $3$.
+\end{theorem}
+This implies Theorem~\ref{th:binary}, since then $\mu$ is bounded
+and $T=0$ with high probability. For example, if
+$\mu\asymp n^{1/4}$ the unrestricted-to-stabilizer ratio is
+$(1+o(1))\mu/4$ in probability in either range. Such length sequences
+exist. Fix $r$ large and increase $n$ until
+$D/2^r\ge\log(2^r-1)-(\log n)/4$. At the crossing
+$n=\Theta((r2^r)^{1/s})$, and a single step changes the difference by
+$O(r/n)=o(1)$.
+
+\clearpage
+\section{Counting the obstructions}\label{sec:circuit}
+We prove Theorem~\ref{th:gain}. Below all estimates are under
+$\Ulaw_r$. We have $N=\Theta(n^s/\log n)$ and $N\rho\sim\mu$.
+The expected number of triples or quadruples of distinct holes with
+sum zero is $O((\mu^3+\mu^4)/N)=o(1)$ by \eqref{eq:void}.
+This proves the pair hypotheses of Section~\ref{sec:deterministic}
+with high probability. In particular it proves the assertion on
+stabilizer or linear extensions.
+
+Let $\mathcal E$ be the set of crossing errors for the full hole set.
+The following counting rule will also handle dependent target labels.
+For $k=O(\log n)$ independent binary source vectors of weight at most
+$s$, prescribe their syndromes as pair sums of holes. If the ordered
+endpoints use $b$ distinct target values, a fixed assignment has
+probability at most
+\begin{equation}\label{eq:count}
+ (1+o(1))N^{-k}\rho^b .
+\end{equation}
+Indeed these equations concern at most $sk$ sites. Under independent
+sampling they have probability $N^{-k}$ by row independence. Sum
+Lemma~\ref{lem:local} over compatible site assignments. Summing over
+all possible endpoints costs at most $(N\rho+2k)^{2k}$ in place of
+$\rho^b$, since at each step a new choice costs at most $N\rho$ and
+there are at most $2k$ old choices.
+
+For one label use two distinct endpoints. Thus
+$\E|\mathcal E|=O(\lambda\mu^2)=o(n)$ and the expected number of
+crossing labels of weight strictly below $s$ is
+$O(\lambda\mu^2/n)=o(1)$. With high probability the union of all
+crossing supports has size $o(n)$. Also every nonzero row combination
+has weight at least $n/4$ with high probability. For independent rows
+this follows by the binomial tail bound and a union bound over
+$O(N)$ combinations. Conditioning on commutation, rank and purity
+costs at most $\exp(O((\log n)^2))$ by Sections~\ref{sec:reserve}
+and \ref{sec:poisson}. In the shift case the row combinations here
+are the binary parity checks.
+
+A \emph{circuit} is a minimal nonempty linearly dependent set of
+physical binary labels. Its vectors sum to zero and every proper subset
+is independent. Its support-intersection graph is connected, since
+otherwise each connected component sums to zero. We show that only
+three-element circuits can remain, and only when $s=2$.
+
+\clearpage
+\section{Excluding long circuits}\label{sec:long}
+Let $m=\lceil\log n\rceil$ and $F=(N\rho+2m)^2$.
+For a connected set of $m$ independent labels, the first may be chosen
+in $D$ ways, and each child of a spanning tree has at most $s^2D/n$
+choices. Rooting and ordering the tree costs at most $4^m$ shapes
+by the usual balanced-parenthesis encoding. Thus by \eqref{eq:count}
+the expected number of such connected sets in $\mathcal E$ is at most
+\[
+ (1+o(1))\,4^m D(s^2D/n)^{m-1}F^m N^{-m}
+ \le n(C_s\lambda F/n)^m=o(1).
+\]
+Indeed $\lambda F/n=o(1)$ in both ranges. Every circuit of size
+greater than $m$ would have a connected independent subset of size $m$,
+by growing a tree.
+
+A circuit of $k\le m$ labels uses at most $sk/2$ sites because no
+active site occurs just once. Hence there are at most
+$(C_s k)^{sk}n^{sk/2}$ choices. For instance partition the at most
+$sk$ occurrences into site classes, give each class its site, and assign
+the local letters. We can assume all labels have weight exactly $s$,
+the exceptional event of a shorter crossing label having already been
+discarded. Apply \eqref{eq:count} to any $k-1$ labels and ignore
+the final membership requirement. The bound is
+\begin{equation}\label{eq:circuit}
+ (C_s k)^{sk} n^{sk/2}(F/N)^{k-1}.
+\end{equation}
+
+For $s\ge4$ this is at most
+\[
+ (C'_s k)^{sk}n^{s-1-(s/2-1)k}(\lambda F/n)^{k-1}.
+\]
+At $k=3$ the exponent of $n$ is nonpositive, and the last factor
+tends to zero. For $k\ge4$ the exponent is at most $-(k-3)$.
+The sum to $m$ is $o(1)$ since $(C'_s m)^s=n^{o(1)}$.
+
+For $s=2$, $\lambda F=O(n^{2/3}\lambda^{-1/3})$.
+The bound \eqref{eq:circuit} becomes
+\[
+ (C k)^{2k} n^{(4-k)/3}\lambda^{-(k-1)/3}.
+\]
+The $k=4$ term tends to zero and the sum for $5\le k\le m$ does too.
+Three-element circuits at $s=2$ require a more precise count.
+
+\clearpage
+\section{The remaining circuits and the lower construction}\label{sec:short}
+Suppose $s=2$. A three-element circuit of crossing labels supported
+on the same two sites throughout has probability of occurring at most
+$O(n^2(N\rho+6)^4/N^2)=o(1)$ by applying \eqref{eq:count} to two
+of its labels. In every remaining circuit the supports are the three
+edges on three distinct sites. Each site occurs twice with equal
+local letters, since the sum vanishes. Thus the three errors are
+$u+v,v+w,w+u$ for singles $u,v,w$ on distinct sites.
+
+The pair sums of holes assigned to the three labels must themselves
+sum to zero. If some hole occurs with odd multiplicity among the six
+endpoints, this imposes a nontrivial vector equation. With $b$ distinct
+endpoints there are at most $O(N^{b-1})$ assignments. There are
+$O(n^3)$ choices of the physical triple. Two independent labels suffice
+for the syndrome tests, so the resulting bound is
+\[
+ O\bigl(n^3(N\rho+6)^6/N^3\bigr)=o(1).
+\]
+Otherwise each hole occurs evenly. The three pairs are distinct since
+the three nonzero syndromes sum to zero. The pairs must form a triangle
+on three holes. Label its vertices $a,b,c$ matching $u,v,w$ by edge
+incidence. The equalities imply
+$a+\syn(u)=b+\syn(v)=c+\syn(w)$.
+This is exactly a triangle from Section~\ref{sec:deterministic}.
+
+Section~\ref{sec:triangles} proves that with high probability all such
+triangles are disjoint on holes and their number is tight. Remove a
+single hole from each triangle. No circuit survives among crossing
+labels for the retained holes, by uniqueness of pair sums. In the case
+$s\ge4$ no removal is needed. The surviving labels are linearly
+independent even modulo the check row space in the Pauli model, since
+all their combinations have support $o(n)$ and nonzero checks have
+linear weight.
+
+Nondegeneracy of the binary symplectic form therefore lets us prescribe
+pairing zero with all rows and pairing one with every remaining crossing
+label. There are $2^{2n-r-o(n)}$ solutions, so a solution outside the
+row space exists. In the shift model use ordinary dot products on the
+independent crossing shifts, giving $2^{n-o(n)}$ possible $Z$ masks
+and at most $2^r$ excluded checks. This constructs $D_*$ as required.
+
+If $T>0$ the bound needs at least two holes after excluding all triangle
+vertices. This holds with probability tending to one on that event in
+the sense that $\pr(T>0,\ h-3T<2)=o(1)$. Indeed along subsequences of
+bounded $\mu$ the triangle mean tends to zero. Along subsequences with
+$\mu\to\infty$ use \eqref{eq:var} and tightness. The cases $h=0,1$
+were handled separately. This completes Theorem~\ref{th:gain} subject
+to the triangle count.
+
+\clearpage
+\section{Poisson law for triangles}\label{sec:triangles}
+For $s=2$ let $m_0=\binom n3\nu^3$, the number of unordered triples
+of singles on distinct sites. For each triple and each center,
+require its three translated labels to be holes. A prescribed tuple
+of triples involves only a bounded number of sites in each fixed
+factorial moment. We may average over independent uniform local columns
+and assign weight $\rho^b$ for $b$ distinct required holes, by
+Lemma~\ref{lem:local}, up to a uniform relative $1+o(1)$ on compatible
+assignments. Incompatible assignments receive weight zero.
+
+For one triple, after averaging over centers, local compatibility has
+probability $1-O(1/N)$. There are a bounded number of local nonzero
+errors, each with probability $1/N$ of zero syndrome. Two of the
+three single-error labels coincide with probability $1/N$. A uniform
+center avoids all remaining forbidden equalities except with probability
+$O(1/N)$. Thus $\E T\sim m_0 N\rho^3=\tau_n$. If $\tau_n\to0$ this
+suffices. It remains to consider subsequences with a positive finite
+limit. Then $N\rho\to\infty$ and $n\rho=o(1)$.
+
+In the $k$th factorial moment, tuples disjoint on physical sites and
+on holes contribute $(1+o(1))\tau_n^k$. Indeed independently chosen
+centers and disjoint site triples are locally compatible with distinct
+holes except with probability $O_k(1/N)$. To bound the other tuples,
+order any offending pair first. In the independent-column weighted
+sum, after previous sites and centers are exposed, a next triple
+introducing $d$ fresh sites has $O_k(n^d)$ site and letter choices.
+Each fresh label costs at most $\rho+O_k(1/N)=O_k(\rho)$, by allowing
+a hit on a previously named hole.
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item With three fresh sites the cost is $O(n^3N\rho^3)=O(1)$.
+A required collision with a previous hole saves a factor
+$O_k(1/(N\rho))=o(1)$.
+\item For $d<3$, if all old-site labels translate to new holes, the
+cost is $O_k(n^d N\rho^3)=o(1)$. Otherwise there are only $O_k(1)$
+possible centers, giving $O_k((n\rho)^d)$. This is $o(1)$ except at
+$d=0$ with all holes old. Any new hole then contributes a further $\rho$.
+\item For the second triangle to use all three old sites and holes,
+some permutation must match the translated labels. Equality of pair
+sums then imposes a nonzero binary linear relation on local columns
+unless the sites and letters match identically. In that case the
+centers also coincide, excluded in a factorial moment. The other
+possibilities cost $O_k(1/N)$ relative to the first triangle, since
+the first weight is $\rho^3$ and the center of the second is forced.
+\end{itemize}
+Every later step costs $O_k(1)$. Hence all overlapping terms are
+$o(1)$, including the second moment count proving disjointness.
+Factorial moments give the asserted limit.
+
+\clearpage
+\section{Exact finite moments for binary shifts}\label{sec:moments}
+Here $s=2$ and $q=2$. Purity requires the columns to be distinct and
+nonzero. Uniform full-rank sampling therefore amounts to choosing
+a uniform spanning $n$-subset of $\F_2^r\setminus\{0\}$ and ordering it.
+The finite distribution can differ substantially from its limit.
+
+Fix zero, one or two specified nonzero hole labels, distinct when two
+are specified. Let $A_0,A_1,A_2$ count spanning column subsets meeting
+the respective avoidance requirements. In this section all Gaussian
+coefficients have base two and inadmissible choices count as zero.
+For a $k$-space define
+\begin{align*}
+ F_0(k)&=\binom{2^k-1}{n},\\
+ F_1(k)&=2^n\binom{2^{k-1}-1}{n} \quad(k\ge1),\\
+ F_2(k)&=[z^n](1+z)(1+4z+2z^2)^{2^{k-2}-1}\quad(k\ge2).
+\end{align*}
+These count subsets before requiring a full span, when zero, one or two
+of the required labels belong to the space. For one label, its own
+two-element orbit is excluded and at most one member of every other
+orbit under translation may be chosen. For two labels every orbit of
+their span is a square, with adjacent pairs forbidden. The origin
+square allows only the opposite point in addition to the empty choice.
+
+Put $B_k=\bino rk$, $C_k=\bino{r-1}{k-1}$, $E_k=\bino{r-2}{k-2}$.
+These count $k$-spaces containing respectively no prescribed vectors
+as a requirement, one fixed vector, or both. Thus
+\begin{align*}
+ A_0&=\sum_k w_k B_k F_0(k),\\
+ A_1&=\sum_k w_k\big[(B_k-C_k)F_0(k)+C_kF_1(k)\big],\\
+ A_2&=\sum_k w_k\big[(B_k-2C_k+E_k)F_0(k)
+       +2(C_k-E_k)F_1(k)+E_kF_2(k)\big],
+\end{align*}
+where $w_k=(-1)^{r-k}2^{\binom{r-k}2}$, and zero-coefficient terms
+are omitted. These weights enforce spanning. For a subset of codimension
+$d$ in span, the sum of the weights on its superspaces equals
+$\prod_{i=0}^{d-1}(1-2^i)$, by expanding the product with the Gaussian
+binomial recurrence. This is one for $d=0$ and zero otherwise.
+
+Finally $\E h=(N-1)A_1/A_0$ and
+$\E[h(h-1)]=(N-1)(N-2)A_2/A_0$.
+These are exact moments at fixed rank. They do not assume the deletion
+process has exactly the uniform law.
+
+\clearpage
+\section{Finite witnesses and simulations}\label{sec:examples}
+\paragraph{Exact one-error extension sizes.}
+We selected four binary matrices to demonstrate the deterministic
+criterion. Selection used systematic columns, with commutation imposed
+by completing the alternating matrix. In the table $r$ counts checks,
+$K=2^{n-r}$, $A$ is the maximum unrestricted size, and the maximum
+linear or stabilizer size is $2K$ in every row.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{lrrrrrl}
+\toprule
+Model&$n$&$r$&$h$&$T$&$A/K$&Crossing multiplicities after removal\\
+\midrule
+Shift&236&12&3&0&$5/2$&10, 9, 5\\
+Shift&236&12&5&1&$3$&2, 6, 9, 3, 7, 3\\
+Pauli&172&14&3&0&$5/2$&8, 6, 4\\
+Pauli&172&14&5&1&$3$&6, 10, 5, 9, 8, 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last row the holes are $2251,3952,6805,10711,12023$.
+The errors $Z_{65},X_{48},Z_{152}$ take the sectors with labels
+$2251,6805,10711$ to the common sector $8940$, using zero-based sites.
+Remove $2251$ for the lower bound. The independent audit checks the
+splitting operator on all 45 crossing errors for the remaining four.
+For the upper bound the triangle costs at most $K$ additional dimensions
+and the remaining pair at most $K$. The file \sfile{witness_systematic.json}
+includes all columns and splitting operators.
+
+\paragraph{Three-error examples.}
+Two separate binary constructions end at maximal codes. In each
+example the syndromes up to weight three are distinct. Their indicator
+has XOR convolution with itself strictly positive at every entry.
+The minimum counts ordered decompositions into two such syndromes.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lrrrrr}
+\toprule
+Code & Weight $\le3$ & Entries & Minimum & Gap label at $\le5$ & Distance\\
+\midrule
+$[45,26,7]$&15,226&524,288&100&47&7\\
+$[[28,4,7]]$&91,939&16,777,216&20&238&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+The penultimate column gives one missing syndrome label, giving covering
+radius exactly six. Binary positions $0,1,2,19,20,21,26$ support a
+weight-seven codeword. The quantum operator
+$X_0 Z_1 X_2 X_{11} Z_{13} X_{25} Y_{27}$ commutes with all checks
+and lies outside their span. The selected examples are independent
+of the Monte Carlo experiment below.
+
+\clearpage
+\section{Numerical and literature checks}\label{sec:scope}
+\paragraph{Random deletion experiment.}
+Each row uses 800 trials with $t=1$ from rank $r_0$.
+All 4,800 runs stopped at $j$ or $j-1$. The first probability is the
+observed fraction stopping at $j$. The next is the asymptotic expression
+evaluated at that finite length. The last two columns compare the
+mean hole count on arrival at $j$ with the exact uniform fixed-rank
+mean, available here for shifts only.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model&$n$&$j$&Observed&$e^{-\mu_j}$&Arrival mean&Uniform mean\\
+\midrule
+Shift&79&9&595/800&0.344&0.304&0.329\\
+Pauli&27&9&644/800&0.402&0.229&\\
+Shift&119&10&565/800&0.383&0.355&0.373\\
+Pauli&40&10&574/800&0.383&0.338&\\
+Shift&261&12&467/800&0.379&0.534&0.545\\
+Pauli&87&12&453/800&0.355&0.565&\\
+\bottomrule
+\end{tabular}
+\end{center}
+The asymptotic probabilities are poor finite estimates here. For example,
+$\mu_j=1.067$ in the first row, more than three times the exact
+fixed-rank mean. The proof makes no small-length convergence claim.
+The experiment uses independent columns for shifts and successive
+random symplectic pairs for Paulis, keeping one vector per pair.
+In the ideal random-bit model the latter rule is invariant under the
+symplectic group, which acts transitively on isotropic frames.
+Deficient or impure starts are rejected.
+
+\paragraph{Relation to other work.}
+The classical minimum-size question occurs in Quistorff \cite{Quist}.
+Additive-basis thresholds \cite{Godbole} and random-code discrepancy
+\cite{Doron} motivate the probability calculation. Here avoiding zero,
+conditioning on isotropy, and the size bias of consecutive deletions
+all enter the same calculation. Codeword-stabilized and union-code
+constructions \cite{Cross,Grassl} contextualize the nonadditive gain.
+Recent random-encoder work \cite{Girard} studies expurgation to improve
+distance. We fix the original code and its error list. The quotient
+operation was used in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R104}{R104} for deterministic two-error
+constructions. Priority, external peer review and formal proof checking
+remain open for this paper.
+
+\begingroup\footnotesize
+\begin{thebibliography}{10}\setlength{\itemsep}{1pt}
+\bibitem{KL} E. Knill and R. Laflamme. \paper{quant-ph/9604034}{A theory of quantum error-correcting codes}.
+\bibitem{Gott} D. Gottesman. \paper{quant-ph/9705052}{Stabilizer codes and quantum error correction}.
+\bibitem{Ketkar} A. Ketkar et al. \paper{quant-ph/0508070}{Nonbinary stabilizer codes over finite fields}.
+\bibitem{Quist} J. Quistorff. \href{https://www.emis.de/journals/BAG/vol.42/no.2/b42h2qui.pdf}{On codes with given minimum distance and covering radius}. Beitr.\ Algebra Geom.\ 42 (2001), 601--611. Corrected replacement for the 2000 version.
+\bibitem{Godbole} A. Godbole et al. \paper{1110.1745}{Sharp threshold asymptotics for the emergence of additive bases}.
+\bibitem{Doron} D. Doron et al. \paper{2606.24471}{Discrepancy for random linear codes}.
+\bibitem{Cross} A. Cross et al. \paper{0708.1021}{Codeword stabilized quantum codes}.
+\bibitem{Grassl} M. Grassl and M. R\"otteler. \paper{0801.2150}{Quantum Goethals--Preparata codes}.
+\bibitem{Girard} M. Girard. \paper{2611.08744}{Random encoders and expurgation improve 1,873 entries of the Grassl qubit code tables}.
+\end{thebibliography}
+\endgroup
+\end{document}

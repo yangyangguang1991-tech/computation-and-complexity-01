@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R008. Spreading two Pauli generators on a tree},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R008}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Measurements and circuits \hfill Corrected proof\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Spreading two Pauli generators on a tree\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+We determine the CNOT cost of mapping the root generators \(X\) and \(Z\) to \(X^{\otimes n}\) and \(Z^{\otimes n}\). Local Clifford gates are free, the wires are fixed, ancillary qubits are excluded and the remaining generator images are unrestricted. For odd \(n\), the minimum is \(2(n-1)\) on any tree and \(3(n-1)/2\) on the complete graph. Even \(n\) is impossible.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} measurements and circuits, rank across a fixed cut.}\par
+\section{Hypotheses and scope}
+The symplectic product of global \(X\) and \(Z\) is \(n\) modulo two. On complete hardware new support and new local anticommutation require separate gates. The three CNOTs in the extension act in the order \(a\to b\), \(c\to a\), \(b\to c\). Both costs vanish for \(n=1\).
+\section{Mathematical argument}
+Deleting an edge of the tree separates the root from a nonempty component. The two source columns, restricted to that component, have rank zero initially and rank two at the target. The cut estimate below forces at least two CNOTs on this edge. Summing over the \(n-1\) edges gives the lower bound. Reversing the pruning construction restores two vertices with four CNOTs at each step.
+\paragraph{Rank across a fixed cut.} Split the binary symplectic coordinates into the two components of a deleted tree edge. Write the current transformation in blocks \(A,\allowbreak B,\allowbreak C,\allowbreak D.\) A crossing CNOT has off-diagonal blocks of rank one. After left multiplication the upper-right block is \(A' B+B' D,\allowbreak\) of rank at most \(\operatorname{rank}(B)+1.\) The opposite direction is identical. A gate internal to a component cannot increase either rank. For a bare CNOT the rank of the entire matrix minus the identity is two.
+\clearpage
+\section{Evidence and reproducibility}
+The finite calculation checks both three-site extensions, allowing local phase and Hadamard gates. The parity obstruction uses the symplectic product, and the tree lower bound uses the rank estimate above. Neither step relies on a search over larger trees.
+\par\noindent The full proofs appear in \texttt{R008.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Xiaotian Nie, Tao Zhang, Yadong Wu, Linghui Chen. \emph{Exact Clifford Optimality for Two-Sided Locally Randomized Classical Shadows}. \href{https://arxiv.org/abs/2610.04621}{arXiv:2610.04621}\enspace \href{https://arxiv.org/pdf/2610.04621}{Alternate link}.
+\item M. Webster and collaborators. \emph{CliffordOpt. Optimisation of Clifford circuits}. \href{https://github.com/m-webster/CliffordOpt}{Repository}.
+\item Claudio Chamon, Eduardo R. Mucciolo, Andrei E. Ruckenstein, Zhi-Cheng Yang. \emph{Fast pseudorandom quantum state generators via inflationary quantum gates}. \href{https://arxiv.org/pdf/2304.09885}{arXiv:2304.09885}.
+\item Jonathan Nemirovsky, Lee Peleg, Amit Ben Kish, Yotam Shapira. \emph{Efficient optimal Clifford synthesis with global interactions}. \href{https://arxiv.org/abs/2612.06108}{arXiv:2612.06108}.
+\end{enumerate}\endgroup
+
+\end{document}

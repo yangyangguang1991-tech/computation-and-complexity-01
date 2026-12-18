@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R067. Measurement design for testing versus tomography},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R067}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Quantum tomography\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R067}{R067}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Measurement design for testing versus tomography\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+The fixed product-Pauli testing coefficient at the maximally mixed state is \(\sqrt{28^{n}-1},\allowbreak\) while the tomography design value is \(10^{n}-1\). Fixed, limited-public-seed and adaptive tests have different converses.
+\end{abstract}
+\noindent\textbf{Keywords.} quantum tomography, the squared reciprocal sum.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Two adjacent optimal design problems}
+\textbf{Mixedness testing.} With separate measurements on fresh copies and classical memory only, test \(\rho=I/D\) against \(\|\rho-I/D\|_1\ge\varepsilon\). Both error probabilities are at most \(1/3\). The small-error range here is \(0<\varepsilon\le\varepsilon_*<4/(3\pi)\).\par Let the number of non-unit Pauli strings and \(P\) be \(d=D^{2}-1\). The measurement is written as \(D\allowbreak E_{y}\allowbreak d\nu (y),\allowbreak\) where \(\nu\) is the outcome distribution of completely mixed input, and \(E_{y}\) is a trace-positive matrix. Let \(b_{P}=\operatorname{Tr}(P\allowbreak E_{y}),\allowbreak F=\int b\allowbreak b^{T}\allowbreak d\nu ,\allowbreak\) and \(\lambda\) be its diagonal vectors. For any measurement, there are \(F\le I\) and Tr \(F\le D-1.\) Let\par
+\par\smallskip{\centering\noindent \(C_{p}=\min _{\ell}\sum _{P}\allowbreak \ell _{P}^{-p},\allowbreak p\) takes \(1\) or \(2\).\par}\smallskip
+The feasible \(\ell\) is the closed convex hull of the allowed \(\lambda .\) If the optimal \(\lambda _{P}\) in each direction is uniformly not less than the constant \(\beta >0,\allowbreak\) the lower bound of the fixed scheme is \(\Omega (\sqrt{C_{2}}/\allowbreak \varepsilon ^{2}).\) Assuming that the overall Pauli is conjugate and there is independent private randomness, there is an upper bound of the same order. The lower bound is at most \(R\) common seed values\par
+\par\smallskip{\centering\noindent \(\Omega (\max (\sqrt{C_{2}/\allowbreak R},\allowbreak \sqrt{C_{1}})/\allowbreak \varepsilon ^{2}).\)\par}\smallskip
+Even in adaptive cases, there is \(\Omega (\sqrt{C_{1}}/\allowbreak \varepsilon ^{2}).\) The design quantity of the tomography design tomography is precisely \(C_{1}\). The penalty for fixed testing in weak directions becomes the reciprocal square.\par
+If the effect is separable, then we have \(\sum _{\operatorname{supp} P=U}\allowbreak b_{P}^{2}\le 1\) on a given nonempty support \(U\). In the product case, this is the product of the squares of the lengths of the elements Bloch; in the separable case, convexity applies. The attainability is determined by Jensen and the selection of axes that are uniformly independent. \(C_{p}=(1+3^{p+1})^{n}-1.\)\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Fix the second-order moment of the measurement upper bound}
+A finite mixture with a maximum replacement value of \(2C_{2}\). Each sample is independently drawn and conjugated with a uniform Pauli string; two choices are recorded. If the conjugation changes the sign of \(P\) to \(\chi _{P},\allowbreak\) the estimator \(a_{P}=\chi _{P}\allowbreak b_{P}/\allowbreak \ell _{P}\) is defined. Due to character orthogonality, the mean is \(r_{P}=\operatorname{Tr}(\rho P).\) Set \(r_{I}=1\). The uncentered second moment A satisfies\par
+\par\smallskip{\centering\noindent \(|A_{\mathrm{PQ}}|\le |r_{P\oplus Q}|/\allowbreak \sqrt{\ell _{P}\ell _{Q}}.\)\par}\smallskip
+The metric addition ignores the phase of the Pauli product. The absolute value of the third response retained is at most one. Sum over each fixed XOR value, using Cauchy\par
+\par\smallskip{\centering\noindent \(\Vert A\Vert ^{2}_{F}\le 2C_{2}(1+S),\allowbreak S=\sum _{P\ne I}\allowbreak r_{P}^{2}\quad(S\ge\varepsilon^2\text{ under the alternative}).\)\par}\smallskip
+The final inequality is used only as a contingency. For each batch of \(T\) units, take the dot product of the mean vectors of two batches. The expectation is \(S,\allowbreak\) and the variance is at most \(2S\Vert A\Vert _{F}/\allowbreak T+\Vert A\Vert ^{2}_{F}/\allowbreak T^{2}.\) A threshold judgment can be made at \(\varepsilon ^{2}/\allowbreak 2.\)\par
+For the Pauli product basis, all \(3^{n}\) bases are repeated the same number of times. The signed eigenvalues of each compatible string are read, divided by the coverage rate; zero is assigned when none is read. The average second moment is the same, and the cost of rounding up the batch is at most \(3^{n},\allowbreak\) so there is a true deterministic schedule.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Why a fixed design cannot be faster}
+Let \(\ell\) minimize \(C=C_{2}\) and \(A=\operatorname{diag}(1/\allowbreak \ell _{P}).\) The average \(F\) of any practical schedule satisfies \(\operatorname{Tr}(A^{3}F)\le C,\allowbreak\) which is the optimality condition for differentiation along the line segment in the convex hull. The diagonal elements form a group \(I_{j}\) at the position of \([2^{j},\allowbreak 2^{j+1}).\) Take \(U=\mathrm{AFA},\allowbreak\) and remove the directions in each diagonal block where the eigenvalue is greater than \(B\cdot 2^{j};\allowbreak\) the direct sum projection of the remaining directions is denoted as \(\Pi .\)\par
+\par\smallskip{\centering\noindent \(\operatorname{Tr}[A^{2}(I-\Pi )]\le 4C/\allowbreak B,\allowbreak \Vert \Pi U\Pi \Vert ^{2}_{F}\le 4B^{2}C.\)\par}\smallskip
+The first formula uses the deleted rank of the group to multiply by the maximum weight of the group. The second formula gives the operator norm of each cross-block at most \(B\cdot 2^{(j+l)/\allowbreak 2}\) due to block positive definiteness. When \(l\le j\) is involved, the rank is at most \(|I_{j}|,\allowbreak\) and then a geometric series is computed. No grouping number is multiplied here.\par
+Let the Gaussian coefficient vector be \(A\Pi g/\allowbreak \sqrt{C}.\) Its covariance is controlled by \(A^{2}/\allowbreak C,\allowbreak\) and the loss of trace is at most \(4/\allowbreak B.\) Since the maximum value of A is at most \((C/\allowbreak \beta )^{1/\allowbreak 3},\allowbreak C\ge d^{3}/\allowbreak (D-1)^{2},\allowbreak\) the maximum value of the reference covariance is \(O(D^{-4/\allowbreak 3}).\) The spectral estimation in the argument below ensures that this non-diagonal prior can generate physical alternatives.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}What impact does the removed Gaussian direction have?}
+The variance of each term in the diagonal Gaussian series Pauli and \(H_{0}\) is \(v_{P},\allowbreak \sum v_{P}=1.\) As long as \(D\allowbreak \max (v_{P})(\log \allowbreak D)^{3}\) approaches zero, the normalized trace norm \(\Vert H_{0}\Vert _{1}/\allowbreak D\) tends to \(8/\allowbreak (3\pi )\) with probability. In the pairing expansion, any two intersecting chords yield a symplectic character matrix with a norm of \(D\). Once the remaining labels are fixed, the intersecting contributions are at most \(D\sum v_{P}^{2}.\) The remaining non-crossing pairs give the semicircle law moments.\par
+Any Gaussian covariance dominated by the diagonal reference permits recovery of the original series by adding an independent Gaussian remainder. Thus the new series \(H\) has \(E\allowbreak H^{2}\le I,\allowbreak\) and the operator norm of its vectorized covariance is at most \(D\allowbreak \max (v_{P}).\) The spectral estimate of Bandeira et al. and Gaussian concentration bound the operator norm by \(2+o(1)\) with high probability. If the deleted trace is at most \(4/\allowbreak B,\allowbreak\) the expected normalized trace norm of the restored remainder is at most \(2/\allowbreak \sqrt{B}.\)\par
+Take \(3\pi /\allowbreak 8<c<1/\allowbreak (2\varepsilon *),\allowbreak\) and then take \(B\) to be sufficiently large. State \((I+c\varepsilon H)/\allowbreak D\) is true with a probability approaching one as the alternative. The second-order moment integral, similar to the distributed test, yields \(\Omega (\sqrt{C_{2}/\allowbreak R}/\allowbreak \varepsilon ^{2}),\allowbreak\) where \(\Pi\) is constructed based on the seed average information.\par
+Gaussian spectrum estimation, theorems 2.2 and lemma 2.5\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Posterior mean of the adaptive protocol}
+Using the optimal design with \(C=C_{1},\allowbreak\) take \(v_{P}=1/\allowbreak (C\ell _{P})\) and \(V=\operatorname{diag}(\sqrt{v_{P}}).\) Then \(\sum v_{P}=1,\allowbreak \sum v_{P}^{2}\lambda _{P}\le 1/\allowbreak C,\allowbreak\) and the maximum \(v_{P}\) are at most \((\beta C)^{-1/\allowbreak 2}.\) For the diagonal prior, take \(H=\sum \sqrt{v_{P}}\allowbreak g_{P}\allowbreak P\). Let \(a=c\varepsilon ,\allowbreak\) using \(\chi\) that transitions to zero only on the upper side where the spectral norm approaches 2, multiply the Gaussian density by \(\chi ^{2},\allowbreak\) and then renormalize. The posterior likelihood factors \(q_{j}=1+a\allowbreak b_{j}^{T}Vg\) within the support all have a positive lower bound \(\eta .\)\par
+Conditioned on the complete history through step \(t,\allowbreak\) the likelihood is \(L_{t}=\prod\allowbreak q_{j}\). Integration by parts against the Gaussian density gives the following identity for the posterior mean \(m_{t}\).\par
+\par\smallskip{\centering\noindent \(V\allowbreak m_{t}=E[V\nabla \log \allowbreak L_{t}+2V\nabla \log \allowbreak \chi\allowbreak |\) History ].\par}\smallskip
+With fixed true parameters, the first term is a martingale, and its conditional second-order moment per step is at most \(a^{2}/\allowbreak (\eta C).\) The truncated term exists only at the tail of the Gaussian spectrum, and the weighted second-order moment is \(o(\max \allowbreak v_{P}).\) The posterior Jensen inequality provides\par
+\par\smallskip{\centering\noindent \(E\Vert V\allowbreak m_{t}\Vert ^{2}\le 2ta^{2}/\allowbreak (\eta C)+o(\max \allowbreak v_{P}).\)\par}\smallskip
+The conditional entropy of the next prediction law relative to the null hypothesis is at most \(a^{2}\Vert V\allowbreak m_{t}\Vert ^{2},\allowbreak\) due to the chosen \(F\le I.\) The total sum yields \(O(T^{2}a^{4}/\allowbreak C)+Ta^{2}o(\max \allowbreak v_{P}).\) In the prior, the alternative weight approaches one, and the Pinsker inequality provides the required lower bound.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}How sparse deviations can be covered by limited shared seeds}
+Fix the weights of Pauli and \(w\). Let \(M=3^{w},\allowbreak b=C(n,\allowbreak w),\allowbreak\) and \(B=\lceil M/\allowbreak R\rceil\) be defined. For any probability vector \(\pi\) of this layer, set \(f(s)\) as the sum of weights of the strings that are compatible with \(s\) multiplied by \(M\). \(E\allowbreak f=1\) and \(0\le f\le M\) are set uniformly. Each seed corresponds to a pre-defined setting table.\par
+The first case is \(E\allowbreak \min (f,\allowbreak B)\ge 1/\allowbreak 2.\) In this case, using a list of \(O(n^{2}B)\) settings, for at least seven-eighths of the seeds, the average \(f\) in the list has an absolute normal lower bound. In the second case, there must be one of the items in \(u=B,\allowbreak 2B,\allowbreak 4B,\allowbreak \ldots\) that does not exceed \(M\)\par
+\[\Pr(f\ge u)\ge\frac{1}{8nu}.\]
+There are \(O(n^{3}u)\) settings for each scale. At least 15/16 of the seeds can hit the \(f\ge u/\allowbreak 4\) settings at this scale.\par
+The above table can cover all \(\pi\) simultaneously. The first item uses a experience distribution network of size \(\lceil M/\allowbreak B\rceil ,\allowbreak\) while the second item uses a network of size \(\lceil 100nM/\allowbreak u\rceil .\) The failure probability of the candidate table for each node is \(\exp (-\Omega (n^{2}R));\allowbreak\) by scaling a constant absolute value, it can cover all nodes. When returning to any \(\pi ,\allowbreak\) the first item uses a truncated second moment, and for all \(3^{n}\) settings in the second item, a binomial tail bound is used. The paper, Section 6, lists all constants and enumerable rational criteria.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Distribute the experiment according to weight}
+Let \(L_{w}\) be the square sum of the expectations of all Pauli for that weight, \(L=\sum L_{w}.\) At least one layer satisfies \(L_{w}\ge L/\allowbreak n.\) Take \(\pi (P)=r_{P}^{2}/\allowbreak L_{w}.\) Under the setting \(s,\allowbreak\) the measurement results provide \(b\) symbols on all \(w\) nonempty subsets, and the mean vector is \(v_{s}\)\par
+\par\smallskip{\centering\noindent \(\Vert v_{s}\Vert ^{2}=L_{w}\allowbreak f(s)/\allowbreak M.\)\par}\smallskip
+Each row of the second-order moment matrix consists of distinct XOR strings, so the square of the Frobenius norm of the covariance matrix is at most \(b(1+L).\) For the \(m\) term list, each term uses two batches of \(t\) copies, and the inner product of the empirical means is then added together. If the total expectation is \(S=\sum \Vert v_{s}\Vert ^{2},\allowbreak\) then the variance is at most\par
+\par\smallskip{\centering\noindent \(mb(1+L)/\allowbreak t^{2}+2S\sqrt{b(1+L)}/\allowbreak t.\)\par}\smallskip
+In the first case pool the list tests. In the second, test each potential hit separately. All majority amplifications reuse the same public seed and consume fresh copies. Summing over the weight layers gives the following upper bound.\par
+\par\smallskip{\centering\noindent \(O(n^{7}[\sqrt{10^{n}}+\sqrt{28^{n}/\allowbreak R}]/\allowbreak \varepsilon ^{2}).\)\par}\smallskip
+The improved margin of the polynomial is still large. In the case of fixed \(R=1,\allowbreak\) the previous balanced schedule should be used to eliminate all polynomial losses.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Any local solution for a full rank objective}
+Public problem A17 also requires handling the instance dependency complexity of the given target \(\sigma .\) The following conclusions apply to fixed Pauli schedule, full rank \(\sigma ,\allowbreak\) and \(0<\varepsilon \le 10^{-8}\allowbreak \lambda _{\min }(\sigma ).\) This error condition varies with dimension and state.\par
+On the real vector space of Hermitian matrices put \(t(X)=\operatorname{Tr}(X)/D\) and \(\langle X,Y\rangle=t(XY)\). Write \(E\) for the inclusion of the traceless subspace and \(E^*\) for its adjoint. For a distribution \(p\) on settings, let \(F\) be the mean classical Fisher information at \(H=0\) in the parameterization \(H=D(\rho-\sigma)\). For \(\tau\succ0\) with \(t(\tau)=1\), define\par
+\[J_\tau(X)=\frac{\tau X+X\tau}{2},\qquad W_\tau=E^*J_\tau^{-1}E.\]
+First, find the inverse in the full space, and then project back to the trace-free subspace. Let\par
+\par\smallskip{\centering\noindent \(\Phi (\sigma )=\operatorname{inf}_{p,\allowbreak \tau}\allowbreak \Vert F^{-1/\allowbreak 2}\allowbreak W_{\tau}\allowbreak F^{-1/\allowbreak 2}\Vert _{F}.\)\par}\smallskip
+Only designs with positive definite \(F\) are considered. Under the worst case, the sample size is \(\Theta (\Phi (\sigma )/\allowbreak \varepsilon ^{2}).\) When \(\sigma =I/\allowbreak D,\allowbreak\) local Clifford symmetry, and the joint convexity of the target square yield a uniform design, \(\tau =I\) is optimal; recovery\par
+\par\smallskip{\centering\noindent \(\sqrt{28^{n}-1}.\)\par}\smallskip
+Instance-dependent certification by product Pauli measurements\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}How to obtain the local answer}
+For a nonzero measurement effect \(M_{sy}\), set \(q_{sy}=\operatorname{Tr}(\sigma M_{sy})\) and \(u_{sy}=E^*M_{sy}/q_{sy}\). Allocate \(\lceil Tp_s\rceil\) independent copies to each setting with \(p_s>0\) in each of two independent batches. Weight the empirical mean scores by \(p_s\), sum, and apply \(F^{-1}\) on the identifiable subspace. Indeed the mean score at \(\sigma\) is zero because \(E^*I=0\), and the weighted mean at \(\rho\) is \(FH\). For invertible \(F\) this gives unbiased estimates of \(H\). Their \(W_\tau\)-weighted inner product has expectation \(\langle H,W_\tau H\rangle\), at least \(\|\rho-\sigma\|_1^2\) by weighted Cauchy--Schwarz. For the covariance bound use \(\rho-\sigma\preceq\|\rho-\sigma\|_1 I\) and \(\sigma\succeq\lambda_{\min}(\sigma)I\), which imply \(\operatorname{Tr}(\rho M_{sy})/q_{sy}\le1+\|\rho-\sigma\|_1/\lambda_{\min}(\sigma)\).\par
+Fix \(F\) as a lower bound first. When \(G\) has a Gaussian covariance in a trace-free space, the expectation of the normalized trace norm differs from the square root of the following expression by at most an absolute constant factor,\par
+\par\smallskip{\centering\noindent \(\operatorname{inf}_{\tau}\allowbreak \operatorname{Tr}(G\allowbreak W_{\tau}).\)\par}\smallskip
+The full argument appears in the accompanying paper \emph{Mixedness testing with fixed, seeded and adaptive measurements}, Section 7, included here. It derives the \(4\sqrt3\) comparison by clipping a Gaussian matrix and controlling the residual coefficient norm. It then applies minimax duality to select the covariance, controls positivity and distance of the perturbed states, and bounds the second moment of the likelihood. The trace here is normalized on the state space and ordinary on the covariance space. The result concerns a fixed schedule and the stated local range of errors.\par
+Put \(F\) and \(J_{\tau}\) in the diagonal blocks and \(E\) and \(E*\) in the exchange blocks. The squared objective is half the trace of the fourth power of the product of the inverse matrix and the exchange block. Its second derivative is nonnegative. On the regularized region a conditional gradient method gives a design within a constant factor at cost polynomial in \(D\) and \(1/\allowbreak \varepsilon\) in the exact real arithmetic model. Finite-precision error analysis remains open.\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}Another threshold for disjoint pairs}
+Each sample can use at most \(m\) pairs, with \(s=n-2m\). Different partners can be selected for each sample, and independent private random numbers can form a fixed single measurement. For each normalized effect, a convex combination of these block product states is allowed.\par
+The optimal sample size for the fixing scheme is \(\Theta (\sqrt{L}/\allowbreak \varepsilon ^{2}),\allowbreak\) where\par
+\par\smallskip{\centering\noindent \(L=\max _{1\le x\le 9}\allowbreak (1+3x)^{3n}/\allowbreak F(x^{3/\allowbreak 2})^{2},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(F(z)=(1+z)^{s}(1+3z^{2})^{m}.\)\par}\smallskip
+The lower bound follows from \(\sum_P\ell_P z^{|P|}\le F(z)-1\) and H\"older's inequality. For the upper bound, sample a matching and use Bell measurements on its pairs with independently randomized local axes. Let \(A_w=\binom nw 3^w\) and \(B_w=[z^w]F(z)\). Each weight-\(w\) string has coverage probability \(B_w/A_w\). To bound \(\sum_w A_w^3/B_w^2\), tilt the weights to the relevant means. In the central range the local binomial estimates supply a factor \(n^{-1/2}\), canceled by summing a Gaussian bound over a window of width \(O(\sqrt n)\). When there are no singleton sites one pair can be split. The accompanying proof treats the tails separately.\par
+When \(s=o(n),\allowbreak\) with natural logarithm, it is \(\log (L/\allowbreak 16^{n})=s^{2}/\allowbreak (4n)+O(s^{3}/\allowbreak n^{2}).\) Therefore, the necessary and sufficient condition for maintaining a constant multiple difference from the optimal magnitude \(4^{n}/\allowbreak \varepsilon ^{2}\) of any fixed single measurement is \(s=O(\sqrt{n}).\) The paper, Section 8, provides the proofs for endpoints, parity, and consistent constants.\par
+\phantomsection\label{sec:argument-11}
+For a different measurement model with distributed labels, the finite moment examples and their inputs are available in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R069/code/restricted_quantum.json}{R069, the restricted quantum calculations}. These calculations are independent of the testing bounds.\par
+
+
+
+
+
+
+
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}The convex optimization quantities of general measurement families}
+\textbf{Tomography.} Use one fresh copy per measurement, allowing adaptive classical choices. Estimate the state within half trace distance \(\tfrac12\|\widehat\rho-\rho\|_1\le\varepsilon\) with probability at least \(2/3\) uniformly over inputs. Here \(0<\varepsilon\le\varepsilon_*<2/(3\pi)\), and \(C=C_1\) refers to estimation.\par Let \(P\) traverse \(D^{2}-1\) nonidentity Hermitian Pauli strings, with letters I, \(X,\allowbreak Y,\allowbreak\) and \(Z,\allowbreak\) and overall positive. For a measurement \(M,\allowbreak\) use the result distribution under the maximum mixed state as the reference measure \(\nu .\) The measurement can be written as \(D\allowbreak E_{y}\allowbreak d\nu (y),\allowbreak\) where \(E_{y}\) is positive semidefinite and its trace is one. In the discrete case, the nonzero effects are divided by their trace; in the continuous case, the derivative with respect to the trace measure is taken for each matrix element. Define\par
+\par\smallskip{\centering\noindent \(b_{P}(y)=\operatorname{Tr}(P\allowbreak E_{y}),\allowbreak \lambda _{P}(M)=\int\allowbreak b_{P}(y)^{2}\allowbreak d\nu (y).\)\par}\smallskip
+The \(\lambda\) vector of all available measurements forms a set. Take its closed convex hull, and find within it\par
+\par\smallskip{\centering\noindent \(C=\min _{\ell}\allowbreak \sum _{P}\allowbreak 1/\allowbreak \ell _{P}.\)\par}\smallskip
+The cost at the zero coordinate is infinite. Assume that any Pauli-conjugate of all effects of a measurement is allowed, and there is an \(\beta >0\) independent of \(n\) such that each \(P\) satisfies \(\operatorname{sup}_{M}\allowbreak \lambda _{P}(M)\ge \beta .\) If each Pauli can be accurately read from a measurement result, then \(\beta =1\) can be taken.\par
+\par\medskip\noindent\textbf{Theorem.}\enspace The number of copies required for the worst input is \(\Theta (C/\allowbreak \varepsilon ^{2}).\) The upper bound is nonadaptive. The lower bound does not require conjugate closedness, and applies to a unified budget for expected copies. For any given abstract measurement family, no assumption is made that the computation of the optimal design is efficient.\par
+\phantomsection\label{sec:argument-13}
+The challenging prior setting \(d=D^{2}-1\) is obtained from the optimal measurement design. The orthogonality of Pauli provides.\par
+\par\smallskip{\centering\noindent \(\sum _{P}\allowbreak \lambda _{P}(M)=D\int \operatorname{Tr}(E_{y}^{2})d\nu (y)-1\le D-1.\)\par}\smallskip
+By the Cauchy inequality, and uniform mixing after approximating the optimal measurements in each direction, we obtain\par
+\par\smallskip{\centering\noindent \(d^{2}/\allowbreak (D-1)\le C\le d^{2}/\allowbreak \beta .\)\par}\smallskip
+All allowed design coordinates lie between zero and one, so their closed convex hull is compact in finite dimension. The upper bound is finite, and there exists a minimal point \(\ell\) with all coordinates positive. Taking the right derivative along the line segment from \(\ell\) to any allowed vector yields the following inequality.\par
+\par\smallskip{\centering\noindent \(\sum _{P}\allowbreak \lambda _{P}(M)/\allowbreak \ell _{P}^{2} \le C.\)\par}\smallskip
+\par\smallskip{\centering\noindent Let \(v_{P}=1/\allowbreak (C\ell _{P}).\) Thus\par}\smallskip
+\par\smallskip{\centering\noindent \(\sum v_{P}=1,\allowbreak \sum\allowbreak v_{P}^{2}\allowbreak \lambda _{P}(M)\le 1/\allowbreak C,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent max \(v_{P} \le (\beta C)^{-1/\allowbreak 2}.\)\par}\smallskip
+In the final case, only \(\beta\) conditions need to be applied for each direction, specifically \(D\) max \(v_{P}=O_{\beta}(D^{-1/\allowbreak 2}).\) Later, \(v\) is used as the variance of random disturbance, giving higher weight to difficult directions. For each allowed measurement, the weighted information of all directions is controlled simultaneously, thereby preserving all weight layers.\par
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}An unbiased upper bound for any input}
+Choose a finite mixture such that the cost of designing \(\ell \prime\) is at most 2C. The mixture indices are incorporated into the record. Before each measurement, a common uniform random Pauli is generated and conjugate with \(Q,\allowbreak\) and \(Q\) is recorded. Write \(\mathrm{QPQ}^{\dagger} =\chi _{P}(Q)P;\allowbreak\) relative to the reference distribution, the density of the true input is\par
+\par\smallskip{\centering\noindent \(1+\sum _{P}\allowbreak \operatorname{Tr}(P\rho )\chi _{P}(Q)b_{P}(y).\)\par}\smallskip
+Each \(\chi _{P}\) is a distinct non-trivial binary feature. For \(Q,\allowbreak\) a average can be computed\par
+\par\smallskip{\centering\noindent \(A_{P}=\chi _{P}(Q)b_{P}(y)/\allowbreak \ell \prime _{P},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(E\allowbreak A_{P}=\operatorname{Tr}(P\rho ),\allowbreak E\allowbreak A_{P}^{2}=1/\allowbreak \ell \prime _{P}.\)\par}\smallskip
+The sample mean is calculated using \(T\) independent records, and then reconstructed with \(Y=(I+\sum\allowbreak \bar{A}\allowbreak {}_{P}\allowbreak P)/\allowbreak D.\) Utilizing orthogonality, there is no need for independent coordinates; it is already done\par
+\par\smallskip{\centering\noindent \(E\Vert Y-\rho \Vert _{F}^{2} \le 2C/\allowbreak (\mathrm{DT}).\)\par}\smallskip
+Projected onto the set of density matrices according to Frobenius distance. The projection onto a closed convex set does not increase the distance to the true state. From the \(\Vert X\Vert _{1}\le \sqrt{D}\Vert X\Vert _{F}\) and Markov inequalities, an upper bound for \(O(C/\allowbreak \varepsilon ^{2})\) under a fixed success probability can be obtained.\par
+This argument only relies on the fact that the optimal point can be approximated by a finite mixture, and the allowed set of measurements does not need to be closed.\par
+\phantomsection\label{sec:argument-15}
+\subsection*{\raggedright\color{ink}The largest eigenvalue of the random perturbation}
+Take independent standard real Gaussian variables \(g_{P},\allowbreak\) and let\par
+\par\smallskip{\centering\noindent \(H=\sum _{P}\allowbreak \sqrt{v_{P}}\allowbreak g_{P}\allowbreak P,\allowbreak v*=\max \allowbreak v_{P}\).\par}\smallskip
+It is agreed that the square root operates only on \(v_{P}\). We need to determine each constant \(\delta >0\)\par
+\par\smallskip{\centering\noindent \(\operatorname{Pr}\{\Vert H\Vert >2+\delta \}=o(1),\allowbreak E\Vert H\Vert _{1}/\allowbreak D=8/\allowbreak (3\pi )+o(1).\)\par}\smallskip
+An unsubscripted matrix norm denotes the operator norm. First consider the first formula. Clearly \(E\allowbreak H^{2}=I\). Vectorize the matrix as a complex column of dimension \(D^{2}\). Its covariance matrix has operator norm Dv* because the normalized Pauli strings form an orthonormal basis. Applying Corollary 2.2 and Lemma 2.5 of Bandeira, Boedihardjo and van Handel gives\par
+\par\smallskip{\centering\noindent \(E\Vert H\Vert \le 2+c(Dv*)^{1/\allowbreak 4}(\log  D)^{3/\allowbreak 4}.\)\par}\smallskip
+The Lipschitz constant of \(H\) with respect to the Frobenius norm on \(g\) is \(\sqrt{Dv*}.\) The Gaussian Poincaré inequality bounds the variance of the operator norm by Dv*. Thus Dv*(log \(D)^{3}=o(1)\) suffices for the first formula here.\par
+For a general measurement family we use the preceding matrix theorem. The specific priors for single-qubit measurements and the pairing budget also admit an elementary proof by moments, given below.\par
+Spectrum bounds of Gaussian matrix series, theorem 2.2 and lemma 2.5\par
+\phantomsection\label{sec:argument-16}
+\subsection*{\raggedright\color{ink}Crossed pairs do not affect the limit}
+Consider the expectation of the empirical distribution of eigenvalues. The odd-order moments are zero. For even-order 2k, use the Gaussian pairing formula to pair up 2k positions on the circle, with each pair of chords selected independently from the distribution \(v\) to assign a label Pauli. Perform matrix multiplication along the circle and divide by \(D\) to take the trace. Combine the two factors with the same label to eliminate them, and each crossing pair contributes a sign change. When there are no crossings, the contribution is one.\par
+If there is intersection, select one pair of chords and fix the remaining labels. The remaining average equals the bilinear form of two signed \(v\) vectors and matrix \(K,\allowbreak\) and the overall sign may differ. Zero out the probabilities on the unit label, then\par
+\par\smallskip{\centering\noindent \(K_{\mathrm{PQ}}=(-1)^{[P,\allowbreak Q]},\allowbreak \Vert K\Vert =D.\)\par}\smallskip
+Here, \([P,\allowbreak Q]\) represents the binary cyclic pairing of anticommute. Due to non-degeneracy, each row is orthogonal to the others. Therefore, the absolute value of the cross contributions is at most \(D\sum\allowbreak v_{P}^{2}\le Dv*.\)\par
+Holding \(k\) fixed and taking the limit leaves only noncrossing pairings. Splitting at the first chord gives the Catalan number \(C(2k,\allowbreak k)/\allowbreak (k+1),\allowbreak\) precisely the even moment of density \(\sqrt{4-x^{2}}/\allowbreak (2\pi )\) on \([-2,\allowbreak 2].\) The limiting support is compact and every higher even moment is bounded, so moment convergence implies weak convergence. A second moment identically equal to one ensures uniform integrability of the absolute value. Integrating \(|x|\) yields \(8/\allowbreak (3\pi )\) and proves the claim.\par
+\phantomsection\label{sec:argument-17}
+\subsection*{\raggedright\color{ink}Write the probability of success as a weighted covariance}
+Write \(V=\operatorname{diag}(\sqrt{v_{P}}).\) If \(f(g)=F(Vg)\) and \(F\) are bounded, and the constant of the Euclidean norm Lipschitz is \(K,\allowbreak\) and \(h\) is a support-constrained Lipschitz function, then\par
+\par\smallskip{\centering\noindent \(|\)Cov\((f(g),\allowbreak h(g))|\le K\allowbreak E\Vert V\nabla h(g)\Vert _{2}.\)\par}\smallskip
+Take independent and identically distributed \(g' ,\allowbreak\) and integrate the derivative with respect to \(u\) from 0 to 1 for the following expression\par
+\par\smallskip{\centering\noindent \(E[f(ug+\sqrt{1-u^{2}}g' )h(g)].\)\par}\smallskip
+Let the function be smooth first. Perform Gaussian partial integrations on \(g\) and \(g'\) respectively; the second derivative term involving \(f\) cancels out.\par
+The remaining derivatives are\par
+\par\smallskip{\centering\noindent \(E\langle \nabla f(ug+\sqrt{1-u^{2}}g' ),\allowbreak \nabla h(g)\rangle .\)\par}\smallskip
+The first term gradient is \(V\) multiplied by a vector whose norm does not exceed \(K\). By moving \(V\) to the second term, the inequality is obtained. Approximating \(F\)’s variable with a smooth convolution preserves \(K,\allowbreak\) and \(h\) can also be smoothed first; taking the limit yields the general case. By making the two functions identical and applying the Cauchy inequality, the Gaussian inequality Poincaré obtained earlier is derived. For an Lipschitz function that grows at most linearly, it can be truncated first and then taken as a limit.\par
+This step controls the variation in the variable \(F,\allowbreak\) and then \(v_{P}^{2}\) is obtained from the information content. It enables each weight layer to participate in the lower bound.\par
+\phantomsection\label{sec:argument-18}
+\subsection*{\raggedright\color{ink}The physical state is retained after truncation}
+Take the constant \(3\pi /\allowbreak 4<c<1/\allowbreak (2\varepsilon _{0}),\allowbreak\) let \(a=c\varepsilon .\) Choose a fixed \(\delta >0,\allowbreak\) so that \(\eta =1-c\varepsilon _{0}(2+\delta )>0.\) Consider\par
+\par\smallskip{\centering\noindent \(\rho _{g}=(I+aH)/\allowbreak D.\)\par}\smallskip
+Let \(\chi\) be one when \(\Vert H\Vert \le 2+\delta /\allowbreak 2\) is present, and zero when \(\Vert H\Vert \ge 2+\delta\) is present; perform linear interpolation according to the operator norm. Due to Tr \(H=0,\allowbreak\) on the support \(\chi ,\allowbreak \rho _{g}\) is a legal state, and \(\rho _{g}\ge \eta\allowbreak I/\allowbreak D.\) By spectral estimation, \(E\chi =1-o(1).\) Along the \(g_{P}\) coordinate, the constant Lipschitz of the operator norm is \(\sqrt{v_{P}}.\) Therefore, almost everywhere\par
+\par\smallskip{\centering\noindent \(\Vert V\nabla \chi \Vert _{2}\le (2/\allowbreak \delta )\sqrt{\sum_P v_P^2}=o(1).\)\par}\smallskip
+Fix any record \(z,\allowbreak\) including the randomness of the estimator. Let\par
+\par\smallskip{\centering\noindent \(B_{z}=(D\widehat{\rho }_{z}-I)/\allowbreak a,\allowbreak R_{z}(g)=\Vert H-B_{z}\Vert _{1}/\allowbreak D.\)\par}\smallskip
+Due to the central symmetry and norm-convexity of \(H,\allowbreak E\allowbreak R_{z}\ge E\Vert H\Vert _{1}/\allowbreak D.\) Due to orthogonality, \(R_{z}\) as a function of Vg has a constant Lipschitz. Therefore, Var \(R_{z}\le v*.\)\par
+Take \(2/\allowbreak c<b<8/\allowbreak (3\pi ).\) Let \(f_{z}\) be one when \(R_{z}\le 2/\allowbreak c\) and zero when \(R_{z}\ge b,\allowbreak\) and be linear in between. When there is true success, \(f_{z}=1\) must exist. When \(z\) is fixed and \(g\) is drawn independently, the Chebyshev inequality gives \(\operatorname{sup}_{z}\allowbreak E\allowbreak f_{z}=o(1).\) The \(K\) in the covariance bound can be uniformly taken as \(1/\allowbreak (b-2/\allowbreak c).\)\par
+\phantomsection\label{sec:argument-19}
+\subsection*{\raggedright\color{ink}Adaptive log-likelihood gradient}
+Use the complete distribution \(\nu _{0}\) with true state \(I/\allowbreak D\) as a reference. After fixing one record \(z,\allowbreak\) each measurement is determined accordingly, and all randomly chosen conditional kernels cancel out when computing the likelihood ratio. Let the normalized effect response read in each step be \(b_{jP}(z).\) The density of the record is\par
+\par\smallskip{\centering\noindent \(L_{z}(g)=\prod _{j=1}^{T}\allowbreak q_{j},\allowbreak q_{j}=1+a\sum _{P}\allowbreak \sqrt{v_{P}}\allowbreak g_{P}\allowbreak b_{jP}(z).\)\par}\smallskip
+Outside the truncated support, only the right side is used for polynomial extension. If \(v_{P}\) is positive and \(\Vert H\Vert\) is bounded, then \(g\) is bounded; hence \(\chi L_{z}\) has tight support and is a function of Lipschitz. At early stopping, the measurement can be extended to a fixed number of samples and redundant readings can be ignored.\par
+On the support \(q_{j}\ge \eta .\) The weighted score \(V\nabla \log \allowbreak L_{z}\) is the sum of the step vectors, and the \(P\) coordinate at step \(j\) is a \(v_{P}\allowbreak b_{jP}/\allowbreak q_{j}.\) Given previous records, under the true distribution the conditional mean for this step is zero, because the sum of measurement effects is I. Write \(\nu _{j}\) as the conditional distribution at the maximum mixed state for this measurement, and the conditional second moment is at most\par
+\par\smallskip{\centering\noindent \(a^{2}\int\allowbreak (\sum\allowbreak v_{P}^{2}\allowbreak b_{jP}^{2})/\allowbreak q_{j}\allowbreak d\nu _{j} \le a^{2}/\allowbreak (\eta\allowbreak C).\)\par}\smallskip
+Each step is a martingale difference, and the expectation of the cross-term is zero. Thus\par
+\par\smallskip{\centering\noindent \(\int L_{z}\allowbreak \Vert V\nabla \log \allowbreak L_{z}\Vert _{2}^{2}\allowbreak d\nu _{0}(z) \le T\allowbreak a^{2}/\allowbreak (\eta\allowbreak C).\)\par}\smallskip
+\phantomsection\label{sec:argument-20}
+\subsection*{\raggedright\color{ink}The lower bound of the sum of all records}
+Use the covariance inequality for each \(z,\allowbreak\) and then integrate over \(z\). From the success probability, the bound on independent guesses, and \(\int L_{z}\allowbreak d\nu _{0}=1\) on the support, we obtain\par
+\par\smallskip{\centering\noindent \((2/\allowbreak 3-o(1))E\chi \le \int\)Cov\({}_{g}(f_{z},\allowbreak \chi L_{z})d\nu _{0}(z)\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\le\allowbreak K\allowbreak E_{g}\int \Vert V\nabla (\chi L_{z})\Vert _{2}\allowbreak d\nu _{0}(z)\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\le\allowbreak K[o(1)+a\sqrt{T/\allowbreak (\eta C)}].\)\par}\smallskip
+In the final step, distribute the gradients to \(\chi\) and \(L_{z}\). The first term uses the truncation bound, while the second term employs the Cauchy inequality and the score bound. This yields \(\Omega (C/\allowbreak \varepsilon ^{2})\) under large \(n,\allowbreak\) and all zeroing quantities can be uniformly selected for \(\varepsilon .\)\par
+A finite lower dimension can be covered by two commuting states. The probabilities on the two basis vectors are respectively \((1\pm 3\varepsilon )/\allowbreak 2,\allowbreak\) and then swapped. The trace distance of the two states is \(3\varepsilon ,\allowbreak\) and the relative entropy per measurement is \(O(\varepsilon ^{2}).\) Any measurement can be simulated from this set of classical samples. Based on data processing and the Pinsker inequality, reliable discrimination requires at least \(\Omega (1/\allowbreak \varepsilon ^{2})\) measurements. The bound on the finite dimension using \(C\) suffices to absorb the situation. If only the expected budget is ensured, truncation at a constant multiple of the budget can be performed, ensuring that the success rate remains greater than half.\par
+The proof also allows the lower bound \(\beta\) to decrease to \(D^{-1+\gamma},\allowbreak\) where \(\gamma >0\) is fixed and at most one. In this case, \(Dv*=O(D^{-\gamma /\allowbreak 2})\) is still sufficient to control the logarithmic term of the matrix estimate. The constant can depend on \(\gamma .\)\par
+\phantomsection\label{sec:argument-21}
+\subsection*{\raggedright\color{ink}Interleaved operations and item-by-item scoring boundary}
+Sometimes it is possible to directly prove each allowed normalization effect \(E\)\par
+\par\smallskip{\centering\noindent \(\sum _{P}\allowbreak v_{P}^{2}\allowbreak \operatorname{Tr}(\mathrm{PE})^{2} \le 1/\allowbreak L.\)\par}\smallskip
+If \(v\) is positive, their sum is one, and Dv*(log \(D)^{3}=o(1)\) is given, then there is also a lower bound for \(\Omega (L/\allowbreak \varepsilon ^{2}).\) In fact, a global POVM can be defined for all copies, provided it can be decomposed into products of individual permitted effects. The sums of each block and the internal pairings do not have to be identical. The following presents the expressions based on the refined results; in continuous cases, a measurable decomposition is used.\par
+Define the reference distribution by dividing the total trace by \(D^{T}\). The \(j\) fraction has an independent parameter \(g_{j}\). Due to the completeness of POVM, the product likelihood \(\prod q_{j}(g_{j},\allowbreak z)\) integrated over the reference distribution is always one. By taking the derivative once for each coordinate of the different fractions \(i,\allowbreak j\) and setting all parameters equal, it can be shown that the expectation under the true distribution of the product of scores from the two distinct copies is zero. The product need not vanish pointwise. The weighted squared norm of each term is at most \(a^{2}/\allowbreak (\eta ^{2}L),\allowbreak\) hence the total second moment is at most \(Ta^{2}/\allowbreak (\eta ^{2}L).\) The remaining proofs remain unchanged.\par
+Here, this reasoning is applied only to the decomposed product form. If the effect itself is entangled across components, the likelihood may not necessarily follow this product expansion. Any allowed classical entangled measurements are also subject to the lower bound, as long as each subrecord satisfies the above conditions.\par
+\phantomsection\label{sec:argument-22}
+\subsection*{\raggedright\color{ink}If only nonzero information exists in each direction}
+The assumption that sample complexity can be measured individually Pauli cannot be relaxed to the point where each direction can be identified. The following explicit family allows the computation of the worst-case sample complexity for inputs at all precisions. Let \(n\ge 16,\allowbreak D=2^{n},\allowbreak \delta =D^{-4}\) be \(n\) independent single elements \(Z\) operator \(Z_{1},\allowbreak \ldots ,\allowbreak Z_{n}.\) It is allowed to measure each remaining non-identity Pauli individually, yielding only two eigenvalues. Additionally, a weak measurement with \(D\) results is allowed, resulting in \(x\in \{\pm 1\}^{n},\allowbreak\) with the corresponding effect being\par
+\par\smallskip{\centering\noindent \(E_{x}=(I+\delta \sum _{i}\allowbreak x_{i}\allowbreak Z_{i})/\allowbreak D.\)\par}\smallskip
+They are positive semidefinite due to \(n\delta \le 1,\allowbreak\) and their sum is I. After conjugation by Pauli, the entire family can at most be relabeled. The weak measurement makes the information coefficient of each \(Z_{i}\) equal to \(\delta ^{2},\allowbreak\) while all other coefficients are zero. Thus, information exists in every direction.\par
+Let \(L=D^{2}-1-n\). Distribute the share \(t\) to the weak measurements, and the rest to \(L\) sharp measurements, so as to minimize the reciprocal sum under the same \(t\). Then optimize \(t\) to\par
+\par\smallskip{\centering\noindent \(C=\min _{t}\allowbreak [n/\allowbreak (t\delta ^{2})+L^{2}/\allowbreak (1-t)]=(\sqrt{n}/\allowbreak \delta +L)^{2}.\)\par}\smallskip
+This is of the same order as \(n/\allowbreak \delta ^{2}.\) Below, we prove that when the fixed success rate is 0.99 and the trace distance error is \(0<\varepsilon \le 1/\allowbreak 5,\allowbreak\) even if adaptive is allowed for a single sample, the true sample complexity is\par
+\par\smallskip{\centering\noindent \(\Theta (\delta ^{-2}\allowbreak \varepsilon ^{-4}\allowbreak \log (1+n\varepsilon ^{2})).\)\par}\smallskip
+\phantomsection\label{sec:argument-23}
+\subsection*{\raggedright\color{ink}Use known diagonal terms to constrain the unknown directions}
+Let \(z_{i}=\operatorname{Tr}(\rho Z_{i}).\) In the computational basis, the basis vectors are denoted by the symbol string \(x\) corresponding to the eigenvalues of \(Z_{i}\). Then\par
+\par\smallskip{\centering\noindent \(D\langle x|\rho |x\rangle =b(x)+\langle x,\allowbreak z\rangle \ge 0.\)\par}\smallskip
+Here, \(b\) consists of the constant one and the product coefficients of all \(Z\) with at least two digits. Let \(\eta =\varepsilon /\allowbreak 4\) be defined. For the \(L\) measurable Pauli, \(O(D^{4}\allowbreak \varepsilon ^{-2}\) log \(D)\) samples are taken independently, and the average estimation coefficient is obtained. Based on the Hoeffding inequality and the union bound, with a probability of at least 0.998, all errors do not exceed \(\eta /\allowbreak D^{2}.\) The total number of samples is \(O(D^{6}\allowbreak \varepsilon ^{-2}\log \allowbreak D).\) From \(\delta =D^{-4},\allowbreak\) it follows that the error does not exceed the required magnitude.\par
+In this case, the maximum agreement error between \(\widehat{b}\) and \(b\) is \(\eta .\) Set\par
+\par\smallskip{\centering\noindent \(K=\{v\in \mathbb{R}^{n}:\allowbreak\) For all \(x,\allowbreak \langle x,\allowbreak v\rangle \ge -\widehat{b}\allowbreak (x)-\eta \}.\)\par}\smallskip
+Thus \(z\in K.\allowbreak K\) is closed and convex with boundedness. Let \(h(u)=\operatorname{sup}_{v\in K}\langle u,\allowbreak v-z\rangle\) denote the support function, and using the constraint at \(-x\) yields \(h(x)\le \widehat{b}\allowbreak (-x)+\eta -\langle x,\allowbreak z\rangle .\) For independent uniform symbol strings \(X,\allowbreak\) the average is.\par
+\par\smallskip{\centering\noindent \(E\allowbreak h(X)\le 1+\eta .\)\par}\smallskip
+Here, only the diagonal non-negativity of the density matrix is used, and this holds for any input state containing off-diagonal terms.\par
+\phantomsection\label{sec:argument-24}
+\subsection*{\raggedright\color{ink}Noise decomposition of weak measurements}
+In subsequent steps, an independent sample of \(T\) is used for weak measurement, and \(y\) is defined as the mean of the obtained symbol vector divided by \(\delta .\) The distribution of each result is\par
+\par\smallskip{\centering\noindent \(p(x)=(1+\delta \langle x,\allowbreak z\rangle )/\allowbreak D.\)\par}\smallskip
+Therefore \(E\allowbreak y=z\). Let \(\widehat{z}\) be the Euclidean projection of \(y\) onto \(K\). If the previous step fails and results in \(K\) being empty, the maximum mixed state can be directly output. Below, any successful record from the previous step is fixed.\par
+Due to \(|z_{i}|\le 1,\allowbreak p\) can be expressed as a mixture of a uniform distribution with weight \(1-n\delta\) and a residual distribution with weight \(n\delta .\) For analytical purposes, each sample is generated using independent mixed labels. The sum of vectors from the uniform part is divided by \(T\delta\) and denoted as \(U\). Additionally, the sum of residual samples is divided by \(T\delta\) and minus its unconditional mean \(z\) yields \(V\). Then \(y-z=U+V,\allowbreak\) let \(\sigma ^{2}=1/\allowbreak (T\delta ^{2}),\allowbreak\) the variances of independent samples are added together\par
+\par\smallskip{\centering\noindent \(E\Vert V\Vert _{2}^{2}\le n^{2}\delta \sigma ^{2}.\)\par}\smallskip
+Indeed, the contribution of each residual term before scaling has a square norm of \(n\) with probability \(n\delta ,\allowbreak\) and the rest is zero. Given all mixing labels, the coordinates of \(U\) are independent and symmetric, and each coordinate satisfies \(\operatorname{Pr}(|U_{i}|>u)\le 2\allowbreak \exp (-u^{2}/\allowbreak (2\sigma ^{2})).\) The actual algorithm does not need to know the labels or the mixing decomposition.\par
+\phantomsection\label{sec:argument-25}
+\subsection*{\raggedright\color{ink}The unified upper bound of truncation and projection}
+Let \(l=\log (1+n\varepsilon ^{2}),\allowbreak a=\sigma \sqrt{2l}.\) The coordinates of \(U\) are truncated to the interval \([-a,\allowbreak a]\) to obtain \(W\). Given the mixed labels and the absolute values of each coordinate, the sign of \(W\) can be considered independent and uniform. The convexity of the support function provides.\par
+\par\smallskip{\centering\noindent \(E\allowbreak h(W)\le a\allowbreak E\allowbreak h(X)\le a(1+\eta ).\)\par}\smallskip
+Specifically, let the absolute value of \(W_{i}\) be \(c_{i},\allowbreak\) then multiply its sign independently by the random sign of the mean \(c_{i}/\allowbreak a,\allowbreak\) and change the modulus to a. The conditional mean remains \(W,\allowbreak\) and the unconditional distribution is aX. On the other hand, the tail limit on the integral page is obtained\par
+\par\smallskip{\centering\noindent \(E\Vert U-W\Vert _{2}^{2}\le 4n\sigma ^{2}\allowbreak \exp (-l).\)\par}\smallskip
+Write \(\Delta =\widehat{z}-z.\) By projection optimality, \(\Vert \Delta \Vert _{2}^{2}\le 2\langle U+V,\allowbreak \Delta \rangle .\) Control the contribution of \(W\) with \(h(W),\allowbreak\) and the rest using the Cauchy inequality and substitution, resulting in\par
+\par\smallskip{\centering\noindent \(E\Vert \Delta \Vert _{2}^{2}\le 4a(1+\eta )+8\sigma ^{2}(4n\allowbreak \exp (-l)+n^{2}\delta ).\)\par}\smallskip
+Take \(T=\lceil A\delta ^{-2}\allowbreak \varepsilon ^{-4}\allowbreak l\rceil .\) Using \(l\ge n\varepsilon ^{2}/\allowbreak (1+n\varepsilon ^{2})\) and \(n^{2}\delta \le 1,\allowbreak\) the maximum on the right side is \(O(\varepsilon ^{2}/\allowbreak \sqrt{A}).\) Take an absolute constant A that is sufficiently large; the Markov inequality implies that the conditional probability of \(\Vert \Delta \Vert _{2}\le \varepsilon\) is at least 0.998.\par
+\phantomsection\label{sec:argument-26}
+\subsection*{\raggedright\color{ink}Restoration of the full state and the sparse lower bound}
+Let \(X\) denote the Hermitian estimate reconstructed from the Pauli coefficients and let \(\widehat\rho\) be its Hilbert--Schmidt projection onto the closed convex set of density matrices. On the joint success event the Euclidean coefficient error is at most \(\varepsilon+\eta\). By norm comparison, nonexpansiveness in Hilbert--Schmidt norm, and Pauli orthogonality,\[\tfrac12\|\widehat\rho-\rho\|_1\le\tfrac{\sqrt D}{2}\|\widehat\rho-\rho\|_F\le\tfrac{\sqrt D}{2}\|X-\rho\|_F\le(\varepsilon+\eta)/2<\varepsilon.\]The overall success probability exceeds \(0.99\).\par
+For the lower bound, restrict the parameter set to diagonal states
+\[\rho_z=D^{-1}\Bigl(I+\sum_i z_i Z_i\Bigr),\qquad \|z\|_1\le1.\]
+Every allowed sharp measurement then has a uniform outcome law. For the weak measurement, the Kullback--Leibler divergence from the outcome law at \(I/D\) is at most the chi-squared divergence \(\delta^2\|z\|_2^2\). The chain rule applies conditionally at each trial, including for adaptive choices, and bounds the divergence of the entire transcript by \(T\delta^2\|z\|_2^2\).\par
+If \(X\) has independent uniform sign coordinates, the trace distance between two such states is \(\mathbb E|\langle X,z-z^\prime\rangle|/2\). This is at least \(\|z-z^\prime\|_2/(2\sqrt3)\), by interpolation between the first and fourth moments and the fourth-moment bound \(\mathbb E Y^4\le3(\mathbb E Y^2)^2\) for a Rademacher sum \(Y\).\par
+
+
+
+\phantomsection\label{sec:argument-27}
+\subsection*{\raggedright\color{ink}Packing bounds at different accuracies}
+For \(0<\varepsilon\le1/8\), put \(s=\min\{\lfloor n/16\rfloor,\lfloor1/(64\varepsilon^2)\rfloor\}\) and \(q=\lfloor n/s\rfloor\ge16\). In each of \(s\) disjoint groups of \(q\) coordinates, set one coordinate to \(8\varepsilon/\sqrt s\) and the rest to zero. The resulting vector has \(\ell^1\) norm \(8\varepsilon\sqrt s\le1\). Choose these positions using a \(q\)-ary length-\(s\) code of minimum distance at least \(s/2\). Each greedy selection eliminates at most \(2^s q^{s/2}\) words, leaving a packing of size at least \(q^{s/4}\) since \(q\ge16\). For \(s=1\) take all \(q\) words.\par
+Distinct words differ in at least \(s/2\) groups. Each such group contributes \(2(8\varepsilon)^2/s\) to the squared Euclidean distance. The trace distance is therefore at least \(4\varepsilon/\sqrt3>2\varepsilon\). For \(s=1\) it equals \(4\varepsilon\), as the mean absolute difference of independent signs is one. The log packing size is \(\Omega(s\log(n/s))=\Omega(\varepsilon^{-2}\log(1+n\varepsilon^2))\), by considering \(n\varepsilon^2\le1/4\) and \(n\varepsilon^2>1/4\) separately. For \(1/8<\varepsilon\le1/5\) the \(n\) vectors \(5\varepsilon e_i\) give trace distance \(5\varepsilon/2\) and the same order of log packing size.\par
+All candidates have Euclidean norm at most \(8\varepsilon\). Accuracy \(\varepsilon\) permits nearest-neighbor decoding. Applying Fano’s inequality with the transcript divergence bound proves the lower bound. For fixed \(\varepsilon\) the ratio of the sample complexity to \(C/\varepsilon^2\) is \(\Theta((\log n)/n)\). When \(n\varepsilon^2\) is sufficiently small the ratio has constant order.\par
+\phantomsection\label{sec:argument-28}
+The same reciprocal sum can yield different sample complexities. Replace the \(n\) commuting weak directions \(Z_i\) by the pairwise anticommuting operators
+\par\smallskip{\centering\noindent \(\Gamma _{i}=Z_{1}\cdots Z_{i-1}X_{i},\allowbreak 1\le i\le n.\)\par}\smallskip
+Measure each remaining nonidentity Pauli individually and use the weak joint measurement \(E_x=(I+\delta\sum_i x_i\Gamma_i)/D\). This only permutes the coordinates of the convex hull of information vectors, preserving \(C\). The sample complexity is now \(\Theta(C/\varepsilon^2)\). For the upper bound, divide the empirical sign averages from \(T\) weak measurements by \(\delta\). The total mean squared error on these coordinates is at most \(n/(T\delta^2)\). Estimate the remaining coordinates and project as above.\par
+The key is that the \(\Gamma _{i}\) anticommute pairwise. Thus \((\sum z_{i}\allowbreak \Gamma _{i})^{2}=\Vert z\Vert _{2}^{2}I,\allowbreak\) and every \(\Vert z\Vert _{2}\le 1\) defines a valid state \(\rho _{z}=(I+\sum z_{i}\allowbreak \Gamma _{i})/\allowbreak D\) with trace distance exactly \(\Vert z-z' \Vert _{2}/\allowbreak 2.\) Take a maximal \(4.5\varepsilon -\)separated set in the ball of radius \(5\varepsilon \le 1.\) Balls of radius \(4.5\varepsilon\) about these points cover the original ball. Comparing volumes gives at least \((10/\allowbreak 9)^{n}\) candidates. Their pairwise trace distances exceed \(2\varepsilon ,\allowbreak\) and the KL divergence of each measurement relative to the maximally mixed state is at most \(25\delta ^{2}\varepsilon ^{2}.\) Applying the same divergence bound to the full transcript and invoking Fano’s inequality gives the required lower bound.\par
+Thus changing the commutation relations among weak directions can change the order of the worst-case sample complexity.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Jayadev Acharya, Abhilash Dharmavarapu, Yuhan Liu, Nengkun Yu. \emph{Near-Optimal Mixedness Testing with Pauli Measurements}. \url{https://arxiv.org/abs/2608.18839}
+\item Jayadev Acharya, Abhilash Dharmavarapu, Yuhan Liu, Nengkun Yu. \emph{Pauli Measurements Are Near-Optimal for Single-Qubit Tomography}. \url{https://arxiv.org/abs/2507.22001}
+\item Open Quantum Problems. \emph{A17 · Quantum state certification with local measurements}. \url{https://openquantumproblems.com/p/A17}
+\end{enumerate}\endgroup
+\end{document}

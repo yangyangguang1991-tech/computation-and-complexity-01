@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Pooling heterogeneous quantum messages by resource flows}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Heterogeneous closeness testing}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dt}{d_{\rm tr}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\newcommand{\HS}{\mathrm F}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\I}{I}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\Prob}{\mathbb P}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Pooling heterogeneous quantum\\[.18em]messages by resource flows}\\[.9em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+
+
+\begin{abstract}
+For two lists of quantum senders with arbitrary communication budgets, we show that every instance satisfying all the resource cut inequalities at the natural scale becomes feasible after multiplying each list multiplicity by $O(\sqrt{\log(2D)})$. Combined with the small-gap cut converse, this reduces the corresponding replication loss from $O(\log^2(2D))$. The construction uses a capacitated flow, pooling along one coordinate of the dyadic budget grid, and a joint observable for multiple comparisons on common registers. We do not assert that the logarithmic dependence is necessary.
+\end{abstract}
+
+\section{Model and statement}
+We use the simultaneous model of \cite{CDSW,Cuts}. Each sender in list $A$ receives one independent copy of $\rho$ on $\mathbb C^D$, and each sender in list $B$ gets one of $\sigma$. Sender $i$ transmits a classical label from an alphabet of size $k_i$ and a quantum register of dimension $q_i$. There is shared public randomness, no shared entanglement and no feedback. The referee may make a joint measurement. The promise is $\rho=\sigma$ versus $\|\rho-\sigma\|_1\ge\eps$, with $D\ge2$ and $0<\eps\le1/16384$. Delete senders with $k_iq_i=1$.
+Use the capacities
+\begin{align*}
+ U_i&=\min(q_i,D),& V_i&=\min(k_iq_i,D),& K_i&=U_iV_i,\\
+ M_{ij}&=\min(U_i,U_j)\min(V_i,V_j),&
+ W(X,Y)&=\sum_{i\in X,j\in Y}M_{ij},& T&=D^4/\eps^4.
+\end{align*}
+Put $L=\lceil\log_2(2D)\rceil$. Write
+\[
+ \mathfrak c=\min_{X\subseteq A,\,Y\subseteq B}
+ \{W(X,X)+W(Y,Y)+W(A\setminus X,B\setminus Y)\}.
+\]
+All pairs are ordered and include the diagonal.
+
+\begin{theorem}\label{th:main}
+If $\mathfrak c\ge cT$ for any fixed $c>0$, replacing each sender by $\lceil C_c\sqrt L\rceil$ independent senders of the same type suffices for success probability $2/3$ on every promised input. The protocol needs $O_c(\log(2D))$ public bits. Equivalently, $\mathfrak c\ge C L T$ suffices without replication for a sufficiently large absolute $C$, subject to the integer allocation convention proved below.
+\end{theorem}
+In conjunction with the converse in \cite[Theorem 1.1]{Cuts}, this gives an $O(\sqrt{\log(2D)})$ replication guarantee relative to the necessary cut conditions for $\eps\le c_0/\sqrt D$. The construction itself does not require that smaller gap.
+
+\paragraph{Budget grid.}
+Round down to powers of two $u_i\le U_i$ and $l_i\le\min(k_i,\lfloor D/u_i\rfloor)$, taking the largest allowed values. Use $(u_i,l_i u_i)$ as the new $(U_i,V_i)$. Coordinate losses are at most two and four and $V_i\ge2$. Any dyadic pair $(u,v)$ below the rounded pair coordinatewise with $u\le v$ can be sent as $v/u$ labels of dimension $u$. If the label count exceeds $l_i$, pack the extra sublabels into orthogonal subspaces of the register. We use only such budget reductions. Below $i,j$ index groups on the two sides, with respective multiplicities $n_i,m_j$ and rounded budgets. There are at most $L^2$ groups on each side.
+
+\section{The flow and a first bound}
+For each group use the vertex capacity $a_i=n_i^2 K_i$ or $b_j=m_j^2 K_j$, and give edge $ij$ capacity $e_{ij}=n_i m_j M_{ij}$. A flow is a nonnegative array $f_{ij}$ bounded by these edge capacities, whose row and column sums satisfy the vertex capacities. Its value is $\sum f_{ij}$.
+The identity
+\[
+ M_{ij}=\sqrt{K_iK_j}\,2^{-\|\gamma_i-\gamma_j\|_1/2},
+ \qquad \gamma_i=(\log_2 U_i,\log_2 V_i)
+\]
+makes a within-list sum on a union of groups at most $C_0$ times the sum of their vertex capacities. Indeed apply $2xy\le x^2+y^2$ with $x=n_i\sqrt{K_i}$, $y=n_j\sqrt{K_j}$ and sum the geometric kernel on $\mathbb Z^2$. The cut with source arcs to the removed $A$ groups and sink arcs from the removed $B$ groups has cost the sum of the removed vertex capacities and all remaining cross capacities. These are exactly the cuts of the three-layer network. By max-flow min-cut and the rounding loss, the maximum flow has value at least $\mathfrak c/(8\max(1,C_0))$.
+
+We describe how to use a flow of value $F>0$. The global scaling is simple. Multiplying all multiplicities by $r$ multiplies all three capacities by $r^2$, so we can scale every flow weight by $r^2$. A constant number of additional copies is harmless in the replication theorem. We first work with this convention and return to integer allocations at the end. The proofs never depend on efficiently implementing the joint measurement.
+
+\paragraph{Precision of a comparison.}
+Write $\mu=\|\rho-\sigma\|_{\HS}^2$. An observable has precision parameter $h>0$ if its unconditional mean is $\mu$ and
+\begin{equation}\label{eq:prec}
+ \Var Y\le C\{\mu^2+D\mu/\sqrt h+D^2/h\}.
+\end{equation}
+Here and below the variance includes the seed. By \cite[Sections 3--5]{Two}, a homogeneous pair has this guarantee with $h=\min(a_i,b_j,e_{ij})$ when both counts are at least four. Indeed, for $n\ge m\ge4$ the batch size $\lfloor n/\lceil n/m\rceil\rfloor$ is at least $\lfloor m/2\rfloor\ge2$. A constant replication ensures this convention for every invocation of the homogeneous two-budget protocol. Independent disjoint comparisons of parameters $h_i$ combine at parameter $h=\sum h_i$ by weighting each by $h_i/h$. Use $\sum h_i^{3/2}\le h^{3/2}$. The same bound holds for smaller positive parameters. Throughout the proof a choice that retains a constant fraction of the weight can discard the rest.
+
+As a first application, color the complete bipartite group graph by cyclic shifts after padding both sides to $L^2$ vertices. One matching carries at least $F/L^2$. Its edges use disjoint samples with individual precision at least their flow. This already gives replication $O(L)$. To attain $O(\sqrt L)$ we pool groups on one-dimensional chains.
+
+\section{Two forms of reuse}
+
+We record a consequence of the centered two-budget protocol and a second construction needed when one center supports several inner compressions. The latter is proved in Section~\ref{sec:concurrent}.
+
+\begin{lemma}[A common outer compression]\label{lem:outer}
+A center with $p$ copies and budget $K_0$ can support disjoint leaves with counts $t_i$ and overlaps $M_i$ with the center. Nonnegative weights $w_i$ can be combined at precision $w=\sum_i w_i>0$ if
+\[
+ w\lesssim p^2K_0,\qquad
+ w_i\lesssim \min(t_i^2,t_i p)M_i.
+\]
+A constant factor in counts suffices for floors.
+\end{lemma}
+\begin{proof}
+The center uses one outer compression from \cite[Sections 2--5]{Two}. This compression depends only on the center budget. Reduce each leaf to the componentwise meet of its budget with the center. Take a constant replication so all nonzero counts in this construction are at least four. When $t_i\le p$, compare all leaf samples to the center by one inner channel. When $t_i>p$, form $\lceil t_i/p\rceil$ batches as in \cite{Two} and average the corresponding observables. Take independent inner channels across all batches and leaves. With a common outer seed fixed, trace each batch out against its actual product state and average its inner channel. The resulting observable on the center is always the same reference $Z_0$ from \cite[Section 4]{Two}, independently of the chosen leaf and its count. The reason is that all three pair kernels, normalized by their signal coefficients, pull back in expectation to the same centered outer kernel.
+Consequently the covariance between any two distinct batch observables is $\Var Z_0$ in both product orders. This uses the fact that the distinct batches have no other registers in common. The reference variance satisfies \eqref{eq:prec} with $p^2K_0$. For leaf $i$ the diagonal contribution after averaging batches is bounded by \eqref{eq:prec} with $\min(t_i^2,t_i p)M_i$, by the single-batch estimate of \cite[Section 4]{Two}. Weighting by $w_i/w$ proves the result. The observable measured is the weighted sum itself.
+\end{proof}
+
+\paragraph{A chain.}
+Use $A$ for leaves and $B$ for centers, interchanging the lists as needed. The centers have one fixed budget coordinate, and the other coordinate increases strictly along the chain. For each leaf, the overlap on every edge of positive weight is a number $M_i$ independent of the center. We require the same overlap if that center is replaced by any later center of the chain. This holds in both uses below. We require either $M_i=K_i$ for every used leaf or that all used edges are crossed with the same orientation, with the fixed center coordinate smaller than the corresponding leaf coordinate. For a parameter $H\ge1$ suppose
+\begin{equation}\label{eq:row}
+ \sum_j f_{ij}\le H n_i^2 M_i .
+\end{equation}
+In addition to the cut capacities, the bound \eqref{eq:row} will control how many inner randomizations the center must serve.
+
+\begin{lemma}[Pooling a chain]\label{lem:chain}
+A chain of total flow $F$ has a comparison of precision at least $cF/(1+\log_2 H)^2$, with only a constant factor in counts. There is precision at least $cF$ if $H=1$. The same stronger conclusion holds if $H=L$ and every used edge is crossed, with the same orientation of the two budget coordinates, and each of its two larger coordinates at least $2^G$ times the corresponding smaller coordinate, where
+\[
+ s=\lceil\log_2(2L)\rceil,\qquad G=100(s+1)^2 .
+\]
+In this last case the fixed coordinate of the centers is the one smaller than that of the leaves.
+\end{lemma}
+
+\begin{proof}
+Let $s_j=\sum_{k\ge j}m_k$ in the chain. Group the indices with $p\le s_j<2p$ into a bin for each power of two $p$. Use a virtual center of $p$ senders at the budget of the last index of the bin. Two copies of the center list realize all these centers disjointly. In fact the demand for this bin and all bins at later indices is less than $2p$, and the supply in the suffix at its last index is at least $2p$. Allocate from the latest indices backwards. The overlap for any leaf served by that bin is still $M_i$.
+
+Write $K_p$ for the budget product at this virtual center and let $f_{ip}$ now be one quarter of the sum of the old weights in the bin. Since the total count in the bin is at most $2p$ and the largest budget is its last one, we have
+\begin{equation}\label{eq:bin}
+ f_{ip}\le n_i p M_i,\qquad
+ \sum_i f_{ip}\le p^2K_p,\qquad
+ \sum_p f_{ip}\le n_i^2\min(K_i,H M_i).
+\end{equation}
+Treat the two ranges $p\le n_i$ and $p>n_i$ separately, keeping the better comparison.
+
+\paragraph{Centers no larger than their leaves.}
+For each leaf let $w_i$ be the weight in this range. Drop bins with $p<w_i/(4n_iM_i)$. The geometric sum over these $p$ is at most $w_i/(2n_iM_i)$, so the loss is at most half its weight. On each retained edge give the leaf
+\[
+ t_{ip}=\left\lceil\max\{p,f_{ip}/(pM_i)\}\right\rceil
+\]
+senders. For fixed $i$ the counts cost at most $8n_i$ in total. Indeed the sum of the $p$ is at most $2n_i$, and the sum of the second terms is at most $4n_i$ by the cutoff. By Lemma~\ref{lem:outer}, each center serves all its allocated leaves at the summed weights. These center comparisons are disjoint.
+
+\paragraph{Centers larger than their leaves.}
+Now set $w_i=\sum_{p>n_i}f_{ip}$ and drop bins below the same threshold $w_i/(4n_iM_i)$. Write $w'_i$ for the remaining row total. For each nonzero row independently assign it to one remaining center with probability $f_{ip}/w'_i$. Conditional on that choice, the expected total load at the center is at most $5p^2K_p$, since $w'_i\le4n_i pM_i\le4p^2K_p$ and \eqref{eq:bin} bounds the other expected loads. Discard centers with load greater than $10p^2K_p$. Markov's inequality shows that in expectation at least half the remaining weight survives. Fix a good deterministic assignment and replace the assigned weights by $v_i=w'_i/4$. Each surviving center now has its own disjoint collection with
+\begin{equation}\label{eq:assigned}
+ \sum_i v_i\le 3p^2K_p,\qquad
+ v_i\le\min(n_i^2 K_i,n_i p M_i,Hn_i^2 M_i),\qquad n_i<p.
+\end{equation}
+Any subcollection satisfying $v_i\le n_i^2 M_i$ is handled by Lemma~\ref{lem:outer}. This completes the case $H=1$.
+
+\paragraph{Pooling the remaining leaves.}
+The remaining leaves must be on crossed edges. For them one coordinate is determined by $M_i$ and the fixed center coordinate. Group by the dyadic value $M_i=M$. In the general bound subdivide further by
+\[
+ b\le v_i/(n_i^2 M)<2b,\qquad b\in\{1,2,4,\ldots\},\quad b\le H .
+\]
+It suffices to choose a single $b$ at each center, losing at most $1+\lfloor\log_2 H\rfloor$. In each group of common $M$ take the minimum of the larger leaf coordinate, keeping the other coordinate fixed, and use that homogeneous budget on the pooled count $N_M=\sum n_i$. Denote the new budget product by $K_M$ and the sum of the weights by $v_M$. We have
+\begin{equation}\label{eq:group}
+ v_M\le p N_M M,\qquad v_M\le H N_M^2 M,\qquad v_M\le 2 N_M^2 K_M .
+\end{equation}
+Indeed $K_i\ge bM$ within the chosen class. In the far crossed case of the lemma do not subdivide by $b$, since every leaf has $K_i/M_i\ge2^G\ge H$. Then \eqref{eq:group} holds directly.
+
+The groups with $v_M\le N_M^2 M$ are handled together by Lemma~\ref{lem:outer}, including $N_M>p$ by the first inequality of \eqref{eq:group}. For the rest we have $N_M<p$ and $v_M\le p^2 M$. Let $V$ be their total weight at this center. Drop $M<V/(8p^2)$, losing less than $V/4$ by the geometric sum. For $M>HV/p^2$, give each group a disjoint block of center samples of size at least
+\begin{equation}\label{eq:split}
+ \max\left\{ \sqrt{v_M/K_p},\,v_M/(N_M M)\right\}
+ \ \le\ \sqrt{H V/M}.
+\end{equation}
+These amounts sum to at most a constant times $p$ by the geometric series. They are at least one because $v_M>N_M^2 M$. Rounding up and using the ordinary two-budget comparison gives the sum of these parameters up to constants. In the remaining window
+\begin{equation}\label{eq:window}
+ V/(8p^2)\le M\le HV/p^2,
+\end{equation}
+there are at most $1+\lfloor\log_2(8H)\rfloor$ different values. Taking the largest weight and using one homogeneous comparison with the entire center proves the general bound.
+
+For the far crossed case we instead use the simultaneous construction in Section~\ref{sec:concurrent} on this last window. Its hypotheses follow from \eqref{eq:group}, the two coordinate ratios retained under pooling, and the count of different $M$ in \eqref{eq:window}. This removes the final loss. At each split into a constant number of comparisons the best may be selected by their guaranteed parameters, independently of the unknown states. Across the disjoint centers we combine by weights.
+\end{proof}
+
+\section{Many inner compressions on one center}\label{sec:concurrent}
+
+\begin{lemma}\label{lem:sim}
+Let a center have $p$ senders with dyadic budgets $(U_0,V_0)$, where $p$ is a power of two. There are at most $1+\lfloor\log_2(8L)\rfloor$ homogeneous leaves, with respective counts $N_g$ and budgets $(U_g,V_g)$. Their overlaps $M_g$ are distinct. All edges are crossed in the same orientation, with both coordinate ratios at least $2^G$ as in Lemma~\ref{lem:chain}. Suppose
+\begin{equation}\label{eq:sim}
+ N_g^2 M_g<v_g\le\min(pN_gM_g,LN_g^2M_g).
+\end{equation}
+With constant replication one can attain precision at least $c\sum_g v_g$.
+\end{lemma}
+
+\begin{proof}
+Put $J_g$ equal to the least power of two at least $v_g/(N_g^2 M_g)$. Thus
+\begin{equation}\label{eq:scale}
+ 2\le J_g\le2L,\qquad J_g\le2p/N_g,\qquad
+ v_g\le J_gN_g^2 M_g,\qquad v_g\le 2p^2M_g/J_g.
+\end{equation}
+Use $4p$ center samples and $4N_g$ copies in each leaf. Group $g$ partitions the same center samples into $J_g$ equal batches of size $t_g=4p/J_g\ge2$. There is one common outer Haar rotation on the input after zero padding to the next power of two $d$ above or equal to $D$. All selections of tensor factors below use the qubits of this space. Every leaf uses one fixed outer compression. The center performs, for each $g$, the inner operation appropriate to that sample's batch. Inner random seeds are independent between groups and between batches. We describe how to fit the operations into a single message per sender.
+
+\paragraph{The required kernels.}
+For each group let $\mathcal B_g$ be the outer compression used by that leaf, and $\mathcal C_g$ its inner map for one batch. The center has a local postprocessing for comparison $g$ yielding precisely $\mathcal C_g\mathcal B_g$. Kernels on either output represent the Frobenius inner product after an orthogonal projection $P_*$ onto traceless directions on the block output space. Let $w$ denote quantum block dimension, $l$ the number of labels and
+\[
+ \beta_*=\frac{d}{lw}\frac{\rank(P_*)}{d^2-1}.
+\]
+The outer kernels retain $\asymp J_g M_g$ directions and the inner kernels $\asymp M_g$. In both cases $\rank(P_*)\asymp lw^2$ and $\beta_*\asymp w/D$. We verify
+\begin{equation}\label{eq:pull}
+ \E_{\mathcal C_g}(\mathcal C_g^*\otimes\mathcal C_g^*)H_{\rm in}/\beta_{\rm in}
+ =H_{\rm out}/\beta_{\rm out}
+\end{equation}
+on the outer block algebra. Here the expectation is only over the randomization of that batch. For fixed random seeds preceding the outer Haar average, each of the resulting channels is ordinary Haar block compression in distribution. This follows in each construction from applying fixed unitaries and a tensor permutation after the Haar rotation, then dephasing the specified labels and tracing out the rest.
+
+\paragraph{More quantum space in the leaves.}
+Assume $U_g\ge 2^G U_0$ and $V_g\le 2^{-G} V_0$. Then $M_g=U_0 V_g$. Reserve a quantum core of dimension $U_0$ and a separate register $R_g$ of dimension $J_g$ for each group. Reserve also a common classical prefix of dimension $\max_g V_g/(U_0 J_g)$. These are integer powers of two, since $V_g\ge U_g\ge J_g U_0$. The full tensor dimension is at most
+\[
+ \max_g V_g\prod_g J_g\le V_0 ,
+\]
+by the bound on the number of groups and the definition of $G$. All this fits on the padded input. The leaf retains the core and its own $R_g$ as quantum registers and a prefix of $l=V_g/(U_0J_g)$ labels, tracing all other factors out. This fits its own budget. The center keeps the core, measures each $R_g$ in an independent Haar basis for its batch, and reports all outcomes and the largest common label prefix. To compare with leaf $g$, retain only the specified prefix, the core and the outcome on $R_g$. Forgetting the other outcomes removes the corresponding operations. This is the desired joint implementation.
+
+Write $J=J_g$. In each old label keep the full operator space on the core tensored with the traceless subspace on $R_g$ at the outer step. At the inner step keep the same core space tensored with the traceless diagonal subspace on the $J$ outcomes. Haar-averaged projection onto the traceless diagonal in a random basis on $R_g$ is $1/(J+1)$ times the identity on the traceless space, by the Haar second moment. Equivalently use $\E(|u\rangle\langle u|)^{\otimes2}=(I+\mathrm{SWAP})/[J(J+1)]$ on each basis vector and subtract the mean. Thus the pullback factor before normalization is $1/(J+1)$, which also equals $\beta_{\rm in}/\beta_{\rm out}$. The ranks are $lU_0^2(J^2-1)$ and $lU_0^2(J-1)$. The respective kernels are
+\[
+ {\bf1}_{\rm old\ equal}\,\mathrm{SWAP}_{U_0}
+ \left(\mathrm{SWAP}_J-I/J\right),\qquad
+ {\bf1}_{\rm old\ equal}\,\mathrm{SWAP}_{U_0}
+ \left({\bf1}_{\rm outcomes\ equal}-1/J\right).
+\]
+The square of the second is bounded by full label agreement plus $J^{-2}$ times old label agreement. This extra term will have the required second moment.
+
+\paragraph{More classical label space in the leaves.}
+Now suppose $V_g\ge2^G V_0$ and $U_g\le2^{-G}U_0$. Then $M_g=U_gV_0$. If $U_g=1$, handle that one group by a separate ordinary two-budget comparison, using a disjoint center copy. Its precision is at least $v_g$ by \eqref{eq:sim} and the coordinate gaps. Consider the other groups. Inside the $U_0$ quantum register reserve a common prefix up to dimension $\max_g U_g/2$ and a distinct phase qubit $Q_g$ for each group. Their product dimension is at most $U_0$ by the gap. Use the remaining qubits as padding within this register. Take the $V_0/U_0$ classical labels of the center and, beyond the first $V_0$ dimensions of the tensor product, an additional register of dimension $\max_g J_g$. This fits because $V_g\ge2^G V_0$.
+
+Leaf $g$ retains $Q_g$ and the initial tensor factor of dimension $U_g/2$ in the common prefix as its quantum register. It dephases the rest of the $V_0$ coordinates into labels, keeping also a classical prefix of $J_g$ values in the additional register. Its output has quantum dimension $U_g$ and full dimension $J_g V_0$. For each batch the center draws independent signs $\eta_r\in\{-1,1\}$ for the $J_g$ values of this prefix, and applies $\diag(1,\eta_r)$ on $Q_g$ controlled by that prefix. These operations commute over $g$. It traces out the additional register, retains its quantum register of dimension $U_0$, and reports its usual $V_0/U_0$ labels. In the referee's comparison for $g$, dephase all other quantum coordinates outside the retained prefix and $Q_g$ into labels. The other groups' phase qubits are then diagonal, so their controlled phases have no effect. Tracing out the additional register also removes all its off-diagonal terms. Hence the effective inner channel for $g$ applies the indicated signs on the old labeled outputs before forgetting the additional prefix.
+
+Both kernels retain just the off-diagonal subspace of $Q_g$ tensored with the full operator space on the quantum prefix, separately at every label. Their ranks are half the corresponding full operator dimensions. The kernels are the label agreement indicator times the prefix swap times
+$|01\rangle\langle10|+|10\rangle\langle01|$ on the two phase qubits. Each squared kernel is bounded by label agreement. In a product of two off-diagonal entries, the expectation of the signs is zero for different additional labels and one for equal labels. This gives \eqref{eq:pull}, with $\beta_{\rm in}=\beta_{\rm out}$.
+
+\paragraph{Moments for one group.}
+We spell out how the proof of \cite[Sections 4--5]{Two} applies to these projections. For a projected output difference $\Delta$ of the two sources,
+\[
+ \E\|\Delta\|_{\HS}^2=\beta_*\mu,\qquad
+ \E\|\Delta\|_{\HS}^4\lesssim\beta_*^2\mu^2 .
+\]
+Each retained direction lifts to a traceless observable of squared Frobenius norm $d/(lw)$, so the first identity follows by Haar twirling and the second by the Haar fourth moment on each direction and Cauchy--Schwarz. The expected squared Euclidean norm of the $l$ group probabilities for either source is at most $2/l$ by the pure-state second moment and convexity. This also applies to a coarser prefix. Thus the kernel second moment on two actual outputs is $O(1/l)$, including the inner diagonal kernel above, where the extra term contributes at most $2/(J^2 l_{\rm old})\le2/l$ for $l=J l_{\rm old}$. The outer swap-minus-scalar kernel has square at most four times old agreement.
+
+For each batch form the normalized comparison using both within-sample averages on distinct unordered pairs minus twice the cross average, divided by $\beta_{\rm in}$. Use the inner kernel on the center postprocessing and pull the inner channel back to the leaf registers. These pullbacks are adjoints of trace-preserving channels, and the square inequality for unital completely positive maps bounds second moments from above by those of the inner experiment. At fixed seeds, decompose each two-site term into its mean, centered individual-site parts and a residual whose partial expectations are both zero. These components on distinct sets of sites are orthogonal in both orders in the product-state expectation. The normalized centered single-site parts are centered copies of $\pm 2\Delta/(\beta_* t)$ for a sample of size $t$. Their total second moment on that sample is at most
+\[
+ \frac{4\|q\|_\infty\|\Delta\|_{\HS}^2}{\beta_*^2 t}
+\]
+where $q$ is its label distribution, since every positive block is dominated by its trace times identity. In expectation this is $O(D\mu/(t\sqrt{lw^2}))$. For a residual before the pair averaging, the normalized second moment is $O(D^2/(lw^2))$ by the kernel bound. The estimates apply after pulling back either sample, since centering and partial expectation commute with the local pullback against the corresponding input state.
+
+Let $Y_g$ be the average over the $J_g$ batches with the same leaf registers. The conditional expectation of each batch observable after removing its center samples and averaging its inner seed is the same reference observable on the leaf, by \eqref{eq:pull}. For this first-moment calculation the center postprocessing can be evaluated on its marginal, which is exactly the effective channel described above. For a single-batch second moment the postprocessing need not be multiplicative. If $\Phi^*$ is its unital completely positive pullback, we use $(\Phi^*Y)^2\preceq\Phi^*(Y^2)$, not an equality. For two distinct batches of a fixed group the center supports are disjoint. Only there can both center postprocessings in their product be replaced by their marginals directly, keeping the order on the shared leaf registers. The inner seeds of those batches are independent. Their covariance is the variance of this reference, bounded by \eqref{eq:prec} with parameter $N_g^2 J_g M_g$, using the outer projection estimates just proved. The diagonal batch variance, divided by $J_g$, is at most a constant times
+\[
+ \mu^2/J_g+
+ \frac{D\mu}{J_g\sqrt{M_g}}\left(\frac1{N_g}+\frac{J_g}p\right)
+ +\frac{D^2}{J_g M_g}\left(\frac1{N_g}+\frac{J_g}p\right)^2 .
+\]
+Thus $Y_g$ satisfies \eqref{eq:prec} with $v_g$ by \eqref{eq:scale} and has mean $\mu$.
+
+
+\paragraph{Covariance across groups.}
+Write $V=\sum_g v_g$ for the groups under consideration and measure the single observable $Y=\sum_g(v_g/V)Y_g$. All comparisons use the actual center outputs, with their own postprocessing pulled back. Conditional on the seeds the messages form a product state. For distinct groups we always keep both observables on the actual common center registers. We use Cauchy--Schwarz in the second-moment inner product of that state, followed by the individual upper bounds from the square inequality. We never replace a product of pullbacks on a shared site by a product evaluated on separate marginal outputs. The second moment of each conditional mean is $O(\mu^2)$ by the fourth moment bound, so their weighted average contributes at most $O(\mu^2)$. For the centered parts involving a leaf site, different groups are orthogonal. Their total contribution is therefore bounded by the diagonal estimates just proved, summed with squared weights. It remains to control the centered one-site and two-site parts supported only on the common center registers.
+
+Let $L_g$ be the sum of the one-site terms on the center in $Y_g$. Since its batches are disjoint, the preceding single-site estimate gives
+\[
+ \E L_g^2\lesssim D\mu/(p\sqrt{M_g}).
+\]
+Here $\E$ also denotes the quantum expectation on the appropriate state. The $M_g$ are distinct powers of two and $v_g\le p^2M_g$. Consequently
+\[
+ \sum_g \frac{v_g}{(p^2 M_g)^{1/4}}\lesssim V^{3/4}.
+\]
+For $p^2 M_g\le V$ use the geometric series in $(p^2 M_g)^{3/4}$, and otherwise bound the denominator below by $V^{1/4}$. The triangle inequality in the second-moment norm gives the required $O(D\mu/\sqrt V)$.
+
+Let $R_g$ be the residual on center pairs. Each pair coefficient apart from the normalized kernel is $O(J_g/p^2)$, and at most $O(p^2/J_g)$ pairs occur in $R_g$. Only pairs occurring in both residuals contribute to $\E(R_g R_h)$, since different pairs are orthogonal even if they share one site. By the residual second moment and Cauchy--Schwarz,
+\[
+ |\E(R_gR_h)|\lesssim \frac{D^2\min(J_g,J_h)}{p^2\sqrt{M_gM_h}} .
+\]
+For each dyadic $J$ put $V_J=\sum_{g:J_g=J}v_g$. By $v_g\le2p^2 M_g/J$ and the same geometric splitting,
+\[
+ \sum_{g:J_g=J} \frac{v_g}{\sqrt{p^2 M_g/J}}\lesssim\sqrt{V_J}.
+\]
+It follows that
+\[
+ \E\left(\sum_g v_gR_g\right)^2
+ \lesssim D^2\sum_{J,J'} 2^{-|\log_2 J-\log_2 J'|/2}
+                    \sqrt{V_J V_{J'}}\lesssim D^2 V .
+\]
+After division by $V^2$ this proves \eqref{eq:prec}. The argument does not assume that distinct group measurements commute.
+\end{proof}
+
+\section{Assembling the protocol}\label{sec:end}
+First suppose extra constant factors in the sample counts are available. Split the flow into the following cases and retain the largest, including a choice of orientation where necessary. There are only a constant number of cases.
+\begin{enumerate}
+\item If the two capacities are comparable coordinatewise, orient $A$ as the smaller budget. Then $M_{ij}=K_i$. Group the $B$ vertices by fixed $V_j$ and order each such chain by increasing $U_j$. On any one of these chains the overlap stays $K_i$ at later centers, and \eqref{eq:row} holds with $H=1$ by row capacity. One chain carries at least a $1/L$ fraction.
+\item Suppose the capacities are crossed and at least one of the two coordinate ratios is less than $2^G$. Choose one such coordinate and orient $B$ as its smaller side. Use that coordinate of $B$ for the chain index, increasing the other coordinate within the chain. The overlap is independent of the latter on used edges and later centers. Here $K_i/M_i<2^G$, so \eqref{eq:row} holds with $H=2^G$. Each leaf occurs in at most $G$ chains because the fixed coordinate is within $G$ dyadic steps of its corresponding coordinate. With $G$ copies of each leaf and the original disjoint center lists we may run the chain comparisons independently, obtaining precision $\gtrsim F/(1+G)^2$ after combining. Equivalently use counts scaled down by $G$ before taking these copies, giving precision $\gtrsim F/(1+G)^4$ with constant replication, up to floors discussed below. Since $(1+G)^4=O(L)$ this suffices. The implicit absolute constant in this asymptotic inequality can be large.
+\item For all remaining crossed edges, orient the lists by $n_i\ge m_j$ on every retained edge, after splitting into the two possible count orders. Choose one crossed orientation. Group centers by their smaller coordinate relative to the leaves, and again choose the heaviest of at most $L$ chains. Its overlap $M_i$ is constant on every used edge of each leaf and at subsequent centers. There are at most $L$ center types on that chain. Hence
+\[
+ \sum_j f_{ij}\le n_iM_i\sum_{j:f_{ij}>0}m_j\le L n_i^2 M_i .
+\]
+Apply the far crossed case of Lemma~\ref{lem:chain}.
+\end{enumerate}
+In each case we obtain precision $\gtrsim F/L$ at constant cost. For the second case one can avoid the floor issue altogether in the replication formulation. Allocate $G$ copies to run the chains and a further multiplicative $O(1+G)$ to scale their weights quadratically. The resulting cost is $O((1+G)^2)=O(\sqrt L)$.
+
+\paragraph{Integer counts and seeds.}
+Here are details for both formulations of the theorem. Start with flow of a prescribed value $F_0$, either a fixed positive multiple of $T$ in the replication formulation, or $B L T$ with a sufficiently large constant $B$ for the unreplicated formulation. This is possible after choosing the cut constant appropriately. Discard groups of count below $\sqrt{F_0}/(4LD)$ on either side, losing at most $F_0/8$ since there are at most $2L^2$ groups and $K_i\le D^2$. Cap each remaining count at $\lceil D\sqrt{F_0}\rceil$. This preserves the retained flow. A capped group has vertex capacity at least $F_0$. If its opposite group has count at least $\sqrt{F_0}/D$ the new edge capacity is at least $F_0$, and otherwise the opposite vertex capacity is at most $m^2D^2\le mD\sqrt{F_0}$ for that count $m$. Perform the edge orientation on these adjusted lists.
+
+In the replicated formulation scale counts by $\lceil C'_c\sqrt L\rceil$ in cases 1 and 3, or by $\lceil C'_c(1+G)\rceil$ before taking $G$ copies in case 2. Scale weights accordingly. This gives any desired fixed multiple of $T$ in precision, allowing a further fixed replication for all the constructions and repetitions. In the unreplicated formulation reserve a constant $C_1$ covering every fixed count overhead and the repetitions. Replace all counts by their floors after division by $C_1$ in cases 1 and 3 or by $C_1G$ in case 2. They are at least half the unrounded reduced counts by choosing $B$ large, since the minimum before this division is $\sqrt B\,D/(4\sqrt L\,\eps^2)$ and $D/(\sqrt L\, G)$ is bounded away from zero for integer $D\ge2$. Scale the flows by $(2C_1)^{-2}$ or $(2C_1G)^{-2}$ respectively. Count ordering in case 3 is preserved. The reserved counts implement all constant overheads and the $G$ copies in case 2. The precision is again at least a sufficiently large multiple of $T$ because $L/(1+G)^4$ is bounded away from zero. No physical fractional sender is used.
+
+The ratio of the largest to smallest remaining counts is polynomial in $D$ in both constructions, independently of $\eps$. Each nonempty bin size is at least half the minimum center count. Counts assigned in the first bin split are at least the bin size. In \eqref{eq:split} one can also round each block up to at least $\lceil p/(2L^2)\rceil$, at constant total cost, since there are at most $L^2$ blocks and every requested size already exceeds one. Thus all ratios used for batching, and all numbers of groups and independent inner maps, are bounded by $\operatorname{poly}(D)$.
+
+To finish, average a large constant number of independent comparisons on disjoint samples, making the coefficient of $\mu^2$ in \eqref{eq:prec} sufficiently small. With precision a sufficiently large constant times $T$, comparison at threshold $\eps^2/(2D)$ has error at most $1/4$ by Chebyshev's inequality since the alternative gives $\mu\ge\eps^2/D$.
+
+For clarity about the seed bound, discretize all random choices together by the moment argument of \cite[Section 5]{Two}. One may take the matrix entries of the actual encoding isometries and of the unitaries or channels used for each pair kernel as joint coordinates of the seed. Include the already composed maps as separate coordinates if several conditional rotations occur in a single message. There are polynomially many such entries, counting one map per type and batch pattern. In the simultaneous construction all $J_g$ divide the largest one, and equal consecutive batches yield at most $\max_g J_g$ distinct patterns. Even on shared registers the product of two observables expands into products of pair kernels evaluated on at most four actual messages. Every term has bounded total polynomial degree in the indicated entries and their conjugates, independent of $D$ and of the counts. Untouched sites contribute the identity. Carath\'eodory's theorem on real and imaginary monomials through that fixed degree gives a joint distribution on $\operatorname{poly}(D)$ actual seed points preserving both moments for every input. Rounding its probabilities to a dyadic denominator at least 24 times the support size costs at most $1/24$ in total variation. This proves Theorem~\ref{th:main}.
+
+\paragraph{Scope.}
+The bound uses the small-gap restriction only in the inference from feasibility to the cut criterion. It is an upper bound on the replication sufficient under the cut inequalities. No matching necessity for replication is asserted. The analysis uses the centered two-budget estimates as stated in the companion paper \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R079}{R079}. This AI-assisted paper is intended for independent verification.
+
+\begin{thebibliography}{9}
+\bibitem{CDSW} K.~Chen, M.~Doosti, R.~Sweke and C.~Wadhwa.
+\emph{Distributed quantum property testing with quantum carrier pigeons}. \hx{2609.08864}, Section 1.5.
+\bibitem{Cuts} Companion result \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R081}{R081}, \emph{Resource cuts in heterogeneous quantum closeness testing}. the accompanying argument.
+\bibitem{Two} Companion result \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R081}{R081}, \emph{Quantum closeness testing with two different message budgets}. the accompanying argument.
+\end{thebibliography}
+\end{document}

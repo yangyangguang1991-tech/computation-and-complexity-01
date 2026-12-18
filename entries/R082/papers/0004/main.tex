@@ -1,0 +1,255 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Rational meshes for bihomogeneous polynomials}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Rational meshes on complex projective space}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Rational meshes for bihomogeneous\\[.22em]polynomials on the complex sphere}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+For bidegree $(A,B)$ in $z,\bar z$ on the unit sphere in $\mathbb C^d$, $0\le A\le B$, $B\ge1$, the largest horizontal derivative relative to the uniform norm has order $\sqrt{\max(1,A)B}$ for $d\ge2$. Both bounds follow from one-variable arguments with dimension-independent constants. We give a rational grid in one stereographic chart that controls the uniform norm with factor two. For fixed $d$ its size is within a constant factor of the polynomial space dimension. Each coordinate uses $O_d(\log(2+B))$ bits. The same grid provides explicit directions in multimode coherent-state tests.
+\end{abstract}
+
+\section{A horizontal Bernstein inequality}
+Let $\mathbb S$ be the unit sphere in $\mathbb C^d$ and $\mathcal P_{m,b}$ the space of restrictions to $\mathbb S$ of complex polynomials homogeneous separately of degrees $m$ in $z$ and $b$ in $\bar z$. Set $M(F)=\max_{\mathbb S}|F|$. For orthogonal unit vectors $w,v$ in the complex inner product put
+\[
+ \partial_v F(w)=\left.\frac{d}{dt}F(w\cos t+v\sin t)\right|_{t=0},
+ \qquad D(F)=\sup_{w,v}|\partial_v F(w)|.
+\]
+The tangent is horizontal since it is orthogonal to $w$ and $\mathrm i w$ in real coordinates. Set $D(F)=0$ when $d=1$. Fix integers $0\le A\le B$ with $B\ge1$ and put
+\[
+ a=\max(1,A),\qquad \sigma=\sqrt{aB},\qquad
+ R=\binom{A+d-1}{d-1}\binom{B+d-1}{d-1}.
+\]
+If $B=0$ only constants occur and one point suffices.
+
+For $F\in\mathcal P_{m,b}$ one has $F(e^{{\rm i}\phi}w)=e^{{\rm i}(m-b)\phi}F(w)$. Thus $|F|$ is well defined on complex projective space, equipped here with distance $\theta(w,w')=\arccos|\langle w,w'\rangle|$. Let $L(F)$ be the Lipschitz constant of this modulus, taken to be zero on a singleton. We have
+\begin{equation}\label{eq:lip}
+                   L(F)\le D(F).
+\end{equation}
+Indeed, rotate $w'$ by a global phase so that its inner product with $w$ is nonnegative. If $\theta=\theta(w,w')>0$ the rotated point is $w\cos\theta+v\sin\theta$ for a unit $v$ orthogonal to $w$. The arc from zero to $\theta$ has horizontal unit tangent throughout. Integration proves \eqref{eq:lip}.
+
+\begin{theorem}\label{th:bern}
+For every $F\in\mathcal P_{m,b}$ with $0\le m\le A$ and $0\le b\le B$,
+\[
+                    L(F)\le D(F)\le 10\sigma M(F).
+\]
+For $d\ge2$ some $F\in\mathcal P_{A,B}$ has $M(F)=1$ and $L(F)\ge 4\sigma/(\pi\sqrt8)$.
+\end{theorem}
+
+\paragraph{Literature.}
+For the holomorphic endpoint the $\sqrt B$ tangential bound for the modulus and a uniform norm discretization with $O_d(B^{d-1})$ points go back to Kashin \cite{Kashin}, as recorded in \cite[Section 2.4, D.28, equations (2.15)--(2.16)]{KKLT}. Conjugation interchanges the two degrees. For comparable degrees the ordinary trigonometric Bernstein inequality on great circles already gives the correct order. We give a direct proof for arbitrary degree ratios, a rational choice of points and a coefficient estimate for coherent probes. We make no priority claim for the general derivative scale.
+
+\subsection{A one-variable estimate}
+For a complex polynomial $H$ of degree at most an odd integer $n\ge1$ and $h>0$ the central case of Bernstein's inequality reads
+\begin{equation}\label{eq:center}
+             |H'(0)|\le(n/h)\max_{x\in[-h,h]}|H(x)|.
+\end{equation}
+Scale to $h=1$. At the interpolation nodes $x_j=\cos(j\pi/n)$, $0\le j\le n$, the nodal polynomial $U(x)=\prod_j(x-x_j)$ is even with $U(0)\ne0$. The derivative of the $j$th cardinal polynomial at zero equals $-U(0)/(x_j^2 U'(x_j))$. These numbers have alternating signs because the nodes decrease. Their absolute sum therefore equals $|T_n'(0)|=n$, as follows by applying the interpolation rule to the Chebyshev polynomial $T_n(\cos t)=\cos(nt)$ with values $(-1)^j$. This proves \eqref{eq:center}.
+
+\subsection{Two Fourier coefficients}
+Fix $w,v$ as above and put, for $-1\le x\le1$,
+\[
+ G(x,\phi)=F\big(\sqrt{1-x^2}\,w+x e^{{\rm i}\phi}v\big),\qquad
+ H_\ell(x)=\frac1{2\pi}\int_0^{2\pi}G(x,\phi)e^{-{\rm i}\ell\phi}\,d\phi .
+\]
+Then $|H_\ell(x)|\le M(F)$. Expanding gives terms proportional to
+\[
+        x^{j+k}(1-x^2)^{(m+b-j-k)/2}e^{{\rm i}(j-k)\phi},
+        \qquad 0\le j\le m,\quad 0\le k\le b.
+\]
+Only $j+k=1$ contributes to the derivative at zero. As $x=\sin t$ near zero on the original arc,
+\[
+                \partial_v F(w)=H_1'(0)+H_{-1}'(0).
+\]
+For either sign $\ell=\pm1$, the contributing indices have $j+k=2i+1$ with $i=\min(j,k)\le A$. If the index set is nonempty, let $l$ be its largest $i$. Factoring out the smallest power of $1-x^2$ gives
+\[
+ H_\ell(x)=x(1-x^2)^{\nu/2}P(x^2),\qquad
+ \nu=m+b-2l-1,\qquad 0\le\nu\le2B,\qquad \deg P\le l .
+\]
+Indeed the terms in $P(y)$ are multiples of $y^i(1-y)^{l-i}$. An empty index set gives zero.
+
+Let $h=\sqrt{a/B}\le1$. For $|x|\le h$ the convexity bound $(1-u)^c\ge1-cu$ for $0\le u\le1$ and $c\ge1$ gives
+\[
+       0\le(1-x^2/h^2)^a\le(1-x^2)^B\le(1-x^2)^{\nu/2}.
+\]
+Thus $x(1-x^2/h^2)^a P(x^2)$ is a polynomial of degree at most $4a+1$ bounded by $M(F)$ on $[-h,h]$. Its derivative at zero equals $H_\ell'(0)$. Equation~\eqref{eq:center} gives
+\[
+             |H_\ell'(0)|\le\frac{4a+1}{h}M(F)\le5\sigma M(F).
+\]
+Adding the two bounds proves the upper estimate of Theorem~\ref{th:bern}.
+
+\subsection{A matching example}
+Assume $d\ge2$. For $A=0$, take $F(z)=\bar z_1^{B-1}\bar z_2$. Its horizontal derivative at the first coordinate vector toward the second is one. Its norm is at most $1/\sqrt B$, by maximizing $(1-y)^{B-1}y$ for $0\le y\le1$ with $y=|z_2|^2$, treating $B=1$ directly. The one-sided difference quotients of $|F|$ along the same arc tend to one. Normalize by $M(F)$.
+
+For $A\ge1$ put $r^2=\min(1,8A/B)$ and on $\mathbb S$ take
+\[
+             F(z)=\bar z_1^{B-A} T_A\big(1-2|z_2|^2/r^2\big).
+\]
+This has a representative of bidegree $(A,B)$, since each term in $|z_2|^{2i}$ can be multiplied by $\|z\|^{2(A-i)}$. Write $x=|z_2|$. For $x\le r$ the Chebyshev factor has modulus at most one. For $x>r$ one must have $B>8A$. In this case $|T_A(y)|\le(2|y|)^A$ for $|y|\ge1$ by the hyperbolic cosine formula. Therefore, with $t=x^2/r^2>1$,
+\[
+   |F(z)|\le(4t)^A e^{-(B-A)r^2t/2}
+          \le(4t e^{-7t/2})^A<1 .
+\]
+Here $(B-A)r^2/2\ge7A/2$ and $4t e^{-7t/2}$ decreases for $t\ge1$. At the first coordinate vector $F=1$, so $M(F)=1$.
+
+Follow the horizontal arc $(\cos u,\sin u,0,\ldots,0)$ from zero to
+\[
+                 u_*=\arcsin\!\left(r\sin\frac{\pi}{4A}\right)
+                      \le \frac{\pi r}{4A}.
+\]
+The inequality follows by convexity of arcsine on $[0,1]$. At $u_*$ the Chebyshev argument is $\cos(\pi/(2A))$ and $F$ vanishes. The projective Lipschitz constant of $|F|$ is at least
+\[
+           1/u_*\ge4A/(\pi r)\ge4\sigma/(\pi\sqrt8).
+\]
+By \eqref{eq:lip} this also bounds $D(F)$ from below, completing Theorem~\ref{th:bern}.
+
+\section{A rational projective grid}
+
+\begin{theorem}\label{th:grid}
+For every $d\ge1$ and $0\le A\le B$, $B\ge1$, one can list a set $\mathcal W\subset\mathbb S$ of at most
+\[
+              (2J+1)^{2d-2}=O_d(R),\qquad
+              J=\big\lceil100\sqrt{d a B}\big\rceil ,
+\]
+points such that
+\begin{equation}\label{eq:grid}
+             M(F)\le 2\max_{w\in\mathcal W}|F(w)|
+                 \quad(F\in\mathcal P_{m,b},\ m\le A,\ b\le B).
+\end{equation}
+Each real and imaginary coordinate is rational with denominator at most $2dJ^2$. For fixed $d$ the bit cost of listing the grid is $O_d(R\log^2(2+B))$. Any set giving even a finite norming constant for $\mathcal P_{A,B}$ must have at least $R$ points.
+\end{theorem}
+
+\begin{proof}
+For $d=1$ use the singleton $\{1\}$. Otherwise let $t$ range over $\mathbb C^{d-1}$ with every real and imaginary coordinate independently in $\{j/J:-J\le j\le J,\ j\in\mathbb Z\}$. Use the unit vectors
+\[
+                   W(t)=\left(\frac{1-\|t\|^2}{1+\|t\|^2},
+                                      \frac{2t}{1+\|t\|^2}\right).
+\]
+The formula always has norm one, even when $\|t\|>1$. All coordinates have a common denominator $J^2+\sum j_i^2\le2dJ^2$. The integer $J$ is obtained by integer square root and a comparison. Each point can be listed using a fixed number depending only on $d$ of operations on integers of $O_d(\log(2+B))$ bits. Elementary integer multiplication and output of the unreduced fractions give the asserted bit cost.
+
+Every unit vector has a representative $w$ with $w_1$ real and nonnegative. Then $w=W(t_0)$ for $t_0=w_{2:d}/(1+w_1)$ with $\|t_0\|\le1$. Rounding its real and imaginary parts gives a grid parameter $t$ with $\|t-t_0\|\le\sqrt{2d-2}/(2J)$. The chord length satisfies
+\[
+ \|W(t)-W(t_0)\|=
+       \frac{2\|t-t_0\|}{\sqrt{(1+\|t\|^2)(1+\|t_0\|^2)}} .
+\]
+Projective distance is at most the real spherical angle, which is bounded by $\pi/2$ times the chord length. Hence
+\[
+       \theta(w,W(t))\le\frac{\pi\sqrt{2d-2}}{2J}
+                                <\frac1{20\sigma}.
+\]
+Apply Theorem~\ref{th:bern} at a maximizer of $|F|$ to obtain \eqref{eq:grid}.
+
+The dimension of $\mathcal P_{A,B}$ is $R$. Indeed any linear relation between its monomials on the sphere extends by real homogeneity to all of $\mathbb C^d$, where the invertible linear change between real coordinates and $z,\bar z$ proves independence. Evaluation into fewer than $R$ coordinates has a nontrivial kernel. Conversely, $R\asymp_d(aB)^{d-1}$ by the binomial formula, proving the grid size bound.
+\end{proof}
+
+The same points work for each individual bidegree in the rectangle. Equation~\eqref{eq:grid} does not assert a bound for sums across arbitrary bidegrees. Such sums may have a modulus that depends on the global phase.
+
+\section{Quantitative direction recovery for coherent probes}
+For a multi-index $\mathbf k\in\mathbb N_0^d$ put $|\mathbf k|=\sum_i k_i$, $\mathbf k!=\prod_i k_i!$ and $w^{\mathbf k}=\prod_i w_i^{k_i}$. Denote the corresponding number basis vector by $|\mathbf k\rangle$ and set
+\[
+ v_j(w)=\sum_{|\mathbf k|=j}\sqrt{j!/\mathbf k!}\,w^{\mathbf k}
+                                  |\mathbf k\rangle,\qquad
+ E_{\mathbf s\mathbf k}=|\mathbf s\rangle\langle\mathbf k| .
+\]
+For a unit $w$ the vectors $v_j(w)$ are orthonormal by the multinomial formula and distinct total occupations. The isometry $|j\rangle\mapsto v_j(w)$ maps a one-mode coherent vector of amplitude $\zeta$ to the multimode coherent vector of amplitude $\zeta w$, preserving intensity $|\zeta|^2$.
+
+\begin{corollary}\label{cor:coeff}
+For any difference $\Delta$ of two channels with $d$ input modes and common output space, suppose for fixed $m\le A$, $b\le B$ that
+\[
+   \max_{w\in\mathcal W}
+       \|\Delta(|v_m(w)\rangle\langle v_b(w)|)\|_1\le u_0.
+\]
+Then for every $|\mathbf s|=m$, $|\mathbf k|=b$,
+\begin{equation}\label{eq:coeff}
+ \|\Delta(E_{\mathbf s\mathbf k})\|_1
+       \le 2\sqrt{\frac{(m+b+d-1)!}{(d-1)!\,m!\,b!}}\ u_0 .
+\end{equation}
+For $d=1$ the prefactor two can be replaced by one.
+\end{corollary}
+
+\begin{proof}
+We include the Gaussian argument of \cite[Section 3]{Scattered,Energy}. For every output operator $Y$ of norm at most one, set
+\[
+ c_{\mathbf s\mathbf k}=\tr\big(Y\Delta(E_{\mathbf s\mathbf k})\big),\qquad
+ F(w)=\sum_{|\mathbf s|=m,\,|\mathbf k|=b}
+       c_{\mathbf s\mathbf k}\sqrt{\frac{m!b!}{\mathbf s!\mathbf k!}}\,
+                       w^{\mathbf s}\bar w^{\mathbf k}.
+\]
+Thus $F(w)=\tr(Y\Delta(|v_m(w)\rangle\langle v_b(w)|))$ on the sphere, so $M(F)\le2u_0$. Let $g$ have independent standard circular complex Gaussian coordinates, each of variance one. Homogeneity and the gamma moment of $\|g\|^2$ give
+\[
+ \E|F(g)|^2\le4u_0^2\frac{(m+b+d-1)!}{(d-1)!}.
+\]
+For the reverse estimate in one coordinate use the polynomials $H_{ij}$ generated by
+\[
+         e^{tz+u\bar z-tu}=\sum_{i,j\ge0}H_{ij}(z)t^iu^j/(i!j!).
+\]
+Their leading terms are $z^i\bar z^j$. They are orthogonal with squared norms $i!j!$ under the Gaussian law, since the expected product of this series and the conjugate series with parameters $s,v$ is $e^{t\bar s+u\bar v}$. Tensoring over coordinates and keeping only the components of total degree $m+b$ yields
+\[
+          \E|F(g)|^2\ge m!b!\sum_{\mathbf s,\mathbf k}|c_{\mathbf s\mathbf k}|^2.
+\]
+Combining and using trace-norm duality proves \eqref{eq:coeff}. In one mode the singleton captures the full uniform norm.
+\end{proof}
+
+\paragraph{Replacing the directions in the optical constructions.}
+In \cite{Scattered,Energy} the direction step uses $R$ determinant-maximizing points with the multiplier $R$ in place of two in \eqref{eq:coeff}. For $d\ge2$, $B\ge1$ one has $R\ge2$. Thus the new bound incurs no larger error. A list of $N_0$ one-mode settings per direction now uses at most $(2J+1)^{2d-2}N_0=O_d(RN_0)$ multimode settings, each with the same intensity as its one-mode input. In particular a shell using $O_d(AB)$ settings per direction for $1\le A\le B$ costs $O_d((AB)^d)$ in total. The direction calculation requires no determinant optimization.
+
+More explicitly, let $\eta=e^{-H}$ be the unhalved trace-norm tolerance on each coherent output comparison, let $0<L\le\infty$ cap each probe intensity and set $n=\max(1,H/\log(e+H/L))$. The conclusions of the companion constructions below hold uniformly in $L$ for large $n$. The distance tested is the supremum of the output trace norm of $\Delta$ tensored with the identity on any reference, over joint states whose input marginal meets the stated constraint.
+\begin{itemize}
+\item At fixed positive mean photon-number budget $E$, the construction in \cite{Scattered} with these directions uses $O_{d,E}(n^d\log n)$ settings and guarantees distance $O_{d,E}(n^{-1/2})$.
+\item For fixed $s>0$ and a bound $E_s\ge1$ on the $s$th moment of total photon number, set $e_s=E_s^{1/s}$. For every sufficiently large fixed $C_*$ depending on $d,s$ the construction in \cite{Energy} gives distance at most $C_*\sqrt{E_s/n^s}$ with $O_{d,s,C_*}((ne_s)^d\log(e+n/e_s))$ settings when that target is below two. Otherwise no settings are required.
+\end{itemize}
+These implications use the one-mode and reference-system arguments of the cited papers unchanged. The coordinate bit bound here concerns the unit directions alone. It does not account for the precision of the radial and angular parameters in the one-mode settings or the experimental cost of comparing outputs.
+
+\paragraph{Scope.}
+This AI-assisted manuscript awaits independent review. Cardinality estimates use fixed $d$. The horizontal derivative constants are uniform in $d$.
+
+\begin{thebibliography}{9}
+\bibitem{Kashin}
+B.~S.~Kashin.
+\emph{On homogeneous polynomials of several variables on the complex sphere}.
+Math. USSR-Sb. \textbf{54} (1986), 409--414.
+\href{https://doi.org/10.1070/SM1986v054n02ABEH002977}{doi:10.1070/SM1986v054n02ABEH002977}.
+\bibitem{KKLT}
+B.~Kashin, E.~Kosov, I.~Limonova and V.~Temlyakov.
+\emph{Sampling discretization and related problems}.
+J. Complexity \textbf{71} (2022), 101653.
+\href{https://doi.org/10.1016/j.jco.2022.101653}{doi:10.1016/j.jco.2022.101653}.
+\bibitem{Scattered}
+companion paper, \emph{Constrained diamond distance from scattered coherent probes}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R077}{R077}.
+\bibitem{Energy}
+companion paper, \emph{Coherent probe counts at varying test energy}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R077}{R077}.
+\end{thebibliography}
+\end{document}

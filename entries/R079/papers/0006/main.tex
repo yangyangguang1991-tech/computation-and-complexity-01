@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Heterogeneous communication for certification and tomography}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Heterogeneous quantum messages}
+\fancyhead[R]{\small\color{ink}CC-01 \quad v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dt}{d_{\rm tr}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\newcommand{\HS}{\mathrm F}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\I}{I}
+\newcommand{\Prob}{\mathbb P}
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\emergencystretch=2em
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity \quad / \quad Vol. 1}}\\[1.3em]
+{\LARGE\bfseries\color{ink}Heterogeneous communication for quantum\\[.17em] certification and tomography}\\[.9em]
+{\small Yang-Guang Yang \qquad CC-01 \quad v1.0.0}
+\end{center}
+
+\begin{abstract}
+We determine the public-coin threshold for simultaneous one-copy quantum state testing with arbitrary individual classical and quantum communication budgets. It depends on two sorted dimensions per sender. Equal values of the scalar resource that controls homogeneous testing can have different effects in a network. In contrast, for tomography the same scalar adds across senders, even without public randomness. We give the sharp confidence dependence for heterogeneous tomography, including independent links. We also derive the homogeneous rates for product entanglement links to the referee. This paper uses three cited companion papers and specifies the statements needed from them.
+\end{abstract}
+
+\section{Individually constrained messages}
+In the simultaneous model of \cite{CDSW}, a sender holding one copy applies a quantum channel to a classical label and a quantum register. Only the referee gets all the outputs and can measure them collectively. There is no interaction. A common seed, if used, is independent of the input and known to all. We first exclude entanglement. Where independent links are expressly allowed, the protocol may choose a known input-independent pure resource of Schmidt rank at most $e_i$ on each sender--referee edge, with a product across edges given the seed. Necessity covers every such choice and sufficiency uses a particular choice. No guarantee is made for an arbitrary externally supplied state. Input dimension is $D\ge2$. Budgets form a known finite list of positive integers. Sender $i$ has at most $k_i$ labels and quantum dimension $q_i$. Ignore senders with $k_i q_i=1$. Define
+\[
+ U_i=\min(q_i,D),\quad V_i=\min(k_i q_i,D),\quad K_i=U_iV_i,
+\]
+\[
+ S=\sum_i K_i,\qquad
+ W_*=\sum_{i,j}\min(U_i,U_j)\min(V_i,V_j).
+\]
+In certification we test $\rho=\sigma$ against $\|\rho-\sigma\|_1\ge\eps$ for a known target $\sigma$, in the worst case over both states. For closeness there are two independent groups with the same list of budgets, one group per unknown state. Compute the parameters for one list only. Tomography asks for a state within full trace norm $\eps$ from copies of one unknown state.
+
+\begin{theorem}\label{th:hetero56}
+For $0<\eps\le1/16384$ and success at least $2/3$, the following statements hold with absolute $0<c<C$.
+\begin{enumerate}
+\item For certification and closeness, $W_*\ge C D^4/\eps^4$ suffices with public randomness, and $W_*\ge c D^4/\eps^4$ is necessary even with unrestricted public randomness.
+\item For tomography, $S\ge C D^4/\eps^2$ suffices with a fixed schedule, and $S\ge c D^4/\eps^2$ is necessary even with unrestricted public randomness. This part also holds with independent entanglement links of Schmidt ranks at most $e_i$ to the referee, upon replacing $K_i$ by $\min(D^2,k_iq_i^2,Dq_i e_i)$.
+\end{enumerate}
+\end{theorem}
+
+The classical comparison is the heterogeneous communication problem of Canonne and Nimitt \cite[Theorem 1.3]{CN}. In the present problem, $q_i=1$ gives a kernel of minima of alphabet sizes capped at $D$. With quantum messages, replacing $W_*$ by $\sum_{i,j}\min(K_i,K_j)$ is not valid up to universal constants. For $D=2^{2m}$ put $n$ senders at each $(U,V)=(2^a,2^{2m-a})$, $a=0,\ldots,m$, realized by $k=2^{2m-2a}$ and $q=2^a$. Every $K_i=D$ but $W_*$ is of order $n^2 D(m+1)$ since the interaction between levels decays as $2^{-|a-a'|}$. Concentrating the entire list at one level gives $n^2D(m+1)^2$. Thus the two lists can require a factor of order $\sqrt{\log D}$ different replication counts. Only the mixed classical and quantum setting exhibits this example.
+
+\paragraph{Grouping the budgets.}
+For each $i$ set $a=\lfloor\log_2 U_i\rfloor$ and
+\[
+ b=a+\left\lfloor\log_2\min\{k_i,\lfloor D/2^a\rfloor\}\right\rfloor .
+\]
+The cell $g=(a,b)$ has $n_g$ members, $u_g=2^a$, $v_g=2^b$, $l_g=v_g/u_g$, $L_g=u_g v_g$. Each member can send $l_g$ labels and dimension $u_g$. We have $u_g\le U_i<2u_g$, $v_g\le V_i\le4v_g$, $v_g\ge2$. Thus
+\begin{equation}\label{eq:cells}
+ S\asymp\sum_g n_g L_g,\qquad W_*\asymp W=\sum_g n_g^2 L_g .
+\end{equation}
+For the second equivalence keep the within-cell pairs for one direction. For the other, on replacing $U,V$ by rounded values the kernel equals
+$\sqrt{L_g L_{g'}}2^{-(|a-a'|+|b-b'|)/2}$.
+Apply $2xy\le x^2+y^2$ to $n_g\sqrt{L_g}$ and its counterpart and sum the convergent geometric tails. Note also $\sum_g L_g=O(D^2)$ and the number of cells is $O((1+\log D)^2)$.
+
+\section{Testing converse}
+Use the coordinates and Gram form of \cite[Lemma 2.1]{DIPE}. Specifically $H(x)$ is the traceless Hermitian with coordinates $x$ in a basis orthonormal under $\tr(AB)/D$. For the channel $\Lambda_i$ at any fixed seed put $\omega_i=\Lambda_i(I/D)$, $B_i=\Lambda_i(H(x)/D)$, and
+\[
+ x^\top F_i x=\tr(\omega_i^{-1/2}B_i\omega_i^{-1/2}B_i)
+\]
+on the output support. The lemma gives $0\preceq F_i\preceq I$ and $\tr F_i\le K_i$. Its pair inequality gives
+$\tr(F_i F_j)\le q_j\rank\omega_i\le q_j k_i q_i$.
+Together these imply
+\[
+ \tr(F_iF_j)\le\min(U_i,U_j)\min(V_i,V_j).
+\]
+Indeed if both minima come from the same sender use the individual trace bound. In the strict crossed case with $U_j<U_i$ and $V_i<V_j$, neither smaller dimension was capped, so the pair inequality applies. This argument uses the original channels with no Kraus refinement. Hence $G=\sum_i F_i$ satisfies $\|G\|_{\rm F}^2\le W_*$ at every seed.
+
+Take $d=D^2-1$, $z$ a standard Gaussian in $\mathbb R^d$, $H=H(z)/\sqrt d$, $B_0=32$, $\alpha=4B_0\eps$. With probability $1-o(1)$, $\|H\|_{\rm op}\le B_0$ and $\tr H^2/D\ge1/2$. In fact $\tr H^2/D$ is a normalized chi-square. Every unit-vector quadratic form has variance at most $D/d$ by Parseval, so use a $1/4$-net with at most $9^{2D}$ members and threshold $16$ on the net. Call the joint event $E$. On $E$ the perturbation $\rho=(I+\alpha H)/D$ is a state at trace norm at least $2\eps$ from $I/D$, using $\|H\|_1\ge\tr H^2/B_0$.
+
+For the null output $\Omega$ at $I/D$ and the mixture $\Psi$ under this conditioned prior, expand the sandwich trace into one factor per sender for two independent draws. The linear terms vanish, each factor is nonnegative, and $1+x\le e^x$ gives
+\[
+ 1+\|\Psi-\Omega\|_1^2\le \tr[(\Omega^{-1/2}\Psi)^2]
+ \le\Pr(E)^{-2}\E e^{z^\top M z'}
+ =\Pr(E)^{-2}\det(I-M^2)^{-1/2},
+ \]
+where $M=\alpha^2 G/d$. The first step is Schatten H\"older. The two indicators are dropped after exponentiation, and the last step is Gaussian integration for $\|M\|_{\rm op}<1$. If $W_*\le cD^4/\eps^4$ with sufficiently small $c$, then $\|M\|_{\rm F}\le1/20$ and the determinant factor is at most $\exp(\|M\|_{\rm F}^2)$. The half trace distance is below $1/3$ for large $D$, uniformly over the seed, which contradicts successful testing. Closeness includes this problem by locally simulating the known group. For bounded $D$, take two diagonal binary states whose first probabilities are $1/2$ and $1/2+2\eps$. They require $\Omega(\eps^{-2})$ informative senders by Pinsker, so $W_*\ge(\#\text{senders})^2$ suffices for the converse after decreasing $c$. This argument also handles the bounded dimensions in the tomography converse.
+
+\section{Combining independent tests}
+In one cell omit $g$ and write $u,l,L$ for its parameters. Put $h=\lceil D/(lu)\rceil$, $N=luh$. Pad by zeros, apply a common Haar unitary, dephase the $l$ labels, and discard the $h$-factor as in \cite[Lemma 4.1]{DIPE}. Call the compressed states $A,B$ and their label distributions $p,z$. Write $X=\rho-\sigma$, $\mu=\tr X^2$, $\Delta=A-B$, and $Y=\tr\Delta^2$. That lemma and polarization give
+\[
+ \E Y=\gamma\mu,\quad \gamma=\frac{h(L-1)}{N^2-1}\asymp u/D,\qquad
+ \E(\|p\|_2^2+\|z\|_2^2)\le4/l .
+\]
+We also need a scale-sensitive second moment, $\E Y^2\lesssim\gamma^2\mu^2$. To see it use a Frobenius orthonormal traceless basis of the output block algebra. The $L-1$ pulled-back matrices $C$ have $\tr C=0$, $\|C\|_{\rm F}^2=h$. Each coordinate $\tr(CUXU^*)$ satisfies
+\[
+ \E(\tr(CUXU^*))^4\lesssim N^{-4}(\tr C^2\,\tr X^2)^2 .
+\]
+Here are details of the Haar integration step \cite{CS}. On four tensor powers Haar twirling is orthogonal projection onto the span of permutation operators by Schur--Weyl duality. For $N\ge48$ their Gram matrix has diagonal $N^4$ and off-diagonal entries at most $N^3$, hence inverse entries bounded by $2N^{-4}$ by a geometric series. Contraction of $C^{\otimes4}$ with a permutation gives the product of traces over its cycles. Fixed points vanish, and the remaining products have magnitude at most $(\tr C^2)^2$. The same holds for $X$. For $N<48$ use Frobenius Cauchy--Schwarz with a larger absolute constant. Sum the squared coordinates and apply Cauchy--Schwarz to each pair. This proves the asserted estimate.
+
+In one batch, use $t\ge2$ messages per source and group them into pairs $(A_i,B_i)$ of distinct registers. Write $W(C,D')$ for swap of the quantum parts on equal labels and the zero operator otherwise. Measure the average over $i<j$ of
+\[
+ W(A_i,A_j)+W(B_i,B_j)-W(A_i,B_j)-W(B_i,A_j).
+\]
+This is one Hermitian observable. Given $U$, its mean is $Y$. In the square, disjoint pairs have zero covariance. For a shared index the partial expectation of a kernel over the other index is $\Delta\otimes I-I\otimes\Delta$, so the covariance is at most $2(\|p\|_\infty+\|z\|_\infty)Y$. For a coincident pair, bound the square by four times the sum of four squares, each an equal-label projector. This gives a second moment at most $8(\|p\|_2^2+\|z\|_2^2)$. The two kinds have proportions $O(1/t)$ and $O(1/t^2)$. Use $\E[\|p\|_\infty Y]\le\sqrt{\E\|p\|_2^2\,\E Y^2}$ and likewise for $z$. Thus the outcome divided by $\gamma$ has mean $\mu$ and variance at most
+\[
+ C_1\left(\mu^2+\frac{D\mu}{\sqrt L\,t}+\frac{D^2}{L t^2}\right).
+\]
+
+Take a large absolute integer $J$, discard cells with $n_g<2J$ (lost $W$ is $O(J^2D^2)$), and use $J$ independent batches with $t=\lfloor n_g/J\rfloor$ in each remaining cell. Call the retained sum $W_0$ and weight each cell's average by $w_g/W_0$, $w_g=n_g^2 L_g$. The estimate is unbiased. Since $\sum w_g^2\le W_0^2$ and $\sum w_g^{3/2}\le W_0^{3/2}$, its variance is bounded by
+\[
+ C_2\left(\frac{\mu^2}J+\frac{D\mu}{\sqrt{W_0}}+\frac{JD^2}{W_0}\right).
+\]
+Compare to $\eps^2/(2D)$. Under the null $\mu=0$ and under the alternative $\mu\ge\eps^2/D$. Choose $J$ first and the sufficient constant in the theorem second. Then $W_0\ge W/2$ and Chebyshev bounds both errors by $1/3$. For a known target the referee simulates the second group.
+
+\section{Pooling estimates without an extra logarithm}
+The tomography converse follows by the Gaussian covariance proof of \cite[Section 6]{R55}. We spell out its dependence on the budgets. Use the same $z,H,d,\alpha$ as above. Let $\chi$ be a cutoff equal to one up to operator norm $B_0$ of $H$, interpolating linearly to zero at $2B_0$. The prior state is at least $I/(2D)$ on this support. Its output in each channel dominates $\omega_i/2$. The symmetric logarithmic derivative information for a perturbation $B$ there is
+\[
+ \sup_{A=A^*}\{2\tr(BA)-\tr(\Lambda_i(\rho)A^2)\}
+ \le 2\tr(\omega_i^{-1/2} B\omega_i^{-1/2}B)
+\]
+by replacing the state by $\omega_i/2$ and using $2/(x+y)\le1/\sqrt{xy}$ in its eigenbasis. This information adds on product states and bounds the classical information of every collective measurement by the measurement Cauchy--Schwarz inequality. Hence the total Fisher trace in the $z$ variables is at most $2\alpha^2 S/d$ by \cite[Lemma 2.1]{DIPE}, also with independent links.
+
+For clarity, for each estimate $\tau_y$ put $R_y=D^{-1}\|H-(D\tau_y-I)/\alpha\|_1$. This is $1/\sqrt d$-Lipschitz and has mean at least $(1-o(1))/(2B_0)$ by symmetry and convexity. Set $f_y$ to one up to $1/(4B_0)$, decreasing linearly to zero at $3/(8B_0)$ as a function of $R_y$. Gaussian Poincar\'e gives $\sup_y\E f_y=o(1)$, while $f_y$ dominates success on the cutoff support. For the likelihood $L_y(z)$ relative to the output law $\nu$ at the center, apply $|\Cov(f,h)|\le{\rm Lip}(f)\E\|\nabla h\|$ to $f_y,\chi L_y$. This inequality follows by Gaussian interpolation and integration by parts as in \cite[Section 6]{R55}. The likelihood has a polynomial extension by the product of affine output states. Integrating in $y$ and using the information bound gives
+\[
+ (2/3-o(1))\E\chi\le
+ \frac{8B_0}{\sqrt d}\left(B_0^{-1}\sqrt{D/d}+\alpha\sqrt{2S/d}\right).
+\]
+Since $\E\chi=1-o(1)$, the necessary condition follows.
+
+For sufficiency, first reduce each assisted channel separately by the teleportation simulation in \cite[Section 4]{DIPE}, losing at most a constant factor of $S$. Group the resulting budgets as before. In cell $g$ use the fixed schedule of \cite[Lemma 2.1 and Section 3]{R55}. More explicitly let $p_g=\lceil D/u_g\rceil$ and use $m_g\asymp D^2/L_g$ channels $\mathcal A_{gi}$ with $l_g$ labels of size $u_g$, such that the stacked map $\mathcal A_g$ obeys
+\[
+ \|\mathcal A_g(X)\|_{\rm F}^2
+ =\sum_{i=1}^{m_g}\|\mathcal A_{gi}(X)\|_{\rm F}^2
+ \gtrsim (m_g/p_g)\|X\|_{\rm F}^2
+\]
+for every Hermitian $X$. For $l_g\ge2$ this is the cited measurement lemma with one seed on the $p_g$-factor, padded by zeros and tensored with the $u_g$-identity. For $l_g=1$ one has $u_g\ge2$. Use two labels and dimension $u_g/2$, tagging the outcomes by orthogonal subspaces. This changes the parameters by constant factors only. Below use the actual dimensions after that replacement in each local bound.
+
+Discard cells with $n_g<m_g$, losing $O(D^2(1+\log D)^2)=O(D^4)$ in $\sum_g n_g L_g$. In the others use $t_g=\lfloor n_g/m_g\rfloor$ messages per channel. Estimate each output block by its empirical label frequency times the original Keyl estimate on the conditional state when nonempty, and by zero otherwise. Denote this full output estimate by $Y_{gi}$. Using the squared Frobenius risk bound $(4u_g-3)/m$ for $m$ copies from \cite[Theorem 1.2]{OW} and multinomial label variance gives
+\[
+ \E\|Y_{gi}-\mathcal A_{gi}(\rho)\|_{\rm F}^2\le 8u_g/t_g .
+\]
+Crucially, we also control bias. The debiased estimator of \cite{PSW} is unbiased for each fixed positive count $m$ and differs from the original by at most $(u_g-1)/m$ in operator norm, by the staircase correction (also proved in \cite[Proposition 3.1]{Keyl}). After multiplying by $m/t_g$, the bias in each block has Frobenius norm at most $u_g^{3/2}/t_g$, including possible empty blocks since empirical frequencies are unbiased. The full bias norm is at most $\sqrt{l_g}u_g^{3/2}/t_g$.
+
+Apply the linear least-squares left inverse of $\mathcal A_g$ to the stack, without projecting to states yet. Its operator norm for Frobenius spaces is $O(\sqrt{p_g/m_g})$. Thus the resulting matrix $Z_g$ has
+\[
+ \E\|Z_g-\rho\|_{\rm F}^2\lesssim D/t_g,\qquad
+ \|\E Z_g-\rho\|_{\rm F}\lesssim D\sqrt{u_g}/t_g ,
+\]
+using $l_g u_g\le D$ and $p_g u_g<2D$ (a constant adjustment for the tagging convention is harmless). Write $S_0=\sum_{\rm retained}n_g L_g$ with the original rounded cell sizes. Weight the $Z_g$ by $n_gL_g/S_0$. Independence across cells bounds the squared centered risk of the sum by $O(D^3/S_0)$, since $t_g\gtrsim n_gL_g/D^2$. Its bias is at most
+\[
+ \frac{C_3 D^3}{S_0}\sum_{a\le b\le \lfloor\log_2 D\rfloor} 2^{a/2}
+ \lesssim \frac{D^{7/2}}{S_0},
+\]
+by summing the two geometric series. Project the sum in Frobenius norm onto density matrices. The distance to the true state cannot increase. Multiplication of Frobenius norm by $\sqrt D$ bounds full trace norm. Hence the expected trace norm error is $O(D^2/\sqrt{S_0}+D^4/S_0)$. A large enough constant in the sufficient condition gives $S_0\asymp S$ and success by Markov. This proves Theorem~\ref{th:hetero56}.
+
+\section{Homogeneous independent entanglement links}
+If each sender has the same $(k,q,e)$ with $kq\ge2$, set $K_e=\min(D^2,kq^2,Dqe)$ as in \cite{DIPE}. Let $R$ be the maximum support size of the common seed, with $R=\infty$ allowed.
+\begin{corollary}
+In the product resource model of \cite{DIPE}, at the accuracy and success of Theorem~\ref{th:hetero56}, the optimal total number of senders for certification and for closeness is
+\[
+ \Theta\left(\frac{D^2}{\sqrt{K_e}\eps^2}
+             \max\left\{1,\frac D{\sqrt{K_e R}}\right\}\right).
+\]
+For tomography it is $\Theta(D^4/(K_e\eps^2))$ for all $R$.
+\end{corollary}
+\begin{proof}
+Use the no-seed-cost simulation and the homogeneous upper bound of \cite[Theorem 1.1]{R55}. For the converse with a finite seed, put $G_s=\sum_i F_{si}$, with $T$ senders of the unknown state. Project by $P$ off the largest $\lceil d/2\rceil$ eigenvectors of $\sum_s\pi_sG_s$ for seed law $\pi$. As $\tr G_s\le TK_e$ and $G_s\preceq TI$,
+\[
+ \E_s\|P G_s P\|_{\rm F}\le
+ T\min\{\sqrt{K_e},\,K_e\sqrt{2R/d}\}.
+\]
+For the second term, the squared Frobenius norm of the projected mean is at most $2T^2 K_e^2/d$, by the trace bound and the retained eigenvalues. Positive cross traces bound $\sum_s\pi_s^2\|PG_sP\|_{\rm F}^2$ by that quantity. Apply Cauchy--Schwarz. Repeat Section 2 with $H=H(Pz)/\sqrt{\rank P}$ and $M_s=\alpha^2 P G_s P/\rank P$. The same net and chi-square estimates hold as $D\to\infty$ because $\rank P\ge D^2/4$ for $D\ge3$. Markov at $20$ times the mean loses at most $1/20$ of the seeds, leaving the determinant argument valid for a sufficiently small constant multiple of the asserted rate. For unrestricted randomness use $P=I$ and just the first bound. Tomography follows from Theorem~\ref{th:hetero56}.
+\end{proof}
+The pair criterion for heterogeneous testing above was proved without such links. We do not claim it extends merely by substituting $K_e$. Nor does any result permit entanglement among senders. These are AI-assisted proofs awaiting independent external assessment.
+
+
+\section{Arbitrary confidence for heterogeneous tomography}\label{sec:conf}
+We strengthen the tomography part of Theorem~\ref{th:hetero56}. This second construction avoids a random measurement schedule altogether. It combines the block-pair measurements of the companion paper \cite{Keyl} with its observable exponential bound. The issue with using a separate high-confidence tomography theorem in every cell is that it could charge the ambient dimension cost once per cell. We instead combine signed estimates before applying a single net.
+
+\begin{theorem}\label{th:conf}
+For $0<\delta\le1/3$, under the same dimension, resource and accuracy assumptions, define
+\[
+ B_\delta=\frac{D^2}{\eps^2}\big(D^2+\log(1/\delta)\big).
+\]
+For tomography in full trace norm at success $1-\delta$, $S\ge C B_\delta$ suffices with a fixed schedule, while $S\ge c B_\delta$ is necessary even with arbitrary public randomness. Here $S$ uses the assisted resource formula whenever independent links are allowed.
+\end{theorem}
+
+\subsection{Confidence converse with independent links}
+The first term follows from Section 4. For the second use a traceless diagonal $H$ with balanced signs $\pm1$ and at most one zero. Set $H_U=UHU^*$ for Haar $U$, $\tau=I/D$ and $\rho_U=(I+\xi H_U)/D$ with $\xi=8\eps$. Then $\|\rho_U-\tau\|_1>2\eps$. For a fixed seed compare the output of each sender at $\tau$ and $\rho_U$, writing $\omega$ and $\sigma=\omega+\xi X$ respectively. The latter dominates $\omega/2$. For any measurement on two common-support states the relative entropy of the resulting laws satisfies
+\[
+ D_{\rm KL}(p_\omega\|p_\sigma)
+ \le\log\sum_y p_\omega(y)^2/p_\sigma(y)
+ \le\log\tr(\sigma^{-1/2}\omega\sigma^{-1/2}\omega).
+\]
+Indeed the first inequality is Jensen's inequality. For the second put $A=\sigma^{-1/4}\omega\sigma^{-1/4}$. For real $f_y$, let $L=\sum_y f_y M_y$. Then
+\[
+ \left(\sum_y f_y p_\omega(y)\right)^2
+ \le \tr(A^2)\tr(\sigma^{1/2}L\sigma^{1/2}L)
+ \le \tr(A^2)\tr(\sigma L^2)
+ \le \tr(A^2)\sum_y f_y^2 p_\sigma(y).
+\]
+The last two steps are the arithmetic-geometric mean inequality and $L^2\preceq\sum_y f_y^2 M_y$ by the positive block matrix with entries $\sum M_y,L,L,\sum f_y^2M_y$. Ignoring common zero probabilities, taking $f_y=p_\omega(y)/p_\sigma(y)$ proves the claim. It is enough to use the binary measurement of the event that the estimate is within $\eps$ of the null.
+
+Apply the bound to the product output before joint measurement. The traces multiply. Each individual logarithm is bounded by
+\[
+ \log(1+\xi^2\tr(\sigma^{-1/2}X\sigma^{-1/2}X))
+ \le 2\xi^2\tr(\omega^{-1/2}X\omega^{-1/2}X).
+\]
+The last step follows by inverse square-root order and tensoring with the transpose. In our coordinates $H_U=H(x)$ has $\E xx^\top=\tr(H^2)I/[D(D^2-1)]$ by the two-copy twirl. Thus the relative entropy of the binary decision is at most $O(\xi^2 S/D^2)$ on average over $U$, by the Gram lemma in \cite{DIPE}. With shared randomness include the seed in the transcript and use the chain rule. The marginal decision divergence is bounded above by this seed-averaged conditional divergence by data processing. Uniform success forces binary relative entropy at least $(1-2\delta)\log((1-\delta)/\delta)$ for each $U$. This proves necessity, including for product entanglement links.
+
+\subsection{A linear reconstruction in one cell}
+Reduce all links and round budgets as before. We claim there are $m_g\asymp D^2/L_g$ fixed settings for each cell with the following property. For any Hermitian contraction $A$ on the input, to every active label $j$ of every setting $i$ associate a Hermitian test $A_{ij}$ on its quantum register, linearly in $A$. Denote the unnormalized output by $\rho_{ij}$. Failure symbols have test zero. The measurements are independent of $A$, and
+\begin{align}
+ \sum_{i,j}\tr(A_{ij}\rho_{ij})&=\tr(A\rho),&
+ \max_{i,j}\|A_{ij}\|_{\rm op}&\le 1,\label{eq:dual56}\\
+ \sum_{i,j}\tr(A_{ij}^2\rho_{ij})&\le1,&
+ \sum_{i,j}\tr(A_{ij}^2)&\le D. \label{eq:square56}
+\end{align}
+
+Write $u=u_g$, $l=l_g$. If $u\ge 4$, partition the input basis into $P=\lceil D/w\rceil$ parts of size at most $w=\lfloor u/4\rfloor$. For each unordered pair of parts transmit the principal compression on their union, tagged by a label, and for each single part use its diagonal compression separately. In a setting combine only disjoint unions. Use at most $\max(1,l-1)$ active labels per setting and a failure symbol for the complement. For $l=1$ use an extra orthogonal dimension for failure, possible since $2w+1\le u$. Color the edges of the complete graph greedily with at most $2P$ colors (at most $2P-4$ adjacent edges per edge), then split each color into batches of the allowed size. Group the diagonal compressions separately. This costs $O(P+P^2/l)=O(D^2/L_g)$ settings since $ul\le D$ and $w\asymp u$. Pad with unused settings if needed.
+
+Take $A_{ij}$ on an edge to be just the two off-diagonal blocks of $A$ in that union, with diagonal blocks zero. For a single part take the diagonal block. Their squared matrices, pulled back to the input and summed, equal the block diagonal of $A^2$, bounded by $I$. This proves \eqref{eq:dual56}--\eqref{eq:square56} including the trace bound, by zero-padding all unused dimensions.
+
+If $u\le2$, its loss as a dimension is only a constant. Use $lu\ge2$ orthogonal classical symbols. Transmit each diagonal projection separately. For each $a<b$ in the standard basis transmit both signs of the rank-one projectors on
+$(|a\rangle\pm|b\rangle)/\sqrt2$ and $(|a\rangle\pm i|b\rangle)/\sqrt2$ in four separate families. Use the same matching schedule per family with at most $lu-1$ active symbols plus failure. The cost is $O(D^2/(lu))=O(D^2/L_g)$. The coefficients are $A_{aa}$ on diagonal symbols, $\pm\operatorname{Re} A_{ab}$ on real signs and $\mp\operatorname{Im} A_{ab}$ on imaginary signs. The linear combination is $A$ and the squared coefficients weight the projectors to the diagonal of $A^2$. Each active output here is scalar, proving the same identities.
+
+\subsection{One concentration bound for the entire list}
+Discard cells with $n_g<m_g$ as before. Give each setting $t_g=\lfloor n_g/m_g\rfloor$ copies and put $T_0=\sum_g t_g\asymp S/D^2$ under the sufficient hypothesis. For an active output of dimension $d_{ij}$ let $N_{ij}$ be its count among those copies. On each nonempty label use the block-averaged debiased Keyl estimator $\widehat\rho_{ij}$ of the normalized state $\tau_{ij}$. Its output is Hermitian, possibly signed. Let $Z_g(A)=\sum_{ij} N_{ij}\tr(A_{ij}\widehat\rho_{ij})$, dropping empty labels. This statistic is linear in the query and uses the same data for all $A$.
+
+Conditionally on all classical labels the quantum states within each label are products, and label groups can be measured independently. The exponential inequality of \cite[Theorem 4.1]{Keyl} gives, for $|\theta|\le1/2$,
+\[
+ \E[e^{\theta Z_g(A)}\mid\text{labels}]
+ \le \exp\left(
+ \sum_{ij}N_{ij}(\theta a_{ij}+4\theta^2 b_{ij})
+     +\theta^2 u_g D\right),
+\]
+where $a_{ij}=\tr(A_{ij}\tau_{ij})$, $b_{ij}=\tr(A_{ij}^2\tau_{ij})$. The count-independent term is bounded using $\sum_{ij}d_{ij}\tr A_{ij}^2\le u_gD$ from \eqref{eq:square56}. Use zeros for zero-probability and failure labels. Since $a_{ij}^2\le b_{ij}\le1$, for $|\theta|\le1/8$ Taylor's bound gives
+$e^{\theta a_{ij}+4\theta^2 b_{ij}}\le1+\theta a_{ij}+10\theta^2 b_{ij}$.
+Averaging independent label draws, using $1+x\le e^x$ and \eqref{eq:dual56}--\eqref{eq:square56}, now gives
+\[
+ \E e^{\theta(Z_g(A)-t_g\tr A\rho)}
+ \le e^{\theta^2(10 t_g+u_gD)} .
+\]
+For distinct cells the variables are independent. The sum of the overhead terms is bounded by $D\sum_{a\le b\le\lfloor\log_2D\rfloor}2^a=O(D^2)$, which is absorbed by $T_0$. There is a single Hermitian matrix $Z$ representing the functional $T_0^{-1}\sum_g Z_g(A)=\tr(AZ)$. Chernoff's method gives
+\[
+ \Pr\{|\tr(A(Z-\rho))|>\eps/4\}\le2\exp(-c_0 T_0\eps^2)
+\]
+for every fixed Hermitian contraction. Take an operator-norm $1/2$-net of that ball with size at most $5^{D^2}$ by volume comparison. On simultaneous success approximate the sign of $Z-\rho$ in this net to get $\|Z-\rho\|_1\le\eps/2$. A nearest density matrix in trace norm has full trace norm error at most $\eps$. The union bound costs at most $\delta$ under the sufficient condition. This proves Theorem~\ref{th:conf}. The first pooling proof gives a separate route at constant confidence using just the bias and mean-square estimates.
+
+\begin{thebibliography}{9}
+\bibitem{CDSW} K.~Chen, M.~Doosti, R.~Sweke and C.~Wadhwa. \emph{Distributed quantum property testing with quantum carrier pigeons}. \hx{2609.08864}.
+\bibitem{CN} C.~L.~Canonne and Nimitt. \emph{Distributed Gaussian mean testing under communication constraints}. \hx{2605.29426}.
+\bibitem{CS} B.~Collins and P.~\'Sniady. \emph{Integration with respect to the Haar measure on unitary, orthogonal and symplectic group}. \hx{math-ph/0402073}.
+\bibitem{OW} R.~O'Donnell and J.~Wright. \emph{Efficient quantum tomography}. \hx{1508.01907}.
+\bibitem{PSW} A.~Pelecanos, J.~Spilecki and J.~Wright. \emph{The debiased Keyl's algorithm}. \hx{2510.07788}.
+\bibitem{R55} Y.-G. Yang. \emph{Distributed quantum certification, closeness testing and tomography}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R069/papers/0002/main.pdf}{CC-01, R069, v1.0.0}.
+\bibitem{DIPE} Y.-G. Yang. \emph{Distributed inner product estimation with classical and quantum messages}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R071/papers/0005/main.pdf}{CC-01, R071, v1.0.0}.
+\bibitem{Keyl} Y.-G. Yang. \emph{Confidence bounds for Keyl's original state estimator}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R072/papers/0001/main.pdf}{CC-01, R072, v1.0.0}.
+\end{thebibliography}
+\end{document}

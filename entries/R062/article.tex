@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R062. Rigidity of shortest multiplication algorithms},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.15pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R062}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-1.8ex plus -.4ex minus -.2ex}{.7ex plus .14ex}%
+ {\normalfont\large\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+ {1.5ex plus .2ex minus .1ex}{-.9em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlist[enumerate]{itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Finite fields and tensors \hfill Mathematical result\par}
+\vspace{5pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Rigidity of shortest multiplication algorithms\par}
+\vspace{5pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For \(s,\allowbreak m\ge 2\) the stated multilinear rank of s-input multiplication in the degree-m extension over \(F_{q}\) is at least \(s(m-1)+1.\) The proposed equality criterion is \(q\ge s(m-1).\)
+\end{abstract}
+\noindent{\small\textbf{Keywords.} finite fields and tensors, the interpolation length.}\par
+\section{Hypotheses and scope}
+The interpolation construction is standard. The converse requires rigidity up to the allowed input and output basis changes and a proof of necessity. The upper construction alone does not prove either.\par The rigidity assertion is restricted to decompositions with exactly \(s(m-1)+1\) terms. When the lower bound is unattainable, the assertion makes no claim about the structure of shortest decompositions of larger rank.
+\section{Mathematical argument}
+Multiply polynomials of degree below \(m\) and interpolate through degree \(s(m-1).\) The projective line has \(q+1\) points including infinity, which covers the endpoint. Necessity uses a common line forced by preservation of affine bases.
+\paragraph{The interpolation length.} Represent each input by a polynomial of degree at most \(m-1\). Their product has degree at most \(D = s(m-1).\) Evaluation at \(D+1\) distinct projective points determines it, with evaluation at infinity meaning the leading coefficient in the degree-D homogenization. Each evaluation is one product of linear forms. Reduction modulo the irreducible polynomial is linear, so \(q \ge D\) suffices for this construction.\par The upper limit of \(q+1\) evaluation points uses the full equality classification in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R061/R061.pdf}{R061}, including the common two-dimensional space of kernel ratios. Joint injectivity alone does not give this count. The equivalence permits input scalings.\par The converse uses coplanarity of the common kernel ratios. Joint injectivity alone gives no projective-line bound. The infinity functional is the coefficient of \(X^{m-1}\) on each input, even if it vanishes.
+\section{Evidence and reproducibility}
+Count the evaluation points needed for interpolation including the point at infinity. Check the common-line argument in the equality case independently of the construction.
+\par\noindent The full proofs appear in \texttt{R062.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+\item Hugues Randriambololona. \emph{Bilinear complexity of algebras and the Chudnovsky-Chudnovsky interpolation method}. \href{https://arxiv.org/abs/1107.0336}{arXiv:1107.0336}.
+\item Kianoosh Shokri, Lucia Moura, Brett Stevens. \emph{Covering Perfect Hash Families from a Generalization of Bush's Orthogonal Array Construction}. \href{https://arxiv.org/abs/2612.15106}{arXiv:2612.15106}.
+\item Stéphane Ballet, Robert Rolland. \emph{Chaining Multiplications in Finite Fields with Chudnovsky-type Algorithms and Tensor Rank of the k-multiplication}. \href{https://arxiv.org/abs/2410.12383}{arXiv:2410.12383}.
+\end{enumerate}\endgroup
+
+\end{document}

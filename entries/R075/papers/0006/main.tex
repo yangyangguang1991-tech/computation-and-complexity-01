@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Adaptive single-copy measurements with bounded cumulative weights}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Adaptive purity estimation}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Adaptive single-copy measurements\\[.2em]with bounded cumulative weights}\\[.8em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+Consider sequential measurements on fresh copies of an unknown state in dimension $D$. The next measurement may depend on every earlier outcome. Assume pairwise squared overlaps at most $C/D$ for the distinct measurement directions across all histories and all $R$ initial seed values. We require a deterministic upper bound on each direction's cumulative measurement weight, with a joint operator bound specified by $L$. We prove a copy lower bound of order $\max\{\sqrt D,(D^2/(L^2 R))^{1/3}\}$ for purity and two-state inner product estimation. The proof controls likelihoods on an adaptive tree by separating past hits of a direction from current and later hits. It covers every fixed additive error strictly below $1/2$ for all sufficiently large $D$.
+\end{abstract}
+
+\section{Model and theorem}
+
+Let $P_i=v_i v_i^*$ be distinct rank-one orthogonal projectors indexed by a finite set, with
+\begin{equation}\label{eq:coh}
+ |\langle v_i,v_j\rangle|^2\le C/D\qquad(i\ne j)
+\end{equation}
+for fixed $C\ge1$. A seed $s$, independent of the inputs, has at most $R$ values. Conditional on $s$ and the entire preceding classical history, the measurement at time $t$ has effects
+\begin{equation}\label{eq:povm}
+ D b_{sti} P_i,\qquad
+ b_{sti}\ge0,\qquad \sum_i b_{sti}P_i=I/D .
+\end{equation}
+In particular $b_{sti}\le1/D$ and $\sum_i b_{sti}=1$. The measurement uses a fresh copy. No quantum memory passes between measurements. The rule is a prescribed function of the seed and the past. Any additional recorded marks may be sampled by a state-independent kernel given the history and the current outcome. Such kernels cancel in likelihood ratios. This also permits refinements of effects that are nonnegative combinations of the projectors, when the refined tree satisfies the hypotheses below.
+
+Assume that deterministic numbers $\bar a_{si}$ and $L\ge1$ satisfy
+\begin{equation}\label{eq:budget}
+ \sum_{t=1}^T b_{sti}\le\bar a_{si}\ \text{on every path},\qquad
+ \sum_i\bar a_{si} P_i\preceq L(T/D)I\quad\text{for each }s.
+\end{equation}
+A fixed schedule has $L=1$. As an adaptive example, at each step the protocol may choose between two prescribed orthonormal bases according to the observations so far. The two bases may depend on the step. Summing the weights of both alternatives at every step gives $L=2$, provided the union of the directions satisfies \eqref{eq:coh}. The budget controls the simultaneous cost of dominating all possible paths.
+
+\begin{theorem}\label{th:adaptive}
+Suppose \eqref{eq:coh}--\eqref{eq:budget} hold. For all sufficiently large $D$ and
+$0<\eps\le(1-D^{-1/2})/2$, every protocol that estimates $\tr(\rho^2)$ to additive error $\eps$ with probability at least $2/3$ for every state $\rho$ requires
+\[
+ T=\Omega_C\!\left(\max\left\{\sqrt D,
+                   \left(\frac{D^2}{L^2 R}\right)^{1/3}\right\}\right).
+\]
+The same bound holds for estimating $\tr(\rho\sigma)$ on two unknown states, counting all measured copies and assuming the budget on the full tree.
+\end{theorem}
+
+Taking both input states equal reduces the two-state claim to purity. The restriction on $\eps$ allows every fixed $\eps<1/2$ once $D$ is large enough. No optimality assertion is made for the dependence on $L$.
+
+\paragraph{Relation to the companion paper.}
+The comparison process, Gaussian tilt and mixed-state prior originate in the fixed-schedule argument of \cite{comp}. We include their proofs to specify which steps survive conditioning on the entire history. Our additions are the budget \eqref{eq:budget}, a conditional relative entropy comparison for the physical mixed state, and the cancellation for path-dependent weights in Section~\ref{sec:likelihood}. The external analytic results used below are matrix Freedman \cite{Tropp} and Pr\'ekopa's marginal theorem \cite{SW}.
+
+\section{A comparison process on a tree}
+
+Fix a seed and suppress its subscript. Throughout Sections 2--4 take $1\le T\le D^{2/3}$. Write $I_t$ for the observed index, $\HH_{t-1}$ for the past, and $N_i(t)=\sum_{j\le t}\ind_{\{I_j=i\}}$, $N_i=N_i(T)$. In particular $b_{ti}$ is predictable. Define a law $Q$ by
+\[
+ q_{ti}=\frac{b_{ti}(1+N_i(t-1))}{1+d_t},\qquad
+ d_t=\sum_i b_{ti}N_i(t-1)\le(t-1)/D .
+\]
+The marks, if any, use their original kernels. Set $B_r(t)=\sum_i\binom{N_i(t)}r$ for $r\ge1$.
+
+\begin{lemma}\label{lem:count}
+Under $Q$ one has $\E B_2(t)=O(t^2/D)$ and $\E B_3(t)=O(t^3/D^2)$. For any fixed subset $\mathcal A$ such that $\bar a_{si}\le\theta/T$ for $i\in\mathcal A$,
+\[
+ \E_Q\sum_{i\in\mathcal A}\binom{N_i}2
+ \le 2\theta+O(T^3/D^2).
+\]
+\end{lemma}
+\begin{proof}
+For $m=N_i(t-1)$ the binomial increment at a hit is $\binom m{r-1}$. Use $(1+m)\binom m{r-1}=r(\binom mr+\binom m{r-1})$ to bound the conditional mean increment of $B_r$ by $r(B_r(t-1)+B_{r-1}(t-1))/D$ for $r=2,3$. Iterating from $B_1(t)=t$ gives the two estimates since $(1+3/D)^T\le e^3$. For the restricted sum use $m(1+m)=2m+2\binom m2$. Along each realized path,
+\[
+ \sum_t\sum_{i\in\mathcal A} b_{ti}N_i(t-1)
+ =\sum_{j:\,I_j\in\mathcal A}\sum_{t>j} b_{t,I_j}
+ \le\theta .
+\]
+The remaining contribution is at most $(2/D)\sum_t\E B_2(t-1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:haar}
+If $P$ is the transcript law for a common Haar pure state, then uniformly over the adaptive rules
+\[
+ \TV(P,Q)\le O_C\!\left(\sqrt{T^3/D^2}+T^3/D^2\right)+o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+First control the Gram matrix of the distinct observed directions under $Q$. Append the unit vector with an independent random sign on a first occurrence and a zero vector on a repeat. The signs are auxiliary and do not enter the measurement rule. Let $V$ contain earlier columns in a $D$ by $T$ array, other columns zero. For the new column $v$, put $z=V^*v$ and $X_t=z e_t^*+e_tz^*$. These are mean-zero Hermitian increments in the filtration including the signs. Since $z_t=0$ and \eqref{eq:coh} holds, $\|X_t\|_{\op}\le\sqrt{CT/D}$. On first occurrences $q_{ti}\le b_{ti}$, hence
+\[
+ \E_{t-1}vv^*\preceq I/D,\qquad
+ \E_{t-1}X_t^2\preceq V^*V/D+(CT/D)e_te_t^*.
+\]
+Stop after the off-diagonal Gram sum first exceeds $\delta$ in norm. At a live update $V^*V\preceq(1+\delta)I$. The predictable sum of squares is at most $(1+\delta+C)T I/D$. Matrix Freedman \cite[Theorem 1.2]{Tropp}, applied to both signs of the stopped martingale, bounds the crossing probability by
+\[
+ 2T\exp\left[-\frac{\delta^2/2}
+ {(1+\delta+C)T/D+\delta\sqrt{CT/D}/3}\right]=o(1)
+\]
+for every fixed $\delta>0$. Removing zero columns and undoing signs preserves the Gram bound.
+
+We recall the Gaussian estimate for the posterior. Let $z$ be a circular complex Gaussian with covariance $G$ satisfying $\|G-I\|_{\op}\le\delta$. Under a tilt proportional to $\prod_j|z_j|^{2m_j}$, $m_j=1,2$, one has
+\begin{equation}\label{eq:tilt}
+ \E_{\rm tilt}|u^*z|^{2r}\le K\|u\|^{2r},\qquad r=1,2,3,
+\end{equation}
+for sufficiently small fixed $\delta$ and an absolute $K$. To verify it, set $\sigma^2=1-\delta$, $H=G-\sigma^2 I$ and write $z=\sigma x+H^{1/2}y$ with independent complex standard Gaussians of density proportional to $e^{-\|x\|^2}$ and $e^{-\|y\|^2}$. For $F(b)=\E\prod_j|z_j+b_j|^{2m_j}$, integration in $x$ leaves a density in $y$ with exponent
+\[
+ -\|y\|^2+\sum_j f_{m_j}((H^{1/2}y)_j+b_j),\qquad
+ \begin{cases}
+ f_1(w)=\log(\sigma^2+|w|^2),\\
+ f_2(w)=\log(2\sigma^4+4\sigma^2|w|^2+|w|^4).
+ \end{cases}
+\]
+For $\sigma^2\ge1/2$ the real Hessians are bounded above by $8I$. Indeed the inner functions of $r=|w|^2$ after taking the log are concave in $r$ (the quadratic factors over two negative real roots), with first derivative at zero at most $2/\sigma^2$. The Hessian of the sum in directions $(u,v)$ for $(y,b)$ is bounded by $32\delta\|u\|^2+16\|v\|^2$. Thus after subtracting $8\|b\|^2$ the exponent is jointly concave for $\delta\le1/32$. By Pr\'ekopa's theorem \cite[Theorem 3.3]{SW}, $F(b)e^{-8\|b\|^2}$ is log-concave and even, hence bounded by $F(0)$. Completing the square gives
+\[
+ \E_{\rm tilt}e^{t\Re(u^*z)}
+  =e^{t^2u^*Gu/4}F(tGu/2)/F(0)
+  \le e^{K't^2\|u\|^2}.
+\]
+Apply the same bound to the imaginary part and integrate the resulting tails to obtain \eqref{eq:tilt}.
+
+Stop the outcome tree at a Gram violation or a third occurrence of any index. Under $Q$ the stopping probability is at most $o(1)+O(T^3/D^2)$ by Lemma~\ref{lem:count}. Along a fixed history all selected weights are constants independent of the latent state. Thus for a standard complex Gaussian $g$ the angular posterior is obtained by tilting its law by $\prod_j|v_j^*g|^{2N_j(t-1)}$. The tilted squared radius has mean $D+t-1$ independently of the angle, giving the transition under $P$ as
+\[
+ \frac{D b_{ti}}{D+t-1}\E_{\rm tilt}|v_i^*g|^2 .
+\]
+Remove the $r=N_i(t-1)\le2$ factors for $i$. For the other observed coordinates $z$ with original covariance $G$ and cross-covariance vector $c$ with $v_i^*g$, Gaussian regression still gives
+\[
+ v_i^*g=c^*G^{-1}z+\sqrt{1-c^*G^{-1}c}\,\xi
+\]
+under the reduced tilt. The standard complex Gaussian $\xi$ remains independent. The first term is zero for an empty set. Otherwise $\norm c^2\le CT/D$ and \eqref{eq:tilt} bounds its absolute moments of order $2j$ by $O_C((T/D)^j)$ for $1\le j\le3$. By circular symmetry of $\xi$ the moments of $v_i^*g$ of order $2j$ are $j!+O_C(T/D)$ for $0\le j\le3$. Restoring the factors takes the ratio for $j=r+1,r$, giving $1+r+O_C(T/D)$.
+
+At live histories the transition probabilities under $P$ and $Q$ therefore agree up to relative error $O_C(T/D)$ on their common support. The conditional relative entropy is $O_C(T^2/D^2)$ by the chi-square bound. The chain rule and Pinsker's inequality on the stopped tree give distance $O_C(\sqrt{T^3/D^2})$. Coupling the stopped histories first costs at most the additional stopping probability under $Q$ for the full laws.
+\end{proof}
+
+\section{A prior common to all adaptive branches}
+
+Choose a fixed small $\theta>0$ and let
+\[
+ A_i=\sum_s\bar a_{si},\qquad
+ \JJ=\{i:A_i\ge\theta/T\},\qquad
+ \eta_i=\frac{DA_i}{4LRT}\quad(i\in\JJ).
+\]
+By \eqref{eq:budget}, $\sum_i A_iP_i\preceq(LRT/D)I$ and $\sum_i A_i\le LRT$. Thus $|\JJ|\le LRT^2/\theta$ and $0<\eta_i\le1/4$ on $\JJ$, the latter by testing against $v_i$. Independently on $\JJ$, take $X_i=-\eta_i$ with probability $1/(1+\eta_i^2)$ and $X_i=1/\eta_i$ otherwise. Put $X_i=0$ outside $\JJ$. The active variables have mean zero, second moment one and third absolute moment at most $2/\eta_i$. The random mixed state
+\[
+ B=I+\sum_i X_iP_i,\qquad \rho=B/\tr B
+\]
+is well defined since $B\succeq3I/4$. Independence gives
+\begin{equation}\label{eq:purity}
+ \E\tr(\rho^2)\le\frac{16}{9D^2}\big(D+|\JJ|\big).
+\end{equation}
+The prior is fixed from the protocol before any observations. Its draw is independent of the initial seed.
+
+Fix a seed again. Write $P_0$ for the physical transcript law under this prior. Let $M$ use the same latent variables but at each history sample proportional to $b_{ti}(1+X_i)$. The observations under $M$ need not be independent even conditional on the latent variables.
+
+\begin{lemma}\label{lem:physical}
+ One has $\KL(P_0\|M)\le (16/9) C^2 L^2RT^3/(\theta D^2)$.
+\end{lemma}
+\begin{proof}
+Condition on $X$. The two transitions are proportional to $b_{ti}x_i$ and $b_{ti}y_i$ with
+\[
+ y_i=1+X_i,\qquad x_i=y_i+\Delta_i,\qquad
+ \Delta_i=\sum_{j\ne i}X_j|\langle v_i,v_j\rangle|^2.
+\]
+Indeed $x_i=v_i^*Bv_i$ and $\sum_i b_{ti}x_i=\tr B/D$ by \eqref{eq:povm}. Both $x_i,y_i\ge3/4$. Write $Z_x=\sum_i b_{ti}x_i$ and similarly for $Z_y$. The conditional relative entropy is
+\begin{align*}
+ &\frac1{Z_x}\sum_i b_{ti}x_i\log(x_i/y_i)+\log(Z_y/Z_x)\\
+ &\quad\le \frac1{Z_x}\sum_i b_{ti}\big(x_i\log(x_i/y_i)-x_i+y_i\big)
+ \le \frac{16}9\sum_i b_{ti}\Delta_i^2.
+\end{align*}
+Here we used $\log u\le u-1$ twice. The chain rule bounds the conditional transcript divergence by $(16/9)\sum_i\bar a_{si}\Delta_i^2$ because \eqref{eq:budget} holds along every physical path. This deterministic domination precedes averaging over $X$. Independence and \eqref{eq:coh} yield $\E\Delta_i^2\le C^2|\JJ|/D^2$, and $\sum_i\bar a_{si}\le LT$. Forgetting the latent variables cannot increase relative entropy, proving the result.
+\end{proof}
+
+\section{Likelihood cancellation for predictable weights}\label{sec:likelihood}
+
+\begin{lemma}\label{lem:likelihood}
+If $LRT/D\le1/100$, then uniformly in the seed
+\[
+ \KL(Q\|M)\le O\big(\theta+T/D+LRT^3/D^2\big).
+\]
+\end{lemma}
+\begin{proof}
+Write $a_i=\sum_t b_{ti}$ for the \emph{realized} total weights, which can depend on the same observations whose counts are $N_i$. Let $U$ denote the tree law with transitions $b_{ti}$. Along a fixed path, $\log(1+x)\le x$ and independence of the latent variables imply
+\[
+ \frac{M}{U}
+ =\E_X\frac{\prod_i(1+X_i)^{N_i}}{\prod_t(1+\sum_i b_{ti}X_i)}
+ \ge\prod_i r_i(N_i,a_i),\qquad
+ r_i(m,a)=\E_X(1+X_i)^m e^{-aX_i}.
+\]
+The ratio $Q/U$ equals $\prod_iN_i!/\prod_t(1+d_t)$. Thus
+\begin{equation}\label{eq:likelihood}
+ \KL(Q\|M)\le
+ \E_Q\left[\sum_i\log\frac{N_i!}{r_i(N_i,a_i)}-\sum_t\log(1+d_t)\right].
+\end{equation}
+
+For each $i\in\JJ$ we have $a_i/\eta_i\le4LRT/D\le1/25$. Writing $a=a_i$ and $\eta=\eta_i$, the following bound holds \emph{pointwise} for every integer $m\ge0$.
+\begin{align}
+ \log\frac{m!}{r_i(m,a)}
+ &\le -\frac{a^2}2+am
+ +O\left(\frac{a^3}\eta+a^2m+
+          \frac a\eta\binom m2+\binom m3\right).\label{eq:point}
+\end{align}
+For $m=0$ expand $e^{-aX_i}$ through order two using $|aX_i|\le1/25$ and the third moment bound, then take the logarithm. The inequality $e^{-aX_i}\ge1-aX_i$ gives $r_i(1,a)\ge1-a$ and $r_i(2,a)\ge2-a(2+2/\eta)$. These prove \eqref{eq:point} for $m=1,2$. For $m\ge3$ retain the negative atom, giving $r_i(m,a)\ge(3/4)^m/2$. The resulting upper bound is $O(\binom m3)$, sufficient since $am-a^2/2\ge0$.
+
+On every path, $\max_i a_i\le T/D$, $\sum_i a_i=T$ and $\sum_iN_i=T$. Thus
+\[
+ \sum_{i\in\JJ}a_i^3/\eta_i\le4LRT^3/D^2,\qquad
+ \sum_i a_i^2 N_i\le T^3/D^2 .
+\]
+The remaining two error terms have total expectation $O(LRT^3/D^2)$ by Lemma~\ref{lem:count}. For $i\notin\JJ$ one has $r_i=1$ and $\log(m!)\le\binom m2$. To retain the same leading terms in \eqref{eq:point}, add errors $\binom m2+a_i^2/2$ there. Their total expectation is $O(\theta+T^3/D^2)$ by the restricted part of Lemma~\ref{lem:count} and $\sum_{i\notin\JJ}a_i^2\le(\theta/T)\sum_i a_i=\theta$.
+
+The cancellation for random $a_i$ uses the identity
+\begin{equation}\label{eq:split}
+ \sum_i a_i N_i=\sum_t d_t+\sum_t b_{t,I_t}
+                 +\sum_t\sum_{j<t} b_{j,I_t}.
+\end{equation}
+It partitions the double sum over a measurement weight and a hit according to their time order. The middle sum is at most $T/D$. For $j<t$ the entire vector $(b_{ji})_i$ is known before $I_t$, so we can condition on the past.
+\begin{align*}
+ \E_Q\Big[\sum_{j<t} b_{j,I_t}\,\Big|\,\HH_{t-1}\Big]
+ &\le \sum_{j<t,i} b_{ji}b_{ti}
+     +\sum_i\Big(\sum_{j<t}b_{ji}\Big)b_{ti}N_i(t-1)\\
+ &\le\sum_{j<t,i} b_{ji}b_{ti}+(t-1)^2/D^2.
+\end{align*}
+On every path $\sum_{j<t,i}b_{ji}b_{ti}$ summed over $t$ is
+$\frac12(\sum_i a_i^2-\sum_{t,i}b_{ti}^2)$. Therefore the contribution in expectation from the last sum of \eqref{eq:split} is at most $\frac12\E_Q\sum_i a_i^2+O(T^3/D^2)$. This cancels the negative quadratic term in \eqref{eq:point}. Finally $\sum_t(d_t-\log(1+d_t))\le\sum_t d_t^2/2\le T^3/(2D^2)$. Substitution into \eqref{eq:likelihood} proves the claim.
+\end{proof}
+
+\section{The testing argument}
+
+\begin{proof}[Proof of Theorem~\ref{th:adaptive}]
+First, on $I/D$ the observation tree has law $U$. At each step the variation distance between $q_{ti}$ and $b_{ti}$ is at most $d_t$ by direct normalization. Coupling the two trees while their histories agree gives $\TV(Q,U)\le T^2/D$. With $T\le c\sqrt D$, Lemma~\ref{lem:haar} gives $\TV(P,U)<1/4$ for small $c$ and large $D$. Since the two purities are $1$ and $1/D$ and $1-1/D>2\eps$, successful estimation would require distance at least $1/3$. Uniform seedwise bounds hold for the joint transcript including the seed. This proves the first term and suffices whenever $L^2R\ge\sqrt D$.
+
+Suppose $L^2R\le\sqrt D$ and $T\le c(D^2/(L^2R))^{1/3}$. Then $LRT/D\le c/L$ and $L^2RT^3/D^2\le c^3$. By the three comparison lemmas and Pinsker's inequality,
+\[
+ \TV(P,P_0)\le
+ O_C\big(c^{3/2}+c^3+c^{3/2}/\sqrt\theta\big)
+ +O\big(\sqrt{\theta+T/D+c^3}\big)+o(1).
+\]
+Choose $\theta>0$ small and then $c>0$ sufficiently small depending on $C,\theta$. This is less than $1/4$, also after including the seed. Both priors were fixed independently of that seed.
+
+Put $\gamma=(1-2\eps)/2\ge1/(2\sqrt D)$. By \eqref{eq:purity} and $LRT^2/D^2\le c^2/(L\sqrt D)$, the mixed prior assigns probability at most
+\[
+ \frac{32}9\Big(D^{-1/2}+\frac{c^2}{\theta L}\Big)
+\]
+to purity greater than $\gamma$. This is below $1/24$ after shrinking $c$ and taking $D$ sufficiently large. Use the event $\widehat z\ge1-\eps$. On every successful pure-state estimate this event occurs. For purity at most $\gamma$ a successful estimate is at most $\gamma+\eps=1/2<1-\eps$. Consequently the two probabilities differ by at least $1/3-1/24>1/4$, a contradiction.
+\end{proof}
+
+The deterministic budget \eqref{eq:budget} is used to control how much measurement mass can accumulate on the tree after conditioning on a latent state. A general adaptive schedule can have large $L$. This proof does not give the $D^{2/3}$ rate for arbitrary adaptive schedules. This AI-assisted paper has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{comp}
+Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R074}{R074}.
+\emph{Purity lower bounds for incoherent measurement directions}.
+, Sections 2--5. The present proof includes the comparison estimates used here.
+\bibitem{Tropp}
+J.~A. Tropp. \emph{Freedman's inequality for matrix martingales}.
+Electronic Communications in Probability \textbf{16} (2011), 262--270.
+\href{https://arxiv.org/pdf/1101.3039}{Theorem 1.2}.
+\bibitem{SW}
+A.~Saumard and J.~A. Wellner. \emph{Log-concavity and strong log-concavity: a review}.
+Statistics Surveys \textbf{8} (2014), 45--114.
+\href{https://arxiv.org/pdf/1404.5886}{Theorem 3.3}.
+\end{thebibliography}
+\end{document}

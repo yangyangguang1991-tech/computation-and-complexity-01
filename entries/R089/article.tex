@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R089. Parallel measurement and the Cohen channel},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R089}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Local discrimination and communication \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Parallel measurement and the Cohen channel\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Fix the first sender, \(0<a,Q,\varepsilon<1\), and \(q=(1-a)/(1+a)\). The labelled four-outcome instrument and the unlabelled Cohen channel are defined separately in the first paper. Their half diamond errors satisfy bounds of the form \(1-\exp[-\Theta(k\gamma^m)]\) with \(\gamma=q\) and \(\gamma=(Q\varepsilon)^{1/4}\), respectively. Exact multiplication concerns the labelled squared fidelity.\par
+\end{abstract}
+\noindent{\small\textbf{Keywords.} local discrimination and communication, reading the error scale.}\par
+\section{Hypotheses and scope}
+No preshared entanglement. Exact multiplication concerns labelled squared fidelity at fixed first speaker. The asymptotic diamond estimate is a different assertion.
+\section{Mathematical argument}
+With Bob speaking first, the four failure Kraus operators of the unlabelled cycle multiply to \(\sqrt{Q\varepsilon}\,I\). The residual completely positive map is \(X\mapsto Q\varepsilon X\), so failure after \(4\ell\) messages has probability \((Q\varepsilon)^\ell\). If Alice must start, prepend an empty message. The same value then holds after \(4\ell+1\) messages. For maximally mixed input the four-message failure probability with Alice first is \(\varepsilon(1+Q)/2\). This one-message shift preserves the fourth-root rate. A sampling converse controls joint local processing.
+\paragraph{Reading the error scale.} For \(0 < \gamma < 1\) put \(x = k\gamma ^{m}.\) On \(0 \le x \le 1\), concavity gives \((1-\exp (-c))x \le 1-\exp (-cx) \le\) cx for any \(c > 0\). On \(x \ge 1\) the same expression is bounded below by \(1-\exp (-c).\) This converts the exponential formula to order \(\min (1,\allowbreak k\gamma ^{m})\) with constants depending on the fixed instrument.
+\section{Evidence and reproducibility}
+Compose all four residual maps in their prescribed order. For parallel copies, check the converse after reducing the measurement task to its sampling problem.
+\par\noindent The full proofs appear in \texttt{R089.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Scott M. Cohen. \emph{On the structure of LOCC: finite vs. infinite rounds}. \href{https://arxiv.org/abs/1409.4807}{arXiv:1409.4807}.
+\end{enumerate}\endgroup
+
+\end{document}

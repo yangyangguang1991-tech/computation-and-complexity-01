@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R080. Number of coherent settings needed for extrapolation},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R080}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Optical channels \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Number of coherent settings needed for extrapolation\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Put \(H = \ln (1/\allowbreak \eta )\) and \(n = \max (1,\allowbreak H/\allowbreak \ln (e+H/\allowbreak L)),\allowbreak\) where \(\eta\) is the error and \(L\) is the brightness cap. With \(d\) fixed modes, a list serving every energy budget at a sufficiently large fixed error multiplier requires order \(n^{2d}\) settings. Fixing positive \(E\) and a positive brightness cap in advance gives order \(n^d\ln n\) as \(n\to\infty\), again with a sufficiently large upper-bound constant.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} optical channels, counting grid settings.}\par
+\section{Hypotheses and scope}
+Quantifier order is essential. The universal list is selected before \(E\) is known. The setting count does not include repeated calls needed to estimate outputs.
+\section{Mathematical argument}
+A grid gives a universal list. For the converse, too few evaluation constraints leave an undetected direction. The fixed-energy argument exploits a different approximation region. Near-vacuum and scattered single-mode lists have separate estimates.
+\paragraph{Counting grid settings.} In \(d\) complex modes, coordinates have 2d real components. A Cartesian grid with \(h\) choices for each real component has \(h^{2d}\) settings. Repeated calls at an existing grid point leave this count unchanged. The grid count by itself gives no lower bound for scattered or energy-dependent lists.
+\section{Evidence and reproducibility}
+Keep the list size separate from the number of samples per setting. Compute the truncation level using the same brightness and error conventions in both bounds.
+\par\noindent The full proofs appear in \texttt{R080.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Jason L. Pereira, Quntao Zhuang, Leonardo Banchi. \emph{Out-of-distribution generalisation for learning quantum channels with low-energy coherent states}. \href{https://arxiv.org/abs/2502.04454}{arXiv:2502.04454}.
+\item Zixuan He. \emph{Brightness limits in quantum channel certification with coherent light}. \href{https://zenodo.org/records/23644816}{Zenodo}.
+\end{enumerate}\endgroup
+
+\end{document}

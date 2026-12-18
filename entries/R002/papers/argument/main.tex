@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R002. Static greedy sampling on cographs and a four-vertex path},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R002}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Classical graph algorithms\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R002}{R002}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Static greedy sampling on cographs and a four-vertex path\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For a prescribed cotree we characterize equal-rate uniformity and construct positive rates for arbitrary vertex activities. We also invert the output law on \(P_4\) and prove a substitution rule. The uniform case on cographs and the five-vertex obstruction are due to Fairfax-Ball.
+\end{abstract}
+\noindent\textbf{Keywords.} Cographs, greedy independent sets, exponential clocks, module substitution.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Static exponential clocks on cographs}
+We characterize uniformity under equal rates and construct rates for a prescribed product law on maximal independent sets.\par
+The statements hold for every finite cograph. A separate enumeration checks the construction up to six vertices.\par
+\subsection*{\raggedright\color{ink}Model and relation to earlier work}
+Krivelevich, Mészáros, Michaeli and Shikhelman show that paths minimize the expected greedy set size among trees of a given order. Fairfax-Ball studies equality of the output probabilities on trees. Our question concerns the complete distribution under fixed positive rates.\par
+Livshits, Kimelfeld and Wijsen discuss counting in connection with database repairs. Counting the maximal independent sets of a cograph is tractable. Implementing a prescribed law with independent clocks imposes an additional constraint. Fairfax-Ball gives the uniform construction on cographs. We make the dependence on vertex activities explicit.\par
+\par\medskip\noindent\textbf{Definitions.}\enspace
+All graphs are finite, simple, undirected and nonempty. An independent set is \emph{maximal} if no further vertex can be added while preserving independence. Its cardinality can be smaller than the independence number.\par
+A \emph{cograph} is built from copies of \(K_1\) by disjoint union \(U(H_1,\ldots,H_k)\) and join \(J(H_1,\ldots,H_k)\), where \(k\ge 2\). The join adds every edge between distinct children of a disjoint union. A cotree records these operations. Write \(\mathcal M(H)\) for the family of maximal independent sets, \(m(H)=|\mathcal M(H)|\) and \(n(H)=|V(H)|\).\par
+\phantomsection\label{sec:argument-2}
+Assign independent times \(T_v\sim\operatorname{Exp}(\lambda_v)\) with \(\lambda_v>0\). Scan vertices in increasing order of time. Accept \(v\) if it has no accepted neighbor. Each rejected vertex has an accepted neighbor, so the resulting independent set is maximal. Equal rates give a uniform random permutation.\par
+\textbf{Theorem A (equal rates).} For any cotree, the output is uniform on \(\mathcal M(G)\) precisely when the root satisfies the following recursive test. A leaf passes.\par
+A union passes if and only if every child passes.\par
+A join passes if and only if every child passes and the ratios \(n(H_i)/m(H_i)\) are equal.\par
+The test uses \(m(K_1)=1\), \(m(U)=\prod_i m(H_i)\) and \(m(J)=\sum_i m(H_i)\). It takes \(O(n(G))\) arithmetic operations on a given cotree. The bit cost depends on the integer sizes.\par
+\textbf{Uniform case (Fairfax-Ball).} Every cograph admits positive, fixed rates giving the uniform law on maximal independent sets. The following statement includes this case.\par
+\textbf{Theorem B (activities).} For arbitrary \(z_v>0\), there are rates with any prescribed sum \(R>0\) for which \[ \Pr_G(I)=\frac{w(I)}{Z(G)},\qquad w(I)=\prod_{v\in I}z_v,\qquad Z(G)=\sum_{I\in\mathcal M(G)}w(I). \]\par
+This law is supported only on maximal independent sets. Taking \(z_v=1\) gives uniformity.\par
+\subsection*{\raggedright\color{ink}Proofs of the cograph criteria}
+\par\medskip\noindent\textbf{Independence of the minimum and the order.}\enspace
+For a nonempty vertex set \(H\), write \(R=\sum_{v\in H}\lambda_v\), \(T_*=\min_{v\in H}T_v\), and let \(\Pi\) denote the order of the clocks. For every event \(A\) in the space of orders and every \(t\ge0\),\par
+\[ \Pr(T_*>t,\ \Pi\in A)=e^{-Rt}\Pr(\Pi\in A).\]
+Indeed, conditional on \(T_*>t\), the residual times \(T_v-t\) are independent exponentials with their original rates, and subtracting \(t\) preserves the order. Since the half-lines generate the Borel sets, \(T_*\) and \(\Pi\) are independent.\par
+This step uses memorylessness. Independence of continuous arrival times alone does not imply the assertion.\par
+\par\medskip\noindent\textbf{Union and join recursions.}\enspace
+At a disjoint union, interleaving the child orders cannot affect decisions within a child. The output is the union of independent child outputs. A maximal independent set is specified by one maximal independent set in each child.\par
+At a join, the child containing the first vertex blocks all other children. If the child rate sums are \(R_i\), the minimum in child \(i\) wins with probability \(R_i/\sum_jR_j\). The minimum is independent of the internal order. For \(I\in\mathcal M(H_i)\),\par
+\[ \Pr_G(I)=\frac{R_i}{\sum_jR_j}\Pr_{H_i}(I).\]
+Here \(\mathcal M(G)\) is the disjoint union of the child families. Under unit rates \(R_i=n(H_i)\).\par
+\par\medskip\noindent\textbf{Proof of Theorem A.}\enspace
+A product law on a finite Cartesian product is uniform if and only if every factor is uniform. Necessity follows by taking marginals. This proves the union step.\par
+At a join, each child has positive probability and its output identifies the winning child. Global uniformity forces conditional uniformity in each child and assigns child \(i\) probability \(m(H_i)/\sum_jm(H_j)\).\par
+\phantomsection\label{sec:argument-3}
+The actual probability is \(n(H_i)/\sum_jn(H_j)\). Equality for all \(i\) is equivalent to constancy of the ratios in Theorem A. Conversely, those ratios and conditional uniformity give probability \(1/m(G)\) to every output. The leaf case starts the induction. \hfill\(\square\)\par
+\par\medskip\noindent\textbf{Proof of Theorem B.}\enspace
+Compute the partition functions from the leaves upwards. A leaf \(v\) has value \(z_v\). A union has value \(\prod_i Z(H_i)\), and a join has value \(\sum_i Z(H_i)\).\par
+Give the root total rate \(R\). At a leaf with assigned total \(R\), set \(\lambda_v=R\).\par
+At a union with \(k\) children give each child total rate \(R_i=R/k\).\par
+At a join give child \(i\) total rate \(R_i=RZ(H_i)/\sum_j Z(H_j)\).\par
+These assignments are positive and preserve the total at each node. Induct on the cotree. The leaf law is immediate. At a union the independent child probabilities multiply to \(w(I)/Z(G)\). At a join, for \(I\in\mathcal M(H_i)\), the recursion gives\par
+\[ \Pr_G(I)=\frac{Z(H_i)}{Z(G)}\frac{w(I)}{Z(H_i)}=\frac{w(I)}{Z(G)}.\]
+This proves the assertion for any prescribed total rate. \hfill\(\square\)\par
+\par\medskip\noindent\textbf{Two examples.}\enspace
+The equal-rate condition is sensitive to the cotree structure.\par
+In \(K_{1,3}\) the singleton center has probability \(1/4\), and the three leaves together have probability \(3/4\). Rates \((3,1,1,1)\), with the center first, make both probabilities \(1/2\).\par
+The butterfly \(J(K_1,U(K_2,K_2))\) has one singleton and four pairs, each taking one vertex from each edge of the union. With equal rates every output has probability \(1/5\). Thus equal cardinality is unnecessary for uniformity.\par
+The recursion implements a given distribution using static independent clocks. It does not address the complexity of sampling on general graphs.\par
+\par\medskip\noindent\textbf{Finite enumeration on cographs.}\enspace
+For \(1\le n\le6\), enumerate all labeled simple graphs. Identify cographs recursively by taking connected components of the graph or of its complement, stopping at singletons. Reject a nonsingleton whenever both graphs are connected.\par
+The verification has three parts.\par
+First, test every vertex subset for independence and maximality and compare the count with the cotree recursion.\par
+Second, compute the exact greedy distribution without using the cotree formula. On a residual set \(S\), choose \(v\) with probability \(\lambda_v/\sum_{u\in S}\lambda_u\), remove its closed neighborhood and recurse. Memorylessness proves that this gives the law of the fixed ordering.\par
+Third, use exact rational arithmetic with arbitrary-precision integers to check that the unit-rate distribution is uniform if and only if the cotree passes the recursive test in Theorem A.\par
+For both \(z_v=1\) and \(z_v=v+1\) with vertices numbered from zero, check the constructed probabilities, their support and their sum.\par
+For \(n=1,2,3\), the pairs consisting of the number of cographs and the number passing Theorem A are \((1,1),(2,2),(8,5)\).\par
+For \(n=4,5,6\) the pairs are \((52,18),(472,82),(5504,633)\). These yield \(6{,}039\) cographs and \(12{,}078\) tests of the activity construction.\par
+\phantomsection\label{sec:argument-4}
+The finite enumeration checks the implementation. The inductions establish Theorems A and B without a bound on the number of vertices.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}The five-vertex obstruction}
+Fairfax-Ball classifies all graphs of order at most five. The unique exception to exact uniformity, up to isomorphism, is \(P_5\). We give an endpoint-event proof and reproduce his approximating rates and total variation formula.\par
+\par\medskip\noindent\textbf{Question.}\enspace
+Can fixed positive rates on every finite simple graph make the output of greedy sampling uniform on its maximal independent sets?\par
+\textbf{Theorem 1 (Fairfax-Ball, minimum order).} The answer is negative. The path \(P_5\) is a counterexample of minimum order.\par
+A maximal independent set is maximal under inclusion. Draw independent exponential clocks with rates fixed before any arrivals. Scan vertices by increasing time and accept a vertex if no neighbor has already been accepted. We make no assertion about dependent clocks or adaptive rates.\par
+\textbf{Theorem 2 (module substitution).} Start with a single vertex and close the class under disjoint union, join and substitution into the four-vertex path. For any positive activities \(z_v\), one can choose rates so the probability of each maximal independent set \(I\) is proportional to \(\prod_{v\in I}z_v\).\par
+\subsection*{\raggedright\color{ink}An endpoint-event proof on the five-vertex path}
+Number the vertices of \(P_5\) consecutively. Write \(a,b,c,d,e>0\) for the rates and \(S=a+b+c+d+e\). There are four maximal independent sets,\par
+\[\begin{aligned} A&=\{1,3,5\},&
+B&=\{1,4\},\\
+C&=\{2,4\},&
+D&=\{2,5\}.\end{aligned}\]
+Conditioning on the first vertex gives\par
+\[\begin{aligned} P(B)&=\frac{ad}{S}\left(\frac{1}{c+d+e}+\frac1{a+b}\right),\\
+P(C)&=\frac{bd}{S}\left(\frac1{d+e}+\frac1{a+b}\right),\\
+P(D)&=\frac{be}{S}\left(\frac1{d+e}+\frac1{a+b+c}\right).\end{aligned}\]
+For \(B\), vertex \(1\) or \(4\) must arrive first. If \(1\) wins, the residual path \(3,4,5\) must select \(4\), which occurs with probability \(d/(c+d+e)\). If \(4\) wins, the edge \(1,2\) must select \(1\), with probability \(a/(a+b)\). Weight the cases by \(a/S\) and \(d/S\). For \(C\) the first vertex is \(2\) or \(4\), leaving the edge \(4,5\) or \(1,2\), respectively. Reflection gives the formula for \(D\).\par
+Uniformity implies \(P(B)=P(C)=P(D)=1/4\). In particular,\par
+\phantomsection\label{sec:argument-6}
+\[ \frac ab=\frac{1/(d+e)+1/(a+b)}{1/(c+d+e)+1/(a+b)}>1.\]
+The inequality is strict because \(c>0\). Comparing \(D\) and \(C\) also gives\par
+\[ \frac ed=\frac{1/(d+e)+1/(a+b)}{1/(d+e)+1/(a+b+c)}>1.\]
+Hence \(a>b\) and \(e>d\).\par
+For \(C\) to occur, \(T_2<T_1\) and \(T_4<T_5\) are necessary. For example, if \(T_1<T_2\), the only neighbor of \(1\) has yet to arrive, so \(1\) must be accepted. The argument at vertex \(5\) is identical.\par
+These two events involve disjoint pairs of independent clocks. Consequently,\par
+\[ P(C)\le\Pr(T_2<T_1)\Pr(T_4<T_5)=\frac b{a+b}\frac d{d+e}<\frac14.\]
+This contradicts uniformity. \hfill\(\square\)\par
+The proof allows arbitrary positive real rates, including asymmetric choices.\par
+\par\medskip\noindent\textbf{Minimality.}\enspace
+The disjoint union of graphs admitting a uniform law also admits one, since the outputs in the components are independent. At a join, rescale the child rates so their sums are proportional to their numbers of maximal independent sets. The first child selected blocks all others. Within each child the minimum arrival time is independent of its order by memorylessness.\par
+Thus induction applies when the graph or its complement is disconnected. The base case of one vertex is immediate.\par
+If both are connected and \(2\le n\le4\), then \(2(n-1)\le\binom n2\), forcing \(n=4\).\par
+Both graphs must then be trees. A four-vertex tree is a star or a path. A star has disconnected complement, leaving only the path.\par
+On \(P_4\), rates \((14,10,9,12)\) work. Conditioning on the first vertex gives\par
+\[\begin{aligned}P(\{1,3\})&=\frac{9+14\cdot9/(9+12)}{45}=\frac13,\\
+P(\{1,4\})&=\frac{14\cdot12}{45}\left(\frac1{9+12}+\frac1{14+10}\right)=\frac13,\\
+P(\{2,4\})&=\frac{10+12\cdot10/(14+10)}{45}=\frac13.\end{aligned}\]
+This proves minimality. Uniqueness among the five-vertex graphs follows from the cited classification and is unnecessary for the argument here.\par
+\subsection*{\raggedright\color{ink}Approximating uniformity}
+Use Fairfax-Ball's rates \((1,1,\varepsilon,1,1)\) with \(\varepsilon>0\). Substitution gives\par
+\[ P(B)=P(D)=\frac1{2(\varepsilon+2)},\qquad P(C)=\frac1{\varepsilon+4},\]
+\[ P(A)=\frac{\varepsilon^2+4\varepsilon+2}{(\varepsilon+2)(\varepsilon+4)}.\]
+Only \(A\) has probability above \(1/4\). The total variation distance from the uniform law \(U\) is therefore its excess,\par
+\[ d_{\mathrm{TV}}(P_\varepsilon,U)=P(A)-\frac14=\frac{\varepsilon(3\varepsilon+10)}{4(\varepsilon+2)(\varepsilon+4)}.\]
+This equals \(5\varepsilon/16+O(\varepsilon^2)\) as \(\varepsilon\downarrow0\). The uniform law belongs to the closure of the attainable laws, and no positive rate vector attains it.\par
+\subsection*{\raggedright\color{ink}Prescribing a law on the four-vertex path}
+Let \(p,q,r>0\) sum to one. In order, these are the desired probabilities of \(\{1,3\},\{1,4\},\{2,4\}\).\par
+For rates \(a,b,c,d\) write \(\alpha=a/(a+b)\), \(\beta=d/(c+d)\), \(t=(a+b)/(a+b+c+d)\). Expanding over the possible first vertices gives\par
+\[ P(\{1,4\})=\alpha\beta,\]
+\phantomsection\label{sec:argument-7}
+\[ P(\{1,3\})=(1-\beta)[1-(1-\alpha)t],\]
+\[ P(\{2,4\})=1-P(\{1,4\})-P(\{1,3\}).\]
+Choose \(\alpha\) strictly between \(q/(q+r)\) and \(p+q\). Such a choice exists since\par
+\[ (p+q)-\frac{q}{q+r}=\frac{pr}{q+r}>0.\]
+\[ \text{Set}\qquad\beta=\frac q\alpha,\qquad t=\frac{1-\beta-p}{(1-\beta)(1-\alpha)}.\]
+The lower bound on \(\alpha\) gives \(1-\beta>p\), so \(t>0\). The upper bound gives \(p>\alpha-q=\alpha(1-\beta)\), so \(t<1\). Also \(0<\alpha,\beta<1\). Thus the rates\par
+\[ (a,b,c,d)=\bigl(\alpha t,(1-\alpha)t,(1-\beta)(1-t),\beta(1-t)\bigr)\]
+are strictly positive and sum to one. Substitution gives the required probabilities. For rational targets the midpoint choice gives rational rates, which may be scaled to integers.\par
+\subsection*{\raggedright\color{ink}Substitution of modules}
+Let \(H\) have vertices \(1,\ldots,k\). Replace \(i\) by a nonempty graph \(G_i\) and preserve its edges. Add all edges between \(G_i\) and \(G_j\) precisely when \(ij\in E(H)\).\par
+Write \(R_i\) for the sum of rates in module \(i\), \(M_i\) for its first arrival and \(\Pi_i\) for its internal order. Subtracting \(t\) conditional on all times exceeding \(t\) leaves independent clocks with their original rates. Hence for every order event \(E\),\par
+\[ \Pr(M_i>t,\Pi_i\in E)=e^{-R_it}\Pr(\Pi_i\in E)\qquad(t\ge0).\]
+The pairs \((M_i,\Pi_i)\) are independent across modules. Run greedy sampling on \(H\) in increasing order of \(M_i\). A module whose first vertex is accepted blocks every neighboring module completely. A blocked module accepts no vertex. Induction over the minima shows that the selected template set \(S\) consists precisely of the modules contributing to the final output.\par
+The event specifying \(S\) depends only on the minima. Hence the internal orders conditional on \(S\) retain their original independent laws.\par
+A maximal independent set in the substituted graph \(G\) is uniquely given by a maximal independent set \(S\) of \(H\) and maximal independent sets \(I_i\) of \(G_i\) for \(i\in S\). Indeed, a missing undominated module or a nonmaximal internal set would allow an additional vertex. Conversely, these maximality conditions block every excluded vertex. With \(Z_i=\sum_{I_i\in\mathcal M(G_i)}\prod_{v\in I_i}z_v\), we obtain\par
+\[ Z(G)=\sum_{S\in\mathcal M(H)}\prod_{i\in S} Z_i.\]
+Choose template rates \(R_i\) implementing the law for activities \(Z_i\). Rescale the internal rates of each module to total \(R_i\), preserving its order law. For \(I=\bigcup_{i\in S}I_i\) the probability is\par
+\[\frac{\prod_{i\in S}Z_i}{Z(G)}\prod_{i\in S}\frac{\prod_{v\in I_i}z_v}{Z_i}
+=\frac{\prod_{v\in I}z_v}{Z(G)}.\]
+The singleton and edgeless templates are deterministic. For a complete template take rates proportional to the activities. For \(P_4\) use the inversion just proved. Induction under substitution now proves Theorem 2 without claiming that these templates exhaust all attainable graphs. \hfill\(\square\)\par
+\subsection*{\raggedright\color{ink}Exact checks by permutation enumeration}
+For each permutation \(\pi\) compute its Plackett--Luce probability \(\prod_{j=1}^n\lambda_{\pi_j}/(\sum_{h=j}^n\lambda_{\pi_h})\) and add this mass to its greedy output. This calculation is independent of the first-vertex expansion.\par
+On \(P_5\), sum over all \(120\) orders for each of \(1{,}024\) rate vectors in \(\{1,2,3,4\}^5\). The checks cover the three displayed formulas and the endpoint bound. On \(P_4\) the inversion is tested on \(216\) positive rational weight triples and on \((14,10,9,12)\). The total variation formula is checked at \(\varepsilon=10^{-j}\) for \(0\le j\le4\).\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Implementation of the cotree recursions}
+The decision procedure and the sampler use different quantities. The former needs only counts. The latter stores a partition function at each node. The following recurrences specify both algorithms, including how to avoid divisions in the equal-rate test.\par
+\paragraph{Decision.} At each node \(H\) compute \((n(H),m(H),b(H))\), where \(b(H)\) is the Boolean outcome of Theorem A.\par
+At a leaf store \((1,1,\mathrm{true})\). In either type of internal node add the child vertex counts. At a union multiply the child values of \(m\), while at a join add them. In both cases require every child flag to be true.\par
+At a join also check the \(k-1\) identities
+\[n(H_1)m(H_i)=n(H_i)m(H_1)\qquad (2\le i\le k).\]
+The counts are positive. Thus these identities test precisely the ratio condition in Theorem A. They require only integer arithmetic.\par
+A cotree on \(n\) leaves with at least two children per internal node has at most \(n-1\) internal nodes. The sum of the numbers of children is the number of edges of the cotree, hence at most \(2n-2\). The total number of arithmetic operations is linear.\par
+\paragraph{Certificate for the sampler.} For every node \(H\), the downward pass assigns a positive total \(R_H\). Let \(L(H)\) denote the leaves below \(H\). The invariants to verify are
+\[\sum_{v\in L(H)}\lambda_v=R_H,\qquad Z(H)>0.\]
+The second holds by the positive leaf values and the sum and product recursions. For the first, sum the rate allocations at each node and proceed upwards.\par
+These checks are local to a cotree. They do not require listing its maximal independent sets.\par
+\phantomsection\label{sec:argument-9}
+\paragraph{Rescaling.} If the internal rates in a child are multiplied by \(c>0\), the corresponding times may be coupled by dividing each by \(c\). This keeps the child order fixed, while multiplying its total rate by \(c\).\par
+Consequently the rate split at a union may be any positive split with sum \(R_H\). At a join the target assigns child \(i\) total mass \(Z(H_i)/Z(H)\). The exponential race then forces the split
+\[\frac{R_{H_i}}{R_H}=\frac{Z(H_i)}{Z(H)}.\]
+This also shows directly why an allocation proportional to the number of vertices cannot work for every target.\par
+\paragraph{Probability check.} In a union every output decomposes uniquely as \(I=\bigcup_i I_i\). Multiplying the child laws gives
+\[\prod_i\frac{w(I_i)}{Z(H_i)}=\frac{w(I)}{\prod_i Z(H_i)}.\]
+At a join a nonempty output identifies one child, so only its conditional law enters. Its factor \(1/Z(H_i)\) cancels the numerator in the child selection probability. At unit activities this reduces to weighting children by their counts.\par
+
+The same local checks apply when the cotree is supplied with vertices in an arbitrary order. Neither the fitted distribution nor the decision criterion depends on how siblings are listed.\par
+
+
+
+
+
+\paragraph{Rational input.} If the prescribed total and the activities are rational, the recursions involve only sums, products and division by positive rational numbers. A common scaling of all leaf rates gives integer rates and preserves the output distribution.\par
+
+
+
+\phantomsection\label{sec:argument-10}
+\paragraph{A second way to evaluate the law.} On a set \(S\) of remaining vertices let \(D_S(I)\) be the probability of output \(I\) from the induced graph on \(S\). With \(N_S[v]\) the closed neighborhood, the first arrival gives
+\[D_S(I)=\sum_{v\in I\cap S}\frac{\lambda_v}{\sum_{u\in S}\lambda_u}\,D_{S\setminus N_S[v]}(I\setminus\{v\}),\qquad S\ne\varnothing.\]
+Take \(D_{\varnothing}(\varnothing)=1\) and \(D_S(I)=0\) for \(I\not\subseteq S\). This recursion discards no valid continuation, because the first accepted vertex removes precisely its closed neighborhood from future consideration.\par
+
+The exact enumeration compares this distribution with the formula for the activity law. It checks every labeled cograph of the specified orders. The two activity assignments use independent tests of the same rate construction.\par
+
+
+\[\begin{array}{c|rrrrrr} n&1&2&3&4&5&6\\\hline \text{Cographs}&1&2&8&52&472&5504\\ \text{Uniform at unit rates}&1&2&5&18&82&633 \end{array}\]
+
+The row counts use labeled graphs. In particular the total of \(6{,}039\) counts isomorphic graphs with their multiplicities.\par
+
+\phantomsection\label{sec:argument-11}
+\paragraph{Scope of the model.}
+Greedy sampling with independent exponential clocks always yields an inclusion-maximal independent set. Exact realization of a specified distribution and approximation by a sequence of rate vectors are distinct properties.\par
+Connected trees of diameter at most three admit positive rates producing a uniform output. Even on \(P_3\), identical rates select the middle vertex first with probability \(1/3\), whereas a uniform law on the two maximal independent sets requires \(1/2\). Giving the middle vertex rate 2 and the leaves rate 1 achieves that law. For diameter four, cycles and private leaves see \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R006}{R006}.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item John Fairfax-Ball. \emph{Uniformising random greedy maximal independent sets on graphs with at most five vertices}. \url{https://arxiv.org/abs/2611.26675}
+\item John Fairfax-Ball. \emph{Uniform sampling on cographs by joins and disjoint unions}. \url{https://github.com/jfairfaxball-348/Inverse-Greedy/blob/147660f8b53ffdd412417ba9282a605c4c31b507/proof/JOIN_COGRAPHS.md}
+\item John Fairfax-Ball. \emph{Approximate uniformity on the five-vertex path}. \url{https://github.com/jfairfaxball-348/Inverse-Greedy/blob/9d9287177e4c9fd96099d9d429c698c4537142f8/proof/P5_APPROXIMATE_UNIFORMITY.md}
+\item John Fairfax-Ball. \emph{Greedy Uniformity on Trees: Exact Obstruction and Near-Uniform Spiders}. \url{https://arxiv.org/abs/2610.02276}
+\item M. Krivelevich, T. Mészáros, P. Michaeli and C. Shikhelman. \emph{Greedy maximal independent sets via local limits}. \url{https://arxiv.org/abs/1907.07216}
+\item E. Livshits, B. Kimelfeld and J. Wijsen. \emph{Counting subset repairs with functional dependencies}. \url{https://doi.org/10.1016/j.jcss.2020.10.001}
+\end{enumerate}\endgroup
+\end{document}

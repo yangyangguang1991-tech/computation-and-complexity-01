@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Estimating quantum purity by matching block labels}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Matching block labels}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Estimating quantum purity\\[.22em]by matching block labels}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+Each sender measures a single copy of an unknown $D$-dimensional state and returns one of $k$ classical messages. With $k=D$ and no public randomness, we prove that $O_\eps(D^{2/3})$ senders suffice for purity or two-state inner product estimation at additive accuracy $\eps$. Each measurement first selects a subspace of dimension about $D^{1/3}$. The referee pairs reports from the same subspace without estimating or inverting its probability. The same method gives a finite-seed bound for all classical alphabets. It attains the known lower bound for $k\le D^{3/4}$ without a seed and for an additional range with a short seed.
+\end{abstract}
+
+\section{Result and model}
+There are $T$ senders, each with one fresh copy, and a referee. Each reports one of $k$ classical symbols after a local measurement. A public seed with at most $R$ values may specify the full schedule. Conditional on that seed the schedule is fixed. There is no feedback or prior entanglement. The referee can use private randomness. Purity estimation asks for $\tr(\rho^2)$, and the two-state problem asks for $\tr(\rho\sigma)$ given separate groups of senders with copies of the two unknown states. We use constant additive error and success probability at least $2/3$ on every input.
+
+\begin{theorem}\label{th:main}
+For $D\ge2$, $2\le k\le D$, $R\ge1$ and any fixed $0<\eps\le1/1024$, both problems admit a protocol with
+\[
+ T=O_\eps\left(\max\left\{\frac D{\sqrt k},
+              \frac{D^{3/2}}{k\sqrt R},\frac D{(kR)^{1/3}}\right\}\right).
+\]
+For larger alphabets use $k=D$ in the bound. The schedule requires no public randomness when $R=1$.
+\end{theorem}
+
+The first two terms are lower bounds in the companion finite-seed analysis \cite{R56}. Thus the bound is tight for $k^4R\le D^3$ or $R\ge\sqrt k$. The remaining gap includes $k=D,R=1$, where the lower bound is $\Omega_\eps(\sqrt D)$. The method permits a growing number of bases and strong correlations between the measurement directions. A converse restricted to fixed collections of incoherent bases \cite{Dict} therefore does not apply. We give the deterministic $D^{2/3}$ construction first, then the extension. No efficient search for the uniform tables is asserted.
+
+\section{Uniform control of conditional purities}
+For a positive matrix $Y$ define $g(Y)=\tr(Y^2)/\tr Y$, with $g(0)=0$. This is the contribution of a subnormalized block to the purity of the conditional state weighted by its probability. It is homogeneous of degree one and $1$-Lipschitz in trace norm. Indeed at nonzero $Y$ the derivative is represented by
+$2W-\tr(W^2)I$ with $W=Y/\tr Y$. Its spectrum lies in $[-1,1]$ since $2x-x^2\le1$ on $[0,1]$. Integrate along a line segment and use continuity at zero.
+
+\begin{lemma}\label{lem:global}
+For every $\eta>0$ there are integers $s_0,m$ depending only on $\eta$ with the following property. For $s\ge s_0$, $L\ge1$ and $d=Ls$, there are $m$ unitaries $U_a$ on $\mathbb C^d$ such that for every density matrix $\rho$, writing $Y_{aj}$ for the $j$th diagonal block of size $s$ of $U_a\rho U_a^*$,
+\begin{equation}\label{eq:global}
+ \frac1m\sum_{a=1}^m\sum_{j=1}^L
+      |g(Y_{aj})-\tr(\rho^2)/L|\le\eta .
+\end{equation}
+An input of dimension $D\le d$ may be embedded in this space by padding with zeros.
+\end{lemma}
+
+\begin{proof}
+For a Haar unitary and a fixed block, $Y$ has the same nonzero eigenvalues as $V=\sqrt\rho P\sqrt\rho$, where $P$ is a uniform rank-$s$ projector. Put $W=LV$. Then $\E W=\rho$ and
+\[
+ \E\|W-\rho\|_{\HS}^2\le2/s,\qquad
+ \E|\tr W-1|^2\le2/s .
+\]
+To verify this, use the eigenbasis of $\rho$ with eigenvalues $p_i$. Every entry of $P-\frac{s}{d}I$ has second absolute moment at most $2s/d^2$. Indeed the diagonal variance is $s(d-s)/(d^2(d+1))$ by the uniform unit-vector second tensor moment, and an off-diagonal second moment is $s(d-s)/(d(d^2-1))$ by $P^2=P$ and symmetry. The case $d=1$ is trivial. For the first bound sum with weights $L^2 p_i p_j$, and for the second use convexity on the diagonal with weights $p_i$. Consequently
+\[
+ \E|g(W)-\tr(\rho^2)|
+ \le\E\!\left[\tr W\,|\tr W-1|+
+       \|W-\rho\|_{\HS}(2+\|W-\rho\|_{\HS})\right]=O(s^{-1/2}).
+\]
+We used $\tr(W^2)\le(\tr W)^2$. This bounds the expectation in \eqref{eq:global} by $\eta/4$ for sufficiently large $s_0$.
+
+For a fixed state the left side of \eqref{eq:global} as a function of $m$ independent Haar unitaries is $2/\sqrt m$-Lipschitz for the Euclidean sum of Frobenius distances. Indeed pinching contracts trace norm, and $\|U\rho U^*-V\rho V^*\|_1\le2\|U-V\|_{\HS}$. By concentration on products of unitary groups \cite[Theorem 5.17]{Meckes}, the probability that the left side exceeds $\eta/2$ is at most $\exp(-c d m\eta^2)$ for $d\ge4$. As a function of the state it is $3$-Lipschitz in trace norm, since $|\tr(\rho^2-\sigma^2)|\le2\|\rho-\sigma\|_1$. For a fixed rank bound $r$, states of rank at most $r$ have a trace-norm $\eta/24$-net of cardinality $\exp(O_{\eta,r}(d))$, by netting unit purifications in dimension $dr$. Thus by choosing $m$ sufficiently large we obtain a table with the bound $5\eta/8$ simultaneously for rank at most $r$.
+
+To extend to arbitrary rank, let $Z=r^{-1}\sum_{i=1}^r z_i z_i^*$ with independent circular complex Gaussian vectors of covariance $\rho$. Extend the left side of \eqref{eq:global} homogeneously by replacing $\tr(\rho^2)$ by $g(\rho)$. For each compression block $A$ of $\rho$ (including the full matrix), the corresponding random block $B$ of $Z$ satisfies
+\[
+ \E\|B-A\|_{\HS}^2=(\tr A)^2/r,\qquad
+ \E|\tr B-\tr A|^2=\tr(A^2)/r
+\]
+by the Gaussian fourth moment. Normalizing both by $\tr A$ and using the preceding estimate for $g$ gives $\E|g(B)-g(A)|\le c\,\tr A/\sqrt r$, also true when $A=0$. Therefore the left side for $\rho$ is bounded by its expected homogeneous version for $Z$ plus $2c/\sqrt r$. The former is at most $(5\eta/8)\E\tr Z=5\eta/8$. Choose $r$ large enough before choosing $m$. This proves the lemma.
+\end{proof}
+
+\section{Matching two batches without learning the block weights}
+Partition the $L=R_g L_0$ blocks into $R_g$ groups of size $L_0$. A uniform seed $g_0\in[R_g]$ activates one group. A second independent seed $v\in[R_i]$ specifies how to measure inside the active blocks. Subscripts $g,i$ refer respectively to group selection and measurements inside a block.
+
+For each $v$, suppose there are $\ell$ local settings with $b_0$ possible outcomes each. On two independent copies of a state $\omega$ in dimension $s$, choose two independent uniform settings in $[\ell]$ and form a real score $Z$ from their settings and outcomes. Assume that for each fixed pair of settings the mean over outcomes is nonnegative, and that, writing $e_v(\omega)=\E Z$ with settings averaged,
+\begin{equation}\label{eq:local}
+ \E_v |e_v(\omega)-c_0-\tr(\omega^2)|\le\eta,\qquad
+ \E[Z^2\mid v]\le W(1+e_v(\omega)).
+\end{equation}
+Here $0\le c_0\le1$ is a known constant, taken to be zero whenever $R_g>1$. All these conditions hold separately for every state. We will use $W=O_\eta(L_0)$ and $\ell=O_\eta(L)$.
+
+For the global setting $a$ write $p_{aj}=\tr Y_{aj}$ and $\omega_{aj}=Y_{aj}/p_{aj}$ when $p_{aj}>0$, choosing any state when it is zero. Split the active group into batches of at most $h_0$ blocks, with $h_0b_0+1\le k$. For each $a$ and each such subset use two independent lists of $t\ge2$ senders, with $t$ divisible by $\ell$. In each list each local setting occurs exactly $t/\ell$ times in a fixed order. Each sender measures the global block label. If it is outside the subset the sender reports failure. Otherwise the sender measures the conditional state using its assigned setting and reports both the label and its local outcome.
+
+For each active block let $N_{aj},N'_{aj}$ be its two counts. Pair $M_{aj}=\min(N_{aj},N'_{aj})$ positions between the lists, without reuse, by an independent uniform matching of the positions bearing that label. Evaluate the score $Z$ on each matched pair. The estimate is
+\begin{equation}\label{eq:score}
+ \widehat P=\frac{R_g}{mt}\sum_{\rm matched\ pairs} Z-c_0 .
+\end{equation}
+No sender needs to know its partner. The matching uses labels and private randomness only.
+
+\begin{lemma}\label{lem:match}
+Under \eqref{eq:global} and \eqref{eq:local}, for $0<\eta\le1$ the mean absolute error of \eqref{eq:score} for purity is at most
+\[
+ 2\eta+c\left(\sqrt{L/t}+\sqrt{W/L_0}\sqrt{L/t}+1/\sqrt t\right)
+\]
+with an absolute $c$. Consequently $t=O_\eps(L)$ suffices if $\eta$ is small enough in terms of $\eps$, $W=O_\eta(L_0)$ and $\ell=O_\eta(L)$.
+\end{lemma}
+
+\begin{proof}
+Condition on both seeds and on the label counts in every list. Each local setting gives the same probabilities for the block labels. Consequently, within one list the assignments of settings to the matched positions are draws without replacement from the balanced multiset of size $t$. For a formal realization, after reading the counts order the selected positions uniformly at random within each label before pairing and summing. The label strings conditional on counts are uniform, hence every injection of the ordered matched positions into the list is equally likely. The injections in the two lists are independent. Outcome laws given these assignments are independent measurements on the corresponding conditional states.
+
+Write $e_{aj}=e_v(\omega_{aj})$. A single matched pair now has mean $e_{aj}$ and second moment at most $W(1+e_{aj})$. Consider two distinct pairs from the same two lists. For two draws without replacement the joint probability of any two settings is at most $t/(t-1)$ times the product of their uniform probabilities, including when they coincide. The lists are independent, so the corresponding four-setting factor is at most $(t/(t-1))^2$. Because the outcome-averaged scores at fixed settings are nonnegative, the expectation of the product is at most this factor times the product of the two means. Therefore their covariance is at most $6/t$ times the product of the means for $t\ge2$. Pairs from separate list pairs are conditionally independent. It follows that the conditional standard deviation of the score sum is bounded by
+\[
+ \sqrt{W\sum_{a,j}M_{aj}(1+e_{aj})}
+       +\sqrt{6/t}\sum_{a,j}M_{aj}e_{aj},
+\]
+where the sums here and below use only active blocks.
+
+The counts are independent of the inner seed. Since $\E_v e_v\le3$, averaging the two sums over counts and seeds bounds them by $4mt/R_g$ and $3mt/R_g$, respectively. Multiplying by $R_g/(mt)$ and using Jensen's inequality bounds the expected absolute fluctuation about the conditional mean by
+$2\sqrt{WR_g/(mt)}+3\sqrt{6/t}$.
+
+To handle the conditional mean use
+$\E|M_{aj}-tp_{aj}|\le2\sqrt{tp_{aj}}$ from the binomial marginals. After scaling, replacing these counts by their targets costs in expected absolute error at most
+\[
+ \frac{6}{m\sqrt t}\sum_{a=1}^m\sum_{j=1}^L\sqrt{p_{aj}}
+ \le6\sqrt{L/t}.
+\]
+This uses $\Pr(j\text{ active})=1/R_g$. Replacing $e_{aj}$ by $c_0+\tr(\omega_{aj}^2)$ then costs at most $\eta$ by \eqref{eq:local}. The remaining term differs from $\tr(\rho^2)$ in mean absolute value by at most $\eta$ from \eqref{eq:global} when $c_0=0$. We only use $c_0>0$ when $R_g=1$, in which case its contribution cancels exactly. With this convention the claim follows from $R_g=L/L_0$.
+\end{proof}
+
+\section{The deterministic endpoint by mutually unbiased bases}
+Here $k=D$, $R_g=R_i=1$ and $c_0=1$. Choose an odd prime $s$ between $D^{1/3}$ and $2D^{1/3}$ for large $D$, using Bertrand's postulate, and put $L=\lceil D/s\rceil$. Embed the input in dimension $Ls$. The local settings are $s+1$ mutually unbiased bases. For completeness take the computational basis and, for each $a\in\mathbb F_s$, the vectors
+\[
+ s^{-1/2}\left(e^{2\pi\mathrm i(ax^2+yx)/s}\right)_{x\in\mathbb F_s},
+ \qquad y\in\mathbb F_s .
+\]
+Distinct vectors with fixed $a$ are orthogonal by the character sum. For different $a$ the squared modulus of the unnormalized quadratic sum is $s$: expand the square using the difference of the two indices, then sum over the second index. Only zero difference contributes since $s$ is odd. Thus cross-basis squared overlaps are $1/s$.
+
+Write $\ell=s+1$ and let $p_{ay}$ be the local probabilities. The traceless diagonal matrix spaces associated to these bases are mutually orthogonal by unbiasedness. Their dimensions sum to $(s+1)(s-1)=s^2-1$. Projecting $\omega-I/s$ onto them gives
+\[
+ \sum_{a,y}p_{ay}^2=1+\tr(\omega^2).
+\]
+Use $Z=\ell^2$ when the two settings and outcomes both coincide, zero otherwise. Its mean is the displayed sum and its second moment is $\ell^2$ times the mean. This proves \eqref{eq:local} with $W=\ell^2=O(L)$, $b_0=s$. Choosing $h_0=\lfloor(D-1)/s\rfloor$ takes a bounded number of subsets per global setting. Lemma~\ref{lem:match} gives a fixed schedule with $O_\eps(L)=O_\eps(D^{2/3})$ senders. The construction uses no random seed at the senders.
+
+\section{Local measurements for a general alphabet}
+The deterministic endpoint has an explicit local rule. For the general interpolation we use a Gaussian table inside each block. We state and prove the required local bound separately.
+
+\begin{lemma}\label{lem:gauss}
+Let $s\ge2$, $1\le b\le s$ and $1\le R_i\le s$. For each $\eta>0$ there is a table as in \eqref{eq:local} with
+\[
+ b_0=b+1,\qquad \ell=\lceil C_0s/R_i\rceil,\qquad c_0=0,\qquad
+ W=C_2\,s^2\ell/b ,
+\]
+where $C_0,C_2$ depend on $\eta$ only. The seed $v$ is uniform on $[R_i]$.
+\end{lemma}
+
+\begin{proof}
+Let $h=\lfloor s/b\rfloor$. For each row $(v,l,j)$, $l\in[\ell], j\in[b]$, take an independent $h$ by $s$ matrix $G$ of standard circular complex Gaussians. The effect is $G^*G/C$ with $C=C_1s$ and the remaining effect is failure. With probability at least $0.99$ this is simultaneously valid for large enough $C_1$ after choosing $C_0$. Indeed at each of at most $(C_0+1)s$ settings the quadratic form of the unscaled sum at a unit vector has the law of a sum of $bh\le s$ mean-one exponentials. Apply the exponential moment at $1/2$ to a $1/4$-net of at most $9^{2s}$ unit vectors and use that a positive matrix has net maximum at least half its norm.
+
+Write $X(\omega)=\tr(G\omega G^*)-h$ on each row. We claim that there is a valid table with
+\begin{equation}\label{eq:sig}
+ \frac1{R_i}\sum_v\left|
+       \frac1{\ell bh}\sum_{l,j}X_{vlj}(\omega)^2-\tr(\omega^2)\right|
+ \le\eta
+\end{equation}
+for all states $\omega$. To verify this let $N=R_i\ell b$ and $K_*=\sqrt{Nh}$. We have $K_*\ge\sqrt{C_0/2}\,s$ and $N\le(C_0+1)s^2$. For each net vector $u$ put $X(u)=\|Gu\|^2-h$ and $\widetilde X(u)=\min(\|Gu\|^2,K_*)-h$. By the same exponential tail bound, the probability that any net vector on any row is clipped is at most $N9^{2s}2^h e^{-K_*/2}<0.01$ for large $C_0$.
+
+For a fixed pair $u,u'$ of net vectors and any subset $J$ of the seeds, consider the Euclidean norm of the tuple
+$\widetilde X(u)\pm\widetilde X(u')$ on rows with seed in $J$. This norm is $4\sqrt{K_*}$-Lipschitz in the Gaussian entries. Its expected square is at most $4Nh$ since clipping toward $h$ decreases the norm, and $\E X(u)^2=h$. Gaussian concentration bounds the probability of deviation above $\gamma\sqrt{Nh}$ in absolute value by $2\exp(-c\gamma^2 K_*)$, and gives variance at most $c'K_*$. Hence the squared norm is within $O(\gamma Nh)$ of its expected square for $0<\gamma<1$ and sufficiently large $C_0$. Replacing clipped by unclipped in the expected products changes each by at most $\gamma h$. Indeed
+$\Pr(\|Gu\|^2>x)\le 2^h e^{-x/2}$ for $x\ge K_*$ bounds the mean squared clipping error by $O(2^h e^{-K_*/2})$, and we use Cauchy--Schwarz.
+The unclipped product mean is $h|u^*u'|^2$ by the Gaussian fourth moment.
+
+A union bound over both signs, all net pairs and at most $2^s$ subsets costs $\exp(O(s))$. Choose $C_0$ sufficiently large after $\gamma$ to make the total failure probability below $0.01$ and intersect with no clipping on the net and with channel validity. Polarization then gives
+\[
+ \left|\sum_{v\in J,l,j}X_{vlj}(u)X_{vlj}(u')
+       -|J|\ell bh|u^*u'|^2\right|\le c''\gamma Nh
+\]
+simultaneously for the resulting table. Represent any state $\omega$ as a signed combination of net projectors of total absolute weight at most two. To do so, replace eigenvectors with net vectors leaving a trace-norm residual at most half the original trace norm, and iterate with signed spectral decompositions. The coefficients sum to one by taking traces. Thus $X(\omega)$ extends exactly by these coefficients. Bilinearity extends the estimate to $\omega,\omega$ at cost at most a factor four. Taking $J$ to be the positive and negative deviation sets separately and choosing $\gamma$ small enough proves \eqref{eq:sig}.
+
+For local outcomes $y,y'$ let $I(y)$ be the active indicator. Use score zero if the settings differ. If both settings equal $l$, use the score
+\[
+ Z=\frac{\ell C^2}{bh}
+ \left(\mathbf 1_{\{y=y'\ {\rm active}\}}
+       -\frac hC(I(y)+I(y'))+\frac{bh^2}{C^2}\right).
+\]
+With $\pi_j=\tr(G_{vlj}\omega G_{vlj}^*)/C$ the mean at equal settings is $\ell a_l$, where
+\[
+ a_l=\frac{C^2}{bh}\sum_j(\pi_j-h/C)^2
+     =\frac1{bh}\sum_jX_{vlj}(\omega)^2\ge0 .
+\]
+Consequently $e_v=\ell^{-1}\sum_l a_l$ and \eqref{eq:sig} gives the first assertion in \eqref{eq:local}. The conditional second moment at equal settings is bounded by
+\[
+ c\,\ell^2s^2\left(\sum_j\pi_j^2+1/b^2\right)
+ \le c'\ell^2s^2(1+a_l)/b
+\]
+using $C\asymp_\eta s$, $s/2\le bh\le s$ and
+$\sum_j\pi_j^2\le2bh^2/C^2+2bh a_l/C^2$.
+Here $c,c'$ may depend on $\eta$. Averaging over both independent settings gives the second assertion.
+\end{proof}
+
+\section{Allocation and the two-state reduction}
+For now let $k\ge3$. We describe choices in terms of a nominal block size $s_*$, the two seed counts, and the number $L_0$ of blocks per group. Use
+\[
+ s=\lceil c_\eta s_*\rceil,\qquad
+ L_0=\lceil D/(s R_g)\rceil,\qquad L=R_gL_0 ,
+\]
+where $c_\eta$ is sufficiently large for Lemma~\ref{lem:global}. The choices below always have $s_*\ge1$, $R_i\le s$, $R_gR_i\le R$ and $R_g\le D/s_*$. Hence $L\asymp_\eta D/s_*$, $L_0\asymp_\eta D/(s_*R_g)$. Use Lemma~\ref{lem:gauss} with
+\[
+ b=\max\{1,\lfloor k/(4L_0)\rfloor\},\qquad
+ h_0=\lfloor(k-1)/(b+1)\rfloor .
+\]
+In the last two ranges below take $b=1$ directly. In the first two, $R_g=1$ gives $k\le D\le sL_0$, so $b\le s$. For $k\ge3$ we have $h_0\ge1$, and splitting the active group takes $O(1+L_0/k)$ subsets. If $W=O_\eta(L_0)$ and $\ell=O_\eta(L)$, Lemma~\ref{lem:match} gives the total sender count
+\begin{equation}\label{eq:cost}
+ O_\eps\big(L\max\{1,L_0/k\}\big)
+\end{equation}
+by taking $t$ a sufficiently large multiple of $L$, rounded up to a multiple of $\ell$. Choose $\eta$ sufficiently small and that multiple sufficiently large to bound the expected absolute purity error by $\eps/100$.
+
+Here is a disjoint allocation covering all parameters. In each range floors of real quantities at least one change them by at most a factor of two.
+\begin{enumerate}
+\item If $k\ge D^{2/3}$ and $R\ge\sqrt k$, take $s_*=\sqrt k$, $R_g=1$, $R_i=\lfloor\sqrt k\rfloor$. Then $L_0=L\asymp_\eta D/\sqrt k=O_\eta(k)$, $\ell=O_\eta(1)$ and $W=O_\eta(k/b)=O_\eta(L_0)$. The cost is $O_\eps(D/\sqrt k)$.
+\item If $k\ge D^{2/3}$, $R<\sqrt k$ and $k^4R\ge D^3$, take $s_*=(kR)^{1/3}$, $R_g=1$, $R_i=R$. Here $L_0=L\asymp_\eta D/s_*=O_\eta(k)$ and $\ell\asymp_\eta s_*/R$. Thus $W=O_\eta(s_*^3/(bR))=O_\eta(k/b)=O_\eta(L_0)$. The cost is $O_\eps(D/(kR)^{1/3})$.
+\item Among remaining cases, if $R\le D^{1/3}$ then $k^4R\le D^3$. Take $s_*=(DR)^{1/4}$, $R_g=1$, $R_i=R$ and $b=1$. Then $L_0=L\asymp_\eta D/s_*$ and $k\le D/s_*$. We have $\ell\asymp_\eta s_*/R$ and $W=O_\eta(s_*^3/R)=O_\eta(L_0)$. The cost is $O_\eps(D^{3/2}/(k\sqrt R))$.
+\item In the remaining cases $k<D^{2/3}$, $R>D^{1/3}$. Indeed for $k\ge D^{2/3}$ these inequalities on $R$ imply $k^4R>D^3$. Put $R'=\min(R,D/k)$,
+\[
+ s_*=\sqrt{D/R'},\qquad R_i=\lfloor s_*\rfloor,\qquad
+ R_g=\lfloor R'/s_*\rfloor,\qquad b=1 .
+\]
+Then $R'/s_*\ge1$, $R_iR_g\le R$ and $R_g\le D/s_*$. We have $L_0\asymp_\eta s_*^2\ge k$ up to constants, $\ell=O_\eta(1)$ and $W=O_\eta(L_0)$. The cost is $O_\eps(D^{3/2}/(k\sqrt{R'}))$, hence at most the claimed bound.
+\end{enumerate}
+In all four cases $\ell=O_\eta(L)$, also following from $W=O_\eta(L_0)$ and $b\le s$.
+
+\paragraph{Two symbols.}
+For $k=2$ and $D\ge3$ use the construction for $k=3$ at a constant simulation cost. For each distinct scheduled measurement with three possible outcomes repeat the following trial on three fresh copies. The three senders respectively test the three effects against their complements, returning one bit each. The referee chooses one of the three positions uniformly and accepts its index if its bit is positive. Each trial accepts with probability $1/3$ and conditional on acceptance the index has exactly the desired law. For a list position type requiring $t/\ell$ independent reports use $12t/\ell$ trials and take the first $t/\ell$ successes. The shortfall probability is exponentially small in $t/\ell$. For $k=3$ in the last two ranges above, $t/\ell$ grows at least as a constant times $\sqrt D$: in the third range $L/\ell\asymp_\eta DR/s_*^2=\sqrt{DR}$, and in the fourth $\ell=O_\eta(1)$ and $L\gtrsim_\eta D^{2/3}$. The number of types is polynomial in $D$, so the additional failure probability is below $0.01$ for sufficiently large $D$. The small remaining dimensions can use a fixed informationally complete list of binary effects with sufficiently many repetitions depending on $\eps$ and the dimension cutoff. This simulation does not consume any further public seed.
+
+\paragraph{Two input states.}
+On independent lists with the same public seed estimate the purities of $\rho,\sigma$ and $\tau=(\rho+\sigma)/2$. For $\tau$ supply two reports from distinct senders in the two groups with the identical prescribed measurement at every position. Before matching, the referee independently selects one of these reports with equal probabilities. Conditional on the seed, the selected data have exactly the law of that schedule on independent copies of $\tau$. This doubles the cost of just the third experiment. Apply
+\[
+ \tr(\rho\sigma)=2\tr(\tau^2)-\tfrac12(\tr(\rho^2)+\tr(\sigma^2)).
+\]
+Markov's inequality at accuracy $\eps/3$ for each estimate and a union bound give total failure probability below $1/3$, including the binary simulation. This completes the proof of Theorem~\ref{th:main}.
+
+\begin{thebibliography}{9}
+\bibitem{Meckes}
+E.~S. Meckes. \emph{The Random Matrix Theory of the Classical Compact Groups}.
+\href{https://case.edu/artsci/math/esmeckes/Haar_book.pdf\#page=159}{Theorem 5.17}.
+
+\bibitem{R56} Yang-Guang Yang. \emph{Distributed inner product estimation with classical and quantum messages}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R071/papers/0005/main.pdf}{R071, paper~0005}. Sections~3, 5 and 6.
+\bibitem{Dict}
+Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R074}{R074}, \emph{The cost of estimating purity from a fixed collection of bases}. Its lower bound assumes a uniformly bounded sum of fourth powers of distinct measurement-vector overlaps.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,60 @@
+{
+  "schema": "star-subdivision-beta-v1",
+  "status": "Analytic proof with exact checks; originality not certified",
+  "localLemma": {
+    "hypotheses": "A_1,...,A_d commute pairwise, are Hermitian involutions; V is a Hermitian involution anticommuting with every A_i; d>=1; rho any state.",
+    "inequality": "(d-1)<V>^2 + sum_i <A_i>^2 <= d-1 + <product_i A_i>^2",
+    "twoOperatorDecomposition": {
+      "sectorCoefficient": 2,
+      "differenceSquareCoefficient": 1
+    },
+    "threeOperatorDecomposition": {
+      "sectorCoefficient": 2,
+      "pairCoefficient": 4
+    },
+    "induction": "Replace three commuting anticommuting-with-V operators by their product; repeat until one or two operators remain."
+  },
+  "graphTheorem": {
+    "operation": "Subdivide all d edges incident to one vertex v once; all inserted vertices are distinct and have degree two.",
+    "originalCenterWeight": "t >= 0",
+    "newCenterWeight": "(d-1)*t",
+    "eachNewVertexWeight": "t",
+    "otherWeights": "Unchanged and arbitrary nonnegative",
+    "alphaIncrement": "(d-1)*t",
+    "betaIncrementUpperBound": "(d-1)*t",
+    "doesNotAssertArbitraryNewWeights": true
+  },
+  "checks": {
+    "seed": 14678193,
+    "statesPerConfiguration": 36,
+    "qubits": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "operatorCounts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "graphsUpTo": 4,
+    "weightValues": [
+      0,
+      1,
+      2
+    ]
+  },
+  "scope": [
+    "The local lemma holds for arbitrary Hermitian involutions, not only Pauli strings.",
+    "The graph theorem uses the product of new commuting Paulis as the old center observable.",
+    "The weighting rule is part of the theorem; arbitrary weighted hbar-perfection closure is not claimed."
+  ]
+}

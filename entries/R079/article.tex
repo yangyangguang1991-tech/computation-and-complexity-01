@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R079. Equality testing with two homogeneous budgets},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R079}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Distributed computation \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Equality testing with two homogeneous budgets\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Assume \(k_iq_i\ge2\) on each side. A side with a single possible output makes the alternative indistinguishable from equality for some inputs. On each side set \(U=\min (q,\allowbreak D),\allowbreak V=\min (kq,\allowbreak D),\allowbreak K=\mathrm{UV}.\) Take \(W=\min (U_{a},\allowbreak U_{b})\) \(\min (V_{a},\allowbreak V_{b}).\) The proposed threshold requires \(n^{2}\) \(K_{a},\allowbreak m^{2}\) \(K_{b}\) and nmW all of order at least \(D^{4}/\allowbreak \varepsilon ^{4}.\)
+\end{abstract}
+\noindent{\small\textbf{Keywords.} distributed computation, crossed bottlenecks.}\par
+\section{Hypotheses and scope}
+Each side is internally homogeneous. The model uses simultaneous one-way messages without preshared entanglement. The conclusion is restricted to homogeneous pairs.
+\section{Mathematical argument}
+Pair the two coordinate minima before multiplying. When one side has full-state access this reduces to the full-access product condition. Separate one-side capacities can miss a crossed bottleneck.
+\paragraph{Crossed bottlenecks.} For \(D \ge 4\) take the coordinates (1,4) and (2,2), realized by \((q,\allowbreak k) =\) (1,4) and (2,1). Both capacities are four. The product of the two coordinatewise minima is two. Replacing this product by the smaller capacity would overestimate the common resource by a factor of two.
+\section{Evidence and reproducibility}
+For unequal resources take both coordinate minima across the two sides before forming their product. Evaluate the one-sided full-state case directly.
+\par\noindent The full proofs appear in \texttt{R079.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kenny Chen, Mina Doosti, Ryan Sweke, Chirag Wadhwa. \emph{Distributed Quantum Property Testing with Quantum Carrier Pigeons}. \href{https://arxiv.org/abs/2609.08864}{arXiv:2609.08864}.
+\item Mina Doosti, Ryan Sweke, Chirag Wadhwa. \emph{Distributed Quantum Property Testing with Communication Constraints}. \href{https://arxiv.org/abs/2604.05962}{arXiv:2604.05962}.
+\end{enumerate}\endgroup
+
+\end{document}

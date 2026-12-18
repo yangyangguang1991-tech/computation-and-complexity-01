@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R034. Completion-time fluctuations with and without a common core},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R034}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Readout and schedules\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R034}{R034}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Completion-time fluctuations with and without a common core\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+Suppose \(k_{\min } \ge c\allowbreak n_{0}\) for a fixed \(c>0\). With independent identically distributed rows, two fixed interior quantiles of the completion time differ by \(O(\sqrt{n_{0}}).\) Here \(n_{0}\) is the first \(n\) at which the expected minimum normalized count reaches one.
+\end{abstract}
+\noindent\textbf{Keywords.} readout and schedules, effect of one row.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}A quantile-width bound for arbitrary dependence within rows}
+Assume the rows are independent and identically distributed. Events in a single row may have arbitrary dependence. Write \(S_{j}(n)\) for the number of hits on item \(j\) among the first \(n\) rows. Define \(M_{n}=\min _{j}\allowbreak S_{j}(n)/\allowbreak k_{j},\allowbreak a_{n}=E\allowbreak M_{n}\) and \(k_{0}=\min _{j}\allowbreak k_{j}\). Then \(T\le n\) if and only if \(M_{n}\ge 1.\) Let \(n_{0}\) be the first positive integer with \(a_{n}\ge 1\) and suppose every item has positive hit probability.\par
+Retain a uniformly chosen subset of \(s\) rows out of the \(n\) observed rows. Conditional on the complete sample, select an item attaining \(M_{n}\). Its expected normalized count among the retained rows is \(sM_{n}/\allowbreak n.\) The new minimum is no larger, so \(a_{s}\le (s/\allowbreak n)a_{n}.\) Consequently \(a_{n}\ge n/\allowbreak n_{0}\) for \(n\ge n_{0},\allowbreak\) whereas \(a_{n}\le n/\allowbreak (n_{0}-1)\) for \(n\le n_{0}-1\) when \(n_{0}>1\).\par
+Replacing a single row changes \(M_{n}\) by at most \(1/\allowbreak k_{0}.\) Applying bounded differences to the rows gives the following finite-sample inequalities. Use the second only for \(1\le n\le n_{0}-1.\)\par
+\par\smallskip{\centering\noindent For \(n\ge n_{0},\allowbreak \operatorname{Pr}(T>n) \le \exp (-2k_{0}^{2}\allowbreak (n/\allowbreak n_{0}-1)^{2}\allowbreak / n).\)\par}\smallskip
+\par\smallskip{\centering\noindent For \(n<n_{0},\allowbreak \operatorname{Pr}(T\le n) \le \exp (-2k_{0}^{2}\allowbreak (1-n/\allowbreak (n_{0}-1))^{2}\allowbreak / n).\)\par}\smallskip
+If \(k_{0}\ge c\allowbreak n_{0}\) for a fixed \(c>0,\allowbreak\) any two fixed interior quantiles differ by \(O(\sqrt{n_{0}}).\) In the local model with one-row hit probabilities uniformly bounded below by a positive constant, if \(k_{0}\) and \(K\) have the same order and \(k_{0}\ge c'\) ln \(m,\allowbreak\) then \(n_{0}\) and \(K\) have the same order. Indeed, after a sufficiently large constant multiple of \(K\) rows, the binomial union bound gives \(M_{n}\ge 2\) with probability tending to one. The center \(n_{0}\) is defined by an expected normalized score, distinct from the first-order planning threshold \(\tau .\)\par\par Positivity alone would allow \(m\) equiprobable singleton events with common quota \(K\). Then \(M_n\le n/(mK)\) and \(n_0\ge mK\).
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Exact conditioning on a common core}
+Here \(m\) counts distinct supports. Each consists of the same \(s\) core sites and \(d\ge 1\) private sites. The private parts are pairwise disjoint and \(s,\allowbreak d\) are fixed. This is a sunflower. At each site sample one of \(q\) symbols independently and uniformly. There are \(A=q^{s}\) core words and \(B=q^{d}\) private words. Put \(a=1/\allowbreak A\) and \(b=1/\allowbreak B.\) The common quota is\par
+\par\smallskip{\centering\noindent \(k=k_{m}\ge 1.\)\par}\smallskip
+Select a nonempty set \(D\) of \(U\) core words and a nonempty set of \(V\) private words. For each selected core word and each private block require \(k\) occurrences of every selected private word. Taking \(U=V=1\) specifies one pattern. Taking \(U=A\) and \(V=B\) gives full coverage.\par
+The counts \((N_{1},\allowbreak \ldots ,\allowbreak N_{A})\) of the core words after \(n\) rows are uniform multinomial counts. Conditional on the core sequence, the private blocks are independent within each selected subsequence and independent across subsequences. One may sample these private sequences in advance. Let \(W(h)\) denote the probability that one private block sees each of the \(V\) words at least \(k\) times in \(h\) draws. Then\par
+\par\smallskip{\centering\noindent \(\operatorname{Pr}(T\le n) = E\) [ \(\prod _{c\in D}\allowbreak W(N_{c})^{m}\) ].\par}\smallskip
+Compute \(W(h)\) by summing multinomial counts. Equivalently, draw an integer \(M_{c}\) for each \(c\) in advance, giving the subsequence length at which all \(m\) private blocks finish. Thus \(T\le n\) if and only if \(N_{c}(n)\ge M_{c}\) for all \(c\in D.\) The \(M_{c}\) have the same distribution and are independent of the core sequence.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Determine the center with a precise binomial tail}
+Let \(F(h)=\operatorname{Pr}[\)Bin\((h,\allowbreak b)<k],\allowbreak h_{m}=\min \{h:\allowbreak\allowbreak mF(h)\le 1\}.\) In this section and the next two sections, \(F(h)\) is the single-item binomial tail. \(h_{m}\) can be processed using integer operations and binary search, thereby allowing the growth rate of \(k\) to be arbitrary. \(h_{m}\to \infty ,\allowbreak\) and \(1-b<mF(h_{m})\le 1,\allowbreak\) because\par
+\par\smallskip{\centering\noindent \(F(h+1)\ge (1-b)F(h).\)\par}\smallskip
+Let \(j=k-1\) be denoted. As \(h=h_{m}\) increases, \((bh-j)/\allowbreak \sqrt{h}\to \infty\) occurs. Otherwise, taking a subsequence with a lower bound for the standardized threshold, the normal central limit theorem implies that \(F(h)\) has a positive lower bound, which contradicts \(F(h)\le 1/\allowbreak m.\) The center lies at \(O(k+\ln \allowbreak m),\allowbreak\) which can be obtained from the lower bound union bound of the binomial distribution.\par
+\par\smallskip{\centering\noindent \(1-F(h+1)/\allowbreak F(h) = b\) Pr[Bin\((h,\allowbreak b)=j]/\allowbreak F(h),\allowbreak h\ge k-1.\)\par}\smallskip
+The mass ratio between the two adjacent items below is at most \(r=j(1-b)/\allowbreak [(h-j+1)b].\) Within any fixed region of \(\sqrt{h_{m}}\) around the center, \(r<1\) always holds. Therefore, the last item accounts for at least \(1-r\) of the total mass. When \(j=0\) occurs, this ratio equals exactly 1.\par
+Take \(t=\lfloor \varepsilon \sqrt{h_{m}}\rfloor ;\allowbreak\allowbreak 1-r\) at each step of the window is at least a constant multiple of \((bh_{m}-j)/\allowbreak h_{m}.\) Adjusting \(\varepsilon \sqrt{h_{m}}\) does not affect the order of this quantity.\par
+The product of the number of window steps tends to infinity. Multiplying these ratios yields \(mF(h_{m}+t)\to 0\) and \(mF(h_{m}-t)\to \infty .\)\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}What fluctuations occur when a few core sites are shared?}
+Fix a core word \(c\). After \(h\) visits to \(c,\allowbreak\) the probability that at least one of its \(m\) private blocks is incomplete is at most mV \(F(h).\) Conversely, considering a single prescribed word on each block shows that the probability that all blocks are complete is at most \((1-F(h))^{m}.\) Substituting the two time bounds gives \(M_{c} = h_{m} +\allowbreak o_{P}(\sqrt{h_{m}}).\) A union bound gives simultaneous convergence for any fixed finite number of core words.\par
+When \(s\ge 1\) and \(A\ge 2.\) In the \(n=\lfloor h_{m}/\allowbreak a+x\sqrt{h_{m}}/\allowbreak a\rfloor\) round, the count of core elements minus na divided by \(\sqrt{h_{m}},\allowbreak\) and it converges to \(Z\) according to the multiple central limit theorem, where the covariance matrix is \(I-a11^{T}\). It can be taken that \(Z_{c}=G_{c}-G_{\mathrm{avg}}\) and \(G_{1},\allowbreak \ldots ,\allowbreak G_{A}\) are independent standard normal variables, and \(G_{\mathrm{avg}}\) is their average.\par
+\par\smallskip{\centering\noindent a \((T-h_{m}/\allowbreak a)\allowbreak / \sqrt{h_{m}}\allowbreak \Rightarrow\allowbreak \max _{c\in D}(G_{c}-G_{\mathrm{avg}}\)).\par}\smallskip
+In fact, completing at \(n\) is equivalent to all \(N_{c}\ge M_{c}.\) Localizing with the square root scale of \(M_{c},\allowbreak\) the limit event is all \(Z_{c}\ge -x.\) The normal vector is atomless on this coordinate hyperplane and has overall symmetric sign, hence yielding the preceding identity. At \(U=1,\allowbreak\) the limit is normal with variance \(1-a\). At \(U=A,\allowbreak\) take the maximum value of all centered coordinates.\par
+The limit holds for all \(k_{m}\ge 1.\) If \(k_{m}\) has order ln \(m,\allowbreak\) so does \(h_{m},\allowbreak\) and any two distinct fixed interior quantiles are separated by \(\Theta (\sqrt{\ln m}).\) This attains the general upper bound on the width. The conditional description accounts for negative dependence among private patterns within each group.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Grid limit without a shared core}
+When \(s=0,\allowbreak A=1,\allowbreak\) only \(m\) independent private blocks remain. Along the subsequence \(u_{m}=(k-1)/\allowbreak h_{m}\to u<b,\allowbreak\) let \(\rho =(1-b)/\allowbreak (1-u).\)\par
+By taking another subsequence of \(mF(h_{m})\to \lambda ,\allowbreak\) we must have \(1-b\le \lambda \le 1.\) For each fixed integer \(t,\allowbreak\) the probability approaches the following limit.\par
+\par\smallskip{\centering\noindent \(\operatorname{Pr}(T\le h_{m}+t)\allowbreak \to\allowbreak \exp (-V\allowbreak \lambda\allowbreak \rho ^{t}).\)\par}\smallskip
+Starting at \(j,\allowbreak\) take successive ratios of binomial masses in descending order. For \(u>0\) the ratio at each fixed offset converges to \(r=u(1-b)/\allowbreak [(1-u)b]<1.\) All ratios have a common upper bound strictly below one. Dominated convergence for the resulting geometric series shows that the final mass divided by the tail tends to \(1-r\). If \(u=0\) the adjacent ratios tend to zero, even for bounded \(k\). The recurrence gives \(F(h+1)/\allowbreak F(h)\to \rho ,\allowbreak\) with the same limit after any fixed integer shift near the center.\par
+The probability that a block lacks two specified words is at most \(F(h)^{2}.\) Given the number of occurrences of the first word, which is \(x,\allowbreak\) the number of occurrences of the second word is Bin\((h-x,\allowbreak b/\allowbreak (1-b)).\) The conditional probability of a shortage of the second word does not decrease as \(x\) increases, while the indicator of a shortage of the first word does not increase with \(x\). The covariance of the two is non-positive. Combining the inclusion-exclusion principle, the probability of a single block failing is \(V\allowbreak F(h)+O(F(h)^{2}).\) Taking \(m\) independent blocks yields the lattice limit.\par
+When \(k/\allowbreak \ln \allowbreak m\to \kappa <\infty ,\allowbreak h_{m}/\allowbreak \ln \allowbreak m\to v,\allowbreak\) and \(v\) are the unique solutions satisfying \(v\allowbreak d(\kappa /\allowbreak v\Vert b)=1\) and \(v>\kappa /\allowbreak b.\) For \(\kappa =0,\allowbreak\) take \(v=1/\allowbreak [-\ln (1-b)].\) Then \(h_{m}=\Theta (\ln \allowbreak m)\) can be obtained by using the upper bound of the binomial tail exponent and the lower bound of \((h+1)^{-1}\) times the last term. The function is strictly increasing with respect to \(v,\allowbreak\) because its derivative is \(\ln ((1-\kappa /\allowbreak v)/\allowbreak (1-b))>0.\)\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}Large quotas and continuous extreme value distribution}
+Continue with the case of an empty core. Suppose \(u_{m}=(k-1)/\allowbreak h_{m}\to b\) and set \(\ell _{m}=\ln [(1-u_{m})/\allowbreak (1-b)].\) The standardized gap estimate gives \(\ell _{m}\to 0\) and \(h_{m}\allowbreak \ell _{m}^{2}\to \infty .\) On this scale the lattice spacing tends to zero.\par
+\par\smallskip{\centering\noindent \(\operatorname{Pr}[\ell _{m}(T-h_{m})\le x]\allowbreak \to\allowbreak \exp (-V\allowbreak \exp (-x)),\allowbreak x\) is any real number.\par}\smallskip
+To prove the relative accuracy of the tail ratio, write \(r=j(1-b)/\allowbreak [(h-j+1)b].\) In \(|h-h_{m}|\le C/\allowbreak \ell _{m},\allowbreak u=j/\allowbreak h\) and \(u_{m}\) differ by \(O(1/\allowbreak (h_{m}\ell _{m}))=o(\ell _{m}).\allowbreak h(1-r)^{2}\to \infty ,\allowbreak\) and \(b(1-r)/\allowbreak \ell _{m}\to 1;\allowbreak\) this holds consistently throughout the entire window.\par
+The ratio of the lth term below to the last term is the product of \(l\) adjacent ratios. For \(0\le l\le A_{0}/\allowbreak (1-r),\allowbreak\) this product equals \(r^{l}\allowbreak \exp (O(l^{2}/\allowbreak h+l/\allowbreak h)),\allowbreak\) because \(j\) and \(h-j\) are of the same order as \(h,\allowbreak\) and the change in the number of steps is \(O(l/\allowbreak h).\) When \(A_{0}\) is fixed, the error approaches zero consistently. The remainder is at most the corresponding geometric tail. First take the limit, then set \(A_{0}\to \infty ;\allowbreak\) the proportion of the last term to the entire tail is thus \((1-r)(1+o(1)).\)\par
+Iterating the preceding binomial-tail recurrence for \(F\) gives \(-\ln (F(h+1)/\allowbreak F(h))=\ell _{m}(1+o(1)).\) The ratio of single steps before and after the center tends to 1, hence \(mF(h_{m})\to 1.\) Multiply by \(\lfloor x/\allowbreak \ell _{m}\rfloor\) steps, and using the union-intersection method and the independence of \(m\) blocks, the continuous limit can be obtained. If \(k/\allowbreak \ln \allowbreak m\to \infty ,\allowbreak\) the binomial distribution gives \(h_{m}\sim k/\allowbreak b,\allowbreak\) so this conclusion holds. Any quota sequence can extract a subsequence of \(u<b\) or \(u=b\).\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Convert the precision of the expected value into the number of measurement cycles}
+Let there be an independent copy of the same quantum state used in each round; each item is an Pauli operator with eigenvalue \(\pm 1.\) Precisely independent extraction is performed. When one item occurs, the product of local readings yields an \(\pm 1\) sample, and its conditional mean is the expectation value of that item. The samples of different items on the same copy can be correlated.\par
+Here \(m\) counts requested Pauli observables. For nine words on each of \(m_{\rm supp}\) supports, the union bound has \(9m_{\rm supp}\) events. Write \(F_n\) for the maximum flow over failed request types subject to the projected multinomial capacities and total flow at most one, as in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R033}{R033}. It bounds the probability of any failure. The single-word tail \(F(h)\) has a different role.\par Given all settings, the Hoeffding inequality is applied to different copies of the same item, and then \(m\) terms are combined. If the absolute error requirement for \(j\) is \(\varepsilon _{j}\) and \(0<\delta <1,\allowbreak\) and the following integer quota is sufficient to meet all error requirements, the failure probability is at most \(\delta .\)\par
+\par\smallskip{\centering\noindent \(k_{j} = \lceil 2\allowbreak \ln (2m/\allowbreak \delta )\allowbreak / \varepsilon _{j}^{2}\rceil .\)\par}\smallskip
+The observation settings can be maintained until the quota is met, or the number of rounds \(n\) can be predefined. When the observation reaches the target, the stop rule relies solely on the settings, and the conditional estimation remains valid. The latter approach adds the upper bound \(F_{n}\) of the risk of not meeting the settings and the statistical failure probability \(\delta .\) The hit condition and reading accuracy thus form two steps that can be directly input into the algorithm.\par
+This conversion requires independent copy of the measurement model. The conclusion covers a conservative scheme with a given unknown state, a given target term, and error requirements. The optimal axis, reducing variance using state prior knowledge, and adaptive measurement represent distinct optimization problems.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Certified quantiles for a million-edge star}
+Each of 1,000,000 edges joins the common central qubit to a distinct leaf. Sample \(X,\allowbreak Y\) or \(Z\) independently and uniformly at each site in each step. Require at least 14 hits per specified pattern. A quantile is the first integer time at which the completion probability reaches the specified level.\par
+Request one pattern per edge, with the same center letter on every edge, for example \(XX\) throughout. The 5th, 50th and 95th percentiles are 275, 318 and 369.\par
+All nine patterns on every edge\par
+The 5th, 50th and 95th percentiles are 333, 358 and 398.\par
+In both cases the binomial center is \(h_{m}=104,\allowbreak\) hence the second-order centering is \(h_{m}/\allowbreak a=312.\) The quantiles use the exact finite formula. Count a single deficient private symbol with a binomial sum and a pair of deficient symbols with a multinomial sum. Three simultaneous deficits are impossible for \(h\ge 3k.\) If \(h<3k,\allowbreak\) full completion is impossible.\par
+Raise each conditional completion probability to the millionth power by repeated squaring, with outward rounding at every step on a grid of denominator \(2^{144}\). Accumulate the exact multinomial weights. For each reported \(n\) the certified upper bound at \(n-1\) is below the target and the lower bound at \(n\) reaches it. The accompanying independent calculation uses denominator \(2^{160}\) and reports the two bounding fractions.\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}Existing work on quantum measurement, covering array, and random codes}
+Huang, Kueng, and Preskill use the number of local Pauli settings hits for the observable estimation and de-randomization.\par
+Chandramouli, etc. investigated the coverage ratio and estimation correlation of random settings across all Pauli observable quantities in year. The inputs in this paper include specified local terms, item-by-item quotas, and sampling probabilities per site.\par
+Huang, Kueng and Preskill, Efficient estimation of Pauli observables by derandomization Chandramouli et al., Covering the Pauli Observables, 2026\par
+Calbert and Dougherty study covering arrays with high metrics, providing upper bounds for the design scale that occurs repeatedly in each combination. Falgas-Ravry, Larsson, and Markström study the collection time for obtaining random subsets at each step. Related original work on types and weighted witness methods includes thresholds for local properties of random codes and the mutual covering lemma. The deterministic risk planning in this paper utilizes the independence of actual sites and the projection present in the specified inputs.\par
+Calbert and Dougherty, Upper Bounds for Covering Arrays of Higher Index Falgas-Ravry et al., Speed and concentration of the covering time for structured coupon collectors Guruswami et al., Threshold rates for properties of random codes Liu, Yassaee and Verdú, Sharp Bounds for Mutual Covering\par
+\phantomsection\label{sec:argument-10}
+Without a core, when only one mode is required, the model is equivalent to an independent erasure: each receiver must accumulate \(k\) successes, and the time is the maximum value of the independent negative binomial waiting time. Swapna, Eryilmaz, and Shroff have studied the phase transition between block length and the number of receivers in broadcasting. Xie and Weber analyze the delay of independent erasure broadcasting. Yadgar, Cohen, and Gurewitz also investigate multicast trees with shared losses. In this paper, the attribution is verified accordingly, and it is shown that the uniform multi-symbol core on any quota column follows a joint normal limit and calculable finite quantiles.\par
+Swapna, Eryilmaz and Shroff, Throughput-Delay Analysis of Random Linear Network Coding for Wireless\par
+\par\smallskip{\centering\noindent Broadcasting\par}\smallskip
+Xie and Weber, Delay on broadcast erasure channels under random linear combinations Yadgar, Cohen and Gurewitz, Asymptotic Analysis for Reliable Data Dissemination in Shared loss Multicast\par
+\par\smallskip{\centering\noindent Trees\par}\smallskip
+\phantomsection\label{sec:argument-11}
+Python The reference program uses rational numbers to plan and verify the original and dual certificates. By taking the inclusion-exclusion of various hit events and then raising the power of the truncated multivariate counting polynomial, the finite false alarm probability is obtained. Node.js Independent enumeration of the full row settings for each site, cumulative saturation counting per round, and the two-body planning is compared with the exhaustive minimum cut. Test with different probabilities, different quotas, the same support conflict pattern, and mixed local degrees.\par
+For example, the hit probabilities for two independent single sites are 2/3 and 3/4, and the allocation amounts are 1 and 2. After three rounds, the exact failure probability is 3/16, and the planning upper bound is 167/864. The conditional formula for sharing core instances is combined with direct enumeration and round-by-round verification. Additionally, 3276 related configuration histories are examined individually to remove inequality constraints.\par
+Rational number planning, exact probability, graph threshold and percentile authentication procedures, independent row enumeration, network cut and percentile recomputation procedures Python verification results Node.js verification results\par
+The general threshold applies to bounded local degree, uniform upper and lower bounds for target symbol probabilities, independent sites and rounds, and any positive integer quotas. The percentile width theorem for all graphs centers on expected scores, and the sunflower limit law provides a more precise center. General topology remains open regarding the optimal additive error around the input planning threshold, as well as the graph-based threshold for any setting model with site-related characteristics.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \url{https://arxiv.org/abs/2611.23827}
+\item B. T. Swapna, Atilla Eryilmaz, Ness B. Shroff. \emph{Throughput-Delay Analysis of Random Linear Network Coding for Wireless Broadcasting}. \url{https://arxiv.org/pdf/1101.3724}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \url{https://arxiv.org/pdf/2611.23827}
+\end{enumerate}\endgroup
+\end{document}

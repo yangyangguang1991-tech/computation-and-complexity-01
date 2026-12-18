@@ -1,0 +1,71 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R006. Greedy laws on cycles, paths and trees with attached leaves},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R006}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Classical graph algorithms \hfill Prior cases and extensions\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Greedy laws on cycles, paths and trees with attached leaves\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For every integer \(k\ge2\), the uniform law on maximal independent sets of the cycle of length \(3k\) lies outside the closure of the attainable laws. We also treat paths, trees of radius at most two and positive activities on trees with a private leaf at every vertex.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} classical graph algorithms, from one event to variation distance.}\par
+\section{Hypotheses and scope}
+Credit Fairfax-Ball for that C6 bound, the P6 bound and star coronas including the corona of P3. The larger families, strict association and seven-vertex witness require separate comparison. Closure takes limits of fixed rate vectors. Mixing laws changes the model. A classification for all trees remains open.
+\paragraph{Prior work and scope.} The 4/45 six-cycle bound and the indicated short path and star-corona examples are due to Fairfax-Ball. A statement for an entire family requires a separate argument.
+\section{Mathematical argument}
+The three periodic dominating sets have probabilities whose product is at most \(3^{-3k}\) by the arithmetic-geometric mean inequality. With \(m(n)=m(n-2)+m(n-3)\) starting at 3,2,5, the variation gap is at least \(1/\allowbreak m(3k)-3^{-k}.\) At six vertices this recovers 4/45.
+\paragraph{From one event to variation distance.} If three probabilities have product at most \(3^{-3k},\allowbreak\) their minimum is at most \(3^{-k}\). Total variation dominates the shortfall on the corresponding singleton event. For \(k = 2\) there are five maximal independent sets, consisting of two alternating triples and three opposite pairs. Hence the shortfall is at least 1/5 \(-\) 1/9 \(=\) 4/45.
+\clearpage
+\section{Evidence and reproducibility}
+Evaluate the product estimate on the six-cycle and compare its gap with the formula for general \(k\). Check separately which claims use trees with attached leaves.
+\par\noindent The full proofs appear in \texttt{R006.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item John Fairfax-Ball. \emph{The total variation gap on the six-cycle}. \href{https://github.com/jfairfaxball-348/Inverse-Greedy/blob/9d9287177e4c9fd96099d9d429c698c4537142f8/proof/C6_TV_GAP.md}{Repository}.
+\item John Fairfax-Ball. \emph{Sharper bounds for the six-vertex path}. \href{https://github.com/jfairfaxball-348/Inverse-Greedy/blob/127fad9f64c93879e43524d52b23d24a020cece1/proof/P6_TV_SHARPENING.md}{Repository}.
+\item John Fairfax-Ball. \emph{Fast pairs and symmetry orbits}. \href{https://github.com/jfairfaxball-348/Inverse-Greedy/blob/b8788ce4ef563602285b0aee8acf3750360f7946/proof/S042_FAST_PAIR_AND_ORBITS.md}{Repository}.
+\item John Fairfax-Ball. \emph{Uniformising random greedy maximal independent sets on graphs with at most five vertices}. \href{https://arxiv.org/abs/2611.26675}{arXiv:2611.26675}.
+\item John Fairfax-Ball. \emph{Greedy Uniformity on Trees: Exact Obstruction and Near-Uniform Spiders}. \href{https://arxiv.org/abs/2610.02276}{arXiv:2610.02276}\enspace \href{https://arxiv.org/pdf/2610.02276}{Alternate link}.
+\item Mathew D. Penrose, Aidan Sudbury. \emph{Exact and approximate results for deposition and annihilation processes on graphs}. \href{https://arxiv.org/pdf/math/0503519}{arXiv:math/0503519}.
+\end{enumerate}\endgroup
+
+\end{document}

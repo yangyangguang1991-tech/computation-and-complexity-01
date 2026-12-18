@@ -1,0 +1,55 @@
+{
+  "schema": "k4-measurement-theorem-v1",
+  "edgeOrder": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "formula": "delta=min(1/2,(g-1)/(2g),(n-2+sMin)/(2(n+sMin))); omit absent odd cycles or admissible branch sets",
+  "definitions": {
+    "n": "sum(edge lengths)-2",
+    "g": "shortest odd cycle",
+    "sMin": "minimum cardinality S with L_ij >= 1+s_i+s_j and even L_ij-1-s_i-s_j"
+  },
+  "pathCriterion": {
+    "evenLength": "L=2k: p>=max(0,(2k+1)t-k)",
+    "oddLength": "L=2k+1: p<=min(t,k(1-2t))",
+    "domain": "0<=t<=1/2, 0<=p<=t",
+    "correlation": "r_0=t,r_L=p,0<=r_j<=t,max(0,3t-1)<=r_j+r_(j+1)<=t"
+  },
+  "construction": {
+    "branchPatterns": 16,
+    "maxRows": 11,
+    "arithmetic": "Exact BigInt rationals; phase-I simplex with Bland rule",
+    "path": "Conditional Markov bridges after sampling the shared branch pattern",
+    "coverage": "Exactly delta at every vertex",
+    "implementationVertexCap": 1000000
+  },
+  "dependencies": [
+    "the K4-subdivision argument in MANUSCRIPT.pdf",
+    "Barahona–Mahjoub 1994 classical facet completeness",
+    "Xu et al. 2026 equation (2) and Theorem 1"
+  ],
+  "scope": "Optimal delta for memoryless measurements; no claim of exact finite-sample constants, geometrically local circuit synthesis, or the general three-colour conjecture."
+}

@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Transitions in coherent photon exchange}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Transitions in coherent photon exchange}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Transitions in coherent photon exchange}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+
+
+\begin{abstract}
+We determine the order of the squared coherent response of an exact photon exchange at brightness penalties $\lambda$ of order $\sqrt k$, where $k$ is the exchanged photon number. A sequence of polynomial approximation thresholds specifies the exponent at each fixed ratio. Near each threshold an additional factor describes the crossover, even if the ratio approaches the threshold from alternating sides. The proof reduces cancellation of the first few spectral coordinates to a finite convex separation problem and controls the peak and integral norms of the remaining displacement matrix elements.
+\end{abstract}
+
+\section{The transition sequence}
+Let $C(z)$ be the one-mode projector onto
+$e^{-|z|^2/2}\sum_{m\ge0}z^m|m\rangle/\sqrt{m!}$. For each integer $k\ge1$ put
+\[
+ R_k(\lambda)=\inf_W\sup_z e^{-\lambda |z|^2}|\tr(C(z)W)|^2
+\]
+over Hermitian contractions exchanging $|0\rangle$ and $|k\rangle$ exactly. This is the problem of \cite{Threshold}, where the Gaussian limit treats $\lambda=o(\sqrt k)$. Here we consider the complementary discretely spaced spectrum. Write
+\[
+ w=\exp[-\operatorname{arcosh}(1+\lambda/2)],\qquad
+ b=\frac1{w\sqrt k},\qquad
+ D_J(c)=\min_{\substack{\deg P<J\\P(0)=1}}
+             \sum_{n\ge1}\frac{|P(n)|}{c^n\sqrt{n!}}\quad(J\ge1,\ c>0)
+\]
+using real polynomials. Put $D_0=+\infty$ and $c_0=+\infty$.
+For two positive quantities $\asymp$ means bounds in both directions up to constants independent of $k$ along the stated limit.
+
+\begin{theorem}\label{th:critical}
+For every $J\ge1$ the equation $D_J(c_J)=1$ has a unique solution. These solutions decrease strictly to zero.
+\begin{enumerate}
+\item If $\lambda/\sqrt k\to c\in(c_{J+1},c_J)$, $J\ge0$, then
+\[
+        R_k(\lambda)\asymp k^{-1/2} w^{k+2J}.
+\]
+\item If $\lambda/\sqrt k\to c_J$ for $J\ge1$, then
+\[
+        R_k(\lambda)\asymp k^{-1/2}w^{k+2J-2}
+                   \left(w^2+(\lambda/\sqrt k-c_J)_+^2\right).
+\]
+\end{enumerate}
+\end{theorem}
+The $w$ in the exponential factors must be evaluated at the actual $\lambda$. Neither the limiting ratio nor the first term of the expansion of $w$ can generally replace it. The implicit constants may depend on the limiting ratio.
+
+\begin{proof}[Properties of the thresholds]
+On a compact interval of positive $c$, evaluating a polynomial at $1,\ldots,J$ controls its coefficients uniformly by interpolation. The minimum is attained, and minimizers have uniformly bounded coefficients there by comparison with $P=1$. The series and its termwise derivative with respect to $c$ converge uniformly on bounded coefficient sets. Thus $D_J$ is locally Lipschitz and positive. For $d>c$ one has $D_J(d)\le(c/d)D_J(c)$, giving strict decrease and a linear lower bound on the absolute slope near a crossing. At infinity the constant polynomial gives convergence to zero. At zero the first $J$ evaluations cannot all be small since $P(0)=1$, giving divergence.
+
+Multiplying an optimizer by $1-tn$ at argument $n$ gives a competitor for $J+1$. The right derivative of its cost at $t=0$ is strictly negative by dominated convergence. Thus $D_{J+1}<D_J$. The polynomial $\prod_{j=1}^{J-1}(1-n/j)$ has modulus $\binom{n-1}{J-1}$ at integers $n\ge J$ and vanishes for $1\le n<J$. Dominated convergence with bound $2^n$ on the polynomial factor proves $D_J(c)\to0$ for fixed $c$, and hence $c_J\to0$.
+\end{proof}
+
+\section{Low spectral columns}
+Assume throughout that $\lambda/\sqrt k$ stays in a fixed compact subinterval of $(0,\infty)$. In particular $w\asymp k^{-1/2}$ and $b=\lambda/\sqrt k+O(k^{-1/2})$. In the matrix-unit chain $E_n=|n\rangle\langle n+k|$ define $D E_n=(2n+k)E_n$. By \cite[Lemma 2.1]{Gram}, the coherent Gram operator
+\[
+ G Y=\int_{\mathbb C} e^{-\lambda|z|^2} C(z)\tr(C(z)Y)\,\frac{d^2z}{\pi}
+\]
+acts on this chain by $S w^{D+1}S^*$ for a real unitary $S$.
+Write
+\[
+ \rho_n=w^n\sqrt{\binom{k+n}n}
+       =\frac{\prod_{i=1}^n\sqrt{1+i/k}}{b^n\sqrt{n!}} .
+\]
+For fixed $j$, the entries of $S E_j$ are $\rho_n P_{k,j}(n)$, where the $P_{k,j}$ are orthonormal polynomials for weights $\rho_n^2$, of degree $j$. In fact the kernel in \cite{Gram} gives the column $j=0$ with constant $(1-w^2)^{(k+1)/2}$. The recurrence obtained by applying $D S=S(S^*DS)$ then raises the degree by one at each step, since $S^* D S$ is tridiagonal with all off-diagonal entries on this chain nonzero.
+
+The coefficients of these fixed-degree polynomials are uniformly bounded and their leading coefficients are bounded away from zero. To verify this, for every fixed integer $p\ge0$ one has
+\begin{equation}\label{eq:weight}
+ \sum_{n\ge0}(1+n)^p\left|\rho_n-b^{-n}/\sqrt{n!}\right|=O_p(1/k).
+\end{equation}
+Indeed $\rho_{n+1}/\rho_n=b^{-1}\sqrt{1/(n+1)+1/k}$ stays below $1/2$ once both $n$ and $k$ are sufficiently large. All polynomial moments of $\rho$ are therefore bounded uniformly. Moreover $0\le \rho_n-b^{-n}/\sqrt{n!}\le \rho_n n(n+1)/(4k)$ by $\log(1+x)\le x$ and $1-e^{-x}\le x$. This proves \eqref{eq:weight}. Uniform positive definiteness of each fixed moment matrix follows already by restricting to finitely many initial points. Gram--Schmidt now proves the claimed conditioning.
+
+For $J\ge1$ let $D_{k,J}$ denote the same polynomial minimum as $D_J$ with weights $\rho_n$ and $D_{k,J}^{-}$ its version restricted to $1\le n<k$. By interpolation on the same $J$ fixed points the minimizers again have bounded coefficients for large $k$. Thus
+\begin{equation}\label{eq:distance}
+              D_{k,J}=D_J(b)+O_J(1/k),\qquad
+              D_{k,J}^{-}=D_J(b)+O_J(1/k)
+\end{equation}
+by \eqref{eq:weight} and the uniform geometric tail.
+
+\section{The response of one column}
+Write $\mathcal B Y(z)=\tr(C(z)Y)$ and $d\mu=d^2z/\pi$. For every fixed $j$ we claim
+\begin{align}
+ \|e^{-\lambda |z|^2/2}\mathcal B(S E_j)\|_\infty
+             &\le C_j w^{k/2+j} k^{-1/4},\label{eq:peak}\\
+ \|e^{-\lambda |z|^2/2}\mathcal B(S E_j)\|_{L^1(d\mu)}
+             &\le C_j w^{k/2+j+1} k^{1/4}.\label{eq:integral}
+\end{align}
+For arbitrary $j$ the bound with $k^{-1/4}$ removed and $C_j=1$ follows from the displacement calculation in \cite{Gram}. That calculation gives the modulus exactly as
+\[
+ \sqrt{1-w^2}\,w^{k/2+j}
+       \sqrt{\frac{j!}{(k+j)!}} e^{-x/2}x^{k/2}|L_j^{(k)}(x)|,
+ \qquad x=(1-w^2)|z|^2/w ,
+\]
+where $L_j^{(k)}$ has generating function
+$(1-t)^{-k-1}\exp[-xt/(1-t)]$. The formula follows also by extracting the two coefficients in the exponential generating function of the displacement. We supply uniform estimates for this Laguerre factor.
+
+For $y=(x-k)/\sqrt k$ we have
+$|L_j^{(k)}(x)|\le C_j k^{j/2}(1+|y|)^j$.
+Indeed put $t=s/\sqrt k$ in the generating function. The log has coefficient $((k+1)/m-x)k^{-m/2}$ at $s^m$ for $m\ge1$, bounded by $C(1+|y|)$ including $m=1$ by cancellation. Exponentiating through fixed degree gives the claim. Further, Stirling's bound gives
+\[
+ e^{-x/2}x^{k/2}/\sqrt{k!}\le C k^{-1/4}
+              \exp[-c\min(y^2,|y|)]
+\]
+since $v-\log(1+v)\ge c'\min(v^2,|v|)$ for $v>-1$, applied at $v=y/\sqrt k$. The ratio $\sqrt{k!/(k+j)!}\le k^{-j/2}$ absorbs the remaining powers. This proves \eqref{eq:peak}. Integrating with radial measure $w\,dx/(1-w^2)$ and $dx=\sqrt k\,dy$ proves \eqref{eq:integral}.
+
+\section{Cancellation and its converse}
+Denote by $R(W)$ the squared response in the definition of $R_k(\lambda)$. Take a polynomial $P$ attaining $D_{k,J}$, and put $v=\sum_{n\ge0}\rho_n P(n)E_n$. The zeroth coefficient is one, so by the exchange and contraction properties
+\[
+            (1-D_{k,J})_+\le|\tr(W^\dagger v)|.
+\]
+Also $v=\sum_{j<J} t_j S E_j$ with uniformly bounded coefficients. Use $v=G Y$ with $Y=\sum_{j<J} t_j w^{-(2j+k+1)}S E_j$. The integral is trace-norm convergent. By \eqref{eq:integral},
+\[
+ |\tr(W^\dagger v)|\le R(W)^{1/2}\sum_{j<J}
+          |t_j|w^{-(2j+k+1)} C_j w^{k/2+j+1} k^{1/4}
+      \lesssim_J R(W)^{1/2} w^{-k/2-J+1} k^{1/4}.
+\]
+This applies to any $W$ in the experiment, irrespective of other matrix entries. Hence
+\begin{equation}\label{eq:lower}
+         R_k(\lambda)\gtrsim_J k^{-1/2} w^{k+2J-2}(1-D_{k,J})_+^2 .
+\end{equation}
+
+For the construction put $U=\sum_{n=0}^{k-1}d_n E_n$ with $d_0=1$ and $-1\le d_n\le1$ real. The edges have disjoint endpoints, so $U+U^\dagger$ is admissible. Define $y_j=\langle S E_j,U\rangle$. For any fixed $l\ge0$,
+\begin{equation}\label{eq:remainder}
+ \left\| e^{-\lambda |z|^2/2}
+       \sum_{j\ge l} y_j\mathcal B(S E_j)\right\|_\infty
+          \lesssim_l k^{-1/4} w^{k/2+l}.
+\end{equation}
+Indeed each of the first two coefficients $y_l,y_{l+1}$ is bounded by the uniform moment bounds for $\rho_n$ and the polynomial coefficient bounds. Use \eqref{eq:peak} for them. For the rest, Cauchy--Schwarz, $\|U\|_{\HS}\le\sqrt k$ and the general displacement bound give $O(\sqrt k\,w^{k/2+l+2})$, which suffices.
+
+For $J\ge1$, there exist such $d_n$ with $y_j=0$ for $j<J-1$ and $|y_{J-1}|\le e$ if and only if every polynomial $P=\sum_{j<J}t_j P_{k,j}$ satisfies
+\begin{equation}\label{eq:zonotope}
+              |P(0)|\le\sum_{1\le n<k}\rho_n|P(n)|+e|t_{J-1}|.
+\end{equation}
+This is finite-dimensional separation. The vector of zeroth-row entries of the first $J$ columns must belong to the sum of the symmetric segments generated by rows $1,\ldots,k-1$ and the segment of radius $e$ along the last coordinate. Their support functions give exactly \eqref{eq:zonotope}. In particular if $D_{k,J}^{-}\ge1$ we can make the first $J$ coefficients zero.
+
+\section{Completion at and between transitions}
+Suppose first $c\in(c_{J+1},c_J)$. Then $D_{J+1}(c)<1$, so \eqref{eq:lower} with $J+1$ gives the required lower bound by \eqref{eq:distance}. If $J>0$, $D_J(c)>1$ permits cancellation of all first $J$ coefficients. For $J=0$ no cancellation is needed. Apply \eqref{eq:remainder} with $l=J$ and double the bound for the adjoint. This proves the first formula.
+
+Suppose now $\lambda/\sqrt k\to c_J$. Here $D_{J+1}(c_J)<1$ and $D_{J-1}(c_J)>1$. We claim \eqref{eq:zonotope} holds for $e=C(1-D_{k,J}^{-})_+$ with a fixed $C$. Normalize each polynomial needing a positive error to $P(0)=1$. Since its truncated sum is below one, interpolation bounds all its coefficients. For this family $|t_{J-1}|$ stays uniformly away from zero. Otherwise along a subsequence $P$ converges coefficientwise to a polynomial of degree below $J-1$, of constant coefficient one and cost at most one at $c_J$, impossible. For $J=1$ the constant coefficient alone gives the assertion. Thus the claimed $e$ covers the entire possible deficit. By \eqref{eq:peak} for $j=J-1$ and \eqref{eq:remainder} with $l=J$,
+\[
+ R_k(\lambda)\lesssim_J k^{-1/2}w^{k+2J-2}
+                          \left(w^2+(1-D_{k,J}^{-})_+^2\right).
+\]
+Conversely \eqref{eq:lower} for $J$ and $J+1$ bounds $R_k(\lambda)$ below by a constant times the same expression with $D_{k,J}$ replacing $D_{k,J}^{-}$. Finally
+\[
+             (1-D_J(x))_+\asymp_J (x-c_J)_+
+\]
+locally by Section 1. By \eqref{eq:distance} and $|b-\lambda/\sqrt k|=O(w)$, either deficit differs from $(1-D_J(\lambda/\sqrt k))_+$ by $O(w)$. The $w^2$ term absorbs this perturbation in both directions. This proves Theorem~\ref{th:critical}.
+
+
+\section{Four rigorous numerical brackets}
+The following intervals are open. Each row lists the positive integer roots of a test polynomial $P(n)=\prod_{j\in Z}(1-n/j)$.
+\[
+\begin{array}{c|cc|l}
+ J & \text{lower endpoint} & \text{upper endpoint} & Z\\\hline
+ 1 & 1.6437513 & 1.6437514 & \varnothing\\
+ 2 & 1.0513536 & 1.0513537 & 3\\
+ 3 & 0.8021218 & 0.8021219 & 2,5\\
+ 4 & 0.6674961 & 0.6674962 & 2,5,8
+\end{array}
+\]
+Here is the certificate reproduced by \texttt{optics\_threshold\_check.py}. For each lower endpoint put $v_n=c^{-n}/\sqrt{n!}$ and $N=64$. For $j\in Z$ let
+\[
+ L_j(n)=\frac{n}{j}\prod_{i\in Z\setminus\{j\}}\frac{n-i}{j-i}.
+\]
+The script checks
+\[
+  \sum_{n=1}^N v_n |P(n)|>1,\qquad
+  \left|\sum_{1\le n\le N,\, n\notin Z}
+             v_n\operatorname{sgn}(P(n)) L_j(n)\right|<v_j
+                       \quad (j\in Z).
+\]
+Every feasible perturbation equals $\sum_{j\in Z}a_j L_j$. At the roots its absolute-value cost increases by $\sum v_j |a_j|$, which covers any possible decrease elsewhere by the second inequality and convexity. Thus the truncated minimum exceeds one, implying the same for the infinite minimum.
+
+At each upper endpoint use the same $P$ with the new weights. For $n>N$ one has $|P(n)|\le n^{J-1}$ and successive terms of $v_n n^{J-1}$ decrease by at least a factor two. Adding twice the first such term to the finite cost still gives a value below one. All square roots of factorials are enclosed by scaling by $10^{42}$, using integer square root and rounding outwards. Only integers and rational numbers enter these comparisons.
+
+\paragraph{Limits.}
+These estimates give multiplicative bounds up to constants. They concern one prescribed photon exchange in a fixed mode. The simultaneous testing problem over all channels is larger. Sharp prefactors, estimates uniform in growing transition index and the value of the full testing problem at critical penalties are left open in this paper.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Gram} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R082}{R082}. \emph{Sharp exponents for coherent channel tests}.
+\bibitem{Threshold} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R083}{R083}. \emph{A Hermite threshold for hiding photon exchange}.
+\end{thebibliography}
+\end{document}

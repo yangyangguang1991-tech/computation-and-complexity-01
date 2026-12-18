@@ -1,0 +1,330 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R049. A 17-bit counterexample for the binary erasure channel},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R049}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Covering and coding\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R049}{R049}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}A 17-bit counterexample for the binary erasure channel\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+Six equiprobable messages, independent erasures at 3/4 and optimal decoding give \(P_{\rm e}(A)-P_{\rm e}(B)=2959011/34359738368>0\). This refutes Conjecture 55 in the 2018 journal version.
+\end{abstract}
+\noindent\textbf{Keywords.} covering and coding, decoding by distinct projections.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Erasure decoding, projection covers and maximal codes}
+A proposed full solution for optimal five- and six-message codes, and limits for linear measurement tables\par
+When six equiprobable messages are transmitted and the receiver can identify erased positions, can one fixed binary codebook be optimal at every erasure probability? The length-17 comparison excludes the specified codebook at one erasure probability. Excluding a third codebook optimal throughout the interval requires the separate full-class optimization below. The manuscript proposes a selection rule for all lengths and identifies when a change of codebook with the erasure probability would be necessary.\par
+The argument proposes a proof of Conjecture 54 in the 2018 journal paper by Lin, Moser and Chen. It refutes Conjecture 55 by a finite example and proposes a replacement covering the original quantifiers. The broader argument also challenges the authors' 2012 extension to arbitrary message counts. It allows nonlinear competing codes. These general claims require separate review.\par
+
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}The problem and the original literature}
+Let \(M\) be the number of equally likely messages. Each message is represented by a binary row of length \(n\). Each coordinate is independently erased with probability \(\varepsilon ,\allowbreak\) and the receiver knows which positions are erased. The goal is to achieve the average message error probability for optimal decoding.\par
+Theorem 29 of the 2012 conference paper and Theorem 55 of the 2014 Final Report (PDF \(p\). 29) state optimality for five and six messages at lengths divisible by 10. The 2018 journal article lists this as Conjecture 54 and treats the other lengths in Conjecture 55. We follow the journal numbering.\par
+The 2014 versions of Chen, Lin and Moser use different numbering. For five and six messages at multiples of ten, compare the \href{https://moser-isi.ethz.ch/docs/papers/chen-lin-smos-2014-4.pdf\#page=29}{April manuscript, Theorem 52, p.~29} and \href{https://moser-isi.ethz.ch/docs/papers/chen-lin-smos-2014-4.pdf\#page=41}{equation (217), p.~41} with the \href{https://moser-isi.ethz.ch/docs/papers/chen-lin-smos-2014-6.pdf\#page=29}{November Final Report, Theorem 55, p.~29} and \href{https://moser-isi.ethz.ch/docs/papers/chen-lin-smos-2014-6.pdf\#page=43}{equation (223), p.~43}. The minimization requires care. For ten positive numbers of fixed product, their sum is subtracted in the displayed bound. Making them equal maximizes this lower bound. Start with ten copies of 2 and replace the first two by 1 and 4. The product is unchanged and the lower bound decreases by 1. That step therefore cannot establish the required minimization. The manuscript proposes a separate proof below.\par
+2012 conference paper, Theorem 29 and Conjecture 30\par
+2014 Final Report, Theorem 55 on PDF \(p\). 29 and the argument after (223) on \(p\). 43. 2018 journal article, pp. 5207–5208, equations (139)–(141)\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Proposed conclusions and code selection rules}
+Proposed Theorem 1. For \(M = 5\) or 6, any \(n \ge 3\) and \(0 \le \varepsilon \le 1\), write \(n = 10\tau +r\) with \(0 \le r < 10\). The next two pages give the proposed optimal designs. For five messages at every length, and for six messages when \(r \ne 7\), one table is claimed to be optimal simultaneously for all \(\varepsilon .\) For \(r = 0\) a fair balanced design is claimed to be optimal and, for \(0 < \varepsilon < 1\), unique up to row and column permutations and independent column complements.\par
+For six messages with \(r = 7\) take \(B\) from the tables with all columns balanced and A from the tables with no constant column and at least one unbalanced column. The proposed argument optimizes each class separately and then compares them. For \(\tau = 0\), A always attains the optimum. For \(\tau \ge 1\) the argument gives a unique switch in the open interval, with strict preference for A at low erasure probability and \(B\) at high erasure probability.\par
+\par\smallskip{\centering\noindent At \(\varepsilon = 0\) or \(1\) either table can be used.\par}\smallskip
+A balanced column has counts of zeros and ones differing by at most one. The original paper calls it a weak flip. A design is fair if all balanced column types occur equally often. Independently complement each column to make the first row zero. Read its \(M\) binary digits from top to bottom, most significant bit first, to obtain the decimal column number.\par
+The proof also proposes a stronger comparison at each layer. For any number of retained positions, chosen uniformly among subsets of that size, the same table would remain optimal within its branch. This all-length argument requires review separately from the finite counterexample.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Construction for five messages}
+Index the following column labels from 0 through 9 in the order shown. Start with \(\tau\) copies of each column and make the adjustments in the table.\par
+A minus sign cancels only the next index. The order of the columns is immaterial.\par
+\par\smallskip{\centering\noindent \(3,\allowbreak 5,\allowbreak 6,\allowbreak 7,\allowbreak 9,\allowbreak 10,\allowbreak 11,\allowbreak 12,\allowbreak 13,\allowbreak 14.\)\par}\smallskip
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+\(r\) & Additional indices & \(r\) & Additional indices\\
+\(0\) & none & \(5\) & \(01245\)\\
+\(1\) & \(0\) & \(6\) & \(012457\)\\
+\(2\) & \(012-3\) & \(7\) & \(0124589\)\\
+\(3\) & \(014\) & \(8\) & \(00124589\)\\
+\(4\) & \(0149\) & \(9\) & \(012345678\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+For \(n=12\) start with the ten distinct columns. Add columns 3, 5 and 6 and remove column 7. Since \(n\ge 3\) the case requiring a deletion never occurs with \(\tau =0.\) For \(r=8\) add index 0 twice.\par
+This agrees with (139) in the cited paper. For all ten residues, the argument below counts the coordinates on which every pair and every triple of rows agrees. The table specifies one proposed optimum per residue. Uniqueness is not asserted for all nonzero residues.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Construction for six messages}
+Take \(\tau\) copies of each of the ten column types below, indexed from zero. The asterisk denotes the extra column with decimal label 30, or 011110 in binary.\par
+\par\smallskip{\centering\noindent \(7,\allowbreak 11,\allowbreak 13,\allowbreak 14,\allowbreak 19,\allowbreak 21,\allowbreak 22,\allowbreak 25,\allowbreak 26,\allowbreak 28.\)\par}\smallskip
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+\(r\) & Additional indices & \(r\) & Additional indices\\
+\(0\) & none & \(5\) & \(01457\)\\
+\(1\) & \(0\) & \(6\) & \(012457\)\\
+\(2\) & \(01\) & \(7A\) & \(012457*\)\\
+\(3\) & \(015\) & \(7B\) & \(0124573\)\\
+\(4\) & \(0157\) & \(8\) & \(01234567\)\\
+* & label \(30\) & \(9\) & \(012345678\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Table A follows (141) in the paper. Table \(B\) replaces just 30 by 14. All other entries agree with (140). In columns 7, 11 and 21 the rows read 000, 001, 010, 101, 110 and 111, so these three columns distinguish all messages.\par
+Fix a table and retain exactly the coordinates in \(S\). A decoder can recover one message from each distinct projection.\par
+The conditional success probability is therefore the number of distinct projections divided by \(M\). This identity also relates measurement coverage to erasure decoding.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}An exactly reproducible counterexample}
+Let \(M=6,\allowbreak n=17\) and \(\varepsilon =3/\allowbreak 4.\) Take one copy of each of the ten balanced columns and add labels 7, 11, 13, 19, 21 and 25. Complete A with column 30 and \(B\) with column 14. Let \(V(S)\) count the distinct projections of the six rows on retained positions \(S\).\par
+\par\smallskip{\centering\noindent P(error) \(=\allowbreak \sum _{S}\allowbreak (6-V(S))\allowbreak \cdot\allowbreak 3^{17-|S|}\allowbreak / (6\cdot 4^{17}).\)\par}\smallskip
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Table & Error numerator & Common denominator\\
+A & \(11,\allowbreak 060,\allowbreak 999,\allowbreak 631\) & \(103,\allowbreak 079,\allowbreak 215,\allowbreak 104\)\\
+\(B\) & \(11,\allowbreak 052,\allowbreak 122,\allowbreak 598\) & \(103,\allowbreak 079,\allowbreak 215,\allowbreak 104\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The numerator for \(B\) is smaller by 8,877,033. Direct enumeration of all 131,072 retained sets for each table avoids inclusion–exclusion. Thus A is strictly suboptimal, refuting Conjecture 55 in the journal version. This calculation alone leaves open whether a third table improves on \(B\) and when A regains the advantage.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Dependence on the erasure probability}
+Set \(x=1/\allowbreak \varepsilon >1.\) Multiply the difference P(error for \(A)-P(\)error for \(B)\) by \(6/\allowbreak \varepsilon ^{n}.\) Counting the column labels in the inclusion–exclusion formula below gives\par
+\par\smallskip{\centering\noindent \((x-1)\allowbreak h_{\tau}(x),\allowbreak h_{\tau}(x)=1-2x^{\tau}+(3-2x)x^{4\tau +2}.\)\par}\smallskip
+For \(\tau =0,\allowbreak h_{0}=-(x-1)^{2}(2x+1).\) For \(\tau \ge 1\) we have \(h_{\tau}(0)=1,\allowbreak h_{\tau}(1)=0,\allowbreak h' _{\tau}(1)=2\tau\) and \(h_{\tau}(3/\allowbreak 2)<0.\) Descartes’ rule of signs allows at most three positive roots. Hence there is one in (0,1), one at 1 and one in (1,3/2).\par
+Write \(x_{\tau}\) for the largest root. For \(0<\varepsilon <1,\allowbreak\) A wins when \(\varepsilon <1/\allowbreak x_{\tau}\) and \(B\) wins when \(\varepsilon >1/\allowbreak x_{\tau}.\) Substitution at the root yields\par
+\par\smallskip{\centering\noindent \(h_{\tau +1}(x_{\tau}) = 2(x_{\tau})^{\tau}\allowbreak ((x_{\tau})^{4}-x_{\tau})\allowbreak -\allowbreak ((x_{\tau})^{4}-1) > 0.\)\par}\smallskip
+Indeed, \(x_{\tau}>1\) and \(2(x^{4}-x)>x^{4}-1\) for \(x>1\). Thus the roots increase with \(\tau .\) For every fixed \(1<x<3/\allowbreak 2\) the final term eventually dominates, so \(x_{\tau}\) tends to 3/2 and the erasure threshold decreases to 2/3.\par
+\phantomsection\label{sec:argument-8}
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.94\linewidth,height=.55\textheight,keepaspectratio]{figure-01.png}}\par\medskip
+\subsection*{\raggedright\color{ink}Location of the transition}
+For a fixed length choose A to the left of the marked threshold and \(B\) to the right. The markers use 60 steps of rational bisection. The exact criterion is the sign of \(h_{\tau}.\)\par
+For \(n=17\) the threshold is approximately 0.7314015. At low erasure probabilities the original choice A wins this comparison, so testing only that range can miss the counterexample.\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}Integer inequalities for all erasure probabilities}
+Replace every constant column by a nonconstant one. The number of distinct projections cannot decrease for any retained set. If \(0<\varepsilon <1\) there is strict improvement when this is the only retained column. For six rows a nonbalanced replacement can use a 2–4 split. Thus we restrict to nonconstant columns, allowing repeated rows in comparisons.\par
+For a subset I of messages, let \(y(I)\) count columns on which every row of I agrees. Use \(z,\allowbreak u,\allowbreak v\) and \(w\) for subsets of sizes 2, 3, 4 and 5. The notation \(\Sigma \pm\) indicates an alternating sum starting positively with pairs and ending with the full row set. Write \(P\) for the error probability.\par
+{\small\noindent\hspace*{1em}\(M\allowbreak P\allowbreak / \varepsilon ^{n} = \Sigma \pm\allowbreak x^{y},\allowbreak x=1/\allowbreak \varepsilon .\)\par}
+Each group of identical projections contributes its size minus one errors. Apply inclusion–exclusion to subsets of each group. With \(x=1+t,\allowbreak\) the coefficient of \(t^{j}\) is the sum over all j-element supports of \(M\) minus the number of distinct projections. The constant and linear coefficients cancel in comparisons because their values are \(M-1\) and \(n(M-2),\allowbreak\) respectively.\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}Discrete kernels and layerwise domination}
+For integers \(k\ge 0\) put \(\varphi _{k}(y)=C(\max (y-k,\allowbreak 0),\allowbreak 2),\allowbreak\) where \(C\) denotes a binomial coefficient. For every nonnegative integer \(y,\allowbreak\)\par
+\par\smallskip{\centering\noindent \(x^{y} = 1+y\allowbreak t+t^{2}\allowbreak \varphi _{0}(y)+t^{3}\allowbreak \sum _{k\ge 1}\allowbreak x^{k-1}\allowbreak \varphi _{k}(y).\)\par}\smallskip
+Multiply both sides by \(x-1\) and collect terms, or take three forward differences in \(y\). If the competitor has \(S_{k}=\Sigma \pm\allowbreak \varphi _{k}(y)\) at least as large as the candidate for each \(k,\allowbreak\) its total error count is at least as large for every number of retained coordinates.\par
+Let \(D_{k}\) be the competitor’s \(S_{k}\) minus the candidate’s, and use stars for candidate counts. We first establish \(D_{0}\ge 0.\) Integer endpoint tests then reduce the remaining comparisons for all \(k\) and all lengths to finitely many cases. Every \(\varphi\) is evaluated at an integer.\par
+In particular, the proposed candidate list still suffices for any distribution of the number of retained coordinates, provided their locations are uniform conditional on that number. When \(r=7\) the two branches can win on different layers. Weight all layers by the given distribution before selecting a table.\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}The two-column cost for five rows}
+For every pair of columns count how many of the four binary patterns are absent. Let \(E\) be the sum of these deficits. Then \(S_{0}=E+(M-4)C(n,\allowbreak 2).\)\par
+Up to complementation a column is a bipartition of the rows. For five rows its smaller part is a singleton or a two-element set, called an edge.\par
+Replace a singleton column by a uniformly random one of the ten edges. Its expected deficit against another singleton is 1 and against an existing edge is \((2+3)/\allowbreak 10=1/\allowbreak 2.\) The original deficit against any other column was at least 1, so successive replacements never increase expected cost. The last saves at least \((n-1)/\allowbreak 2.\)\par
+Once all columns are edges, let \(b\) be their ten multiplicities and A the adjacency matrix joining disjoint edges. Equal edges have deficit 2, disjoint edges have deficit 1 and all other pairs have deficit 0. Thus\par
+\par\smallskip{\centering\noindent \(E+n=b^{T}(2I+A)b/\allowbreak 2 \ge n^{2}/\allowbreak 4.\)\par}\smallskip
+Counting common disjoint edges gives \(A^{2}=2I-A+J,\allowbreak\) with \(J\) the all-ones matrix. The eigenvalue on constants is 3. On their orthogonal complement the only possible eigenvalues are 1 and \(-2\). This proves the inequality. Round up since \(E\) is integral. The five-message construction attains \(\lceil n^{2}/\allowbreak 4\rceil -n.\) Adding all ten columns affects only the constant component, so checking ten residues suffices.\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}The two-column cost for six rows}
+There are ten balanced 3–3 splits, fifteen 2–4 splits and six singleton splits. Two distinct balanced types realize every pattern. Equal types miss two. Thus for an entirely balanced table \(E+n\) is the sum of squares of the ten multiplicities. Distributing these as evenly as possible gives\par
+\par\smallskip{\centering\noindent \(U(n)=10\tau ^{2}+2\tau r+r.\)\par}\smallskip
+All entirely balanced candidates attain this value. Replace singleton columns in turn by uniformly random 2–4 splits. The expected deficit is 1 against another singleton, 4/10 against a balanced split and \((2+6)/\allowbreak 15\) against a split with a two-element smaller side. The last replacement saves at least \(7(n-1)/\allowbreak 15.\)\par
+With no singletons, write \(b_{i}\) for the balanced multiplicities and \(c_{P}\) for the multiplicity of a two-element smaller side \(P\). Set \(Y=\sum _{P}\allowbreak c_{P}\). Let \(g_{i}\) sum the multiplicities of pairs \(P\) contained in one part of the ith balanced split. Each \(P\) contributes to four \(g_{i}\). Distinct pairs \(P,\allowbreak Q\) occur together once if they intersect and twice if disjoint.\par
+Two distinct two-element sides incur zero deficit when they intersect and deficit 1 when disjoint. Summing over unordered pairs gives\par
+\par\smallskip{\centering\noindent \(E+n = \sum\allowbreak b_{i}^{2} +\allowbreak \sum b_{i}g_{i} +\allowbreak \sum c_{P}^{2} +\allowbreak \sum _{P\cap Q=\emptyset}\allowbreak c_{P}\allowbreak c_{Q}\).\par}\smallskip
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}Reduction to two six-row candidates}
+Completing the square expresses the preceding sum as \(\sum (b_{i}+g_{i}/\allowbreak 2)^{2}\) minus half the sum of \(c_{P}\allowbreak c_{Q}\) over distinct intersecting pairs. Therefore\par
+\par\smallskip{\centering\noindent \(E+n \ge (n+Y)^{2}/\allowbreak 10\allowbreak -\allowbreak Y^{2}/\allowbreak 4.\)\par}\smallskip
+For \(n\ge 8\) and \(1\le Y\le n\) this concave quadratic takes its minimum at an endpoint. Its ceiling is at least \(U(n).\) Indeed for \(n\ge 14\) its endpoint excesses over \(n^{2}/\allowbreak 10\) are \(n/\allowbreak 5-0.15\ge 2.5\) and \(n^{2}/\allowbreak 20.\) Direct substitution handles 8 through 13. If \(Y=0\) the balanced optimum was already proved.\par
+For \(r=7\) and \(\tau \ge 1\) the unbalanced branch requires \(E+n\ge U(n)+2\tau .\) For \(Y\ge 2\) substitute 2 and \(n\). A singleton would save more than \(2\tau\) upon replacement. If \(Y=1,\allowbreak\) remove that column and minimize \(\sum b_{i}^{2}+\sum\allowbreak b_{i}g_{i}\). Assign \(\tau\) to each of the four types with \(g_{i}=1\) and \(\tau +1\) to each remaining type. These are the least available marginal costs in order. This is precisely A.\par
+Thus \(D_{0}\ge 0.\) Direct enumeration covers both message counts for \(n=3\) through 7. It remains to consider \(n\ge 8.\)\par
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}Comparison of the lower tail of small \(k\)}
+Here, \(P_{i}\) represents the sum of \(\varphi _{k}\) in the \(i\) layer. Let \(c=C(k+1,\allowbreak 2)\) and \(b(y)=C(\max (k-y,\allowbreak 0)+1,\allowbreak 2)\) be defined accordingly. Each term is as follows\par
+\par\smallskip{\centering\noindent \(\varphi _{k}(y)=\varphi _{0}(y)-ky+c-b(y).\)\par}\smallskip
+Linear and constant terms cancel out when the two tables are subtracted. Taking a stratified average of all subsets, \(b_{i},\allowbreak\) and since \(y\) decreases with the inclusion relationship, we have \(0\le b_{2}\le b_{3}\le b_{4}\le b_{5}\le c.\)\par
+If \(k\le \min \allowbreak u^{*},\allowbreak\) the difference between the two tables is \(D_{0}\) plus the following non-negative compensation. At five elements\par
+\par\smallskip{\centering\noindent \(10(b_{3}-b_{2})+5(c-b_{4}).\)\par}\smallskip
+When there are six rows of pure balanced candidates,\par
+\par\smallskip{\centering\noindent \(20b_{3}-15b_{2}+15(c-b_{4})-6(c-b_{5}).\)\par}\smallskip
+In six rows of A candidates, there is exactly one \(v*=1;\allowbreak\allowbreak k\) must be subtracted from the above expression. Since the competitors are in the same branch, there must be \(v>0\).\par
+If all are \(w=0,\allowbreak\) the quadric term is at least \(k;\allowbreak\) if there is \(w>0,\allowbreak\) then \(c-b_{4}\ge c-b_{5},\allowbreak\) and the sum of the latter two terms is at least 9k/6. Therefore, the conclusion remains the same.\par
+\phantomsection\label{sec:argument-15}
+\subsection*{\raggedright\color{ink}The two additional endpoints of the five-line}
+For \(r=2\) or 8 the range of \(u^{*}\) for the five-row candidate is 2. We must also handle \(k=\max \allowbreak u^{*}-1,\allowbreak\) namely \(\tau\) and \(\tau +1\) respectively. The candidate lower-tail triple sums are 1 and 3 respectively. If a competitor has a singleton side, \(D_{0}\) is at least \((n-1)/\allowbreak 2,\allowbreak\) sufficient to offset the difference.\par
+In the entirely balanced table, \(u\) equals the sum of the weights of ten edges \(b_{i},\allowbreak v=0.\) Moreover, \(z_{e}\) is equal to the sum of the weight of edge \(e\) itself and the weights of its three disjoint neighbors in the graph, hence \(b(b_{e})-b(z_{e})\) is non-negative for each term. If there is \(z_{e}<k,\allowbreak\) then this point and its neighbors all belong to the low set \(\{i:b_{i}<k\}.\)\par
+If there are high points, then at least three low points are adjacent to the high points, and each contributes a lower tail difference of at least 1. The reason is that removing these boundary points would separate \(e\) from the high points, and the Petersen graph remains connected after removal of at most two vertices. Whether the two edges intersect or do not intersect, simply remove 12, 13, or 12, 34 respectively for verification. If all points are low points, the total weight is at most \(10(k-1),\allowbreak\) which is less than \(n\). Therefore, when there is a low point \(z,\allowbreak\) it is already sufficient.\par
+\phantomsection\label{sec:argument-16}
+\subsection*{\raggedright\color{ink}The last two integer cases for low-end comparison}
+If all arguments \(z\) are at least \(k\), each term \(b(z)\) vanishes and the competitor has zero lower tail. For \(r=2,\allowbreak\) if at least one \(b_{i}<\tau\) exists, then a compensation has been provided. Otherwise, the total number 2 is obtained by subtracting \(\tau\) from each weight, yielding a non-negative vector \(d\). Since \(n\) is even, according to the previous quadratic expression,\par
+\par\smallskip{\centering\noindent \(D_{0} = d^{T}(2I+A)d/\allowbreak 2\allowbreak -\allowbreak 1 \ge 1.\)\par}\smallskip
+Even when the total 2 is split between two distinct points, the sum of squares is at least 2. For \(r=8\) put \(d=(\tau +1)1-b.\) We still have \(\sum d_{i}=2,\allowbreak\) allowing negative values. The competitor's lower tail for triples is the sum of \(C(d_{i}+1,\allowbreak 2)\) over positive \(d_{i},\allowbreak\) at least 2. At equality 2 the quantities \(d\) are nonnegative, so the previous formula again gives \(D_{0}\ge 1.\) Otherwise the sum is at least 3. This settles every lower-end comparison.\par
+To avoid confusion in notation, \(b(y)\) above is always the lower tail function, and \(b_{i}\) is the edge weight number in the five-line entirely balanced discussion. After removing any constant vector from the quadratic equation, since the sum of \(2I+A\) equals 5, the difference with respect to \(n^{2}/\allowbreak 4\) remains unchanged. This also explains why the same formula is used twice.\par
+\phantomsection\label{sec:argument-17}
+\subsection*{\raggedright\color{ink}Why only the ends of the intermediate interval need to be checked}
+For \(k\ge 1\) and \(\varphi _{k},\allowbreak\) the second-order central difference is an indicator of \(y\ge k+1.\) Let \(N_{i}\) represent the number of subsets at the ith layer that satisfy this condition. The inclusion edges from the ternary set to the quartic set give \(N_{3}\ge N_{4},\allowbreak\) because each valid quartic set corresponds to four valid ternary sets, and each ternary set can be extended upward at most three times.\par
+For max \(u^{*}\le k\le \min \allowbreak z^{*}-1,\allowbreak\) the candidate second-order difference is exactly \(C(M,\allowbreak 2).\) The second-order difference of the competitor is at most this value, due to \(N_{2}\le C(M,\allowbreak 2),\allowbreak -N_{3}+N_{4}\le 0,\allowbreak\) and \(-N_{5}\) in six rows. Therefore, \(D_{k}\) is discrete and concave over the entire interval from max \(u^{*}-1\) to min \(z^{*},\allowbreak\) provided the endpoints are non-negative.\par
+The left side has been proven, as the range of candidate triples is typically at most 1, and two exceptions have been handled separately. For the right side and beyond, if \(k\ge \max \allowbreak z^{*}-1,\allowbreak\) then all \(\varphi\) values of the candidate are zero. On the calculation below, it is proven that the competitors are interlaced and non-negative. The remaining \(k\) corresponds to min \(z^{*}\) through max \(z^{*}-2,\allowbreak\) and there are few such values.\par
+\phantomsection\label{sec:argument-18}
+\subsection*{\raggedright\color{ink}The general lower bound for high-end cases}
+For any \(k,\allowbreak\) the average of the \(\varphi _{k}\) values at each layer is denoted as \(a_{i}\). According to the inclusion relation, \(a_{2}\ge a_{3}\ge a_{4}\ge a_{5}\ge 0.\) Take two triples \(U\) and \(V\) that intersect in a pair of rows. These triples are constant values in the four-element union, and if any of them is constant, then they are constant in the intersection. Therefore\par
+\par\smallskip{\centering\noindent \(y(U\cap V)+y(U\cup V) \ge y(U)+y(V).\)\par}\smallskip
+The larger term on the left side is also at least equal to any term on the right side; this remains true even after applying the monotone convex function \(\varphi _{k}.\) By averaging all such ordered pairs, we obtain \(a_{2}+a_{4}\ge 2a_{3}.\)\par
+At the Five Elements phase: \(S_{k}=10a_{2}-10a_{3}+5a_{4}\ge 5a_{2}=P_{2}/\allowbreak 2.\) At the Six Phases phase\par
+\par\smallskip{\centering\noindent \(S_{k} \ge 5a_{2}+5a_{4}-6a_{5} \ge 4a_{2} = 4P_{2}/\allowbreak 15.\)\par}\smallskip
+This proves the general non-negativity of high levels. By the way, when all \(D_{k}\) are zero, there is equality for all equalities involving tens. Taking \(k=4\tau -1,\allowbreak\) we obtain each pair of rows as \(z\le 4\tau .\) The average \(z\) is at least \(4\tau ,\allowbreak\) and equality occurs only when each column is balanced, so all \(z\) equal \(4\tau .\)\par
+\phantomsection\label{sec:argument-19}
+\subsection*{\raggedright\color{ink}Uniqueness of multiples of ten}
+In the five-element entirely balanced table, the linear mapping of the edge weight vectors \(b\) to \(z\) is \(I+A\). The eigenvalue obtained previously indicates that it is invertible. In the six-element entirely balanced table, the columns of matrix \(B\) represent six adjacent rows for each binary.\par
+The two different balanced binaries each consist of two pairs of rows on the same side, hence\par
+\par\smallskip{\centering\noindent \(B^{T}B = 4I+2J\).\par}\smallskip
+It also has full rank. Each pair of \(z=4\tau\) has been realized \(\tau\) times for all columns, hence the solution is unique. When \(0<\varepsilon <1\) is present, every kernel weight in the comparison expression is strictly positive, allowing the equality to be propagated term by term. When \(\varepsilon\) equals 0 or 1, uniqueness is not required.\par
+The following section verifies the final high-end integer points. Let \(k=4\tau +l\) and \(H\) be the candidates here; \(S_{k}\) is the candidate at this position. The category is not distinguished except for the remainder 7 in the sixth row. All items of the high-end candidates with three or more elements are zero, and \(H\) is directly read from candidate \(z\). The residual numbers in the table correspond to the additional table at the beginning.\par
+\phantomsection\label{sec:argument-20}
+\subsection*{\raggedright\color{ink}Five high-level inspections of the Five Elements}
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Remainder \(r\) & Offset \(l\) & Target \(H\)\\
+\(2\) & \(0\) & \(1\)\\
+\(3\) & \(0\) & \(3\)\\
+\(5\) & \(1\) & \(2\)\\
+\(7\) & \(1\) & \(9\)\\
+\(8\) & \(2\) & \(3\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+If all \(u\le k+1\) then \(S_{k}=P_{2}\). For each pair of rows write \(y=z-k-1\) and \(p(y)=C(\max (y+1,\allowbreak 0),\allowbreak 2).\) Let the sum of these integers be \(T\) and their odd count \(d\). Each column contributes at least four agreeing row pairs, so \(T\ge 4r-10(l+1).\) The parity of a row distance is determined by grouping rows according to the parity of their weights. The number of pairs across groups can only be 0, 4 or 6. For even \(n-k-1,\allowbreak d\) counts cross-group pairs. For odd values it counts the complementary pairs.\par
+For each integer \(y\) put \(\iota(y)=\mathbf1_{\{y\ {\rm odd}\}}\). Checking the two parity classes gives \(2p(y)\ge\max\{y+\iota(y),3y-\iota(y)\}\). Summation gives \(2P_2\ge\max\{T+d,3T-d\}\). Substituting the three group bounds gives the following minimum in each row.\par
+\par\smallskip{\centering\noindent \(1,\allowbreak 3,\allowbreak 2,\allowbreak 9,\allowbreak 3.\)\par}\smallskip
+\phantomsection\label{sec:argument-21}
+\subsection*{\raggedright\color{ink}How to control when a ternary set contributes}
+For any three rows, in each column they are either all identical or exactly one pair is identical. Thus, the sum of the three pairs of \(z\) is \(n+2u\). Let \(N=n-k\) be the remaining value. If \(m=u-k\ge 2\) is given, then the sum of the three pairs of \(z-k\) is \(N+2m\).\par
+Let \(F_{i}(T)\) be the sum of \(\varphi _{0}\) for each number obtained by dividing the integer \(T\) as evenly as possible among \(i\) integers. The convexity ensures that this is the minimum for a given total. Abbreviated as \(F=F_{3}\). Therefore, a contributing triple set forces\par
+\par\smallskip{\centering\noindent \(P_{2} \ge F(N+2m) \ge F(N+4).\)\par}\smallskip
+In the five-row table, when \(n\ge 8\) is used, the smallest feasible \(\tau\) is selected based on the five remainders in the preceding argument, directly yielding \(F(N+4)\ge 2H.\) A larger \(\tau\) will only increase it; thus, \(S_{k}\ge P_{2}/\allowbreak 2\ge H.\allowbreak n=3\) through 7 are handled by subsequent finite enumerations.\par
+The proof of the five messages is completed here.\par
+The same ternary identity holds for six messages, but one row pair can appear in four triples. This requires combining odd/even grouping of row weights with a finite recurrence relation.\par
+\phantomsection\label{sec:argument-22}
+\subsection*{\raggedright\color{ink}All integer points to be verified in six rows}
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Remainder and branches & Offset \(l\) & Target \(H\) & Starting upper limit \(D\)\\
+\(2\) & \(0\) & \(2\) & \(7\)\\
+\(3\) & \(0\) & \(6\) & \(22\)\\
+\(4\) & \(0\) & \(12\) & \(44\)\\
+\(5\) & \(0\) & \(20\) & \(74\)\\
+\(5\) & \(1\) & \(4\) & \(14\)\\
+\(6\) & \(0\) & \(30\) & \(112\)\\
+\(6\) & \(1\) & \(8\) & \(29\)\\
+\(7,\allowbreak\) A & \(1\) & \(14\) & \(52\)\\
+\(7,\allowbreak B\) & \(1\) & \(15\) & \(56\)\\
+\(7,\allowbreak B\) & \(2\) & \(2\) & \(7\)\\
+\(8\) & \(2\) & \(5\) & \(18\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+If \(S_{k}<H\) then \(S_{k}\ge 4P_{2}/\allowbreak 15\) gives \(P_{2}\le D=\lfloor (15H-1)/\allowbreak 4\rfloor .\) Here the upper bound for A can be relaxed to all codes. For \(B\) we compare only with purely balanced codes. We exclude each possible strict improvement below.\par
+Finite assertions and multiset enumeration\par
+\phantomsection\label{sec:argument-23}
+\subsection*{\raggedright\color{ink}Six rows with parity constraints}
+Let \(S_{k}=P_{2}\) be absent, \(i.e.,\allowbreak\) no ternary term. Still take \(y=z-k-1,\allowbreak\) and let \(e\) be the number of two-pair-four columns plus four times the number of single columns. Then\par
+\par\smallskip{\centering\noindent \(T=\sum\allowbreak y=6r-15(l+1)+e.\)\par}\smallskip
+Divide the rows into two groups based on odd/even counts; the smaller group has \(m\) members. Reversing the columns may swap the two groups, but the odd/even counts remain unchanged. Counting 1 across each column gives \(m\) and \(r+e\) of the same parity. Within each group, \(y\) has parity \(o=(r-l-1)\) mod 2, while across groups, the parity is reversed.\par
+Let \(J(d,\allowbreak t,\allowbreak o)\) be the minimum value of \(\sum p(y)\) for \(d\) specified odd/even numbers \(o,\allowbreak\) and the sum equaling \(t\). When it is impossible, it is taken as infinity. When feasible, the two adjacent numbers differing by 2 can be divided equally, and negative numbers are allowed. Let \(d=m(6-m)\) be the number of crossings, and \(C\) be the sum of the crossings. First, find the lower bound\par
+\par\smallskip{\centering\noindent \(J(d,\allowbreak C,\allowbreak 1-o) +\allowbreak J(15-d,\allowbreak T-C,\allowbreak o).\)\par}\smallskip
+Just enumerate \(0\le e\le H-1-6r+15(l+1),\allowbreak 0\le m\le 3,\allowbreak\) and \(|C|\le H-1+|T|.\) Since \(p(y)\ge y,\allowbreak\) if there is \(P_{2}<H,\allowbreak\) the sum of integers in each group is at most \(H-1\). \(B\) is limited to \(e=0\). Any long common prefix has been removed here\par
+\par\smallskip{\centering\noindent \(\tau .\)\par}\smallskip
+\phantomsection\label{sec:argument-24}
+\subsection*{\raggedright\color{ink}Divide the group into subgroups again}
+The parameters for which the first iteration may still be less than \(H\) are as follows. The last column represents the lower bound after adding rows and constraints.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Remainder and offset & \(e\) & \(m\) & Second lower bound\\
+\(3,\allowbreak 0\) & \(0\) or \(2\) & \(1\) & \(6\) or \(7\)\\
+\(4,\allowbreak 0\) & \(0\) or \(1\) & \(2\) or \(1\) & \(12\) or \(12\)\\
+\(5,\allowbreak 0\) & \(0\) & \(3\) & \(20\)\\
+\(5,\allowbreak 1\) & \(0\) & \(3\) & \(4\)\\
+\(6,\allowbreak 0\) & \(0\) & \(2\) & \(30\)\\
+\(6,\allowbreak 1\) & \(0\) & \(2\) & \(8\)\\
+\(7,\allowbreak 1,\allowbreak\) two branches & \(0\) & \(1\) & \(15\)\\
+\(7,\allowbreak 2,\allowbreak B\) & \(0\) & \(1\) & \(2\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+One row has two companions in the balanced column; in two pairs of four columns, there is one or three. Therefore, the total of the row sums of \(y\) over all \(m\) rows of the smaller group is \(U=m(2r-5(l+1))+s.\) In the table above, when \(e=0,\allowbreak\) it is \(s=0;\allowbreak\) when \(e>0,\allowbreak\) it is \(m=1,\allowbreak\) and there are no singleton columns. Enumerate\par
+\par\smallskip{\centering\noindent \(s=-e,\allowbreak -e+2,\allowbreak \ldots ,\allowbreak e.\)\par}\smallskip
+The sum within each group is denoted as \(X=(U-C)/\allowbreak 2;\allowbreak\) if it is not an integer, then it is skipped. The second item in the first row is divided into two groups, and \(J(C(m,\allowbreak 2),\allowbreak X,\allowbreak o)\) and \(J(C(6-m,\allowbreak 2),\allowbreak T-C-X,\allowbreak o)\) are taken respectively. The minimum value obtained for each cell gives the values in the table, which all meet or exceed \(H\).\par
+\phantomsection\label{sec:argument-25}
+\subsection*{\raggedright\color{ink}Six-line ternary contribution recursive relation}
+If there indeed exists a ternary set of \(m=u-k\ge 2,\allowbreak P_{2}\ge F(N+4).\) The sum of the four ternary sets is not less than the sum of the five ternary sets, and there is also \(P_{2}\le H-1+P_{3}.\) With an upper limit of \(D,\allowbreak\) the sum of the costs of the three edges of the triple is at least \(F(N+2m),\allowbreak\) and each edge can be used at most four times. Therefore, it can be updated\par
+\par\smallskip{\centering\noindent \(D\allowbreak \leftarrow\allowbreak \min (D,\allowbreak H-1+\lfloor 4D\cdot \max \allowbreak C(m,\allowbreak 2)/\allowbreak F(N+2m)\rfloor ).\)\par}\smallskip
+The maximum value is taken to be \(m\ge 2\) and \(F(N+2m)\le D\) only. If \(D<F(N+4)\) is contradictory. For \(n\ge 8\) and \(N=r-l+6\tau ,\allowbreak\) taking the minimum \(N\) relaxes all conditions. Except for \(n=16\) and \(l=0,\allowbreak\) the final value obtained by iterating the initial upper limit table in the original order is as follows. The sixth term uses \(n\ge 26.\)\par
+\par\smallskip{\centering\noindent \(7,\allowbreak 9,\allowbreak 15,\allowbreak 23,\allowbreak 14,\allowbreak 55,\allowbreak 29,\allowbreak 26,\allowbreak 28,\allowbreak 7,\allowbreak 9.\)\par}\smallskip
+Each item is strictly less than its \(F(N+4).\) All divisions are truncated toward zero, and the verification procedure uses cross multiplication to select the maximum ratio. These integer assertions, along with the two-level enumeration of parity, constitute the finite computational part of this proof.\par
+The upper limit trajectories of each parameter and the odd/even certificates\par
+\phantomsection\label{sec:argument-26}
+\subsection*{\raggedright\color{ink}The only additional case}
+\(N=12,\allowbreak H=30,\allowbreak D=112\) when \(n=16\) and \(l=0\). From \(F(28)>112,\allowbreak\) we obtain \(m\le 7.\) If all are \(m\le 5,\allowbreak\) after restricting the interval, recalculate the recurrence in the argument below to get\par
+\par\smallskip{\centering\noindent \(112,\allowbreak 93,\allowbreak 82,\allowbreak 75,\allowbreak 71,\allowbreak 69,\allowbreak 58,\allowbreak 53,\allowbreak 43,\allowbreak 33.\)\par}\smallskip
+The final value is less than \(F(16).\) If one triangle has parameter \(m\ge6\), no other triangle can have parameter at least five. If the two triangles do not share a side, it is \(F(24)+F(22)>112.\) If they share a side, let \(z-k\) on that side be denoted as \(d\) and \(6\le d\le 12;\allowbreak\) their combined cost is at least\par
+\par\smallskip{\centering\noindent min \([\varphi _{0}(d)+F_{2}(24-d)+F_{2}(22-d)] = 116.\)\par}\smallskip
+Therefore, the special triangle contributes at most \(C(7,\allowbreak 2)=21,\allowbreak\) and the cost of the edge is at least 84. The ratio of the remaining \(m=2,\allowbreak 3,\allowbreak 4\) is at most 6/57. After removing the cost of the used edge, \(D\) is updated to \(29+21+\lfloor 6(4D-84)/\allowbreak 57\rfloor ,\allowbreak\) yielding 112, 88, 78, which is less than 84—a contradiction.\par
+Thus, all six messages of \(n\ge 8\) have been processed. The limited \(n\le 7\) can directly examine the column multiset, without requiring a grid approximation for \(\varepsilon .\)\par
+\phantomsection\label{sec:argument-27}
+\subsection*{\raggedright\color{ink}The shortest five lengths and the proof conclusion}
+After normalization, there are 15 or 31 elements in non-constant columns. Enumerate the multiset of columns of size \(n,\allowbreak\) allowing repeated messages. The following table shows the minimum values for the three kernels of \(k=0,\allowbreak 1,\allowbreak 2.\) The candidates are zero for all values of \(k\ge 3.\allowbreak n=7\) has six rows divided into two categories, with the same lower bounds for the other lengths.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+length & Five Elements & Six rows\\
+\(3\) & \(3,\allowbreak 0,\allowbreak 0\) & \(6,\allowbreak 0,\allowbreak 0\)\\
+\(4\) & \(6,\allowbreak 0,\allowbreak 0\) & \(12,\allowbreak 0,\allowbreak 0\)\\
+\(5\) & \(12,\allowbreak 2,\allowbreak 0\) & \(20,\allowbreak 4,\allowbreak 0\)\\
+\(6\) & \(18,\allowbreak 4,\allowbreak 0\) & \(30,\allowbreak 8,\allowbreak 0\)\\
+\(7\) & \(27,\allowbreak 9,\allowbreak 0\) & A is \(42,\allowbreak 14,\allowbreak 0,\allowbreak B\) is \(42,\allowbreak 15,\allowbreak 2\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The total number of five elements enumerations is 170,408, and the six elements are 12,619,728; each length is asserted to be equal to the corresponding combination count.\par
+Up to this point, all \(k\) have been compared; the integer kernel expansion proves Theorem 1.\par
+For the six rows of \(r=7,\allowbreak\) when the columns are constant, it can be replaced by nonuniform non-constant columns for comparison. Both column types cover all rows in the table. For \(\tau \ge 1,\allowbreak\) no code table can be optimal within both strict intervals simultaneously. This step is more effective than simply refuting a single candidate.\par
+\phantomsection\label{sec:argument-28}
+python \nolinkurl{binary_codes.py} 6 17 3/4 --expand --layers\par
+python \nolinkurl{verify_binary_five.py}\par
+The direct projection check enumerated 266,352 retained-set instances. The integer recurrence for six rows and the multiset enumeration for small lengths use Node.js. It did not enumerate all nonaffine quaternary slices.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Hsuan-Yin Lin, Stefan M. Moser and Po-Ning Chen. \emph{Weak Flip Codes and their Optimality on the Binary Erasure Channel. Journal edition, Conjectures 54 and 55}. \url{https://moser-isi.ethz.ch/docs/papers/lin-smos-chen-2018-4.pdf#page=18}
+\item Po-Ning Chen, Hsuan-Yin Lin and Stefan M. Moser. \emph{Weak Flip Codes and its Optimality on the Binary Erasure Channel. 2014 manuscript, Theorem 55}. \url{https://moser-isi.ethz.ch/docs/papers/chen-lin-smos-2014-6.pdf#page=29}
+\item Po-Ning Chen, Hsuan-Yin Lin and Stefan M. Moser. \emph{Weak Flip Codes and its Optimality on the Binary Erasure Channel. 2014 manuscript, Theorem 55}. \url{https://moser-isi.ethz.ch/docs/papers/chen-lin-smos-2014-6.pdf#page=43}
+\item Po-Ning Chen, Hsuan-Yin Lin and Stefan M. Moser. \emph{Weak Flip Codes and its Optimality on the Binary Erasure Channel. 2014 manuscript, Theorem 55}. \url{https://moser-isi.ethz.ch/docs/papers/chen-lin-smos-2014-6.pdf#page=26}
+\item \emph{Correction concerning the binary symmetric channel}. \url{https://moser-isi.ethz.ch/docs/papers/correction.pdf}
+\item Po-Ning Chen, Hsuan-Yin Lin and Stefan M. Moser. \emph{Weak Flip Codes and its Optimality on the Binary Erasure Channel. 2014 manuscript, Theorem 55}. \url{https://moser-isi.ethz.ch/docs/papers/chen-lin-smos-2014-6.pdf}
+\end{enumerate}\endgroup
+\end{document}

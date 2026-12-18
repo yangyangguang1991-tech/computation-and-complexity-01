@@ -1,0 +1,84 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec,adjustbox}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{RGB}{20,48,68}
+\definecolor{sea}{RGB}{5,100,98}
+\definecolor{slate}{RGB}{67,83,94}
+\hypersetup{pdftitle={Mathematical overview},pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0},colorlinks=true,linkcolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\footnotesize Computation and Complexity}
+\fancyhead[R]{\footnotesize First edition v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}
+\newcommand{\lead}[1]{\par{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\titleline}[1]{\par\noindent{\LARGE\bfseries\color{ink}#1\par}\nobreak\vspace{.5em}\nobreak}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\loc}{P_{\overline{\rm LOCC}}}
+\newcommand{\sep}{P_{\rm SEP}}
+\newcommand{\one}{P_{\to}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\begin{document}
+\titleline{Maximal quantum codes realize every dimension from one to the upper bound}
+
+\lead{The complete dimension spectrum}
+On 15 qubits, at most one can undergo an $X$ flip, and the position is unknown. The encoding must be able to precisely correct these errors and their linear combinations. For any given code, if retaining all its logical states and then adding any independent direction would destroy the error correction capability, it is called\textbf{maximal code}. Logical state numbers refer to the number of encoding states that can be orthogonal to each other, which is also the complex dimension of the code space.
+
+The dimension spectrum is complete. \textbf{Every integer from 1 to 2,048 is the dimension of a certain 15-bit maximal code. } For all binary Hamming lengths $p=2^t-1$, $t\ge4$, we also obtain a complete solution. We examine whether expansion is allowed for arbitrary complex superposition states.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.43}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{rll}
+\toprule
+Qubits & Dimensions within the block family & Dimensions of maximal codes\\
+\midrule
+15 & 512 to 2,048 & 1 to 2,048\\
+31 & 8,388,608 to 67,108,864 & 1 to 67,108,864\\
+$2^t-1$ & $4\cdot 2^p/(p+1)^2$ to $2^p/(p+1)$ & 1 to $2^p/(p+1)$\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{center}
+
+\lead{Why can't even small codes expand?}
+For example, to achieve 511 dimensions at 15, first construct a maximal code at 13, and then fix the remaining two bits at $|+\rangle$. Flipping these two bits has no effect. If a larger code contains the old code, the error correction condition requires that the expected value of these two flipping operations on the new code remains the maximal value 1. Therefore, the two bits of the new code can only be $|+\rangle$, and any expansion must occur at the original 13 bit, leading to a contradiction.
+
+\lead{Scope}
+This answer allows different errors to have the same effect on the code, which is called error degeneracy. It also allows general non-additive codes whose dimension may not be a power of 2. If it is required that all errors be mutually orthogonal, or if correction of phase flips and arbitrary single-qubit noise are needed, this argument does not provide a complete set of dimensions under those conditions. Maximal only indicates that the given code cannot be expanded, while the maximum dimension represents the optimal value of the entire register under this model.
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8\baselineskip\newpage\else\medskip\fi
+\titleline{Proving that no intermediate dimension is missing}
+
+\lead{Exclude codes that exceed the upper limit first}
+All errors are diagonalized simultaneously. If the rank of the error correction-related matrix is $d$, then the frequency points jointly involved by the code state and its error images are at most $2^{d-1}$. The error images of the $K$-dimensional code together require $dK$-dimensional components, hence $dK\le 2^{d-1}$. This upper bound covers the degenerate case. Section 2 also proves the rule of fixing redundant bits.
+
+\clearpage
+\lead{Reconstruct each dimension}
+\textbf{1 to 31 dimensions. } A single joint eigenstate itself is a one-dimensional maximal code. The remaining dimensions are primarily represented by classical binary codes, with the requirement that different codewords be at least three positions apart, and each input string being no more than two positions away from a certain codeword. The exceptional dimensions 3, 5, and 7 are constructed using Fourier basis partitioning, where each group consists of a uniformly amplitude-modulated state. Sections 7 and 8 of the text provide the complete numerical table.
+
+\textbf{32 and above. } Four limited binary linear function lists, after shortening and direct product operations, yield constructions at various active bits. Each local space allows the inclusion of groups 4, 5, 6, or 8. If the total number is only one short of reaching the upper limit, another list is used to include the 7 group at one position, while the rest remain with the 8 group. The following table shows some intervals.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{rll}
+\toprule
+Active sites & Attainable interval & Notes\\
+\midrule
+10 & 32 to 64 & Connected to the finite certificate\\
+11 & 64 to 128 & The right side doubles\\
+15 & 1,024 to 2,048 & Reaching the global upper limit of 15 position\\
+17 & 2,048 to 4,096 & 16 follows the construction used for 15\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{center}
+For any $p\ge 10$, at least all integers from 1 to $2^{p-\lceil\log_2(p+1)\rceil}$ can be achieved. When the Hamming length is not present, there may still be a gap between this guarantee value and the global upper bound.
+\end{document}

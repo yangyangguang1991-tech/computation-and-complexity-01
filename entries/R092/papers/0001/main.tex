@@ -1,0 +1,82 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec,adjustbox}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{RGB}{20,48,68}
+\definecolor{sea}{RGB}{5,100,98}
+\definecolor{slate}{RGB}{67,81,94}
+\hypersetup{pdftitle={Mathematical overview},pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0},colorlinks=true,linkcolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\footnotesize Computation and Complexity}
+\fancyhead[R]{\footnotesize First edition v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}
+\newcommand{\lead}[1]{\par{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\titleline}[1]{\par\noindent{\LARGE\bfseries\color{ink}#1\par}\nobreak\vspace{.5em}\nobreak}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\loc}{P_{\overline{\rm LOCC}}}
+\newcommand{\sep}{P_{\rm SEP}}
+\newcommand{\one}{P_{\to}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\begin{document}
+\titleline{Is statistical security decidable with a fixed round limit?}
+
+\lead{Finite-round decidability}
+Two parties have private inputs and seek a common output drawn from a prescribed finite table. For each party a simulator must reproduce its private coins and transcript from its own input and ideal output, up to the specified total variation error. The comparison includes the other party’s true output. Given the table, a message bound $r$ and tolerance $\varepsilon$, is there such a protocol?
+
+The question appears in \href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN23.pdf}{Basu et al., Section 1.4}. We use the three experiments of \href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN22.pdf}{Appendix G of their full paper}. The observer sees both outputs, the full view of Alice together with Bob’s output, or the full view of Bob together with Alice’s output. Each party must use a single simulator for all inputs. The decision procedure also works with compulsory agreement or exact output distributions.
+
+\lead{Bounding message alphabets}
+Let $n,p$ be the input alphabet sizes and $d$ the size of the common output alphabet. At each step it suffices to use at most $D$ messages, where
+\[
+                D=\max(n,p)+(n+p)d+np(d+2)
+\]
+There are at most $D^r$ leaves. Compress a subtree by rescaling the actual and both simulated masses together. Each absolute difference then scales by the same factor. Finite-dimensional convexity permits a small set of subtrees preserving row totals, the true mass of equal outputs, and both simulation errors. Quantifier elimination over real closed fields decides feasibility in finitely many probability variables, including equality at the threshold. The same reasoning applies to a fixed bit budget.
+
+\lead{Computational model and unsolved boundaries}
+For rational or real algebraic inputs this is a Turing algorithm. Arbitrary real parameters require exact real arithmetic and comparisons. The parties may use private random bits with arbitrary bias. The proof gives no efficiency guarantee. Decidability for an arbitrary randomized function at prescribed positive error without any bound on rounds or communication remains open.
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8\baselineskip\newpage\else\medskip\fi
+\titleline{Three errors for the same four-output example}
+
+Given $s,t\in\{-1,1\}$ and $0<a<1$, both parties hope to obtain the same label. Output $(s,as)$ with probability $(1+ast)/2$, otherwise output $(-at,t)$. Let $q=(1-a)/(1+a)$; when $a=1/3$ is taken, $q=1/2$.
+
+\lead{The separation between single-sample statistical security and perfect security}
+The optimal simulation error is $\Theta_a(q^m)$ for worst-case message bound $m$. At $a=1/3$, finite communication can make the error arbitrarily small, although every finite cap has positive minimum error. With almost-sure termination and no depth bound there is an exact protocol with finite expected communication. See \href{https://www.cs.purdue.edu/homes/hmaji/papers/FOCS:BKMN25.pdf}{Basu et al., pp. 13--14 and Section 5} for the communication convention and \href{https://math.huji.ac.il/hart/papers/bi-co.pdf}{Aumann and Hart, Example 2.5} for an earlier four-point cycle.
+
+\lead{Two thresholds for parallel simulation}
+Let $u=kq^m$ and $v=kq^{2m}$. Minimize the maximum total variation over all inputs and all three experiments by choosing the protocol and simulators. The table assumes $m\ge3$ and permits joint local processing of all $k$ instances.
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lll@{}}
+\toprule
+Limit interval & Different outputs allowed & Identical outputs required\\\midrule
+$u\to0$ & $\Theta_a(u)$ & $\Theta_a(u)$\\
+$u\to\infty,\ v\to0$ & Tending towards $1/3$ & Tending towards $1/2$\\
+$v\to\infty$ & $1/2-\exp[-\Theta_a(v)]$ & $1/2-\exp[-\Theta_a(u)]$\\
+\bottomrule\end{tabular}\end{adjustbox}\end{center}
+For example, $a=1/3$. Let $m$ be approximately equal to $\tfrac34\log_2 k$. In this case, the limits under both conventions are different. The proof allows the actual protocol to distribute some of the privacy errors across branches. The output of the honest party is fully preserved in the comparison.
+
+\lead{Public transcript simulation}
+An observer may instead see both inputs and the full public transcript. The simulator has only the ideal labels. Fix the initiator and the message count $m$. A single-copy Chernoff optimization gives the exact exponential rate of the maximum common mass $L_{k,m}=1-\inf\mathrm{TV}$. For some $0<C_m<1$,
+\[
+ c_{a,m}k^{-1/2} C_m^k\le L_{k,m}\le C_m^k.
+\]
+When there are two or more messages, the optimal polynomial factors are still not fully determined.
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8\baselineskip\newpage\else\medskip\fi
+\titleline{Joint quantum measurements}
+
+\lead{Error bounds for the two types of channels}
+The first instrument retains four outcome labels and the two measured qubits, with diagonal positive square-root Kraus operators. The second is the original nondiagonal channel of \href{https://arxiv.org/abs/1409.4807}{Cohen, Section 3}, with no label output. Let $\Delta_{m,k}$ denote the minimum half diamond-norm distance for implementing $k$ copies. Constants $c,C>0$ depending only on the target parameters satisfy, for $k\ge1$ and $m\ge0$,
+\[
+  1-e^{-c k\gamma^m}\le\Delta_{m,k}\le1-e^{-C k\gamma^m}.
+\]
+The labeled instrument has $\gamma=q$. For the unlabeled channel take $\gamma=(Q\epsilon)^{1/4}$ in Cohen's notation. Cohen gives the cyclic protocol and the obstruction to exact finite-round implementation. The lower bound allows competitors to process all copies jointly. Testing a random subset of copies avoids assigning an ideal label to each approximate branch. For the labeled instrument the optimum squared Choi fidelity is multiplicative with the starting party fixed. Choosing one common starting party at random for the entire batch can violate that identity.
+\end{document}

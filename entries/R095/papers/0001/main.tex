@@ -1,0 +1,65 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec,adjustbox}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{RGB}{20,48,68}
+\definecolor{sea}{RGB}{5,100,98}
+\definecolor{slate}{RGB}{67,81,94}
+\hypersetup{pdftitle={Mathematical overview},pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0},colorlinks=true,linkcolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\footnotesize Computation and Complexity}
+\fancyhead[R]{\footnotesize First edition v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}
+\newcommand{\lead}[1]{\par{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\titleline}[1]{\par\noindent{\LARGE\bfseries\color{ink}#1\par}\nobreak\vspace{.5em}\nobreak}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\loc}{P_{\overline{\rm LOCC}}}
+\newcommand{\sep}{P_{\rm SEP}}
+\newcommand{\one}{P_{\to}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\begin{document}
+\titleline{Even parity without its endpoints still allows half as many queries}
+
+\lead{Question}
+When a binary string with $2N$ bits is obtained, 1 is output only if the number of 1s is even and the string is neither all zero nor all one. Ordinary even parity pairs positions in pairs and checks each pair once. Now, the answers for all zero and all one cases have changed. Knowing whether each pair is the same cannot distinguish between these two endpoints and several inputs containing both 00 and 11 pairs.
+
+\lead{Conclusion}
+For all integers $N\ge2$, the symmetric total Boolean function with weight $2,4,\ldots,2N-2$ has the following exact query count.
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcc}
+\toprule
+Computational model & General length $2N$ & 100 input bits\\
+\midrule
+Quantum operations are allowed between queries & $N$ & 50\\
+Nonadaptive accurate quantum query & $2N-1$ & 99\\
+Classical deterministic query & $2N$ & 100\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{center}
+The parallel bound follows from \href{https://arxiv.org/pdf/1111.0475\#page=18}{Montanaro, Jozsa and Mitchison, Theorem 12}. In the classical decision tree an adversary can leave the outcome dependent on the last bit. The quantum lower bound follows from the nonzero top Fourier coefficient. The first row is attained by an exact $N$-query algorithm.
+
+\lead{Range of the construction}
+The classification in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R094}{R094} applies to at most thirteen minority weights. Here the number of accepted weights is $N-1$, with $N$ arbitrarily large. For instance, on 100 bits the acceptance set contains 49 weights. The results overlap at small lengths. For $N\ge15$ the present family exceeds the thirteen-weight range.
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8\baselineskip\newpage\else\medskip\fi
+\titleline{Why the algorithm survives the endpoint changes}
+
+\lead{From pairs to subsets: average}
+Each input bit is replaced by the symbol $+1$ or $-1$. On a random subset of a given size, the symbols are multiplied and the average is taken, resulting in a polynomial that depends only on the weight of the inputs. Whenever a pair of different bits is selected, the remaining positions are reduced by two, and the sum of positive and negative signs remains unchanged. This allows a single query to be expressed as a transformation between the amplitudes of two adjacent parts.
+
+\lead{How to ensure that the squared length is non-negative}
+
+\lead{Why is it sufficient to only change the amplitude?}
+In each stage, only the amplitude that has not been paired yet is rewritten. It contains the average over several smaller subsets, and the Fourier coefficients of each smaller subset in the same parity class are made equal. A query corresponds to determining whether a position belongs to a subset; thus, these equal coefficients can be transferred from one stage to the next. Finally, this amplitude on the internal even weight exactly cancels out, and the absolute value of the amplitudes at both endpoints is 1. The number of measurement pairs can determine the answer.
+\lead{Verification} Counting subsets and computing matrix eigenvalues gives each squared norm. An independent calculation starts at the terminal zeros and reconstructs the coefficients by point evaluation, finite differences and inversion of the query step. The two methods agree on all 4,959 coefficients for $2\le N\le30$. The first method also checks 9,918 stage and radius combinations. The analytic proof establishes the result at arbitrary length. \end{document}

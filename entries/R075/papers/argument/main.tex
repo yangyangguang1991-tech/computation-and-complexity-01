@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R075. Finite public seeds and dictionaries for overlap estimation},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R075}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Distributed computation\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R075}{R075}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Finite public seeds and dictionaries for overlap estimation\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+At fixed small error and \(k\) classical labels, the regimes \(k^{4}\allowbreak R\le D^{3}\) and \(R\ge \sqrt{k}\) have matching proposed orders. The best admissible low-overlap dictionary achieves order \(D/\allowbreak \log \allowbreak D\).
+\end{abstract}
+\noindent\textbf{Keywords.} distributed computation, comparing the two parameter ranges.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}How many distinct messages can each sender transmit?}
+If each individual has at most \(k\) labels, hierarchical decomposition may overlook the limitations caused by the small number of labels. Constructing a framework directly for the original effects can preserve this limitation. Let \(k'\) be the smaller of \(k\) and \(D,\allowbreak\) and \(\kappa _{s}\) be the trace of the sth framework multiplied by \(D\). Using the fact that each effect is at most a unit matrix, we obtain \(\kappa _{s}\le k' -1.\)\par
+A public seed with probabilities \(\pi_s\) selects a fixed schedule of single-copy POVMs with finite classical output alphabets. Senders have no feedback, mutual communication or prior entanglement. For purity or two-state inner products with additive error at most \(1/8\) and success probability at least \(2/3\) on every input, put \(B=(\sum_s\sqrt{\pi_s})^2\). The short-seed theorem gives
+\[
+ T=\Omega\left(\max\left\{\sqrt D,\frac{D^{3/5}}{B^{2/5}(\log D)^{7/5}}\right\}\right).
+\]
+For a uniform seed on \(R\) points both \(B\) and \(B_2=(\sum_s\pi_s^{2/3})^3\) equal \(R\). Their distinct roles matter for other distributions. When \(k=D\) and \(R=1\), inserting \(T=cD^{3/5}/(\log D)^{1/5}\) into the error bound \(O(T(\log D)^7/D+B^2T^5(\log D)^7/D^3)\) gives a second term of order \(c^5(\log D)^6\) in the majorant. This estimate cannot certify the smaller logarithmic penalty. Neither of the two matching regimes in the abstract includes this case. With only one label the messages carry no information.\par
+
+
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}The number of public seeds and the measurement direction}
+Define \(N(F,C)=\|F^{1/2} C F^{1/2}\|_F\), where \(\|\cdot\|_F\) denotes the Frobenius norm. It quantifies overlap between measurement directions. A comparison of second moments by itself gives no bound on the third-order remainder.\par
+
+
+Let \(N_s=\|F_s^{1/2}CF_s^{1/2}\|_F\) and \(F=\sum_s q_sF_s\) with positive weights on the seed support. Expanding the squared Frobenius norm gives
+\[
+ \|F^{1/2}CF^{1/2}\|_F^2
+ =\sum_{s,t}q_s q_t\|F_s^{1/2}CF_t^{1/2}\|_F^2
+ \ge\sum_s q_s^2 N_s^2.
+\]
+Cauchy--Schwarz bounds \((\sum_s\pi_s N_s)^2\) by the left side times \(\sum_s\pi_s^2/q_s^2\). Taking \(q_s=\pi_s^{2/3}/\sum_t\pi_t^{2/3}\) gives \(B_2\). The separate truncation argument takes \(q_s=\sqrt{\pi_s}/\sum_t\sqrt{\pi_t}\), for which \(\pi_s/q_s^2=B\). Neither identity requires a symmetric \(C\). Identical frames give a norm comparison with factor one.\par
+
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Describe the geometric conditions of measurement using a quantum channel}
+A geometric condition yields a lower bound of order \(D^{2/3}\). The following channel is used only to construct indistinguishable inputs, and all seeds share the same channel and coefficients. The sender still transmits only classical results.\par
+Select a fixed number of completely positive, trace-preserving channels that maintain the identity matrix. Let \(L_{i}\) be the restriction of the channel to the trace-free Hermitian matrix space, and the asterisk denotes the adjoint with respect to the trace inner product. Choose the real coefficient \(c_{i}\) such that the sum of all \(\sqrt{|c_i|}\) does not exceed the constant A, and let\par
+\[G=I-\sum_i c_i L_iL_i^*.\]
+It is required that the ratio of the trace of \(L_i L_i^*\) to \(D^{2}\) tends to zero, and \(N(F_{s},\allowbreak G)\) on each seed is at most a constant multiple of \(D^{-2/\allowbreak 3}.\) In this case, as long as the allowed error does not exceed \(1/\allowbreak [64(1+A)^{2}],\allowbreak\) the number of copies is \(\Omega(D^{2/3})\).\par
+The proof shows that independent Gaussian perturbations are fed into these channels. The sign of the coefficients determines whether the perturbation strength increases or decreases along the path. The mean square norm of the channel output perturbation approaches zero, preserving the endpoint purity difference. The second derivative variation is controlled by \(L_i L_i^*,\allowbreak\) and after combination, only \(G\) remains.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}The measurement is limited to a few fixed orthogonal blocks}
+Dividing the input space into several pairwise orthogonal subspaces is called a one-time orthogonal decomposition. Fixed \(m\) types of decompositions are allowed. Each rank-1 subdivision result's unit vector \(v\) must fully lie within one of the decomposition blocks. The measurements within the blocks can overlap arbitrarily, and there are no requirements regarding the frequency of various measurements.\par
+If the ratio of the maximum block dimension to \(D\) approaches zero, and the sum of the fourth powers of the projection lengths of each \(v\) in all other decompositions is at most a constant multiple of \(D^{-1/\allowbreak 3},\allowbreak\) then when the error does not exceed \(1/\allowbreak [64(1+m)^{2}],\allowbreak\) the lower bound of the number of copies reaches an order of magnitude of \(D^{2/\allowbreak 3}.\)\par
+The used channel retains only the individual diagonal blocks. It is an orthogonal projection in the matrix space, and the projection belonging to the decomposition exactly retains the centered direction corresponding to \(v;\allowbreak\) the effects of the other projections are controlled by the fourth power. For a decomposition obtained from independent uniform random rotations, if the block dimension is at most a constant multiple of \(D^{2/\allowbreak 3},\allowbreak\) the condition holds simultaneously for all directions within the blocks with probability tending to one. Therefore, it is possible to first extract the decomposition, and then select measurements within the blocks.\par
+Lower bound of block channel\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}The cancellation term is directly constructed from the density matrix}
+The number of directions allowed for cancellation increases with dimension. A set of density matrices is selected, and \(U_{i}\) is obtained by subtracting \(\tau\) from each matrix. Each direction produces an operator that maps \(V\) to \(U_{i}\allowbreak \operatorname{tr}(U_{i}V).\) The real coefficient linear combinations of these operators are taken, and the result is subtracted from the identity operator to obtain \(G\). Let A be the larger of the sum of the absolute values of the coefficients, and \(K\) be the maximum value of \(N(F_{s},\allowbreak G)\) across all seeds.\par
+\par\smallskip{\centering\noindent \(T \ge c\allowbreak \max \{\sqrt{D},\allowbreak \min \{D^{2/\allowbreak 3},\allowbreak D^{2}/\allowbreak (A\) log \(D),\allowbreak 1/\allowbreak K\}\}.\)\par}\smallskip
+When \(K=0,\allowbreak\) the last term is treated as infinity. An error of one eighth is allowed, and there is no need for reduction with the number of directions. Each seed must share the same set of directions and coefficients.\par
+Prove that the displacement is only non-negative along \(U_{i},\allowbreak\) and the sign is the rate of change of the Poisson average count. Since the negative part of \(U_{i}\) is controlled by \(\tau ,\allowbreak\) the total displacement is small enough so that the matrix remains positive. Interpolation directly extracts the second derivative. The Taylor coefficient of the quadratic term contains half, and the factor of two produced by the second derivative exactly cancels it, ensuring that the scale of the counteracting term is consistent with the Gaussian term.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}The blocking and low-rank directions as the dimension increases}
+Let the number of orthogonal decompositions be \(m,\allowbreak\) and the maximum block dimension be \(d\). Each subdivision direction \(v\) belongs to a certain block. In all other decompositions, the sum of the fourth powers of the projection lengths does not exceed a constant multiple of \((d+\log \allowbreak D)/\allowbreak D.\) If md does not exceed a constant multiple of \(D^{1/\allowbreak 3}/\allowbreak \log \allowbreak D,\allowbreak\) there is still a lower bound of \(D^{2/\allowbreak 3}\) in terms of copies. The error tolerance is one eighth.\par
+Each block-diagonal subspace has an orthonormal Hermitian basis of size at most \(Dd\). A diagonal matrix unit is a pure-state projector. Each off-diagonal basis element \(H\) has the form \((P-Q)/\sqrt2\) for orthogonal pure-state projectors \(P,Q\). For \(T=(P+Q)/2\) we have \(H\otimes H=P\otimes P+Q\otimes Q-2T\otimes T\). The sum of the absolute coefficients is therefore at most \(4mDd\) across all decompositions. The overlap condition bounds the residual \(K\) as required.\par
+The same method can also utilize the spectrum of a single framework. If arranged in descending order of eigenvalue, the rank of the first \(h\) orthogonal normalized eigenvalue matrices is at most \(q,\allowbreak\) and retaining these directions requires at most 2qh total weights, with the remaining error being at most \(1/\allowbreak \sqrt{h}.\)\par
+Signed combinations and their approximation errors\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}The fixed precision problem of inner product estimation}
+Here, replace with estimating purity \(\operatorname{Tr}(\rho ^{2})\) or inner product \(\operatorname{Tr}(\rho \sigma );\allowbreak\) the loss is the absolute error, and \(0<\varepsilon \le 1/\allowbreak 1024\) is fixed. The success probability is at least 2/3. Each person holds a new sample, and only one of \(k\) classical labels, \(2\le k\le D,\allowbreak\) is returned. The public seed has at most \(R\) values. All measurements at each position after the given seed are pre-specified. No pre-shared entanglement exists.\par
+Let \(T\) be the total number of senders. The protocol we construct satisfies\par
+\par\smallskip{\centering\noindent \(T=O_{\varepsilon}(\max \{D/\allowbreak \sqrt{k},\allowbreak D^{3/\allowbreak 2}/\allowbreak (k\sqrt{R}),\allowbreak D/\allowbreak (kR)^{1/\allowbreak 3}\}).\)\par}\smallskip
+The overlap estimate has shown that the first two terms are necessary. When \(k^{4}R\le D^{3}\) or \(R\ge \sqrt{k}\) is present, the third term does not exceed the maximum value of the first two terms, resulting in the matching order. For example, when \(R=1\) is present, \(k\le D^{3/\allowbreak 4}\) matches.\par
+For \(k=D\), \(R=1\) and fixed \(0<\varepsilon\le1/1024\) with success probability at least \(2/3\), the public seed has effective size one. The general lower bound and the paired construction give\[\Omega_\varepsilon\!\left(\frac{D^{3/5}}{(\log D)^{7/5}}\right)\ \le\ T\ \le\ O_\varepsilon(D^{2/3}).\]These exponents do not match. The constants need not be uniform as the error tends to zero.\par
+\subsection*{\raggedright\color{ink}Proof of fixed measurement table, block pairing, and all intervals}
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Weighting of conditional purity}
+Fill in zeros in the input to the Ls-dimensional unitary space, and then divide it into \(L\) equal-sized blocks after unitary rotation. For an unnormalized block \(Y,\allowbreak\) let\par
+\par\smallskip{\centering\noindent \(g(Y)=\operatorname{Tr}(Y^{2})/\allowbreak \operatorname{Tr}\allowbreak Y,\allowbreak g(0)=0.\)\par}\smallskip
+If the block probability is \(p=\operatorname{Tr}\allowbreak Y>0,\allowbreak\) then \(g(Y)\) equals \(p\) multiplied by the conditional purity. This function is homogeneous, and it has a trace norm of 1-Lipschitz. In fact, writing \(W=Y/\allowbreak \operatorname{Tr}\allowbreak Y,\allowbreak\) its derivative is represented by \(2W-\operatorname{Tr}(W^{2})I,\allowbreak\) and the spectrum is contained in \([-1,\allowbreak 1].\)\par
+Given \(\eta >0,\allowbreak\) as long as \(s\) is large enough, there exist \(m\) constant unitary transformations that depend solely on \(\eta ,\allowbreak\) such that each block \(Y_{aj}\) of the state \(\rho\) satisfies the condition simultaneously\par
+\par\smallskip{\centering\noindent \((1/\allowbreak m)\sum _{a,\allowbreak j}\allowbreak |g(Y_{aj})-\operatorname{Tr}(\rho ^{2})/\allowbreak L| \le \eta .\)\par}\smallskip
+First take a random projection \(P\) of rank \(s\). \(L\sqrt{\rho}\allowbreak P\sqrt{\rho}\) has the same nonzero spectrum as \(L\) times the random block. Its squared Frobenius error relative to \(\rho\) and its mean squared trace deviation are bounded respectively by \(2/\allowbreak s.\) This controls the average error. Concentration on the unitary group and a purification net for low-rank states extend the estimate simultaneously to all states below the fixed rank cap.\par
+Unitary group concentration inequality, Meckes theorem 5.17\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}How to cover a mixed state of any rank}
+Let \(z_1,\ldots,z_r\) be independent circular complex Gaussian vectors with covariance \(\rho\). Put \(Z=r^{-1}\sum_i z_i z_i^\dagger\). Then \(\operatorname{rank}(Z)\le r\) and \(\mathbb E\operatorname{Tr}Z=1\). Compress \(\rho\) and \(Z\) to the same block, obtaining \(A\) and \(B\), respectively.\par
+\par\smallskip{\centering\noindent \(E\allowbreak \Vert B-A\Vert ^{2}_{F}=(\operatorname{Tr}\allowbreak A)^{2}/\allowbreak r,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(E\allowbreak |\operatorname{Tr}\allowbreak B-\operatorname{Tr}\allowbreak A|^{2}=\operatorname{Tr}(A^{2})/\allowbreak r.\)\par}\smallskip
+After dividing both by Tr A, \(E|g(B)-g(A)|\le C\) Tr \(A/\allowbreak \sqrt{r}\) is obtained using the moment estimate from the preceding argument. \(A=0\) holds true directly. Summing over all blocks and applying it again to the overall state incurs a cost of at most \(2C/\allowbreak \sqrt{r}.\) First, fix \(r\) based on the tolerance error, then select a unitary transformation table, enabling the low-rank bound to be extended to all inputs. This step does not rely on the low-rank state to approximate all states under the trace norm.\par
+The proof only establishes the existence of a consistent table. Given such a table, the measurements used at each position can be fixed prior to sample receipt. The receiver simply pairs according to the labels in the report, thereby avoiding the inversion operation applied to the probability of extremely small chunks.\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}The two lists correspond to the same block only}
+Each global setting is represented by two separate lists, each containing \(t\) individuals. The measurement setting within a block appears an equal number of times on each list. First, read the block label, then use the specified setting to measure the conditional state within the block. For the two counts \(N\) and \(N'\) of the same block, they are randomly paired between the two lists into \(M=\min (N,\allowbreak N' )\) pairs, with each person using it at most once.\par
+If the block probability is \(p,\allowbreak E|M-tp|\le 2\sqrt{tp}.\) After summing over \(L\) blocks and dividing by \(t,\allowbreak\) the loss is at most \(2\sqrt{L/\allowbreak t}.\)\par
+The exact weight of a block is \(\mathbb E[M]/t\). Replacing it by \(p\) costs at most \(2\sqrt{L/t}\) in summed absolute error by the preceding estimate. At \(t=1\) and \(p=1/2\) independent counts give \(\mathbb E[M]=1/4\).\par
+After calculating the counts for all blocks, the local settings at the assigned positions are equivalent to sampling without replacement from their respective balanced lists. The joint probability of any two positions is at most \(t/\allowbreak (t-1)\) times the corresponding probability of independent sampling. If the mean score of each setting pair is non-negative, the covariance of the scores of two different pairs is at most \(6/\allowbreak t\) times the product of their means.\par
+Therefore, when the local score second moment is \(O_{\varepsilon}(L),\allowbreak\) the length of the list multiplied by a sufficiently large constant \(L\) can control the total error. Here, the probability ratio of without replacement sampling is used, and the individual score pairs cannot be directly regarded as independent.\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}An explicit local rule without a common seed}
+Choose an odd prime \(s\) between \(D^{1/3}\) and \(2D^{1/3}\) and put \(L=\lceil D/s\rceil\). Pad a final short block by zeros. In each \(s\)-dimensional block use the computational basis and the \(s\) quadratic-phase bases. These \(s+1\) bases are mutually unbiased, so their traceless diagonal subspaces are orthogonal and have total dimension \((s+1)(s-1)=s^2-1\). For a normalized conditional state \(\omega\), write \(p_{ay}\) for the probability of outcome \(y\) in basis \(a\). Parseval applied to \(\omega-I/s\) gives\par
+\[\sum_{a,y}p_{ay}^2=1+\operatorname{Tr}(\omega^2).\]
+Choose the two basis settings independently and uniformly. Give score \((s+1)^2\) exactly when both the basis settings and their measured outcomes agree, and zero otherwise. Its expectation is \(\sum_{a,y}p_{ay}^2=1+\operatorname{Tr}(\omega^2)\), and its second moment is \((s+1)^2\) times this expectation. Checking only the settings would give mean \(s+1\), independent of the state. Use the global and list normalizations of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R074/papers/0001/main.pdf}{the protocol in R074} and subtract one to estimate purity.\par
+If after padding with zeros, the complete label and failure markers exceed \(D\) by a little, the block is divided into a constant number of subsets, and each subset receives an independent list. In this way, the general dimension also satisfies the upper limit of labels. For small dimensions, a fixed information-complete measure can be used additionally. The total number of people is \(O_{\varepsilon}(D^{2/\allowbreak 3}).\)\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}Finite seeds and finite labels}
+The general construction distributes \(R\) among two types of samples. Using \(R_{g}\) values, a set of blocks is selected, and then \(R_{i}\) values are used to choose the measurement table within the blocks, \(R_{g}\allowbreak R_{i}\le R.\) There are \(L_{0}\) blocks per group, for a total of \(L=R_{g}\allowbreak L_{0}\) blocks. The total score of paired active groups is multiplied by \(R_{g}\). In this case, the local table uses a centered Gaussian measurement effect, and no constant one is needed to be subtracted.\par
+Let \(b\) be the number of valid results obtained from each local measurement, along with a complementary effect. Under fixed seeds, there are approximately \(s/\allowbreak R_{i}\) settings. For each pair of local settings, the mean score is non-negative, and after averaging uniformly, the purity condition is approached. The local second moment is controlled by a constant multiple of \(s^{3}/\allowbreak (bR_{i})\) multiplied by one plus the mean. Therefore, by choosing parameters such that \(s^{3}/\allowbreak (bR_{i})\) equals \(O_{\varepsilon}(L_{0}),\allowbreak\) the length of the list can be set to \(O_{\varepsilon}(L).\)\par
+Divide the active group into several subsets to accommodate \(k\) labels, with a total cost of \(O_{\varepsilon}(L\allowbreak \max \{1,\allowbreak L_{0}/\allowbreak k\}).\) For example, when \(k\ge D^{2/\allowbreak 3},\allowbreak R<\sqrt{k},\allowbreak\) and \(k^{4}R\ge D^{3}\) are involved, select \(R_{g}=1,\allowbreak R_{i}=R,\allowbreak s,\allowbreak\) and \((kR)^{1/\allowbreak 3}\) of the same order.\par
+Section 6 of the paired manuscript lists all intervals, and also provides an independent sampling proof for the binary report simulation used in the three outcome measurements.\par
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}Leave behind a quantum register}
+If each person can also send a q-dimensional quantum register, without pre-shared entanglement, with \(2\le kq\le D,\allowbreak n=\lceil D/\allowbreak q\rceil .\) The upper bound of samples under fixed error becomes\par
+\par\smallskip{\centering\noindent \(O_{\varepsilon}(\max \{n/\allowbreak \sqrt{k},\allowbreak n^{3/\allowbreak 2}/\allowbreak (k\sqrt{R}),\allowbreak n/\allowbreak (kR)^{1/\allowbreak 3}\}).\)\par}\smallskip
+The global block has dimension \(sq\). Measure the \(s\)-dimensional factors locally by the Gaussian rule and retain the two \(q\)-dimensional registers. Perform one swap measurement on this pair and multiply its single sign by the two classical scores.\par
+The difficulty lies in the possible entanglement of local two factors. First, decompose using polarization and positive/negative parts, thereby extending the deviation bound of the local table to any complex matrix pair \(X\) and \(Y,\allowbreak\) with \(\delta \Vert X\Vert _{1}\Vert Y\Vert _{1}\) on the right side. If the suffix matrix block within the block is \(\omega _{ij},\allowbreak\) then positivity yields \(\Vert \omega _{ij}\Vert _{1}^{2}\le \operatorname{Tr}(\omega _{ii})\operatorname{Tr}(\omega _{jj}).\) After summation, there is no loss of \(q\). The exchange result is squared to one, and the second moment is still controlled by the classical marginal distribution.\par
+\subsection*{\raggedright\color{ink}Proof of preservation of quantum register and the case of small labels}
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}The inner product is obtained from the purity}
+Estimate the purity of \(\rho ,\allowbreak \sigma ,\allowbreak\) and \(\tau =(\rho +\sigma )/\allowbreak 2\) separately, using the identity\par
+\par\smallskip{\centering\noindent \(\operatorname{Tr}(\rho \sigma )=2\operatorname{Tr}(\tau ^{2})-[\operatorname{Tr}(\rho ^{2})+\operatorname{Tr}(\sigma ^{2})]/\allowbreak 2.\)\par}\smallskip
+In the third experiment, two senders from different sources with identical measurement setting are arranged at each position.\par
+The receiver independently retains one of the two messages with equal probability. The quantum tag and register must be obtained entirely from the same person. The channel linearity ensures this is the same as the input \(\tau ,\allowbreak\) without the sender needing to share additional random numbers.\par
+After the absolute error of each expectation is controlled at \(\varepsilon /\allowbreak 100,\allowbreak\) the failure probability is reduced to below 1/3 using the Markov inequality and union bound. In the three experiments, the same common seed can be used. For the lower bound, two sources are used to generate the same unknown state directly.\par
+When \(kq=D\) and there is no common seed, the preceding argument provides an upper bound for \(O_{\varepsilon}(k^{2/\allowbreak 3}).\) If \(R\ge \max \{\sqrt{k},\allowbreak n/\allowbreak k\},\allowbreak\) the first term is optimal, achieving a lower bound for the overlap estimate that allows infinite common randomness. For other parameters, the costs of the two rounds can be compared in advance, and the lower one can be chosen.\par
+\phantomsection\label{sec:argument-15}
+\subsection*{\raggedright\color{ink}The lower bound should specify which measurements are allowed}
+Decompose each classical measurement into rank-1 effects: \(w_{sti}\allowbreak P_{i},\allowbreak P_i=v_iv_i^\ast,\allowbreak s\) are seeds, \(t\) is the position, and \(i\) is the unique ray number. Let \(a_{si}=\sum _{t}\allowbreak w_{sti}\)/D. If the squared inner product of any two different directions used by all seeds does not exceed \(C/\allowbreak D,\allowbreak\) then fix \(0<\varepsilon \le 1/\allowbreak 8,\allowbreak\) and the required number of copies satisfies\par
+\par\smallskip{\centering\noindent \(T=\Omega _{C}(\max \{\sqrt{D},\allowbreak D^{2/\allowbreak 3}/\allowbreak R^{1/\allowbreak 3}\}).\)\par}\smallskip
+The proof compares the output of the pure state Haar with the output of a mixed state having independent disturbances in the constant measurement direction. A prediction process reweighted by the sum of past hits is introduced in between to control the relative distance between the two outputs. As long as resources permit, any number of complementary pairs of bases can be used.\par
+The pointwise restriction can be generalized to ensure that all pairs of seeds satisfy it\par
+\[\Gamma_{ss^\prime}=\sum_{i\ne j}a_{si}a_{s^\prime j}|\langle v_i,v_j\rangle|^4\le CT^2/D^2.\]
+Another sufficient condition is that each seed satisfies \(\Gamma _{ss}+\sum _{i}\allowbreak a_{si}^{2}\le CT^{2}/\allowbreak D^{4/\allowbreak 3};\allowbreak\) in this case, \(\Omega _{C}(D^{2/\allowbreak 3})\) copies are required regardless of the number of seeds. It covers the balanced block complementary basis scheme that does not require additional dimensions.\par
+Lower bound with low overlap in each direction\par
+Weight superposition and balanced block division\par
+\phantomsection\label{sec:argument-16}
+\subsection*{\raggedright\color{ink}Allowing changes in measurement based on past results}
+If all previous classical results can be seen at each step, and there is no quantum storage across samples, then the cumulative weight varies with the path. Assume that there is a fixed upper limit \(a*_{si}\) for each seed, and \(\sum _{t}\allowbreak w_{sti}\)/D for each path does not exceed it\par
+\par\smallskip{\centering\noindent \(\sum _{i}\allowbreak a*_{si}\allowbreak P_{i} \le L(T/\allowbreak D)I.\)\par}\smallskip
+Under the condition that the adaptive inner product over all different directions is at most \(C/\allowbreak D.\) For sufficiently large \(D\) and any fixed \(0<\varepsilon <1/\allowbreak 2,\allowbreak\) the sample size of the adaptive model is at least\par
+\par\smallskip{\centering\noindent \(\Omega _{C}(\max \{\sqrt{D},\allowbreak (D^{2}/\allowbreak (L^{2}R))^{1/\allowbreak 3}\}).\)\par}\smallskip
+The fixed measurement value can be denoted as \(L=1\). If, at each step, one of the two pre-determined bases is selected based on prior data, and the weights of both choices are added together, then \(L=2\) can be obtained, provided that all directions also satisfy the overlap condition.\par
+Here, the control refers to the upper bound on the total weight used by all possible paths under each seed. Normalizing each individual path does not yield a small \(L\). There is no proof that the same lower bound can be achieved for any adaptive measurement.\par
+Adaptive submission and likelihood comparison\par
+\phantomsection\label{sec:argument-17}
+\subsection*{\raggedright\color{ink}The exact order of the fixed measurement dictionary}
+Fix all allowed directions in advance as a dictionary. Each measurement effect can only be a nonnegative linear combination of these rank-1 projections, and the choice can rely on previous classical results. Let\par
+\par\smallskip{\centering\noindent \(\Vert \sum _{i}\allowbreak P_{i}\Vert _{op}\le C,\allowbreak F=\sum _{i\ne j}|\langle v_{i},\allowbreak v_{j}\rangle |^{4}\le C.\)\par}\smallskip
+Under a fixed small error, each such dictionary requires \(\Omega _{C}(D/\allowbreak \log \allowbreak D)\) copies. For an appropriately chosen constant number of orthogonal bases, \(O_{\varepsilon}(D/\allowbreak \log \allowbreak D)\) copies of nonadaptive measurement are sufficient. The quantifier in the conclusion is important; some dictionaries cannot even determine purity.\par
+The upper bound estimates the Laplace transform of the complex Gaussian quadratic form. To second order, only \(1+\operatorname{Tr}(\rho ^{2})\) appears, and the residual at third order is controllable. Through a smooth Good–Toulmin extrapolation, the transformation is estimated using a less linear sample size. The lower bound compares the related Poisson counts derived from Gaussian projection with the independent geometric distribution, and the positive perturbation of the matching moments covers the pure state component.\par
+The fixed-dictionary bounds use the fourth-moment estimate below. For the smoothing method in extrapolation, see Orlitsky, Suresh and Wu.\par
+\phantomsection\label{sec:argument-18}
+Let \(V\) be composed of column vectors, and \(A=V*V-I,\allowbreak Z\) be diagonal matrices with independent uniform phases. Let \(a^{2}=z/\allowbreak (1+z),\allowbreak\) where \(z\) is the single-item average count. The generating function and the identity Parseval transform the count comparison into\par
+\par\smallskip{\centering\noindent \(1+\chi ^{2}=E\allowbreak |\operatorname{det}(I+\)aAZ\()|^{-2}.\)\par}\smallskip
+Put \(B = (I+\)aAZ\()^{-1}A\) and \(J_{ij} = |B_{ij}|^{2}\). Differentiation in the kth phase gives \(\partial _{k}B_{ij} = -ia\allowbreak Z_{kk}\allowbreak B_{ik}\allowbreak B_{kj}\). The factors on the right are correlated, so one cannot separate their fourth moments entry by entry. Apply the Gaussian rotation inequality and sum first over both indices, retaining the products. This gives\par
+\par\smallskip{\centering\noindent \(E\Vert J\Vert ^{2}_{F} \le 8F +\allowbreak c\allowbreak a^{4}\allowbreak E\Vert J^{2}\Vert ^{2}_{F}.\)\par}\smallskip
+The row and column sums of \(J\) are bounded by \(\Vert B\Vert_{\rm op}^2\le4(C+1)^2\). Thus \(\Vert J^2\Vert_F^2\le16(C+1)^4\Vert J\Vert_F^2\). Choose \(a>0\) sufficiently small that \(16ca^4(C+1)^4\le1/2\). Absorbing this term gives \(\mathbb E\Vert J\Vert_F^2\le16F\).\par
+\phantomsection\label{sec:argument-19}
+\subsection*{\raggedright\color{ink}Two wider dictionary models}
+If only the operator norm of the framework operator is controlled, and the sum of the fourth powers in different directions, \(F,\allowbreak\) increases with \(D,\allowbreak\) then the required sample size given in the first annotation is\par
+\par\smallskip{\centering\noindent \(\Omega _{C}(D/\allowbreak (\log \allowbreak D+\sqrt{F})).\)\par}\smallskip
+It allows all effects to be adaptively selected within a given cone. The lower bound remains unchanged as long as \(F\) does not exceed a constant multiple of (log \(D)^{2}.\)\par
+The second annotation changes each direction into a subspace with dimension not exceeding a fixed \(r\). Let \(E_{i}\) be the isometry embedding of these subspaces, and let the operator norm of \(\sum _{i}\allowbreak E_{i}\allowbreak E_{i}*\) not exceed \(C,\allowbreak\) defining \(F=\sum _{i\ne j}\allowbreak \Vert E_{i}*E_{j}\Vert ^{4}_{F}.\) Each new sample first passes through a trace-preserving channel of the form \(\sum _{i}\allowbreak L_{i}(E_{i}*\allowbreak X\allowbreak E_{i}),\allowbreak\) where each \(L_{i}\) is perfectly positive. The receiver can store the quantum output and perform joint operations. A lower bound is obtained\par
+\par\smallskip{\centering\noindent \(\Omega _{C,\allowbreak r}(D/\allowbreak (\log \allowbreak D+F)).\)\par}\smallskip
+The new sample cannot interact with previous samples before entering this channel. Both annotations are theoretical derivations related to specific measurement categories and require external review.\par
+Proof that the sum of fourth powers can increase\par
+Lower bound of quantum messages for fixed-dimensional subspace\par
+\phantomsection\label{sec:argument-20}
+\subsection*{\raggedright\color{ink}Limitations of quadratic statistics}
+After considering the given seed, by averaging the private randomness of the receiver, the result can be expressed as the sum of a constant, a single reporting function, and two reporting functions. Assume that for all inputs, the absolute deviation is at most 1/64.\par
+Using any finite classical labels, \(R\) seed values, and \(t\) reports. Then when all inputs are in the maximum mixed state,\par
+\par\smallskip{\centering\noindent Var \(\ge\allowbreak c\allowbreak D^{4/\allowbreak 3}/\allowbreak (Rt^{2}).\)\par}\smallskip
+Prove that each binary kernel is biconcentrated along the edges of the maximum mixed state. Due to orthogonality, its square variance is controlled by the variance. Using the pure state second moment, low deviations are transformed into a lower bound for a certain bilinear trace, and then the characteristic direction of the measurement effect second moment matrix is applied with the Bessel and Hölder inequalities.\par
+When there are no seeds, the root-mean-square error of this estimator must also be reduced, requiring \(\Omega (D^{2/\allowbreak 3})\) samples. This conclusion does not hold for any nonlinear post-processing or estimators that only ensure a fixed success rate. The manuscript also retains earlier smoothing extrapolation schemes, where the upper bound \(O_{\varepsilon}(D/\allowbreak \log \allowbreak D)\) at \(k=D\) and \(R=1\) has been improved by the pairing construction.\par
+Smooth estimation and quadratic kernel obstacles\par
+\phantomsection\label{sec:argument-21}
+There are two sets of sensors, each observing the same quantum state. Each sensor receives only one sample and can send only one limited message. The center needs to estimate the inner product of the two states. How many sensors are required?\par
+This paper presents the matching upper and lower bounds under common randomness. Even when the receiver is allowed to measure all quantum messages together, there are still three independent sample lower bounds. A protocol can achieve the largest of these three bounds simultaneously, and the error, dimension, and communication budget can vary.\par
+It also proves the paired criterion for heterogeneous quantum state testing, as well as the total criterion for heterogeneous tomography at any confidence level. Both rely on different computational methods for node resources. The other two papers focus on the optimality of computational bases and finite field multiplication.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Inner product and purity & Optimal sample size under public randomness\\
+Heterogeneous nodes & Authentication, two unknown states testing, and tomography criteria\\
+\(E27\) & Four arbitrary deviations or five upward deviations\\
+Multiplication in finite field & \(39\le M_{7}\le 41,\allowbreak M_{8}\le 69\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The exact ranks of general E27 and seven-input multiplication remain open.\par
+\phantomsection\label{sec:argument-22}
+\subsection*{\raggedright\color{ink}Communication model}
+Chen, Doosti, Sweke and Wadhwa describe the two-state model in Section~1.5. Half the nodes receive independent copies of \(\rho\) and the others receive independent copies of \(\sigma\). Each node has a separate communication budget.\par
+In the minimax formulation a single protocol must estimate \(\operatorname{Tr}(\rho\sigma)\) to absolute error at most \(\varepsilon\), with probability at least \(2/3\), for every pair of \(D\)-dimensional density matrices. For purity estimation both groups receive the same state. Write \(T\) for the total number of senders, each holding one sample. The receiver may perform a joint measurement. Senders cannot communicate with one another and receive no feedback.\par
+Each node sends one of \(k\) classical labels and a \(q\)-dimensional quantum register. Its local randomness is part of its channel. The public random seed is independent of the input. In the basic model the parties share no entanglement. A bound on total communication between two laboratories or a restriction on memory retained between measurements specifies a different model.\par
+For the two-laboratory inner product problem see Anshu, Landau and Liu, pp. 12–13.\par
+\phantomsection\label{sec:argument-23}
+\subsection*{\raggedright\color{ink}Three types of sample costs}
+Assume \(D\ge2\) and \(kq\ge2\). In the assisted model each node may share with the receiver a known pure state of Schmidt rank at most \(e\). The protocol may choose these states subject to the cap. Conditional on the seed, the joint resource is a product over links, with no entanglement between senders. Taking \(e=1\) recovers the unassisted model. If \(kq=1\), the no-signaling principle prevents the receiver from learning the input.\par
+\[K_e=\min\{D^2,kq^2,Dqe\},\qquad K=K_1.\]
+\par\medskip\noindent\textbf{Theorem 1.}\enspace When \(0<\varepsilon \le 1/\allowbreak 1024,\allowbreak\) both the inner product estimation and purity estimation with sufficient common randomness satisfy\par
+\[T=\Theta\!\left(\max\left\{\varepsilon^{-2},\frac{D}{K_e\varepsilon^2},\frac{D}{\sqrt{K_e}\,\varepsilon}\right\}\right).\]
+The constant is independent of all parameters. The first term comes from two-point sampling, the second term from local variations near known directions, and the third term from disturbances in unknown directions. Each node can adopt its own channel. No assumption is made that the channel remains in a completely mixed state.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Message & Order of the sample size\\
+One classical bit & \(D/\varepsilon^2\)\\
+Outcome of a complete basis measurement & \(\max\{\varepsilon^{-2},\sqrt D/\varepsilon\}\)\\
+Entire quantum state & \(\varepsilon^{-2}\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+For unassisted classical communication, \(q=1\) and \(k\ge D\) give the complete-basis scaling. For \(q=1\), \(k=D^2\) and \(e=D\), teleportation allows the full state to be transmitted. The upper bound assumes that the protocol may choose its resource state subject to the specified cap. A particular externally supplied state need not achieve it.\par
+proofs, two types of a priori and finite seeds appendices\par
+\phantomsection\label{sec:argument-24}
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.94\linewidth,height=.55\textheight,keepaspectratio]{figure-01.png}}\par\medskip
+\subsection*{\raggedright\color{ink}To what extent must the communication increase?}
+Take \(D=2^{32}\) and \(\varepsilon =2^{-10},\allowbreak\) and let \(x=\log _{2}\allowbreak K\). After removing absolute constants, the sample size is taken to the binary logarithm to obtain the upper envelope of the three affine functions.\par
+\par\smallskip{\centering\noindent \(\log _{2}\allowbreak T \approx \max \{20,\allowbreak 52-x,\allowbreak 42-x/\allowbreak 2\}.\)\par}\smallskip
+Figure 1: Two turning points on the theoretical scale. The vertical axis does not include the unknown constants in the theorem, and cannot be used as an exact prediction for the samples required in experiments.\par
+On the segment \(20\le x\le44\), increasing \(K\) by a factor of four halves the leading sample term. Across the full segment \(K\) grows by \(2^{24}\) while the sample scale decreases by \(2^{12}\), from \(2^{32}\) to \(2^{20}\). The plateau for \(x\ge44\) is of order \(2^{20}\). For \(\varepsilon\le D^{-1/2}\) the unknown-direction term never strictly exceeds both competing terms.\par
+\phantomsection\label{sec:argument-25}
+\subsection*{\raggedright\color{ink}How much information is retained by quantum messages}
+Equip the traceless Hermitian matrices with inner product \(\operatorname{Tr}(XY)/D\) and let \(H(x)\) have coordinates \(x\) in an orthonormal basis. For a sender channel \(\Lambda\), put \(\omega=\Lambda(I/D)\) and \(B=\Lambda(H(x)/D)\). With inverses taken on the support of \(\omega\), define the positive semidefinite information matrix \(F\) by\par
+\[x^{\mathsf T}Fx=\operatorname{Tr}(\omega^{-1/2}B\,\omega^{-1/2}B).\]
+In an eigenbasis of \(\omega\), the arithmetic--geometric mean inequality bounds the right side by \(\operatorname{Tr}(B\omega^{-1}B)\). Apply \(\Lambda\) blockwise to the positive block matrix with rows \((I,H(x))\) and \((H(x),H(x)^2)\), divided by \(D\). Its Schur complement gives \(B\omega^{-1}B\preceq\Lambda(H(x)^2/D)\), so \(F\preceq I\). The identity direction contributes one and its cross terms vanish because \(\operatorname{Tr}B=0\). Hence \(\widetilde F=1\oplus F\).\par
+Apply channel \(i\) and the complex conjugate of channel \(j\) to the respective halves of a normalized maximally entangled state. Write \(J\) for the output and \(W\) for the product of its marginals. Expanding the input projector in an orthonormal Hermitian basis and its conjugate gives\par
+\[1+\operatorname{Tr}(F_iF_j)=\bigl\|W^{-1/4}J W^{-1/4}\bigr\|_F^2.\]
+Write \(A\) for the first marginal. Diagonalize the second marginal within each classical label, with positive eigenvalues \(\lambda_s\), and write \(X_s=J_{ss}\). Thus \(\operatorname{Tr}X_s=\lambda_s\) and \(\sum_s X_s=A\). Within a label, positivity gives \(J_{st}=X_s^{1/2}C_{st}X_t^{1/2}\) for a contraction \(C_{st}\). Schatten Hölder bounds \(\|A^{-1/4}J_{st}A^{-1/4}\|_F^2\) by the product, over \(u=s,t\), of \(\operatorname{Tr}(A^{-1/2}X_u A^{-1/2}X_u)^{1/2}\), counting both factors also when \(s=t\). Each factor is at most \((\lambda_u\operatorname{Tr}(A^{-1}X_u))^{1/2}\) by the arithmetic--geometric mean bound and \(X_u^2\preceq\lambda_u X_u\). Dividing by \(\sqrt{\lambda_s\lambda_t}\) and summing within labels gives at most \(\sum_{\ell}(\sum_{s\in\ell}\sqrt{\operatorname{Tr}(A^{-1}X_s)})^2\). By Cauchy--Schwarz this is at most the largest label dimension times \(\operatorname{rank}A\). With the identity channel on the first side and label dimension at most \(qe\), we obtain \(\operatorname{Tr}\widetilde F\le Dqe\).\par
+\phantomsection\label{sec:argument-26}
+\subsection*{\raggedright\color{ink}Why does shared entanglement still have an upper limit?}
+When pure resources are fixed, the receiver can delay any local preprocessing and first compress half of itself to Schmidt support. \(C_{j}\) represents the unnormalized Choi matrix of the jrd label in the channel. The input reference frame is A, the transmitted register is \(Q,\allowbreak\) and the receiver's original edge state is \(\tau .\)\par
+\par\smallskip{\centering\noindent \(\operatorname{Tr}_{A}\allowbreak C_{j}=D\omega _{j},\allowbreak \sum _{j}\allowbreak \operatorname{Tr}_{Q}\allowbreak C_{j}=I_{A}\otimes \tau .\)\par}\smallskip
+Take the diagonal blocks of \(Q\). A positive matrix is at most \(q\) times its block-diagonal part; using the second equation, we obtain \(C_{j}\le q\allowbreak I_{A}\otimes I_{Q}\otimes \tau .\) Substitute Choi into Tr \(\widetilde{F}\) and replace one positive factor in the cross product; the upper bound is\par
+\par\smallskip{\centering\noindent \(q\allowbreak \sum _{j}\allowbreak \operatorname{Tr}[(I_{Q}\otimes \tau )\Pi _{j}] \le kq^{2}.\)\par}\smallskip
+\(\Pi _{j}\) is the support projection of \(\omega _{j}.\) When combined with the dimension bound of \(D^{2}\) in the previous section, it yields Tr \(\widetilde{F} \le K_{e}.\)\par
+Reverse construct \(q<D,\allowbreak\) and take \(f=\min \{e,\allowbreak \lfloor \sqrt{k}\rfloor ,\allowbreak \lfloor D/\allowbreak q\rfloor \}.\) Use the maximally entangled state of rank \(f\) to transfer an additional f-dimensional register. \(f^{2}\) corrections occupy corresponding labels. Thus, simulate \(\lfloor k/\allowbreak f^{2}\rfloor\) classical labels and qf-dimensional quantum messages, obtaining at least \(K_{e}/\allowbreak 2\) unassisted parameters. If \(q\ge D,\allowbreak\) then be sent directly. The transmitted state does not consume a common seed.\par
+\phantomsection\label{sec:argument-27}
+\subsection*{\raggedright\color{ink}Lower bound one and lower bound two}
+For any protocol, assume all unknown inputs are equal. When comparing two binary diagonal states, the first term has probabilities 3/4 and \(3/\allowbreak 4+4\varepsilon .\) The purity difference is at least \(4\varepsilon ,\allowbreak\) and the relative entropy of each classical state is \(O(\varepsilon ^{2}).\) Therefore, there must be \(\Omega (\varepsilon ^{-2})\) nodes.\par
+The second comparison is carried out in a fixed direction. Extract the unit vector \(v\) from the Haar measure, and write\par
+\par\smallskip{\centering\noindent \(H(x)=Dvv^\dagger -I,\allowbreak \rho _{p}=(I+pH(x))/\allowbreak D.\)\par}\smallskip
+At this point, \(E\allowbreak xx^{T}=I/\allowbreak (D+1),\allowbreak\) and the purity is \(1/\allowbreak D+(1-1/\allowbreak D)p^{2}.\) Compare \(p=1/\allowbreak 2\) and \(p=1/\allowbreak 2+4\varepsilon .\) Even for \(D=2,\allowbreak\) the difference is strictly greater than \(2\varepsilon .\) To strengthen the conclusion, \(v\) can be revealed to the recipient after the encoding is completed.\par
+The first output is at least half of the reference output \(\omega .\) Therefore, the second output is calculated as the second-order cross-product of the first output, with each factor at most \(1+32\varepsilon ^{2}\allowbreak x^{T}F_{i}x\). The factors of independent messages are multiplied. The average channel matrix is denoted as \(\bar{F},\allowbreak\) which satisfies\par
+\par\smallskip{\centering\noindent \(E\allowbreak x^{T}\bar{F}x \le K_{e}/\allowbreak (D+1).\)\par}\smallskip
+First, use the Markov inequality to eliminate a few directions, and then amplify the product to an exponential form. If \(T\) is less than \(D/\allowbreak (K_{e}\allowbreak \varepsilon ^{2})\) by a sufficiently small constant factor, the average half trace distance of the two outputs is less than 1/3, violating the success rate requirement.\par
+\phantomsection\label{sec:argument-28}
+\subsection*{\raggedright\color{ink}Lower bound three and the hidden direction}
+In the same perturbation family, replace \(p^{2}=8\varepsilon ;\allowbreak\) the direction is no longer disclosed. The null hypothesis is \(I/\allowbreak D.\) For the mixed alternative, draw \(v\) once, and then generate all \(T\) copies. The purity difference is at least \(4\varepsilon .\)\par
+Fix the seed \(s,\allowbreak\) and use \(F_{s}\) to represent the arithmetic mean of the node information matrix. Due to Tr \(F_{s}^{2}\le K_{e},\allowbreak\) the estimation distance can be temporarily restricted\par
+\par\smallskip{\centering\noindent \(\Vert F_{s}\allowbreak x\Vert _{2}\le 100\sqrt{K_{e}/\allowbreak D}.\)\par}\smallskip
+The maximum probability of removal is \(10^{-4}\). The original input distribution used as the lower bound is independent of the seed; conditioning occurs only in the distance calculation for each seed.\par
+Take the independent second direction \(v' \). Multiply the outputs of the two draws; the pointwise factors are non-negative, and the product is at most \(\exp (Tp^{2}\allowbreak x^{T}F_{s}x' ).\) Remove the constraint of the second direction and set \(A=H(F_{s}\allowbreak x),\allowbreak\) then \(x^{T}F_{s}x' =(v')^{\dagger}\) A \(v' ,\allowbreak\)\par
+\par\smallskip{\centering\noindent Tr \(A=0,\allowbreak \Vert A\Vert _{F}\le 100\sqrt{K_{e}}.\)\par}\smallskip
+Using a mean-one independent Gaussian radius-squared ratio and the Jensen inequality, the exponential moment can be bounded at \(\operatorname{det}(I-tA/\allowbreak D)^{-1},\allowbreak t=Tp^{2}.\) The linear term in the matrix logarithmic expansion is zero, so at \(t\Vert A\Vert \le D/\allowbreak 2,\allowbreak\) the logarithm is at most \(2t^{2}\Vert A\Vert ^{2}_{F}/\allowbreak D^{2}.\) This yields \(\Omega (D/\allowbreak (\sqrt{K_{e}}\allowbreak \varepsilon )).\)\par
+\phantomsection\label{sec:argument-29}
+\subsection*{\raggedright\color{ink}The same random compression}
+Consider the upper bound without any auxiliary entanglement. Take \(u=\min (q,\allowbreak D),\allowbreak b=\min (k,\allowbreak \lfloor D/\allowbreak u\rfloor ),\allowbreak h=\lceil D/\allowbreak (bu)\rceil ,\allowbreak N=\)buh. Pad the input to \(N\) dimension, apply the common Haar unitary transformation, measure the labels of \(b\) orthogonal blocks, keep the u-dimensional system, and discard the h-dimensional system. Denote this channel as \(L,\allowbreak\) and the two compressed states as A and \(B\).\par
+Obtained from the second moment\par
+\par\smallskip{\centering\noindent \(E\allowbreak \operatorname{Tr}(\mathrm{AB})=a\allowbreak \operatorname{Tr}(\rho \sigma )+c,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(a=(uN-h)/\allowbreak (N^{2}-1),\allowbreak c=(hN-u)/\allowbreak (N^{2}-1).\)\par}\smallskip
+Here, a and \(u/\allowbreak N\) are of the same order, and \(bu^{2}\) and \(K\) are of the same order. For pure inputs, set \(P=\operatorname{Tr}\allowbreak A^{2}\) and \(Z=\operatorname{Tr}\allowbreak A^{3}\). Each block rearranges the Gaussian vector into an \(u\times h\) matrix. For the quadratic and cubic traces, enumerate the Wick pairs and divide by the corresponding Gaussian radius moments\par
+\par\smallskip{\centering\noindent \(E\allowbreak P=(u+h)/\allowbreak (N+1),\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(E\allowbreak Z=(u^{2}+3uh+h^{2}+1)/\allowbreak [(N+1)(N+2)].\)\par}\smallskip
+One must subtract the square of the mean. Bounding the variance by a raw third moment would overestimate a leading error term for nearly uniform outputs and lose the matching sample rate.\par
+\phantomsection\label{sec:argument-30}
+\subsection*{\raggedright\color{ink}The variance of compression itself}
+Write \(x\) as the first rotated pure vector, \(M=L*(A).\) There are \(x^{\dagger} Mx=P\) and \(x^{\dagger} M^{2}x=Z.\) The gradient length square of \(P\) on the real unit sphere is \(16(Z-P^{2}).\) Extend \(P\) along the ray, and use the Poincaré inequality at 2N real Gaussian coordinates. The expected reciprocal of the square of the radius is \(1/\allowbreak (2N-2),\allowbreak\) so\par
+\par\smallskip{\centering\noindent Var \(P \le 16[E\allowbreak Z-(E\allowbreak P)^{2}]/\allowbreak (2N-2)=O(1/\allowbreak (bN^{2})).\)\par}\smallskip
+The square of the inner product of two pure inputs is denoted as \(\alpha .\) Given \(x,\allowbreak\) another vector can be taken as \(\sqrt{\alpha}\allowbreak x+\sqrt{1-\alpha}\allowbreak z,\allowbreak\) where \(z\) is uniform on the orthogonal complement of \(x\). The conditional mean of Tr(AB) is\par
+\par\smallskip{\centering\noindent \(\alpha P+(1-\alpha )(h-P)/\allowbreak (N-1).\)\par}\smallskip
+The conditional variance is divided into a quadratic form on the orthogonal complement and a cross term. The former is controlled by \(\Vert M-(h/\allowbreak N)I\Vert ^{2}_{F},\allowbreak\) and its expectation is \(h(E\allowbreak P-h/\allowbreak N)\le hu/\allowbreak N.\) The latter is controlled by \(Z-P^{2}\). Substituting into the spherical moments yields an upper bound on the variance equal to that of \(P\).\par
+The mixed state is first subjected to spectral decomposition into pure states, and then utilizing the convexity of the squared norm of the centered random variable. All inputs can utilize the same upper bound.\par
+\phantomsection\label{sec:argument-31}
+\subsection*{\raggedright\color{ink}How joint measurements can reuse samples}
+One time, assign \(t\) samples to each side of the register. For each pair of cross-group samples with the same label, swap the two quantum registers; for those with different labels, use the zero operator. Measure the Hermitian operator, which is the arithmetic average of all \(t^{2}\) items. It has a joint spectrum measurement, proving that there is no requirement to perform the mutually noncommuting swap tests pair by pair simultaneously.\par
+After fixing the compression, the mean is Tr(AB). When the two items do not share a sample, the covariance is zero. Identical items are controlled by probabilities with the same label, and their expectation is at most \(2/\allowbreak b.\) When they share only one sample, they are controlled by Tr \(A(B-hI/\allowbreak N)^{2}\) or the corresponding items after swapping A and \(B\). The conditional mean in the previous section gives their expectation as\par
+\par\smallskip{\centering\noindent \(O((u^{2}+uh)/\allowbreak N^{2}).\)\par}\smallskip
+If the observed value \(Y\) has mean \(c+a\mu\), then \((Y-c)/a\) has mean \(\mu\). The variance is \(\operatorname{Var}(Y)/a^2\), giving the single-setting bound\par
+\par\smallskip{\centering\noindent \(O(1/\allowbreak K+(1+D/\allowbreak K)/\allowbreak t+D^{2}/\allowbreak (Kt^{2})).\)\par}\smallskip
+Take \(J=\lceil C/\allowbreak (K\varepsilon ^{2})\rceil\) independent settings. For each setting, take a large constant multiple of the maximum value of \(t\) and round it up.\par
+\par\smallskip{\centering\noindent \(\max \{1,\allowbreak (1+D/\allowbreak K)/\allowbreak (J\varepsilon ^{2}),\allowbreak D/\allowbreak (\sqrt{\mathrm{JK}}\allowbreak \varepsilon )\}.\)\par}\smallskip
+After averaging all settings, the Chebyshev inequality gives the required success rate. 2Jt aligns with Theorem 1. Just match to the fourth-order unitary moment, and the convex hull theorem ensures finite support is achievable.\par
+\phantomsection\label{sec:argument-32}
+\subsection*{\raggedright\color{ink}The new lower bound when the seed is shorter}
+Let \(R\) be the support size of the public seed. Its law need not be uniform. Even at \(R = 1\) the senders may use different fixed channels and private randomness. We first give the formulas for the unassisted parameter \(K\). On a star of independent links, the lower bound also holds with \(K_{e}\) in place of \(K\).\par
+\par\smallskip{\centering\noindent \(T=\Omega (D\sqrt{D\min\{D,1/\varepsilon\}}/\allowbreak (K\sqrt{R}\allowbreak \varepsilon )).\)\par}\smallskip
+To exclude the few directions where the protocol is repeatedly observed, while maintaining a sufficient level of purity, we construct low-rank positive matrices and subtract the quadratic variation actually generated along the path. Let \(r=\lfloor \min \{D/\allowbreak 16,\allowbreak 1/\allowbreak (1024\varepsilon )\}\rfloor ,\allowbreak\) and first set \(D\ge 16.\) Choose the \(\lfloor Dr/\allowbreak 4\rfloor\) directions with the strongest weighted average information matrix, \(B_{i}\).\par
+Starting from the zero matrix \(G_{0}\) in row \(D\) and column \(r,\allowbreak\) take \(N=4096D\) steps. Project each step's independent standard complex Gaussian matrix onto the orthogonal complement of \(G_{j}\) and all of \(B_{i}G_{j},\allowbreak\) then divide by \(\sqrt{Nr}\) to obtain \(U_{j}\). Let \(G_{j+1}=G_{j}+U_{j},\allowbreak\) and finally take\par
+\par\smallskip{\centering\noindent \(X=G_{N}\allowbreak G_{N}^{\dagger} -\sum _{j}\allowbreak U_{j}\allowbreak U_{j}^{\dagger} .\)\par}\smallskip
+Only the cross matrix remains after expansion. It has trace zero and conditional mean zero at each step. Its trace pairing with each prescribed \(B_i\) is zero, although the matrix can be nonzero. For instance, \(e_1e_2^\dagger+e_2e_1^\dagger\) pairs to zero with all diagonal matrices and its squared Hilbert--Schmidt norm is two. Retain the sample-dependent matrix to preserve these orthogonality conditions.\par
+\phantomsection\label{sec:argument-33}
+\subsection*{\raggedright\color{ink}Ensure that the disturbance remains a physical state}
+Each step retains at least 2Dr/3 complex Gaussian directions. The conditional Laplace transform yields \(\Vert G_{N}\Vert ^{2}_{F}\ge D/\allowbreak 2;\allowbreak\) the exponential moments of fixed directions, taken over the spherical network 1/4, give \(\Vert \sum\allowbreak U_{j}\allowbreak U_{j}^{\dagger} \Vert \le 4.\) The probability that both occur simultaneously is at least 0.999. Projection onto the image in \(G_{N}\) then yields\par
+\par\smallskip{\centering\noindent \(X\ge -4I,\allowbreak\) Tr \(X^{2}\ge D^{2}/\allowbreak (16r).\)\par}\smallskip
+Take \(p=8\sqrt{r\varepsilon}\le 1/\allowbreak 4.\) Under this condition, \((I+pX)/\allowbreak D\) is in a valid state, and the purity increment is at least \(4\varepsilon .\) The input distribution can rely on public protocols and is independent of the actual selected seeds.\par
+For any Hermitian matrix A, the unconditionally defined Tr(AX) is a conditional Gaussian augmented martingale. At \(|t|\Vert A\Vert \le r/\allowbreak 4,\allowbreak\) the exponential martingale and independent Gaussian linearization yield\par
+\par\smallskip{\centering\noindent \(E\allowbreak \exp (t\) Tr AX) \(\le\allowbreak \exp (4t^{2}\Vert A\Vert ^{2}_{F}/\allowbreak r).\)\par}\smallskip
+In the space devoid of strong directions, the average Frobenius norm of the seed information matrix is at most \(K\sqrt{R/\allowbreak (\lfloor Dr/\allowbreak 4\rfloor +1)}.\) The lower bound can be obtained by comparing the product of two draws with the above expression. The dimension less than 16 is determined by the two-point comparison absorption. For complete conditioning and tail estimation, see Section 5 of the paper.\par
+\phantomsection\label{sec:argument-34}
+\subsection*{\raggedright\color{ink}Which intervals are closed under the constant error?}
+Fix \(0<\varepsilon \le 1/\allowbreak 1024.\) First, set \(2\le kq\le D\) and \(K=kq^{2}\). The new upper bound is given by the following expression multiplied by a constant that depends only on \(\varepsilon .\)\par
+\par\smallskip{\centering\noindent \((D/\allowbreak \sqrt{K})\allowbreak \max \{1,\allowbreak \sqrt{D/\allowbreak (\mathrm{KR})},\allowbreak \min \{\sqrt{K},\allowbreak \sqrt{D/\allowbreak q}\}/\allowbreak R\}.\)\par}\smallskip
+When \(R\ge \min \{K^{2}/\allowbreak D,\allowbreak \sqrt{K},\allowbreak\) and \(\sqrt{D/\allowbreak q}\}\) are given, the last term is absorbed by the first two terms. At this point, it matches the two lower bounds. In particular, when \(K\le \sqrt{D}\) is present, all \(R\) values are known. If \(kq>D\) is present, it can be truncated to the previously defined \(b\) and \(u\) values, and the upper bound is applied to these parameters.\par
+Construct a pre-selected Gaussian channel table. Each valid label is compressed into \(u\) dimensions using \(r\) Gaussian matrices, and the remaining probabilities are marked as failures. For the centered matrix, perform spectral truncation first, controlling both the inner product of the truncated part and the tail term. The Gaussian concentration and fixed-precision spherical network extend this control to any input dependent on the entire table.\par
+When \(r\ge u^{2},\allowbreak\) another set of independent signals is used to identify high-energy labels, which are then removed and used to measure exchange and on new samples. When \(r<u^{2},\allowbreak\) the low-rank constraint is sufficient to control the tail terms, and all valid labels are retained. The budget, bad seed ratio, and constant selection for each step are described in Section 6 of the paper. A proof table for construction exists, but no efficient deterministic tabulation algorithm has been developed yet.\par
+The constant error conclusion does not provide the full-parameter short seed optimal rate when \(\varepsilon\) approaches zero.\par
+\phantomsection\label{sec:argument-35}
+\subsection*{\raggedright\color{ink}Quantifiers for a finite public seed}
+The lower bound must hold for every admissible dictionary. Achievability permits the choice of one suitable dictionary before the unknown states are specified. A dictionary containing just one orthonormal basis cannot solve unrestricted overlap estimation. A uniform coherent superposition of the basis vectors and its completely dephased state induce identical classical outcomes in that basis, although their purities are one and \(1/\allowbreak D.\) The combination of variable accuracy, very short seeds and larger messages requires additional bounds.\par
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Srinivasan Arunachalam, Louis Schatzki. \emph{Distributed inner product estimation with limited quantum communication}. \href{https://arxiv.org/abs/2410.12684}{arXiv:2410.12684}.
+\item Kenny Chen, Mina Doosti, Ryan Sweke, Chirag Wadhwa. \emph{Distributed Quantum Property Testing with Quantum Carrier Pigeons}. \href{https://arxiv.org/abs/2609.08864}{arXiv:2609.08864}.
+\end{enumerate}\endgroup
+\end{document}

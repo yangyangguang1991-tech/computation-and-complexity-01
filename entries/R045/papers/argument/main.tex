@@ -1,0 +1,740 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R045. Possible stopping points at fixed site sizes},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R045}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Clocks and combinatorics\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R045}{R045}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Possible stopping points at fixed site sizes\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+With total period \(N\) and station sizes \(q_{i}\) there exists a tight cover permitting an early stop exactly when some \(q_{i}\) and \(N/\allowbreak q_{i}\) each have at least three distinct prime factors.
+\end{abstract}
+\noindent\textbf{Keywords.} clocks and combinatorics, prime allocation.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}All stopping points for three prime axes}
+According to the notation the phase-decoding criterion, the moments modulo \(N\) are broken down into individual prime power axes. The target mask at each site is the set of moments that occur at that site. The characteristic of the exact order \(p^{j},\allowbreak\) which is nonzero at exactly one site, means that this site has the jth position in the \(p\) axis, with the lower bits first. Given the attribution table, the number of positions of each site in the \(p\) axis is the exponent \(p\) in \(q_{i}\).\par
+\textbf{Theorem 6.} Fix a positive integer \(b\), the maximum number of sites whose outputs may be read jointly in one query. Let \(d\mid N\) and suppose the residual modulus \(N/d\) has at most three distinct prime factors. Delete the low-order prefixes corresponding to \(d\). For \(d<N\) a scheme with the prescribed ownership table stopping at \(d\) exists precisely under the following conditions.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+condition & Requirements after deletion\\
+Number of axes & There are exactly three nonempty axes\\
+Initial positions & The first positions of all three axes are held by one site \(I\)\\
+Other holders & On each axis at least \(b\) distinct sites other than \(I\) hold a position\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+
+\(d=N\) can always be reported directly by each site regarding its position. If the attribution is not specified in advance, simply find a table that meets the requirements among the allowed deletions at lower positions. The following proof specifically illustrates why the previous single-site conclusions can still be used after joint enforcement.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}After relaxing the mask, the necessity is proven}
+The initial mask family has the property \(U,\allowbreak\) that is, the intersection after any independent translation is exactly a single point. The previous proof established three things.\par
+First, the mask of a set of sites is intersected and merged, preserving \(U\) and maintaining ownership. Second, when one leading bit is removed, the owners merge all segments; each of the remaining sites selects one segment, thus preserving the ownership of \(U\) and subsequent bits. Third, if the group is non-trivial and all sites have a nonconstant value on each remaining axis digit, then one site possesses at least three leading bits, and at least three axes contain bits not belonging to this site.\par
+After jointly determining one owner, the owner may still have other nonempty slices. For this purpose, the read prefix is traversed according to the true solution, the slices of the owner are merged in the auxiliary system, and other sites slice according to the true solution. Each step's true residual set lies within the auxiliary set. The invertible affine transformation produced by changing the remainder coordinates does not affect the conclusion.\par
+If the real system stops, all intersections that do not exceed \(b\) on each remaining axis are non-constant, and this remains true after relaxation. From the third condition, there must be three axes, and the first one belongs to I. If a certain axis has fewer holders than \(b,\allowbreak\) except for I, then those holders and I are combined. There are still no constant positions, but the only merge site that possesses three first positions occupies all positions on that axis, creating a contradiction.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Use three Boolean switches to construct a witness}
+First, work on the remaining three axes, with labels cycling as 3. \(X_{i}\) denotes the first digit of each axis, and \(Y_{i}\) indicates whether at least one non-I digit is nonzero among all non-first digits of that axis. All digits other than the first digit are reported as originally given by their owners. The three first digits of axis I are reported as\par
+\(X_{i}-F_{i}(Y)\) modulo the corresponding prime number, \(F_{i}=1\) if and only if \(Y_{i+1}=0\) and \(Y_{i+2}=1\).\par
+The output of \(F\) can only be zero or a unit vector. This tripartite Boolean rule does not follow any fixed causal order in the study of classical processes.\par
+Take the local time of I as the coordinate. Given \(X,\allowbreak\) under any phase and target, the higher readings on each axis are ordered from low to high, as addition carry depends only on the lower bits. Therefore, \(Y_{i}\) depends only on \(X_{i}\). If there are two solutions, the value of \(F\) is different. When the difference is only one coordinate, the output does not depend on its own input, which is a contradiction. When there is a difference of two coordinates, the opposite requirements of two different unit vectors for the third input bit also lead to a contradiction. At most one solution, combined with the total number of words and the total number of moments, yields a tight covering.\par
+Tselentis and Baumeler, causal structure and compatible process\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Attribution and joint stopping points}
+For each non-I bit, the value of that bit remains unchanged by the reporter, thus having nonzero features at corresponding prime power orders.\par
+Indeed, if the characteristic sum is zero, the counts of each value at a given lower position under the same prefix must be equal, which contradicts the fact that it is not empty and can take only one value. The other sites only report the original digits, so the characteristic sum is zero at all corresponding orders of the I position, and the attribution is correct.\par
+When the initial phase is zero and the target is zero, the zero point is a solution. The joint group without I provides no constraint on the first position at all. For the group with I, at most \(b\) positions on each axis omit at least one non-I position. By setting the omitted positions to zero or one arbitrarily, all \(Y\) can be achieved, and then \(X=F(Y)\) follows. Thus, each first position can be changed.\par
+When restoring the prefix, the deleted bits are reported as they were at the original site, and the above rules apply at the higher parts of each axis. Under any initial phase, the prefix is determined bit by bit, and any remaining carry only changes the fixed initial phase. Thus, it remains a tight coverage. The lower orders are determined by the prefix readings, while the higher orders are retained by sequentially deleting the original bits. The zero query can thus stop at \(d\).\par
+Li et al., A reduction method for integer tiled patterns Prajapati, Independent translation and slicing\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}When does the first step require everyone to stand up}
+Conclusion. For any \(k\ge 2,\allowbreak\) in a tight cover where a certain query requires all \(k\) sites to occupy the first position, the minimal period is exactly \(30^{k}\). Here, the number of prime factors of the period is not restricted.\par
+If it is necessary to use all sites, select any one site and merge the remaining sites. Both edges have very odd numbers at all first positions. According to the third conclusion of the preceding argument, one edge has at least three axes at the first position, and the other edge must also have positions at least three axes. Therefore, any selected site has at least three prime factors, and the number of letters is at least \(2\cdot 3\cdot 5=30.\)\par
+Conversely take every \(q_i=30\). Put site \(I\) first on each of the axes \(2,3,5\). Each of the other \(k-1\) sites receives one digit on each of the three axes. With \(b=k-1\), Theorem~6 gives a query that stops at the first step. The joint state of all \(k\) sites determines the position.\par
+This lower bound refers to the shortest period of the table that allows the worst queries. The unsolved problem involves the classification of all stops for any number of axes, any \(b,\allowbreak\) and the attribution table.\par
+\phantomsection\label{sec:argument-6}
+The search focuses on Pauli measurement, approximate covering arrays, erasure codes, hypercube faces, clock tiling, and query complexity. The separation of quantum and classical queries for cyclic Forrelation also deserves attention. In contrast, measurement covering has a countable target that can be verified layer by layer, and it directly addresses the two issues mentioned in the original paper, thus making this approach more prioritized. No claim is made that the search has exhausted both areas.\par
+Here we check selected finite steps through independent enumeration and rational certificates.\par
+The general theorem still relies on the mathematical proofs in the text, and no certification from the aforementioned institutions or platforms has been obtained.\par
+Query separation for cyclic Forrelation\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Verification scope and reproducibility}
+The matrix constructions and finite projection tests for partial coverage belong to \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R046}{R046} and \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R047}{R047}. They are independent of the cyclic stopping problem.\par
+
+
+
+
+
+
+
+
+
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}Bit-by-bit decoding when sharing prime factors}
+Classification of any number of stops, prime digit attribution, and tiling of cyclic group\par
+A measurement cycle accommodates all combined settings. Even if the clocks at each site shift independently, each combined setting appears only once. Given the target and initial phase, is it possible to focus on just one site at a time to determine a time signal, until the unique moment is found?\par
+We have proved the criterion for any positive integer number of sites, allowing multiple sites to share the same prime factors. Let the number of sites be \(q_{i},\allowbreak N\) be their product, and \(\omega\) be the number of distinct prime factors. A tight covering that stops prematurely exists if and only if\par
+\par\smallskip{\centering\noindent Some \(i\) satisfies \(\omega (q_{i}) \ge 3\) and \(\omega (N/\allowbreak q_{i}) \ge 3.\)\par}\smallskip
+If such a site exists, there is a covering for which every choice of phases and target stops at the first step. Other coverings may continue. The text also lists all reachable stops, and addresses the more detailed issue of assigning frequencies to each prime power in advance. The proof uses a recent integer tiling deletion method to reduce the multi-site dependent ring to a situation where two points can be aligned simultaneously.\par
+The two-factor normalization theorem is attributed to Szabó. A proof is included to specify the form needed here.\par
+\phantomsection\label{sec:argument-10}
+There are \(k\ge 1\) sites. Station \(i\) reports \(w_{i}(t+a_{i})\) at time \(t,\allowbreak\) with a alphabet size of \(q_{i}\ge 1,\allowbreak\) and a initial phase \(a_{i}\) that is any integer. A set of bidirectional infinite words is called a tight cover if, for each independent initial phase, every window of \(N=\prod q_{i}\) cycles exactly once to cover all combined symbols. When comparing adjacent windows, the tuples leaving and entering must be consistent; thus, each word has a period of \(N\).\par
+This is a time indexing problem. Given the initial phase and target \(y\) of each site, a tight cover ensures a unique \(t\) mod \(N\). Direct joint search is always feasible. This paper asks how much information can be recovered by bit-by-bit inference for each site.\par
+In quantum measurement schedules, symbols can represent measurement settings, and times can indicate joint measurement records. This paper analyzes the deterministic setting sequence and classical indexing costs. The randomness of measurement results, reuse between overlapping subsystems, noise, and estimation accuracy require separate treatment. This paper does not derive a general acceleration for the complexity of quantum queries from this.\par
+Ma et al., overlapping quantum state tomography and measurement order Shum et al., protocol sequences under independent translation\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}Allowed steps and stop rules}
+Given the restored \(t\equiv b\) mod \(m,\allowbreak\) initially \(m=1\) and \(b=0\). Let \(L=N/\allowbreak m,\allowbreak\) and write \(t=b+mu,\quad u\in\mathbb Z/L\mathbb Z.\) The candidate mask for each site is\par
+\[A_i=\{u\in\mathbb Z/L\mathbb Z:w_i(b+m u+a_i)=y_i\}.\]
+Take the prime number \(p\mid L.\) If all points within a single \(A_{i}\) yield the same \(u\equiv h\) mod \(p,\allowbreak\) then \(b\) can be updated to \(b+mh,\allowbreak\) and \(m\) to mp. This is the only permissible inference. When no valid steps are possible, the current \(m\) is called the stopping point. \(m=N\) indicates that the solution is complete, and \(m<N\) indicates an early stop.\par
+The remainder of each prefix is a unique solution under the given modulus. If \(p\) can be taken from \(m,\allowbreak\) and another reachable prefix \(n\) is a multiple of \(m,\allowbreak\) then the compatible moment under \(n\) still satisfies the original modulus mp condition. If \(mp\nmid n,\allowbreak\) and the least common multiple is np, then \(p\) can be continued from \(n\).\par
+Therefore, for any reachable stopping point \(D,\allowbreak\) along any other path starting from 1, every reachable modulus divides \(D\). Otherwise, the first step that does not divide would allow another journey from \(D\). The endpoints of the two maximal paths are each divisible by the other, hence they are the same. This argument relies on the previous result regarding the uniqueness of the stops.\par
+single-site inference and stopping\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}Theorem 1: All stopping points for a fixed number of settings}
+Fix a nonempty tuple \(q=(q_i)_i\) of positive integers. Allow the tight cover, initial phase, target and maximal path to vary.\par
+The value \(N=\prod_i q_i\) is always a stopping point. For a proper positive divisor \(d\mid N\), set \(L=N/d\). For each site \(i\), define the following sets of primes.\par
+\[X_i=\{p\text{ prime}: p\mid L,\ p\mid q_i\},\]
+\[Y_i=\{p\text{ prime}: p\mid L,\ p\mid N/q_i\},\]
+\[Z_i=\{p\in X_i\cap Y_i:p^2\mid L\}.\]
+Then \(d\) is a possible stopping point if and only if at least one site \(i\) satisfies\par
+\[|X_i|\ge 3,\qquad |Y_i|\ge 3,\qquad |X_i\cup Y_i|+|Z_i|\ge 6.\]
+These conditions describe existence of a cover and an admissible decoding path reaching the proposed stop. At \(d=1\) the criterion reduces to at least three distinct prime divisors on each side, \(q_i\) and \(N/q_i\), for some \(i\). A shared prime then occurs at least twice in the product. At a prescribed residual modulus, the available multiplicities must be tested anew.\par
+For each feasible \(d\) one can choose a single tight cover for which every initial phase, target and maximal path gives the same stopping point \(d\).\par
+If a proper divisor \(d\) satisfies the criterion, replacing \(d\) by \(1\) increases or preserves all three quantities. In that case \(Z_i=X_i\cap Y_i\), so the third inequality follows from the first two. Entries \(q_i=1\) are permitted. For \(N=1\) the only stopping point is \(1\).\par
+\medskip\noindent\textbf{Arithmetic criteria and digit assignments.}\par
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}Why a shared prime can require two digits}
+Take \(q=(150,294)\), so \(N=44100\). The sets of prime divisors are \(\{2,3,5\}\) and \(\{2,3,7\}\). Both have size three, so stopping at \(1\) is possible.\par
+For \(d=6\), the residual modulus is\par
+\par\smallskip{\centering\noindent \(L=7350=2\times 3\times 5^{2}\times 7^{2}.\)\par}\smallskip
+Each site still has three distinct available primes. However, the shared primes \(2\) and \(3\) each have just one remaining digit. Both base-five digits belong to the first site and both base-seven digits to the second. In particular \(Z_i=\varnothing\) and \(|X_i\cup Y_i|+|Z_i|=4<6\). Thus stopping at \(6\) is impossible. Neither the residual modulus alone nor the two separate prime counts detect this obstruction.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Settings per site & All possible stopping points\\
+\(6,\allowbreak 10,\allowbreak 15\) & \(900\)\\
+\(30,\allowbreak 2,\allowbreak 3,\allowbreak 5\) & \(1,\allowbreak 900\)\\
+\(60,\allowbreak 6,\allowbreak 10,\allowbreak 1\) & \(1,\allowbreak 2,\allowbreak 4,\allowbreak 3600\)\\
+\(150,\allowbreak 294\) & \(1,\allowbreak 5,\allowbreak 7,\allowbreak 35,\allowbreak 44100\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+In the first row any two site sizes share a prime factor, yet every query permits recovery one digit at a time. The second row has the same period and also allows an early stop.\par
+The following criterion refines the table by prescribing the individual digit assignments.\par
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}Theorem 2. Prescribing the site assigned to each digit}
+By the Chinese remainder theorem each \(p\mid N\) gives an axis modulo \(p^{a}\) with \(a=v_p(N)\). Number the digits from the least significant, starting at \(1\). Assign digit \((p,j)\) to site \(\pi(p,j)\) so that \(i\) occurs exactly \(v_p(q_i)\) times on the \(p\)-axis. The spectral characterization below uses characters of exact order \(p^j\). A site may occur in several disjoint runs on one axis.\par
+For \(d\mid N\) delete the \(v_p(d)\) least significant digits on each \(p\)-axis. Among axes with surviving digits, let \(O_i\) consist of those whose first surviving digit belongs to \(i\) and \(F_i\) of those having at least one surviving digit assigned to a different site. The sets may overlap.\par
+For the given ownership table \(\pi\), direct digit reporting realizes \(d=N\). For \(d<N\) we ask whether there exists a tight covering in which every query stops at \(d\). The necessary and sufficient condition is\par
+\[\text{There exists a site } i\text{ with }\quad |O_i|\ge 3,\qquad |F_i|\ge 3.\]
+A single scheme suffices for all queries at each feasible stopping point. The first remaining digit must be identified after the deletions prescribed by \(d\). Thus, with \(\pi\) fixed, an early stop need not imply feasibility at \(1\).\par
+This refines the criterion based only on prime multiplicities. The construction also realizes every assignment table satisfying the prescribed multiplicities.\par
+\phantomsection\label{sec:argument-15}
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.94\linewidth,height=.55\textheight,keepaspectratio]{figure-01.png}}\par\medskip
+\subsection*{\raggedright\color{ink}Two different numerical divisions for the same configuration}
+Figure 1 shows the assignment of frequency levels for each cell. Lines A and \(B\) consist of A sites with 30 configurations, and \(B\) sites with 60 configurations.\par
+Row A does not have a common owner for the first positions in mod 2, 3, and 5. If the lowest two bits are read first, then A takes over all three first positions, and \(B\) still has one position on each of the three axes. Thus, it can stop at 2. Row \(B\) starts with \(B\) occupying the three first positions, and after reading one bit, it disperses. Therefore, it can stop at 1, but not at 2.\par
+It is also possible to compare examples where each site has 30 configurations. When all three axes are occupied by the same site, it is allowed to stop at 1. If the first axis is distributed, any remaining subproblem has fewer than six elements, so a solution must be found.\par
+Check the symbol-by-symbol frequency attribution and query results\par
+\phantomsection\label{sec:argument-16}
+\subsection*{\raggedright\color{ink}The unique intersection point of the independent translation lines}
+In \(G=Z/\allowbreak \mathrm{LZ},\allowbreak\) a family of nonempty sets \(A_{i}\) satisfying \(U\) is called such, if the intersection after any independent translation contains exactly one point.\par
+The initial mask of the tight covering satisfies \(U,\allowbreak\) as the translation can be absorbed into the initial phase. After valid read operations, it is restricted to \(h+pu\) and then compressed. Independent translations of each site correspond to translations by multiples of \(p\) for the respective sets. The forced sites remain in their original residue classes, so \(U\) continues to apply.\par
+Some sites have fixed translation, while the translations of the others are uniformly averaged independently. The number of intersections 1 equals the intersection count of the fixed part multiplied by the density of the remaining sites. Thus, the intersection count of any subset remains constant, and the entire subset satisfies\par
+\[\prod_{i=1}^k |A_i|=L^{k-1}.\]
+Replacing a group of sites by their intersection preserves \(U\). Split the sites into two groups with intersections A and \(D\). Then \(A\oplus (-D)=G,\allowbreak\) meaning that every element has a unique difference representation. The empty intersection is \(G\). Consequently all \(d_{i}=L/\allowbreak |A_{i}|\) are integers, \(\prod d_{i}=L,\allowbreak\) and the \(d\) values multiply when groups merge.\par
+Initial \(d_{i}=q_{i},\allowbreak\) because each individual site symbol appears \(N/\allowbreak q_{i}\) times in one period. A mask is said to have full rank if its difference generates a full group, that is, the least significant bit is not a constant on every prime number axis. Early stopping occurs exactly when every mask has full rank at \(L>1\).\par
+\phantomsection\label{sec:argument-17}
+\subsection*{\raggedright\color{ink}Each pure prime power order has exactly one owner}
+Take \(p^{a}\Vert L.\) On the degree \(p^{j},\allowbreak\) substitute the mask polynomial of the set into a primitive \(p^{j}-th\) root. The values obtained from different primitive roots are Galois conjugates; they are either zero or nonzero.\par
+The intersection number between any two sites \(U\) is constant. By performing a Fourier transform with a translation, one of the two features and the product at non-trivial frequencies is zero. Therefore, at most one site is nonzero for each order of \(p^{j}\). On the other hand, if site \(i\) disappears at \(b\) such orders, the mask polynomial can be divided by the product of the corresponding \(b\) distinct cyclotomic polynomials. Evaluating at 1 yields \(p^{b}\mid |A_{i}|.\)\par
+The sum of \(b\) at each site is at least \((k-1)a,\allowbreak\) and \(\sum _{i}\allowbreak v_{p}(|A_{i}|)=(k-1)a.\) Therefore, there is exactly one nonzero site at each level, which is called the owner of that position. Each site has \(v_{p}(d_{i})\) positions. In the first level, disappearance is equivalent to a uniform counting modulo \(p\). Thus, only the owners can directly enforce this position.\par
+The initial mask is selected independently for each site target. Only the target for a different site changes, while the zeros and nonzeros for other sites remain unchanged; uniqueness forces the assignment to remain unchanged. Translation only adds factors of the unit modulus. Therefore, a tight cover consists of an initial assignment table \(\pi\) that is common to all queries.\par
+\phantomsection\label{sec:argument-18}
+\subsection*{\raggedright\color{ink}Why can the two points at each site be aligned}
+Expand the translated masks in characters and sum over the common group variable. Orthogonality retains precisely the tuples whose frequencies sum to zero. Their coefficients are proportional to the products of the individual Fourier coefficients. The all-zero tuple supplies the constant term. Since the translations vary independently, \(U\) requires that the coefficient of every other surviving tuple vanish.\par
+For each site choose a single unit \(u_i\) modulo \(L\) and multiply its entire response set by \(u_i\). At a fixed frequency this acts by a cyclotomic Galois automorphism on the Fourier coefficient. It preserves vanishing and the zero-frequency count. Consequently every required product still vanishes. Scaling points independently need not preserve this property. For instance \(\{0,3\}\) and \(\{0,1,2\}\) tile modulo 6, but changing only 1 to 5 introduces two representatives of 2.\par
+If the lowest positions on all prime axes of a pair of points are different, their difference is one unit. If every site has such pairs, each pair can be sent to both 0 and 1 simultaneously, which contradicts \(U\). Generally, the two differences have the same greatest common divisor with \(L,\allowbreak\) allowing them to be transformed into each other using one unit. This can be achieved by canceling out the same \(p\) power on the coordinates of each prime power, then computing the ratios separately, and finally combining them using the Chinese Remainder Theorem.\par
+Thus, the next task is to reduce the group order under the assumption that all sites have full rank, until the unit difference appears at all sites.\par
+\phantomsection\label{sec:argument-19}
+The proof of the deletion rules used in the recent tiling results is presented below, using the two-factor tool, for verification of multi-site generalizations. Let\par
+\par\smallskip{\centering\noindent \(G=Z/\allowbreak p^{a}Z \times H,\allowbreak a\ge 1,\allowbreak p\nmid |H|,\allowbreak\)\par}\smallskip
+Here, \(H\) can be any finite abelian group. \(A\oplus B=G\) and A are uneven at low positions in \(p,\allowbreak\) while \(B\) is uniform. The points are denoted by \((i+pu,\allowbreak h)\) and \(0\le i<p.\) Let \(A_{i}\) be the set after retaining \((u,\allowbreak h)\) in the \(i\) slice, and \(B_{j}\) is the same. The subscripts merely indicate the slices.\par
+{\small\noindent\hspace*{1em}Deletion Lemma On the direct product of the remaining cyclic group of \(a-1\) powers modulo \(p\) and \(H\) with \(G' ,\allowbreak\) each piece of A combines directly\par}
+There is no overlap; the combined result and each \(B_{j}\) form a direct sum. In fact, the \(A_{i}\) can be independently translated along the remaining \(p\) axis first. If \(a=1,\allowbreak\) then the remaining \(p\) axis is a trivial group.\par
+For cyclic groups see Theorem 3.3 of Li et al. and equations (8) and (9) of Prajapati. The following three pages adapt the Boolean matrix and modulo-p arguments of the latter, retaining \(H\) through direct-product coordinates. We never identify \(Z/\allowbreak p^{a}Z\) with a direct product of a groups of order \(p\).\par
+Li et al., coprime reduction of integer tiling based on Chinese remainder coordinates Prajapati, coprime reduction in integer tiling, and T2\par
+\phantomsection\label{sec:argument-20}
+\subsection*{\raggedright\color{ink}Slice convolution is insensitive to the remaining \(p\) axis}
+Set \(F_{ij}=A_{i}\ast B_{j}\) on \(G' ;\allowbreak\) the set also represents its indicator function. After fixing \(i\) and \(j,\allowbreak\) the addition carry is determined.\par
+If the coefficient of a certain \(F_{ij}\) exceeds 1, the original sum will also have duplicate representations. Therefore, its coefficient can only be 0 or\par
+\par\smallskip{\centering\noindent \(1\).\par}\smallskip
+Take any feature \(\eta\) of \(H,\allowbreak\) and take a non-trivial feature on the remaining \(p\) axis. The generator value is \(\rho ,\allowbreak\) with exact order \(p^{r}\) and \(r\ge 1.\) Take \(\psi\) such that \(\psi ^{p}=\rho ,\allowbreak\) and raise it to the original axis. The original direct sum at this frequency makes the product of the following two terms equal to zero\par
+\par\smallskip{\centering\noindent \(\sum _{i}\allowbreak \psi ^{i}\allowbreak a_{i},\allowbreak \sum _{j}\allowbreak \psi ^{j}\allowbreak b_{j}\).\par}\smallskip
+Here, \(a_{i}\) and \(b_{j}\) are the corresponding slice features. They belong to the cyclotomic domain generated by the values of \(\rho\) and \(\eta .\) The order of \(\eta\) is coprime with \(p,\allowbreak\) and after adding \(\psi ,\allowbreak\) the degree of the domain multiplies by \(p\). Therefore, the \(p\) terms from 1 to \(\psi\) raised to the power of \(p-1\) are linearly independent.\par
+One of the slices has a coefficient of zero for all of them, so each \(F_{ij}\) disappears at such frequencies.\par
+Thus, \(F_{ij}\) depends solely on the \(H\) coordinates. This holds automatically for \(a=1\). This refers to the convolution of slices; it cannot be used to claim that a single slice has the same period.\par
+\phantomsection\label{sec:argument-21}
+\subsection*{\raggedright\color{ink}At each position, there is either a whole row or a whole column}
+At the trivial frequencies on the remaining \(p\) axis, let \(\eta\) be non-trivial. Use the primitive \(p-th\) root of unity lifted from the original \(p\) axis. The minimal polynomial over the field generated by its values at \(\eta\) is a polynomial with all powers ranging from 0 to \(p-1,\allowbreak\) and all coefficients equal to 1. Thus, at least one slice characteristic is the same for all slices. When \(\eta\) is also trivial, the sizes of \(B\) slices are equal, which also holds.\par
+Through convolution and Fourier inversion, the sum of any rectangular alternating region of \(F\) is zero. The sum of all \(F_{ij}\) equals \(p,\allowbreak\) which can be verified directly using frequency considerations. For each non-trivial \(\eta ,\allowbreak\) take the trivial frequency on the original \(p\) axis; such a sum eliminates the total value. The total mass of trivial frequencies is \(p|G' |\).\par
+For a point in a fixed group, the 0 and 1 matrices of \(p\times p\) are obtained. If two columns in a row are different, the difference between those two columns is the same in all rows. These two columns are always 0 and 1, and from the rectangular relationship, all other columns are also constant. Otherwise, each row itself is constant. In total, there are exactly \(p\) 1, so there is either a whole row or a whole column.\par
+Let the sets of positions selecting row \(i\) or column \(j\) be \(X_{i}\) and \(Y_{j}\). They partition \(H,\allowbreak\) and there is \(F_{ij}=X_{i}+Y_{j}\). Here, the right edge is raised to \(G'\) according to the coordinate \(H\).\par
+\phantomsection\label{sec:argument-22}
+\subsection*{\raggedright\color{ink}Exclude the coexistence of two directions using modulo \(p\) arithmetic}
+Since \(F_{ij}\) is a convolution, the exchange factor yields \(F_{ij}\ast F_{kl}=F_{il}\ast F_{kj}.\) When convolving two functions along \(H,\allowbreak\) an additional factor of \(a-1\) to the power of \(p\) is added. In integer coefficients, this factor is first eliminated, and then expanded along \(H\). Omitting the convolution notation, we have\par
+\par\smallskip{\centering\noindent \((X_{i}-X_{k})(Y_{j}-Y_{l})=0.\)\par}\smallskip
+Let \(X\) and \(Y\) be the sums of each row and column set respectively, and \(J\) be a full 1 function on \(H\). The sums of \(k\) and \(l\) give \((pX_{i}-X)(pY_{j}-Y)=0.\) In the ring with identity \(p,\allowbreak\) there are \(\mathrm{XY}=0\) and \(X+Y=J\)\par
+\par\smallskip{\centering\noindent \(X^{2}=|X|J,\allowbreak X^{p}=|X|^{p-1}J.\)\par}\smallskip
+On the other hand, the Frobenius identity implies that \(X^{p}\) equals the dot product of \(X\) with \(p\). This multiplication permutes \(H,\allowbreak\) so the original functions 0 and 1, which depend on \(X,\allowbreak\) can only be zero or one. If they are zero, \(F_{ij}\) is invariant with respect to \(i,\allowbreak\) and the positive size of \(B_{j}\) implies that all \(A_{i},\allowbreak\) etc., are also positive, leading to a contradiction.\par
+Therefore, there is only the row direction, \(F_{ij}=X_{i}\). Independent translation along the remaining \(p\) axis by \(A_{i}\) does not alter these convolutions. Summing over \(i\) gives the constant function \(1\). Each \(B_{j}\) is nonempty, so the combinations of A slices do not overlap. The deletion lemma is established.\par
+\phantomsection\label{sec:argument-23}
+\subsection*{\raggedright\color{ink}From two factors to any number of independent translations}
+{\small\noindent\hspace*{1em}Multi-site deletion lemma Take the lowest position on the \(p\) axis. Party A simply ignores this position and combines the various pieces. The others\par}
+At each site, an independent input lower bit is selected, shifted to that bit, and then that bit is removed. The new family still has \(U\).\par
+\par\medskip\noindent\textbf{Proof.}\enspace First, fix the low positions \(j\) at each site that need to be preserved, as well as any translation to be applied after compression. Raise it back to the original group: translation \(-j\) on the \(p\) axis, plus \(p\) times the high position translation, and keep the other axes unchanged. Let the intersection of these original sites be \(D\). The zero slice of \(D\) is precisely the intersection of the selected new set after translation.\par
+\(A\oplus (-D)\) tiles the original group. The low digit of A is nonuniform and that of \(-D\) is uniform. By the digit-deletion lemma the compressed A complements the zero slice of \(-D\). Negation causes no borrow in the zero slice. Thus every translate of the compressed A meets the zero slice of \(D\) in exactly one point. The compressed translations of the sites were arbitrary, proving the claim.\par
+It should be noted that not all sites can choose their own \(j\). Truncating all sites to a single numerical coordinate, or directly integer-dividing each value by \(p\) and taking the floor value, without preserving other axes, cannot replace this step.\par
+\phantomsection\label{sec:argument-24}
+\subsection*{\raggedright\color{ink}Each remaining digit still belongs to the original site}
+On the \(p\) axis, if a site at \(p^{j}\) disappears, \(j\ge 2,\allowbreak\) then each lower bit becomes zero at the \(j-1th\) power of the compressed \(p\). The reason is that the \(p\) term is linearly independent when enhancing non-trivial features. For those that ignore the lower bits, summing all bits also preserves this zero. Thus, all non-ownership sites remain zero, and by uniqueness, each remaining bit position shifts forward sequentially.\par
+Consider another power of \(q\) on \(q\ne p.\) If it originally belongs to A, it remains nonzero after merging, because the \(q\) axis does not move and there is no overlap in the merging. If it originally belongs to another site \(B,\allowbreak\) then at least one slice of \(B\) is nonzero at that power. Choose this slice first, and then choose any other slice arbitrarily. Due to the uniqueness of the new family, any choice for other sites must be zero. Then switch to a slice of \(B;\allowbreak\) the same uniqueness forces each slice to be nonzero.\par
+Thus, only the designated first position in the ownership table is removed. During actual decoding, if the lower bits of the owner remain constant, ignoring this bit results in selecting the unique nonempty slice. When compressed using the unified integer coordinate \(u=h+pv,\allowbreak\) the remaining axes undergo an invertible affine transformation, without changing the frequency assignment.\par
+Therefore, after a query arrives at \(d,\allowbreak\) the remaining table is exactly the truncated table described in Theorem 2.\par
+\phantomsection\label{sec:argument-25}
+\subsection*{\raggedright\color{ink}The masks at each site are function graphs on free digits}
+At one site, all positions at other sites are referred to as its free positions, and all positions at this site are referred to as output positions. This refers to the bits at the candidate time. It is asserted that, for any set of all free positions at this site, exactly one bit in the mask of this site matches them.\par
+Apply the multi-site deletion lemma sequentially until the order of the group is 1. When deleted to the free position of this site, slice according to the pre-designated value. When deleted to the output position of this site, the combination is an injection. In the final trivial group, there is exactly one point remaining. Looking back step by step, there is exactly one origin that satisfies all free position requirements. The slices at other sites can be chosen independently.\par
+There is also a property required. If the least significant bit of \(p\) belongs to this node, then it has nothing to do with the remaining free bits \(p\) of this node. Fix all free bits on other axes, remove those axes, and finally only the \(p\) axis remains. In this single-axis set, there are \(b\) free bits, and the number of points is \(p^b\).\par
+The features on each free layer disappear. Grouping by the remainder of the parent number means that the count of the \(p\) remainders for each nonempty parent remainder is equal. This can be seen from the \(p\) equidistant terms of the cyclotomic polynomial. Therefore, each free layer is precisely divided into \(p\) branches; any additional branches in the remaining layers would result in an excessively large number of points. The lowest output bit can only have a single value; the assertion is verified.\par
+\phantomsection\label{sec:argument-26}
+\subsection*{\raggedright\color{ink}Retrace the input from each variable low-order bit}
+Assume the remaining length \(L>1;\allowbreak\) all sites are in full rank. The lower positions of each axis are non-linear functions at the owner. If only the free positions on axis \(X\) are changed, while the other free positions remain fixed, resulting in a change in the lower positions of axis \(Y,\allowbreak\) then \(X\) is called the parent axis of \(Y,\allowbreak\) denoted as \(X\to Y.\)\par
+Each non-constant low position has at least one parent axis, as the inputs can be modified per axis. The conclusion above excludes self-cycles. Here, it is allowed for the low positions of \(X\) and \(Y\) to belong to the same site. In this case, what affects \(Y\) is the free high position of that site on the \(X\) axis. An output depends solely on the free positions on all its parent axes.\par
+Assume that the site required by Theorem 2 does not exist. Then each site satisfies at least one of the following conditions.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+condition & The meaning in the dependency graph\\
+At most two leading digits exist & At most two low-level functions are provided by this site\\
+At most two axes containing free degrees of freedom & The total number of parent axes for all low-position functions on this site is at most two\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+We will select a directed cycle, ensuring that all sites responsible at lower positions on this cycle can be changed simultaneously. Even when there are many sites and the repetition of prime numbers is high, the selection below only requires consideration of the parent axis set of the leading function.\par
+\phantomsection\label{sec:argument-27}
+\subsection*{\raggedright\color{ink}Which edges should be retained when selecting the shortest cycle?}
+For sites that have at most two first positions, select a parent axis for each lower-level function, leaving only the corresponding incoming edges. If two functions share the same parent axis, a single parent axis must be chosen for both. The remaining sites retain all incoming edges. Each vertex still has incoming edges, thus there exist directed cycles. Take the shortest directed cycle \(C\) in the retained graph; its vertices are distinct.\par
+For the first type of site, if it is responsible for two lower positions at \(C,\allowbreak\) the sets of its original parent axes do not intersect. Otherwise, the same parent axis is selected, and a vertex in a simple ring cannot have two different successors.\par
+The second type of node has at most two parent axes, so \(C\) can also handle at most two lower positions. If there are exactly two, their pre-edges must be distinct, thus all possible parent axes have been used. If an output has an incoming edge with another pre-edge, that edge is also retained. It is either a self-loop that has been excluded, or it skips a segment of the original cycle to obtain a shorter cycle. Contradiction.\par
+Therefore, if any site is responsible for the lower positions on two rings, the set of all parent axes does not intersect. Here, the non-intersection in the original figure is required; merely observing two different predecessors after selecting edges is not sufficient.\par
+\phantomsection\label{sec:argument-28}
+\subsection*{\raggedright\color{ink}Remove all axes outside the ring}
+Remove all axes except \(C,\allowbreak\) starting from the lowest position of each axis. For each arrow on a ring, select a pair of free inputs as a reference; both will only change the preceding axis and the corresponding lower output position.\par
+For the two witnesses at the same site, only their values on the respective parent axes need to be retained. Since the two parent axes do not intersect, this can be done simultaneously. When removing the free position of the axis \(X\) outside the ring, if a witness requires it, the value of that axis is fixed for that witness. The two ends of the witness differ only at the front edge of the ring, so the required value here is the same. If there is no need, any fixed value can be chosen.\par
+If the position to be removed is the output position of this site, simply ignore this position. It was originally a freely input function, and after combination, the values of the remaining coordinates remain unchanged. Therefore, all evidence on all rings is preserved. The selection of each site can be different; the lemma on multiple site removals ensures that the entire process retains \(U\).\par
+All sites are retained in this step. Some sites may have only high-level output on the ring, or even no output at all. They still participate in the subsequent verification of aligning two points.\par
+\phantomsection\label{sec:argument-29}
+\subsection*{\raggedright\color{ink}All lower positions change simultaneously at each site}
+Now only the axes on the ring remain. For each axis, treat all free positions as an input value. If the lowest position is free, divide by that lowest position; otherwise, divide by the lowest free position. Only connect points from different divisions.\par
+These direct products of complete multipartite graphs are connected. In one factor, vertices in different parts are adjacent. Two vertices in the same part can be joined in two steps through another part. At most one factor is bipartite. Use its required parity if it exists. Every other factor has a triangle, so a detour around an odd cycle can change walk parity. After equalizing parities, insert two-step backtracks to make all walk lengths equal. Traversing the walks simultaneously proves connectivity for any nonempty subproduct.\par
+Each responsible low-digit function is nonconstant. Partition its inputs by output value. The graph joining two inputs in different parts is connected. Thus if two such partitions are nontrivial, an edge of the first graph crosses the second partition as well. Choose its endpoints. This changes both output digits simultaneously. For one function simply choose inputs in different parts.\par
+Therefore, each site has a pair of points at different positions at the lower end of all axes. Even if a site has no lower-end output, it can still select different free lower positions. Unit differences occur in all sites, which contradicts \(U\).\par
+This proves the necessity of Theorem 2. It also explains why multiple digits of the same prime number cannot be treated as several independent binary coordinates.\par
+\phantomsection\label{sec:argument-30}
+\subsection*{\raggedright\color{ink}How three coprime composite numbers can accommodate a specified assignment}
+Given \(d<N\) and the truncated ownership table. Select a site I that satisfies Theorem 2, denoted as \(O=O_{i},\allowbreak F=F_{i},\allowbreak\) and \(i=I\). We need three coprime composite numbers \(n_{j}=u_{j}v_{j},\allowbreak\) each dividing \(L,\allowbreak\) and all bits of \(u_{j}\) belong to I. \(v_{j}\) is a digit owned by another site.\par
+First, select at most three axes from \(O\cap F;\allowbreak\) choose as many as you can. If a prime number \(p\) is selected, note the first non-I position after truncation of that axis, which is the jth position. Since the first position goes to I, \(j\ge 2.\) Take\par
+\[u=p^{j-1},\qquad v=p.\]
+This preserves the high bits that cannot be skipped. If there are fewer than three groups, the intersection has been exhausted, and distinct prime pairs are taken from \(O\setminus F\) and \(F\setminus O.\) The first digit of the former belongs to I, while the first digit of the latter does not belong to I. \(u\) and \(v\) are used as the corresponding primes.\par
+Let \(C=n_{1}n_{2}n_{3}\) be denoted. Each axis used takes exactly one initial segment, and the remaining positions lie above these segments. Even if the first position not belonging to I is at a high position, there is no need to assume that the assignment of adjacent positions alternates.\par
+\phantomsection\label{sec:argument-31}
+\subsection*{\raggedright\color{ink}First, move three lines onto the modulus \(C\)}
+By the Chinese Remainder Theorem, there are three composite coordinates modulo \(C,\allowbreak\) represented by 0 to \(n_{j}-1\) respectively. Let the small box \(B\) be the direct product of the three intervals \(0\le c_{j}<u_{j};\allowbreak\) the lattice points are\par
+\par\smallskip{\centering\noindent \((u_{1}h_{1},\allowbreak u_{2}h_{2},\allowbreak u_{3}h_{3}),\allowbreak 0\le h_{j}<v_{j}.\)\par}\smallskip
+The lattice translates of \(B\) tile the group. For each \(j\) with indices read cyclically, select the entire line of lattice points satisfying \(h_{j+1}=0\) and \(h_{j+2}=1\), with \(h_j\) free. Translate every point of this line by one in coordinate \(j\). The three selected lines are pairwise disjoint. The tiles on each line partition a full coordinate circle times a fixed transverse box. Translating them together preserves this region and its multiplicity. Thus the new base set \(A\) still gives \(A\oplus B=\mathbb Z/C\mathbb Z\).\par
+The core symbol of site I is \(c\in B,\allowbreak\) corresponding to the set of times \(A+c\). Each \(v_{j}\) is given to the owner of the corresponding position, representing the quotient of the representative of the jth composite coordinate divided by \(u_{j}\). Each site reports all its obtained components. Stations without components only report an empty symbol for now.\par
+Lagarias and Szabó, related cyclic group tiling construction\par
+\phantomsection\label{sec:argument-32}
+\subsection*{\raggedright\color{ink}The core clock simultaneously achieves unique intersection and full rank}
+Under any independent offset, the core conditions of all sites except I together leave cyclic intervals of length \(u_{j}\) on the three coordinates, which is exactly a translation by \(B\). Since \(A\oplus B\) is additive, \(A\oplus (-B)\) is also additive, because equal differences can be shifted into equal sums. Therefore, each target has a unique moment.\par
+At an ordinary site the restricted coordinate still takes two adjacent values and the others are free. At site I consecutive lattice points along a translate in direction \(j\) differ by \(u_{j}\). From a point not moved in that direction to a moved point the difference in coordinate \(j\) modulo \(u_{j}\) is 1. Thus whether \(n_{j}\) is a product of distinct primes or a higher power of one prime, each symbol at each site is nonconstant in the corresponding low digit.\par
+When checking ownership, only the non-owner needs to be checked. The sign interval of the integer quotient has length \(u_{j},\allowbreak\) thus the prime power of \(u_{j}\) disappears. The \(A+c\) corresponding to I also disappears at the order represented by \(v_{j}\). Fix the other two \(h;\allowbreak\) taking one step in this direction multiplies the eigenvalue by the fundamental \(v_{j}\) root, and after one full cycle, the total sum is zero. For other sites, if this coordinate is not read, the entire axis is free. Due to the uniqueness of ownership, all core elements are assigned as specified.\par
+\phantomsection\label{sec:argument-33}
+\subsection*{\raggedright\color{ink}Fill in the remaining bits without changing the stopping points}
+Write \(z\) as the residue at modulus \(L\). Each digit outside the core is retained as it is with the designated owner; only the prime axis that does not enter the core uses the following formula for its least significant digit. If this digit belongs to site \(i,\allowbreak\) report it\par
+\par\smallskip{\centering\noindent \((z-\beta _{i}(z\) mod \(C))\) mod \(p\).\par}\smallskip
+\(\beta _{i}\) is a function taking both 0 and 1 within every local core symbol. Station I tests whether the integer quotient of the first composite coordinate is zero. Given the core symbol \(c\) take \(h_{2}=h_{3}=0\) so the first direction stays fixed. Taking \(h_{1}\) equal to 0 and 1 gives both values. Other sites test whether the first composite coordinate is zero modulo \(u_{1}\). Even for a specified quotient the interval has both values.\par
+After the site offsets are applied, the common time modulo \(C\) is determined using the core target first, so the \(\beta\) values of each site are known. The remaining bits are read from low to high, with the lower bits providing the carries generated by the phase. Each condition uniquely determines one bit. All targets appear exactly once.\par
+When a fixed symbol is present at a single site, any core remainder satisfying the core conditions can be extended. If the lower position of the new axis belongs to this site, the change of \(\beta\) gives it two adjacent possibilities. Otherwise, that position is free. Therefore, after completion, each symbol at each site remains in full rank.\par
+\phantomsection\label{sec:argument-34}
+\subsection*{\raggedright\color{ink}After replacement, the frequency is still allocated according to the original table}
+For a given single-site symbol, each allowed core moment has the same number of extensions. After the core is fixed, each additional condition specifies exactly one position, and any value can be filled freely; \(\beta\) only changes the specified value. Thus, all original zeros at all levels of the core are retained.\par
+For the additional \(p^{j}\) order, on any site that is not all sites, after fixing the core and all other free positions, the \(j\) position exactly takes \(p\) values. The change in this position does not affect the higher original readings, and its characteristic is zero. The unique attribution of each layer once again yields the required conclusion.\par
+The program directly computes the core symbol I from the time. By examining the three actual integer quotients, it is possible to determine whether it lies within the region covered by a shifted line. Movement along the line direction does not affect the other two integer quotients; the conditions of the other two lines conflict with them. If shifted, the remainder is simply reduced by 1 and then taken modulo \(u_{j}\) in that direction.\par
+An independent check starts from all lattice points and all choices of \(c,\allowbreak\) applies the translations and inserts the symbols in the forward direction. It verifies that every position is filled exactly once. It also recovers the additional reading directly from the original assignment table.\par
+Positive filling and full-phase coverage verification\par
+\phantomsection\label{sec:argument-35}
+\subsection*{\raggedright\color{ink}Reinsert the specified prefix unchanged}
+Write \(t=h+dz,\allowbreak 0\le h<d.\) Station \(i\) first reports \(h\) in the \(v_{p}(d)\) positions before each prime axis as its own digits, and then reports the sign of the remaining clock at \(z\). The setting number of site \(i\) is the product of the bases of all belonging positions, which is exactly\par
+\par\smallskip{\centering\noindent \(q_{i}\).\par}\smallskip
+Site \(i\) receives \(t+a_{i}\). Read the prefix digits in increasing order of significance on each axis. The less significant digits already known on an axis determine its carry even if the algorithm has read digits on other axes in the meantime. Once \(h\) is fixed, the residual clocks have only known site-specific offsets. Thus the initial clocks give tight coverage and every query reaches \(d\) and stops there. For \(d=N\) one may use the original digits unchanged.\par
+Check the attribution. The sum of the allowed values of \(h,\allowbreak\) which represent the complete single-site mask characteristics and allowed segmentation, plus the sum of allowed \(z,\allowbreak\) where the latter takes characteristics according to dz. For the \(p^{j}\) order, let \(e=v_{p}(d).\) If \(j\le e,\allowbreak\) not all sites have the freedom at the \(j\) position; the previous term is zero. If \(j>e,\allowbreak\) the characteristic used for the latter term is exactly the \(j-\)eth power of \(p;\allowbreak\) not all sites disappear equally. By uniqueness, the attribution table is fully preserved. Theorem two is proven.\par
+\phantomsection\label{sec:argument-36}
+\subsection*{\raggedright\color{ink}How to calculate after ignoring the order of attribution}
+Now, only \(q\) and the candidate stopping point \(d<N\) are specified. For the trial site \(i,\allowbreak\) on one hand, three distinct prime numbers must be chosen for the remaining first digit, and on the other hand, three distinct prime numbers must be chosen for the remaining digit. If the same prime number is selected on both edges, at least two additional digits are required.\par
+In \(X_{i}\cup Y_{i},\allowbreak\) each prime number usually occupies one position for selection on that edge. For the primes in \(Z_{i},\allowbreak\) two positions are provided, one for each edge. Thus, the same prime cannot be used on the same edge twice. The three requirements of each edge are treated as six vertices, which are connected to all available positions.\par
+By the Hall matching theorem, all requirements are satisfied when the neighbors of each vertex subset are at least its size. The three vertices on the same edge have identical neighbors. Therefore, only three on the left, three on the right, and six in total on both edges need to be checked, which exactly satisfy Theorem \(1\)’s three inequalities.\par
+After matching, place the prime number selected on the left at all positions of this site in the remaining first position. Place the selected number on the right at all positions of the other sites; if they share a position, place it in the next position. The remaining positions are filled arbitrarily according to the remaining counts of each site, including the prefix that has been read. Theorem 2 provides the required clock. A match can be directly read from any successful attribution table in reverse. Theorem 1 is proven.\par
+\phantomsection\label{sec:argument-37}
+\subsection*{\raggedright\color{ink}How does this classification include past exceptions?}
+If each \(q_{i}\) is coprime with the others, each axis has only one owner from start to end. The sets \(X_{i}\) and \(Y_{i}\) are disjoint, and the first two inequalities already ensure the third. Thus, the coprime criterion for the phase-decoding criterion is obtained.\par
+If even the number of settings can be changed, each prime factor contributes at most twice. Let \(W(L)\) be the sum of the exponents of all prime factors up to 2. For \(W(L)\ge 6,\allowbreak\) take six copies; one copy is placed on each side of the repeated prime factors, and the remaining distinct prime factors are divided equally. Restoring the prefix restores the period classification periodic criterion. The smallest failing period is\par
+\par\smallskip{\centering\noindent \(2^{2}\times 3^{2}\times 5^{2}=900.\)\par}\smallskip
+The new conclusion also highlights the difference between existence and instance-based determination. For any fixed number of settings, whether or not there is a premature stop scheme, there always exists a scheme that can be fully processed. To determine whether a particular query should be processed by a given scheme, one should still check its actual mask.\par
+classification of fixed coprime settings\par
+complete classification of the period\par
+\phantomsection\label{sec:argument-38}
+\subsection*{\raggedright\color{ink}Appendix: The Normalized Two-Factor Theorem}
+{\small\noindent\hspace*{1em}Theorem Three Let \(G\) be a finite abelian group, and the prime factors of \(A\oplus B=G\) and \(|A|\) are at most \(p\) and \(q,\allowbreak\) and the involved\par}
+\(p\) and \(q\) principal components are both cyclic groups. If \(G\) is non-trivial, then at least one of \(A-A\) and \(B-B\) cannot be generated\par
+\par\smallskip{\centering\noindent \(G\).\par}\smallskip
+When both factors contain zero, this is precisely the generativeness conclusion described in the 2006-year theorem 3 for Szabó. Below is a proof of the difference set, where it is not required that the remaining principal components form a cyclic group. Writing the conclusion on the difference set also applies to any translation.\par
+This difference is important when restricted to cosets. \(\{0,\allowbreak \ldots ,\allowbreak 5\}\) and \{1,7,13,19,25,31\} modulo 36 form a direct sum, with both edges containing generators, but the difference on the right edge is entirely a multiple of 6. The final part of the original paper uses a generator after moving the coset. Using the normalized result, it is also necessary to control the difference in the restricted set. Here, a direct proof of the corresponding difference set version is provided.\par
+Szabó, Completing codes and the Rédei property of groups\par
+Pages 451 to 452 of the cited paper, definitions and theorems 3, 4\par
+\phantomsection\label{sec:argument-39}
+\subsection*{\raggedright\color{ink}Retain any finite Abelian invariant factor}
+Let \(|A|\) contain \(p\) and \(q\) at the same time, and write\par
+\par\smallskip{\centering\noindent \(G=Z/\allowbreak p^{a}Z \times Z/\allowbreak q^{b}Z \times H,\allowbreak \operatorname{gcd}(|H|,\allowbreak pq)=1.\)\par}\smallskip
+The difference between the two contrapositions yields \(G\). Thus, the lower positions of \(p\) and \(q\) on both edges change, and the difference between A and \(H\) also yields \(H\). A and \(-B\) are considered as a pair with a set of \(U\). The pure \(p\) and \(q\) layers still have exactly one nonzero element, because the characteristic and product of the two factors do not require \(H\) cycles.\par
+A layer is said to be free on a certain factor if that factor disappears in the corresponding pure order. \(x\) and \(y\) represent respectively all free \(p\) and \(q\) positions of A, while \(s\) and \(t\) represent the free \(p\) and \(q\) positions of \(B\). Each layer is free on exactly one edge. Taking a negative value does not change whether it disappears or not; the following operations are always performed on the original coordinates of A and \(B\).\par
+Delete every digit of \(p\) and \(q\) in sequence. At each step fix the digit arbitrarily on the free side and merge on the other side without overlaps. The operation leaves \(H\) unchanged. Ownership on the other axis is determined by the unchanged character sum on the merged side. Ownership of higher digits on the same axis shifts forward as before. Each free digit divides the size of its factor by the corresponding prime.\par
+Finally, A remains a little bit, and \(B\) takes on all values in \(H\). Thus, \((x,\allowbreak y)\) of A is chosen uniquely and deterministically; its \(H\) coordinate is \(h(x,\allowbreak y).\allowbreak (s,\allowbreak t,\allowbreak w)\) of \(B\) is chosen uniquely and deterministically, where \(w\in H.\)\par
+\phantomsection\label{sec:argument-40}
+\subsection*{\raggedright\color{ink}The low position has nothing to do with the high position on the base axis}
+Use \(P\) and \(Q\) to represent the low positions of mod \(p\) and mod \(q\). Fix any \(y\) and \(t,\allowbreak\) and remove the entire \(q\) axis. The resulting \(A' \oplus B'\) is covered by the direct product of the cyclic group of mod \(p^{a}\) and \(H,\allowbreak\) and \(|A' |\) is a power of \(p\).\par
+For any prime number \(r\nmid |A' |,\allowbreak A'\) can be multiplied pointwise with \(r\). In the ring modulo \(r,\allowbreak\) the \(r-th\) power product of \(A'\) equals the form of the pointwise multiplication of \(r\). Multiplying by \(B'\) results in coefficients at each point being congruent to the \(r-1-th\) power of \(|A' |,\allowbreak i.e.,\allowbreak\) 1. These integers are non-negative and their sum equals the order of the group; thus, all are 1.\par
+The repeated operation multiplies \(A'\) by \(|H|\). It becomes zero in the \(H\) direction, and undergoes only unit scaling along the \(p\) axis. Thus, the projection of \(A'\) onto the \(p\) axis is an injection, and complements each fixed \(w\) slice of \(B' \). Removing the unit scaling does not affect tiling. This removal can be proven using the conjugate property of the characteristic function.\par
+The tree branching count modulo \(p^{a}\) now applies. If \(P\) is not free on A, it depends only on \(y\). If \(P\) is not free on \(B,\allowbreak\) it depends only on \((t,\allowbreak w).\) Swapping the two axes: if \(Q\) is not free on A, it depends only on \(x;\allowbreak\) if it is not free on \(B,\allowbreak\) it depends only on \((s,\allowbreak w).\)\par
+Coven and Meyerowitz: A Group Ring Theorem with Multiplicative Scaling\par
+\phantomsection\label{sec:argument-41}
+\subsection*{\raggedright\color{ink}Two subgroups record the changes on the remainder factors}
+In \(H,\allowbreak K_{x}\) is defined as the subgroup generated by the difference of \(h\) when \(y\) is fixed and \(x\) is changed. \(K_{\gamma}\) is symmetrically defined.\par
+The \(x\) and \(y\) values can be modified in sequence between any two inputs. The full set is obtained by taking the difference of A,\par
+\par\smallskip{\centering\noindent \(K_{x} +\allowbreak K_{\gamma} = H.\)\par}\smallskip
+If \(P\) is not free on \(B,\allowbreak\) it is free on A. Fix any \(y\) and \(t,\allowbreak\) and remove the \(q\) axis. Choose \(x\) and \(x'\) such that \(P\) differs, and set \(\delta =h(x' ,\allowbreak y)-h(x,\allowbreak y).\) If \(P\) of \(B\) differs from \((t,\allowbreak w)\) and \((t,\allowbreak w+\delta ),\allowbreak\) there will be a unit difference on the \(p\) axis of each of these factors, and the difference on \(H\) is the same.\par
+Multiply \(p\) by one unit on one of them to make the two differences identical, while \(H\) remains unchanged. This operation preserves the tiling property, as the unit and identity on \(H\) can be achieved simultaneously via integer multiplication; all eigenvalues are only carried out via Galois conjugation. The same nonzero difference contradicts direct sum.\par
+Therefore, \(\delta\) is the period of the \(P\) function of \(B\) in the \(H\) direction. Any pair of \(x\) related to \(P\) can be connected in two steps via the third point of a different \(P\). Consequently, \(P\) of \(B\) depends only on \(t\) and \(w\) mod \(K_{x}\). Similarly, if \(Q\) is not free on \(B,\allowbreak\) it depends only on \(s\) and \(w\) mod \(K_{\gamma}.\)\par
+\phantomsection\label{sec:argument-42}
+\subsection*{\raggedright\color{ink}When both lower bits of \(B\) are not free, then the lower bits \(P\) and \(Q\) of A are free. The two lower bits of \(B\) are}
+\par\smallskip{\centering\noindent \(P=f(t,\allowbreak w\) mod \(K_{x}),\allowbreak Q=g(s,\allowbreak w\) mod \(K_{\gamma}).\)\par}\smallskip
+To make A at two positions different from \(P\) and \(Q,\allowbreak\) ensure that the lower bits of \(x\) and \(x'\) are different, and the lower bits of \(y\) and \(y'\) are also different. Let \(\delta =h(x' ,\allowbreak y' )-h(x,\allowbreak y)\) be used. Its value modulo \(K_{x}\) depends only on \(y\) and \(y' ,\allowbreak\) while its value modulo \(K_{\gamma}\) depends only on \(x\) and \(x' \).\par
+If \(f\) truly depends on \(t,\allowbreak\) then for any step size \(\delta ,\allowbreak f\) will always be different from \((t,\allowbreak w)\) and \((t' ,\allowbreak w+\delta ).\) Otherwise, if \(w\) and \(t'\) are fixed, any value of \(t\) is equal. If \(f\) depends only on the coset, and since it is non-constant, its period forms a true subgroup. Let \(y\) and \(y'\) differ at the lower position, and the resulting step size generates \(H/\allowbreak K_{x}.\) The reason is that the edges differing at the lower position connect all values of \(y,\allowbreak\) and \(K_{x}+K_{\gamma}=H.\) Thus, a pair of \(y\) and \(y'\) can be chosen such that the step size is not a period.\par
+Use the same method to select \(x\) and \(x'\) for \(g\). The two choices do not affect each other. The initial \(w\) required to achieve \(f\) variation is any value within a \(K_{x}\) orbit, and the one required for \(g\) is any value within a \(K_{\gamma}\) orbit. The two orbits must intersect.\par
+Furthermore, \(s\) and \(t\) can be selected independently. Thus, \(B\) also has two points that are different in both \(P\) and \(Q,\allowbreak\) and \(H\) differs from \(\delta .\) The units of the two axes can be aligned simultaneously, which again violates the linearity.\par
+\phantomsection\label{sec:argument-43}
+\subsection*{\raggedright\color{ink}When the two lower positions belong to different factors}
+After swapping the axes, \(P\) is not free on A, and \(Q\) is not free on \(B\). Thus, \(P=f(y)\) and \(B\) have \(Q=g(s,\allowbreak w\) mod \(K_{\gamma}).\allowbreak y\) contains a free \(Q,\allowbreak\) and \(s\) contains a free \(P\). Along different input connections of \(Q,\allowbreak\) select \(y\) and \(y'\) to change \(f\). A has \(P\) and \(Q,\allowbreak\) which are different.\par
+If \(g\) is independent of \(s,\allowbreak\) the period argument gives \(x\) and \(x'\) such that \(\delta\) modulo \(K_{y}\) is not a period. Their low digits need not agree. In \(B\) choose any \(s\) and \(s'\) with distinct \(P\) values.\par
+If \(g\) depends on \(s,\allowbreak\) then any \(\delta\) is also valid. Conversely, assume that as long as \(s\) and \(s'\) have different lower positions, then each \(w\) satisfies the condition\par
+\par\smallskip{\centering\noindent \(g(s,\allowbreak w)=g(s' ,\allowbreak w+\delta ).\)\par}\smallskip
+Using different low-bit connections at \(s\) values, along a path that is a multiple of the length \(\delta ,\allowbreak\) the \(H\) coordinate at the end returns to the starting point. When \(p\ge 3\) is satisfied, the complete multi-graph can have any sufficiently large length. When \(p=2\) and \(\delta\) have an odd order, their multiples can be chosen to match the odd/even properties at both ends. Thus, the values of \(s\) and \(s'\) on the same \(w\) are all equal, leading to a contradiction.\par
+After obtaining the required two pairs of points, continue to use the unit multiplication that keeps \(H\) unchanged, and align the differences on the two prime axes to identify the contradiction.\par
+\phantomsection\label{sec:argument-44}
+\subsection*{\raggedright\color{ink}Remaining directions and degenerate cases}
+If neither \(P\) nor \(Q\) is free on A, they are nonconstant functions of \(y\) and \(x\) respectively. Choose two values of \(x\) and two of \(y\) so both low digits change. Let \(\delta\) be the difference on \(H\) of the two points of A. Both low digits of \(B\) are free, and the \(H\) background is arbitrary. Choose two points of \(B\) directly, changing both low digits and prescribing background difference \(\delta .\) Then align the unit differences on the two cyclic axes.\par
+If \(|A|\) has only one prime factor \(p,\allowbreak\) write \(G=Z/\allowbreak p^{a}Z\times H.\) The multiplication by \(|H|\) argument yields the same one-axis diagram. If \(P\) is not free on A, then \(P\) of A is constant. If \(P\) is free, the \(H\) coordinate of A is \(h(x).\) The \(H\) difference for input edges with different lower levels generates the entire \(H\). \(P\) of \(B\) remains unchanged at these step sizes, thus it is also constant. If \(|A|=1,\allowbreak\) the conclusion holds directly.\par
+This proves Theorem 3. For the direct sum, if \(a' -a=b' -b\) is nonzero, then \(a' +b=a+b'\) yields a redundant representation. The entire argument relates to the difference between two pairs of points, without requiring the restricted set to contain the origin.\par
+Here, the two-factor scheme allows any finite abelian residual factor \(H\). The independent initial phases studied in Theorem 1 and Theorem 2 belong to the cyclic time model.\par
+\phantomsection\label{sec:argument-45}
+\subsection*{\raggedright\color{ink}Example verification: Periodic words are generated in both forward and reverse directions}
+For each of 17 clocks, one computation recovers symbols from times and another places them by enumerating grid points. The two computations generate 1,230,451 readings. Serialize each example as unsigned little-endian 32-bit integers and compare its SHA-256 digest. For each symbol and prime-power order, the counts of child residues within each parent residue determine whether the character sum vanishes. All 12,227 tests agree with the prescribed table.\par
+For any site and true factor \(h\mid N,\allowbreak\) group them according to sign and time modulo \(h\). For each group, compute the sum of squares of ordered pairs with the same sign and a time difference divisible by \(h\). Subtract the exact counts of true multiples to obtain ordered pairs for which the greatest common divisor of the difference and \(N\) is exactly \(h\).\par
+Each prime factor class contains at least one symbol with a count of zero, thus eliminating the possibility that two readings at different times are identical under any initial phase. The total number of symbols equals the period, so the coverage occurs exactly once. This check covers 859 distinct difference classes. The remaining 1253 masked symbols that stop early generate a full group. Additionally, 221 queries are verified using an old decoder.\par
+Interior and end-point checks for the complete cycle\par
+\phantomsection\label{sec:argument-46}
+\subsection*{\raggedright\color{ink}Independently enumerate multiple site deletions}
+On the order of the group 2 to 20, list the descending product decomposition of all non-trivial site indices, with at least two sites. Indices with the same site have different labels. When enumerating the actual sets, remove duplicates based on translation orbits. If the intersection of the sets of nonzero differences at each site is empty, double hits are excluded. With an average intersection value of 1, \(U\) can be directly determined without relying on new theorems.\par
+{\small\noindent\hspace*{1em}Object Counting\par}
+The family of sets after removing duplicates by independent translation 2552\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+After weighting by translation orbit size & \(1465717\)\\
+Pairs of a representative and a prime to delete & \(4023\)\\
+Individual digit deletions & \(602652\)\\
+This involves shared prime numbers & \(578374\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+On each representative, traverse independent selection points and the translation of each owner's point along the remaining axis; check the uniqueness, size, and attribution table of the intersection points of the new family. Additionally, 25596 checks involve more than three sites and multiple nonempty points shared by the prime numbers and owners. Direct integer division by 2 on the 12 modulus, or moving each point along the wrong axis, all result in overlaps.\par
+Set enumeration and error operations comparison\par
+Check of the hierarchical structure\par
+\phantomsection\label{sec:argument-47}
+\subsection*{\raggedright\color{ink}Independent enumeration: arithmetic matching and attribution order}
+The independent program computes the same decision in three ways. First it uses the set sizes in Theorem 1. Second it enumerates the factors each site can retain and checks the numbers of distinct prime factors for that site and the others. Third it enumerates all ownership tables and truncations, directly tests Theorem 2 and checks the multiplicity of each assignment against polynomial coefficients.\par
+11 group of tests includes all ordered configurations from one site to six sites under period 900, with a maximum of 1 configurations allowed. Additionally, there are configurations for four sites (1260, 4620, 30030), three sites (10800), and two sites (324000). The examples listed separately are not counted below.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Object & Count\\
+Ordered setting-count vectors & \(23156\)\\
+Configuration and stopping-point pairs & \(885784\)\\
+Complete assignments & \(103238\)\\
+Assignments with truncations & \(4092325\)\\
+False positives after omitting the third inequality & \(14159\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The three procedures identify the same feasible sites. This checks the arithmetic equivalence of the tests. The construction of a clock from a matching follows from the general proof.\par
+
+
+\phantomsection\label{sec:argument-48}
+\subsection*{\raggedright\color{ink}Finite checks for a noncyclic cofactor}
+Let \(H=(\mathbb Z/5\mathbb Z)^2\). For distinct one-dimensional subgroups, the test checks intersection of their cosets over all 18750 ordered choices of representatives and directions. Next let \(x\) take two values and \(y\) three, and let \(h(x,y)\) be the sum of two nonconstant functions along independent directions. In each of the 72000 tables there is a pair of points at which both coordinates change and the step has nonzero image in both quotient groups.\par
+Express the equations for \(g\) as equality constraints on a graph. Take \(H=(\mathbb Z/h\mathbb Z)^2\), and allow two high-digit choices for each low digit \(s\). For each step \(\delta\), test whether the constraints force all values indexed by \(s\) at the same \(w\) to agree.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Low radix \(p\) & \(h\) & Steps tested & Steps failing to force equality\\
+\(2\) & \(5\) & \(25\) & \(0\)\\
+\(3\) & \(5\) & \(25\) & \(0\)\\
+\(2\) & \(3\) & \(9\) & \(0\)\\
+\(3\) & \(2\) & \(4\) & \(0\)\\
+\(2\) & \(2\) & \(4\) & \(3\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The last row violates coprimality deliberately. None of the three nonzero steps forces equality. The calculation tests the choice of step and does not enumerate all tilings of noncyclic groups.\par
+
+
+\phantomsection\label{sec:argument-49}
+The common-complement reduction in Li, Wu, Hu, Wang, Wang and Zhu, Theorem 3.3, applies with the parameter set to zero. This is the specialization required to forget a digit.\par
+The preprint of Prajapati provides a proof from slice convolution to a single direction, as well as a reinforced form where each coaxial slice moves independently. The author reveals that the generative AI was involved in the proof development, writing, and the Lean formalization. This paper uses mathematical steps that can be directly verified from the two previous works, and presents the required proofs. There is no need to rerun its Lean project.\par
+A significant difference is that multi-site deletion requires each non-all site to choose a different slice. Before merging the intersections, these slices must be independently set to zero before using the two-factor tool. Additionally, the attribution table, selection rings, matches, and the construction of all read digits must be preserved. Generally, the condition for the disappearance of prime numbers in the tiling of integers does not include these conclusions.\par
+Li et al., Theorem 3.3 and page 13, Acknowledgments Prajapati, Lemma 4, 5, and Equation (9)\par
+\phantomsection\label{sec:argument-50}
+\subsection*{\raggedright\color{ink}Cross-referencing and evidence boundaries}
+In quantum algorithms, Shirobokov et al. express program correctness and cost as verifiable conditions, combined with Gemini search programs. These studies focus on specific programs, circuits, or costs, and cannot directly replace proofs for any group order and any initial phase.\par
+Small examples distinguish the stopping conditions, and the explicit constructions admit independent counting checks. The two-factor normalization result is due to Szabó. The multi-site digit criterion is stated under the hypotheses given here.\par
+Theorem 1 and Theorem 2 cover all positive integer configurations of this model. Given a specific clock, to count the frequency of each stop in all queries, or to allow joint bit-taking at two sites and compare costs, additional analysis is required.\par
+\phantomsection\label{sec:argument-51}
+When only determining whether there are early stops, under a given factorization, count the number of prime factors for each site and the remaining sites. To list all stops, the program traverses the period factor. During construction, an site is selected using an inequality, and then three-element subsets on both sides of the site are enumerated. The program uses trial division factorization without making additional complexity assumptions for large integers.\par
+When specifying the attribution table, the site numbers are assigned from low to high along each prime axis, starting with 0. In row 1, 2:1.0.1,3:0.1,5:0.1 is used. By selecting stopping point 2, the construction parameters or the complete periodic word can be output. For explicit output, kN readings are required; if only the sign of a time is required, the calculation can be performed directly using the formula.\par
+\phantomsection\label{sec:argument-52}
+\subsection*{\raggedright\color{ink}Fixed-set number bit-by-bit decoding theorem}
+Independent initial phase, coprime alphabet, and unique intersection in a cyclic group\par
+In a measurement period of equal length, how many settings are allocated to each site affects the difficulty of restoring readings. Period 30030 can be distributed as 6, 35, and 143 settings to three sites, or as 30, 7, 11, and 13 settings to four sites. The first option allows for restoring each digit individually for each query, while the latter requires a tight coverage where even the first digit cannot be determined by a single site.\par
+Now suppose that the site sizes \(q_i\) are pairwise coprime. The number of sites is arbitrary and any prime power may occur at a single site. Let \(\omega(n)\) count the distinct prime divisors of \(n\). A tight cover allowing an early stop exists if and only if some site \(i\) satisfies\par
+\[\omega(q_i)\ge 3,\qquad \omega(N/q_i)\ge 3,\qquad N=\prod_j q_j.\]
+We also provide all reachable stops. Each allowed stop has an explicit clock, ensuring that all initial phases, all targets, and all maximal decoding paths converge at the same point. The main proof step involves eliminating a directed dependency cycle that passes through distinct sites, where each edge may involve different depths of prime digits.\par
+This is a preliminary result for a self-raised problem. General proofs, references, and validation scope are specified, but require review by peers.\par
+\phantomsection\label{sec:argument-53}
+\subsection*{\raggedright\color{ink}Time query and single-site permission inference}
+There are \(k\ge 1\) sites. The \(i\) site selects one of \(q_{i}\ge 1\) settings based on the bidirectional infinite word \(w_{i}\). At time \(t,\allowbreak\) the reading at this site is \(w_{i}(t+a_{i}),\allowbreak\) and the initial phase \(a_{i}\) of each integer can vary independently. It is assumed that for any initial phase, every consecutive \(N\) round exactly visits all set tuples once. This is called a tight cover. When the window moves one round, the incoming and outgoing tuples must be the same, so all words have a period of \(N\).\par
+Fix the phases and target \(y\). To recover \(t\bmod N\), maintain \(t\equiv b\pmod m\) with initial values \(b=0,m=1\). Put \(L=N/m\) and write \(t=b+mu\), where \(u\) is a residue modulo \(L\). The candidate mask for site \(i\) is
+\[A_i=\{u\in\mathbb Z/L\mathbb Z:w_i(b+mu+a_i)=y_i\}.\]
+If some \(A_i\) lies in a single residue class \(h\bmod p\) for a prime \(p\mid L\), replace \((b,m)\) by \((b+mh,mp)\). Stop when no such step is available. The final modulus is the stopping point. The answer is determined when \(m=N\).\par
+In overlapping quantum state tomography the task is to recover when a given measurement setting occurs. The random outcomes, repeated sampling and state reconstruction errors require separate models.\par
+Ma et al., quantum state tomography and measurement order\par
+\phantomsection\label{sec:argument-54}
+\subsection*{\raggedright\color{ink}All stops under a fixed configuration}
+{\small\noindent\hspace*{1em}Coprime specialization of Theorem 1. Fix the coprime positive integers \(q_{1},\allowbreak \ldots ,\allowbreak q_{k}\) and \(N=\prod q_{i},\allowbreak\) and define \(\omega (1)=0.\) For each positive\par}
+Factor \(d\mid N,\allowbreak\) write\par
+\par\smallskip{\centering\noindent \(r_{i}(d)=q_{i}\allowbreak / \operatorname{gcd}(q_{i},\allowbreak d),\allowbreak L=N/\allowbreak d=\prod _{i}\allowbreak r_{i}(d).\)\par}\smallskip
+By traversing all maximal paths, initial phases, targets, and tight cover configurations among these settings, the stopping points yield exactly \(N\) and \(d<N\) that satisfy the following conditions.\par
+There exists \(i,\allowbreak\) such that \(\omega (r_{i}(d))\ge 3\) and \(\omega (L/\allowbreak r_{i}(d))\ge 3.\)\par
+Furthermore, for each \(d\) in the set, a tight cover can be selected first, so that all subsequent queries stop at \(d\). For \(d\) outside the set, no query can stop at it.\par
+\paragraph{Corollary.} To decide whether an early stop is possible, test the condition at \(d=1\). Since \(r_i(d)\mid q_i\), removing prime factors cannot increase the number of distinct primes on either side. If an early stop is possible, some covering makes every query stop at one.\par
+
+For any configuration, there always exists a solution. Simply report \(t\) mod \(q_{i}\) at each site. For \(N=1,\allowbreak\) the only stop is 1. Take the site at \(q_{i}=1\) to carry no information; whether to retain or remove it does not affect the conclusion.\par
+Setting number determination, all stopping points, and specified stopping point construction\par
+\phantomsection\label{sec:argument-55}
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.94\linewidth,height=.55\textheight,keepaspectratio]{figure-02.png}}\par\medskip
+\subsection*{\raggedright\color{ink}Three distributions within the same period}
+Figure 1: The orange color indicates that one site is responsible for at least three prime factors. The last three sites in the middle row also total three, which is sufficient to create a stagnation pattern in conjunction with the first site.\par
+When each of the three sites has two prime factors, merging any two sites results in at least three prime factors. However, merging turns independent phases into the same phase, altering the original problem. Therefore, applying a specific grouping directly from the two-factor classification cannot be used to determine the case of three sites.\par
+Take the settings 12, 175, and 1573, and decompose them into \(2^{2}\times 3,\allowbreak 5^{2}\times 7,\allowbreak\) and \(11^{2}\times 13\) respectively. The period has increased to 3303300, and the guarantee in the first row of the diagram remains valid. The criterion allows the exponent within the same site to continue increasing.\par
+The data in the figure and other configurations\par
+\phantomsection\label{sec:argument-56}
+\subsection*{\raggedright\color{ink}Transition from clock to finite set}
+Write \(G=Z/\allowbreak \mathrm{LZ}.\) Let several sets possess property \(U\). If each set is independently translated, there is always exactly one common point. The initial candidate mask satisfies \(U,\allowbreak\) because any translation can be absorbed into the corresponding initial phase.\par
+If a site forces \(u\equiv h\) mod \(p,\allowbreak\) each set is restricted to that residue class, and then \(u=h+pv\) compresses it modulo \(L/\allowbreak p.\) These new sets still contain \(U\). In fact, independent translation of the new sets corresponds to each original set being translated by multiples of \(p,\allowbreak\) while the forced site remains in the specified residue class.\par
+After translation, the intersection size of any family is also a constant. Fix this part of the translation, and evenly average the remaining translations. The intersection number 1 is equal to the product of the intersection of the families and the density of the remaining sets. In particular,\par
+\par\smallskip{\centering\noindent \(\prod _{i}\allowbreak (|A_{i}|/\allowbreak L)=1/\allowbreak L,\allowbreak d_{i}=L/\allowbreak |A_{i}|,\allowbreak \prod _{i}\allowbreak d_{i}=L\).\par}\smallskip
+When a set of elements is combined into an intersection, there remains \(U,\allowbreak\) and the value of \(d\) is the product of \(d\) within the set. When divided into two groups, A and \(B\) satisfy \(A\oplus (-B)=G,\allowbreak\) meaning each element can be uniquely written as \(a-b\). Therefore, \(d_{i}\) is an integer. For an empty intersection, \(G\) is taken as zero.\par
+The initial value of \(d_{i}=q_{i}\) can be obtained from the number of occurrences of each symbol at each site over the full period. Below, we will track the attribution of each prime digit before and after merging along each axis.\par
+\phantomsection\label{sec:argument-57}
+\subsection*{\raggedright\color{ink}Unit scaling and two-point alignment}
+For any given site, multiply its set by a unit modulo \(L,\allowbreak\) and it remains equal to \(U\). To prove this, treat the intersection as a function of the translation amounts of each site, and perform a finite Fourier transform on each translation amount. Except for the normalization constant, the coefficients of the frequency pairs equal the product of the corresponding characteristics of the sets, plus a condition that the sum of frequencies must be zero.\par
+\(U\) requires that the coefficients of all nonzero frequency pairs disappear. By multiplying a set alone by the unit, its characteristic is sent to a Galois conjugate value within the same cyclotomic domain; the zero and nonzero remain unchanged. The zero-frequency coefficients also remain unchanged. Each site can do this independently.\par
+Write \(G\) as the direct product of prime power axes \(Z/\allowbreak p^{a}Z.\) Number the points starting from the lowest position. The position where a pair of points differ for the first time on each axis is denoted as \(e,\allowbreak\) and the same position is denoted as \(\infty .\) The records of two pairs of points on all axes are identical if and only if the greatest common divisor of the two differences is equal to \(L\).\par
+At this point, a single unit multiplication and translation can be used to transfer the first pair to the second pair sequentially. After removing the common \(p\) powers from each axis, the ratio of the two differences is one unit, which can be multiplied by the full length of that axis, and then combined using the Chinese Remainder Theorem. Therefore, if there is the same non-trivial variation pattern at each site, two common points will appear, conflicting with \(U\).\par
+\phantomsection\label{sec:argument-58}
+\subsection*{\raggedright\color{ink}Coprime property makes each mask a function graph}
+Assume the \(d_i\) are pairwise coprime. Each prime-power axis \(p^a\) dividing the product is assigned in full to the unique site \(i\) for which \(p\mid d_i\). At a given site call its assigned axes the outputs and all remaining axes the inputs. Outputs here are the coordinates determined by the mask equation.\par
+{\small\noindent\hspace*{1em}Lemma \(1\) The mask for each site is exactly a function diagram from all inputs to the output at this site. The intersection of merged sites\par}
+Sets also possess this property.\par
+\par\medskip\noindent\textbf{Proof.}\enspace Fix the set A, and take the additive inverse of the intersection of the remaining points, \(B\). There are \(A\oplus B=G\) and \(|B|=d_{i}\). If the prime number \(s\) does not divide \(|B|,\allowbreak\) then multiply all points in \(B\) by \(s\). In the group ring modulo \(s,\allowbreak\) the s-fold product of \(B\) equals the sum obtained by multiplying each point by \(s\). Then multiply by A; the coefficients at each point are congruent to the \(s-1-th\) power of \(|B|,\allowbreak i.e.,\allowbreak\) 1. The integer coefficients are non-negative and their sum is \(L;\allowbreak\) hence everything is 1, and no points are combined.\par
+By repeating the operation, multiply \(B\) by the product of the exponents of all input axes. The resulting set is zero on all input axes, and its size is sufficient to fill all output axes. Therefore, each input group contains exactly one point in A. After merging, the exponents on both edges remain coprime, which also holds true.\par
+Coven and Meyerowitz, integer tiling and scaling arguments\par
+\phantomsection\label{sec:argument-59}
+\subsection*{\raggedright\color{ink}Delete sites, fix input, and shorten one axis}
+{\small\noindent\hspace*{1em}Deletion site rules Select a nonempty subset. For each site in this subset, independently specify the function of each axis of the removed site at this site\par}
+Input values. The resulting function graph still contains \(U\) on the axis of preservation.\par
+By absorbing the difference of the specified input values into the respective translations of each site, the functions on the removed axes can be uniformly fixed at zero. Any translation of the remaining function graph can also be applied simultaneously. By Lemma 1, the entire intersection of the preserved sites is exactly a function graph related to the removed axis, and there is exactly one point at zero input.\par
+\subsection*{\raggedright\color{ink}Removing a constant digit}
+If the least significant digit on an output axis of order \(p^{a}\) is constant, its owner deletes this output digit. At every other site fix the least significant input digit arbitrarily, leaving \(a-1\) digits on this axis. Property \(U\) is preserved.\par
+Specifically, first translate the axis independently at each non-all-site to align the desired retained input lower bits with the owner's constant. Then use \(h+pv\) to compress at this common lower bit. A constant offset may appear at the higher bit, and the independent translation can be removed. When \(a=1,\allowbreak\) the entire axis disappears.\par
+Therefore, for each step of the original clock, only \(d_{i}\) responsible for that axis is divided by \(p,\allowbreak\) while the value of \(d\) remains unchanged. When reaching the modulus \(d,\allowbreak\) only \(r_{i}(d)\) from theorem 1 remains. A single site on a non-owned axis can cover all inputs, and it is impossible to force the lower bits of these axes.\par
+\phantomsection\label{sec:argument-60}
+\subsection*{\raggedright\color{ink}Slicing lemma for two sets of sites}
+A set is called full rank if at least two values are obtained at the lowest position of each prime axis, which is equivalent to its difference generating \(G\). If two points have different values at the lowest position of each axis, it is called having a unit difference.\par
+{\small\noindent\hspace*{1em}Lemma \(2\) The two-site function plot contains \(U,\allowbreak\) and the axes are separated; each axis belongs to a single site. If one site has at most negative values\par}
+If there are two axes, it is impossible for both sites to have full rank at \(L>1\). The number of axes at the other site is arbitrary.\par
+Here is an operation specific to two sites. Choose an axis \(p^{a}\). Write A for the graph of its owner and \(B\) for the other graph. Even if the low digit of A varies, we may project the axis of A modulo \(p\) raised to the power \(a-1\) and simultaneously slice and compress \(B\) at any lowest digit. The new graphs still satisfy \(U\).\par
+The group ring operation in the proof using Lemma 1 replaces A with pA for \(A\oplus (-B),\allowbreak\) due to \(p\nmid |A|.\) Select the designated lower position of \(B,\allowbreak\) restricting the direct sum to the corresponding cosets, excluding that position. On this axis, A retains only the natural projection of the original coordinates, while on other axes it is multiplied by the unit \(p\). By removing the unit multiples on other axes individually, the so-called two diagrams are obtained.\par
+If A has full rank, the projection remains full rank on all retained axes. What is truncated here is the highest output bit, while \(B\) remains fixed at the lowest input bit. The multi-site bit truncation rules mentioned later are used only when the lowest bit of the owner is constant.\par
+\phantomsection\label{sec:argument-61}
+\subsection*{\raggedright\color{ink}The beginning of the two-factor proof}
+Strong induction on \(L\). Assume the number of axes responsible by the smaller side is no more than two. If one side has no axes, the other side is a single point. If one side is responsible for only one axis \(X,\allowbreak\) the other side uses \(X\) as the input. Below, both figures are excluded as being full rank.\par
+First, use a connectivity fact. Fix the common lower positions before the eth position on each input axis, and make the first different connection occur at the eth position. The single-axis graph is a complete multigraph, divided at the eth position. If multiple axes require connections simultaneously, the direct product of these graphs is obtained. Fix the completely invariant axes first, and omit them.\par
+This graph is connected. Any two points within each component have connected paths. When the number of components is at least three, the length parity can be adjusted via triangles, and then extended by two steps. There can be at most one component with two parts; the parity is determined first, and all axes can then adopt paths of the same length.\par
+Back to the uniaxial \(X\). On the plot responsible for \(X,\allowbreak X\) has a non-integer lowest digit; thus, it truly depends on an input axis \(Y\).\par
+In the other figure, the lower bits of \(Y\) are nonuniform, and different connections exist along the lower bits of \(X\). Using connectivity, a pair of points can be found such that \(X\) and \(Y\) are both different starting from the lowest bit. Note the positions of changes on the remaining axes.\par
+On the plot responsible for \(X,\allowbreak\) changing only \(Y\) can cause \(X\) to change at a lower position. By specifying the change on other axes as recorded earlier, and properly fixing the common lower position, the above connectivity ensures that \(X\) can also change at a lower position. Both plots show the same pattern of change, which is contradictory.\par
+\phantomsection\label{sec:argument-62}
+\subsection*{\raggedright\color{ink}Two low-position conditional distributions}
+A is responsible for \(X\) and \(Y,\allowbreak\) while \(B\) is responsible for cases with at least two axes. The axis names below refer to their lowest position, and the prime numbers of the axes are represented by corresponding lowercase letters. Assume that both figures are full rank. Each set is counted using a uniform measure at the point.\par
+Fix any low-order \(X\) of \(B,\allowbreak\) in conjunction with the projection of A. Through two-stage slicing and induction, there must be a constant low-order value on the \(B\) slice. The unremoved inputs remain free, so this constant can only be an output \(S\) of \(B\). Since \(S\) of \(B\) is nonuniform across the whole image, the distribution of \(S\) varies with \(X\).\par
+The graph of the function \(B\) has a uniform \(X,\allowbreak\) thus it possesses nonzero characteristics of the exact order xs. In fact, if all mixed frequencies in the two-dimensional table are zero, the table must consist of row functions and column functions. The row sums make each row equal, and the same applies to columns. The characteristics of the exact order xs are Galois conjugates to each other, hence all elements of this order are nonzero.\par
+Given \(U\) and A are of the same order and zero. \(A\)’s \(S\) is uniform, so in each slice fixed at \(S,\allowbreak X\) is distributed identically and nonuniformly. By swapping the slicing directions of the two graphs, \(B\)’s projection is full rank, and this implies that each \(S\) slice of A is fixed at \(Y\). Therefore\par
+\par\smallskip{\centering\noindent \(Y=f(S),\allowbreak f\) is non-constant.\par}\smallskip
+Similarly, starting from a \(Y\) slice of \(B,\allowbreak\) there is an output \(T\) of \(B,\allowbreak\) resulting in \(X=g(T)\) in A, and \(g\) is non-constant.\par
+\phantomsection\label{sec:argument-63}
+\subsection*{\raggedright\color{ink}Both figures must show a unit difference}
+If the output axis \(R\) of \(B\) is not present in \(S\) and \(T,\allowbreak\) after fixing \(R\) at the lower position of A, \(X\) and \(Y\) continue to change. This contradicts the projection \(B\) being full rank and the inductive conclusion for smaller orders. Therefore, \(B\) has exactly two axes, while \(S\) and \(T\) are different.\par
+\(X=g(T)\) in A is non-constant, hence the exact order xt of A is non-zero, and \(B\) disappears at this order. Therefore, the distribution of \(T\) in each lower bit of \(B\) and \(X\) is the same and non-constant. After slicing, there must be a constant lower bit, thus \(S=h(X)\) in \(B\). By the same reason, \(B\) yields \(T=k(Y)\) in \(Y=f(S).\) These two functions are also non-constant.\par
+Now, independently select two sets of values for \(S\) and \(T\) in A, and vary \(f\) and \(g\) accordingly. By filling in any missing positions at the higher levels, a pair of points will have changes at all axes at the lower levels. For \(h\) and \(k\) of \(B,\allowbreak\) independent choices can also be made, so that \(B\) also exhibits a unit difference. The two pairs of points can be aligned, which contradicts \(U\). This proves Lemma 2.\par
+This proof also applies to cases where there are any number of axes on the other side; the induction used only reduces the group order. If the axis index is greater than one, the projection retains its lower bits, and after slicing, the higher bits of the input axis remain free. This is precisely the condition required when induction encounters a high prime power.\par
+Łaba and Londner: Methods for the division of integer tiling\par
+\phantomsection\label{sec:argument-64}
+\subsection*{\raggedright\color{ink}Each dependent edge carries two positions}
+For each bit \(e\) of the axis \(X,\allowbreak\) a vertex \((X,\allowbreak e)\) is established. This represents the entire prefix from the least significant bit to the eth bit.\par
+If only \(X\) is changed, while the first \(e-1\) bits remain unchanged, the first \(f\) bits of the output \(Y\) will change. Thus, draw a boundary\par
+\par\smallskip{\centering\noindent \((X,\allowbreak e)\allowbreak \to\allowbreak (Y,\allowbreak f).\)\par}\smallskip
+It is not required that the first change of \(X\) occurs exactly at \(e,\allowbreak\) nor that the first change of \(Y\) occurs exactly at \(f\). The existence of edges relaxes the conditions monotonically. If \(e\) is reduced, or \(f\) is increased, the condition still holds. An edge always connects two different sites.\par
+{\small\noindent\hspace*{1em}Lemma \(3\) If there are \(U\) sites, and each site is responsible for at most two axes, then they cannot be at the same pair of vertices\par}
+Two opposite edges appear simultaneously.\par
+Note a more general retention rule. Let a directed cycle pass through each node at most once, and the lowest bit at a node remains constant. When applying the reduction rule, the cycle can continue to exist. Each receiving node only needs to retain one incoming edge, so the fixed low bit can be chosen as the value used by that edge. If the shortened axis is the input for an edge, and the ring uses its eth bit, then \(e\) must be greater than one; otherwise, the input edges of the ring would require that constant lowest-bit variation. Thus, the two witness inputs share a common low bit.\par
+\phantomsection\label{sec:argument-65}
+\subsection*{\raggedright\color{ink}Why does the contraction preserve the entire ring}
+If the shortened axis is the output of a certain edge, the two outputs in the witness have the same lowest bit. After removing this bit, the originally different prefixes remain distinct. Simply decrease the position of this axis on the ring by one. If the ring does not use this axis, each site still needs to retain the required background value for one of its incoming edges. Different sites can be specified independently, as shown in the shortening rules.\par
+Regarding the bidirectional dependence mentioned in Lemma 3, the two edges themselves are such rings. Lemma 2 ensures that there is always a constant low position. The length is reduced bit by bit until the order of the group becomes 1; however, the two axes on the ring cannot disappear. This is a contradiction.\par
+The multi-site proposition to be proved below is stronger than "the existence of a constant low position".\par
+\par\medskip\noindent\textbf{Lemma 4.}\enspace When each site is responsible for at most two complete prime power axes, the graph family with \(U\) does not contain directed cycles that pass through distinct sites. And as long as \(L>1,\allowbreak\) one site fixes the lowest bit of a certain axis.\par
+We summarize the number of sites. For a non-trivial site, all outputs are constant. For more sites, assume the conclusion holds for a smaller family of sites. Ignore sites with no output. First, prove that there is a constant low bit at the current number of sites, then use the preserved ring reduction rule to prove the absence of cycles. This order allows handling the high-bit dependencies of other sites during the proof.\par
+\phantomsection\label{sec:argument-66}
+\subsection*{\raggedright\color{ink}Choose a low-degree cycle from the full rank assumption}
+Assume that all graphs are of full rank. Then the least significant bit of each output is a non-traditional value, and it must truly depend on at least one input axis. These axes are called the parent axes of the output. When any of them is changed, the least significant bit of this output can be altered under other properly fixed inputs.\par
+Select a parent axis for each output axis. If two outputs at a certain node share the same parent axis, use the same axis for both. Otherwise, choose a different axis for each. Thus, each axis has exactly one selected incoming edge. By tracing back from any axis, one will eventually reach a directed cycle \(C\) where all positions are 1.\par
+The cycle may pass through the same site twice. However, the sets of parent axes output by this site must not intersect. Otherwise, there would be a common parent axis among the two outputs, and a vertex of a simple cycle cannot have two different successors at the same time. The two lower positions are determined by non-overlapping inputs respectively.\par
+Only the sites visited by \(C\) are retained. According to the deletion rule for sites, each site can independently set the external input to preserve the selected edges. If a site has two edges to be retained, the two sets of witnesses only need the values on their respective parent axes, allowing simultaneous satisfaction. After removing a site, \(C\) remains the required lower-order ring.\par
+Here, the axes on \(C\) are called invariant axes, and it is required that they all change at the lowest position. The axes that are not on \(C\) but are still present in each site are called additional axes. There can be at most one such axis per site.\par
+\phantomsection\label{sec:argument-67}
+\subsection*{\raggedright\color{ink}Disconnect the loop at a site}
+If each retention site appears twice at \(C,\allowbreak\) then each axis is changed starting from the lower position. The lower outputs of each site depend on a pairwise disjoint set of inputs. Using the connectivity of the complete multipartite graph, edges that cause the corresponding lower changes are found for each set of inputs, and the two sets are then combined. All sites have unit differences, leading to contradictions.\par
+Otherwise choose a site \(R\) traversed only once. If one of the additional axes corresponds to the prime 2, take its owner for \(R\). Denote the cycle axis at \(R\) by \(X\) and its predecessor by \(Y\). Temporarily exempt \(R\) from supplying a pair. Require \(X\) to change at the least significant digit, keeping every additional axis at \(R\) unchanged.\par
+The fixed inputs for the remaining sites are specified to change at the least significant bit. Each site only needs to find a pair of points for its function plot, ensuring that the first change records for all axes are consistent, and its fixed outputs change at the least significant bit. The background values may vary depending on the site.\par
+If this is possible, these points should be aligned using units and translations separately. The intersection \(D\) of the remaining points contains the specified two points. Lemma 1 indicates that \(D\) is a function graph with \(R\) as its input axis. The two points differ only at input \(X,\allowbreak\) while the lowest bit of output \(Y\) changes, hence \(D\) has edge \((X,\allowbreak 1)\to (Y,\allowbreak 1).\allowbreak R\) originally has a reverse edge. This violates lemma 3.\par
+\phantomsection\label{sec:argument-68}
+\subsection*{\raggedright\color{ink}Arrange the order for the additional axes members}
+Only consider the additional axes at sites other than \(R\). Each axis still has one vertex, and the dependent edges between these vertices are retained. Additionally, sequential edges from position \(j\) to \(j+1\) for each axis are added.\par
+{\small\noindent\hspace*{1em}Claim The obtained graph contains no directed cycles. If there are cycles, there must be edges crossing axes. Moving along the cycle, on the same axis, sequentially\par}
+The initial edges are incorporated into the subsequent cross-axis edges. Since the input order can be reduced, the resulting cross-axis edges are valid. Thus, a directed closed circuit consisting only of dependent edges is obtained.\par
+Choose a shortest directed cycle supported on the additional axes. If an axis appears twice at positions \(a\le b,\allowbreak\) follow the cycle from a to \(b\) and instead take the outgoing edge of \(b\) directly at a, deleting an intervening segment. This again uses the fact that the input digit position can be decreased and the outgoing edge necessarily changes axes. This contradicts minimality.\par
+Therefore, rings with distinct axes can be found. Each node has only one additional axis, so the nodes are also distinct. By removing \(R\) and fixing it independently at the inputs of the other nodes, the incoming edges on the ring are preserved. This is a group with fewer nodes and containing \(U,\allowbreak\) which violates the inductive hypothesis. The claim is proven.\par
+Now, the initial position of the additional axis can be determined sequentially according to the topological order. When accessing a certain output prefix, any unprocessed high bits of the input cannot affect this prefix; otherwise, there will be an incoming edge that has not been processed.\par
+\phantomsection\label{sec:argument-69}
+\subsection*{\raggedright\color{ink}Change the new input while retaining the original evidence}
+First, denote all the changes in additional inputs as \(\infty .\) Later, this can be replaced by a specific position. For each of the remaining sites, take a pair of inputs such that all lower bits of the mandatory inputs are different, all additional inputs are the same, and all lower bits of the local mandatory outputs are different.\par
+Such initial points exist. The individual variable outputs truly depend on their ring predecessors. Fixed additional inputs are attached to a background that can witness the dependencies, and connectivity is used on the product diagram of variable inputs. If both outputs are variable, they are selected separately as before and then reassembled.\par
+Let us now assume that the original input \(Z\) is different at position \(j\). Keep the first \(j-1\) positions; the \(j\) positions of the three possible values \(z_{0},\allowbreak z_{1},\allowbreak\) and \(z_{2}\) are distinct, and \(z_{0}\) is the original value. Such a choice exists because all pre-fixed additional axes are odd prime axes.\par
+Let the output signal's lower bits be located on the left and right inputs, which are respectively \(a(z)\) and \(b(z),\allowbreak\) and there is an original \(a(z_{0})\ne b(z_{0}).\) If for all \(i\ne l,\allowbreak\) we have \(a(z_{i})=b(z_{l}),\allowbreak\) then\par
+\par\smallskip{\centering\noindent \(a(z_{0})=b(z_{1})=a(z_{2})=b(z_{0}),\allowbreak\)\par}\smallskip
+Contradiction. Thus, \(Z\) can change as desired, while the low-level difference in the must-change output is preserved. When both must-change outputs exist, \(Z\) affects at most one of them, and the other remains unchanged.\par
+\phantomsection\label{sec:argument-70}
+\subsection*{\raggedright\color{ink}Complete the bit-by-bit selection and induction}
+Access the jth position of the additional output \(Z\) in topological order. If it differs at a lower position, skip it. Otherwise, check whether the current point of the owner differs at this position. If the same, keep the original value unchanged. If different, record the change in \(Z\) as \(\infty\) instead of \(j,\allowbreak\) and immediately use the above method at each site where \(Z\) serves as input to adjust the point.\par
+The accessed additional output prefixes will not be corrupted. If replacing the jth bit and higher bits of \(Z\) can change a previously accessed prefix, then there is a dependency edge from \((Z,\allowbreak j)\) to that prefix, violating the topological order. The owner of \(Z\) does not use \(Z\) as an input. No other input changes are recorded either.\par
+After all additional axes are accessed, the output remains at a lower position. The actual first position of change for each additional output also matches the records. Thus, the resulting points satisfy all the requirements for the broken ring, and hence the lemma 3 prohibits bidirectional dependencies.\par
+We have shown that any non-trivial family of current sites possesses a constant low order. If there exists a cycle passing through distinct sites, it can be repeatedly maintained and its order can be reduced. Each time the group order decreases, the number of sites does not increase, and the conclusion regarding the constant low order remains valid. The cycle cannot persist until the group order reaches 1; hence, Lemma 4 follows by induction.\par
+The binary additional axis must remain at \(R\). For example, if \(a(0)=0,\allowbreak a(1)=1,\allowbreak b(0)=1,\allowbreak\) and \(b(1)=0\) are input with the same value, the output will be different; however, if the inputs are different, the output will always be the same.\par
+\phantomsection\label{sec:argument-71}
+\subsection*{\raggedright\color{ink}Returning from the acyclic conclusion to the set size}
+Consider the moment when a query stops at \(d<N\). Then all site masks have \(U\) and full rank, and the number of axes involved is \(\omega (r_{i}(d)).\) If no site satisfies Theorem 1, there are two possible scenarios.\par
+The first type has at most two axes per site. Lemma 4 provides a constant low position; there is a contradiction.\par
+The second case involves at least three axes at one site, and at most two axes for the remaining sites. If there is only one other non-trivial site, Lemma 2 is immediately excluded. If there are two other non-trivial sites, each having only one axis. Since each site involves a nonuniform low bit, a connected graph with all input low bits being distinct can be used to find a unit difference.\par
+Send the points between these two sites to 0 and 1 using unit translations and shifts respectively, and their intersection will have full rank. After merging, it covers exactly two axes, forming the situation excluded by Lemma 2 with the major site. When there are no other non-trivial sites, the set of major sites is a single point, which is also impossible.\par
+This completes the necessity. The entire argument applies \(U\) only to the set, without requiring the other symbols at a site to have similar functional forms. Sufficiency requires organizing a complete set of symbols into a clock. The following construction satisfies all queries simultaneously.\par
+\phantomsection\label{sec:argument-72}
+\subsection*{\raggedright\color{ink}The stopping points are independent of the selection order}
+Each reachable prefix has a modulus \(m;\allowbreak\) the remaining numbers represent the unique value \(t\) modulo \(m\). If a site is under the constraint of the next prefix \(p,\allowbreak\) then for any reachable finer prefix \(n,\allowbreak\) as long as \(m\mid n,\allowbreak\) the compatible time at this site remains within the specified modulus mp residue class.\par
+If mp does not divide \(n,\allowbreak\) then the exponents of \(p\) in \(n\) and \(m\) are equal; therefore, the least common multiple of \(n\) and mp is np. Thus, the site can force the next \(p\) to occur at \(n\).\par
+To prove uniqueness, let \(D\) be any reachable terminal modulus. Follow an arbitrary second path from 1, maintaining \(m\) dividing \(D\). If the next value mp did not divide \(D,\allowbreak\) the extension rule would permit another step from \(D,\allowbreak\) a contradiction. Thus every reachable modulus divides \(D\). Any two reachable terminal moduli divide each other and are equal.\par
+This argument does not require pairwise coprimality. The subsequent construction only needs to show a path that leads to \(d,\allowbreak\) and then prove that at each step after reaching \(d,\allowbreak\) the matrix is full rank. All maximal paths will eventually reach the same stopping point.\par
+The unique stopping point for single-site inference; the period classification: the period classification that allows for changes in the number of sites\par
+\phantomsection\label{sec:argument-73}
+\subsection*{\raggedright\color{ink}Constructed starting from six prime numbers}
+Given \(d<N,\allowbreak\) assume that the residual configuration number \(r_{i}\) satisfies theorem 1. Select a site I that meets the conditions; from this site, choose three distinct primes \(u_{1},\allowbreak u_{2},\allowbreak u_{3}.\) From the remaining sites, choose three distinct primes \(v_{1},\allowbreak v_{2},\allowbreak v_{3}.\) All six are distinct. Let\par
+\par\smallskip{\centering\noindent \(n_{j}=u_{j}v_{j},\allowbreak C=n_{1}n_{2}n_{3}.\)\par}\smallskip
+First, construct it on the modulus \(C\). By the Chinese Remainder Theorem, it is divided into three axes, with 0 to \(n_{j}-1\) serving as representatives for each axis. Let \(B\) be the direct product of the three segments \(0\le c_{j}<u_{j}.\) The original lattice points are \((u_{1}h_{1},\allowbreak u_{2}h_{2},\allowbreak u_{3}h_{3}),\allowbreak\) where \(0\le h_{j}<v_{j}.\) The sum of these points and \(B\) exactly covers the whole group point-by-point.\par
+For the cyclic index \(j,\allowbreak\) if the \(j+1-th\) component of \(h\) is 0 and the \(j+2-th\) component is 1, then shift this lattice point one unit along the \(j\) axis. The three selected lines are pairwise disjoint. Each line plus the region covered by \(B\) is a full cycle on that axis, and both the region and the number of coverings remain unchanged after shifting. Therefore, the new set A still remains\par
+\par\smallskip{\centering\noindent \(A\oplus B=Z/\allowbreak \mathrm{CZ}.\)\par}\smallskip
+This is the construction based on the translation of three lines in a cyclic group tiling. Below, we explain how to preserve the given number of sites, all remaining factors, and the specified stops.\par
+Lagarias and Szabó, relevant constructions in the decomposition of a cyclic group\par
+\phantomsection\label{sec:argument-74}
+\subsection*{\raggedright\color{ink}How the core clock outputs}
+The large site \(I\) reports \(c\in B\) if and only if the time belongs to \(A+c\). Assign each \(v_j\) to the site containing the corresponding prime factor. On axis \(j\), that site reports the integer part of the current coordinate representative divided by \(u_j\). A site may report several coordinates. Sites with no assignments report the empty tuple.\par
+With any initial phase and target fixed, each site other than I leaves a cyclic interval of length \(u_{j}\) on the three axes, which together form a translation by \(B\). Station I leaves a translation by A. The uniqueness of the sum also applies to \(A\oplus (-B),\allowbreak\) because \(a-b=a^\prime-b^\prime\) is equivalent to \(a+b^\prime=a^\prime+b\). Directness forces \(a=a^\prime\) and \(b=b^\prime\). Counting now gives one intersection point.\par
+Each individual symbol at each site has full rank. Ordinary sites still have adjacent values along the restricted axes, while other axes are free. In large sites, each translation line covers a lattice point sequence of step size \(u_{j}\) along its own axis, thereby changing the value modulo \(v_{j}\). Compared to the lattice points that are not translated in that direction, the value modulo \(u_{j}\) also changes.\par
+To calculate the readings at large sites, there is no need to list all the sets. By examining the three actual quotients, it is still possible to determine which line's region the value falls within. If the direction is shifted, the other two quotients remain unchanged; the conditions for the other two lines conflict with at least one of these quotients. Simply subtract 1 from the remainder in the shifted direction, and then take the modulo operation with \(u_{j}\).\par
+\phantomsection\label{sec:argument-75}
+\subsection*{\raggedright\color{ink}Add the remaining factors, but do not reveal the new lower positions prematurely}
+Let the core giving site \(i\) use \(b_{i}\) symbols, \(\prod b_{i}=C.\) Divide \(r_{i}/\allowbreak b_{i}\) into \(e_{i}f_{i},\allowbreak\) where \(e_{i}\) contains all prime powers that have appeared in \(C,\allowbreak\) and \(f_{i}\) contains only new primes. Denote \(E=\prod e_{i}\) and \(F=\prod f_{i}.\) At this point, \(L=\mathrm{CEF},\allowbreak\) where \(F\) and CE are coprime.\par
+Read the core symbol according to the residual time \(z,\allowbreak\) and append two terms at each site\par
+\par\smallskip{\centering\noindent \(\lfloor z/\allowbreak C\rfloor\) mod \(e_{i},\allowbreak (z-\beta _{i}(z\) mod \(C))\) mod \(f_{i}\).\par}\smallskip
+\(\beta _{i}\) depends solely on the core time, requiring that 0 and 1 be present within each core symbol of the site. For ordinary sites, the first axis can represent whether the remainder divided by \(u_{1}\) is zero. Even when the quotient of the first axis is given, the remainder remains free.\par
+Whether the quotient of the axis at the large site is zero. Given \(c\) at the large site, select the original grid point index \(h_{2}=h_{3}=0;\allowbreak\) in this case, the first axis does not move. Let \(h_{1}\) be 0 and 1 respectively; the actual quotient of the first axis equals these two values. Even if another axis moves, the selected symbol at the large site remains \(c\).\par
+Each site uses its own local time \(z\). When a separate phase is applied, \(z\) in the formula is replaced by the local time of that site.\par
+\phantomsection\label{sec:argument-76}
+\subsection*{\raggedright\color{ink}Why are these two conditions both unique and maintain stagnation?}
+First, consider the combined conditions. The core symbol specifies the unique value of the common time modulus \(C\). For the known remainder, the carry generated by the initial relative quotient at each site is known. The various modulus \(e_{i}\) conditions for the quotient combine to uniquely determine the quotient modulo \(E,\allowbreak\) thereby determining the value of the time modulus CE.\par
+\(\beta _{i}\) is also known, and the remaining condition uniquely determines the value modulo \(F\). The Chinese Remainder Theorem provides a unique value modulo \(L\). There is no requirement that \(E\) and \(C\) be coprime; the higher digits of the same prime are read after the fixed core remainder.\par
+Let's consider a single site. Any core remainder that satisfies the core symbols of this site can be combined with the two specified additional symbols. First, select the value of the quotient modulus \(E,\allowbreak\) and then independently choose the value of the time modulus \(F\). Thus, the lower digits of the primes within the core can still change.\par
+For the new prime number \(p\mid F,\allowbreak\) if \(p\nmid f_{i},\allowbreak\) then there are no restrictions on it. If \(p\mid f_{i},\allowbreak\) then after the given additional symbol, there are two possible values for \(\beta _{i}\) such that the time modulo \(p\) has two adjacent possible values. Therefore, each mask has full rank. If the lower bits of the new prime number are directly used as readings, this step will fail.\par
+This is an extension for any remaining multiples. Reporting all excess factors in advance may lead to some failure, but it usually changes the specified stopping point.\par
+\phantomsection\label{sec:argument-77}
+\subsection*{\raggedright\color{ink}Implement any allowed stopping point}
+Let \(c_{i}=\operatorname{gcd}(q_{i},\allowbreak d),\allowbreak\) then \(\prod c_{i}=d.\) Write the time \(t=dz+h,\allowbreak 0\le h<d.\) Station \(i\) reports \(t\) mod \(c_{i}\) and the symbol of the newly constructed residual clock on the quotient \(z,\allowbreak\) with a total of \(c_{i}r_{i}=q_{i}\) settings.\par
+After the site offsets, the first part provides the unique remainder of \(t\) modulo \(d\). Given this remainder, the quotient at each site has only one calculable offset. The residual tight cover yields a unique solution. In single-site inference, the lower bits of each \(c_{i}\) can be read sequentially. Upon reaching \(d,\allowbreak\) only residual clocks with independent offsets remain, and all symbols at all sites are full rank. Thus, each maximal path in a query stops at \(d\). If \(d=N,\allowbreak\) then use the first part directly. Theorem 1 is proved.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Settings per site & All stops\\
+\(6,\allowbreak 35,\allowbreak 143\) & \(30030\)\\
+\(60,\allowbreak 7,\allowbreak 11,\allowbreak 13\) & \(1,\allowbreak 2,\allowbreak 60060\)\\
+\(30,\allowbreak 7,\allowbreak 11,\allowbreak 13,\allowbreak 17\) & \(1,\allowbreak 7,\allowbreak 11,\allowbreak 13,\allowbreak 17,\allowbreak 510510\)\\
+\(60,\allowbreak 119,\allowbreak 11,\allowbreak 13\) & \(1,\allowbreak 2,\allowbreak 7,\allowbreak 11,\allowbreak 13,\allowbreak 14,\allowbreak 17,\allowbreak 22,\allowbreak 26,\allowbreak 34,\allowbreak 1021020\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+For the stopping value 34, the first two primes read are 2 and 17. Each of the six other primes occurs once. A different site also contains the factor 2.\par
+Generate the specified stop at the configured location\par
+\phantomsection\label{sec:argument-78}
+For a well-defined clock scheme, if the same joint configuration is provided at two different times, each site has a pair of identical symbols with the same time difference. By the two-point alignment lemma, all independent initial phases can be grouped according to the greatest common divisor of the time difference and \(N\).\par
+Specifically, if at each site a pair of same-sign points can be found within a certain common prime factor class, then the sign observed at that site can serve as the target. If the original scheme has a tight covering, these masks should have \(U;\allowbreak\) independent unit scaling would also align the two points, which is contradictory. Conversely, as long as one site in each class excludes the same-sign pair, any repetition under the initial phase is eliminated. The number of revolutions equals the number of joint symbols, so it must exactly traverse all elements.\par
+For each factor \(h,\allowbreak\) group the same site according to time modulo \(h\) and sign. The square of the group size equals the number of ordered pairs where the difference is divisible by \(h\). By subtracting the exact counts on prime multiples from the largest value, we obtain the various greatest common divisor categories. Diagonal pairs exist only in the exact category of \(h=N\).\par
+This step is a precise verification of limited input, avoiding the need to iterate over all initial phases individually. The review at the specified stop also requires that the difference in the occurrence positions of each remaining symbol equals the greatest common divisor of \(L,\allowbreak\) which is denoted as 1.\par
+Construct the clock in a forward placement and precisely verify it\par
+\phantomsection\label{sec:argument-79}
+\subsection*{\raggedright\color{ink}Cross-verification of the two construction directions}
+The inverse calculation recovers the symbol at any given time by quotient and remainder. A separate forward construction enumerates lattice points and symbols, applies each translation and writes the symbol to its destination, checking that every position is filled exactly once. For a bytewise comparison, serialize each periodic word in site order as little-endian unsigned 32-bit integers and compare the SHA-256 digests of the inverse (Python) and forward (Node.js) outputs for each instance. Check both coverage and the stopping time.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Test subjects & Results\\
+Tight covers & \(12\) examples with periods from \(1\) to \(1021020\)\\
+Proper-divisor difference classes & \(1141\) classes, each with a site excluding repetition\\
+Residual masks at premature stops & All \(3721\) have full rank\\
+Use the query with the old decoder & \(8\) smaller instances, totaling \(72\) times; the modulus and remainder are consistent\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Non-trivial instances cover a site with only one configuration, swap the roles of two sites, add only high positions, introduce new primes, and increase both simultaneously. Large period tests directly verify explicit words. The proof of the general theorem does not assume these periods as the upper limit.\par
+Python Reverse reading and query script bidirectional construction summary and query records\par
+Exact difference classes and full rank test results\par
+\phantomsection\label{sec:argument-80}
+\subsection*{\raggedright\color{ink}Independent finite proof for six axes and three sites}
+For 6, 35, and 143, there are six distinct prime axes, with each position responsible for two. The elimination procedure below does not use the induction of Lemma 4. It still utilizes function graphs, point alignment, connectivity, and Lemma 3.\par
+If it is full rank, the set of parent axes at each lower level is a nonempty subset of the other four axes, totaling \(15^{6}\) choices. Direct bidirectional dependencies can be excluded by the deletion rule and lemma 3. There are 111922 remaining options.\par
+For each site, a set of input variations \(T\) is provided. If a parent axis of an output intersects with \(T,\allowbreak\) the connectivity along \(T\) ensures that this output variation occurs; otherwise, it cannot vary. When both outputs can vary, a boolean variable is used to indicate whether a pair of inputs causes them to vary simultaneously. If they cannot vary simultaneously, both modes of separate variation can be achieved. If the parent axis sets do not intersect, then they can certainly change simultaneously.\par
+The variable is based solely on the projection index of \(T\) on the union of the two parent axis sets, as irrelevant inputs can be arbitrarily added.\par
+When simultaneous change is possible the program retains only that case and discards some possible single-coordinate changes. This weakens conflict detection and is therefore conservative for excluding counterexamples.\par
+Independent enumeration and Boolean clause resolution\par
+\phantomsection\label{sec:argument-81}
+\subsection*{\raggedright\color{ink}How to express alignment conflicts as clauses}
+Enumerate the nonempty global change set \(S\). Only sites where at least one output falls into \(S\) are retained. If each retained site can achieve the output pattern required by \(S\) under the corresponding input change, they can each fix the deleted axis to a common value for the witness; after deleting the sites, these pairs are aligned. This violates \(U\). A clause is added to prohibit this combination.\par
+Perform another check. If a node has only one output \(X\) in \(S,\allowbreak\) and \(X\) has a parent axis \(Y\) in \(S,\allowbreak\) it may not be required to provide a point pair for that node for now. If all other retained nodes can be satisfied, a dependency from \(X\) to \(Y\) will be established after merging. That node can independently fix the remaining background, retaining the reverse edges. Lemma 3 provides another example of a conflict.\par
+The solver follows the shortest unmet clause branch and assigns values directly to clauses that have only one possible terminal symbol. Among all 111922 types of graphs, 27712 types immediately yield empty clauses that cannot be satisfied, and the rest also cannot be satisfied.\par
+Remove the constraints that must be invariant when the parent axes do not intersect, leaving 14264 unexcluded graphs. These graphs are only checked via weaker abstractions, and no actual function graphs are obtained. This comparison also explains why, in general proofs, it is necessary to select the same predecessor for the two outputs sharing the parent axis.\par
+Results after complete inspection and relaxation of conditions\par
+\phantomsection\label{sec:argument-82}
+\subsection*{\raggedright\color{ink}Testing for high-order and binary exceptions}
+The finite review sets each additional axis to two. For an ordered axis pair, monotonicity allows six types of dependency matrices. Among the three axes, \(6^{6}\) combinations are examined; one method uses the transitive closure of the order edges to detect cycles, while the other directly searches for binary or ternary cycles with distinct axes. 46656 judgments are identical, and 39848 times involve cycles.\par
+Also treat the inevitable outputs under the two input backgrounds as two rows of colors. The first column should have different colors above and below, and then see if different columns can be selected so that the above and below still have different colors.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Number of parts & Number of colors & Tables tested & Failures\\
+\(2\) & \(2\) & \(8\) & \(2\)\\
+\(3\) & \(3\) & \(486\) & \(0\)\\
+\(5\) & \(3\) & \(39366\) & \(0\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+In arithmetic, the independent program traverses all set partitions on all nonempty prefixes of the first seven prime numbers, using both prime powers and end-addition powers respectively. It selects the cores of the six primes one by one, lists the prefixes that can be retained, and compares with the enumeration in Theorem 1. There are 2310 inputs and 17205 stopping points; the results are consistent.\par
+Independent inspection and verification counts for position, improvement, and arithmetic, along with binary comparison\par
+\phantomsection\label{sec:argument-83}
+\subsection*{\raggedright\color{ink}The known theorems differ from this problem}
+In the 2006 paper of Szabó, Theorem 3 states a more general two-factor proposition covering the coprime case of Lemma 2 here. Theorem 4 classifies cyclic groups of fixed order when the factorization may vary. Translations of three lines also have prior precedents. We count none of these earlier results as newly resolved conjectures.\par
+The final part of the proof of the original theorem 3 in the preceding argument mentions a normalization issue. The restricted set contains a generator, which requires additional arguments to establish its difference generating whole group. the argument only re-proves using bidirectional slicing in the coprime full axis case, and this does not serve to evaluate the truth of the other cases.\par
+For a prescribed alphabet size at each site, the shifts must be independent across sites. The construction removes cycles of dependence between sites, handles arbitrarily many prime digits and realizes the admissible stopping points for a specified configuration.\par
+Szabó, Completing codes and the Rédei property of groups\par
+Original copy, theorems 3 and 4\par
+\phantomsection\label{sec:argument-84}
+\subsection*{\raggedright\color{ink}During that period, the classical computing and quantum computing fields}
+The requirement for an independent initial phase is similar to that of translation-invariant protocol sequences in feedback-free communication. Shum et al. study the collision statistics under different translations. Shih et al. recently discuss the periodic sequence that ensures each user gets a transmission opportunity during multi-pack reception. Here, it is required that each combined symbol is transmitted exactly once, and the information available for decoding is limited.\par
+Dourdent, etc. study causal cycles from independently intervenable classical processes. The independent operations in this paper are merely cyclic translations, and unit stretch invariance can be derived. The dependent cycle lemma holds only for specific integer axis divisions and the number of axes at each site, and cannot be directly applied to general causal graphs.\par
+Xu et al. study exact quantum query complexity from descriptions of functions and give bounds for partial symmetric Boolean functions. Here one query infers a single residue at one site. The two cost models are distinct.\par
+Shum et al., translation-invariant protocol sequence Shih et al., multi-pack reception and protocol sequence\par
+Dourdent et al., causal cycle consistency Xu et al., accurate estimation of quantum query complexity\par
+\phantomsection\label{sec:argument-85}
+A preprint by Shirobokov and coauthors describes quantum program search involving Gemini, with correctness and cost checked in Lean.\par
+These advances provide a concrete approach for this work. The clock that can be directly implemented is also reconstructed by another program in the opposite direction.\par
+The level of evidence needs to be distinguished. Lemma 4 and theorem 1 are the human-readable mathematical proofs presented in this paper. Neither general theorems are submitted for verification under Lean, nor do they receive external review comments.\par
+\phantomsection\label{sec:argument-86}
+For a given prime factor decomposition, it is generally sufficient to count the number and total count of prime factors at each site. To list all stops, iterate over the positive factors of \(N\) and update the remaining counts at each site. The program uses trial division decomposition and does not claim a polynomial time bound for the binary length of \(N\). Explicit clock expansion item by item requires kN readings, or one can only compute the sign at any single moment.\par
+If a prime factor belongs to different sites, the argument for the entire axis function plot may fail. In such cases, even if a lower bit of one site is fixed, the higher bits may belong to other sites. The previous sufficient conditions for periodicity and partial configurations can still be applied. The classification of all stopping points under general shared prime factor configurations remains for further study.\par
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Sándor Szabó. \emph{Completing codes and the Rédei property of groups}. \href{https://doi.org/10.1016/j.tcs.2006.02.002}{doi:10.1016/j.tcs.2006.02.002}.
+\end{enumerate}\endgroup
+\end{document}

@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R112. Small maximal distance-six through distance-eight codes},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R112}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Quantum error correction \hfill Asymptotic construction\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Small maximal distance-six through distance-eight codes\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For \(s=5,\allowbreak 6,\allowbreak 7\) fixed, the minimum size among maximal codes (pure in the quantum case) is \(\Theta (2^{n}/\allowbreak n^{s})\) at every sufficiently large length. Binary linear and full-Pauli stabilizer constructions target distance \(s+1\) and syndrome radius \(s\).
+\end{abstract}
+\noindent{\small\textbf{Keywords.} quantum error correction, the covering lower bound.}\par
+\section{Hypotheses and scope}
+The experiment tests only the seed. The construction also requires a completion step, a derandomization argument and, for the stabilizer variant, simultaneous commutation. No practical length threshold, sharp constant or extension to \(s\ge 8\) is certified.
+\section{Mathematical argument}
+In the \(s=5\) experiment over \(\mathbb F_8\), consider the \(32{,}768\) principal targets with all auxiliary tags zero. Of these, \(31{,}805\) have a transversal representation after the zero parameters are deleted. The other \(963\) need a separate check. Two or fewer pairs from within classes give \(960\) additional targets, leaving exactly three uncovered at weight at most five.
+\paragraph{The covering lower bound.} A binary Hamming ball of radius \(s\) contains \(\sum_{j=0}^s\binom{n}{j}\) words. If maximality forces these balls around the code to cover the entire space, their sizes sum to at least \(2^{n}\). For fixed \(s\) this gives a lower bound of order \(2^{n}/\allowbreak n^{s}.\) The construction of codes attaining that order also needs the separation condition.
+\clearpage
+\section{Evidence and reproducibility}
+In the specified bit encoding, the remaining targets are \(14173,23535,32507\). The test also checks a four-column representation of \(1\). These finite counts refer to the seed. The asymptotic proof also uses completion and derandomization. The six-column test treats \(73{,}451{,}720\) triples. The seven-column count of \(116{,}704{,}364\) includes mixed triples handled by projection.
+\par\noindent The full proofs appear in \texttt{R112.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Jörn Quistorff. \emph{On Codes with Given Minimum Distance and Covering Radius}. \href{https://eudml.org/serve/228842/accessibleLayeredPdf/0\#page=3}{p.~3}\enspace \href{https://eudml.org/doc/228842}{Full text}.
+\item Ashley Montanaro, Tobias J. Osborne. \emph{Quantum boolean functions}. \href{https://arxiv.org/abs/0810.2435}{arXiv:0810.2435}.
+\item Emanuel Knill, Raymond Laflamme. \emph{A Theory of Quantum Error-Correcting Codes}. \href{https://arxiv.org/abs/quant-ph/9604034}{arXiv:quant-ph/9604034}.
+\item Alexander A. Davydov, Stefano Marcugini, Fernanda Pambianco, Stephen Wu. \emph{Further results on binary linear covering codes and saturating sets in projective spaces}. \href{https://arxiv.org/abs/2609.16078}{arXiv:2609.16078}.
+\end{enumerate}\endgroup
+
+\end{document}

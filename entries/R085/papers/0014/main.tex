@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Local discrimination of maximally entangled states}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\B}{\mathbb B}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Only circle intersections survive\\[.18em]in an asymptotically optimal protocol}\\[.8em]
+{\small Preliminary note for independent checking}
+\end{center}
+
+\begin{abstract}
+For a class of product-effect upper bounds we show that even sequences of local protocols of unbounded depth must concentrate on a finite set if they approach equality. The argument uses conditional product moments, isolation of the unshared parts of each equality graph, and a first-entry stopping time. For the four-state example of \emph{twopairs}, the set of candidate terminal effects is reduced to at most 48 labeled pairs. This gives a necessary condition. It does not by itself establish an asymptotic gap.
+\end{abstract}
+
+\paragraph{Attribution.}
+The reduction to shared directions for an irregular tetrahedral ensemble with uniform priors is due to Jing-Hong Han, \href{https://doi.org/10.5281/zenodo.24677687}{Zenodo 24677687}. A quantitative version for that example is in the companion paper \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R086}{R086} \emph{gap}. Here we give a compactness argument for arbitrary finite unions of the isometric graphs below, allowing different rotations on the different circles. The application concerns a distinct nonuniform ensemble. The normalized-effect martingale is also related to the separate concavity approach of S. Abel, \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7573038}{SSRN 7573038}.
+
+\section{Conditional product constraints}
+Let $X_t,Y_t$ take values in the closed unit ball $\B^3$ and start at $0,0$. At each step at most one coordinate changes. The new value has conditional mean equal to the old one. Include the choice of speaker in the conditioning, or use the resulting joint martingale. A finite horizon $N$ ends in unit vectors $U,V$ and a label $I$ from a fixed finite list. The horizon may vary between protocols. These are the normalized trace laws of local protocols after pure product refinement as described in \emph{twopairs}. In particular
+\[
+ \E[U\mid\mathcal F_t]=X_t,\quad
+ \E[V\mid\mathcal F_t]=Y_t,\quad
+ \E[UV^{\mathsf T}\mid\mathcal F_t]=X_tY_t^{\mathsf T}.
+\]
+The last equality follows because the outer product is also a martingale. The identities hold at all bounded stopping times.
+
+Let $L(U,V,I)$ be a continuous nonnegative slack. Suppose its zero set is the union of the labeled graphs
+\[
+ Z_i=\{(u,O_i u,i):u\in C_i\},\qquad C_i=\Sph^2\cap H_i ,
+\]
+where $H_i$ is a plane through zero and $O_i$ is an isometry of that plane onto a plane $H'_i$. Extend $O_i$ arbitrarily to an orthogonal operator. Write $Z=\bigcup_i Z_i$. Call a pair on graph $i$ shared if its first coordinate belongs to another $C_j$ or its second coordinate belongs to another $O_j C_j$. Define $K$ to consist of the mean pairs $(x,y)$ of probability measures on $Z$ satisfying
+\[
+             \E[UV^{\mathsf T}]=xy^{\mathsf T}.
+\]
+It is compact by weak compactness of probability on a compact space and continuity of the displayed moments.
+
+\begin{lemma}\label{lem:isolate}
+Near any unshared pair $(a,b)$ on graph $i$, all points of $K$ are pure pairs on that same graph.
+\end{lemma}
+\begin{proof}
+Otherwise take a sequence of witnessing laws with mean pairs tending to $(a,b)$, violating the conclusion. Any weak limit is concentrated at that labeled triple, since both vectors have unit means in the limit and the pair is unshared. Hence the mass $q$ on labels other than $i$ tends to zero. Write the conditional means on label $i$ as $\mu,O_i\mu$. Put $\hat a=\mu/|\mu|$ and $\hat b=O_i\hat a$, well defined along the tail. They tend to $a,b$.
+
+The moment identity gives $y\cdot O_i x=\E[V\cdot O_i U]\ge1-2q$. Hence $|x|,|y|\ge1-2q$. Since $|x-(1-q)\mu|\le q$, we obtain $(1-q)|\mu|\ge1-3q$. Consequently both $1-\hat a\cdot x$ and $1-\hat b\cdot y$ are at most $4q$. Again by the moment identity,
+\[
+ \E[(1-\hat a\cdot U)(1-\hat b\cdot V)]
+       =(1-\hat a\cdot x)(1-\hat b\cdot y)\le16q^2.
+\]
+On every other graph the integrand has a uniform positive lower bound for all large indices. This follows from compactness and the unshared property of $a,b$. Thus $q=0$ eventually, whereupon $y\cdot O_i x=1$ forces purity. This contradicts the choice of sequence.
+\end{proof}
+
+\section{A first-entry argument independent of the depth}
+\begin{theorem}
+For any sequence of the above protocols with $\E L\to0$, every weak limit of their terminal distributions is concentrated on shared pairs in $Z$. If both lists of planes are pairwise distinct, the number of candidate labeled pairs is at most $4m(m-1)$ for $m$ labels.
+\end{theorem}
+\begin{proof}
+All limits are supported on $Z$. Moreover, for any fixed $\epsilon>0$ the probability that the process ever goes farther than $\epsilon$ from $K$ tends to zero, using the maximum of the two Euclidean distances on pairs. Indeed the set of all laws on the full compact terminal space satisfying the product moment identity and having mean pair at distance at least $\epsilon$ from $K$ is compact. If nonempty it has strictly positive minimum expected slack, since slack zero would give a witness for $K$. Apply this bound to the conditional law at the first such excursion. Equivalently one may use the maximal inequality on the nonnegative martingale of future expected slack. This argument is uniform in $N$.
+
+Fix an unshared pair $z=(a,b)$. By Lemma~\ref{lem:isolate} choose an open ball $D$ about $z$ of radius $R<1$ such that $K\cap\overline D$ contains only pure pairs. Both fibers of $K$ through $z$ are singletons. Indeed a unit mean $a$ forces $U=a$ almost surely and only label $i$ admits that input direction, hence $V=b$ almost surely. The reverse argument uses the second coordinate. By compactness there exists $0<\rho<R/2$ such that any point of $K$ within $2\rho$ of $a$ in the first coordinate \emph{or} within $2\rho$ of $b$ in the second belongs to the ball of radius $R/2$ about $z$.
+
+Outside an event of vanishing probability, every point on a path is within $\rho/2$ of $K$. On such paths the first entrance into $D$ must be at distance at least $\rho$ from $z$. Otherwise the preceding point, which shares one coordinate with the entrance point, would be inside $D$. The initial point is outside $D$. Let $\tau$ be this first entrance, set to $N$ if no entrance occurs, and let $E$ denote entrance by time $N$. By compactness, Lemma~\ref{lem:isolate} and the excursion estimate, on $E$ both purity deficits at $\tau$ tend to zero in probability, in the sense that the probability of $E$ together with a deficit above any fixed positive threshold tends to zero. They are bounded, so
+\[
+ \E\left[\mathbf 1_E(|U-X_\tau|^2+|V-Y_\tau|^2)\right]
+ =\E\left[\mathbf 1_E(2-|X_\tau|^2-|Y_\tau|^2)\right]\longrightarrow0 .
+\]
+Thus the probability of ending within $\rho/2$ of $z$ tends to zero. This open neighborhood has zero measure in every weak limit. A countable subcover removes all unshared pairs. Finally each distinct pair of planes through zero intersects the sphere in two common points. For each label there are at most $2(m-1)$ exceptional first directions and $2(m-1)$ exceptional second directions, each determining the pair on that graph. This proves the count.
+\end{proof}
+
+\paragraph{Application.}
+In \emph{twopairs} the corrected slack is
+\[
+ L=S-p_i(1-v\cdot R_i u)-t\,v\cdot u,\qquad
+ t=Sc/(1+s).
+\]
+Its expectation is the separable bound minus success, by the moment identity at the initial state. The equality maps $T_i^+$ are isometries of the transverse planes $n_i^\perp$ onto themselves. No two of these planes coincide. For $a_{ij}=(n_i\times n_j)/|n_i\times n_j|$, the only possible terminal pairs with label $i$ in a weak limit are therefore
+\[
+ (\pm a_{ij},T_i^+(\pm a_{ij})),\qquad
+ (T_i^-(\pm a_{ij}),\pm a_{ij}),\qquad j\ne i.
+\]
+There are at most 48 labeled pairs. Any candidate law must also have zero first moments and zero cross moment. These linear constraints alone encode separable completeness. The companion manuscripts \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R086}{R086} \emph{prune} and \emph{quantitative} impose the sequential constraints and exclude equality even in the limit.
+\end{document}

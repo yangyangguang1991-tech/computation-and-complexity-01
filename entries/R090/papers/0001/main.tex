@@ -1,0 +1,412 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Chernoff rates for simulating public transcripts with four outputs}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Chernoff rates for public transcripts}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newcommand{\E}{\mathbb E}
+\newcommand{\bz}{\boldsymbol z}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\arlink}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Chernoff rates for simulating public transcripts\\[.15em]with four outputs}\\[.8em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+Two parties hold independent private bits. They may exchange a fixed number of arbitrarily long messages to generate a public label. An observer sees both inputs and every public message. How closely can the resulting law resemble an ideal experiment in which the label has a prescribed conditional distribution and the rest of the record depends only on the label? For a family of four-output channels, we show that the optimal Chernoff coefficient at every interior order multiplies exactly across copies with a prescribed starter. A single finite protocol and simulator, repeated independently, attain the optimal exponential rate of the overlap even against collective competitors. We also determine the optimal polynomial factor for zero or one message. At zero messages the minimizing order reaches a boundary, and the asymptotic formula changes at a critical bias.
+\end{abstract}
+
+\section{The public record experiment}
+
+Throughout, all logarithms are natural. A message is a single transmission by one party.
+Alice and Bob hold independent fair signs \(A,B\). Fix \(0<a<1\). The output alphabet consists of four ordered pairs
+\[
+ \mathcal Z=\{(1,a),(-a,1),(-1,-a),(a,-1)\}.
+\]
+Write \(r_x(s)=(1+sx)/2\) for \(s=\pm1\) and \(R_z=r_x\otimes r_y\) for \(z=(x,y)\). The target channel has probabilities
+\[
+ K(z\mid s,t)=\tfrac14(1+sx)(1+ty).
+\]
+They sum to one since the sums of \(x,y,xy\) over the four labels vanish. Under fair inputs the output law is \(\pi_z=1/4\), and the conditional input law at \(z\) is \(R_z\).
+
+For \(k\) independent tasks use \(A,B\) also for the two strings, \(V=(A,B)\) for the combined input, and \(\bz\) for the label vector. Write \(\pi_{\bz}=4^{-k}\) and \(R_{\bz}=\bigotimes_i R_{z_i}\).
+
+\paragraph{Actual experiment.}
+Let \(P\) be the joint law of \(V\) and the full public record \(T\), including the public randomness and the declared label vector \(\bz(T)\). The input strings are independent uniform strings. Alice speaks first and the parties alternate for at most \(m\) messages. Message length is unrestricted, and private coins are independent. The label is determined by the record. Pad stopped branches with silent moves. Consecutive messages by the same party can be batched when the speaker is determined publicly. We allow standard Borel message spaces.
+
+\paragraph{Ideal experiment.}
+The law \(Q\) has the prescribed input and label distribution. Given the label it simulates the rest of the public record independently of the input. Thus on the records carrying label \(\bz\) it takes the form
+\[
+                 Q(v,dt)=\pi_{\bz}R_{\bz}(v)Q_{\bz}(dt),
+\]
+where \(Q_{\bz}\) is any probability law on such records. One may include records of zero actual probability. The simulator has no causality restriction.
+
+\paragraph{Testing criterion.}
+The actual output law may differ from the prescribed one. The observer sees both inputs and the full record. Define
+\[
+\begin{aligned}
+ L_{k,m}&=\sup_{P,Q}\int\min(dP,dQ)=1-\inf_{P,Q}\TV(P,Q),\\
+ F_{k,m}(\alpha)&=\sup_{P,Q}H_\alpha(P,Q),\qquad
+ H_\alpha(P,Q)=\int p^\alpha q^{1-\alpha}\,d\mu ,
+\end{aligned}
+\]
+where \(0<\alpha<1\), \(\mu\) dominates both laws and \(p,q\) are their densities. Total variation is half the \(L^1\) distance. In equal-prior testing of a given pair the optimal error is half its overlap. The observer can choose a test after the pair is fixed.
+
+\begin{theorem}\label{th:rate}
+For each fixed integer \(m\ge0\), set \(C_m=\inf_{0<\alpha<1}F_{1,m}(\alpha)\). Then \(0<C_m<1\) and for each \(k\ge1\),
+\begin{equation}\label{eq:main}
+ \begin{aligned}
+ F_{k,m}(\alpha)&=F_{1,m}(\alpha)^k,\\
+ C_m&=\max_{P,Q\ \text{for one copy}}\ \inf_{0<\alpha<1}H_\alpha(P,Q),\\
+ c_{a,m}\,k^{-1/2}C_m^k&\le L_{k,m}\le C_m^k,\\
+ \lim_{k\to\infty}-k^{-1}\log L_{k,m}&=-\log C_m .
+ \end{aligned}
+\end{equation}
+Here \(c_{a,m}>0\) is independent of \(k\). Independent repetitions of a single finite pair achieve the lower bound. The pair can be chosen by a common public mixture of at most two protocols and simulators, each with at most six outcomes per message. If the common first speaker can be randomized publicly, the same lower bound and limit apply, with upper bound \(2C_m^k\). In this last assertion \(C_m\) is still defined using the prescribed starter.
+\end{theorem}
+
+\begin{theorem}\label{th:factors}
+At zero messages the optimized overlap satisfies
+\[
+ L_{k,0}\ \begin{cases}
+ \sim 2^{-k} & 0<a<\sqrt{3}/2,\\
+ \sim 2^{-k-1} & a=\sqrt{3}/2,\\
+ =\Theta_a(k^{-1/2}C_0^k) & \sqrt{3}/2<a<1 .
+ \end{cases}
+\]
+At one message, \(L_{k,1}=\Theta_a(k^{-1/2}C_1^k)\) for either starter convention. At every \(m\ge1\) the repeated fixed finite pair of Theorem~\ref{th:rate} has overlap of order \(k^{-1/2}C_m^k\), with constants allowed to depend on that pair.
+\end{theorem}
+
+For \(m\ge2\) the exact polynomial factor after optimization over collective protocols remains open. The experiment does not impose exactness of the actual output law and does not test private views or quantum channels.
+
+\paragraph{Proof outline.}
+We optimize the simulator separately for each label. The resulting linear objectives admit an entropy formula. A change of variables removes the correction terms at the two ends of a chain-rule calculation, giving a product theorem even when the first message depends on an entire input string. Compactness and concavity then recover the testing coefficients. A finite mixture of active protocols handles the choice of Chernoff order. Finally a counting estimate gives the lower prefactor, and a binomial concentration argument yields matching upper estimates in the stated cases.
+
+
+\section{Removing the simulator at a fixed order}
+
+The first step is a finite-label version of a standard R\'enyi optimization over conditional distributions \cite[Sec.~IV and Lemma~29]{th}. For a record \(t\) put
+\[
+ u(t)=\Big(\sum_v P(v\mid t)^\alpha
+               R_{\boldsymbol z(t)}(v)^{1-\alpha}\Big)^{1/\alpha},
+ \qquad
+ h_{\boldsymbol z}(P)=\int_{\boldsymbol z(t)=\boldsymbol z}u(t)\,P_T(dt).
+\]
+In particular \(0\le u\le1\). H\"older's inequality separately on the fibers of the output gives
+\begin{equation}\label{eq:fibers}
+ F_{k,m}(\alpha)=\sup_P f(h(P)),\qquad
+ f(h)=\sum_{\boldsymbol z}\pi_{\boldsymbol z}^{1-\alpha}
+                            h_{\boldsymbol z}^{\alpha}.
+\end{equation}
+Indeed the integrand for one fiber is \(\pi_{\boldsymbol z}^{1-\alpha}(u\,dP_T)^\alpha(dQ_{\boldsymbol z})^{1-\alpha}\) in density notation. Equality is obtained by normalizing \(u\,dP_T\) there whenever its mass is positive. If the mass is zero, any probability law on that fiber works, allowing ideal-only records when needed. This includes singular laws. All conditional probabilities used below exist on the stated spaces.
+
+We will first tensorize linear functions of \(h\). For \(\lambda_i(z)>0\) satisfying \(\lambda_i(z)=\lambda_i(-z)\) set \(\lambda(\boldsymbol z)=\prod_i\lambda_i(z_i)\). Write \(S_{k,m}(\lambda)=\sup_P\lambda\cdot h(P)\), with \(\alpha\) held fixed. We claim
+\begin{equation}\label{eq:support}
+ S_{k,m}(\lambda)=\prod_i S_{1,m}(\lambda_i).
+\end{equation}
+The product of independent protocols is feasible in the same \(m\) messages, using tuples of messages. This proves one direction. The proof of the converse occupies the next two sections.
+
+\section{Entropy formulation of the support function}
+
+Write \(D\) for relative entropy and \(I\) for mutual information. For the linear objective in~\eqref{eq:support} one may fix the initial public randomness, since it is part of the record and the objective is its conditional average. For \(m=0\), maximizing over fixed labels proves~\eqref{eq:support} directly. Suppose \(m\ge1\). Let \(H_j=(M_1,\ldots,M_j)\) denote the history, \(H_0\) constant and \(H_m=T\). In message \(j\) let \(U_j,V_j\) denote respectively the active and passive input strings. The active party's kernel depends only on \(U_j,H_{j-1}\). To see this with private coins kept across steps, regard each private seed as part of its party's local state. The two local states are conditionally independent given the history by induction, since a single message conditions only one side. Marginalizing the seed therefore gives such a kernel. Conversely these kernels are implementable by local randomization.
+
+Set \(\gamma=(1-\alpha)/\alpha\). For fixed \(P\) and labeling,
+\begin{equation}\label{eq:variance}
+ \begin{aligned}
+ -\log(\lambda\cdot h(P))=\inf_W\Big\{&D(W\Vert P)
+       +\gamma\,\mathbb E_W D(W_{AB\mid T}\Vert R_{\boldsymbol z(T)})\\
+     &-\mathbb E_W\log\lambda(\boldsymbol z(T))\Big\}.
+ \end{aligned}
+\end{equation}
+The auxiliary joint law \(W\) of inputs and record is unrestricted. Conditional on \(T=t\), minimizing the two conditional divergences gives the law proportional to \(P(v\mid t)^\alpha R_{\boldsymbol z(t)}(v)^{1-\alpha}\), with cost \(-\log u(t)\). Minimizing the remaining record divergence uses \(W_T\) proportional to \(\lambda u\,dP_T\). These identities follow by subtracting the divergence to the normalized minimizing law. Use infinite cost on forbidden supports. Records with \(u=0\) get zero weight. If the objective is zero every auxiliary law has infinite cost.
+
+Minimize~\eqref{eq:variance} also over actual protocol kernels, keeping the record spaces and labeling fixed. With \(\mathcal U\) the uniform law on a string, the chain rule gives
+\[
+ \inf_P D(W\Vert P)=D(W_{AB}\Vert\mathcal U\otimes\mathcal U)
+       +\sum_j I_W(V_j;M_j\mid U_j,H_{j-1}).
+\]
+Each optimizing kernel is \(W(dM_j\mid U_j,H_{j-1})\), arbitrarily extended on null histories. This follows by decomposing each conditional divergence into the indicated information plus the divergence of the projected kernel to the chosen one. There is no discretization of the messages. The information quantities are finite since the input strings are finite. Now
+\[
+ I(V_j;M_j\mid U_j,H_{j-1})
+   =I(V_j;M_j\mid H_{j-1})-I(A;B\mid H_{j-1})+I(A;B\mid H_j).
+\]
+The last two terms telescope. The initial mutual information cancels, and decomposition of the terminal KL term gives one more copy with coefficient \(\gamma\). Thus \(-\log S_{k,m}(\lambda)\) is the infimum, over auxiliary laws, record spaces and label maps, of
+\begin{equation}\label{eq:cost}
+ \begin{aligned}
+ \mathcal L(W)={}&D(W_A\Vert\mathcal U)+D(W_B\Vert\mathcal U)
+      +\sum_j I_W(V_j;M_j\mid H_{j-1})\\
+ &+\gamma\,\mathbb E_W\left[D(W_{A\mid T}\Vert R^A_{\boldsymbol z})
+                          +D(W_{B\mid T}\Vert R^B_{\boldsymbol z})\right]\\
+ &+(1+\gamma)I_W(A;B\mid T)-\mathbb E_W\log\lambda(\boldsymbol z).
+ \end{aligned}
+\end{equation}
+Here \(R^A_{\boldsymbol z},R^B_{\boldsymbol z}\) are the two marginal products. We only use finite input conditional entropies, including in the continuous message case.
+
+\section{The direct product converse}
+
+Two operations on the auxiliary law can only decrease~\eqref{eq:cost}.
+
+First replace \(W_{AB\mid T}\) by \(W_{A\mid T}\otimes W_{B\mid T}\). This removes the last mutual information and preserves the separate joint laws of each party with the record, hence all other terms.
+
+Next take independent fair signs \(G_1,\ldots,G_k\), independent of this law, and change each input pair to \((G_iA_i,G_iB_i)\) and each label to \(G_i z_i\). Record \(G\) \emph{inside the first message} along with \(M_1\). The reference laws transform by the same permutations and the weights are invariant. All later information terms are unchanged because \(G\) is then public. Bob's initial term together with the first passive information equals
+\[
+ D(W_B\Vert\mathcal U)+I(B;M_1)=\mathbb E D(W_{B\mid M_1}\Vert\mathcal U).
+\]
+This is unchanged when replacing \(B,M_1\) by \(GB,(G,M_1)\). Alice's initial divergence becomes zero. This change is permissible in the unrestricted optimization~\eqref{eq:cost} and consumes no extra message.
+
+After the changes, the two strings are independent given \(T\). At the root any string formed by selecting exactly one party's bit in each coordinate is uniform, by conditioning on the original inputs and applying the independent masks. Independence between the two complete strings at the root is unnecessary.
+
+For \(D_i=(A_{<i},B_{>i})\) and any history \(H\) define
+\[
+ J(H)=\mathrm H(A\mid H)-\sum_i\mathrm H(A_i\mid D_i,H)
+     =\mathrm H(B\mid H)-\sum_i\mathrm H(B_i\mid D_i,H).
+\]
+The two expressions agree by telescoping the differences between the conditional entropies of \((A_{\le i},B_{>i})\) and \((A_{<i},B_{\ge i})\). Uniformity of each selected string gives \(J(H_0)=0\). Independence of the two strings given the terminal record and the chain rule give \(J(T)=0\). Whichever party is passive in message \(j\),
+\[
+ I(V_j;M_j\mid H_{j-1})-\sum_i I(V_{j,i};M_j\mid D_i,H_{j-1})
+                     =J(H_{j-1})-J(H_j).
+\]
+The right sides sum to zero. The initial divergences vanish both globally and in the corresponding conditional single-coordinate terms. The terminal marginal divergences separate by the product references and \(J(T)=0\). The global and conditional single-coordinate terminal mutual informations vanish since conditioning on \(D_i\) separately restricts the two parties. The log weight adds. Consequently
+\[
+ \mathcal L(W)=\sum_i\mathbb E_{D_i}
+                         \mathcal L_i(W_{A_i B_i T\mid D_i}).
+\]
+For each fixed value of \(D_i\), the term is a legal one-coordinate auxiliary cost with label \(z_i(T)\) and weight \(\lambda_i\). It is bounded below by \(-\log S_{1,m}(\lambda_i)\) regardless of whether that conditional auxiliary law is implementable as an actual protocol. The original cost was at least the modified one. This proves~\eqref{eq:support}.
+
+\section{Exact compression for one copy}
+
+Fix \(\alpha\). At a public history the actual posterior is \(r_b\otimes r_c\) for some \(b,c\in[-1,1]\), since each public update conditions only one side. For each prospective first speaker and remaining depth \(t\), consider the set of triples \((b,c,h)\) possible from such a state, where \(h\in\mathbb R^4\) is the conditional expected score vector for the terminal outputs. These graphs are compact, their fibers at fixed \(b,c\) are convex, and any point can be implemented by at most six outcomes at each remaining message, followed by a public random choice of terminal label.
+
+For \(t=0\) the fiber consists of the convex combinations of the four vectors
+\[
+  e_z \left(\sum_{s,t'}[r_b(s)r_c(t')]^\alpha
+                                      R_z(s,t')^{1-\alpha}\right)^{1/\alpha}.
+\]
+The graph is compact by continuity. For Alice's move at depth \(t>0\), hold \(c\) fixed and take the convex hull in \(\mathbb R^5\) of \((b',h')\) from the child graph at \(c\). The fiber at \(b\) consists precisely of the \(h\) with \((b,h)\) in this hull. Indeed the posterior mean \(b'\) averages to \(b\), and the passive mean remains \(c\). An integral over continuous messages belongs to this hull because the hull of a compact subset of finite-dimensional space is compact. Conversely any finite mixture with probabilities \(\theta_j\) and means \(b_j\) averaging to \(b\) is implemented by the sender kernel
+\[
+ \Pr(j\mid s)=\theta_j r_{b_j}(s)/r_b(s)
+ \quad\text{for }r_b(s)>0.
+\]
+The kernel can be arbitrary on zero-probability signs. Carath\'eodory's theorem gives at most six terms. Restricting six child triples to a common passive mean is a closed constraint, so taking these mixtures gives a compact graph also when the passive mean varies. Bob's step uses the same construction with the coordinates exchanged. Conditioning on any initial public randomness and averaging stays inside these convex fibers. This proves the assertions by induction, including for standard Borel records.
+
+A terminal random label need not add a message. Before the protocol draw publicly a finite table of labels, independently of the inputs, one entry with its specified distribution for each possible final history. Ignore the table until the end. The conditional input law given messages and the whole table is unchanged from that given the messages. For testing one may use a compressed record consisting only of the messages and realized label. Lift the simulator by the same conditional distribution of the table given that compressed record. This leaves every \(H_\alpha\) and the testing overlap unchanged, since the refinement has identical conditional probabilities under the two laws, independently of the inputs. On unused compressed records choose any compatible table, allowing zero-probability actual tables. In particular the compact reduction works for a full-public-record test.
+
+We obtain a \emph{single compact parameter set} \(\mathcal X_m\) valid for all interior orders. Its parameters are the stochastic kernels at histories on a six-letter message alphabet, terminal label distributions, and four ideal simulator distributions on the message histories given the respective labels. The compressed record includes the realized label. Each is in a finite simplex. The compressed probabilities \(p_x(v,t),q_x(v,t)\) depend continuously on \(x\in\mathcal X_m\). Equation~\eqref{eq:fibers} and the preceding induction show
+\begin{equation}\label{eq:compact}
+   F_{1,m}(\alpha)=\max_{x\in\mathcal X_m} H_\alpha(p_x,q_x).
+\end{equation}
+The maximizing parameter may initially depend on \(\alpha\). Equation~\eqref{eq:compact} concerns optimal values for each order and requires no simultaneous compression of a given protocol at all orders.
+
+In particular \(F_{1,m}(\alpha)<1\). Otherwise equality in H\"older would make a maximizing actual and ideal law identical. All positive terminal records would then have posterior means in \(\mathcal Z\). Fix the public seed and work backward. At the last move all positive children have the same passive mean, and no two points of \(\mathcal Z\) have the same coordinate in either position. Hence all children have identical posterior, which equals their parent's. Iterating reaches the impossible root \((0,0)\in\mathcal Z\). The conclusion holds also at depth zero. On the other hand announcing uniform labels independently of the inputs gives strictly positive common mass with an ideal law, uniformly bounding \(F_{1,m}(\alpha)\) below by that mass for every order. Thus \(0<C_m<1\).
+
+\section{From linear scores to the testing coefficients}
+
+The attainable one-copy \(h\) form a compact convex set by Section~5. It contains a strictly positive vector from uniform announcements. Any maximizer \(h^*\) of~\eqref{eq:fibers} has positive entries, because mixing with that positive vector by a small probability \(\epsilon\) gives a gain of order \(\epsilon^\alpha\) at a zero entry and costs at most order \(\epsilon\) at positive ones. Simultaneously reversing both input signs and negating the label preserves the problem. Concavity of \(f\) lets us take \(h^*\) invariant under this permutation.
+
+Set \(\lambda_z=(\pi_z/h_z^*)^{1-\alpha}\), the gradient at \(h^*\) divided by \(\alpha\). By the first-order condition \(\lambda\cdot h\le\lambda\cdot h^*=F_{1,m}(\alpha)\) for every one-copy score. This weight is positive and sign-invariant. At \((h^*)^{\otimes k}\) the normalized gradient is exactly \(\lambda^{\otimes k}\). Equation~\eqref{eq:support} supplies the first-order condition there for \emph{all} collective protocols. The product point is attainable, and concavity thus proves the first line of~\eqref{eq:main}.
+
+For a publicly randomized common starter the score vector is a mixture \(w h^A+(1-w)h^B\) by conditioning on the initial speaker. The two prescribed-starter optima agree by the rotation \((s,t)\mapsto(-t,s)\), \((x,y)\mapsto(-y,x)\), which exchanges the parties. Subadditivity of the power \(\alpha\) on nonnegative numbers gives the upper bound
+\[
+  f(w h^A+(1-w)h^B)
+  \le [w^\alpha+(1-w)^\alpha]F_{1,m}(\alpha)^k
+  \le 2^{1-\alpha}F_{1,m}(\alpha)^k .
+\]
+Since \(\min(p,q)\le p^\alpha q^{1-\alpha}\), taking the infimum over orders proves both claimed upper bounds on the overlap. In particular the bound applies to protocols and simulators selected afresh at every \(k\).
+
+\section{Minimax over the order and the pair}
+
+Write \(F(\alpha)=F_{1,m}(\alpha)\) and \(g(\alpha,x)=H_\alpha(p_x,q_x)\) in~\eqref{eq:compact}. Each \(g\) is convex in \(\alpha\), being a finite sum of exponentials on common support. Both \(g\) and \(\partial_\alpha g\) are jointly continuous on \((0,1)\times\mathcal X_m\). At zero probabilities the contributions to both are zero, by the limit \(u^\eta\log u\to0\) for any fixed \(\eta>0\) as \(u\downarrow0\). Thus \(F\) is convex, continuous and bounded on the open interval.
+
+Suppose first that \(F\) attains its minimum at an interior \(\alpha_0\). There exist maximizers of \(g(\alpha_0,\cdot)\) with derivatives of opposite weak signs at \(\alpha_0\). For the nonpositive sign, take \(\alpha_n\uparrow\alpha_0\) and maximizers \(x_n\) at those points. Then
+\[
+  g(\alpha_0,x_n)-g(\alpha_n,x_n)
+  \le F(\alpha_0)-F(\alpha_n)\le0 .
+\]
+Pass to a convergent subsequence of the parameters. Continuity gives an active maximizer at \(\alpha_0\), and the mean value theorem gives the desired sign. Approaching from above gives the other one. Mix the two pairs with a common independent public coin, using the same probabilities under the two laws. The ideal simulator can do this since both ideal output laws are identical. The coin is retained, so the coefficients of the mixture are the corresponding affine combination at *every* order. Choose the probability to make the derivative zero at \(\alpha_0\). Convexity gives a single pair with \(\inf_\alpha H_\alpha=C_m\).
+
+If the infimum occurs only as \(\alpha\downarrow0\), convexity implies \(F\) is nondecreasing. At any \(\alpha_n\downarrow0\) an active \(x_n\) satisfies \(\partial_\alpha g(\alpha_n,x_n)\ge0\). Indeed the left secant slopes of \(g(\cdot,x_n)\) there are at least the corresponding slopes of \(F\). For every fixed interior \(\beta\), eventually \(g(\beta,x_n)\ge g(\alpha_n,x_n)\ge C_m\) by convexity. A convergent subsequence therefore yields \(x_*\) with \(g(\beta,x_*)\ge C_m\) for all interior \(\beta\). The argument at the right endpoint reverses the inequalities on slopes. These cases exhaust the possibilities for a bounded convex function. The reverse minimax inequality follows from \(H_\alpha\le F(\alpha)\) for every pair. This proves the second line of~\eqref{eq:main} with a fixed finite pair.
+
+\section{Achievability for every batch size}
+
+Choose the finite pair just obtained and restrict its two probability mass functions \(p,q\) to their common positive support \(E\), without renormalizing. Contributions from other records to the overlap are zero. Extend \(H_\alpha=\sum_{i\in E}p_i^\alpha q_i^{1-\alpha}\) continuously to \([0,1]\) by this formula on \(E\). Let \(\alpha_*\) minimize this extension, so that \(H_{\alpha_*}=C_m\). The tilt
+\[
+ w_i=p_i^{\alpha_*}q_i^{1-\alpha_*}/C_m,\quad
+ \ell_i=\log(p_i/q_i),\quad d=\sum_i w_i\ell_i
+\]
+has positive probabilities throughout \(E\). The mean \(d\) is the derivative of \(\log H_\alpha\) at the minimizing order. It is zero at an interior minimum, nonnegative at the left endpoint, and nonpositive at the right endpoint. Set
+\[
+ b(s)=\max\{\alpha_*s,-(1-\alpha_*)s\}.
+\]
+Then \(b(kd)=0\) and \(b\) is 1-Lipschitz. For independent draws from \(w\), let \(S_k\) be the sum of their log likelihoods. After division by \(C_m^k\) and the tilted probability, the product densities reduce to \(e^{(1-\alpha_*)S_k}\) and \(e^{-\alpha_*S_k}\). Taking their minimum yields
+\begin{equation}\label{eq:tilt}
+ \int\min(dP^{\otimes k},dQ^{\otimes k})
+        = C_m^k\,\mathbb E_{w^{\otimes k}} e^{-b(S_k)} .
+\end{equation}
+This computation also holds at the endpoints with the common-support convention above.
+
+If all \(\ell_i\) coincide, the expectation is one. Otherwise enumerate \(E\) as \(1,\ldots,n\) with \(\ell_1\ne\ell_2\). For each \(i\ge3\) independently select integers \(N_i\) with \(|N_i-kw_i|\le\sqrt{k}\). For the remaining two counts solve the real linear system
+\[
+  N_1+N_2=k-\sum_{i\ge3} N_i,\qquad
+  \ell_1N_1+\ell_2N_2=kd-\sum_{i\ge3}\ell_i N_i .
+\]
+Its determinant is nonzero, so the two solutions differ from their means by at most a fixed constant times \(\sqrt k\). Round the first to a nearest integer and choose the second to preserve the total. All counts are positive for sufficiently large \(k\), since each \(w_i>0\). Their weighted sum differs from \(kd\) by at most \(|\ell_1-\ell_2|/2\).
+
+There are at least a positive constant times \(k^{(n-2)/2}\) distinct count vectors this way, including one vector when \(n=2\). For each such vector set \(\nu_i=N_i/k\). Its multinomial probability under \(w\), by the two-sided Stirling bounds, is at least
+\[
+ c\,k^{-(n-1)/2}e^{-kD(\nu\Vert w)}.
+\]
+Here and below the positive constants need depend only on the fixed pair. The bound \(\log x\le x-1\) gives \(kD(\nu\Vert w)\le k\sum_i(\nu_i-w_i)^2/w_i=O(1)\) uniformly over these vectors. Summing the probabilities and using the Lipschitz bound on \(b\) proves \(\mathbb E e^{-b(S_k)}\ge c'k^{-1/2}\) for all sufficiently large \(k\). Reduce the constant for the finitely many smaller \(k\), whose expectations are positive.
+
+Independent copies of the same finite pair run in parallel with \(m\) tuple messages, and the product ideal simulator is allowed. Equation~\eqref{eq:tilt} proves the lower bound in~\eqref{eq:main}. Taking logarithms yields the rate for both starter conventions and finishes the proof of Theorem~\ref{th:rate}. The rounding argument uses no common lattice assumption on the log likelihoods.
+
+\section{The coefficients at zero and one message}
+
+For \(0\le b\le1\) write \(g_b(\alpha)=((1+b)^{1-\alpha}+(1-b)^{1-\alpha})/2\), the coefficient between the fair sign and \(r_b\). In particular \(g_1(\alpha)=2^{-\alpha}\). Then
+\[
+ F_{1,0}(\alpha)=2^{-\alpha}g_a(\alpha),\qquad
+ F_{1,1}(\alpha)=
+ \left(\frac{g_a(\alpha)^{1/(1-\alpha)}
+                          +2^{-\alpha/(1-\alpha)}}{2}\right)^{1-\alpha}.
+\]
+At zero depth the posterior is uniform and every label gives the same coefficient, so uniform announcements attain the bound. At one message Bob remains uniform. For actual label probabilities \(p_z\), the active party's conditional coefficient is at most one, giving \(h_z\le p_z g_{|y_z|}(\alpha)^{1/\alpha}\). Optimizing~\eqref{eq:fibers} by H\"older gives \(p_z\) proportional to \(\pi_z g_{|y_z|}(\alpha)^{1/(1-\alpha)}\). This distribution is invariant under \(z\mapsto-z\), hence its specified Alice means average to zero. Alice can send the label with conditional probabilities \(2p_z r_{x_z}(s)\), attaining the bound. At \(\alpha=1/2\) this gives \(F_{1,1}(1/2)^2=(2+\sqrt{1-a^2})/4\). For all \(m\ge1\) the displayed one-message formula bounds \(F_{1,m}\) from below and tends to one at both endpoints. For the right endpoint use \(g_a(\alpha)^{1/(1-\alpha)}\to\sqrt{1-a^2}\). Since \(F_{1,m}<1\) in the open interval, all minimizing orders are interior for these message counts.
+
+\section{A sharp prefactor for the repeated finite pair}
+
+We next prove Theorem~\ref{th:factors}. Call a pair a \emph{saddle pair} if its infimum over orders equals \(C_m\). Every such pair maximizes \(H_\alpha\) at every minimizing interior order for \(F_{1,m}\), by~\eqref{eq:main}.
+
+\paragraph{Support of an optimizing pair.}
+For any finite one-copy maximizing pair at a given interior order, \(Q\ll P\). To see this, every optimal score vector has strictly positive entries by mixing with a positive vector, since the gain at a zero entry is of order \(\varepsilon^\alpha\). Equality in the simulator optimization therefore places each positive ideal record on a record with a common input atom. Both conditional input laws on this record are products across parties. If some ideal atom has zero actual probability, there is a missing sign on one side. Keep the other party's sign from the common atom and use the missing sign for this party. This yields a positive ideal atom whose actual exclusion is attributable to just one party.
+
+Let that party privately switch with probability \(\varepsilon\) to a strategy forcing all its sent symbols along the selected public path. Away from that path choose any admissible behavior. Its original strategy is used with probability \(1-\varepsilon\). The other party's message likelihood for the chosen path and its retained sign was already positive. The public seed is likewise of positive actual probability because of the common atom. The new atom therefore gets probability at least \(c\varepsilon\), and every old atom retains at least a fraction \(1-\varepsilon\) of its probability. Keeping \(Q\) fixed, the coefficient gains \(\Omega(\varepsilon^\alpha)\) and loses only \(O(\varepsilon)\), a contradiction. The argument applies to finite lifted public records as well.
+
+\paragraph{Anti-concentration.}
+At an interior minimizing order for a saddle pair the derivative is zero. If the tilted log likelihood were constant it would be zero on the common support. Since \(Q\ll P\), equality of probabilities there would imply \(P=Q\), already ruled out. Thus two distinct likelihoods have positive tilted weights.
+
+Choose two such values and condition on the positions taking either of them and all other likelihood outcomes. Their number \(N\) is binomial with fixed parameter \(\theta>0\), possibly one. Conditional on this information \(S_k\) is a translate of a nonzero fixed spacing times a binomial variable on \(N\) trials with fixed success parameter in \((0,1)\). Its largest atom is at most \(C/\sqrt{N+1}\) by the binomial mode formula and Stirling's bounds. Since
+\[
+ b(s)\ge \min(\alpha_*,1-\alpha_*)|s|,
+\]
+the sum of \(e^{-b(s)}\) over any translate of this lattice is bounded by two geometric series with common ratio \(e^{-\min(\alpha_*,1-\alpha_*)\Delta}\), where \(\Delta>0\) is the spacing. The bound is uniform in the translate. Thus \(\mathbb E e^{-b(S_k)}=O(\mathbb E(N+1)^{-1/2})=O(k^{-1/2})\), splitting at \(N=\theta k/2\) and using the binomial lower tail. This proves
+\[
+ \int\min(dP^{\otimes k},dQ^{\otimes k})
+                  =\Theta_{a,m,P,Q}(k^{-1/2}C_m^k)
+\]
+for the fixed finite saddle construction at \(m\ge1\). A collective strategy can depend on \(k\), so this reasoning by itself gives no matching upper prefactor for that optimization.
+
+\section{Sharp optimized overlap at zero messages}
+
+At \(m=0\), discard all record components except the label. Under the actual law the input is uniform independent of the label. Discarding part of the record can only increase the overlap. For label probability \(p_{\bz}\) its overlap contribution is \(\sum_v\min\{4^{-k}p_{\bz},\pi_{\bz} R_{\bz}(v)\}\). This is the same concave function of \(p_{\bz}\) for every label vector, since the target vectors are permutations of one another. Uniform labels are optimal by averaging, and an implementation with only these public labels attains the bound. With \(J\sim\Bin(k,1/2)\) this gives the exact formula
+\begin{equation}\label{eq:zero}
+ L_{k,0}=2^{-k}\mathbb E\min\{1,\,2^k(1+a)^J(1-a)^{k-J}\}.
+\end{equation}
+Indeed each target word has \(2^k\) compatible input strings and the other strings contribute zero.
+
+The coefficient \(F_{1,0}(\alpha)=2^{-\alpha}g_a(\alpha)\), where \(g_a(\alpha)=((1+a)^{1-\alpha}+(1-a)^{1-\alpha})/2\), has logarithmic derivative \(-\log2-\tfrac12\log(1-a^2)\) at the right endpoint. Its left endpoint value is one and its right endpoint value is \(1/2\). The logarithm of the second argument of the minimum in~\eqref{eq:zero} has mean \(k(\log2+\tfrac12\log(1-a^2))\).
+
+\begin{itemize}
+\item For \(a<\sqrt3/2\), the endpoint is minimizing and the law of large numbers gives \(L_{k,0}\sim2^{-k}\).
+\item For \(a=\sqrt3/2\), the endpoint is still minimizing. The log argument is a positive constant times \(J-k/2\). The nonnegative half contributes \(1/2+O(k^{-1/2})\) to the expectation, while the negative half contributes \(O(k^{-1/2})\) by summing a geometric progression against the maximal binomial atom. Hence \(L_{k,0}\sim 2^{-k-1}\).
+\item For \(a>\sqrt3/2\), the minimum is interior. The optimal uniform pair is a product of identical one-copy pairs with a nonconstant log likelihood. The counting and anti-concentration estimates for a fixed finite pair therefore yield \(L_{k,0}=\Theta_a(k^{-1/2}C_0^k)\).
+\end{itemize}
+
+\section{Sharp optimized overlap at one message}
+
+With one message and Alice first, the entire Bob string remains uniform given any public record. Discard Alice's input and retain only the label vector from the record. Under the actual law write \(p_{\bz}\) for the label probability, under the ideal law \(\pi_{\bz}=4^{-k}\). Data processing of total variation gives
+\begin{equation}\label{eq:one}
+ L_{k,1}\le\sup_{p}\sum_{\bz}\sum_b \min\{p_{\bz} U(b),\pi_{\bz} R^B_{\bz}(b)\},
+\end{equation}
+where \(U\) is the uniform Bob string law. Equality holds. The maximization is over a finite simplex and the summands at \(\bz\) are concave in \(p_{\bz}\). Simultaneous sign reversal independently in each position preserves the summand as a function of \(p_{\bz}\). Averaging over these reversals, take \(p_{\bz}\) uniform within each pattern of positions where \(|x_i|=1\). Then \(\sum_{\bz} p_{\bz} R_{\bz}^A=U\) by independent sign averaging within each pattern. Alice can send label \(\bz\) with probability \(p_{\bz}R_{\bz}^A(A)/U(A)\). This realizes the desired labels and exact conditional Alice law. Taking the record to be the label alone makes the overlap equal to~\eqref{eq:one}.
+
+Let \(\alpha\) minimize \(F_{1,1}\) on \((0,1)\). Put \(g_1=2^{-\alpha}\), and abbreviate \(g_a=g_a(\alpha)\). With \(r_{\bz}\) the number of positions where the Bob target has bias of absolute value \(a\), the tilted coefficient of a nonzero fiber in~\eqref{eq:one} is \(p_{\bz}^\alpha\pi_{\bz}^{1-\alpha}g_a^{r_{\bz}}g_1^{k-r_{\bz}}\). At a position with \(|y_i|=1\) the common support fixes the sign. At the other positions the probability of alignment with the bias under the tilt is
+\[
+ \tau=\frac{(1+a)^{1-\alpha}}{(1+a)^{1-\alpha}+(1-a)^{1-\alpha}}\in(0,1).
+\]
+The log likelihood is therefore a translate of a binomial random variable on \(r_{\bz}\) trials with step of absolute size \(\log((1+a)/(1-a))\). The translate includes \(\log(p_{\bz}/\pi_{\bz})\) and can be arbitrary. The same uniform lattice estimate as above, here with deterministic trial count \(r_{\bz}\), bounds the fiber's overlap by
+\[
+ C(r_{\bz}+1)^{-1/2}p_{\bz}^\alpha\pi_{\bz}^{1-\alpha}g_a^{r_{\bz}}g_1^{k-r_{\bz}} .
+\]
+Zero actual weight contributes zero. Sum and apply H\"older to \(p_{\bz}^\alpha\) with exponent \(1/\alpha\). Write
+\[
+ a_0=g_a^{1/(1-\alpha)},\quad a_1=g_1^{1/(1-\alpha)},\quad
+ \theta=\frac{a_0}{a_0+a_1},\quad \beta=\frac1{2(1-\alpha)} .
+\]
+The resulting estimate is
+\[
+ \begin{aligned}
+ L_{k,1}&\le C\left[\sum_{\bz} \pi_{\bz} (r_{\bz}+1)^{-\beta} a_0^{r_{\bz}} a_1^{k-r_{\bz}}\right]^{1-\alpha}\\
+   &= C\, C_1^k \left[\mathbb E_{J\sim\Bin(k,\theta)}
+                                  (J+1)^{-\beta}\right]^{1-\alpha}.
+ \end{aligned}
+\]
+The equality uses the one-message formula \(C_1=((a_0+a_1)/2)^{1-\alpha}\). Splitting at \(J=\theta k/2\) and using an exponentially small binomial lower tail bounds the bracket by \(O(k^{-\beta})\). Combining with the fixed-pair lower bound proves
+\begin{equation}\label{eq:onebound}
+                       L_{k,1}=\Theta_a(k^{-1/2} C_1^k).
+\end{equation}
+If a common starter is randomized publicly, retain it in the coarse record and use the preceding inequality on each of the two groups. In each group the actual label masses sum to at most one and the ideal mass at each label is at most \(\pi_{\bz}\). Enlarging these ideal masses to \(\pi_{\bz}\) can only increase the overlap. Each group has the same upper order by rotation, so~\eqref{eq:onebound} also holds in this convention. This completes the proof of Theorem~\ref{th:factors}. The polynomial factor for the fully optimized overlap at \(m\ge2\) remains open.
+
+\section{Relation to earlier results}
+
+\paragraph{Security and posterior geometry.}
+Basu, Amini Khorasgani, Maji and Nguyen encode perfectly secure protocols by geometric operations that change one party's posterior at a time \cite[Secs.~2--4]{bkmn22}. Their four-output bound concerns perfectly realizable functions with binary inputs \cite[Sec.~8]{bkmn23}. They distinguish the statistical-security question in Section~1.4 of the same paper. Their subsequent work develops symbolic elimination for related convex-set recursions \cite{bkmn26}. Here the terminal criterion is a graded overlap on joint laws.
+
+Data, Kurri, Ravi and Prabhakaran study what each party learns beyond its input and output, and discuss a separate eavesdropper model \cite[Theorem~1 and Remark~2]{data}. Narayanan, Mishra and Prabhakaran study private tests performed by two terminals \cite{nmp}. In our experiment an external observer tests an actual law against a simulator that sees only the declared output. The exponent derived here concerns the public record and gives no corresponding claim for the parties' full private views.
+
+\paragraph{Simulation and communication cost.}
+Tyagi, Venkatakrishnan, Viswanath and Watanabe give a strong converse for simulating a specified protocol under a bit budget \cite[Theorem~5]{tvvw}. Suruga studies the threshold in bits per copy for parallel repetition of finite total relations without a round restriction \cite[Theorem~1.1]{suruga}. Related channel simulation and conversion exponents are studied in \cite{occb,oyb}. Our budget counts messages of unrestricted size. The observer also sees the public communication used in the simulation.
+
+\paragraph{Hypothesis testing.}
+For a fixed pair of distributions the exponent belongs to classical Chernoff theory \cite{chernoff}. Refined bounds with an inverse square root factor under suitable conditions are available in \cite[Theorem~2.1]{zl}. Our counting argument deals directly with possibly unequal supports and one-sided minimizing orders. The prefactor in the optimization at one message needs a separate bound uniform over label probabilities.
+
+Brand\~ao, Harrow, Lee and Peres prove an adversarial Chernoff theorem for sequential sample laws from fixed convex sets \cite[Theorem~7]{bhlp}. Here the first message can depend on the entire input string. Conditioning on a partial record may correlate the remaining coordinates within a party. The per-coordinate auxiliary laws in Section~4 therefore need not be attainable one-copy protocols. Fang and Hayashi obtain regularized exponents for correlated composite hypotheses under convexity and tensor stability \cite{fh}. Vera-Sig\"uenza and Esposito study finite-sample bounds for composite tests and exponents under asymmetric constraints \cite{ve}. In our pairwise symmetric testing problem the exact product law for all interior orders reduces the optimal exponent to an optimization over one finite experiment.
+
+\paragraph{Numerical checks.}
+The companion script \texttt{transcript\_check.py} and its output \texttt{transcript\_check.json} check the low-depth formulas, simulator optimization, variational identities on small examples and the tilted count enumeration. The proof uses no numerical estimates.
+
+\begin{thebibliography}{99}\small
+\bibitem{bkmn22} S.~Basu, H.~Amini Khorasgani, H.~K.~Maji and H.~H.~Nguyen.
+\href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN22.pdf}{Geometry of secure two-party computation}. FOCS, 2022.
+\bibitem{bkmn23} S.~Basu, H.~Amini Khorasgani, H.~K.~Maji and H.~H.~Nguyen.
+\href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN23.pdf}{Randomized functions with high round complexity}. TCC, 2023.
+\bibitem{bkmn26} S.~Basu, H.~Amini Khorasgani, H.~K.~Maji and H.~H.~Nguyen.
+Solving polynomial inequalities over spaces of convex sets and applications. \arlink{2608.07794}.
+\bibitem{bhlp} F.~G.~S.~L.~Brand\~ao, A.~W.~Harrow, J.~R.~Lee and Y.~Peres.
+Adversarial hypothesis testing and a quantum Stein's lemma for restricted measurements. \arlink{1308.6702}.
+\bibitem{chernoff} H.~Chernoff.
+\href{https://doi.org/10.1214/aoms/1177729330}{A measure of asymptotic efficiency for tests of a hypothesis based on the sum of observations}. Annals of Mathematical Statistics 23, 493--507, 1952.
+\bibitem{data} D.~Data, G.~R.~Kurri, J.~Ravi and V.~M.~Prabhakaran.
+Interactive secure function computation. \arlink{1812.03838}.
+\bibitem{fh} K.~Fang and M.~Hayashi. Generalized quantum Chernoff bound. \arlink{2508.12889}.
+\bibitem{nmp} V.~Narayanan, M.~Mishra and V.~M.~Prabhakaran.
+Private two-terminal hypothesis testing. \arlink{2005.05961}.
+\bibitem{occb} A.~Oufkir, M.~X.~Cao, H.-C.~Cheng and M.~Berta.
+Exponents for shared randomness-assisted channel simulation. \arlink{2410.07051}.
+\bibitem{oyb} A.~Oufkir, Y.~Yao and M.~Berta.
+\href{https://doi.org/10.1007/s00023-026-01758-0}{Strong converse exponent of channel interconversion}. Annales Henri Poincar\'e, 2026.
+\bibitem{suruga} D.~Suruga. The exact communication threshold for parallel repetition. \arlink{2611.01339}.
+\bibitem{th} M.~Tomamichel and M.~Hayashi.
+Operational interpretation of R\'enyi information measures via composite hypothesis testing against product and Markov distributions. \arlink{1511.04874}.
+\bibitem{tvvw} H.~Tyagi, S.~Venkatakrishnan, P.~Viswanath and S.~Watanabe.
+Information complexity density and simulation of protocols. \arlink{1504.05666}.
+\bibitem{ve} E.~Vera-Sig\"uenza and A.~R.~Esposito.
+Finite sample bounds for composite hypothesis testing. \arlink{2608.28068}.
+\bibitem{zl} Z.~Zhou and P.~Li.
+Non-asymptotic Chernoff lower bound and its application to community detection in stochastic block model. \arlink{1812.11269}.
+\end{thebibliography}
+\end{document}

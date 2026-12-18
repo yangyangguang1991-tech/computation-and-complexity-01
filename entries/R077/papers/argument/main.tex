@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R077. From coherent probes to energy-constrained inputs},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R077}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Optical channels\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R077}{R077}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}From coherent probes to energy-constrained inputs\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+In a fixed number of modes let \(H=\ln (1/\allowbreak \eta ),\allowbreak n=\max (1,\allowbreak H/\allowbreak \ln (e+H/\allowbreak L)).\) If outputs differ by at most \(\eta\) on coherent probes of brightness at most \(L,\allowbreak\) the worst full trace norm discrepancy at energy \(E\) has order \(\min (2,\allowbreak \eta +\sqrt{E/\allowbreak n}).\)
+\end{abstract}
+\noindent\textbf{Keywords.} optical channels, energy in the discarded sector.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Coherent probes and energy-constrained channel discrimination}
+The responses of the two optical devices to coherent light with low energy are almost identical. If the input is changed to a non-classical state and the reference system entangled with it is left in the laboratory, how much can the outputs of the two devices differ at most? Pereira, Zhuang, and Banchi raise this extended question at the end of Section 7 of the paper. the argument provides upper and lower bounds under a fixed number of input patterns, with only a constant factor difference between them.\par
+We seek the largest output discrepancy permitted by the low-brightness observations. The number of settings required to cover different energy budgets is a separate question.\par
+
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Two energy scales of the optical channel}
+Let the input contain \(d\) Bose modes. The multiple index a records the number of photons per mode, the length is denoted as \(|a|,\allowbreak\) and the total photon number operator is denoted as \(N\). The coherent state is specified by the complex vector \(z,\allowbreak\) the projection is denoted as \(C(z),\allowbreak\) and its average photon number is \(\Vert z\Vert ^{2}.\) During testing, each \(z\) satisfies \(\Vert z\Vert ^{2}\le L,\allowbreak\) and \(L\) can be infinite. \(L\) restricts the average photon number of the probe, while the single photon count can still be larger.\par
+Let \(\Phi\) and \(\Psi\) be quantum channels acting on the entire input space, with the same output space, \(\Delta =\Phi -\Psi .\) Assume that each allowed coherent input satisfies\par
+\par\smallskip{\centering\noindent \(\Vert \Delta (C(z))\Vert _{1} \le \eta .\)\par}\smallskip
+Another experiment allows any combined input \(\omega ,\allowbreak\) with the average number of photons in the signal part not exceeding \(E\). The reference system \(R\) has neither devices nor energy constraints. Taking the supremum of all such inputs and any \(R\) yields the energy constraint diamond norm\par
+\[\|\Delta\|_{\diamond,E}=\sup_{\omega_{AR}:\,\operatorname{Tr}(N_A\omega_A)\le E}\|(\Delta\otimes\operatorname{id}_R)(\omega_{AR})\|_1.\]
+We use the full trace norm, so the distance between states is at most two. Let \(M\) be the supremum over all channel pairs satisfying the probe constraint. This is the worst-case guarantee to be determined.\par
+English the argument, theorems 1.1 and 1.2\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}The exact order of magnitude of the worst difference}
+Fixed pattern number \(d\). For \(0<\eta \le 1/\allowbreak e,\allowbreak E\ge 0,\allowbreak\) and \(0<L\le \infty ,\allowbreak\) define\par
+\par\smallskip{\centering\noindent \(H=\log (1/\allowbreak \eta ),\allowbreak n=\max \{1,\allowbreak H/\allowbreak \log (e+H/\allowbreak L)\}.\)\par}\smallskip
+We use natural logarithms and the convention \(1/\infty=0\). The two-sided estimate is as follows.\par
+\[M\asymp_d \min\{2,\eta+\sqrt{E/n}\}.\]
+The implicit constants depend only on \(d\). The upper bound is uniform in the output dimension. A single input mode and a binary classical output suffice for the lower bound, which therefore applies to every output space with at least two orthogonal states.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+limit cases & Equivalent expressions\\
+\(E=0\) & The input can only be vacuum, and \(M\) is exactly equal to \(\eta\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+For fixed \(E>0\) and \(0<L<\infty\) the worst discrepancy has order \(\sqrt{\log H/H}\) as \(\eta\downarrow0\). With unrestricted brightness its order is \(1/\sqrt H\). At zero energy only the vacuum can be probed. Attaining a discrepancy of \(\eta\) then requires distinguishable outputs, as provided by constant channels into two dimensions.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Fix \(E>0,\allowbreak L\) has no upper limit, \(\eta\) approaches zero & \(1\allowbreak / \sqrt{H}\)\\
+\(E\) and \(n\) are of the same order or larger & The worst difference can remain on the same order of magnitude\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The zero-energy row follows directly. The input marginal is the pure vacuum, hence is independent of the reference. Equality in the output bound requires that the output system can distinguish two states perfectly. At positive energy the relevant questions are the largest reliably reconstructed photon number and the remaining contribution from higher-order coherences.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}How to restore the part with low photon numbers}
+Multiplying the coherent projection by \(\exp (\Vert z\Vert ^{2}),\allowbreak\) the coefficients before the product of the monomial \(z^{a}\) and the conjugate variable \(b\) power are the matrix unit \(|a\rangle \langle b|\) divided by \(\sqrt{a!\,b!}.\) After applying \(\Delta\) to the series, the total order \(h\) entire layer trace norm does not exceed\par
+\par\smallskip{\centering\noindent \(2\allowbreak \Vert z\Vert ^{h}\allowbreak \sqrt{(h+1)2^h/h!}\).\par}\smallskip
+This is obtained by fixing the total number of photons in ket and bra, and using the polynomial theorem and Cauchy inequality. The entire argument is carried out on trace-class operators, and the output does not need to be truncated.\par
+Given the positive integer \(r,\allowbreak\) take \(q=\max (1,\allowbreak r/\allowbreak L),\allowbreak\) limit the probe intensity to within \(a_{0}r/\allowbreak q,\allowbreak\) and \(a_{0}\) is a small constant depending only on \(d\). Retain all monomials of total degree at most \(4r\). For one mode and \(r=1\), two real coordinates already give \(\binom{6}{2}=15\) monomials. Using the factorial lower bound \(h!\ge (h/\allowbreak e)^{h},\allowbreak\) the trace norm of the remainder is at most \(4\times (ea_{0}/\allowbreak q)^{2r}.\)\par
+Split each complex amplitude into its real and imaginary parts. On each of the \(2d\) axes use \(4r+1\) Chebyshev nodes. Discrete cosine orthogonality bounds each tensor-product coefficient by \(2^{2d}\) times the largest absolute node value.\par
+In the tomography of coherent state processes, the original coefficient representation is used, Rahimi-Keshari, etc\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}From polynomial coefficients to diamond norm}
+When the Chebyshev polynomial is expanded, the sum of the absolute values of the coefficients of the \(j-th\) order polynomial is at most \(3^{j}\). When the real and imaginary parts are replaced by independent \(z\) and conjugate variables, the sum of the absolute values of the coefficients of the linear transformation is one. Then the amplitude scale and the factorial are restored. The summation is performed only when both \(|a|\) and \(|b|\) are less than or equal to \(r\)\par
+\par\smallskip{\centering\noindent \(\Sigma\allowbreak \Vert \Delta (|a\rangle \langle b|)\Vert _{1} \le (K\allowbreak q)^{r}\allowbreak \eta +\allowbreak \exp (-4r).\)\par}\smallskip
+\(K\) depends solely on \(d\). Let \(r\) be a sufficiently small constant multiple of \(n,\allowbreak\) and take the floor of it; the first term will not exceed \(\exp (-3H/\allowbreak 4).\) If \(n\) is bounded, measuring the vacuum alone is sufficient to provide an upper bound of the same order.\par
+Let \(p_{a}\) be the probability of the combined input on the photon label a. The trace norm of the \(a,\allowbreak b\) block in the reference space is at most \(\sqrt{p_a p_b}.\) Except for the vacuum pair, each block does not exceed \(\sqrt{E}.\) The vacuum block uses the known \(\eta\) single calculation.\par
+After removing the portion where the number of photons exceeds \(r,\allowbreak\) the probability is at most \(E/\allowbreak (r+1).\) Decompose the input into projections on both sides and apply the Cauchy inequality; the trace norm error of the combined state is at most twice the square root of this probability. The difference between the two channels is multiplied by at most two. Combining all these factors yields the upper bound, and the dimension of the reference space is never used in the estimation.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}A pair of nearly indistinguishable channels}
+Let \(m = \lceil 48n\rceil .\) Write \(|m\rangle\) for the state with \(m\) photons in the first mode and vacuum in all other modes. Define \(W = |0\rangle \langle m| +\allowbreak |m\rangle \langle 0|.\) Its eigenvalues on the indicated plane are \(\pm 1\) and it vanishes on the orthogonal complement. Thus both \((I+W)/\allowbreak 2\) and \((I-W)/\allowbreak 2\) are positive contractions. Use them as the effects for output 1 of two binary channels.\par
+For a coherent input of total intensity \(x,\allowbreak\) the modulus of the first amplitude is at most \(\sqrt{x}.\) The difference in the probabilities of output 1 is bounded by twice the modulus of the vacuum–m coherence. The full trace norm of the difference between the classical outputs is therefore at most\par
+\par\smallskip{\centering\noindent \(4\allowbreak \exp (-x)\allowbreak x^{m/\allowbreak 2}\allowbreak / \sqrt{m!}.\)\par}\smallskip
+Using \(m! \ge (m/\allowbreak e)^{m}\) and maximizing on the half-line at \(x=m/\allowbreak 2\) gives \(4\cdot 2^{-m/\allowbreak 2}.\) On \(0\le x\le L,\allowbreak\) dropping \(\exp (-x)\) gives the second bound \(4(eL/\allowbreak m)^{m/\allowbreak 2}.\) To see the uniformity, put \(H=\ln (1/\allowbreak \eta ),\allowbreak u=H/\allowbreak L\) and \(v=\ln (e+u).\) Then \(m\ge 48\allowbreak \max (1,\allowbreak H/\allowbreak v).\) If \(u\le 16,\allowbreak\) use \(v<3\) and \(m\ge \max (48,\allowbreak 16H)\) in the first bound. Its logarithm is at most \(-H\). If \(u>16,\allowbreak\) we have \(e+u\le 2u\) and \(\ln (e+u)\le \sqrt{e+u},\allowbreak\) so \(48u/\allowbreak (ev)\ge \sqrt{e+u}.\) Thus \(\ln (m/\allowbreak (eL))\ge v/\allowbreak 2,\allowbreak\) and the logarithm of the second bound is at most ln \(4-mv/\allowbreak 4\le -H.\) The minimum of the bounds is at most \(\eta\) even when \(L\) tends to zero arbitrarily fast. At \(L=0\) only the vacuum is probed and the two outputs coincide.\par
+The actual input is a coherent superposition of a vacuum and an \(m\) photon state, with the probability for the high-photon component being \(p=\min (1/\allowbreak 2,\allowbreak E/\allowbreak m).\) The average energy does not exceed \(E,\allowbreak\) and the two outputs differ by \(4\sqrt{p(1-p)}.\) This yields a square-root term. By using two channels with constant outputs separated by \(\eta ,\allowbreak\) a constant term is obtained. The larger of the two examples reaches a constant multiple of the required lower bound.\par
+If the constraint is changed to \(s-th\) moment of \(N\) not exceeding \(E_{s},\allowbreak\) where \(s>0\) is fixed, and the square root term is replaced by \(\sqrt{E_{s}/\allowbreak n^{s}}\) using the same method. The upper bound is based on the probability of high photon tail, and in the construction, \(E/\allowbreak m\) is replaced by \(E_{s}/\allowbreak m^{s}.\)\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}The same set of probes covers all energies}
+The tester is allowed to first know \(d,\allowbreak \eta ,\allowbreak\) and \(L,\allowbreak\) and a preset list of coherent states is established. As long as the outputs of the two channels are similar in the table, a certain guarantee must be provided for each input energy \(E\). When the allowed constant is fixed and the error is small enough, the optimal order of points required is \(n\) raised to the power of 2d. The upper bound is achieved by the aforementioned cubic lattice points.\par
+The lower bound uses only linear algebra. Assume that the desired error is at most \(C\) times \(\eta +\sqrt{E/\allowbreak n}.\) Let \(r\) be the floor of \(n/\allowbreak (4C^{2}),\allowbreak\) and the subspace dimension for at most \(r\) photons is\par
+\par\smallskip{\centering\noindent \(P = (r+d)!\allowbreak / (r!\allowbreak d!).\)\par}\smallskip
+If the number of points is less than \(P^{2},\allowbreak\) there exists a nonzero Hermitian matrix \(W\) such that the compression projection of all probes is orthogonal. Set \(W\) to zero outside the domain and reduce it to the operator norm, and use the two bit channels from the preceding argument. They output the same value at each test point.\par
+\(W\) has an eigenvalue with absolute value one. The corresponding eigenstate energy is at most \(r,\allowbreak\) resulting in an output difference of 2, which contradicts the guarantee at \(E=r\). Here, \(\eta \le 1/\allowbreak (2C)\) is required. This reasoning also indicates that if only a lower energy is given in advance, the lower bound on the above number no longer holds automatically.\par
+General theory of energy constraint diamond norm, Shirokov\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Why can the fixed energy be measured less accurately}
+Fix \(d,\allowbreak E>0,\allowbreak\) and \(\delta >0.\) Let \(n\) tend to infinity, and \(L\le n^{1-\delta}.\) This includes any fixed positive upper bound on strength. After verifying that the output difference does not exceed \(\eta\) at predefined points, a guarantee is provided that the diamond norm for \(E\) does not exceed \(C/\allowbreak \sqrt{n}.\) For a sufficiently large fixed \(C,\allowbreak\) the iteration yields\par
+The minimum number of settings should be of the same order as \(n^{d}\) log \(n\).\par
+Compared to covering all the energy, the energy saved comes from only the matrix blocks that contribute. The space is stratified according to the binary scale of the total number of photons. When the scales of the layers are a and \(b,\allowbreak\) if ab is large, the energy budget itself limits the coherence strength between the two layers. Therefore, those blocks whose product exceeds a constant multiple of \(n\) can be omitted.\par
+Specifically, let \(p_{i}\) be the probability of each layer, and \(q_{i}\) be the corresponding scale. The square sum of the vector component \(\sqrt{q_{i}p_{i}}\) is controlled by \(1+E\). On the discarded blocks, the sum of each row of the kernel \(1/\allowbreak \sqrt{q_i q_j}\) is \(O(1/\allowbreak \sqrt{n}),\allowbreak\) which is obtained directly using a geometric series. This allows the total error to be controlled to the required level, and any reference system is allowed.\par
+Number of settings for fixed average energy and proof of complete error\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}Lower bound of matching under constant energy}
+In the retained matrix block, for each pair of scales \(A\le B\) use enough phases to distinguish the differences in photon numbers on the two sides, and interpolate in radius to recover the smaller photon number. Each mode uses \(O(B)\) phases and \(O(A)\) radii. Choose AB as a constant multiple of \(n\). There are logarithmically many scales, so the total number of settings is \(O(n^{d}\) log \(n).\)\par
+Here, the growth of \(L\) needs to be restricted. Restoring higher-order coefficients at a small amplitude will amplify measurement errors. Condition \(L\le n^{1-\delta}\) ensures that \(H\) is at least a constant multiple of \(n\) log \(n,\allowbreak\) which is sufficient to control the amplification. The tail terms of each order and phase aliasing are estimated separately in each manuscript.\par
+Take several pairs of non-overlapping low and high photon layers, where the scale product of each pair is a small constant multiple of \(n\).\par
+The matrix elements between the lower layers and paired upper layers are allowed to vary freely. Each pair provides approximately \(n^{d}\) real degrees of freedom, and there are about log \(n\) pairs of layers. If the constraints are too few, then all \(W\) nonzero pairs at all test points disappear.\par
+Normalize \(W,\allowbreak\) extract the left and right singular vectors from the block with the largest norm, allocate the amplitudes of the two layers according to the energy budget, and supplement with vacuum if necessary. This can make the two outputs differ by more than the specified constant multiple of \(1/\allowbreak \sqrt{n}.\) This lower bound even allows any reference-free input to serve as a test point.\par
+\phantomsection\label{sec:argument-10}
+\subsection*{Complete polar grids for one mode} Let \(H=\ln(1/\eta)\), fix \(E>0\), and use the full trace norm. Write \(\Delta\) for the difference of two channels and assume the output can encode two orthogonal states. We require that \(\|\Delta(|z\rangle\langle z|)\|_1\le\eta\) at every probe imply an energy-constrained diamond norm at most \(C/\sqrt H\). For a complete product of radii and angles, the least number of settings has order \(H^2\) for sufficiently large fixed \(C\). The lower bound holds for every fixed \(C>0\). \par\paragraph{A lower bound allowing extra probes.} Choose \(0<\lambda<1\) with \(2\sqrt{E/(2\lambda)}>C\). Put \(k=\lfloor\lambda H\rfloor\), and fix \(0<a<1/2\) with \(\lambda(\ln(1/(2a))-1)>8\). Suppose every probe with \(ak\le |z|^2\le16H\) lies on one of \(m\) circles centered at zero, on one of \(n\) lines through zero, or in a set of at most \(k\) additional points. Count only circles meeting this band. We show that \(D_0=2(m+n)\le a^2k/65536\) is impossible for sufficiently large \(H\). \par For \(s\) roots \(t_i\) with \(|t_i|\ge A>0\), multiply \(P(t)=\prod_i(1-t/t_i)\) by the Taylor polynomial of \(1/P\) through degree \(s\). The product has constant term one and no terms of degrees one through \(s\). Its coefficient at degree \(j>s\) has modulus at most \(8^s A^{-j}\), since the coefficient of the reciprocal at degree \(l\) is bounded by \(\binom{s+l-1}{l} A^{-l}\), and convolution costs at most \(2^s\binom{2s}{s}\) after rescaling. For an empty list use the constant polynomial one. \par Apply this construction to the squared radii with \(A=ak\), and separately to the numbers \(e^{-2i\theta}\) for the lines with \(A=1\). Denote the polynomials by \(F_R(x)=\sum_j c_jx^j\) and \(F_A(t)=\sum_l d_lt^l\). There is a unit vector \((\alpha_h)_{h=k}^{2k}\) such that \(G(z)=\sum_{h=k}^{2k}\alpha_h z^h/\sqrt{h!}\) vanishes at the additional probes in the band, since there are at most \(k\) homogeneous equations in \(k+1\) unknowns. Define \[  V=\sum_{j,l,h} c_jd_l\alpha_h  \sqrt{\frac{(j+l)!(h+j-l)!}{h!}}\,|j+l\rangle\langle h+j-l|. \] Its coherent diagonal is \(e^{-|z|^2}G(z)F_R(|z|^2)F_A(\bar z/z)\) away from zero, hence vanishes on the band probes. For fixed \(j,l\) different \(h\) give different columns in one row. The bounds \((j+l)!\le D_0^{j+l}\) and \((h+j-l)!/h!\le (2k+D_0)^j/(k-D_0)^l\), together with the coefficient gaps and unit norm of \(\alpha\), bound that row's norm by \[  \left(\frac{8\sqrt{D_0(2k+D_0)}}{ak}\right)^j  \left(8\sqrt{\frac{D_0}{k-D_0}}\right)^l  \le 8^{-j-l}. \] For \(D_0=0\) use just the constant term. Summing gives \(\|V\|\le(8/7)^2<2\). Row levels are at most \(D_0\) and column levels are at least \(k-D_0\). Their disjointness makes \(W=(V+V^\dagger)/2\) a Hermitian contraction. \par Use binary output channels with effects \((I+W)/2\) and \((I-W)/2\) for outcome one. At input \(\rho\) their output distance is \(2|\operatorname{Tr}(\rho W)|\). For \(x=|z|^2<ak\), the column projection gives the bound \(4\sqrt{\Pr\{\operatorname{Pois}(x)\ge k/2\}}\le4(2ea)^{k/4}\le\eta\). For \(x>16H\), the row projection gives \(4\sqrt{\Pr\{\operatorname{Pois}(x)\le k/2\}}\le4\exp(k/4-(1-e^{-1})x/2)\le\eta\). These follow from the exponential moment bounds for the Poisson law. \par Set \(|v\rangle=\sum_h\overline{\alpha_h}|h\rangle\), \(p=E/(2k)\). The unit vector \(\sqrt{1-p}|0\rangle+\sqrt p|v\rangle\) has energy at most \(E\). Since \(\langle0|V|v\rangle=1\), its output distance is \(2\sqrt{p(1-p)}>C/\sqrt H\), a contradiction. Applying the obstruction first with circles only and then with lines only forces \(\Omega(H)\) distinct nonzero radii and \(\Omega(H)\) angles modulo \(\pi\). A complete grid contains every combination, hence has size \(\Omega(H^2)\). This last multiplication does not apply to arbitrary point sets. \par\paragraph{A sufficient grid.} Take \(r=\lfloor H/50\rfloor\), \(b=10^{-6}\). Use \(z=\sqrt{br}\,t e^{i\theta}\), with \(t\) ranging over the roots of the Chebyshev polynomial \(T_{4r+1}\) and \(\theta\) over \(8r+1\) equally spaced angles. Include the shifted angles \(\theta+\pi\) and take absolute values of the radii. Completion to a product still uses \(O(H^2)\) settings. Expand \[  e^{|z|^2}\Delta(|z\rangle\langle z|)  =\sum_{i,j\ge0}\frac{(br)^{(i+j)/2}t^{i+j}e^{\mathrm i(i-j)\theta}}{\sqrt{i!j!}}  \Delta(|i\rangle\langle j|). \] Each matrix unit has image of trace norm at most two by trace-norm contractivity of channels. Cauchy--Schwarz bounds the norm of the tail of total degree above \(4r\) by \[  \sum_{h>4r}2\sqrt{h+1}\,(2br)^{h/2}/\sqrt{h!}\le4(eb)^{2r} \] for large \(r\), since \(h!\ge(h/e)^h\) gives a geometric majorant with ratio base \(\sqrt{eb/2}\) apart from the polynomial factor. The truncated polynomial at the nodes thus has norm at most \(M=e^{br-H}+4(eb)^{2r}\). \par Discrete Fourier orthogonality separates the frequencies \(i-j\). Discrete cosine orthogonality bounds every Chebyshev coefficient by \(2M\). The recurrence gives a sum of absolute monomial coefficients at most \(3^l\) for \(T_l\). Total degree and frequency together determine \(i,j\). For \(i,j\le r\), the normalization \(\sqrt{i!j!}/(br)^{(i+j)/2}\le b^{-r}\) therefore gives the uniform image bound \(2(4r+1)3^{4r}b^{-r}M\). Both terms decay exponentially, since \(3^4e^2b<1\) and \(3^4e^{b-50}/b<1\). \par With an arbitrary reference system each block of the projected input has trace norm at most one by positivity and Cauchy--Schwarz. Summing over \((r+1)^2\) blocks preserves exponential decay. The discarded probability is at most \(E/(r+1)\). The trace-norm projection estimate, applied before each channel, adds at most \(4\sqrt{E/(r+1)}\). This proves the claimed upper bound for sufficiently large fixed \(C\). 
+
+
+
+
+\phantomsection\label{sec:argument-11}
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.94\linewidth,height=.55\textheight,keepaspectratio]{figure-01.png}}\par\medskip
+\subsection*{\raggedright\color{ink}How the probe accuracy is transferred to actual input}
+Set the average number of input photons to one. In the figure, each unit on the horizontal axis \(H\) doubles, which is equivalent to squaring the allowed probe error \(\eta .\) The higher the upper limit of intensity, the more photons \(n\) can be recovered. The same probe error can be amplified many times for any allowed input.\par
+Figure 1 shows the curve for \(\eta +1/\allowbreak \sqrt{n}.\) It represents the common parameter scale of the upper and lower bounds. The constant depending on the number of modes is omitted, and it cannot be used to represent the measured differences between two devices.\par
+If arbitrary infinite-dimensional outputs are allowed, these setup parameters alone are insufficient to determine how many measurements are required for each output state. Below, we use a specific single-qubit interface, making the actual measurement cost a solvable problem.\par
+The values of the function and the upper limit of intensity in the figure\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}There are two settings for the number under multiple modes}
+Each mode follows a Poisson distribution independently, and the unknown tables are numbered according to multiple indicators. To estimate the specified \(Y_{j},\allowbreak\) the total number of photons is \(J\). If only the number of possible values of the total intensity is restricted, and the ratio between different intensities can be changed arbitrarily, the aforementioned one-dimensional curve remains valid. After fixing the total order \(J,\allowbreak\) by selecting a sufficient number of directions and inverting a finite-dimensional homogeneous polynomial, it is possible to do so. The lower bound only requires selecting devices whose response depends solely on the total photon number.\par
+If the complete intensity vectors are counted individually, the minimum number required to achieve any small error is\par
+\par\smallskip{\centering\noindent \(m_{0}=\prod _{i}(j_{i}+1).\)\par}\smallskip
+When the number of points is less than \(m_{0},\allowbreak\) the dimension of the polynomial space with each coordinate degree at most \(j_{i}\) exceeds the test condition number. By removing the vanishing polynomials and moving the coefficient with the largest absolute value to the target position, a direction that is invisible along this path is obtained. Using the tensor product for forward difference in the reverse direction yields the threshold.\par
+With exactly \(m_{0}\) settings the query count is of order \(\varepsilon ^{-2}\allowbreak \min (L,\allowbreak \varepsilon )^{-2J}\allowbreak \log (1/\allowbreak \alpha ).\) For fixed \(m=m_{0}+h\) the general lower bound replaces \(\varepsilon\) only inside the minimum by \(\varepsilon ^{1/\allowbreak (h+1)}.\) Whether this bound is attainable for all parameters when \(h>0\) remains open.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Jason L. Pereira, Quntao Zhuang, Leonardo Banchi. \emph{Out-of-distribution generalisation for learning quantum channels with low-energy coherent states}. \url{https://arxiv.org/abs/2502.04454}
+\item Zixuan He. \emph{Brightness limits in quantum channel certification with coherent light}. \url{https://zenodo.org/records/23644816}
+\end{enumerate}\endgroup
+\end{document}

@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R052. Extremal four-dimensional codes and ovoids},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R052}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Covering and coding\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R052}{R052}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Extremal four-dimensional codes and ovoids\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For length \(q^{2}+1,\allowbreak\) size \(q^{4}\) and distance \(q^{2}-q,\allowbreak\) there exist codes inequivalent to every additive code for prime powers \(q\ge 5\). At \(q=3\) every such code is equivalent to a linear code.
+\end{abstract}
+\noindent\textbf{Keywords.} covering and coding, counting column agreements.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Length-maximal codes of dimension four}
+Fix a prime power \(q>2\). Consider arbitrary codes over \(\mathbb F_q\) of length \(q^2+1\), size \(q^4\) and minimum distance \(q^2-q\). Equivalence allows a coordinate permutation and independent alphabet permutations in each coordinate. The questions concerning equivalence to linear codes and the ovoid construction are due to Alderson, Section VI of the work cited below.\par
+We give the projection argument for the parameters in Alderson, Section VI. Set \(n=q^2+1\). Fix two coordinates and two symbols, and let \(v\) be the number of words in that slice. Sum the remaining agreements over ordered pairs, including the diagonal. Each remaining coordinate contributes at least \(v^2/q\) by Cauchy--Schwarz. Distinct words in the slice agree in at most \(q-1\) further places. Hence
+\[(q^2-1)v^2/q\le(q^2-1)v+(q-1)v(v-1),\qquad v\le q^2.\]
+The \(q^2\) slices have average size \(q^2\), so equality holds throughout. Every third coordinate is balanced within each slice, giving strength three and multiplicity \(q\). Any two distinct words agreeing at two or more places must agree at exactly \(q+1\).\par
+Fix a word and let \(N_j\) count other words agreeing with it at \(j\) coordinates. Counting pairs of positions gives \(N_{q+1}\binom{q+1}{2}=\binom n2(q^2-1)\), hence \(N_{q+1}=nq(q-1)\). Single-position counts give \(N_1+(q+1)N_{q+1}=n(q^3-1)\). Thus \(N_0=q^4-1-n(q^3-1)+qN_{q+1}=0\). This proves the two-distance assertion without an extra classification assumption. The generalized quadrangle construction below gives the reverse correspondence.\par
+\textbf{Theorem 10.} For every prime power \(q\ge5\), there exists a code with the stated parameters that is inequivalent to every additive code. Additive means a subspace over the prime field. For \(q=3\), every code with these parameters is equivalent to a linear code. For \(q=4\) we obtain a classification only under the additional slice hypotheses specified below.\par
+Alderson, Length-Maximal Codes over Arbitrary Alphabets, Section VI\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Constructing codes using a family of quadratic forms}
+Take \(q\) homogeneous quadratic forms \(Q_{t}\) in two variables indexed by \(t\in F_{q}.\) Require the difference of any two distinct forms to vanish only at the origin, the anisotropy condition. The four symbols \(a,\allowbreak b,\allowbreak c,\allowbreak t\) specify a codeword. The first column reads \(t\) and the remaining \(q^{2}\) columns read respectively\par
+\par\smallskip{\centering\noindent \(a+bX+cY+Q_{t}(X,\allowbreak Y),\allowbreak (X,\allowbreak Y)\in F_{q}^{2}.\)\par}\smallskip
+In the same layer, the two rows of \(t\) differ by a nonzero affine function, and there are 1 or \(q+1\) identical elements. The quadratic difference type for different layers is equivalent to a nonzero multiple of the norm of a quadratic extension field. In fact, after removing the leading coefficient, this type can be decomposed into the product of two conjugate linear factors. Since the difference type is non-degenerate, translations of the variables can absorb the linear terms. The fiber size of the zero norm is 1, and that of the nonzero norm is \(q+1;\allowbreak\) this gives the same two counts.\par
+The construction uses the classical geometry of flocks of a quadratic cone. We check the difference conditions in odd and even characteristic and ask whether relabeling the coefficients yields an additive code.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}The necessary and sufficient condition for additivity after replacement of labels}
+These codes are equivalent to additive codes if and only if all the coefficients of the quadratic forms form an affine subspace over a prime field.\par
+Fix the reference layer first, subtract the quadratic term of that layer from each column, shift the labels in the first column so that the zero entries appear in the code. If it can be equivalent to an additive code, absorb the coordinate rearrangement and subtract the image of the zero entries, and set the labeling of each column to fix the zero values. The layer with zero in the first column becomes a subgroup after transformation, and all affine functions remain before transformation.\par
+Choose three collinear distinct finite points \(X,\allowbreak Y,\allowbreak Z,\allowbreak\) and denote them as \(Z=\alpha X+\beta Y,\allowbreak \alpha \beta \ne 0,\allowbreak \alpha +\beta =1.\) The readings \(u,\allowbreak v\) of the first two points are free, while the third point is \(\alpha u+\beta v.\) The readings \((u,\allowbreak 0)\) and \((0,\allowbreak v)\) are added together within the transformed subgroup. The first two coordinates force the sum to come from \((u,\allowbreak v),\allowbreak\) and the third coordinate forces the labeling transformation at \(Z\) to preserve addition.\par
+Each finite column can be selected in this way.\par
+After puncturing the first column, the vectors on the original finite columns therefore form an additive group as well. Quotienting by the affine functions gives exactly the image of the difference forms. Since \(q>2,\allowbreak\) evaluation of quadratic forms modulo affine functions is injective, proving necessity. Conversely translate the coefficient set to contain the origin and relabel the first column using a linear isomorphism over the prime field.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Two-part construction of odd characteristic}
+Write \(Q=\mathrm{AX}^{2}+2\mathrm{BXY}+\mathrm{CY}^{2},\allowbreak\) with a test value of \(D=B^{2}-\mathrm{AC}.\) Each nonzero difference \(D\) must be non-square. Take non-square \(\omega ,\allowbreak h,\allowbreak\) allowing equality. In the quadratic extension field, take elements of the norm \(N(z_{0})=-\omega h.\) Let \(U=\{z\in\mathbb F_{q^2}^{\times}:N(z)=1\}\), the cyclic norm-one subgroup of order \(q+1\). Use the following two-part coefficients.\par
+\(\lambda (1,\allowbreak 0,\allowbreak -\omega ),\allowbreak\) where \(\lambda ^{2}-h\) is the square.\par
+\par\smallskip{\centering\noindent \((a,\allowbreak b,\allowbreak \omega a),\allowbreak\) where \(b+a\sqrt{\omega}\) belongs to \(z_{0}U^{2}\).\par}\smallskip
+The equation \(\lambda ^{2}-v^{2}=h\) has \(q-1\) solutions, and \(v\) cannot be zero. Therefore, the first part contains \((q-1)/\allowbreak 2\) elements. The second part contains \((q+1)/\allowbreak 2\) elements. The lines and planes where these two parts lie intersect only at zero, and the second part does not contain zero.\par
+The \(D\) difference within the first part is \(\omega\) multiplied by a nonzero square. The \(D\) in the cross part is \(\omega (\lambda ^{2}-h).\) After subtracting the second part, let the ratios of the norm factors be \(s^{2}\ne 1\) and \(s\in U,\allowbreak\) then \(D\) is\par
+\par\smallskip{\centering\noindent \(N(z_{0})N(1-s^{2})=\omega h(s-s^{-1})^{2}.\)\par}\smallskip
+The bracketed quantities are nonzero elements of trace zero, and their square is not a square in the base field. Thus, all checks pass. The intersection with the first line is \((q-1)/\allowbreak 2\) and \(q\ge 5,\allowbreak\) which is greater than 1, and is coprime to the characteristic; any affine subspace of a prime field is excluded.\par
+Small-step flock generalized quadrangle and Fisher family\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}An extension-field formula in characteristic two}
+Let \(q=2^{e}\ge 8.\) Choose \(c\in\mathbb F_q\) with \(\operatorname{Tr}_{q/2}(c)=1\), possible since the absolute trace is onto. Then \(X^2+X+c\) has no root in the base field, by the trace criterion. Take \(\omega ^{2}+\omega =c\) in the quadratic extension. Write\par
+\par\smallskip{\centering\noindent \(r_{u}=1/\allowbreak (u+\omega ),\allowbreak z_{u}=r_{u}+r_{u}^{2}=G_{u}+\omega F_{u}.\)\par}\smallskip
+\par\smallskip{\centering\noindent \(Q_{u}=(u+F_{u}^{2})X^{2}+\)uXY\(+(cu+G_{u}^{2})Y^{2}.\)\par}\smallskip
+\par\smallskip{\centering\noindent Write \(d=u+v,\allowbreak w=r_{u}+r_{v},\allowbreak P_{u}=u^{2}+u+c,\allowbreak T=d/\allowbreak (P_{u}\allowbreak P_{v})\) for \(u\ne v.\) By conjugation\par}\smallskip
+\par\smallskip{\centering\noindent \(\omega \mapsto \omega +1,\allowbreak\)\par}\smallskip
+\[N(w)=dT,\qquad w+\overline w=(d+1)T,\qquad N(1+w)=1+T.\]
+Thus, \(N(z_{u}+z_{v})/\allowbreak d=T(1+T).\) Let \(\Delta\) represent the difference at \(u\) and \(v,\allowbreak\) and A and \(C\) represent the coefficient of the square terms at both ends. Using the absolute trace \(\operatorname{Tr}(x^{2})=\operatorname{Tr}(x),\allowbreak\) we obtain\par
+\par\smallskip{\centering\noindent \(\operatorname{Tr}(\Delta A\allowbreak \Delta C/\allowbreak d^{2})=\operatorname{Tr}(c+N(\Delta z)/\allowbreak d)=1.\)\par}\smallskip
+During expansion, the trace of \((\Delta F\allowbreak \Delta G/\allowbreak d)^{2}\) equals the trace of \(\Delta F\allowbreak \Delta G/\allowbreak d,\allowbreak\) exactly compensating for the cross term of the norm. On the base domain, the image of \(x^{2}+x\) is a trace-zero subspace, which is the criterion for the quadratic-gradient anisotropy.\par
+Even characteristic geometric background and Subiaco family\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}The non-additivity of even characteristics and the ternary exclusion}
+The middle coefficient is an affine bijective function of \(u\) over the binary field. If the coefficient graph were affine, projection to this coordinate would be an affine bijection on the graph, with affine inverse. The other two coefficients would therefore be affine functions of \(u\). Taking square roots in a finite field of characteristic two is binary linear, so \(z_u\) would be affine as well. Its difference in direction one would then be constant, whereas\par
+\par\smallskip{\centering\noindent \(z_{u+1}+z_{u}=1/\allowbreak P_{u}+1/\allowbreak P_{u}^{2}.\)\par}\smallskip
+\(P_{u}\) iterates through \(q/\allowbreak 2\) nonzero values, with the number being at least 4. The function \(x+x^{2}\) has at most two preimages for the same value, thus the above statement is not constant, leading to a contradiction. This also indicates that the argument does not apply to \(q=4\).\par
+Take \(q=3\) again. The translation makes the code contain zero, with a distance of 6 or 9. Since the square of any nonzero element in the ternary field is 1, the square norm of all codewords and their pairwise differences is zero. Hence, the span of this space is orthogonal, and its dimension is at most 5. If it is 5, the canonical form becomes a matrix of \([I|P],\allowbreak\) then \(\mathrm{PP}^{T}=-I.\) Taking the determinant yields a square equal to \(-1,\allowbreak\) which is a contradiction. Therefore, the dimension is 4, with exactly 81 rows, which is already the entire space.\par
+Certificate verification: 22 domains. Using the four-element norm comparison, the remaining 21 domains are checked pair by pair for non-affine witnesses. Additionally, the code distances of \(q=4,\allowbreak\) 5, and 8 are recalculated, along with all three columns of projection.\par
+Finite field codes and constructions\par
+Domain parameters, same bit length, and non-additive witnesses\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Reconstructing the generalized quadrangle from two distances}
+In a generalized quadrangle of order \((q,\allowbreak q^{2}),\allowbreak\) each line contains \(q+1\) points, each point lies on \(q^{2}+1\) lines, and two distinct points lie on at most one common line. For points not on the lines, there is exactly one point on the line that is collinear with it. Theorem eleven.\par
+The codes of the parameters in the previous section are grouped into equivalent classes based on labeling and reordering, and correspond one-to-one with the isomorphisms of these geometries along with the marker points.\par
+Fix a column \(i\) and the letter a, take the \(q^{3}\) row containing a, and delete that column. The strength two holds, with the same number of positions in different rows being 0 or \(q\). Using zeros in the same positions as neighbors, denote the matrix as A. Each column letter is represented by a vector whose inner product with \(q\cdot\) equals the indicator \(-1\). Concatenate all columns, and the row Gram matrix is\par
+\par\smallskip{\centering\noindent \(B=q^{2}(q-1)I-q^{2}A.\)\par}\smallskip
+The centered spaces of each column are orthogonal to each other, and each letter appears \(q^{2}\) times, so all nonzero eigenvalues are \(q^{3}\). From \(B^{2}=q^{3}B,\allowbreak\) we obtain \(A^{2}=(q-2)A+(q-1)I.\) Non-adjacent distinct points have no common neighbors, and the degree of each point is \(q-1;\allowbreak\) thus, the graph is a disjoint union of several complete graphs composed of \(q\) points.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Check each point-line axiom individually}
+Introduce a point \(\infty ,\allowbreak\) one point for each pair of coordinate letters \((i,\allowbreak a),\allowbreak\) and one point for each codeword. There are two types of lines. The first type consists of \(\infty\) and all letter points at the same coordinate. The second type consists of \((i,\allowbreak a)\) and a \(q\) point from that slice, along with a complete graph \(M\). Two lines on the latter line are equivalent if they have exactly one common bit. This also indicates that two distinct points lie on at most one common line. The number of points per point and per line are directly obtained from the grouping.\par
+For the first line, if the outer point is a letter point, it lies on the line with \(\infty ;\allowbreak\) if it is a codeword, then the corresponding value is selected. For the second line, \(\infty\) lies on the line with \((i,\allowbreak a),\allowbreak\) and points with different symbols but the same coordinate also lie on that line. Points with different coordinates that match exactly on one row occur at \(M,\allowbreak\) as each residual column covers all letters.\par
+External row \(x:\allowbreak\) If the \(i\) position is a, it is collinear with \((i,\allowbreak a)\) and not in \(M;\allowbreak\) all rows in \(M\) have the same value at \(q+1\). If this position is not a, then the number of identical values in rows \(x\) and \(M\) is \(q^{2}\). Each row can only have either 1 or \(q+1\). Thus, the axiom holds exactly when one row matches exactly one position.\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}Inverse construction of marking points}
+Conversely, let the points that are not collinear with \(\infty\) be the rows, each line passing through \(\infty\) be the columns, and the points other than \(\infty\) on the lines be the letters. Each row contains the unique letter that is collinear with it. By the point-line axiom, any two non-collinear points have \(q^{2}+1\) common neighboring points. By counting the paths of two steps from a point, the number of points is \(1+q(q^{2}+1)+q^{4},\allowbreak\) hence the number of rows is\par
+\par\smallskip{\centering\noindent \(q^{4}\).\par}\smallskip
+For two collinear lines, there is only one common reading, coming from the unique adjacent point of \(\infty\) on their line. The set of common adjacent points of the non-collinear line \(x,\allowbreak y\) is denoted as \(C\). Let \(Z\) be the set of points that are neither collinear with either of the two lines. For \(z\in Z,\allowbreak r(z)\) denotes the number of adjacent points in \(C\).\par
+\par\smallskip{\centering\noindent \(|Z|=q(q-1)(q^{2}+1),\allowbreak |C|=q^{2}+1.\)\par}\smallskip
+Each \(c\in C\) contributes \(q(q^{2}-1)\allowbreak Z\) neighboring points through the remaining \(q^{2}-1\) lines. Among the \(q^{2}+1\) common neighboring points of different \(c,\allowbreak c' ,\allowbreak\) all except \(x,\allowbreak y\) are located in \(Z\). Otherwise, two neighboring points can be found from \(x\) or \(y\) to a line that does not pass through it. Thus, the mean of \(r\) is \(q+1,\allowbreak\) the mean of the second-order decreasing moment is \(q(q+1),\allowbreak\) and the variance is zero.\par
+Taking \(z=\infty\) yields another \(q+1\) of the same length. Each edge that is not \(\infty\) recovers exactly into the aforementioned complete graph plus a letter point after encoding. The two transformations are indeed inverse of each other.\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}Classification of Conditions for the Four-Element Case}
+\par\medskip\noindent\textbf{Theorem 12.}\enspace Under \(q=4,\allowbreak\) if a single symbol slice at any coordinate has affine dimension 6 in the binary representation, the whole code is equivalent to an elliptic quadric code over the field of four elements. The proof includes finite enumeration.\par
+Label each symbol by two bits. Since \(\operatorname{AGL}(2,2)\) has order \(24\), every change of labeling is affine. Puncture the fixed coordinate and translate the \(64\) rows of the slice to obtain a binary subspace \(S\). The four rows of a clique through zero take all four symbols in each column. Their sum is zero, so they form a plane.\par
+Apply an invertible binary linear map in each column so that this plane consists of the four constant rows.\par
+Use the kernel of evaluation at the first remaining column as a complement of the plane in \(S\). It has dimension four. Parametrize it by \(b\in V=\mathbb F_2^4\). Every column is a pair of linear forms \((b\cdot x,b\cdot y)\).\par
+For \(b\ne0\), the row agrees with each constant row in exactly four positions. Thus the three nontrivial character sums vanish. Fourier inversion gives that each of \(x,y,x+y\) runs through \(V\) exactly once. Index columns by \(x\) and write \(y=T(x)\). Then \(T(0)=0\), and both \(T\) and \(I+T\) are permutations.\par
+\paragraph{Enumeration and direct verification.}
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}Three Boolean functions for an external row}
+Write a row in another layer as \((f(x),g(y))\), where \(y=T(x)\), and define \(h(x+y)=f(x)+g(y)\). For each \(b\), the four agreement counts with the constant translates of the corresponding linear row form a permutation of \((1,5,5,5)\). The Fourier transform on \(\mathbb F_2^2\) sends these counts to a constant coefficient \(16\) and three nontrivial coefficients \(W_f(b),W_g(b),W_h(b)\). Each has absolute value \(4\) and their product is \(-64\). Conversely these conditions recover the four counts by inversion. Here\par
+\par\smallskip{\centering\noindent \(W_{f}(b)=\sum _{x\in V}\allowbreak (-1)^{f(x)+b\cdot x}.\)\par}\smallskip
+Within each \(S\)-coset remove the two constants, then subtract a common linear form from \(f\) and \(g\) to remove the linear part of \(f\). The induced change on \(h\) removes its constant as well. This fixes one representative per candidate coset without assuming that an entire layer is a coset.\par
+Of the \(65{,}536\) Boolean truth tables on \(V\), exactly \(896\) have \(|W_f(b)|=4\) for every \(b\). Imposing \(f(0)=0\) leaves \(448\), and removing the linear part leaves \(28\). Temporarily omit the constraint relating \(h\) to \(T\). Among \(28\cdot448^2\) triples, exactly \(2{,}016\) satisfy \(W_f(b)W_g(b)W_h(b)=-64\) at every frequency.\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}Eliminate basis changes and repetitions, and check all permutations}
+Apply the same change of binary basis to \(x,y,x+y\) and restore the normalization of \(f\). Under the \(20{,}160\) invertible matrices the \(2{,}016\) candidates form a single orbit, with representative numbered \(202331\). Fix this representative for one occupied coset. Two distinct rows differing by an element of \(S\) agree in zero or four finite positions, so cannot lie in different outer layers. The three outer layers thus require at least three cosets.\par
+For each second representative, construct \(T(x)=y\) one argument at a time. Require \(h(x+y)=f(x)+g(y)\) for both representatives and reject repetitions among the images \(y\) or among the sums \(x+y\). This gives \(432\) pairs of a second representative and a permutation, with \(96\) distinct permutations. Retest all triples for each such \(T\) to identify its admissible cosets.\par
+Let \(P_{ij}\subseteq S\) consist of the translations of representative \(j\) that give agreement with representative \(i\) in exactly one or five positions. For fixed \(T\) the counts are independent of \(i\). The stabilizer is the group of translations preserving every set \(P_{ij}\) in the row setwise.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Permutations & Cosets & Nonempty sets per row & Stabilizer order\\
+\(60\) & \(2\) & None & \(64\)\\
+\(20\) & \(6\) & None & \(64\)\\
+\(15\) & \(18\) & \(4\) copies of \(32\) & \(16\)\\
+\(1\) & \(18\) & \(2\) copies of \(64\) & \(64\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}Using capacity to force complete cosets}
+Fix an occupied translation \(u\) in coset \(i\). The \(128\) rows of the other two layers must lie in the sets \(u+P_{ij}\), one set per coset \(j\). The first two cases have no capacity. In each remaining case the capacity is exactly \(128\), so every available position is occupied. Another translation \(v\) in \(i\) lies in the same layer. The other two layers are unchanged, so \(u+v\) stabilizes every \(P_{ij}\). In the third case each coset can therefore contain at most \(16\) rows, whereas full occupancy of a nonempty set requires \(32\). This excludes the third case.\par
+The sole remaining permutation \(T\) has hexadecimal truth table \texttt{0231cefd46758ab9}. Two cosets are filled completely, which in turn forces full occupancy of the first coset. Only a permutation of the three outer layer labels remains. Compare these three cosets and \(S\) row by row with the following construction, where \(\omega^2=\omega+1\).\par
+\[Q_t=t\bigl[\omega X^2+(1+\omega)XY+\omega Y^2\bigr].\]
+This is the linear construction of Theorem 10. The finite check covers all \(\binom{256}{2}=32{,}640\) row pairs and all \(\binom{17}{3}=680\) projections onto three columns. The proof uses the assumed affine dimension of the slice. It requires no general uniqueness result for order \((4,16)\).\par
+\paragraph{Reproducibility.} The files \nolinkurl{binary_slice.json} and \nolinkurl{verify_binary_slice.cjs} supply the data and verification for this finite classification.\par
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}Recognizing ovoid codes from four-column projections}
+\textbf{Theorem 13.} For the four-dimensional extremal code above with \(q>2\), equality in the average four-column projection bound implies equivalence to a linear code over a finite field. The hypothesis permits any alphabet of size \(q\). Equality forces \(q\) to be a prime power and the column directions to form an ovoid of \(\operatorname{PG}(3,q)\).\par
+Put \(j=4,n=q^2+1,H=n-j+2\). For the general projection bound see \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R047/papers/argument/main.tex}{R047, the finite projection inequality}. We give a direct counting argument for the present parameters.\par
+\par\smallskip{\centering\noindent \(F_{j} \le 1-(q-1)(H-q-1)/\allowbreak [q(q+1)(H-1)].\)\par}\smallskip
+Fix two columns and their values. The fiber has \(q^2\) rows, and strength three gives \(q\) occurrences per remaining symbol. Each pair of fiber rows agrees in \(q-1\) remaining columns. For any two remaining columns, let \(s\le q\) range over their nonempty cell sizes. The loss in the number of distinct pairs is \(\sum(s-1)\ge (2/q)\sum\binom{s}{2}\). Summing the collision counts over column pairs gives exactly \(\binom{q^2}{2}\binom{q-1}{2}\). Divide the resulting loss bound by \(q^2\binom H2\) to obtain the displayed inequality. Equality requires every nonempty cell in every fiber to have size 1 or \(q\). If there is a cell of size \(q\), its column is exhausted. Every other row of the contingency table then has at most \(q-1\) available cells but sum \(q\), hence also contains a cell of size \(q\). Thus the partitions coincide up to labels. Without a cell of size \(q\), every cell is 1 and the partitions are orthogonal. Two distinct fiber rows agree in some partition and cannot agree in two orthogonal partitions. Taking two rows of any one class now shows that its partition occurs \(q-1\) times, leaving \(H/(q-1)=q+1\) different partitions.\par
+If the four-dimensional code is linear, the strength three ensures that the residual columns on the fiber are nonzero linear forms plus constants. Each direction repeats \(q-1\) times at most; otherwise, two rows with identical positions exceed \(q+1\). The counting forces all directions to be of equal frequency. The difficulty in the reverse case is that each column can be labeled arbitrarily.\par
+\phantomsection\label{sec:argument-15}
+\subsection*{\raggedright\color{ink}The three-dimensional equalization arranges the columns on an affine plane}
+First, consider the case where \(j=3\) is equal. The table has \(q^{3}\) rows and \(q^{2}\) columns, with each type appearing \(q\) times in any two columns. Once a common value appears in two different rows, the corresponding fibers will belong to the same division group, thus there are exactly \(q\) identical positions. Here, the two rows belong to the same division group for a certain type, which is ensured by the count of \(q+1\) orthogonal divisions. In the same fiber, two distinct rows are grouped together in exactly one of the \(q+1\) partitions. They agree in \(q\) columns, so they cannot be identical.\par
+Fix two columns \(x,\allowbreak y\) and the letter \(s,\allowbreak t.\) The \(q\) row with the value \(s,\allowbreak t\) corresponds to a constant column that is exactly \(x\) plus the \(q-1\) column having the same division as \(y\) in \(x=s\). Therefore, the set of columns does not depend on \(t,\allowbreak\) and conversely, it does not depend on \(s\). This \(q\) meta-set is called a line. Any two columns within the same line determine it, since the original \(q\) row has filled the corresponding fibers of these two columns.\par
+Thus any two columns form a line. Each point has \(q+1\) lines, and there is exactly one line passing through a point outside the line that does not intersect the original line. This is an affine plane. Moreover, if any two rows are identical in \(q,\allowbreak\) the identical positions must be exactly one line. Using the Gram matrix from Section 10, the zero identical-positions relationship divides the rows into \(q^{2}\) groups of size \(q\).\par
+\phantomsection\label{sec:argument-16}
+\subsection*{\raggedright\color{ink}Between rows, a regular group is imposed}
+Choose a reference row group and relabel each column so this group consists of constant rows. Within every group index rows by the symbol a in the column at the origin \(O\). Write the reading of group \(Y\) at point \(P\) as \(\sigma _{P,\allowbreak Y}(a).\) Each \(\sigma\) is a permutation and at \(O\) it is the identity.\par
+Two different groups \(Y,\allowbreak Z,\allowbreak\) with \(a,\allowbreak b\) fixed. Points satisfying \(\sigma _{P,\allowbreak Y}(a)=\sigma _{P,\allowbreak Z}(b)\) form a line. Fixing a yields \(b\) a set of parallel lines; fixing \(b\) yields a similarly. Since the rows and columns lie on the same line, all are in the same direction. Therefore, the relative permutation \(\sigma _{P,\allowbreak Z}^{-1}\sigma _{P,\allowbreak Y}\) takes \(q\) values along this direction of \(q\) lines, and each letter is assigned exactly once to each letter.\par
+Compared to the reference group, there are exactly \(q-1\) other groups in each direction. Take another point on the line passing through \(O;\allowbreak\) both points are read as a. There are \(q\) rows, with at most one row per group, giving this number.\par
+The set of permutations for two groups in different directions is denoted as \(A,\allowbreak B.\) Since any two lines from different directions intersect, the size of \(B^{-1}A\) is \(q\). Both sets contain the identity permutation, hence \(B^{-1}A=A=B^{-1},\allowbreak\) and A is closed under multiplication. This constitutes the regular group \(G\). Comparing with other groups, the sets of permutations for all non-reference groups equal \(G\).\par
+\phantomsection\label{sec:argument-17}
+\subsection*{\raggedright\color{ink}The addition is obtained from the group coordinates}
+The elements denoted by \(G\) have the group operation as right multiplication, and the identity element is denoted by 1. Two opposite directions are chosen, with the multiplication operator \(x,\allowbreak y\) serving as the point coordinate. All multiplication operators in the two directions are \(\alpha (x)\) and \(\beta (y),\allowbreak\) which are permutations of 1 containing the identity map. At any \(a\ne 1,\allowbreak\) the values of the two families exactly cover all non-identity elements. Because if the multipliers of two groups in the same direction are equal, then they are the same on two parallel lines for any fixed row label, which is impossible.\par
+The pairing makes \(\alpha (a)=\beta (a).\) The relative multiplier \(\beta (y)\alpha (x)^{-1}\) takes 1 for both (1,1) and (a,a), thus in the same direction as \(yx^{-1}\). Therefore, it is a function of \(yx^{-1}\). Taking \(x=1\) and \(x=y\) shows that the two mappings are equal and constitute a group automorphism. Let the common set be \(\Gamma .\)\par
+Take any \(\alpha ,\allowbreak \beta \in \Gamma .\) The direction \(y\gamma (x)^{-1}\) is distinct from \(\gamma \in \Gamma ,\allowbreak\) and it includes all directions except for two axes. \(\beta (y)\alpha (x)^{-1}\) must be among them; taking \(x=1\) allows us to determine \(\gamma =\beta ^{-1}\alpha .\) Therefore, \(\Gamma\) forms a group, with a regular action on non-unitary elements.\par
+All non-unit elements are of the same order, and their powers are of the same prime power order. By Theorem Cauchy, \(G\) is a prime power order; the center is non-trivial and preserved by \(\Gamma ,\allowbreak\) hence the whole group is commutative. Below, we use addition instead.\par
+\phantomsection\label{sec:argument-18}
+\subsection*{\raggedright\color{ink}From addition to field}
+Let \(\Gamma _{0}=\Gamma \cup \{0\}\) where \(0\) denotes the zero map and \(I\) the identity map. Take any set of directions \(y-x;\allowbreak\) the multiplier is written as \(f(y-x),\allowbreak\) and \(f\) is a permutation that fixes zero. Compared with \(\lambda x,\allowbreak \lambda \in \Gamma .\) The difference varies with a non-vertical direction \(y-\mu x,\allowbreak \mu \in \Gamma _{0}.\) Let \(x=0\) be the function, yielding\par
+\par\smallskip{\centering\noindent \(f(y-x)-\lambda x=f(y-\mu x).\)\par}\smallskip
+\(\mu \ne I,\allowbreak\) and \(I-\mu\) is invertible because \(\Gamma\) is regular on nonzero elements. Thus, each increment difference of \(f\) is independent of the base point, and \(f\) is additive. Consequently, \(\mu =I+f^{-1}\lambda\) traverses all elements of \(\Gamma _{0}\) except I. Taking \(\mu =0\) yields \(-f\in \Gamma ,\allowbreak\) and therefore \(I-\Gamma\) is contained in \(\Gamma _{0}.\) Multiplying by \(\Gamma\) on the left gives \(\Gamma _{0},\allowbreak\) which is closed under subtraction.\par
+It is a finite division ring within an invertible additive group homomorphism ring, and according to the Wedderburn theorem, it is a field. \(G\) has a one-dimensional module. For any other direction \(y-\gamma x,\allowbreak\) the group \(h(y-\gamma x),\allowbreak\) use the same equation to replace I with \(\gamma .\) In this case, \(\gamma -\mu\) is invertible, and also \(h\) is additive and \(-h\gamma \in \Gamma .\) Therefore, all multiplication operators are linear forms over the field.\par
+The different groups do not yield the same form; there are exactly \(q^{2}\) elements. Adding any constants for row labels, the entire three-dimensional table is equivalent to a table for evaluating all affine functions.\par
+\phantomsection\label{sec:argument-19}
+\subsection*{\raggedright\color{ink}How to uniformly replace the labels for each slice of the four-dimensional space}
+Back to \(j=4\). A value of a fixed coordinate is called a patch. By removing the fixed columns, each patch becomes the just-proven three-dimensional isometry table. Therefore, each patch can choose a set of labeling methods so that it becomes a three-dimensional affine space. It is necessary to ensure that the labeling methods used in different patches are compatible.\par
+Two planes with different coordinates intersect at row \(q^{2}\). From either plane, the intersection is an affine plane, and other columns provide parallel divisions in all directions on it. Therefore, the mapping corresponding to rows between the two planes preserves all lines. By the basic theorem of affine geometry, it is a semi-affine mapping. In particular, for all common active columns, the lettering between the two notations is of the form\par
+\par\smallskip{\centering\noindent \(x\allowbreak \mapsto\) a \(x^{\sigma}+b,\allowbreak a\ne 0.\)\par}\smallskip
+Here \(\sigma\) is the common field isomorphism. The coefficients \(a,b\) may depend on the column and are fixed across rows of that column. This can be obtained by applying the mapping to each linear reading after assigning coordinates to the plane. The isomorphism is uniquely determined by any such symbolic transformation, as the images of 0 and 1 can be normalized first.\par
+Along any closed cycle, these isomorphisms combine to form identity. Let's first consider triangles and quadrilaterals: choose a column that is not fixed, and combine it along that column to change labels. The adjacency graph of the tiles is a complete multipartite graph; any longer cycle contains chords, so it reduces to short cycles.\par
+\phantomsection\label{sec:argument-20}
+\subsection*{\raggedright\color{ink}Assembly of affine spaces}
+A path-independent isomorphism transfers from one slice to another, unifying the alphabet domains of all slices via inverse transformations. This is unambiguous due to the closed path property. For any column, the graph formed by all slices that do not fix it is connected. Changing labels along the path results in a single affine transformation. Therefore, by choosing a global labeling for each column, all slices remain an affine space. Here, only an affine subspace is required, and the coordinates of the selected points do not need to be the same.\par
+Let \(U_{ia}\) be the three-dimensional direction space of the slice with a in the \(i\) column. When intersecting with the slice with \(b\) in the \(j\) column, the intersection direction is the kernel in column \(j\) of \(U_{ia},\allowbreak\) which is independent of \(b\). Conversely, it is also independent of a, denoted as \(U_{ij}\). Fixing \(i,\allowbreak\) choose the other two columns \(j,\allowbreak k.\) The sum of the two kernels is \(U_{ia},\allowbreak\) which is independent of a, denoted as\par
+\par\smallskip{\centering\noindent \(U_{i}\).\par}\smallskip
+For \(i\ne j\) the slice directions \(U_i,U_j\) intersect in dimension two, so their sum has dimension four. Fix an \(i\)-slice. Each \(j\)-slice meets it, so the entire table lies in a single affine translate of \(U_i+U_j\). There are \(q^4\) distinct rows, which fill this translate. Translation yields a linear code. Strength three gives independence of every three columns. Thus the \(q^2+1\) projective points form an ovoid, as claimed.\par
+\phantomsection\label{sec:argument-21}
+\subsection*{\raggedright\color{ink}Scope and relation to finite geometry}
+The argument involves cross-referencing four clues: the binary erasure channel, the reading depth of the random code, the projection in a finite field, and the Pauli measurement. The short code hypothesis can be emulated directly on a small table, and there exists an integer kernel applicable to all lengths. The random rank problem can be transformed into a local quadratic form. The optimal constants for general quantum measurement tables still lack sufficiently precise reverse bounds.\par
+The odd characteristic parts adopt Fisher-type geometry, while the even characteristic parts use the extended field representation of Subiaco-type geometry.\par
+The application converts the arrays into codes with identical parameters and excludes additivity even after arbitrary coordinatewise relabeling. The geometric correspondence, elementary group theory and the finite-geometry lemmas concern the resulting recognition problem.\par
+Payne, The Thas-Fisher generalized quadrangles\par
+Flocks and ovals, Subiaco: A unified construction for quadratic cone geometry\par
+\clearpage
+\phantomsection\label{sec:argument-22}
+\subsection*{\raggedright\color{ink}External projects and portable methods}
+During the search, additional information on AI auxiliary mathematics, quantum programs, and open-ended projects was obtained. For QArena's Pauli question, it is required that all terms be fully covered; the average coverage rate in this paper is only reported directly when there is no missing term, and the corresponding certificate is then issued.\par
+No results were submitted to any external project.\par
+Recent work on formal quantum programs suggests that discovery algorithms, verifiers, and original inputs should be stored separately. This paper separates code generation, direct projection checks, finite parameter compression, and recomputation.\par
+Pauli of QArena completely covers the reference case\par
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Tim Alderson. \emph{Length-Maximal Codes over Arbitrary Alphabets: Structure, Distance Distributions, and Nonexistence}. \href{https://arxiv.org/abs/2604.03784}{arXiv:2604.03784}.
+\end{enumerate}\endgroup
+\end{document}

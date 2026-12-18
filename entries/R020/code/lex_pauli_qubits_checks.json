@@ -1,0 +1,292 @@
+{
+  "status": "PASS",
+  "theorem": "rank(G[H])=|G| rank(H)+flag(H) rank(G); flag(G[H])=flag(G) flag(H)",
+  "field": "GF(2)",
+  "graphScope": "nonempty finite simple graphs",
+  "graphOracle": "input BigInt row reduction; product independently reduced as a dense binary matrix",
+  "exhaustive": {
+    "maxVerticesPerFactor": 4,
+    "labeledGraphs": 75,
+    "orderedPairs": 5625,
+    "flagPairs": {
+      "10": 1404,
+      "11": 1296,
+      "00": 1521,
+      "01": 1404
+    }
+  },
+  "randomized": {
+    "cases": 120,
+    "maxVerticesPerFactor": 10,
+    "seed": "0x21fa981b"
+  },
+  "wrongFormulaWitnesses": [
+    {
+      "name": "omit flag term",
+      "outer": {
+        "n": 2,
+        "rank": 2,
+        "flag": 0
+      },
+      "inner": {
+        "n": 1,
+        "rank": 0,
+        "flag": 1
+      },
+      "actual": 2,
+      "incorrectPrediction": 0
+    },
+    {
+      "name": "always add outer rank",
+      "outer": {
+        "n": 2,
+        "rank": 2,
+        "flag": 0
+      },
+      "inner": {
+        "n": 2,
+        "rank": 2,
+        "flag": 0
+      },
+      "actual": 4,
+      "incorrectPrediction": 6
+    },
+    {
+      "name": "reverse outer and inner roles",
+      "outer": {
+        "n": 2,
+        "rank": 2,
+        "flag": 0
+      },
+      "inner": {
+        "n": 2,
+        "rank": 0,
+        "flag": 1
+      },
+      "actual": 2,
+      "incorrectPrediction": 4
+    }
+  ],
+  "seed": {
+    "words": [
+      "ZZI",
+      "ZII",
+      "IXI",
+      "XII",
+      "XZX",
+      "YZZ",
+      "YYY"
+    ],
+    "unnormalizedNormSquared": [
+      "24",
+      "8"
+    ],
+    "fieldConvention": "a+b sqrt(2)",
+    "expectationNumerators": [
+      {
+        "word": "ZZI",
+        "real": [
+          "-8",
+          "-8"
+        ],
+        "imag": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "word": "ZII",
+        "real": [
+          "-8",
+          "-8"
+        ],
+        "imag": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "word": "IXI",
+        "real": [
+          "-8",
+          "-8"
+        ],
+        "imag": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "word": "XII",
+        "real": [
+          "-8",
+          "-8"
+        ],
+        "imag": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "word": "XZX",
+        "real": [
+          "-8",
+          "-8"
+        ],
+        "imag": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "word": "YZZ",
+        "real": [
+          "-8",
+          "-8"
+        ],
+        "imag": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "word": "YYY",
+        "real": [
+          "-8",
+          "-8"
+        ],
+        "imag": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "exactExpectedValue": "-(1+2sqrt(2))/7"
+  },
+  "powers": [
+    {
+      "m": 1,
+      "vertices": 7,
+      "adjacencyRank": 6,
+      "flag": 1,
+      "qubits": 3,
+      "distinctUnsignedNonidentity": true,
+      "checkedPauliPairs": 21,
+      "stateBlocks": 1,
+      "absoluteExpectation": "((1+2sqrt(2))/7)^1"
+    },
+    {
+      "m": 2,
+      "vertices": 49,
+      "adjacencyRank": 48,
+      "flag": 1,
+      "qubits": 24,
+      "distinctUnsignedNonidentity": true,
+      "checkedPauliPairs": 1176,
+      "stateBlocks": 8,
+      "absoluteExpectation": "((1+2sqrt(2))/7)^2"
+    },
+    {
+      "m": 3,
+      "vertices": 343,
+      "adjacencyRank": 342,
+      "flag": 1,
+      "qubits": 171,
+      "distinctUnsignedNonidentity": true,
+      "checkedPauliPairs": 58653,
+      "stateBlocks": 57,
+      "absoluteExpectation": "((1+2sqrt(2))/7)^3"
+    }
+  ],
+  "oddAntiCycleChecks": {
+    "oddOrdersFrom": 5,
+    "oddOrdersThrough": 35,
+    "count": 16
+  },
+  "seed36": {
+    "labels": [
+      2,
+      9,
+      12,
+      16,
+      29,
+      30,
+      42,
+      44,
+      47,
+      61,
+      65,
+      71,
+      74,
+      88,
+      98,
+      118,
+      129,
+      150,
+      157,
+      158,
+      161,
+      164,
+      170,
+      187,
+      194,
+      196,
+      204,
+      211,
+      214,
+      216,
+      221,
+      222,
+      228,
+      245,
+      248,
+      253
+    ],
+    "encoding": "low 4 bits x; high 4 bits z",
+    "rank": 8,
+    "flag": 0,
+    "commonAnticommutingPauli": {
+      "label": 113,
+      "x": 1,
+      "z": 7
+    },
+    "allPowers": {
+      "vertices": "36^m",
+      "rank": "8*36^(m-1)",
+      "minimumDistinctPauliQubits": "4*36^(m-1)"
+    },
+    "checkedCompressedSquare": {
+      "vertices": 1296,
+      "qubits": 144,
+      "rank": 288,
+      "flag": 0,
+      "distinctUnsignedNonidentity": true,
+      "checkedUnorderedPairs": 839160
+    },
+    "ordinaryTreeSquare": {
+      "qubits": 148,
+      "labelSpanDimension": 288,
+      "spanIsometry": {
+        "dimension": 288,
+        "checkedSymplecticBasisPairs": 41328,
+        "sha256": "39e101b5464dd3a0cce29838fdcb916d9db45da8f094182bc9c093d9f1b65721"
+      },
+      "spectatorQubitsAfterClifford": 4
+    },
+    "stateCompression": "The nondegenerate-span proof gives Clifford plus partial-trace compression preserving every selected absolute expectation. The compressed state need not be product or pure.",
+    "warning": "Direct substitution of the old seed product state into the compressed labels is not the proved state compression."
+  },
+  "boundaries": [
+    "Rank/2 is always a Pauli-qubit lower bound.",
+    "Rank/2 sufficiency for arbitrary labeled vertices permits repeated Pauli labels.",
+    "Distinct unsigned labels need an additional argument; explicitly checked and proved for anti-C7 powers.",
+    "No universal finite power exponent or tomography open question is solved here."
+  ],
+  "sources": [
+    "https://arxiv.org/html/2511.13531v1#A1.SS3",
+    "https://arxiv.org/html/2608.20113#S4.SS4",
+    "https://arxiv.org/html/2608.20113#A1",
+    "https://doi.org/10.1007/s00200-016-0310-y"
+  ],
+  "scriptSha256": "ea80f120548fa25847b8c1683f1641240d6e69df182281640e4ff59c7401565e"
+}

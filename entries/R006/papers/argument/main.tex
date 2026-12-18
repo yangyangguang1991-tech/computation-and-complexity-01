@@ -1,0 +1,720 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R006. Greedy laws on cycles, paths and trees with attached leaves},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R006}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Classical graph algorithms\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R006}{R006}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Greedy laws on cycles, paths and trees with attached leaves\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For \(k \ge 2\) even closure uniformity fails on the cycle of length 3k. We also treat paths, trees of radius at most two and positive activities on trees with a private leaf at every vertex.
+\end{abstract}
+\noindent\textbf{Keywords.} classical graph algorithms, from one event to variation distance.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}A positive distance from uniform sampling on cycles of length 3k}
+For each integer \(k\ge2\) the total variation distance from the uniform law has a strictly positive lower bound on \(C_{3k}\). Excluding induced copies of \(P_5\) does not characterize exact realization.\par
+These results concern one fixed positive rate vector and limits of the induced laws. The qualitative obstruction on \(C_6\) follows from the association argument of Penrose and Sudbury. Fairfax-Ball gives the quantitative lower bound \(4/45\).\par
+\par\medskip\noindent\textbf{Model.}\enspace
+A fresh random choice of the rate vector on each trial would permit mixtures, which enlarge the class of distributions.\par
+
+Fix a finite simple graph \(G\) and rates \(\lambda_v>0\). Draw independent times \(T_v\sim\operatorname{Exp}(\lambda_v)\) and consider vertices in increasing order of time. Accept a vertex if it has no accepted neighbor. Write \(P_\lambda\) for the resulting law and \(U_G\) for the uniform law on maximal independent sets.\par
+We say that \(U_G\) belongs to the closure if there is a sequence of positive rate vectors \(\lambda^{(j)}\) for which \(d_{\mathrm{TV}}(P_{\lambda^{(j)}},U_G)\to0\).\par
+\textbf{Theorem A.} For every integer \(k\ge2\), the uniform law on maximal independent sets of the cycle \(C_{3k}\) lies outside this closure.\par
+Let \(m_n\) denote the number of maximal independent sets of \(C_n\). For every attainable law \(P\), including limits of such laws,\par
+\[d_{\mathrm{TV}}(P,U_{C_{3k}})\ \ge\ \frac{1}{m_{3k}}-\frac1{3^k}>0.\]
+The bounds for \(C_6\) and \(C_9\) are \(4/45\) and \(5/108\), respectively. Optimality of the constants is not asserted.\par
+\textbf{Theorem B.} Absence of an induced \(P_5\) is neither necessary nor sufficient for exact uniformity. The cycle \(C_7\) refutes necessity. A six-vertex graph of independence number two refutes sufficiency.\par
+These results distinguish exact realization from arbitrary approximation and give an infinite family with strictly positive approximation error at every size.\par
+\subsection*{\raggedright\color{ink}Exact probability of an efficient dominating independent set}
+Let I be an independent set whose closed neighborhoods \(\{N[v]\) : \(v\in I\}\) are pairwise disjoint and cover \(V\). This is an efficient dominating set or perfect code in the graph.\par
+\par\medskip\noindent\textbf{Lemma.}\enspace The greedy output is I exactly when, for every \(v\in I,\allowbreak\) the clock \(T_{v}\) is the earliest in its closed neighborhood \(N[v]\). It follows that\par
+\[P_\lambda(I)=\prod_{v\in I}\frac{\lambda_v}{\sum_{u\in N[v]}\lambda_u}.\]
+\textbf{Proof.} If \(I\) is the output, each outside vertex \(u\) must have arrived after its unique neighbor \(v\) in \(I\). Otherwise no accepted neighbor could have blocked \(u\). Conversely, if every \(v\in I\) precedes its neighbors, each such vertex is accepted and all outside vertices are blocked. The events for the disjoint neighborhoods are independent. In each block the probability of being first is the rate divided by the sum of the block rates. \hfill\(\square\)\par
+The product formula uses the partition into closed neighborhoods. General maximal independent sets need not admit such a partition.\par
+\subsection*{\raggedright\color{ink}\(C6\)’s product obstacles}
+The maximal independent sets of \(C_6\) consist of the three opposite pairs \(\{1,4\},\{2,5\},\{3,6\}\) and the two alternating triples \(\{1,3,5\},\{2,4,6\}\). Each pair satisfies the partition condition.\par
+\phantomsection\label{sec:argument-2}
+Write \(N_v=\lambda_{v-1}+\lambda_v+\lambda_{v+1}\) with indices modulo six. The three pair probabilities are\par
+\[p_{14}=\frac{\lambda_1\lambda_4}{N_1N_4},\qquad p_{25}=\frac{\lambda_2\lambda_5}{N_2N_5},\qquad p_{36}=\frac{\lambda_3\lambda_6}{N_3N_6}.\]
+The arithmetic--geometric mean inequality gives\par
+\[p_{14}p_{25}p_{36}=\frac{\prod_v\lambda_v}{\prod_v N_v}\le 3^{-6}=\frac1{729}.\]
+Indeed, \(N_v\ge3(\lambda_{v-1}\lambda_v\lambda_{v+1})^{1/3}\). Each rate appears in three consecutive neighborhoods. Multiplying gives\par
+\[\prod_v N_v\ge3^6\prod_v\lambda_v.\]
+Under the uniform law the product is \(1/125\), exceeding \(1/729\). The product inequality is closed under convergence of the probabilities. At least one pair has probability at most \(1/9\), so the singleton event corresponding to that pair yields\par
+\[d_{\mathrm{TV}}(P,U_{C_6})\ge\frac15-\frac19=\frac4{45}.\]
+No symmetry or uniform bound on the rates is required.\par
+\subsection*{\raggedright\color{ink}Cycles of length divisible by three}
+For \(j=0,1,2\), let \(I_j\) consist of the vertices of \(C_{3k}\) congruent to \(j\) modulo three. Each is an efficient dominating independent set. Multiplying the three product formulas gives\par
+\[\prod_{j=0}^2P_\lambda(I_j)=\frac{\prod_v\lambda_v}{\prod_v(\lambda_{v-1}+\lambda_v+\lambda_{v+1})}\le3^{-3k}.\]
+Hence at least one \(I_j\) has probability at most \(3^{-k}\), whereas each has uniform probability \(1/m_{3k}\). It remains to prove \(m_{3k}<3^k\).\par
+\par\medskip\noindent\textbf{The Perrin recurrence.}\enspace
+A maximal independent set corresponds to a cyclic binary word with exactly one or two zeros between successive ones. Record the number of consecutive zeros since the most recent one in the direction of traversal. The states are \(0,1,2\), and the permitted transitions are \(0\to1\), \(1\to0\), \(1\to2\), \(2\to0\). Their matrix is\par
+\[T=\begin{pmatrix}0&1&0\\1&0&1\\1&0&0\end{pmatrix}.\]
+For \(n\ge3\), labeled cyclic words correspond bijectively to closed walks with the starting position fixed. The ones are exactly the visits to state zero. Thus \(m_n=\operatorname{tr}(T^n)\). Direct multiplication gives \(T^3=T+I\), so\par
+\[m_n=m_{n-2}+m_{n-3}\quad(n\ge6),\qquad (m_3,m_4,m_5)=(3,2,5).\]
+This is the classical Perrin count. The derivation makes the probability bound self-contained.\par
+The initial values satisfy \(m_n\le3^{n/3}\) for \(3\le n\le5\), strictly for \(n=4,5\). Induction gives, for \(n\ge6\),\par
+\[m_n\le3^{(n-2)/3}+3^{(n-3)/3}
+=3^{n/3}(3^{-2/3}+1/3)<3^{n/3}.\]
+The final inequality follows from \(3^{1/3}<2\). Substitution of \(n=3k\) proves Theorem A. The product inequality persists under limits and applies to the odd cycles \(C_9,C_{15},\ldots\) as well as to the even cycles \(C_6,C_{12},\ldots\).\par
+\subsection*{\raggedright\color{ink}Attribution of the six-cycle bound to Fairfax-Ball}
+Penrose and Sudbury, \href{https://arxiv.org/abs/math/0503519}{Theorem~5 and Section~5}, prove positive association on the same side of a bipartite graph and negative correlation across the sides in blocking random sequential adsorption with independent, identically distributed arrivals. Here is the extension of the parity argument to unequal rates.\par
+Let \(L,R\) be the two sides. Move one arrival in \(L\) earlier. The accepted set in \(L\) can only grow and that in \(R\) can only shrink. To see this, couple the two orders and induct through their common arrivals. Inclusion is preserved since each new decision depends only on accepted neighbors on the opposite side. At the original arrival time of the moved vertex, an earlier rejection is permanent because the blocking neighbor had already arrived in both orders. Delaying an arrival in \(R\) gives the same monotonicities by reversing the comparison and interchanging sides.\par
+Thus the indicators on \(L\) are increasing and those on \(R\) decreasing in the coordinates \(Z_v=-T_v\) for \(v\in L\) and \(Z_v=T_v\) for \(v\in R\). Harris's inequality for a product measure gives nonpositive covariance across the two sides, without requiring identical marginal distributions.\par
+\phantomsection\label{sec:argument-3}
+Under \(U_{C_6}\), each of vertices \(1\) and \(4\) is present with probability \(2/5\), and their joint probability is \(1/5\). Their covariance is \(1/5-(2/5)^2=1/25>0\). Since the vertices are on opposite sides and nonpositive covariance is a closed condition, the association argument excludes even asymptotic uniformity.\par
+The arithmetic–geometric mean argument recovers the lower bound 4/45 for the six-cycle, proved directly by Fairfax-Ball. The argument also applies to nonbipartite cycles of length divisible by three, including the nine-cycle.\par
+\par\medskip\noindent\textbf{Necessity fails on the seven-cycle. The closed neighborhoods of two vertices cover at most six vertices, so every maximal independent set of \(C_7\) has size at least three. The independence number is three. The cyclic gaps must be \(2,2,3\), and the seven sets form a single rotation orbit.}\enspace
+Equal rates are invariant under rotations, giving each maximal independent set probability \(1/7\). Five consecutive vertices induce a copy of \(P_5\).\par
+\subsection*{\raggedright\color{ink}A graph without an induced five-vertex path}
+Let \(H\) be the cycle \(x,z,w,y,x\) with leaves \(a,b\) attached to \(x,y\), respectively, and put \(G=\overline H\). As \(H\) is triangle-free with no isolated vertices, its six edges are precisely the maximal independent sets of \(G\).\par
+In particular \(\alpha(G)=2<\alpha(P_5)=3\), so \(G\) has no induced \(P_5\).\par
+Use each vertex name for its rate, let \(S\) be the sum of all rates and put \(N_v=\sum_{u\in N_H(v)}\lambda_u\). If \(u\) arrives first, the remaining candidates are its neighbors in \(H\). They form a clique in \(G\), so exactly one more vertex is accepted. Conditioning on which endpoint arrives first gives, for \(uv\in E(H)\),\par
+\[p_{uv}=\frac{\lambda_u\lambda_v}{S}\left(\frac1{N_u}+\frac1{N_v}\right).\]
+Put \(A=1/(x+w)\), \(B=1/(z+y)\), \(C=1/(a+z+y)\), \(D=1/(b+x+w)\). These are the reciprocals of \(N_z,N_w,N_x,N_y\), respectively.\par
+Positivity of \(a,b\) implies \(C<B\) and \(D<A\).\par
+Consequently the four cycle edges satisfy\par
+\[\begin{aligned}p_{xy}p_{zw}-p_{xz}p_{yw}&=\frac{xyzw}{S^2}\big[(C+D)(A+B)-(C+A)(D+B)\big]\\
+&=\frac{xyzw}{S^2}(A-D)(C-B)<0.\end{aligned}\]
+Uniform probabilities \(1/6\) would give a zero determinant. This contradiction proves the other direction of Theorem B.\par
+The uniform law nevertheless lies in the closure. For a bipartition \(L,R\) of \(H\), give rates \(M\deg_H(v)\) on \(L\) and unit rates on \(R\). As \(M\to\infty\), the first vertex lies in \(L\) with probability tending to one. Conditional on this event, vertex \(v\in L\) is chosen with probability \(\deg_H(v)/6\). Its surviving neighbors have equal rates. Each incident edge is therefore selected with limiting probability \(1/6\).\par
+The same construction works for the complement of any nonempty bipartite graph without isolated vertices. Replace \(6\) by \(|E(H)|\) in the calculation. Exact realization at finite positive rates need not follow.\par
+\subsection*{\raggedright\color{ink}Mixtures of rate vectors}
+For a prescribed maximal independent set \(I\), give its vertices rate \(M\) and all other vertices rate one. For each inside--outside pair, the outside vertex arrives first with probability \(1/(M+1)\). By the union bound the probability of any such inversion is at most \(|I|\,|V\setminus I|/(M+1)\). In the absence of inversions all of \(I\) arrives before the other vertices and maximality blocks the rest.\par
+Choose \(I\) at random according to any desired target law and use its rate vector. The bound tends to zero, so mixtures approximate any law on maximal independent sets, including the uniform law.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Finite checks}
+Enumerate all vertex subsets of \(C_n\) for \(3\le n\le18\). Test maximality directly and compare the resulting counts with the Perrin recurrence.\par
+For each of \(C_3,C_6,C_9,C_{12},C_{15}\), evaluate the full output law by conditioning on the first accepted vertex for ten rate vectors. The fifty cases check the efficient domination formula and the product bound.\par
+For equal rates on \(C_7\), each of the seven outputs has probability \(1/7\).\par
+For the six-vertex complement graph, one hundred rate vectors test all six probabilities and the strict determinant identity.\par
+Use integer matrix operations to verify \(T^{3}=T+I\).\par
+The analytic arguments establish the infinite-family statements independently of the finite checks. In particular, 4/45 is a lower bound for the six-cycle. The exact infimum of total variation is not determined.\par
+Penrose and Sudbury, Sections 2.1–2.2, Theorem 5 and Section 5, explain the equivalence between random order and identically distributed exponential clocks and give a Harris-type correlation argument for bipartite graphs. The qualitative obstruction on \(C_{6}\) must be interpreted in light of this and the direct six-cycle result cited above.\par
+Dall’Asta, Pin and Ramezanpour, Statistical Mechanics of Maximal Independent Sets, Section VII.A, describe the uniform choice of the next vertex and the resulting output statistics. The inverse problem here allows fixed unequal rates.\par
+Kryven–Versendaal–de Vries 2026, \S{}3.2.1, and Proposition3.8: Sufficient conditions for the structure of ordinary greedy uniformity.\par
+Its proposition is not a theorem stating that "any graph can achieve uniformity at a static rate", and it does not provide a necessary and sufficient classification for this counterexample.\par
+Fairfax-Ball 2026, \S{}3, and \S{}9: Study the uniform vertex arrangement, strict obstacles on trees, and broader graph classes. Its sequential certificate is a well-known foundation; our closed neighborhood certificate should not be presented as original.\par
+The count of maximal independent sets on a cycle is the classical Perrin sequence. The comparison uses the explicit counting references below. The reference to F\"uredi is bibliographic only.\par
+Uniform arrival order and uniform output on maximal independent sets are distinct distributions. Likewise, assigning weights to the target law differs from choosing unequal arrival rates.\par
+
+
+\phantomsection\label{sec:argument-5}
+Precise check script \(\cdot\) check result\par
+The classification below concerns trees of radius at most two. It makes no assertion about arbitrary trees.\par
+\subsection*{\raggedright\color{ink}Conclusion and Model}
+On a finite simple graph let the arrival times \(T_v\sim\operatorname{Exp}(\lambda_v)\) be independent, with \(\lambda_v>0\). Process vertices in increasing order of arrival and accept a vertex if it has no previously accepted neighbor. A maximal independent set (MIS) admits no further vertex. A maximum independent set has largest possible cardinality.\par
+Theorem A (Complete family classification). For any nonempty finite tree \(T,\allowbreak\) if radius\((T)\le 2,\allowbreak\) equivalently diameter\((T)\le 4,\allowbreak\) then there exists a static positive rate \(\lambda\) such that \(G_{\lambda}\) is exactly uniform over all MIS, provided diameter\((T)\le 3.\) On the other hand, the uniform MIS distribution of each tree in this family belongs to the closure of \(\{G_{\lambda}:\allowbreak\allowbreak \lambda >0\}.\)\par
+Therefore, all trees with a diameter of four possess a strict exact/closure separation; not only P5, but also the size of the leaf groups and the direct number of leaves at the center are arbitrary. The conclusion does not involve a mixed model with randomly selected rate vectors per run.\par
+Mechanism theorem \(B\). The non-central output probability of a radius-two tree is an independent Bernoulli product law, multiplied by a strictly log-concave "central no-preempt" factor. It yields a strict second-order cross-product inequality for all parameters.\par
+Conclusion \(C\). If the center contains at least one direct leaf and at least two leaf-bearing branches, then any product weight distribution with a positive vertex activity degree MIS cannot be precisely achieved using a static positive exponential rate; however, all such target distributions belong to the closure of the static rate output law. If the center has no direct leaves, but at least three leaf branches exist, then there is also no exact product weight distribution for the activity levels; this paper does not claim that all activity level targets in the latter case can be achieved through closure.\par
+Parametrization of maximal independent sets. Choose a center \(c\) within distance two of every vertex. Its neighbors split into two classes. The first consists of \(l\ge 0\) leaves adjacent to \(c,\allowbreak\) denoted by \(D\).\par
+\(m\) non-leaf neighbors \(v_{i},\allowbreak\) and each \(v_{i}\) is connected to another nonempty leaf group \(L_{i},\allowbreak\) with group size \(k_{i}\ge 1.\)\par
+There are no other edges. If \(m\ge 2,\allowbreak\) then the diameter of the graph is exactly four; otherwise, these parameters yield a tree with a diameter at most three. The unique center of any diameter-four tree satisfies \(m\ge 2.\)\par
+Let the rate of \(c\) be \(\gamma >0;\allowbreak\) the sum of the rates of \(D\) is \(\delta\allowbreak (\delta =0\) when \(l=0,\allowbreak \delta >0\) when \(l>0);\allowbreak\) the rate of \(v_{i}\) is \(b_{i}>0;\allowbreak\) the sum of the rates of \(L_{i}\) is \(a_{i}>0\). Let it be\par
+\(r_{i} = a_{i}+b_{i},\allowbreak p_{i} = b_{i}/\allowbreak r_{i},\allowbreak q_{A} = \prod _{i\in A}p_{i}\allowbreak \prod _{i\notin A}(1-p_{i}),\allowbreak r_{A} = \sum_{i\in A}r_{i},\allowbreak f(x) = x/\allowbreak (\gamma +x).\)\par
+The only MIS that contains \(c\) is \(I_{c}=\{c\}\cup \bigcup _{i}\allowbreak L_{i}\). The candidate output without \(c\) is encoded as \(A\subseteq [m]:\allowbreak\)\par
+\par\smallskip{\centering\noindent \(I_{A} = D\allowbreak \cup\allowbreak \{v_{i}:\allowbreak i\in A\}\allowbreak \cup\allowbreak \bigcup _{i\notin A}L_{i}.\)\par}\smallskip
+\phantomsection\label{sec:argument-6}
+If \(l>0,\allowbreak\) and all A are equal to MIS, then the total is \(2^{m}+1\). If \(l=0,\allowbreak\) and exactly \(A\ne \emptyset\) is required to control \(c,\allowbreak\) then the total is \(2^{m}\) (including \(I_{c}).\)\par
+The total number of isolated single-vertex cases for \(m=l=0\) is also given by the latter.\par
+\paragraph{Output law for unequal rates.} For each admissible \(I_A\) the output probability is given by\par
+{\small\noindent\hspace*{1em}\(P_{\lambda}(I_{A}) = q_{A}\allowbreak \cdot\allowbreak (\delta +r_{A})/\allowbreak (\gamma +\delta +r_{A}) = q_{A}\allowbreak f(\delta +r_{A}).\allowbreak (1)\)\par}
+And\par
+{\small\noindent\hspace*{1em}\(P_{\lambda}(I_{c}) = \sum_{A\subseteq [m]}\allowbreak q_{A}\allowbreak \gamma /\allowbreak (\gamma +\delta +r_{A}).\allowbreak (2)\)\par}
+\par\medskip\noindent\textbf{Proof.}\enspace Let \(X_{i}=T_{v_{i}},\allowbreak Y_{i}=\min _{u\in L_{i}}T_{u}.\allowbreak Y_{i}\) is an exponential variable of rate \(a_{i},\allowbreak\) and the clock groups of different branches, \(c\) and \(D,\allowbreak\) are independent. \(c\) is temporarily removed, and the choice of branch \(i\) is determined by \(B_{i}=1[X_{i}<Y_{i}];\allowbreak\) these \(B_{i}\) are independent, with parameter \(p_{i}\). Let \(M_{i}=\min (X_{i},\allowbreak Y_{i}).\) The direct density of exponential competition is calculated as\par
+{\small\noindent\hspace*{1em}\(P(B_{i}=1,\allowbreak M_{i}\in dt)=b_{i}\allowbreak \exp (-r_{i}\allowbreak t)dt\)\par}
+{\small\noindent\hspace*{1em}\(=p_i r_i\exp(-r_it)\,dt,\)\par}
+Similarly for the zero branch, so \(M_{i}\) and \(B_{i}\) are independent, and \(M_{i}\sim\)Exp\((r_{i}).\) Here, minimum time and winner independence is used; it cannot be applied unconditionally to any non-exponential clock.\par
+Now return to \(c\). Given that all \(B_{i}\) form set A, the necessary and sufficient condition for \(c\) to be accepted is: it precedes the earliest leaf in \(D,\allowbreak\) and precedes \(M_{i}\) of each \(i\in A.\) The branch of \(B_{i}=0\) is blocked by the outer leaf before blocking \(v_{i},\allowbreak\) but not \(c\). If \(c\) is never accepted, the final result of the branch is the counterfactual \(B_{i};\allowbreak\) if \(c\) is accepted, then all branches ultimately become \(L_{i}\). Therefore, after providing A, \(c\) competes with the total rate \(\delta +r_{A}\) for an independent blocking clock, and its winning probability is \(\gamma /\allowbreak (\gamma +\delta +r_{A}).\) This proves (1) and (2). When \(l=0,\allowbreak A=\emptyset\) occurs, \(c\) wins, correctly explaining that \(I_{A}\) does not constitute output. Conclusion.\par
+Equation (1) depends solely on the total rate of each leaf group. Therefore, any group size can be precisely achieved by assigning positive rates, without mistakenly treating the leaf groups as having to arrive simultaneously.\par
+\subsection*{\raggedright\color{ink}Strict sign of the cross product}
+Take different \(i,\allowbreak j\) and A that do not intersect each other; let \(x=\delta +r_{A}\) and \(r=r_{i},\allowbreak s=r_{j}\) be those values. All four non-central outputs are valid, and \(x>0,\allowbreak\) the independent product factor \(q,\allowbreak\) exactly cancels out. Therefore\par
+{\small\noindent\hspace*{1em}\(P(I_{A})\allowbreak P(I_{A\cup \{i,\allowbreak j\}})\)\par}
+{\small\noindent\hspace*{1em}\(<\allowbreak P(I_{A\cup \{i\}})\allowbreak P(I_{A\cup \{j\}}).\allowbreak (3)\)\par}
+The reason is that the second derivative of log \(f\) is \(-1/\allowbreak x^{2}+1/\allowbreak (\gamma +x)^{2}<0.\) It is also possible to avoid calculus altogether:\par
+{\small\noindent\hspace*{1em}\(f(x+r)f(x+s)-f(x)f(x+r+s)\)\par}
+{\small\noindent\hspace*{1em}\(=\allowbreak \gamma rs(2x+\gamma +r+s)\) /\par}
+{\small\noindent\hspace*{1em}\([(x+\gamma )(x+\gamma +r)(x+\gamma +s)(x+\gamma +r+s)] > 0.\allowbreak (4)\)\par}
+The difference in (4) remains strictly positive at \(x=0\). In that case \(I_{\emptyset}\) is inadmissible. The uniformity condition applies only to feasible maximal independent sets.\par
+\paragraph{Diameter four.} This case corresponds to \(m\ge2\). We distinguish two possibilities.\par
+\(l>0,\allowbreak \delta >0;\allowbreak\) (3) can take \(A=\emptyset\) and any \(i\ne j.\) If all MIS are equal, then all four values should be \(1/\allowbreak (2^{m}+1).\) The product of the left and right values should be equal, which contradicts the strict inequality.\par
+\(l=0\). The four-item relationship of \(A=\emptyset\) cannot be directly used. Assume that all \(2^{m}\) valid MIS values are uniform. For each \(i,\allowbreak\) select \(j\ne i;\allowbreak\) based on \(P(I_{j})=P(I_{i,\allowbreak j})\) and (1), there is\par
+\phantomsection\label{sec:argument-7}
+\par\smallskip{\centering\noindent \(p_{i}/\allowbreak (1-p_{i}) = f(r_{j})/\allowbreak f(r_{i}+r_{j}) < 1,\allowbreak\)\par}\smallskip
+Therefore, each \(p_{i}<1/\allowbreak 2.\) On the other hand, it is given by \(\gamma >0\) and \(r_{A}>0,\allowbreak\)\par
+{\small\noindent\hspace*{1em}\(\sum_{A\ne \emptyset}\allowbreak P(I_{A})\)\par}
+{\small\noindent\hspace*{1em}\(=\allowbreak \sum_{A\ne \emptyset}\allowbreak q_{A}\allowbreak f(r_{A})\)\par}
+{\small\noindent\hspace*{1em}\(<\allowbreak \sum_{A\ne \emptyset}q_{A}\)\par}
+{\small\noindent\hspace*{1em}\(=\allowbreak 1-\prod _{i}(1-p_{i})\)\par}
+{\small\noindent\hspace*{1em}\(<\allowbreak 1-2^{-m}\).\par}
+And the uniformity requirement requires that the total mass be exactly \((2^{m}-1)/\allowbreak 2^{m};\allowbreak\) this is a contradiction. This proof covers \(m=2,\allowbreak i.e.,\allowbreak\) P5 and any external leaf expansion, as well as all larger values of \(m\).\par
+\paragraph{Sufficiency for diameter at most three.}
+The isolated vertex has only one MIS. The two MISs in the star diagram represent the center and all the leaves; setting the center rate equal to the sum of all leaf rates will yield each respective value\par
+\par\smallskip{\centering\noindent \(1/\allowbreak 2.\)\par}\smallskip
+Any true binary star contains two adjacent centers, and each has a nonempty leaf group. Take the four aggregation rates as "left leaf group — left center — right center — right leaf group"\par
+\par\smallskip{\centering\noindent \((14,\allowbreak 10,\allowbreak 9,\allowbreak 12).\)\par}\smallskip
+Equivalently, in the above parametrization, \(m=1\) and \(a_{1}=14,\allowbreak b_{1}=10,\allowbreak \gamma =9,\allowbreak \delta =12.\) Equation (1) gives\par
+\(P(I_{\emptyset}) =\) (14/24)(12/21) \(=\) 1/3, \(P(I_{1}) =\) (10/24)(36/45) \(=\) 1/3,\par
+The remaining \(P(I_{c})=1/\allowbreak 3.\) 14 and 12 can be arbitrarily allocated to the corresponding leaf groups. Trees with a diameter of at most three are isolated vertices, stars, or double stars, so the precise part is closed.\par
+\subsection*{\raggedright\color{ink}Closure Construction: A family of deterministic rate vectors, without additional mixing}
+Only \(m\ge 2\) needs to be handled; the solution for the smaller diameter already has an exact value. For \(\varepsilon >0,\allowbreak\) all actual vertex rates are strictly positive; the given total rate for each leaf group can be positively allocated.\par
+There is no direct leaf \((\delta =0).\) Take \(\gamma =\varepsilon ,\allowbreak a_{i}=b_{i}=1.\) Let \(N=2^{m}\). For \(A\ne \emptyset ,\allowbreak\)\par
+\par\smallskip{\centering\noindent \(P_{\varepsilon}(I_{A}) = (1/\allowbreak N)\cdot 2|A|/\allowbreak (\varepsilon +2|A|)\allowbreak \to\allowbreak 1/\allowbreak N.\)\par}\smallskip
+\(P_{\varepsilon}(I_{c})\) tends to \(1/\allowbreak N\) after normalization. This is the limit where the center is slower than the branch. The total variation distance is exactly\par
+{\small\noindent\hspace*{1em}\(\mathrm{TV}(G_{\varepsilon},\allowbreak U) = (1/\allowbreak N)\allowbreak \sum_{a=1}^{m}\allowbreak C(m,\allowbreak a)\allowbreak \varepsilon /\allowbreak (\varepsilon +2a)\)\par}
+{\small\noindent\hspace*{1em}\(\le\allowbreak (1-1/\allowbreak N)\allowbreak \varepsilon /\allowbreak (\varepsilon +2) \le \varepsilon /\allowbreak 2.\allowbreak (5)\)\par}
+There is a direct leaf \((\delta >0).\) Take \(\gamma =1,\allowbreak \delta =N,\allowbreak a_{i}=b_{i}=\varepsilon .\) Then\par
+\par\smallskip{\centering\noindent \(P_{\varepsilon}(I_{A}) = (1/\allowbreak N)(N+2\varepsilon |A|)/\allowbreak (N+1+2\varepsilon |A|)\allowbreak \to\allowbreak 1/\allowbreak (N+1).\)\par}\smallskip
+\(P_{\varepsilon}(I_{c})\) also tends to \(1/\allowbreak (N+1).\) This is the limit where the central / direct branch competes faster than the other branches. Its total variation distance is exactly\par
+{\small\noindent\hspace*{1em}\(\mathrm{TV}(G_{\varepsilon},\allowbreak U) = (1/\allowbreak N)\allowbreak \sum_{a=1}^{m}\allowbreak C(m,\allowbreak a)\)\par}
+{\small\noindent\hspace*{1em}\(\cdot\allowbreak 2\varepsilon a\allowbreak /\allowbreak [(N+1)(N+1+2\varepsilon a)]\)\par}
+{\small\noindent\hspace*{1em}\(\le\allowbreak \varepsilon m/\allowbreak (N+1)^{2}.\allowbreak (6)\)\par}
+Both involve varying the predetermined \(\lambda (\varepsilon )\) on a fixed graph; no set of rates is randomly selected based on the target MIS, and no mixed sampling of multiple samplers is achieved through an additional shared random number.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Stronger obstacle in the weighted distribution of the product of positive activity degrees}
+Given the positive activity degree \(w_{v}\) and the goal \(\mu _{w}(I)\allowbreak \propto\allowbreak \prod _{v\in I}w_{v},\allowbreak\) the support can be limited to all MIS. Its non-central output weights are\par
+\(\mu _{w}(I_{A}) = K\prod _{i\in A}\theta _{i},\allowbreak \theta _{i} = w_{v_{i}}/\allowbreak \prod _{u\in L_{i}}w_{u},\allowbreak\)\par
+in the form, thus all four valid terms satisfy the cross-product equation. If \(l>0,\allowbreak m\ge 2,\allowbreak\) take \(A=\emptyset ,\allowbreak\) and (3) contradicts. If \(l=0,\allowbreak m\ge 3,\allowbreak\) take A as the single-element set of the third branch that does not belong to the selected \(i,\allowbreak j;\allowbreak\) the four terms remain valid, and \(x>0\) yields the same contradiction. This proves that the impossible part of the conclusion \(C\) is impossible.\par
+When \(l>0,\allowbreak\) there exists a closure construction for all activity degree targets. Let \(\beta =\mu _{w}(I_{c}),\allowbreak\) and let \(t_{i}=\theta _{i}/\allowbreak (1+\theta _{i}).\) The condition is for non-central output; the target A is an independent Bernoulli set of parameter \(t_{i}\). Let\par
+\(\gamma =\beta ,\allowbreak \delta =1-\beta ,\allowbreak b_{i}=\varepsilon\allowbreak t_{i},\allowbreak a_{i}=\varepsilon (1-t_{i}).\)\par
+Equation (1) causes the non-central probability to approach \((1-\beta )\prod t_{i}^{1_{A}}(1-t_{i})^{1-1_{A}},\allowbreak\) while the central probability approaches \(\beta ,\allowbreak\) which is exactly the desired outcome. All parameters are strictly positive at \(\varepsilon >0.\) This indicates that on the same infinite family, the entire positive activity degree target family exhibits exact/closure separation.\par
+\subsection*{\raggedright\color{ink}Exact finite verification}
+The command node \nolinkurl{verify_radius2.cjs} checks 45 graphs with \(m\le 3,\allowbreak\) leaf groups of size 1 or 2, and 0, 1 or 2 direct leaves.\par
+135: The entire output distribution under the heterogeneous rate, consisting of 855 nonzero output probabilities, which are exactly equal to (1)—(2);\par
+72 strict cross-product checks;\par
+16 binary stars with different sizes of leaf groups, and all given integer scaling rates are precisely uniform;\par
+15 examples are consistent with the existing rate formula mixed-spider;\par
+10 examples of \(\varepsilon =1/\allowbreak 1000\) closures verify the given exact total variation upper bound.\par
+Finite check does not replace the above proof for all positive rates and any graph size.\par
+Fairfax-Ball, Sections 4, 5 and 9, characterizes exact uniformity on trees with independent identically distributed priorities. Only $K_1$ and $K_2$ are uniform. The mixed-spider probabilities of Section 5 agree with (2)--(3). Setting $k_i=1$ and all rates equal to one in (1) gives $q_j=(\ell+2j)/[2^m(\ell+2j+1)]$. The formula in this special case and the deletion and reinsertion of the center are prior results.\par
+\phantomsection\label{sec:argument-9}
+The comparison with Percus on the inhomogeneous inverse problem for tree lattices and with Šamaj and Percus is incomplete. Priority for the specific construction has not been established.\par
+\subsection*{\raggedright\color{ink}Limits of the classification}
+The classification covers trees of radius at most two. It does not classify all trees of diameter at least five. An induced five-vertex path alone does not imply failure, and the obstruction does not apply to arbitrary priority distributions.\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}A constructive closure family and a sharp obstruction for static random greedy sampling on trees}
+Closure under static exponential sampling\par
+For any tree corona the law on maximal independent sets specified by arbitrary positive activities can be approximated using independent exponential clocks with fixed rates. The total variation error is at most \((n-1)\varepsilon /\allowbreak (1+\varepsilon ).\) The path classification, seven-vertex counterexample and strict two-point association do not give a classification of all trees.\par
+Static random greedy on trees: a constructible closure family and strict boundary\par
+The result concerns the specified family and rate model. A classification of exact realizability for arbitrary trees remains open. No priority claim is made.\par
+\subsection*{\raggedright\color{ink}Model and three different problems}
+For each vertex \(v\) of the finite simple graph \(G,\allowbreak\) one independent exponential clock \(T_{v}\) with rate \(\lambda _{v}>0\) is selected. In the clock order, if \(v\) has no selected neighbors, \(v\) is selected. Finally, a maximal independent set (MIS, not a maximal independent set) is produced. The probability distribution is denoted by \(P_{\lambda}.\)\par
+Exact realization means that some finite positive rates satisfy \(P_{\lambda}=\mu .\) Realization in the closure means that some deterministic sequence of positive rates \(\lambda (k)\) satisfies \(\mathrm{TV}(P_{\lambda}(k),\allowbreak \mu )\to 0,\allowbreak\) where \(\mathrm{TV}(P,\allowbreak Q)=\tfrac12 \sum_{I}|P(I)-Q(I)|.\) Each run uses a single predetermined set of rates, without adaptation during the run or initial random selection of a rate vector.\par
+Randomly mixed multiple sets of rates form a larger model: first randomly select the target MIS, and then set its vertex clock very fast, allowing the generation of any MIS distribution within the closure. The constraints and constructions presented in this paper are not applicable when adding this additional shared randomization to the model.\par
+2. Main Theorem: For any tree with corona vertices, a closure implementation satisfying all positive activity targets exists; let \(H\) be a finite tree with \(n\ge 1\) vertices. For each \(v\in V(H)\) vertex, a private leaf \(\ell _{v}\) is added, resulting in \(G=H\circ K_{1}.\) A positive activity value \(w_{u}\) is assigned to each vertex \(G\). The goal is to achieve this on all MIS elements\par
+\par\smallskip{\centering\noindent \(\mu (I) = (\prod _{u\in I}\allowbreak w_{u})\allowbreak / \sum_{J is \mathrm{MIS}}\allowbreak \prod _{u\in J}\allowbreak w_{u}\).\par}\smallskip
+\par\medskip\noindent\textbf{Theorem.}\enspace For any \(0<\varepsilon <1,\allowbreak\) a set of static positive exponential rates \(\lambda (\varepsilon )\) can be explicitly computed, such that\par
+\par\smallskip{\centering\noindent \(\mathrm{TV}(P_{\lambda}(\varepsilon ),\allowbreak \mu ) \le \min \{1,\allowbreak (n-1)\varepsilon /\allowbreak (1+\varepsilon )\}.\)\par}\smallskip
+Therefore, all the above \(\mu s\) lie within the closure of the static rate output distribution. Taking \(w_{u}=1\) yields a uniform MIS. The shape and diameter of the tree \(H\) are not restricted.\par
+2.1 classical corona correspondence and tree decomposition\par
+Each MIS must select exactly one vertex in \(\{v,\allowbreak \ell _{v}\}:\allowbreak\) they cannot both be selected, otherwise they are not independent; they cannot both be omitted, otherwise the private leaves are not dominated. The selected original vertex set \(S\) must be independent in \(H;\allowbreak\) conversely, any independent set \(S\subseteq V(H)\) yields MIS\par
+\par\smallskip{\centering\noindent \(I(S)=S\allowbreak \cup\allowbreak \{\ell _{v}:\allowbreak v\notin S\}.\)\par}\smallskip
+The standard correspondence for a corona identifies the target with the hard-core law on \(H\). The activity at each original vertex is the ratio of its weight to the weight of its pendant neighbor.\par
+\phantomsection\label{sec:argument-11}
+Choose any root of \(H\). Let \(d(v)\) be the depth, and \(C(v)\) be the child set. In the subtree rooted at \(v,\allowbreak\) use \(Z_{v}^{0}\) and \(Z_{v}^{1}\) to represent the sum of weights for \(v\)’s original vertices that are not selected, and / that are selected. Compute from the bottom up\par
+\(Z_{v}^{0} = w_{\ell_v}\allowbreak \prod _{u\in C(v)}(Z_{u}^{0}+Z_{u}^{1}),\allowbreak Z_{v}^{1} = w_{v}\allowbreak \prod _{u\in C(v)}\allowbreak Z_{u}^{0},\allowbreak p_{v} = Z_{v}^{1}/\allowbreak (Z_{v}^{0}+Z_{v}^{1}) \in\) (0,1).\par
+In the first formula, \(\ell _{v}\) is chosen; in the second formula, \(v\) is chosen, and every original vertex of each child is forced to be absent. The empty product equals 1.\par
+Draw independent \(B_v\sim\operatorname{Bernoulli}(p_v)\). Process the rooted tree from the root to the leaves. If the parent of \(v\) was selected, take the private leaf \(\ell_v\). Otherwise take \(v\) for \(B_v=1\) and \(\ell_v\) for \(B_v=0\). The root follows the latter rule. The two subtree weights give the conditional law in the free case and only state 0 is feasible in the forced case. Conditional independence of the daughter subtrees completes the induction.\par
+\paragraph{Implementing ancestral sampling with fixed rates.} Assign the following rates to the original vertex \(v\) and its private leaf \(\ell_v\).
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+\(\lambda _{v}\) & \(=\allowbreak p_{v}\allowbreak \varepsilon ^{d(v)},\allowbreak\)\\
+\(\lambda _{\ell_v}\) & \(=\allowbreak (1-p_{v})\allowbreak \varepsilon ^{d(v)}.\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Write \(M_v=\min(T_v,T_{\ell_v})\) and \(B_v=\mathbf 1\{T_v<T_{\ell_v}\}\). The exponential race gives\par
+\[M_v\sim\operatorname{Exp}(\varepsilon^{d(v)}),\qquad B_v\sim\operatorname{Bernoulli}(p_v).\]
+The pairs \((M_v,B_v)\) are independent across vertices. Within each pair the minimum is independent of the winning label. Indeed,\par
+\[\Pr(B_v=1,M_v\in dt)=p_v\varepsilon^{d(v)}e^{-\varepsilon^{d(v)}t}\,dt,\]
+and replacing \(p_v\) by \(1-p_v\) gives the density for the other winner. Define the event\par
+\[E=\{M_v<M_u\ \text{for every edge from a parent }v\text{ to a child }u\}.\]
+This event depends only on the minima and is therefore independent of the entire vector of winning labels. On \(E\), consider the pairs in order of increasing minimum. At time \(M_v\) no child of \(v\) has arrived. The selection status of the parent, if any, is already determined.\par
+If the parent was selected, it blocks \(v\). The private leaf has no other neighbor and is eventually selected, even if its own clock rings after those of some descendants.\par
+At the root or when the parent was excluded, both members of the pair are available. The first arrival is selected and excludes the other member. This applies also when the parent was itself blocked by the grandparent.\par
+Induction from the root now gives the ancestral rule with the original independent Bernoulli variables. Thus\par
+\[\mathcal L(\text{greedy output}\mid E)=\mu.\]
+For some probability law \(\nu\), we have \(P_\lambda=\Pr(E)\mu+\Pr(E^c)\nu\). Consequently \(\operatorname{TV}(P_\lambda,\mu)\le\Pr(E^c)\). On each parent--child edge,\par
+\[\Pr(M_v\ge M_u)=\frac{\varepsilon^{d(v)+1}}{\varepsilon^{d(v)}+\varepsilon^{d(v)+1}}
+=\frac{\varepsilon}{1+\varepsilon}.\]
+The union bound over the \(n-1\) edges yields \(\operatorname{TV}(P_\lambda,\mu)\le (n-1)\varepsilon/(1+\varepsilon)\). The sampler uses one fixed rate vector. The mixture above only decomposes its law according to the event \(E\).\par
+\phantomsection\label{sec:argument-12}
+\paragraph{Scope of the approximation.}
+For example, when \(H=P_{k}\) the diameter of \(G\) is \(k+1\allowbreak (k\ge 2).\) Thus trees admitting uniform MIS in the closure have unbounded diameter, ruling out any characterization of closure realizability on all trees by a constant upper bound on diameter. Exact realization on these trees by finite positive rates is a separate question.\par
+For \(n>1\) and any requested accuracy \(\delta>0\), take \(0<\varepsilon\le\delta/(n-1)\). For \(n=1\) the law is exact. The aggregate rate of a pair at depth \(d\) is \(\varepsilon^d\), so a deep tree can require a large dynamic range. The result concerns representation and error under fixed rates. It gives no improvement in the running time of exact sampling on trees.\par
+A forest is well covered if all its maximal independent sets have the same cardinality. By the classical structure theorem, every such forest is the disjoint union of isolated vertices and coronas of trees. Isolated vertices are always selected. Applying the approximation theorem componentwise shows that every positive-activity law on maximal independent sets of a well-covered forest lies in the closure of the laws obtained from static positive exponential rates. If the base forest \(H\) has \(h\) vertices and \(c\) components, a common parameter \(\varepsilon\) gives the total variation bound \(|E(H)|\varepsilon/(1+\varepsilon)=(h-c)\varepsilon/(1+\varepsilon)\). This is a consequence of the structural characterization and the approximation theorem.\par
+\subsection*{\raggedright\color{ink}Strict signs of two-point correlations}
+Theorem~5 of Penrose and Sudbury gives the association inequalities for blocking random sequential adsorption on bipartite graphs. We give the finite-graph argument for independent clocks with possibly different laws. Strictness requires a separate argument.\par
+\textbf{Proposition.} Suppose the graph \(G\) is finite, connected and bipartite. Each independent clock has an atomless law assigning positive probability to every nonempty open subinterval of \((0,\infty)\). Let \(X_v\) indicate selection of \(v\). For distinct vertices \(u,v\) we have\par
+\[\operatorname{Cov}(X_u,X_v)>0\quad\text{in the same part},\]
+\[\operatorname{Cov}(X_u,X_v)<0\quad\text{in opposite parts}.\]
+All finite positive exponential rates satisfy these conditions. Weak inequalities are preserved in the limit of the distribution; strict inequalities are usually not preserved.\par
+\paragraph{Monotone coupling.}
+Fix the bipartition \(A,B\) and advance only the clock of \(w\in A\). Process the merged event order. The new accepted set on \(A\) contains the old one, and the new accepted set on \(B\) is contained in the old one. Indeed, the early arrival preserves these inclusions. A common \(A\)-arrival faces fewer possible blockers, and a common \(B\)-arrival faces more. At the old arrival of \(w\), either it has already been accepted in the new process or a blocker in \(B\) was already accepted in both processes and remains present. This completes the induction. Advancing a clock in \(B\) interchanges the roles.\par
+Set \(Y_w=-T_w\) on \(A\) and \(Y_w=T_w\) on \(B\). Each \(X_v\) on \(A\) is nondecreasing in these coordinates, and each \(X_v\) on \(B\) is nonincreasing.\par
+For two scalar functions monotone in the same direction, let \(Z'\) be an independent copy of \(Z\). Then\par
+\[2\operatorname{Cov}(f(Z),g(Z))=\mathbb E[(f(Z)-f(Z'))(g(Z)-g(Z'))]\ge0.\]
+For independent coordinates, condition on all but one. The conditional covariance has the required sign by the scalar identity. Averaging over the last coordinate preserves monotonicity in the others, so induction applies to the covariance of the two conditional means. Reversing one function reverses the inequality.\par
+\paragraph{Strictness of the covariance inequality.}
+Take the shortest path of \(u=v_{0},\allowbreak v_{1},\allowbreak \ldots ,\allowbreak v_{k}=v.\) The shortest path has no chord. Fix all clock values except \(T_{u},\allowbreak\) and consider the positive probability event\par
+\[0<T_{v_1}<T_{v_2}<\cdots<T_{v_k}<1,\qquad T_w>2\quad\text{for every vertex \(w\) off the path}.\]
+This event has positive probability. Place the path clocks other than \(T_u\) in disjoint open intervals in increasing order in \((0,1)\) and each off-path clock in \((2,3)\). Use independence, full support and finiteness.\par
+\phantomsection\label{sec:argument-13}
+Let \(\mathcal G=\sigma(T_w:w\ne u)\). On the displayed event put \(p=\Pr(T_u<T_{v_1}\mid\mathcal G)=F_u(T_{v_1})\), so \(0<p<1\). If \(T_u<T_{v_1}\), the greedy rule selects the even positions on the path. Otherwise it selects the odd positions. The path is chordless and every vertex outside it arrives too late to change these decisions. Consequently \(X_u=\mathbf1_{\{T_u<T_{v_1}\}}\), and \(X_v\) equals \(X_u\) for even \(k\) and \(1-X_u\) for odd \(k\).\par
+Thus \(\operatorname{Cov}(X_u,X_v\mid\mathcal G)=(-1)^k p(1-p)\) on an event of positive probability. Elsewhere the same weak sign follows by monotonicity in \(T_u\). The law of total covariance gives\par
+\[\operatorname{Cov}(X_u,X_v)=\mathbb E[\operatorname{Cov}(X_u,X_v\mid\mathcal G)]+\operatorname{Cov}(\mathbb E[X_u\mid\mathcal G],\mathbb E[X_v\mid\mathcal G]).\]
+Averaging over \(T_u\) preserves the coordinatewise monotonicities in the other independent clocks. The product measure inequality therefore gives the same weak sign for the second term. The first term has strict sign \((-1)^k\), which proves the claim.\par
+\subsection*{\raggedright\color{ink}Uniform sampling on paths}
+Conclusion. Uniform MIS distribution for path \(P_{n}:\allowbreak\allowbreak n\le 4\) can be exactly implemented; \(n=5\) can be implemented within a closure, but cannot be exactly implemented; \(n\ge 6\) is not within a closure.\par
+Small path: \(P_{1},\allowbreak P_{2},\allowbreak P_{3}\) can directly adopt the symmetric / with an appropriate central rate. When the total rate at both ends of \(P_{3}\) equals the midpoint rate, two MIS become \(\tfrac12\) each. \(P_{4}\) takes \((x,\allowbreak 1,\allowbreak 1,\allowbreak x)\) and \(x=(\sqrt{3}+1)/\allowbreak 2\) in the order of the path, allowing three MISs to become \(\tfrac13\) each. The proof and calculations are provided in the previous \(P_{5}\) document. The precise construction for the exclusion and approach of \(P_{5}\) has been fully demonstrated in the previous document: the rates at both ends and the two secondary ends are set to 1, the midpoint rate is set to \(\varepsilon \to 0,\allowbreak\) and the four target states tend to become each \(\tfrac14 .\)\par
+For all \(n\ge 6,\allowbreak\) the following unified proof is a specific consequence of the known bipartite graph connection framework, and cannot be packaged into a separate new connection theorem.\par
+Let \(m_{n}\) be the MIS value of \(P_{n};\allowbreak\) let \(m_{0}=m_{1}=1\) and \(m_{2}=2\) be defined accordingly. It depends on whether the starting point of the path is included in the decomposition,\par
+{\small\noindent\hspace*{1em}\(m_{n}=m_{n-2}+m_{n-3}\allowbreak (n\ge 3).\)\par}
+The initial cases \(k=4,5,6\) give \(m_k>m_{k-1}\). For \(k\ge7\), subtracting consecutive recurrences gives \(m_k-m_{k-1}=(m_{k-2}-m_{k-3})+(m_{k-3}-m_{k-4})>0\) by induction.\par
+In a uniform MIS distribution \(U_{n},\allowbreak\) numbering starts at 1: the number of states containing vertex 1 is \(m_{n-2};\allowbreak\) the number of states containing vertex 5 is \(2m_{n-6};\allowbreak\) the number of states containing both 1 and 5 is \(m_{n-6}\). The second count arises from the remaining \(P_{3}\) and \(P_{n-6}\) after removing the closed neighborhood \{4,5,6\}; the third involves selecting vertex 1, making vertex 3 mandatory.\par
+{\small\noindent\hspace*{1em}\(\operatorname{Cov}_{U_n}(X_1,X_5)\)\par}
+{\small\noindent\hspace*{1em}\(=\allowbreak m_{n-6}(m_{n}-2m_{n-2})/\allowbreak m_{n}^{2}\)\par}
+{\small\noindent\hspace*{1em}\(=\allowbreak m_{n-6}(m_{n-3}-m_{n-2})/\allowbreak m_{n}^{2} < 0.\)\par}
+The distance between the two points is 4. The covariance of the greedy behavior with static independent clocks is non-negative, and the distribution closure is also non-negative; therefore, it cannot tend to \(U_{n}\).\par
+A clear interval is also obtained. If \(\mathrm{TV}(P,\allowbreak Q)=\delta ,\allowbreak\) the probability difference between any event is \(\le \delta ,\allowbreak\) and the product of the two marginal probabilities differs by \(\le 2\delta .\) Therefore, the covariance differs by \(\le 3\delta\)\par
+\par\smallskip{\centering\noindent \(\mathrm{TV}(P_{\lambda},\allowbreak U_{n}) \ge m_{n-6}(m_{n-2}-m_{n-3})/\allowbreak (3m_{n}^{2})>0.\)\par}\smallskip
+The lower bounds for \(P_6\) and \(P_7\) are \(1/75\) and \(1/147\), respectively. We do not assert sharpness.\par
+\textbf{5. A seven-vertex tree of diameter five.} The uniform law lies in the closure but is unattainable at positive finite rates. The vertices are \(0,\ldots,6\) and the edges are\par
+\par\smallskip{\centering\noindent \(0-1,\allowbreak 0-2,\allowbreak 0-3,\allowbreak 1-4,\allowbreak 2-5,\allowbreak 4-6.\)\par}\smallskip
+That is, the path 6—4—1—0—2—5, and a leaf 3 is added to the vertex 0. Its six MIS are\par
+\{2,3,4\}, \{0,4,5\}, \{3,4,5\}, \{1,2,3,6\}, \{0,5,6\}, \{1,3,5,6\}.\par
+\phantomsection\label{sec:argument-14}
+In a uniform distribution, \(P(X_{0}=1)=2/\allowbreak 6,\allowbreak P(X_{4}=1)=3/\allowbreak 6,\allowbreak\) and \(P(X_{0}=X_{4}=1)=1/\allowbreak 6\) have zero covariance. 0 and 4 are separated by 2; the strictness of Section 3 excludes any exact implementation with finite positive exponential rates.\par
+On the other hand, a set of static rates is taken in vertex order\par
+\par\smallskip{\centering\noindent \(\lambda (M)=(M^{2},\allowbreak 1,\allowbreak M,\allowbreak 2M^{2},\allowbreak M,\allowbreak M,\allowbreak M),\allowbreak M>0.\)\par}\smallskip
+Let event \(F\) be the condition that 0 or 3 arrives first in the entire image. The probability of the bad event\par
+\par\smallskip{\centering\noindent \(\eta =P(F^{c})=(4M+1)/\allowbreak (3M^{2}+4M+1).\)\par}\smallskip
+Given \(F,\allowbreak\) the probability that 0 arrives first is 1/3, and the probability that 3 arrives first is 2/3. Exponential memorylessness ensures that the remaining undeleted vertices continue to follow independent original rates clock.\par
+If 0 arrives first, delete its closed neighborhood. This leaves edge 4—6 with both rates \(M\) and isolated vertex 5, with each output taking fraction 1/2 of that branch. If 3 arrives first, we are left with independent \(P_{3}=1-4-6\) at rates \(1,\allowbreak M,\allowbreak M\) and edge 2—5 at rates \(M,\allowbreak M.\) In \(P_{3}\) the center 4 is selected with probability \(M/\allowbreak (2M+1)\) and both endpoints with probability \((M+1)/\allowbreak (2M+1).\) The TV distance from the uniform two-point law is \(1/\allowbreak [2(2M+1)].\) The other edge is exactly uniform.\par
+The six branch states correspond one-to-one with the six MIS values in the upper row, therefore\par
+\par\smallskip{\centering\noindent \(\mathrm{TV}(P_{\lambda}(M),\allowbreak U) \le (4M+1)/\allowbreak (3M^{2}+4M+1) +\allowbreak 1/\allowbreak [3(2M+1)]\allowbreak \to 0.\)\par}\smallskip
+This is the smallest tree of diameter at least 5 admitting realization in the closure. Fewer than 6 vertices cannot give that diameter. With 6 vertices and diameter 5 only \(P_{6}\) is possible, and \(P_{6}\) already excludes it from the closure. This refutes the conjectured equivalence for all trees between closure feasibility iff diameter \(\le 4.\) Induced copies of \(P_{5}\) or \(P_{6}\) alone do not imply infeasibility, since the property is not hereditary in that sense.\par
+\(6.\)’s two-point criterion remains insufficient: corona\((P_{3})\) corona\((P_{3})\) has six vertices and five MIS. Independent exact enumeration confirms that the covariance of all 15 across different vertices strictly satisfies the parity requirements of Section 3. However, it is a tree with radius 2: the center contains a direct leaf and two long 2 branches. The strict cross-product inequality of the radius 2 theorem previously excluded its exact uniform implementation.\par
+Let \(\gamma>0\) be the center rate, \(\delta>0\) the total rate of its direct leaves, and \(b_i,a_i\) the respective rates of intermediate vertex \(i\) and its leaf. Write \(r_i=a_i+b_i\) and \(p_i=b_i/r_i\). For the event that the center is excluded and exactly the intermediate vertices in \(A\) are selected, we obtain\par
+\[P_A=\left[\prod_{i\in A}p_i\prod_{i\notin A}(1-p_i)\right] f\!\left(\delta+\sum_{i\in A}r_i\right),\qquad f(x)=\frac{x}{\gamma+x}.\]
+Remove the center temporarily. In each branch the first arrival time is independent of the identity of the winner, so the vector of these times is independent of the winner pattern. Given \(A\), the potential blocking time is the minimum of the direct-leaf clock and the first arrivals in the branches indexed by \(A\). Its conditional rate is \(\delta+\sum_{i\in A}r_i\), which depends on \(A\). With two branches and all vertex rates one, the conditional means are \(1,1/3,1/5\) for zero, one and two intermediate winners. Racing this minimum against the independent center clock gives the factor \(f\). For two branches this implies\par
+\par\smallskip{\centering\noindent \(P_{\emptyset}\allowbreak P_{1,\allowbreak 2} < P_{1}\allowbreak P_{2},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent Because for any \(x,\allowbreak r,\allowbreak s,\allowbreak \gamma >0,\allowbreak\)\par}\smallskip
+\(f(x+r)f(x+s)-f(x)f(x+r+s) = \gamma rs(2x+\gamma +r+s)/\allowbreak [(x+\gamma )(x+\gamma +r)(x+\gamma +s)(x+\gamma +r+s)]\allowbreak >0\).\par
+All four items for a uniform target are 1/5, and strict inequalities cannot be satisfied. On the other hand, Section 2 indicates the closure implementation. This indicates that even if all two-point inequalities are strictly satisfied, higher-order probability constraints still exist; the two-point criterion is not a sufficient condition for exact feasibility.\par
+\subsection*{\raggedright\color{ink}Finite examples}
+The program \nolinkurl{verify_tree_sampling_axes.cjs} computes the entire greedy distribution. At each step it chooses the first vertex with probability proportional to its rate and recurses after deleting its closed neighborhood. The calculation uses exact BigInt fractions. Floating-point numbers occur only in the display.\par
+\phantomsection\label{sec:argument-15}
+Verification passed: There are a total of 14 independent set-based base trees with no labels at 1–6 point, each containing 3 groups of activity levels (including 2 groups of heterogeneous positive integer activity levels). Each group has \(\varepsilon =1/\allowbreak 10\) and 1/100, totaling 84 corona distributions and 1,320 state probabilities; the target weights are calculated via independent set enumeration. Additionally, the \(P_{1}-P_{18}\) counts, 13 formulas for negative covariance, the rate error bounds for the seven-point tree 4 group, and all 15 pair associations of corona\((P_{3})\) have been checked.\par
+The above finite checks support the correctness of the implementation, but do not replace the proof of the infinite family. The problem of exact realizability of the full tree classification remains unsolved, nor is there a proof that "only trees with diameter \(\le 3\) are exactly realizable". The conjecture on the diameter threshold for the closure of general trees has been refuted by counterexamples.\par
+\subsection*{\raggedright\color{ink}Penrose–Sudbury, Exact and approximate results for deposition and annihilation processes on}
+graphs, Ann. Appl. Probab. 15 (2005), 853–889, Theorem 5, and \S{}5. The monotonicity of the bipartite graph /Harris is an important foundation for sections 3 and 4; the standard model in the paper uses identically distributed arrival times \(U(0,\allowbreak 1).\) This paper applies the same product monotonicity mechanism to non-identically distributed independent clocks, and explicitly provides a rigorous proof.\par
+\par\smallskip{\centering\noindent \url{https://arxiv.org/pdf/math/0503519}\par}\smallskip
+\subsection*{\raggedright\color{ink}Percus, Inhomogeneous random sequential adsorption on a lattice, \(J\). Stat. Phys. 71 (1993), 1201–}
+3. Š amaj–Percus, Inhomogeneous random sequential adsorption with equilibrium initial conditions,\par
+\subsection*{\raggedright\color{ink}Ortiz–Villanueva, Independent Sets in Corona Graphs, Matemá tica Contemporâ nea 48 (2021), 53–}
+The correspondence between maximal independent sets and independent sets in the corona construction, as well as the resulting enumeration, is prior work.\par
+\par\smallskip{\centering\noindent \url{https://doi.org/10.21711/231766362021/rmc486}\par}\smallskip
+\subsection*{\raggedright\color{ink}Efthymiou–Hayes–Š tefankovič–Vigoda, Optimal Mixing via Tensorization for Random Independent}
+Sets on Arbitrary Trees, APPROX/RANDOM 2023. It is used only for distinguishing related sampling models. \url{https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2023.33}\par
+\subsection*{\raggedright\color{ink}Levit, Variance Bounds and Strict Log-Concavity for Forest Coronas, arXiv:2610.41102v1, -}
+For the structure of well-covered forests, see Section 2, Lemmas 2.1 and 2.2, \url{https://arxiv.org/html/2610.41102v1} . The structural theorem is distinct from compiling a target distribution into static exponential rates with an explicit total variation bound. The exclusion on paths is a consequence of the association argument.\par
+\phantomsection\label{sec:argument-16}
+On nonempty finite trees of radius at most two, exact uniform sampling by fixed positive exponential rates is possible exactly at diameter at most three. The uniform distribution belongs to the closure for the whole family.\par
+Conclusion\par
+The classification concerns unequal rates and the closure for a fixed graph.\par
+Related inverse problems occur in the literature on inhomogeneous random sequential adsorption. The scope of the comparison does not establish priority.\par
+The output formula for the same rate mixed-spider already contains the direct original text, and it is clearly reduced to a known special case.\par
+Direct relevant original sources and verified boundaries\par
+\subsection*{\raggedright\color{ink}John Fairfax-Ball (2026), Greedy Uniformity on Trees: Exact Obstruction}
+and Near-Uniform Spiders, arXiv:2610.02276v1.\par
+\par\smallskip{\centering\noindent \url{https://arxiv.org/html/2610.02276v1}\par}\smallskip
+Fairfax-Ball treats uniformly random arrival orders in Sections~4, 5 and~9. Theorem~1.1 gives the classification on trees.\par
+Theorem~1.2 and the formulas following equations~(2)--(3) in Section~5 give the output probabilities for mixed spiders in that model.\par
+The formulas in this model reduce exactly to this expression when the number of outer leaflets in each branch is one and all velocities are one.\par
+The equal-rate formula and the basic idea of removing the center, conditioning on the branch pattern and restoring the center therefore have precedents. The cited paper assumes a uniform permutation. It does not classify realizability at arbitrary unequal rates or the rate closure on a fixed graph. Its near-uniform result varies the graph size. Here one takes the rates to the boundary on one fixed graph.\par
+\subsection*{\raggedright\color{ink}\(K\). Percus (1993), Inhomogeneous random sequential adsorption on a}
+lattice, Journal of Statistical Physics 71, 1201–1211.\par
+\url{https://link.springer.com/article/10.1007/BF01049968}\par
+The abstract allows variation in adsorption rates over space and time as well as cooperative effects. It studies the evolution of the expected occupation of a single site and discusses the inverse problem on trees.\par
+\subsection*{\raggedright\color{ink}Inhomogeneous random sequential adsorption}
+L. Šamaj and J. K. Percus, \emph{Inhomogeneous random sequential adsorption with equilibrium initial conditions}, Physical Review E 49, 5149.\par
+
+\phantomsection\label{sec:argument-17}
+\url{https://journals.aps.org/pre/abstract/10.1103/PhysRevE.49.5149}\par
+Šamaj and Percus study adsorption on Bethe lattices, equilibrium initial conditions and an inhomogeneous inverse problem using site occupation. This is relevant prior work on the inverse problem. A prescription for occupation marginals alone does not specify the complete probability law on maximal independent sets of a finite tree.\par
+\subsection*{\raggedright\color{ink}Mathew \(D\). Penrose and Aidan Sudbury (2005), Exact and approximate}
+results for deposition and annihilation processes on graphs,\par
+\par\smallskip{\centering\noindent Annals of Applied Probability \(15,\allowbreak 853-889.\)\par}\smallskip
+\par\smallskip{\centering\noindent DOI: \(10.1214/\allowbreak 105051604\allowbreak 000000765.\)\par}\smallskip
+\subsection*{\raggedright\color{ink}Thomas \(M\). \(M\). Meyfroyt (2018), Degree-dependent threshold-based random}
+sequential adsorption on random trees, Advances in Applied Probability\par
+\par\smallskip{\centering\noindent \(50(1),\allowbreak 302-326,\allowbreak\) DOI: \(10.1017/\allowbreak\)apr\(.2018.14\).\par}\smallskip
+\url{https://www.cambridge.org/core/journals/advances-in-applied-probability/article/abs/degreedependent-}\par
+thresholdbased-random-sequential-adsorption-on-random-trees\(/\allowbreak 7F51\mathrm{AA}6B8B1659\mathrm{CD}2B604B73\mathrm{BF}9B6A9D\)\par
+Check the abstract on the original publication page, and locate the author's doctoral thesis Chapter 5 version:\par
+\url{https://pure.tue.nl/ws/portalfiles/portal/85310076/20171122_Meyfroyt.pdf}\par
+The inverse problem adjusts the degree-related acceptance thresholds to achieve the target activation probability on an infinite random tree; the blocking rules and target values are different from those in this fixed finite tree, fixed positive exponential rate, and complete MIS distribution scenario. Therefore, it cannot be assumed that the "inverse problem on trees" title covers all cases.\par
+Additional access records\par
+Percus (2000), Lattice RSA and the Gaussian-mean spherical strategy,\par
+The link for publishing DOI: \(10.1016/\allowbreak S0927-7757(99)00443-4\) returns 403; the cited paper cannot be read.\par
+\phantomsection\label{sec:argument-18}
+Model restrictions\par
+The classification uses one fixed vector of strictly positive exponential rates and the closure of the resulting laws. Adaptive rates, modified acceptance criteria, undo operations and mixtures over rate vectors can change the attainable distributions. The results concern trees of radius at most two.\par
+\phantomsection\label{sec:argument-19}
+Research model\par
+For finite graphs, starting from an empty set, each vertex possesses an independent Exp\((\lambda v)\) clock; all \(\lambda v\) values are pre-defined finite positive numbers. It is examined whether the final overall MIS distribution can equal or approximate the specified positive activity distribution. This differs from time-varying / adaptive rates, equilibrium initial states, repeatedly updatable Glauber dynamics, and hybrid models that first share multiple sets of random rates.\par
+Confirmed known basis\par
+\subsection*{\raggedright\color{ink}Penrose \& Sudbury (2005), Exact and approximate results for deposition and annihilation processes on}
+\par\smallskip{\centering\noindent graphs.\par}\smallskip
+DOI 10.1214/105051604000000765. Read Theorem 5 and \S{}5. The standard model is iid \(U(0,\allowbreak 1)\) clock; the monotonicity /Harris product relationship after the bipartite graph transformation coordinates is the core mechanism of the cited paper.\par
+The weak signs of non-identical independent clocks in this model are a generalization of the same proof mechanism. Strict signs are provided for positive probability paths; the claim of strictness is a previously unobserved result. The negative covariance of all \(Pn(n\ge 6)\) excludes explicit application within this existing framework and is not considered independent innovation.\par
+2. Corona's MIS corresponds to the independent set of the base graph, and the tree hard-core recursion and ancestor sampling are all classic fundamentals.\par
+Ortiz \& Villanueva (2021), Independent Sets in Corona Graphs, DOI \(10.21711/\allowbreak 231766362\allowbreak 021/\allowbreak\)rmc\(486\).\par
+
+Levit (2026), Variance Bounds and Strict Log-Concavity for Forest Coronas.\par
+\par\smallskip{\centering\noindent \url{https://arxiv.org/html/2610.41102v1}\par}\smallskip
+Section~2, Lemmas~2.1 and~2.2, gives the classical characterization of well-covered forests. Such a forest is the disjoint union of isolated vertices and coronas of trees.\par
+The conclusion well-covered forest in this model is a inference based on the known structure and the combination of this clock configuration. The study examines variance and logarithmic concavity, but it does not serve as the source of the static clock inverse sampling formula.\par
+\subsection*{\raggedright\color{ink}Efthymiou, Hayes, Štefankovič \& Vigoda (2023), Optimal Mixing via Tensorization for Random Independent}
+\par\smallskip{\centering\noindent Sets on Arbitrary Trees.\par}\smallskip
+\url{https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2023.33}\par
+The cited hard-core Glauber dynamics result concerns mixing. Here the question is which laws can be represented by a single fixed set of independent priorities.\par
+4. \(J\). \(K\). Percus (1993), Inhomogeneous random sequential adsorption on a lattice, \(J\). Stat. Phys. 71,1201–1211.\par
+The original abstract mentions non-homogeneous time on space /, average occupation rate, and inverse form on trees; the publisher indicates subscription preview.\par
+\url{https://link.springer.com/content/pdf/10.1007/BF01049968.pdf} has not provided the full readable text.\par
+
+\phantomsection\label{sec:argument-20}
+\subsection*{\raggedright\color{ink}\(L\). Šamaj \& \(J\). \(K\). Percus (1994), Inhomogeneous random sequential adsorption with equilibrium initial}
+\par\smallskip{\centering\noindent conditions, Phys. Rev. \(E\allowbreak 49,\allowbreak 5149-5157.\)\par}\smallskip
+The literature comparison for inhomogeneous sequential adsorption is incomplete. The following two conclusions rely on the direct proofs.\par
+Take $\lambda_v=p_v\varepsilon^{\operatorname{depth}(v)}$ and $\lambda_{\ell_v}=(1-p_v)\varepsilon^{\operatorname{depth}(v)}$. Independent exponential clocks with these static rates approximate the ancestral sampling law with total variation error at most $|E(H)|\varepsilon/(1+\varepsilon)$. The seven-vertex example separates exact realizability from realizability in the closure.\par
+The argument leaves exact realizability on general trees open. Coronas of paths rule out a fixed diameter cutoff for realizability in the closure. The finite calculations test the implementation on the listed instances.\par
+\phantomsection\label{sec:argument-21}
+\subsection*{\raggedright\color{ink}Analysis of static random greedy sampling on trees}
+Conclusion: Both specified main conclusions were approved, and no substantial mathematical flaws were found: (1) For any finite tree \(H\) with corona, and any positive activity level MIS, the target lies within the closure of the distribution of a single group of static positive exponential rates, and the given TV bound holds;\par
+(2) In a finite connected bipartite graph, clocks that satisfy the common full support, independence, and no atom conditions have a strict odd-even covariance sign for any distinct vertex.\par
+\subsection*{\raggedright\color{ink}Corona objectives, dynamic programming, and static rate construction}
+Each MIS is selected exactly once in \(\{v,\allowbreak \ell _{v}\},\allowbreak\) because the private node \(\ell _{v}\) has only a neighbor \(v;\allowbreak\) if neither is selected, \(\ell _{v}\) can be added, violating maximality. The original vertex selection set must be independent in \(H,\allowbreak\) and conversely, any independent set of \(H\) forms an MIS with the corresponding private node that was not selected. Therefore, the target positive activity weight distribution indeed transforms into a hard-core distribution on \(H\).\par
+\(Z_{v}^{0}\) and \(Z_{v}^{1}\) are correctly recursive: when \(v\) is not selected, \(\ell _{v}\) is chosen, and all children are free; when \(v\) is selected, the original vertex of the child must be absent. The positive activity degree ensures that all \(Z,\allowbreak p_{v},\allowbreak\) and \(1-p_{v}\) are strictly positive. Precisely independent sampling of Bernoulli\((p_{v}),\allowbreak\) followed by forced or allowed transitions according to the parent state, is the ancestral sampling method for tree weight decomposition; no cyclic definition using an unknown greedy distribution is required.\par
+The rates \(\lambda _{v}=p_{v}\allowbreak \varepsilon^{\operatorname{depth}(v)}\) and \(\lambda_{\ell_v}=(1-p_{v})\varepsilon^{\operatorname{depth}(v)}\) are a set of determined and pre-fixed rates. The minimum time of each pair of exponential clock rates \(M_{v}\) and the winner \(B_{v}\) are independent, which can be directly verified using the joint density; cross-vertex pairs are also independent. Therefore, the vector composed of all \(M\) is independent of the vector composed of all \(B\). The good event \(E\) depends only on \(M\) and does not change the product distribution Bernoulli of the winner vector.\par
+On \(E,\allowbreak\) greed indeed means ancestral sampling; it is not necessary for both clocks of a parent vertex to be earlier than those of a child. If the parent vertex is already selected, the original vertex of \(v\) is permanently blocked. Its private leaf only connects to \(v,\allowbreak\) and it will definitely be selected. No matter how late its clock is, it does not prevent the child from being selected.\par
+If the parent vertex is not selected, the first arrival of the \(v\) pair occurs earlier than that of all child pairs. Therefore, no child can prevent \(v\) from being blocked first; the winner is the parent vertex, which selects \(v,\allowbreak\) while the winner is the private leaf, which selects the private leaf and blocks \(v\) permanently.\par
+If the parent original vertex is absent due to the selection of the grandfather, its absence status is already determined, and there is no need to wait for the parent private leaf to arrive. Thus, the situation where "the parent is rejected first and the private leaf arrives later"—which is most likely to be overlooked—is eliminated.\par
+The independent winner \(B\) can be directly used to define a target ancestor sample \(S*\). Its unconditional distribution is \(\mu ,\allowbreak\) and \(S*=\) greedy output occurs on \(E\). Thus, \(\mathrm{TV}\le P(E^{c}).\) The conditional distribution Law(output\(|E)=\mu\) and mixed decomposition used in the manuscript are the same fact and are valid; they are only used for analyzing processes with a fixed rate, without providing an additional shared random rate to the sampler.\par
+The minimum value for each parent-child edge is two independent exponential variables, with a rate ratio of \(1:\allowbreak \varepsilon ;\allowbreak\) thus, the probability of a bad order is exactly \(\varepsilon /\allowbreak (1+\varepsilon ).\) For the \(n-1\) edges, a union bound is applied, and no independence of these edge events is required. Hence, \(\mathrm{TV}\le \min \{1,\allowbreak (n-1)\varepsilon /\allowbreak (1+\varepsilon )\}.\) There are no bad edges at \(n=1,\allowbreak\) and the error is indeed zero. \(\varepsilon \to 0\) provides a closure result; it is not mistakenly referred to as a precise implementation with a finite positive rate.\par
+\textbf{II. Monotone coupling and Harris’s inequality.}\par
+Write the bipartition as \(A\cup B\). Couple two runs by advancing just one clock \(T_w\) with \(w\in A\). In the merged event order, the accepted vertices of \(A\) in the modified run contain those of the original run, and the inclusion for \(B\) is reversed. At a common arrival in \(A\), the modified run has no additional accepted neighbors in \(B\). At a common arrival in \(B\), the original run has no additional accepted neighbors in \(A\). At the original arrival of \(w\), acceptance there implies that no neighbor was present at the earlier arrival, so the inclusion persists. Interchanging the two sides gives the corresponding statement for advancing a clock in \(B\).\par
+Use the coordinates \(-T_w\) for \(w\in A\) and \(T_w\) for \(w\in B\). Every acceptance indicator in \(A\) is nondecreasing in these coordinates and every indicator in \(B\) is nonincreasing. Independence and the absence of atoms exclude ties almost surely. The clock distributions may differ.\par
+\phantomsection\label{sec:argument-22}
+For an independent copy \(Z_c\) of a single coordinate \(Z\), twice the covariance of \(f(Z)\) and \(g(Z)\) equals \(\mathbb E[(f(Z)-f(Z_c))(g(Z)-g(Z_c))]\). This identity proves the sign assertion in one dimension. Induction using total covariance proves the product version of Harris’s inequality, since averaging over an independent coordinate preserves monotonicity in every other coordinate. No density assumption is required.\par
+\textbf{III. Strictness on a shortest path.}\par
+Choose a shortest path \(u=v_0,v_1,\ldots,v_k=v\). It has no chord, since a chord would shorten the path. Fix the clocks other than \(T_u\) and consider the event \(0<T_{v_1}<\cdots<T_{v_k}<1\) with every off-path arrival later than \(2\).\par
+This event has positive probability. Restrict the successive path clocks, excluding \(T_u\), to disjoint increasing subintervals of \((0,1)\), and put the clocks off the path in \((2,3)\). Full support gives each restriction positive probability. Independence and finiteness give a positive probability for their intersection.\par
+If \(T_u<T_{v_1}\), the algorithm accepts \(u\) and then the even-indexed vertices along the path. If \(T_u>T_{v_1}\), the algorithm accepts \(v_1\), permanently blocks \(u\) and accepts the odd-indexed vertices. The latter conclusion holds even if \(u\) arrives after some vertices off the path. Indeed, all other path vertices have already been processed before any off-path arrival. The absence of chords makes the alternating choices deterministic.\par
+Let \(\mathcal F=\sigma(T_w:w\ne u)\). On this event set \(p=F_u(T_{v_1})\), so \(0<p<1\). Conditional on \(\mathcal F\), the indicator \(X_u\) equals \(\mathbf{1}_{\{T_u<T_{v_1}\}}\). Thus \(X_v=X_u\) for even \(k\) and \(X_v=1-X_u\) for odd \(k\). In particular,\par\smallskip{\centering\noindent\(\operatorname{Cov}(X_u,X_v\mid\mathcal F)=(-1)^k p(1-p).\)\par}\smallskip
+On every other configuration, monotonicity in the single remaining variable \(T_u\) gives the same weak sign for the conditional covariance. Its expectation therefore has strict sign \((-1)^k\).\par
+The law of total covariance adds the term \(\operatorname{Cov}(\mathbb E[X_u\mid\mathcal F],\mathbb E[X_v\mid\mathcal F])\). Integrating over the independent clock \(T_u\) preserves the coordinatewise monotonicities. Harris’s inequality applied to the product law of the remaining clocks gives this term the same weak sign. It cannot cancel the strict term. The path event witnesses strictness only. We do not condition the product law on that event when applying Harris’s inequality.\par
+\textbf{IV. Hypotheses for the strict inequality.}\par
+The strict sign assertion concerns distinct vertices of a finite connected bipartite graph. The clocks are independent, atomless and have full support on the common interval \((0,\infty)\).\par
+Only the ordering of the early and late intervals is needed. The construction also works inside a common nondegenerate interval on which each clock has full support.\par
+Weak covariance inequalities pass to distributional limits of the binary indicators. Strictness can disappear in the limit, as in the corona construction and the seven-vertex tree example.\par
+For two binary indicators and any two laws \(P,Q\), write \(\delta=d_{\rm TV}(P,Q)\). Their joint inclusion probabilities differ by at most \(\delta\), and the products of the marginal probabilities differ by at most \(2\delta\). Hence\par\smallskip{\centering\noindent\(\displaystyle d_{\rm TV}(P,Q)\ge\tfrac13\left|\operatorname{Cov}_P(X_u,X_v)-\operatorname{Cov}_Q(X_u,X_v)\right|.\)\par}\smallskip On a path, \(m_n=m_{n-2}+m_{n-3}\) counts the maximal independent sets. Comparing the negative covariance at vertices 1 and 5 under the uniform law with the nonnegative greedy covariance yields the stated gap. For the seven-vertex tree, condition on which of vertices 0 and 3 arrives first and apply memorylessness to the residual paths and edges. The higher-order constraint for the corona of \(P_3\) shows why the two-point sign condition alone is insufficient.\par
+The well-covered forest case follows from the classical structural characterization. Both the target weights and the independent-clock law factor over connected components. Use the same \(\varepsilon\) on every base tree. If the base forest \(H\) has \(h\) vertices and \(c\) components, the union bound has \(|E(H)|=h-c\) terms.\par
+\subsection*{\raggedright\color{ink}Conditioning and the scope of the conclusion}
+Conditioning on \(\mathcal F\) gives \(p=F_u(T_{v_1})=\Pr(T_u<T_{v_1}\mid\mathcal F)\). By time 1 every vertex of the path is either accepted or blocked. This need not hold for vertices outside the path. If one side has all its clocks in \((0,1)\) and the other in \((2,3)\), the output may be deterministic. Thus strictness requires a support assumption. It also requires distinct vertices, as a single isolated vertex has zero occupation variance.\par
+The correlation restriction and the limiting construction concern different directions. Exact attainment requires strictly positive finite rates.\par
+\phantomsection\label{sec:argument-23}
+\subsection*{\raggedright\color{ink}Cyclic obstructions and counterexamples to forbidden-subgraph criteria}
+We collect the probability certificates for the cycle obstruction and the counterexamples to the induced-path condition. The six-cycle bound is due to Fairfax-Ball.\par
+\par\medskip\noindent\textbf{Rate model.}\enspace
+A rate vector \(\lambda>0\) is fixed before the independent exponential clocks are drawn. Each vertex is accepted at its arrival if no earlier accepted vertex is adjacent to it.\par
+Limits refer to limits of the induced probability laws in total variation. Randomizing the rate vector gives a distinct model.\par
+For \(k\ge2\), every law \(P\) in the closure on \(C_{3k}\) obeys\par
+\[d_{\mathrm{TV}}(P,U_{C_{3k}})\ \ge\ \frac{1}{m_{3k}}-\frac1{3^k}>0.\]
+For \(k=2,3\) the right-hand side is \(4/45,5/108\), respectively.\par
+The seven-cycle contains an induced \(P_5\) and is uniform at equal rates. The complement example below excludes sufficiency of the induced-path condition.\par
+The two examples distinguish attainment from approximation.\par
+\subsection*{\raggedright\color{ink}Local certificate for an efficient dominating set}
+Suppose the closed neighborhoods of the vertices in \(I\) partition the vertex set.\par
+Under the unique-neighbor hypothesis, the output equals \(I\) if and only if every \(u\in I\) precedes all its outside neighbors. Indeed, if \(I\) is the output, each outside vertex was blocked by its unique neighbor in \(I\). Conversely, the earliest accepted outside vertex would have an earlier neighbor in \(I\). With no earlier outside vertex accepted and \(I\) independent, that neighbor must already have been accepted, a contradiction. The sets of clocks used by the local minima are disjoint, so independence gives\par
+\[P_\lambda(I)=\prod_{v\in I}\frac{\lambda_v}{\sum_{u\in N[v]}\lambda_u}.\]
+\subsection*{\raggedright\color{ink}The six-cycle product}
+The five outcomes are the three pairs of opposite vertices and the two alternating triples.\par
+Each opposite pair has disjoint closed neighborhoods covering the cycle.\par
+Write \(N_v=\lambda_{v-1}+\lambda_v+\lambda_{v+1}\) with indices modulo six. The three pair probabilities are\par
+\[p_{14}=\frac{\lambda_1\lambda_4}{N_1N_4},\qquad p_{25}=\frac{\lambda_2\lambda_5}{N_2N_5},\qquad p_{36}=\frac{\lambda_3\lambda_6}{N_3N_6}.\]
+\[p_{14}p_{25}p_{36}=\frac{\prod_v\lambda_v}{\prod_v N_v}\le 3^{-6}=\frac1{729}.\]
+Each neighborhood sum is at least three times its geometric mean. Multiplication counts each rate three times under the cube root. One pair therefore has mass at most \(1/9\), yielding\par
+\[d_{\mathrm{TV}}(P,U_{C_6})\ge\frac15-\frac19=\frac4{45}.\]
+\phantomsection\label{sec:argument-24}
+Extension to cycles of length 3k. Partition the vertices by residue modulo three into \(I_{0},\allowbreak I_{1}\) and \(I_{2}\). Each is an efficient independent dominating set. Applying the lemma and multiplying the three inequalities gives\par
+\[\prod_{j=0}^2P_\lambda(I_j)=\frac{\prod_v\lambda_v}{\prod_v(\lambda_{v-1}+\lambda_v+\lambda_{v+1})}\le3^{-3k}.\]
+The number \(m_n\) is the trace of the \(n\)th power of the transition matrix for a cyclic word with one or two zeros between consecutive ones,\par
+\[T=\begin{pmatrix}0&1&0\\1&0&1\\1&0&0\end{pmatrix}.\]
+\[m_n=m_{n-2}+m_{n-3}\quad(n\ge6),\qquad (m_3,m_4,m_5)=(3,2,5).\]
+From \(T^3=T+I\) and the three initial values, induction gives for \(n\ge6\)\par
+\[m_n\le3^{(n-2)/3}+3^{(n-3)/3}
+=3^{n/3}(3^{-2/3}+1/3)<3^{n/3}.\]
+\subsection*{\raggedright\color{ink}The six-cycle bound of Fairfax-Ball}
+The Harris inequality in Penrose and Sudbury, \href{https://arxiv.org/abs/math/0503519}{Theorem~5 and Section~5}, supplies the qualitative obstruction on a bipartite graph. For opposite vertices of \(C_6\), the uniform covariance \(1/25\) is strictly positive.\par
+Fairfax-Ball gives the 4/45 gap for the six-cycle. We derive it from a product estimate that also applies to odd multiples of three such as nine.\par
+\phantomsection\label{sec:argument-25}
+Let \(H\) be the cycle \(x,z,w,y,x\) with leaves \(a,b\) attached to \(x,y\), respectively, and put \(G=\overline H\). As \(H\) is triangle-free with no isolated vertices, its six edges are precisely the maximal independent sets of \(G\).\par
+Use each vertex name for its rate, let \(S\) be the sum of all rates and put \(N_v=\sum_{u\in N_H(v)}\lambda_u\). If \(u\) arrives first, the remaining candidates are its neighbors in \(H\). They form a clique in \(G\), so exactly one more vertex is accepted. Conditioning on which endpoint arrives first gives, for \(uv\in E(H)\),\par
+
+\[p_{uv}=\frac{\lambda_u\lambda_v}{S}\left(\frac1{N_u}+\frac1{N_v}\right).\]
+Put \(A=1/(x+w)\), \(B=1/(z+y)\), \(C=1/(a+z+y)\), \(D=1/(b+x+w)\). These are the reciprocals of \(N_z,N_w,N_x,N_y\), respectively.\par
+Positivity of \(a,b\) implies \(C<B\) and \(D<A\).\par
+Consequently the four cycle edges satisfy\par
+\[\begin{aligned}p_{xy}p_{zw}-p_{xz}p_{yw}&=\frac{xyzw}{S^2}\big[(C+D)(A+B)-(C+A)(D+B)\big]\\
+&=\frac{xyzw}{S^2}(A-D)(C-B)<0.\end{aligned}\]
+\par\medskip\noindent\textbf{Independent finite checks.}\enspace
+For \(3\le n\le18\), direct enumeration of subsets gives the Perrin count.\par
+Ten choices of rates on each cycle of order \(3,6,9,12,15\) test the product formula and the arithmetic--geometric mean inequality.\par
+For the seven-cycle, equal rates give probability $1/7$ to each of its seven maximal independent sets by rotational symmetry.\par
+One hundred rate vectors on the complement graph test all six probabilities and the determinant sign.\par
+Exact integer matrix multiplication gives $T^3=T+I$.\par
+The analytic bound for \(C_6\) is a lower bound. Its optimality is a separate question.\par
+Penrose and Sudbury, Sections~2.1--2.2 and 5, explain the random-order representation and the association argument.\par
+\phantomsection\label{sec:argument-26}
+\subsection*{\raggedright\color{ink}Comparison with random sequential adsorption}
+Dall'Asta, Pin and Ramezanpour, \href{https://arxiv.org/abs/0907.3309}{\emph{Statistical mechanics of maximal independent sets}}, Section~VII.A, analyze uniform greedy selection. Here fixed unequal rates determine the full output law.\par
+The examples disprove a proposed characterization. They do not classify all graphs admitting uniform rates.\par
+The order certificate for efficient domination follows from the standard sequential rule.\par
+For the combinatorial background see the \href{https://doi.org/10.1016/j.amc.2020.125155}{literature on independent domination} and \href{https://doi.org/10.1002/jgt.3190110403}{Füredi's work on maximal independent sets}. The transition matrix above gives a self-contained proof of the cycle count.\par
+The probability distribution of the underlying graph, the weights of the target independent sets and the clock rates play different roles. Only the last of these are varied in the inverse problem considered here.\par
+
+
+\phantomsection\label{sec:argument-27}
+\subsection*{\raggedright\color{ink}Conclusion and Model}
+For finite simple graphs, each vertex \(v\) is independently selected with \(T_{v}\allowbreak \sim\) Exp\((\lambda _{v}),\allowbreak\) where all \(\lambda _{v}\) are pre-fixed strictly positive numbers. The standard greedy maximal independent set algorithm is executed in clock increasing order. Let the output be \(G_{\lambda}.\) Here MIS is maximal independent set, not maximum\par
+\par\smallskip{\centering\noindent independent set.\par}\smallskip
+Theorem A (complete family classification). For any nonempty finite tree \(T,\allowbreak\) if radius\((T)\le 2,\allowbreak\) equivalently diameter\((T)\le 4,\allowbreak\) then there exists a static positive rate \(\lambda\) such that \(G_{\lambda}\) is exactly uniform over all MIS, provided and only if diameter\((T)\le 3.\) On the other hand, the uniform MIS distribution of each tree in this family belongs to the closure of \(\{G_{\lambda}:\allowbreak\allowbreak \lambda >0\}.\)\par
+Therefore, all trees with diameter four have a strict exact/closure separation; not only P5, but also the size of the leaf groups and the direct number of leaves at the center are arbitrary.\par
+mechanism theorem \(B\). The non-central output probability of radius two trees is an independent Bernoulli product law, multiplied by a strictly log-concave "central no-preempt" factor. It yields a strict second-order cross-product inequality for all parameters.\par
+Corollary \(C\). If the center has at least one direct leaf and at least two leaf-bearing branches, the MIS product-weight distribution for any positive vertex activities cannot be realized exactly by static positive exponential rates. All such target laws do belong to the closure of the static-rate output laws. If the center has no direct leaves, but at least three leaf branches exist, then there is also no exact product weight distribution for the activity levels; this paper does not claim that all activity level targets in the latter case can be achieved through closure.\par
+Parametrization of maximal independent sets. Choose a center \(c\) within distance two of every vertex. Its neighbors split into two classes. The first consists of \(l\ge 0\) leaves adjacent to \(c,\allowbreak\) denoted by \(D\).\par
+- \(m\) non-leaf neighbors \(v_{i},\allowbreak\) and each \(v_{i}\) is connected to another nonempty leaf group \(L_{i},\allowbreak\) with group size \(k_{i}\ge 1.\)\par
+\par\smallskip{\centering\noindent \(r_{i} = a_{i}+b_{i},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(p_{i} = b_{i}/\allowbreak r_{i},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(q_{A} = \prod _{i\in A}p_{i}\allowbreak \prod _{i\notin A}(1-p_{i}),\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(r_{A} = \sum_{i\in A}r_{i},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(f(x) = x/\allowbreak (\gamma +x).\)\par}\smallskip
+\par\smallskip{\centering\noindent \(I_{A} = D\allowbreak \cup\allowbreak \{v_{i}:\allowbreak i\in A\}\allowbreak \cup\allowbreak \bigcup _{i\notin A}L_{i}.\)\par}\smallskip
+If \(l>0,\allowbreak\) and all A are equal to MIS, then the total is \(2^{m}+1\). If \(l=0,\allowbreak\) and it requires exactly \(A\ne \emptyset\) to control \(c,\allowbreak\) then the total is \(2^{m}\) (including \(I_{c}).\) The isolated single vertex case of \(m=l=0\) is also given by the latter as the total—.\par
+\phantomsection\label{sec:argument-28}
+3. Exact output formula for arbitrary different rates Lemma. For every valid \(I_{A},\allowbreak\)\par
+\par\smallskip{\centering\noindent \(P_{\lambda}(I_{A}) = q_{A}\allowbreak \cdot\allowbreak (\delta +r_{A})/\allowbreak (\gamma +\delta +r_{A}) = q_{A}\allowbreak f(\delta +r_{A}).\allowbreak (1)\)\par}\smallskip
+And\par
+\par\smallskip{\centering\noindent \(P_{\lambda}(I_{c}) = \sum_{A\subseteq [m]}\allowbreak q_{A}\allowbreak \gamma /\allowbreak (\gamma +\delta +r_{A}).\allowbreak (2)\)\par}\smallskip
+\par\smallskip{\centering\noindent \(P(B_{i}=1,\allowbreak M_{i}\in dt)=b_{i}\allowbreak \exp (-r_{i}\allowbreak t)dt\)\par}\smallskip
+\par\smallskip{\centering\noindent \(=p_{i}\allowbreak \cdot\allowbreak r_{i}\allowbreak \exp (-r_{i}\allowbreak t)dt,\allowbreak\)\par}\smallskip
+\subsection*{\raggedright\color{ink}Strict sign of the cross product}
+\par\smallskip{\centering\noindent \(P(I_{A})\allowbreak P(I_{A\cup \{i,\allowbreak j\}})\)\par}\smallskip
+\par\smallskip{\centering\noindent \(<\allowbreak P(I_{A\cup \{i\}})\allowbreak P(I_{A\cup \{j\}}).\allowbreak (3)\)\par}\smallskip
+\par\smallskip{\centering\noindent \(f(x+r)f(x+s)-f(x)f(x+r+s)\)\par}\smallskip
+\par\smallskip{\centering\noindent \(=\allowbreak \gamma rs(2x+\gamma +r+s)\) /\par}\smallskip
+\par\smallskip{\centering\noindent \([(x+\gamma )(x+\gamma +r)(x+\gamma +s)(x+\gamma +r+s)] > 0.\allowbreak (4)\)\par}\smallskip
+\(l=0\). cannot be directly used based on the four-item relationship of \(A=\emptyset .\) Assume that all \(2^{m}\) valid MIS values are uniform. For each \(i,\allowbreak\) select \(j\ne i;\allowbreak\) through \(P(I_{j})=P(I_{i,\allowbreak j})\) and (1), there is\par
+\par\smallskip{\centering\noindent \(p_{i}/\allowbreak (1-p_{i}) = f(r_{j})/\allowbreak f(r_{i}+r_{j}) < 1,\allowbreak\)\par}\smallskip
+Therefore, each \(p_{i}<1/\allowbreak 2.\) On the other hand, it is given by \(\gamma >0\) and \(r_{A}>0,\allowbreak\)\par
+\par\smallskip{\centering\noindent \(\sum_{A\ne \emptyset}\allowbreak P(I_{A})\)\par}\smallskip
+\par\smallskip{\centering\noindent \(=\allowbreak \sum_{A\ne \emptyset}\allowbreak q_{A}\allowbreak f(r_{A})\)\par}\smallskip
+\par\smallskip{\centering\noindent \(<\allowbreak \sum_{A\ne \emptyset}q_{A}\)\par}\smallskip
+\phantomsection\label{sec:argument-29}
+\par\smallskip{\centering\noindent \(=\allowbreak 1-\prod _{i}(1-p_{i})\)\par}\smallskip
+\par\smallskip{\centering\noindent \(<\allowbreak 1-2^{-m}\).\par}\smallskip
+\paragraph{Sufficiency for diameter at most three.}
+The isolated vertex has only one MIS. The two MIS in the star diagram represent the center and all the leaves; setting the center rate equal to the sum of all leaf rates yields each an 1/2.\par
+\par\smallskip{\centering\noindent \((14,\allowbreak 10,\allowbreak 9,\allowbreak 12).\)\par}\smallskip
+Equivalently, in the above parametrization, \(m=1\) and \(a_{1}=14,\allowbreak b_{1}=10,\allowbreak \gamma =9,\allowbreak \delta =12.\) Equation (1) gives\par
+\par\smallskip{\centering\noindent \(P(I_{\emptyset}) = (14/\allowbreak 24)(12/\allowbreak 21) = 1/\allowbreak 3,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(P(I_{1}) = (10/\allowbreak 24)(36/\allowbreak 45) = 1/\allowbreak 3,\allowbreak\)\par}\smallskip
+7. Closure construction: a family of deterministic rate vectors, with no additional mixing, requiring only processing of \(m\ge 2;\allowbreak\) exact solutions exist for smaller diameters. For all actual vertex rates, \(\varepsilon >0,\allowbreak\) they are strictly positive; the given total rate for each leaf group can be positively allocated.\par
+\par\smallskip{\centering\noindent has no direct leaf \((\delta =0).\) takes \(\gamma =\varepsilon\) and \(a_{i}=b_{i}=1\). Let \(N=2^{m}\) be. For \(A\ne \emptyset ,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(P_{\varepsilon}(I_{A}) = (1/\allowbreak N)\cdot 2|A|/\allowbreak (\varepsilon +2|A|)\allowbreak \to\allowbreak 1/\allowbreak N.\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\mathrm{TV}(G_{\varepsilon},\allowbreak U) = (1/\allowbreak N)\allowbreak \sum_{a=1}^{m}\allowbreak C(m,\allowbreak a)\allowbreak \varepsilon /\allowbreak (\varepsilon +2a)\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\le\allowbreak (1-1/\allowbreak N)\allowbreak \varepsilon /\allowbreak (\varepsilon +2) \le \varepsilon /\allowbreak 2.\allowbreak (5)\)\par}\smallskip
+has direct leaves \((\delta >0).\) takes \(\gamma =1,\allowbreak \delta =N,\allowbreak\) and \(a_{i}=b_{i}=\varepsilon .\) Then\par
+\par\smallskip{\centering\noindent \(P_{\varepsilon}(I_{A}) = (1/\allowbreak N)(N+2\varepsilon |A|)/\allowbreak (N+1+2\varepsilon |A|)\allowbreak \to\allowbreak 1/\allowbreak (N+1).\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\mathrm{TV}(G_{\varepsilon},\allowbreak U) = (1/\allowbreak N)\allowbreak \sum_{a=1}^{m}\allowbreak C(m,\allowbreak a)\)\par}\smallskip
+\par\smallskip{\centering\noindent \(2\varepsilon a\allowbreak /\allowbreak [(N+1)(N+1+2\varepsilon a)]\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\le\allowbreak \varepsilon m/\allowbreak (N+1)^{2}.\allowbreak (6)\)\par}\smallskip
+\subsection*{\raggedright\color{ink}Stronger obstacle in the weighted distribution of the product of positive activity degrees}
+\par\smallskip{\centering\noindent \(\mu _{w}(I_{A}) = K\prod _{i\in A}\theta _{i},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\theta _{i} = w_{v_{i}}/\allowbreak \prod _{u\in L_{i}}w_{u},\allowbreak\)\par}\smallskip
+\phantomsection\label{sec:argument-30}
+\par\smallskip{\centering\noindent \(\gamma =\beta ,\allowbreak \delta =1-\beta ,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(b_{i}=\varepsilon\allowbreak t_{i},\allowbreak a_{i}=\varepsilon (1-t_{i}).\)\par}\smallskip
+\subsection*{\raggedright\color{ink}Exact checks}
+- 135: The entire output distribution under the heterogeneous rate, consisting of 855 nonzero output probabilities, which are exactly equal to (1)—(2);\par
+- 72 strict cross-product checks;\par
+- 16 binary stars with different sizes of leaf groups, and all given integer scaling rates are precisely uniform;\par
+- 15 examples are consistent with the existing rate formula mixed-spider;\par
+- 10 examples of \(\varepsilon =1/\allowbreak 1000\) closures verify the given exact total variation upper bound.\par
+Sections~4, 5 and~9 classify trees under independent identically distributed priorities. Only \(K_1\) and \(K_2\) have a uniform output law. \S{}5 follows (2)—(3), which gives the full output probability of mixed-spider. Our formula (1) reduces exactly to \(q_{j}=(l+2j)/\allowbreak [2^{m}(l+2j+1)]\) under \(k_{i}=1\) and at all rates 1, so the rate formula and the "remove center and reinsert" approach should not be claimed to be novel.\par
+
+
+
+\subsection*{\raggedright\color{ink}Scope of the classification}
+The results do not classify all trees of diameter at least five. Containing an induced \(P_5\) need not prevent uniform sampling. The obstructions proved here apply to the stated priority model.\par
+\phantomsection\label{sec:argument-31}
+\subsection*{\raggedright\color{ink}A constructive family and a sharp obstruction for greedy sampling on trees}
+The argument gives a constructive sufficient condition for approximation. It leaves the classification of exact realizability on arbitrary trees open.\par
+\subsection*{\raggedright\color{ink}Model and three different problems}
+\paragraph{Corona of a tree.} Attach one private leaf \(\ell_v\) to each vertex of a finite tree \(H\) on \(n\ge1\) vertices, forming \(G=H\circ K_1\). For positive activities \(w_u\) the following law lies in the closure of the attainable distributions on the maximal independent sets \(\mathcal M(G)\).
+\[
+ \mu(I)=\frac{\prod_{u\in I} w_u}{\displaystyle\sum_{J\in\mathcal M(G)}\prod_{u\in J}w_u},\qquad I\in\mathcal M(G).
+\]
+\par\medskip\noindent\textbf{Theorem.}\enspace For any \(0<\varepsilon <1,\allowbreak\) can explicitly compute a set of static positive exponential rates \(\lambda (\varepsilon )\)\par
+\par\smallskip{\centering\noindent \(\mathrm{TV}(P_{\lambda}(\varepsilon ),\allowbreak \mu ) \le \min \{1,\allowbreak (n-1)\varepsilon /\allowbreak (1+\varepsilon )\}.\)\par}\smallskip
+2.1 classical corona correspondence and tree decomposition\par
+Each MIS must select exactly one vertex in \(\{v,\allowbreak \ell _{v}\}:\allowbreak\) it cannot select both, otherwise they are not independent; it cannot neither select nor select none, otherwise the private leaves are not dominated.\par
+The selected original vertex set \(S\) must be independent in \(H;\allowbreak\) conversely, any independent set \(S\subseteq V(H)\) yields MIS\par
+\par\smallskip{\centering\noindent \(I(S)=S\allowbreak \cup\allowbreak \{\ell _{v}:\allowbreak v\notin S\}.\)\par}\smallskip
+\par\smallskip{\centering\noindent \(w_{v}/\allowbreak w_{\ell_v}.\)\par}\smallskip
+\par\smallskip{\centering\noindent \(Z_{v}^{0} = w_{\ell_v}\allowbreak \prod _{u\in C(v)}(Z_{u}^{0}+Z_{u}^{1}),\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(Z_{v}^{1} = w_{v}\allowbreak \prod _{u\in C(v)}\allowbreak Z_{u}^{0},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(p_{v} = Z_{v}^{1}/\allowbreak (Z_{v}^{0}+Z_{v}^{1}) \in (0,\allowbreak 1).\)\par}\smallskip
+\paragraph{Static rates for ancestral sampling.}
+\par\smallskip{\centering\noindent \(\lambda _{v} = p_{v}\allowbreak \varepsilon ^{d(v)},\allowbreak\)\par}\smallskip
+\phantomsection\label{sec:argument-32}
+\par\smallskip{\centering\noindent \(\lambda _{\ell_v} = (1-p_{v})\allowbreak \varepsilon ^{d(v)}.\)\par}\smallskip
+\par\smallskip{\centering\noindent \(M_{v}\sim\)Exp\((\varepsilon ^{d(v)}),\allowbreak B_{v}\sim\)Bernoulli\((p_{v}),\allowbreak\)\par}\smallskip
+\(M_{v}\) and \(B_{v}\) are independent; the entire pair of different vs is independent.\par
+Define the events clearly\par
+\(E=\{\) Each parent-child edge \(v\to u\) satisfies \(M_{v}<M_{u}\}.\)\par
+The first arrival time of each pair is independent of its winner. Thus conditioning on the order event \(E\) leaves the joint law of all winners unchanged, and \(\mathcal L(\text{greedy output}\mid E)=\mu\). The probability that a child precedes its parent is \(\varepsilon/(1+\varepsilon)\) on each edge.\par
+\par\smallskip{\centering\noindent \(P(M_{v}\ge M_{u})=\allowbreak \varepsilon ^{d(v)+1}/\allowbreak (\varepsilon ^{d(v)}+\varepsilon ^{d(v)+1})\)\par}\smallskip
+\par\smallskip{\centering\noindent \(=\allowbreak \varepsilon /\allowbreak (1+\varepsilon ).\)\par}\smallskip
+2.3 Meaning and Limitations\par
+A forest is well covered if all its maximal independent sets have the same cardinality. By the classical structure theorem, as restated in Section~2, Lemmas~2.1--2.2 of Levit, every such forest is the disjoint union of isolated vertices and coronas of trees. Isolated vertices are always selected. Applying the approximation theorem componentwise shows that every positive-activity law on maximal independent sets of a well-covered forest lies in the closure of the laws obtained from static positive exponential rates. If the base forest \(H\) has \(h\) vertices and \(c\) components, a common parameter \(\varepsilon\) gives the total variation bound \(|E(H)|\varepsilon/(1+\varepsilon)=(h-c)\varepsilon/(1+\varepsilon)\). This is a consequence of the structural characterization and the approximation theorem.\par
+\subsection*{\raggedright\color{ink}Strict signs of two-point correlations}
+\textbf{Proposition.} Let \(G\) be a finite connected bipartite graph with independent atomless clocks on \((0,\infty)\), each assigning positive probability to every nonempty open subinterval. Write \(X_v\) for the indicator that the greedy rule selects vertex \(v\). For distinct vertices \(u,v\),\par
+\[\operatorname{Cov}(X_u,X_v)\begin{cases}>0&\text{if they lie in the same part},\\<0&\text{if they lie in different parts}.\end{cases}\]
+\phantomsection\label{sec:argument-33}
+\paragraph{Monotonicity.} Advancing a clock on one side of the bipartition can only increase selection indicators on that side and decrease them on the other side. To see this, process the merged list of arrivals in the two runs. Until the advanced arrival the runs agree. Thereafter, a newly accepted vertex on the opposite side would also have been accepted in the original run, since its set of already selected neighbors can only have grown. The reverse inclusion holds on the first side. At the original time of the advanced clock, a rejection at the earlier time persists because a blocking neighbor was already present. This proves both inclusions by induction. For functions monotone in the same direction and an independent copy \(Z'\) of \(Z\),\par
+\[2\operatorname{Cov}(f(Z),g(Z))=\mathbb E[(f(Z)-f(Z'))(g(Z)-g(Z'))]\ge 0.\]
+\paragraph{Strict covariance.} Let \(u=v_0,v_1,\ldots,v_k=v\) be a shortest path in the bipartite component, hence chordless. Write \(\mathcal F=\sigma(T_w:w\ne u)\). The event \(0<T_{v_1}<\cdots<T_{v_k}<1\) with every off-path clock greater than two belongs to \(\mathcal F\) and has positive probability. On this event \(X_u=\mathbf1_{\{T_u<T_{v_1}\}}\), and the path alternates. Thus \(X_v=X_u\) for even \(k\) and \(X_v=1-X_u\) for odd \(k\). Put \(p=\Pr(T_u<T_{v_1}\mid\mathcal F)\), which lies strictly between zero and one. The conditional covariance is \((-1)^kp(1-p)\) on this event and has the same weak sign elsewhere by monotonicity in \(T_u\). Moreover,
+\[
+\begin{aligned}
+ \operatorname{Cov}(X_u,X_v)
+ &=\mathbb E[\operatorname{Cov}(X_u,X_v\mid\mathcal F)]\\
+ &\quad+\operatorname{Cov}(\mathbb E[X_u\mid\mathcal F],\mathbb E[X_v\mid\mathcal F]).
+\end{aligned}
+\]
+Averaging over the independent clock \(T_u\) preserves the coordinatewise monotonicities with the bipartition signs. Association of the remaining independent clocks gives the same weak sign for the second term. The first term is strict.\par
+
+
+\subsection*{\raggedright\color{ink}Full uniform sampled classification of all paths}
+Conclusion. Path \(P_{n}\)’s uniform MIS distribution: \(n\le 4\) can be precisely implemented; \(n=5\) can be implemented within a closure, but cannot be precisely implemented; \(n\ge 6\) is not within a closure.\par
+For all \(n\ge 6,\allowbreak\) the following unified proof is a specific consequence of the known bipartite graph association framework, and cannot be packaged into a separate new theorem on association. Let \(m_{n}\) be the MIS number of \(P_{n};\allowbreak\) let \(m_{0}=m_{1}=1\) and \(m_{2}=2\) be defined accordingly. Depending on whether the starting point of the path is included in the decomposition,\par
+\par\smallskip{\centering\noindent \(m_{n}=m_{n-2}+m_{n-3}\allowbreak (n\ge 3).\)\par}\smallskip
+In a uniform MIS distribution \(U_{n},\allowbreak\) numbering starts at 1: the number of states containing vertex 1 is \(m_{n-2};\allowbreak\) the number of states containing vertex 5 is \(2m_{n-6};\allowbreak\) the number of states containing both 1 and 5 is \(m_{n-6}\). The second count arises from \(P_{3}\) and \(P_{n-6}\) remaining after removing the closed neighborhood \{4,5,6\};\par
+The third option also selects vertex 1, so vertex 3 must be chosen.\par
+\par\smallskip{\centering\noindent \(\operatorname{Cov}_{U_n}(X_1,X_5)\)\par}\smallskip
+\par\smallskip{\centering\noindent \(=\allowbreak m_{n-6}(m_{n}-2m_{n-2})/\allowbreak m_{n}^{2}\)\par}\smallskip
+\par\smallskip{\centering\noindent \(=\allowbreak m_{n-6}(m_{n-3}-m_{n-2})/\allowbreak m_{n}^{2} < 0.\)\par}\smallskip
+\phantomsection\label{sec:argument-34}
+\par\smallskip{\centering\noindent \(\mathrm{TV}(P_{\lambda},\allowbreak U_{n}) \ge m_{n-6}(m_{n-2}-m_{n-3})/\allowbreak (3m_{n}^{2})>0.\)\par}\smallskip
+The lower bounds for \(P_6\) and \(P_7\) are \(1/75\) and \(1/147\), respectively. We do not assert sharpness.\par
+\par\smallskip{\centering\noindent \(0-1,\allowbreak 0-2,\allowbreak 0-3,\allowbreak 1-4,\allowbreak 2-5,\allowbreak 4-6.\)\par}\smallskip
+That is, the path 6—4—1—0—2—5, and a leaf 3 is added to the vertex 0. Its six MIS are\par
+\par\smallskip{\centering\noindent \(\{2,\allowbreak 3,\allowbreak 4\},\allowbreak \{0,\allowbreak 4,\allowbreak 5\},\allowbreak \{3,\allowbreak 4,\allowbreak 5\},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\{1,\allowbreak 2,\allowbreak 3,\allowbreak 6\},\allowbreak \{0,\allowbreak 5,\allowbreak 6\},\allowbreak \{1,\allowbreak 3,\allowbreak 5,\allowbreak 6\}.\)\par}\smallskip
+On the other hand, a set of static rates is taken in vertex order\par
+\par\smallskip{\centering\noindent \(\lambda (M)=(M^{2},\allowbreak 1,\allowbreak M,\allowbreak 2M^{2},\allowbreak M,\allowbreak M,\allowbreak M),\allowbreak M>0.\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\eta =P(F^{c})=(4M+1)/\allowbreak (3M^{2}+4M+1).\)\par}\smallskip
+The six branch states correspond one-to-one with the six MIS values in the upper row, therefore\par
+\par\smallskip{\centering\noindent \(\mathrm{TV}(P_{\lambda}(M),\allowbreak U) \le (4M+1)/\allowbreak (3M^{2}+4M+1) +\allowbreak 1/\allowbreak [3(2M+1)]\allowbreak \to 0.\)\par}\smallskip
+\par\smallskip{\centering\noindent \(P_{A} = [\prod _{i\in A}p_{i}\allowbreak \prod _{i\notin A}(1-p_{i})]\allowbreak f(\delta +\sum_{i\in A}r_{i}),\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(f(x)=x/\allowbreak (\gamma +x).\)\par}\smallskip
+\par\smallskip{\centering\noindent \(P_{\emptyset}\allowbreak P_{1,\allowbreak 2} < P_{1}\allowbreak P_{2},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent Because for any \(x,\allowbreak r,\allowbreak s,\allowbreak \gamma >0,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(f(x+r)f(x+s)-f(x)f(x+r+s)\)\par}\smallskip
+\phantomsection\label{sec:argument-35}
+\par\smallskip{\centering\noindent \(=\allowbreak \gamma rs(2x+\gamma +r+s)/\allowbreak [(x+\gamma )(x+\gamma +r)(x+\gamma +s)(x+\gamma +r+s)]\allowbreak >0\).\par}\smallskip
+\subsection*{\raggedright\color{ink}Finite examples}
+1. Penrose–Sudbury, Exact and approximate results for deposition and annihilation processes on graphs, Ann.\par
+Appl. Probab. 15 (2005), 853–889, Theorem 5, and \S{}5. The monotonicity of the bipartite graph /Harris is an important foundation for sections 3 and 4; the standard model in the paper uses a uniform arrival time \(U(0,\allowbreak 1).\) This paper applies the same product monotonicity mechanism to nonuniform independent clocks and explicitly provides a rigorous proof. \url{https://arxiv.org/pdf/math/0503519}\par
+For related work see Šamaj and Percus, \emph{Inhomogeneous random sequential adsorption with equilibrium initial conditions}, \url{https://doi.org/10.1103/PhysRevE.49.5149}, and Ortiz and Villanueva, \emph{Independent Sets in Corona Graphs}, \url{https://doi.org/10.21711/231766362021/rmc486}.\par
+
+
+\subsection*{\raggedright\color{ink}Trees of radius at most two}
+\phantomsection\label{sec:argument-36}
+On a nonempty finite tree of radius at most two, the uniform law is attained exactly when the diameter is at most three. Fix positive rates in advance and scan vertices in arrival order of independent exponential clocks. A maximal independent set is one that cannot be enlarged by inclusion. The question is whether all such sets can have the same output probability.\par
+For each nonempty finite tree \(T,\allowbreak\) assume radius(T) \(\le\) 2:\par
+{\small\noindent\hspace*{1em}There exists a fixed positive rate that makes the output precise and uniform \(\Leftrightarrow\) diameter(T) \(\le\allowbreak 3\).\par}
+Therefore, each tree with diameter 4 has a separation that can be arbitrarily approximated but cannot be exactly reached.\par
+\phantomsection\label{sec:argument-37}
+Each target belongs to the closure of the output laws of static positive exponential rates. Compute the conditional probabilities \(p_{v}\) by the hard-core partition function recursion on the tree, choose a root and let \(d(v)\) be the depth. Set\par
+{\small\noindent\hspace*{1em}\(\lambda _{v}=p_{v}\allowbreak \varepsilon ^{d(v)},\allowbreak \lambda_{\ell_v}=(1-p_{v})\allowbreak \varepsilon ^{d(v)},\allowbreak 0<\varepsilon <1.\)\par}
+\par\smallskip{\centering\noindent \(\mathrm{TV}(G_{\lambda},\allowbreak\) Target ) \(\le\allowbreak (|H|-1)\allowbreak \varepsilon /\allowbreak (1+\varepsilon ).\)\par}\smallskip
+The tree partition function recurrence, the corona structure and the maximal independent set correspondence are classical. The construction embeds the desired distribution into independent exponential clocks with fixed rates and bounds the error. By the structural theorem cited in Section 2 of Levit, this also gives approximation for every positive activity assignment on a well-covered forest. Here well-covered means that every maximal independent set has the same size.\par
+These graphs can have arbitrarily large diameter. Hence the conjecture that uniform output belongs to the closure of the static-rate model exactly when the tree diameter satisfies \(\le 4\) is false. The closure classification for arbitrary trees remains incomplete. This sufficient class gives only one direction.\par
+\subsection*{\raggedright\color{ink}Path has been fully classified; it is still insufficient to consider only two points}
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Path \(P_{n}\) & Fix the positive exponential clock uniformity MIS\\
+\(n\le 4\) & It can be implemented accurately.\\
+\(n=5\) & It cannot be achieved precisely, but can be approximated arbitrarily.\\
+\(n\ge 6\) & The uniformly distributed set does not include the closure either.\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The argument also provides a specific seven-vertex diameter 5 tree: the edges are \{01,02,03,14,25,46\}. Its six MIS values can be approximated uniformly by the rate \((M^{2},\allowbreak 1,\allowbreak M,\allowbreak 2M^{2},\allowbreak M,\allowbreak M,\allowbreak M)\) as a function of \(M\to \infty ,\allowbreak\) but cannot be precisely achieved by any positive rate. Another six-vertex example corona\((P_{3})\) has all pairwise correlation symbols correct, yet the cross-product inequality from the preceding argument still excludes precise uniformity. Therefore, the pairwise correlation is merely a necessary check and cannot be used as a sufficient characterization.\par
+\phantomsection\label{sec:argument-38}
+Strict correlation requires a finite connected bipartite graph, distinct vertices and independent atomless clocks, each with full support on \((0,\allowbreak \infty ).\) Overlap of the supports alone does not imply strictness.\par
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item John Fairfax-Ball. \emph{The total variation gap on the six-cycle}. \href{https://github.com/jfairfaxball-348/Inverse-Greedy/blob/9d9287177e4c9fd96099d9d429c698c4537142f8/proof/C6_TV_GAP.md}{Repository}.
+\item John Fairfax-Ball. \emph{Sharper bounds for the six-vertex path}. \href{https://github.com/jfairfaxball-348/Inverse-Greedy/blob/127fad9f64c93879e43524d52b23d24a020cece1/proof/P6_TV_SHARPENING.md}{Repository}.
+\item John Fairfax-Ball. \emph{Fast pairs and symmetry orbits}. \href{https://github.com/jfairfaxball-348/Inverse-Greedy/blob/b8788ce4ef563602285b0aee8acf3750360f7946/proof/S042_FAST_PAIR_AND_ORBITS.md}{Repository}.
+\item John Fairfax-Ball. \emph{Uniformising random greedy maximal independent sets on graphs with at most five vertices}. \href{https://arxiv.org/abs/2611.26675}{arXiv:2611.26675}.
+\item John Fairfax-Ball. \emph{Greedy Uniformity on Trees: Exact Obstruction and Near-Uniform Spiders}. \href{https://arxiv.org/abs/2610.02276}{arXiv:2610.02276}\enspace \href{https://arxiv.org/pdf/2610.02276}{Alternate link}.
+\item Mathew D. Penrose, Aidan Sudbury. \emph{Exact and approximate results for deposition and annihilation processes on graphs}. \href{https://arxiv.org/pdf/math/0503519}{arXiv:math/0503519}.
+\end{enumerate}\endgroup
+\end{document}

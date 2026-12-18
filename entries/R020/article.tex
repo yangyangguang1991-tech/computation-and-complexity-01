@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R020. Qubit cost of lexicographic amplification},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R020}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Pauli graphs and coloring \hfill Mathematical result\par}
+\vspace{4pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Qubit cost of lexicographic amplification\par}
+\vspace{4pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+The specified amplification of the complement of the seven-cycle uses the minimum number of qubits for its exact Pauli anticommutation graph.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} pauli graphs and coloring, cost of an alternating form.}\par
+\enlargethispage{0.65\baselineskip}
+\section{Hypotheses and scope}
+The anti-cycle and the amplification are prior constructions. The resource statement concerns their exact graph realization. No general measurement lower bound or priority for the rank identity is asserted.
+\section{Mathematical argument}
+For binary adjacency rank \(r\) put \(t(H)=1\) when the all-ones vector is outside the image. Then \(r(G[H])=|V(G)|\,r(H)+t(H)\,r(G)\) and \(t(G[H])=t(G)t(H).\) Split off an odd kernel vector if \(t(H)=1.\) Otherwise an invertible shear removes the cross term.
+\paragraph{Cost of an alternating form.} An anticommutation matrix realized on \(m\) qubits factors as \(P^{T}\mathrm{JP}\) over the binary field, with \(J\) the nonsingular symplectic matrix of size 2m. Its rank is at most 2m. Conversely, symplectic reduction realizes an alternating matrix of rank 2s by \(s\) symplectic pairs when repeated labels are permitted. Any requirement that labels be distinct needs its own check.
+\section{Evidence and reproducibility}
+Split the rank calculation according to whether the all-ones vector belongs to the image over the binary field. Apply the kernel test separately to the image condition on the product.
+\par\noindent\small For proofs see \texttt{R020.pdf}. \texttt{EVIDENCE.md} lists sources and pages. \texttt{REPRODUCE.md} describes the checks.
+\par\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\normalsize\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item Jędrzej Stempin, Santiago Llorens, Felix Huber. \emph{Counterexamples to the fractional coloring conjecture for triply efficient shadow tomography}. \href{https://arxiv.org/abs/2608.20113}{arXiv:2608.20113}\enspace \href{https://arxiv.org/pdf/2608.20113v1}{arXiv:2608.20113v1}.
+\item Zhen-Peng Xu, Jie Wang, Qi Ye, Gereon Koßmann, René Schwonnek, Andreas Winter. \emph{Simultaneous variances of Pauli strings, weighted independence numbers, and a new kind of perfection of graphs}. \href{https://arxiv.org/pdf/2511.13531v1}{arXiv:2511.13531v1}.
+\item Washiela Fish. \emph{Binary codes and permutation decoding sets from the graph products of cycles}. \href{https://doi.org/10.1007/s00200-016-0310-y}{doi:10.1007/s00200-016-0310-y}.
+\end{enumerate}\endgroup
+
+\end{document}

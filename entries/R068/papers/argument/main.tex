@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R068. Growth of a restricted multiplication recursion},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R068}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Finite fields and tensors\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R068}{R068}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Growth of a restricted multiplication recursion\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+Among the specified grouping recursions processing at most six inputs per step, the proposed optimal growth root solves \(\lambda ^{6}=18+3\allowbreak \lambda\) and is about 1.687126.
+\end{abstract}
+\noindent\textbf{Keywords.} finite fields and tensors, the positive growth root.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}The recurrence given by nine invertible branches}
+Using the new first element as the output and the second element as the specified input variable. The last seven identical pairs of characters are identified, totaling nine pairs that are pairwise disjoint. The labels for both positions in each pair are different. Therefore, the two output vectors are linearly independent, and the corresponding two input functions are also linearly independent, resulting in an invertible \(F_{2}\) linear mapping. The supporting verifier also directly checks whether these nine mappings respectively permute three elements in a nonzero field.\par
+The remaining 51 characters produce only a product of constant multiplied by scalar functions. For \(n\) inputs, this decomposition is applied to eight of them first, and 51 pure branches each retain \(n-8\) inputs. The nine paired branches each retain one input after an invertible transformation. Therefore, when taking \(M_{0}=1,\allowbreak\)\par
+\par\smallskip{\centering\noindent \(M_{n}\le 51M_{n-8}+9M_{n-7},\allowbreak n\ge 8.\)\par}\smallskip
+The growth rate of this recurrence relation is the positive root of \(\rho ^{8}=51+9\rho .\) Substituting integers yields \(1.6889135<\rho <1.6889136,\allowbreak\) which is still greater than \(\lambda ,\allowbreak\) which is greater than the lower-order classification. Here, the upper bound on the finite length of the eight-input method has been improved, without reducing the asymptotic rate of the known recurrence relation.\par \par This is the growth factor of the eight-input recursion only. The smaller factor \(\lambda\) below solves \(\lambda^6=18+3\lambda\) and comes from a different six-input recursion.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}An optimal recursive algorithm for multi-input multiplication and its uniqueness}
+Fix \(F_{4}=F_{2}[\omega ]\) and \(\omega ^{2}+\omega +1=0.\) Let \(M_{n}\) be the asymmetric tensor rank of the multiplication input \(n\) on \(F_{2},\allowbreak M_{0}=1.\) The previous step computed \(M_{6}=24\) and provided an upper bound recurrence. This step solves the resulting optimization problem. If no more than six inputs are processed at each step, and each branch is allowed to choose which variables to retain and how many, whether it is possible to further reduce the exponent?\par
+The answer is no. The optimal index is exactly \(\lambda ,\allowbreak \lambda ^{6}=18+3\lambda ,\allowbreak 1.6871260<\lambda <1.6871261.\)\par
+Up to input permutations, phase shifts summing to zero, and global conjugation, the optimal local grouping formulas are unique. The three retained branches must keep the same input. For the separate seven-input rank question, \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R070/R070.pdf}{R070} gives the bounds
+\[39\le M_7\le 41.\]
+Reasoning relies on finite enumeration. Below are the rules covering each layer of candidates, the integer criteria used in the recomputation, and the bound-achieving algorithm. The exact values of the seven inputs and the exponent when any large group is allowed remain to be determined.\par
+Bshouty, Multilinear Complexity is Equivalent to Optimal Tester Size\par
+Ballet and Rolland, Chaining Multiplications in Finite Fields\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}What kind of groups are allowed}
+At any node, select \(k\) current inputs, \(1\le k\le 6.\) Write the product of these \(k\) inputs as a sum of terms, where each term is a nonzero constant multiplied by the product of \(k\) binary linear mapping values. Each mapping acts only on its corresponding input, with values ranging from \(F_{4}\). Different mappings can be chosen among the different terms. The rank-1 mapping is a constant multiplied by a scalar functional, while the rank-2 mapping is invertible. Each item must use at least one rank-1 mapping.\par
+Let there be \(U_{s}\) terms that retain \(s\) invertible mappings, \(0\le s<k.\) After the scalar functional is introduced, these terms, along with the remaining \(n-k\) inputs, are recursively combined, leaving \(n-k+s\) inputs. The number of leaves in a fully expanded statistical tree is such that the branches do not cancel or share terms. At each step, the formula can be selected again based on the branch it belongs to. If \(\lambda >1\) satisfies\par
+\par\smallskip{\centering\noindent \(\sum_{s}\allowbreak U_{s}\allowbreak \lambda ^{s} \ge \lambda ^{k},\allowbreak\)\par}\smallskip
+When the node weight is set to \(\lambda ^{n},\allowbreak\) the total weight of the child nodes is not less than that of the parent node. Until zero input, the number of leaves is at least \(\lambda ^{n}.\) It is allowed to terminate directly below any fixed size, with the lower bound being at most a constant multiple of the loss.\par
+Conversely, in the preceding argument, the (18,3,0,0,0,0) groups are taken equally; when there are less than six inputs at the end, a fixed algorithm is used, and the number of leaves cannot exceed \(C\lambda ^{n}.\) Therefore, the optimal number of leaves for arbitrary mixing of such groups is \(\Theta (\lambda ^{n}).\) This conclusion applies only to the pricing method of the above tree.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Why is it insufficient to only compare the block ranks}
+Consider the trace tensor \(T_{d,\allowbreak h}=\operatorname{Tr}(\omega ^{-h}\prod x_{i}).\) Its trace pairing is nondegenerate, so its rank satisfies \(r_{d}=M_{d-1}\). The only nonzero binary functionals are \(f_{b}(x)=\operatorname{Tr}(\omega ^{-b}x),\allowbreak\) where \(b=0,\allowbreak 1,\allowbreak 2.\) A word of length \(d\) represents the product of \(d\) functionals. For nonzero input \(\omega ^{a}\) the functional value is the indicator of \(a\ne b.\) Phase-zero decompositions are closed under arbitrary coordinate permutations, label shifts with sum zero and simultaneous negation of all labels. Denote this group by \(G\) and the subgroup omitting the simultaneous-negation generator by \(G^{+}\).\par
+If at most one input is retained, the six-input block has \(U_{0}+2U_{1}\ge 24.\) Then three nonzero scalar projections are applied to the output: a pure term appears twice, and an invertible term appears three times. The rank of each projection is 15. Therefore \(2U_{0}+3U_{1}\ge 45.\) Multiplying each by \(2\lambda -3\) and \(2-\lambda\) and summing them up yields\par
+\par\smallskip{\centering\noindent \(U_{0}+\lambda U_{1}\ge 24(2\lambda -3)+45(2-\lambda )=18+3\lambda .\)\par}\smallskip
+If two or even five inputs are still allowed, these two rank constraints are insufficient. The remaining possibilities can be eliminated by examining the concentration level of the shortest support set.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}How contraction covers all candidates}
+The shortest support set cannot contain two characters with a Hamming distance of one, because the sum of three pure terms on the same line is zero. For the \(m\) term support set without such character pairs, taking 1, \(\omega ,\allowbreak\) and \(\omega ^{2}\) in order as the first input, and removing the first element yields three distinct support sets. Each suffix appears exactly in two support sets, and the three sizes \(a\le b\le c\) satisfy\par
+\par\smallskip{\centering\noindent \(a+b+c=2m\).\par}\smallskip
+Standardize the input labels of the two groups into 0 and 1. Taking the negative of all characters simultaneously is exchangeable in direction; the opposite amount of leading shift is added to a suffix position. Thus, the first group \(X\) represents phase zero, the second group \(Y\) represents phase two, and the third group is a symmetric difference. The first-label \(X\cap Y,\allowbreak X\setminus Y,\allowbreak\) and \(Y\setminus X\) correspond to 2, 1, and 0 respectively. Fixed \(X\)’s \(G^{+}\) represents traversing all \(Y\) of the corresponding size, and adding the result of overall negation will avoid missing any orbit. If \(X\) is represented by \(G,\allowbreak\) two nonzero phases of \(Y\) can be searched simultaneously, or both \(X\) and its opposite value can be included.\par
+When the length ratio is one or two more than the shortest, if a pair of characters with a distance of one appear, and they are combined along the same line, the resulting branch length is one less.\par
+If the union collides with the original characters, the length becomes three shorter, violating the lower bound. Therefore, it is necessary to expand each character along a straight line from the set of shorter elements. All generated representatives must satisfy the target value for all combinations in the basis \(\{1,\allowbreak \omega \}.\)\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}The number of orbits from order three to six}
+Enumerate the sets of lengths 3 to 6 directly within the 27 three-digit numbers. By concatenating them, the number of \(G^{+}\) orbits and the total number of sets for the fourth-order lengths 6, 7, 8 are respectively (9,1080), (72,27675), (724,379674). For the fifth-order lengths 9, 10, these are (2,675), (114,551610) respectively. The fifth-order length 11 requires four groups of sizes\par
+\par\smallskip{\centering\noindent \((6,\allowbreak 6,\allowbreak 10),\allowbreak (6,\allowbreak 7,\allowbreak 9),\allowbreak (6,\allowbreak 8,\allowbreak 8),\allowbreak (7,\allowbreak 7,\allowbreak 8).\)\par}\smallskip
+After adding the linear expansion, 3699 orbits are obtained by normalizing with \(G\). For length 15 of order six, there is only one \(G^{+}\) orbit, totaling 14580 subsets. The total contraction size for length 16 is\par
+\par\smallskip{\centering\noindent \((9,\allowbreak 9,\allowbreak 14),\allowbreak (9,\allowbreak 10,\allowbreak 13),\allowbreak (9,\allowbreak 11,\allowbreak 12),\allowbreak (10,\allowbreak 10,\allowbreak 12),\allowbreak (10,\allowbreak 11,\allowbreak 11).\)\par}\smallskip
+In the final group we need five words among 11 that are shared with a support of size 10. Partition the 11 words arbitrarily into four classes of sizes 3, 3, 3 and 2. Two of the five shared words must lie in one class. Index all 10-term supports by word pairs and query only pairs within classes. After adding the line expansions there are exactly 804 orbits under \(G\) at order six and length 16.\par
+First, select a anchor word, then shift it so that only one character retains its original coordinates. Symbols, anchors, and columns are ordered according to the numbers and distances that remain unchanged during the transformation; in case of a tie, all possibilities are examined, and the smallest encoding is chosen. Each normalized set of words is obtained through group action; therefore, the same encoding corresponds to the same trajectory.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Five classes of minimum supports of size 24 at order seven}
+First, exclude the length 23 using the method from the preceding argument. If the number of occurrences of three different letters at a certain coordinate in 24 is not equal, that coordinate must be reduced to at most 15, hence it must be 15. The sizes of the three groups can only be (15,15,18) or (15,16,17). The number of \(G\) orbits obtained by concatenation is respectively 2 and 1. If all coordinates are balanced, the sizes of the three groups are (16,16,16), and an intersection of size 8 must be found among the 804 orbits in the sixth order.\par
+Let the two sets be \(X,\allowbreak Y,\allowbreak H=X\cap Y.\) Fix any suffix position and a single letter, and denote its frequency in \(X,\allowbreak Y,\allowbreak H\) as a, \(b,\allowbreak g.\) The seven-order balance yields \(a+b-g=8\). \(X,\allowbreak Y,\allowbreak\) and the symmetric difference each consist of sixteen items, with the single letter appearing at most 7 times; otherwise, some five-order contractions have fewer than nine items\par
+\par\smallskip{\centering\noindent \(1\le g<a,\allowbreak b=8-a+g.\)\par}\smallskip
+Each \(X\) represents the enumeration of all eight-element subsets \(H\). The above conditions apply to all six sums and three letters; the remaining 6991502 and \((X,\allowbreak H)\) are also subject to these conditions. These conditions are applicable only in the fully balanced case. Even when non-balanced subsets are combined more extensively, the final merge orbits can eliminate duplicates.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Why is there no probability error in the intersection filtering?}
+Take two fixed integer tables \(U\) and \(V\). For every word \(w\) of \(H,\allowbreak\) read a and \(g\) corresponding to the symbol at each site. Add the six \(U(a,\allowbreak g)\) and every \(v\in H\) contribution for \(V(\) Hamming distance \((w,\allowbreak v)).\) Cube this value and sum over \(w\) to obtain \(F\). Replacing all occurrences of a by \(8-a+g\) gives \(F' \). Reduction modulo a fixed integer is allowed.\par
+If another 8-element subset represented by \(Y\) can be aligned with \(H\) through an affine transformation, then its two values must be \((F' ,\allowbreak F).\) This is because re-labeling each letter individually does not change the frequency relationship, and the transformation preserves the distance between elements. The program retains all candidates that satisfy the exchange condition; numerical collisions only result in an increase in the number of retained candidates.\par
+Finally, a fixed character from the second subset is sent to one of the eight characters in the first subset, and all permutations of the two global symbols and six columns are examined. The translation is uniquely determined by the anchor points. The test target phase is nonzero, and the intersection and all seven-order tensor values are considered. Two orbits are obtained in the fully balanced case. When three cases are combined, exactly five \(G\) orbits occur.\par
+The optional NumPy path and the pure Python path use different integer tables and moduli. Verification is based on the principle that matches must be retained, and after retention, each item is precisely verified, independent of the randomness of the numbers in the table.\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}The capacity when a certain number of inputs are fixed}
+In a set of branches of a given length and order, by fixing the labels in all coordinates except \(t,\allowbreak\) the maximum number of characters that can be retained is called the \(t\) capacity. Simply count the subsets of all coordinate positions grouped into fixed parts, as this statistic remains unchanged for \(G\). The following rows list from \(t=1\) to \(d-1\) in order.\par
+Sixth-order 15 term 1, 1, 2, 3, 5\par
+Sixth-order 16 term 2, 2, 3, 4, 7\par
+Seventh-order 24 term 1, 2, 2, 3, 4, 9\par
+Now, each branch that retains \(s\) inputs is expanded using the shortest formula with \(M_{s}\) terms. Each invertible mapping only changes the labeling arrangement of the functional. This branch, in an \(k+1-\)order trace tensor containing outputs, only changes the labels of the output and these \(s\) variables. Thus\par
+\par\smallskip{\centering\noindent \(A=\sum_{s}\allowbreak U_{s}\allowbreak M_{s}\ge M_{k}.\)\par}\smallskip
+If equality is assumed, the expansion cannot repeat; otherwise, identical terms can be eliminated. Therefore, each \(U_{s}>0\) requires that the \(s+1\) capacity of the corresponding shortest support set be at least \(M_{s}\). This criterion is applied only when \(k=5\) or 6 is involved.\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}Output projection to satisfy the final constraint}
+The output of the multiplication on \(k\) is taken as a three nonzero scalar functional. Each term involving \(s\ge 1\) variables is a s-order trace tensor that is the product of an invertible transformation and a fixed scalar functional, and the shortest expansion length is \(M_{s-1}\).\par
+Pure terms survive only in two branches. Therefore\par
+\par\smallskip{\centering\noindent \(B=2U_{0}+3\sum_{s\ge 1}\allowbreak U_{s}\allowbreak M_{s-1}\ge 3M_{k-1}.\)\par}\smallskip
+If \(k=6\) and \(B\le 47,\allowbreak\) at least one of them has exactly fifteen items. If \(B\le 50,\allowbreak\) at least one of them has at most sixteen items. In the latter case, there cannot be duplicate items; otherwise, after elimination, the number of items would be less than fifteen. Each \(U_{s}>0\) and \(s\ge 1\) requires that the \(s\) capacity of that item be at least \(M_{s-1}\). The capacity of the second row dominates that of the first row bit by bit; thus, when the unknown branches have fifteen or sixteen items, they can all be treated together using the second row.\par
+Take \(l=16871260,\allowbreak h=16871261,\allowbreak q=10^{7}.\) Directly substitute the integers into the equation for \(\lambda\) to obtain \(l/\allowbreak q<\lambda <h/\allowbreak q.\) Enumerate all non-negative integer vectors that satisfy\par
+\par\smallskip{\centering\noindent \(\sum_{s}\allowbreak U_{s}\allowbreak l^{s}\allowbreak q^{k-s}\le h^{k}.\)\par}\smallskip
+This includes all vectors where the price does not exceed \(\lambda ^{k}.\) For \(k\) from 1 to 6, the initial candidate numbers are 2, 5, 14, 51, 237, and 1517. After two rank constraints, there are 0, 0, 0, 0, 8, and 130 remaining. After applying the total expansion capacity, only \(k=6\) and 73 groups remain, and after using the output projection capacity, only (18,3,0,0,0,0) remains. This vector is exactly balanced, so the aforementioned tree's exponential conclusion holds.\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}Equality forces the three branches to retain the same input}
+At the equilibrium point, the shortest expansions of each invertible term are selected, resulting in 24 pure terms. Each invertible term produces a pair of characters with distance 2, with the difference precisely in the output and retained variables; these three pairs are pairwise disjoint. After examining the five orbits, two have no pair of characters with distance 2, while the remaining three each have exactly three pairs, all pairwise disjoint, and the differences represented by each orbit consist of three pairs that all lie in the same coordinate pair. This forces the three invertible terms to retain the same input.\par
+The second-ranked binary linear mapping can be decomposed into two rank terms, and there are exactly three unordered choices. Two of the three nonzero input functions can be selected, and the coefficients are uniquely determined by the mapping. After three independent substitutions, there are 27 expansions. For the three trajectories, the frequencies of the expansion branches in these three trajectories, when sorted, are all 3, 6, and 18.\par
+To verify that the equivalent transformation preserves the output, the two special coordinates in each representation are successively labeled as the output. Each marker retains the output marker of 27 expansions and takes the smallest encoding among them. The complete encodings obtained after six iterations are identical. Since the three pairs are unique in each expansion, recombining them yields the same formula. Therefore, the equal-six-input grouping indeed leaves only one equivalence class.\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}The lower bounds for seven inputs come from the compatibility of three contractions}
+Suppose a shortest order-eight support has length at most \(37\). It has no pair of words at distance one. At each position the three contraction lengths sum to at most \(74<3\cdot25\), and each is at least \(24\). Hence at every one of the eight positions some contraction has length \(24\). Choose any three distinct positions \(i,j,k\) and such a value at each.\par
+Shift the value of \(i\) to 0, then normalize its 24 term to one of the five representatives above: \(X\). Each \(x\in X\) originates from a unique original character, thus bearing the removed \(i\) tag, which must be either 1 or 2. If some input a of \(j\) also yields a contraction \(Y\) of 24, then in \(X,\allowbreak\) keep the characters at position \(j\) that are not equal to a, and remove the character at position \(j\). The result must equal the set of characters at position \(i\) in \(Y\) that are not equal to 0 after removing the character at position \(i,\allowbreak\) and the \(i\) tags of these characters have been specified by \(Y\).\par
+List all possible ways of using \(Y,\allowbreak\) and we obtain the 1 and 2 labels already marked on the upper part of \(X\). The coordinate \(k\) also specifies a partially marked value, and these two must be consistent on the commonly defined word. The following checks show that this never occurs.\par
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}How to exhaust the above notations}
+For each seventh-order representative, with coordinates \(j\) and values a, keep the \(j\) positions where the value is not equal to a. After deletion, add a suffix coordinate a to restore the phase to zero. Use the value of a of the deleted tag as an additional marker, and retain 1 or 2. Normalize the six-bit subset, and list all transformations that achieve the minimum encoding. If global negation is applied in the transformation, the additional marker must also be negated. After any translation of such removed coordinates, the markers still accurately record the difference relative to their contracted values.\par
+Use the normalized six-position supports as keys and store all marking sequences. The other contraction can use the same key to align the words individually. Fixing one map from \(X\) to canonical form loses nothing because the \(Y\) side lists every map attaining that form. We obtain 14 six-position keys. After exhaustively examining the values and labels for five Xs and each \(X\)’s 21 in relation to the other coordinates, 2659 tests were conducted. The two labels always conflict with each other on some common character. Thus \(M_7\ge38\). This exclusion alone gives no stronger bound.\par
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}A 42-term witness and the remaining cases}
+The following eight digits represent a decomposition of the eighth-order phase zero trace tensor. The verifier uses all the 256 groups of the dual basis for input verification. Converting the last digit back to output yields a seven-input multiplication algorithm.\par
+\par\smallskip{\centering\noindent \(10000001\allowbreak 20012120\allowbreak 20021210\allowbreak 10102201\allowbreak 20120021\allowbreak 20200112\)\par}\smallskip
+\par\smallskip{\centering\noindent \(20211002\allowbreak 20222221\allowbreak 21012212\allowbreak 11021122\allowbreak 21100220\allowbreak 21111112\)\par}\smallskip
+\par\smallskip{\centering\noindent \(21122000\allowbreak 21201011\allowbreak 21210101\allowbreak 11222222\allowbreak 22000000\allowbreak 22011221\)\par}\smallskip
+\par\smallskip{\centering\noindent \(22022111\allowbreak 22102022\allowbreak 12111110\allowbreak 22120202\allowbreak 22201100\allowbreak 12210010\)\par}\smallskip
+\par\smallskip{\centering\noindent \(00012211\allowbreak 00110122\allowbreak 00121012\allowbreak 00201220\allowbreak 00210011\allowbreak 00222100\)\par}\smallskip
+\par\smallskip{\centering\noindent \(01002010\allowbreak 01010200\allowbreak 01102202\allowbreak 01111021\allowbreak 01120111\allowbreak 01201102\)\par}\smallskip
+\par\smallskip{\centering\noindent \(02000212\allowbreak 02012002\allowbreak 02021120\allowbreak 02120020\allowbreak 02202121\allowbreak 02221201\)\par}\smallskip
+If the six-input recursive method is directly applied to seven inputs, the value \(18\cdot 2+3\cdot 3=45\) is obtained. Three terms are omitted here, but \(42^{1/\allowbreak 7}\) remains higher than \(\lambda .\) To further reduce the asymptotic upper bound, one can consider groups of seven or more inputs, or allow different branches to merge after expansion. The current proofs do not exclude these possibilities.\par
+\phantomsection\label{sec:argument-15}
+The argument enumerator starts from the third-order branch sets. The second-order rank two is given by non-degenerate trace pairs. Any shortest d-order branch set length \(m\) satisfies \(2m\ge 3r_{d-1},\allowbreak\) because each of the three contractions requires at least \(r_{d-1}\) terms. Therefore, at the corresponding levels, only the four-order length five, the six-order length fourteen, and the seven-order length twenty-three need to be excluded. All three empty sets are included in the certificate.\par
+Normalization preserves all ties, preventing the omission of compatible markers from symmetric sets of equalities. The uniqueness of six input equality is calculated using an unordered branching function. Non-zero constants of rank-one mappings can be moved to the output or to unique invertible mappings, and mutually canceling scalars do not produce new formulas.\par
+The boundary between the original algorithm and the optimality conclusion lies in the pricing method. The preceding argument provided \(M_{6}=24\) and an exponential upper bound., it is proven in the well-defined grouping tree model that this exponent cannot be reduced further. General multilinear tensor ranks are not limited by such trees. The seven-input bound neither proves \(M_{7}=42\) nor asserts \(\lambda\) as a general asymptotic growth rate.\par
+Results of the full enumeration, coverage of each layer and upper bound witness of five subsets representatives and capacity, compatibility and uniqueness computations\par
+\phantomsection\label{sec:argument-16}
+\subsection*{\raggedright\color{ink}Interpretation of the recursion}
+The optimization is over grouping rules with at most six inputs per step. Distinguishing the output coordinate is necessary when normalizing branch sets under permutations. The finite enumeration evaluates this class of recursions. Unrestricted multiplication algorithms need not admit such a decomposition.\par
+
+
+
+
+\phantomsection\label{sec:argument-17}
+Numerical checks\par
+\phantomsection\label{sec:argument-18}
+\subsection*{\raggedright\color{ink}Six-input multiplication in a binary quadratic extension field}
+Advance the multi-input multiplication of \(F_{4}\) by one order. Using the asymmetric tensor rank pricing method, denote it as \(M_{n}=R_{n}(2,\allowbreak 2).\) The conclusion is\par
+\par\smallskip{\centering\noindent \(M_{6}=r_{7}=24\).\par}\smallskip
+Furthermore, the shortest fifteen-term decompositions of the order-six trace tensor \(T_{6,\allowbreak 0}\) have exactly 14580 distinct unordered supports. These form one orbit under coordinate permutations and label translations with sum zero. This classification reduces the order-seven minimality test to 14580 set comparisons.\par
+Bshouty's theorem 1 relates the multilinear multiplication algorithm to the corresponding test set. The definitions of Ballet and Rolland, as well as 1.2 and 1.3, are also counted in terms of pure terms; an upper bound is studied as the degree of the extension field increases. Here, \(F_{4}\) is fixed, and we consider the growth of the number of inputs, allowing each input to use a different binary linear functional. A recurrence applicable to all input numbers is provided below.\par
+Bshouty, 2013 reported Ballet and Rolland; 2022 conference proceedings\par
+\phantomsection\label{sec:argument-19}
+\subsection*{\raggedright\color{ink}How the contracted branch set is exhaustive}
+Recall \(T_{d,\allowbreak h}=\operatorname{Tr}(\omega ^{-h}\prod x_{j}),\allowbreak \omega ^{2}+\omega +1=0.\) Non-zero inputs are denoted as \(x_j=\omega^{a_j},\allowbreak\) and the target equals the indicator of \(\sum a_{j}\ne h\) modulo three. The label \(b\) represents the product \(\prod_j f_{b_j}(x_j)\), where \(f_{b_j}(x_j)=\operatorname{Tr}(\omega^{-b_j}x_j)\). Only the fixed phase \(h=0\) is needed; other phases are obtained via additive translation.\par
+If the decomposition of \(k\) contains two characters that differ by only one position, they can be combined into a third character. For subsets that are exactly one more element long than the shortest one, this combination cannot coincide with any existing character; otherwise, it would cancel out and result in a length less than the shortest. Therefore, all such subsets can be obtained by expanding one of the characters in the shortest decomposition along a specific position.\par
+Consider a support with no such pair. For first input \(\omega ^{u},\allowbreak\) remove the first position of each surviving word. This gives a duplicate-free suffix set \(X_{u}\) representing \(T_{d-1,\allowbreak -u}.\) Write the three sizes in increasing order as \(a,\allowbreak b,\allowbreak c.\) Then\par
+\par\smallskip{\centering\noindent \(r_{d-1}\le a\le b\le c,\allowbreak a+b+c=2k.\)\par}\smallskip
+Each suffix appears exactly twice, and episode 3 is the symmetric difference of the first two episodes. The input index where a suffix is absent corresponds to the first character of that word. This provides the only rule for recovering the entire set from two subsets.\par
+\phantomsection\label{sec:argument-20}
+\subsection*{\raggedright\color{ink}The symbols that must be restored during reduction must be added back}
+If the input indices of the two groups are sequentially \(u,\allowbreak v,\allowbreak\) they can be renumbered as 0,1. Let \(\varepsilon =(v-u)^{-1}\) be modulo three; the first coordinate is rewritten as \(t\mapsto \varepsilon (t-u),\allowbreak\) all subsequent coordinates are multiplied by \(\varepsilon ,\allowbreak\) and an additional \(\varepsilon u\) is added to one of them. The input and labels are transformed synchronously, while the unequal relationships remain unchanged. The sum of coordinates is multiplied by \(\varepsilon ,\allowbreak\) ensuring the target phase is zero.\par
+Let \(G_{d}\) be the group generated by a permutation of \(d\) coordinates and a translation with zero coordinate sum. After normalization, keeping the first element unchanged and applying the same transformation of \(G_{d-1}\) to the suffix can transform \(X_{0}\) into a orbit representative. Therefore, only the representative of \(X_{0}\) needs to be taken; \(X_{1}\) must iterate over all branches of phase two. After generation, the branch set obtained by simultaneously negating all labels of each branch is also included, and then the closure of \(G_{d}\) is computed. In this way, even if \(\varepsilon =-1\) was used earlier, the reverse transformation will not be missed.\par
+The program uses adjacent permutation and the first two shifts \((+1,\allowbreak -1)\) to obtain closure. Conjugation yields reverse shifts at any two positions, generating all zero and shift operations. Closure involves a sequential traversal of the discrete finite set, without the need for assuming equal size of each orbit.\par
+\phantomsection\label{sec:argument-21}
+\subsection*{\raggedright\color{ink}Calculation certificates from order three to seven}
+At order three enumerate subsets of sizes 3, 4 and 5 among the 27 labels and check them directly on every input combination from basis \(\{1,\allowbreak \omega \}.\) At each higher order enumerate \(a,\allowbreak b\) as above and set \(c=2k-a-b\). Try \(k=5,\allowbreak 6,\allowbreak 7\) at order four, \(k=9,\allowbreak 10\) at order five, \(k=14,\allowbreak 15\) at order six and \(k=23\) at order seven. For 7 terms at order four and 10 terms at order five include the supports obtained by expansion. We give the numbers of phase-zero \(G_{d}\) orbits and the total numbers of supports.\par
+Third-order 3, 4, 5 terms (1,3) (4,72) (11,369)\par
+Fourth-order terms 5, 6, 7: (0,0) (9,1080) (72,27675)\par
+Fiveth-order 9 and 10 terms: (2,675) (114,551610)\par
+Sixth-order 14 and 15 terms (0,0) (1,14580)\par
+The contraction lower bound gives \(r_{7}\ge \lceil 3\cdot 15/\allowbreak 2\rceil =23.\) If 23 is taken, both groups are 15, and the third group can only be 16.\par
+Fix a sixth-order representative, and compared with the other phase sets, the symmetric difference consists only of 18, 24, 26, 28, 30, with frequencies in order of 2, 116, 390, 3180, 10892. Therefore, 23 is not feasible, and the symmetric difference of 18 yields 24.\par
+\phantomsection\label{sec:argument-22}
+\subsection*{\raggedright\color{ink}Twenty-four testimonies}
+The following support sets directly decompose into \(T_{7,\allowbreak 0}.\) Each seven-digit word represents a pure term, and the terms are combined via binary addition.\par
+\par\smallskip{\centering\noindent \(0001122\allowbreak 0010011\allowbreak 0021101\allowbreak 0100200\)\par}\smallskip
+\par\smallskip{\centering\noindent \(0102212\allowbreak 0122121\allowbreak 0210020\allowbreak 0212202\)\par}\smallskip
+\par\smallskip{\centering\noindent \(0221010\allowbreak 1011210\allowbreak 1021201\allowbreak 1022022\)\par}\smallskip
+\par\smallskip{\centering\noindent \(1101021\allowbreak 1102012\allowbreak 1110102\allowbreak 1202100\)\par}\smallskip
+\par\smallskip{\centering\noindent \(1210120\allowbreak 1220211\allowbreak 2002221\allowbreak 2020110\)\par}\smallskip
+\par\smallskip{\centering\noindent \(2112000\allowbreak 2121222\allowbreak 2200002\allowbreak 2211111\)\par}\smallskip
+The verifier independently checks \(4^{7}\) inputs using binary polynomial arithmetic. If the first bit is the output, this functional equation is removed and multiplied by the constant \(\omega ^{-b_{1}},\allowbreak\) resulting in a six-input multiplication operation. Similarly, if the last bit is the output, the program verifies the \(4^{6}\) inputs of both algorithms.\par
+There is another classic explanation. Restricting each input to the basis \(\{1,\allowbreak \omega \},\allowbreak\) encoding it into 0 and 1, the goal is to obtain a signal where the Hamming weight is not divisible by three. The three functionals become the variable, its complement, and the constant function 1, so the shortest XOR product expression for the seven-variable Boolean function has exactly 24 terms, allowing an empty product. The reverse holds because all values on the basis vectors uniquely determine the multilinear mapping.\par
+Exhaustion of contraction orbits and input-by-input verification\par
+Complete set count and witness\par
+\phantomsection\label{sec:argument-23}
+\subsection*{\raggedright\color{ink}Leave three pairs of characters as linear mappings}
+With the first position as the output, keep the fifth position as input \(x\). Group the remaining five identical characters together to obtain 18 individual items and the following three pairs.\par
+0021101 and 1021201\par
+0102212 and 1102012\par
+0210020 and 1210120\par
+The two words in each pair differ in positions 1 and 5 only. Thus, after removing the common five functional operators, only the invertible binary linear mapping \(x\mapsto \sum \omega ^{-b_{1}}\allowbreak f_{b_{5}}(x)\) remains, as the two coefficients and the two functional operators form a basis.\par
+Let \(M_{0}=1,\allowbreak M_{1}=2.\) For \(n\ge 6,\allowbreak\) the multiplication of the first six inputs is grouped accordingly, and then multiplied by the remaining \(n-6\) inputs. Each single-item group requires at most \(M_{n-6}\) terms, and each double-item group uses the linear image of \(x\) as an additional input, requiring at most \(M_{n-5}\) terms. The linear mapping can be directly incorporated into the functional. Therefore\par
+\par\smallskip{\centering\noindent \(M_{n}\le 18\allowbreak M_{n-6}+3\allowbreak M_{n-5}\).\par}\smallskip
+This recurrence holds when \(n=6\) is equal, and it provides a construction for all input values. For example, when there are twelve inputs, it first yields \(M_{7}\le 45,\allowbreak\) and then \(M_{12}\le 567;\allowbreak\) this is lower than the 576 obtained by the two independent six-input algorithms.\par
+\phantomsection\label{sec:argument-24}
+\subsection*{\raggedright\color{ink}Fixing the extension field to increase the number of inputs}
+If any two components are multiplied term by term according to decomposition, simply multiply the two \(F_{4}\) coefficients to obtain \(M_{i+j}\le M_{i}\allowbreak M_{j}\). By subadditivity of logarithms, the exponential \(\rho =\operatorname{lim}\allowbreak M_{n}^{1/\allowbreak n}\) exists. The contraction lower bound \(M_{n}\ge (3/\allowbreak 2)\allowbreak M_{n-1}\) holds for \(n\ge 2.\) Combining with the recurrence gives\par
+\par\smallskip{\centering\noindent \(3/\allowbreak 2\le \rho \le \lambda ,\allowbreak \lambda ^{6}=18+3\lambda ,\allowbreak \lambda >1.\)\par}\smallskip
+This root is unique, because the polynomial after right shift is strictly increasing for values greater than one. Taking the maximum value of the initial six \(M_{i}/\allowbreak \lambda ^{i}\)’s as a constant, by induction, we obtain \(M_{n}\le C\lambda ^{n}.\) Substituting integers into the endpoints with denominator \(10^{7},\allowbreak\) we prove\par
+\par\smallskip{\centering\noindent \(1.6871260<\lambda <1.6871261.\)\par}\smallskip
+This upper bound is strictly lower than that of the direct repetition of the six-input twenty-four-term algorithm \(24^{1/\allowbreak 6}.\) What has been resolved are the exact number of terms for the six-input and the aforementioned full-range upper bound. The exact value of \(\rho\) and the shortest length of the eighth-order trace tensor remain to be determined.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Hugues Randriambololona. \emph{Bilinear complexity of algebras and the Chudnovsky-Chudnovsky interpolation method}. \url{https://arxiv.org/abs/1107.0336}
+\item Stéphane Ballet, Robert Rolland. \emph{Chaining Multiplications in Finite Fields with Chudnovsky-type Algorithms and Tensor Rank of the k-multiplication}. \url{https://arxiv.org/abs/2410.12383}
+\end{enumerate}\endgroup
+\end{document}

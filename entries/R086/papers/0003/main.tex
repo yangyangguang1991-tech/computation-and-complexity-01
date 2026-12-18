@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Unequal priors increase the largest gain from feedback}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Local discrimination of maximally entangled states}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\LO}{\overline{\mathrm{LOCC}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Unequal priors increase the largest\\[.18em]gain from feedback}\\[.8em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+Can arbitrary prior probabilities improve the largest additive advantage of interactive local measurements over one-way measurements for a single maximally entangled two-qubit state? We give four states for which the exact gain lies between $0.00893856493$ and $0.00893856497$. It exceeds the maximum for finite uniform ensembles by more than $0.00010086$. A two-message protocol attains the separable optimum. A certificate using two tangent lines and a Gram matrix lower bound gives the exact one-way value even when all four guesses are allowed. We also show that arbitrary priors yield no gain whenever the real quaternion representatives span dimension at most three.
+\end{abstract}
+
+\section{Model and results}
+Alice and Bob share one unknown state from a finite list of maximally entangled two-qubit pure states. They have no further shared entanglement. Write $P_\to$ for the best probability of correctly identifying the state with one classical message, allowing either direction. Write $P_{\LO}$ for the optimum in the closure of finite-round local operations and classical communication, and $P_{\SEP}$ for the optimum with separable POVMs. Then $P_\to\le P_{\LO}\le P_{\SEP}$. We study the additive gain $P_{\LO}-P_\to$.
+
+Use the singlet $|S\rangle=(|01\rangle-|10\rangle)/\sqrt2$ and the Pauli triple $\sigma$. Up to phases each state has the form
+\[
+ |\psi_i\rangle=(I\otimes U_i)|S\rangle,\qquad
+ U_i=a_i I-\mathrm i\,v_i\cdot\sigma,\qquad
+ Q_i=(a_i,v_i)\in S^3\subset\R^4 .
+\]
+The sign of this unit quaternion is immaterial. Its rotation $R_i$ is specified by $U_i(x\cdot\sigma)U_i^*=(R_i x)\cdot\sigma$. Remove zero priors and let $p_i>0$ be the remaining probabilities.
+
+\begin{theorem}\label{th:main}
+The four states and priors in Section 3 satisfy $P_{\LO}=P_{\SEP}=T$ and $P_\to=W$, with
+\[
+ \begin{aligned}
+ 0.44996711088 &< T < 0.44996711090,\\
+ 0.44102854593 &< W < 0.44102854595,\\
+ 0.00893856493 &< T-W < 0.00893856497 .
+ \end{aligned}
+\]
+The gain exceeds the maximum for finite uniform ensembles by more than $0.00010086$. For any finite ensemble with $\dim\operatorname{span}_{\R}\{Q_i\}\le3$ all three optima agree for arbitrary priors.
+\end{theorem}
+
+The construction draws on Han's two-way protocol for the uniform regular tetrahedron \cite{Han,PE5}. We deform the three peripheral axes relative to a fixed pole and use different rotation angles at the pole and at the other vertices. The first measurement needs only the two signs of one polar direction. In the spirit of the uniform quaternion formulation of Fable and Astra \cite{FA}, we derive a variational formula that retains every prior weight. Section 5 recalls and proves the uniform comparison from the companion paper \cite{Uniform}. The numerical parameters here are chosen to give an exact strict separation. The largest possible gain for unrestricted priors remains open.
+
+\section{Two variational bounds}
+For a probability vector $\rho$ on the labels set
+\[
+ D(\rho)=\sum_i\rho_i/p_i,\qquad
+ N(\rho)=\sum_i\rho_i Q_i Q_i^{\mathsf T},\qquad
+ \lambda_1\ge\lambda_2\ge\lambda_3\ge\lambda_4
+       \quad\text{the eigenvalues of }N(\rho).
+\]
+Use the functions on $[0,1]$
+\[
+ f(x)=1+2\sqrt{x(1-x)},\qquad
+ g(x)=
+ \begin{cases}2,&x\le1/2,\\ f(x),&x>1/2.\end{cases}
+\]
+\begin{lemma}\label{lem:one}
+Either direction of one-way communication gives
+\begin{equation}\label{eq:one}
+ P_\to=\max_\rho\frac{f(\lambda_1+\lambda_4)}{D(\rho)}.
+\end{equation}
+A binary projective measurement suffices for the first party.
+\end{lemma}
+\begin{proof}
+Let $\Pi(x)=(I+x\cdot\sigma)/2$ for $|x|\le1$. All first-party marginals are maximally mixed. Alice can refine her measurement to rank one, and every positive-probability branch leaves Bob with pure states $\Pi(R_i u)$ for a unit $u$ and unchanged priors. The minus sign of the singlet is included in $u$. Conversely both $u,-u$ can be obtained by a single projective measurement, and their conditional optima agree by reversing every Bloch vector in Bob's POVM. Hence we maximize the conditional optimum over $u$.
+
+For fixed $u$ write $z_i=R_i u$. The minimum-error measurement dual minimizes $\tr H$ over $H\succeq p_i\Pi(z_i)$ for every $i$. This follows by Lagrange duality for positive effects summing to $I$, with a strictly feasible primal given by equal positive scalar effects. Putting $H=(tI+x\cdot\sigma)/2$ gives $t\ge\max p_i$ and $|x-p_i z_i|\le t-p_i$. Squaring these inequalities and minimizing their maximum over $x$ gives feasibility exactly when
+\[
+  \max_{\eta\in\Delta}
+   \left(2t\bar p-\left|\sum_i\eta_i p_i z_i\right|^2\right)
+       \le t^2,\qquad \bar p=\sum_i\eta_i p_i .
+\]
+Indeed the maximum of the quadratics $|x|^2-2p_i x\cdot z_i+2t p_i$ is coercive. At its minimizer zero lies in the convex hull of the active gradients, since otherwise a strictly decreasing direction exists. The corresponding weights $\eta_i$ give equality with the maximum, over weights, of the minimum of the weighted quadratic. Here $\Delta$ denotes the probability simplex.
+
+Since $t\ge\bar p$, solving the quadratic inequalities and changing variables to $\rho_i=\eta_i p_i/\bar p$ gives the optimum
+\[
+ \max_{\rho\in\Delta}
+ \frac{1+\sqrt{1-|\sum_i\rho_i R_i u|^2}}{D(\rho)}.
+\]
+The vertex choices include $\max p_i$. Maximizing also over $u$ replaces the norm by the smallest singular value of $\sum_i\rho_i R_i$.
+
+A change of orthonormal quaternion basis of determinant one is a composition of left and right multiplication by unit quaternions. Indeed left multiplication can first arrange the image of the real unit, and a rotation fixing it acts by quaternion conjugation on the imaginary space. These operations multiply the rotation average on the left and right by orthogonal matrices. Diagonalize $N$ in this way. The rotation formula
+\[
+ R(a,v)=(a^2-|v|^2)I+2vv^{\mathsf T}+2a[v]_\times,
+ \qquad [v]_\times x=v\times x,
+\]
+gives a diagonal average with entries $d_j=2(\lambda_1+\lambda_j)-1$ for $j=2,3,4$. We have $d_2\ge d_3\ge0$ and $d_3+d_4=2(\lambda_1-\lambda_2)\ge0$, so the smallest singular value is $|d_4|$. This proves \eqref{eq:one}. In the other direction the rotations are transposed and the singular values unchanged.
+\end{proof}
+
+\begin{lemma}\label{lem:sep}
+For arbitrary positive priors,
+\begin{equation}\label{eq:sep}
+                  P_{\SEP}\le \max_\rho g(\lambda_1)/D(\rho).
+\end{equation}
+Equality holds with $P_\to$ when the quaternions span dimension at most three.
+\end{lemma}
+\begin{proof}
+Refine a separable POVM into rank-one products $4w\Pi(A)\otimes\Pi(B)$ with a fixed guess on each term. The weights $w$ sum to one, $|A|=|B|=1$, and completeness implies $\E AB^{\mathsf T}=0$. For the random guess $J$, singlet correlations give success $\E p_J(1-B\cdot R_J A)$. Thus for any rotation $O$ and scalar $t\ge0$ the success is bounded above by
+\begin{equation}\label{eq:dual}
+                  \max_i\left(p_i+\|p_iR_i-tO\|_{\rm op}\right).
+\end{equation}
+Indeed the term $\E t B\cdot OA$ vanishes.
+
+Let $T'$ denote the right side of \eqref{eq:sep}, and choose a maximizer $\rho$ with $l=\lambda_1$. If $l\le1/2$, directional derivatives of $g(\lambda_1)$ vanish, including at $1/2$ by Lipschitz continuity of the largest eigenvalue and $g'(1/2)=0$. The denominator must be minimal, since otherwise moving toward a largest-prior vertex gives a first-order improvement. Thus $T'=2\max_i p_i$, which follows as an upper bound from \eqref{eq:dual} at $t=0$. Along a segment to such a vertex, the denominator stays fixed and the largest eigenvalue reaches $1/2$. In dimension of span at most three, $\lambda_4=0$, so \eqref{eq:one} then attains $T'$.
+
+If $l=1$, all quaternions on the support of $\rho$ lie on a common line. An off-line label would improve the quotient by assigning mass $\eta$ to that label while scaling the old distribution by $1-\eta$. Indeed the simple top eigenvalue then decreases by $\eta(1-(Q_i\cdot Q)^2)+O(\eta^2)$ for a unit vector $Q$ on the line, improving the numerator by order $\sqrt\eta$ with denominator change $O(\eta)$. Thus all states coincide and the optimum is $\max_i p_i$.
+
+For $1/2<l<1$, take a unit top eigenvector $Q$, let $O$ be its rotation, and set $c=2l-1$, $s=\sqrt{1-c^2}$ and $c_i=2(Q_i\cdot Q)^2-1$. The derivative of $l$ toward vertex $i$ is $(Q_i\cdot Q)^2-l$ by simplicity. Applying optimality to $g(\lambda_1)-T'D$ gives
+\[
+       T'/p_i\ \ge\ 1+s-(c/s)(c_i-c)=(1+s-cc_i)/s .
+\]
+With $t=T'c/(1+s)$ this is equivalent to
+\[
+             p_i^2+t^2-2p_i t c_i\le (T'-p_i)^2 .
+\]
+Here $T'\ge p_i$ by the vertex tests. Since $O^{\mathsf T}R_i$ has angle cosine $c_i$, the left side is $\|p_iR_i-tO\|_{\rm op}^2$. This proves the upper bound. When the span has dimension at most three, $\lambda_4=0$ and \eqref{eq:one} at this same maximizer reaches $T'$.
+\end{proof}
+
+\section{The ensemble and a two-message protocol}
+Use the exact rational parameters
+\[
+                 x=0.887709,\qquad y=0.767709,\qquad d=0.319107 .
+\]
+Let $e$ be the north pole of the unit sphere in $\R^3$, and let $t_1,t_2,t_3$ be equatorial unit vectors spaced by $120^\circ$. Put $h_0=\sqrt{1-d^2}$, $n_0=e$ and $n_j=h_0t_j-de$ for $1\le j\le3$. The four unit quaternions are
+\[
+ Q_0=(\sqrt x,\sqrt{1-x}\,n_0),\qquad
+ Q_j=(\sqrt y,\sqrt{1-y}\,n_j),\quad j=1,2,3 .
+\]
+Write $c_0=2x-1$, $c_1=2y-1$, and $s_i=\sqrt{1-c_i^2}$ for $i=0,1$. Subscript $1$ on scalar parameters refers to all three peripheral labels. Define
+\begin{align}
+ c&=\frac{d s_1 c_0+s_0 c_1}{s_0+d s_1},\qquad
+ s=\sqrt{1-c^2},\qquad A_i=1+s-cc_i,\notag\\
+ T&=\frac{1}{s(1/A_0+3/A_1)},\qquad
+ p=\frac{sT}{A_0},\qquad q=\frac{sT}{A_1}.\label{eq:prior}
+\end{align}
+The priors are $p,q,q,q$ with $p\approx0.2700896381$, $q\approx0.2433034540$. They sum to one and $0<c_1<c<c_0<1$.
+
+In \eqref{eq:dual} take $O=I$ and $t=Tc/(1+s)$. Each of the four terms equals $T$, by \eqref{eq:prior} and the squared identity in Lemma~\ref{lem:sep}. For the equality directions put
+\[
+ F_i=\frac{c_i-c}{1-cc_i},\qquad
+ G_i=\frac{s s_i}{1-cc_i},\qquad
+ \alpha=\frac{d G_1}{G_0+d G_1}.
+\]
+We have $F_i^2+G_i^2=1$ and $G_i>0$. For $j=1,2,3$ let
+\[
+ X_j=-e\times t_j,\qquad
+ Y_{j0}=-F_0 X_j+G_0 X_j\times e,\qquad
+ Y_{jj}=-F_1 X_j+G_1 X_j\times n_j .
+\]
+The vector $X_j$ is a unit vector orthogonal to both axes, and each $Y$ is a unit vector. Using $X_j\times e=-t_j$ and $X_j\times n_j=h_0 e+d t_j$ gives
+\begin{equation}\label{eq:split}
+ \alpha Y_{j0}+(1-\alpha)Y_{jj}=(1-\alpha)G_1 h_0 e=:b .
+\end{equation}
+Indeed $\alpha G_0=(1-\alpha)dG_1$ and $\alpha F_0+(1-\alpha)F_1=0$, the latter equivalent to $d s_1(c_0-c)+s_0(c_1-c)=0$. In particular $|b|<1$ and the average in \eqref{eq:split} is independent of $j$.
+
+\begin{enumerate}
+\item Bob measures the two effects $E_\eta=\Pi(\eta b)$ for $\eta=\pm1$ using positive square roots as Kraus operators. He sends $\eta$ to Alice.
+\item Alice measures the three effects $2\Pi(\eta X_j)/3$ and returns $j$. Their sum is $I$ since $\sum_j X_j=0$.
+\item Bob splits the accumulated effect $E_\eta$ into $\alpha\Pi(\eta Y_{j0})$ and $(1-\alpha)\Pi(\eta Y_{jj})$, guessing $0$ or $j$, respectively. His actual POVM conjugates each of these two effects by $E_\eta^{-1/2}$. Equation~\eqref{eq:split} proves completeness.
+\end{enumerate}
+
+At a leaf with guessed label $i=0$ or $j$, the two Bloch vectors $A=\eta X_j$, $B=\eta Y_{ji}$ satisfy
+\[
+                   B=-\frac{(p_i R_i-tI)A}{T-p_i}.
+\]
+This follows from $R_i A=c_i A-s_i(A\times n_i)$ on the transverse plane, with the shared scalar parameters when $i=j$. Thus $p_i-B\cdot(p_iR_i-tI)A=T$ at every leaf. The common bilinear correction averages to zero by completeness. The protocol therefore attains $T=P_{\LO}=P_{\SEP}$.
+
+\section{A one-way certificate that allows all four guesses}
+Set
+\[
+ w=y+(1-y)d^2,\qquad j=w-(1-w)/2,\qquad
+ h=\sqrt{xy}-d\sqrt{(1-x)(1-y)},\qquad v=(1+j)/2 .
+\]
+In this section $j$ is a scalar, the dot product of any two different peripheral quaternions. Their dot products with $Q_0$ are $h$. Their average $L=(Q_1+Q_2+Q_3)/3$ has squared norm $w$. Using $\rho=(0,1/3,1/3,1/3)$ in \eqref{eq:one} gives
+\begin{equation}\label{eq:onevalue}
+                    P_\to\ge W:=q\,f(w).
+\end{equation}
+Indeed the nonzero eigenvalues are $w,(1-j)/3,(1-j)/3$, and $w>1/2$.
+
+Put $\gamma=9/50$. The unweighted Gram matrix of the four quaternions has two eigenvalues $1-j$ on the peripheral contrasts. On the remaining plane its matrix is
+\[
+               \begin{pmatrix}1&\sqrt3 h\\ \sqrt3 h&3w\end{pmatrix}.
+\]
+We have $1-j>\gamma$ and $(1-\gamma)(3w-\gamma)-3h^2>0.0019$. Thus $\sum_i Q_i Q_i^{\mathsf T}\succeq\gamma I$ by equality of the two Gram spectra. For any probability vector $\rho$ choose an index $m$ with smallest $\rho_m$, including ties. For every unit quaternion $z$,
+\begin{equation}\label{eq:floor}
+ \lambda_1+\lambda_4
+ \ \ge\ z^{\mathsf T}N(\rho)z+\gamma\rho_m
+ \ =\sum_i \rho_i L_i,\qquad L_i=(z\cdot Q_i)^2+\gamma{\bf1}_{i=m}.
+\end{equation}
+The floor term uses $N(\rho)\succeq\rho_m\sum_i Q_i Q_i^{\mathsf T}$. It ensures that the certificate covers the interior of the four-weight simplex.
+
+For any $0<\tau<1$ let
+\[
+ B_\tau(a)=\frac{1+\sqrt{1-\tau^2}+\tau(1-2a)}{\sqrt{1-\tau^2}} .
+\]
+This is the decreasing tangent line to $f$ at $a=(1+\tau)/2$. Concavity and \eqref{eq:floor} give
+\[
+ \frac{f(\lambda_1+\lambda_4)}{D(\rho)}
+ \ \le\ \frac{\sum_i\rho_i B_\tau(L_i)}{\sum_i\rho_i/p_i}
+ \ \le\ \max_i p_i B_\tau(L_i).
+\]
+It remains to verify two choices of $z,\tau$.
+
+\paragraph{A smallest weight at the pole.}
+If $m=0$, take $z=L/\sqrt w$ and $\tau=2w-1$. Each peripheral value $L_i$ equals $w$, so its bound is exactly $W$. The pole term is
+\[
+                    p B_\tau(h^2/w+\gamma)<0.434<W .
+\]
+
+\paragraph{A smallest weight at a peripheral label.}
+Permute the peripheral labels to take $m=3$. Use the rational parameters $r=1.481412$, $\tau=0.669560$ and set
+\[
+ z=\frac{Q_0+r(Q_1+Q_2)/2}{\sqrt{D_*}},
+                  \qquad D_*=1+2rh+r^2 v .
+\]
+The required bounds are as follows.
+\[
+\begin{array}{ccl}
+\toprule
+i& L_i& p_i B_\tau(L_i)\\
+\midrule
+0 &(1+rh)^2/D_* &<0.44102854\\
+1,2 &(h+rv)^2/D_* &<0.44102854\\
+3 &(h+rj)^2/D_*+\gamma &<0.44102854\\
+\bottomrule
+\end{array}
+\]
+All are strictly below $W$. This proves equality in \eqref{eq:onevalue}. No support restriction was imposed on $\rho$.
+
+\section{The uniform benchmark}
+For a self-contained comparison we give the uniform bound from \cite{Uniform}. Consider $k$ equiprobable states. For subsets $B$ of at most three labels put
+\[
+ b_B=\max_{|z|=1}\min_{i\in B}(z\cdot Q_i)^2,\qquad
+ l_B=\min_{\rho:\,\operatorname{supp}\rho\subseteq B}\lambda_1(N(\rho)).
+\]
+Then $b_B\le l_B$ by averaging projections. If $l_B\le1/2$, interpolate toward a vertex to get $\lambda_1=1/2$. Since $\lambda_4=0$, \eqref{eq:one} reaches $2/k$, also a separable upper bound by \eqref{eq:dual}. Otherwise a minimizer has simple top eigenvalue, so the top eigenvector has squared projections at least $l_B$ on all of $B$ by directional derivatives. This gives $b_B=l_B$ and $P_\to\ge f(b_B)/k$.
+
+By Lemma~\ref{lem:sep}, $k\le3$ gives no gain. Suppose $k\ge4$ and all triples have $b_B>1/2$. On each triple the signs can be chosen to make pairwise dot products positive, since the oriented vectors make angles less than $\pi/4$ with their common center. Orient all vectors to have positive dot product with the first. The triples containing it show that every pair now has positive dot product.
+
+For any sublist of these oriented vectors the minimum squared norm $b$ of their convex combinations equals the maximum, over unit centers, of the least squared projection. Indeed normalizing the nearest point gives one inequality by the supporting-plane condition. Conversely, for any center orient the vectors to have nonnegative projections on it. Such sign changes can only decrease the norm of each convex combination, since the original pairwise dot products are positive. Taking the original minimizing weights proves the other inequality.
+
+Apply this observation to the full list and call its closest point $z$, with $|z|^2=b$. Since all pairwise dot products are positive, $z\ne0$. The point lies in a supporting hyperplane of dimension three, so a convex representation uses at most four vertices. If four are needed, remove a vertex $Q_i$ of weight $a\le1/4$ and renormalize. Because $z\cdot Q_i=b$, the resulting point has squared norm
+\[
+ \left|z-\frac a{1-a}(Q_i-z)\right|^2
+             =b+\left(\frac a{1-a}\right)^2(1-b)\le b+(1-b)/9 .
+\]
+If fewer are needed, the same upper bound on the squared distance of some triple holds directly. Put $c=2b-1$. A triple therefore gives $2b_B-1\le(8c+1)/9$ with positive left side. For $c\ge0$ use the rotation $O$ associated with $z/|z|$ in \eqref{eq:dual} and $t=c/k$. Since the relative angle cosines are at least $c$, we get
+\[
+ k(P_{\SEP}-P_\to)\le
+ G(c)=\sqrt{1-c^2}-\sqrt{1-((8c+1)/9)^2}.
+\]
+For $c<0$ use $2/k$ as the upper bound and obtain $G(0)$ instead. On $(0,1)$ the sign of $G'(c)$ is that of $4+68c-85c^2-68c^3$ by comparing the two positive terms after squaring. The polynomial has a unique root $c_*$ in $(0,1)$ by its endpoint signs and Descartes' rule of signs. Thus the uniform gain never exceeds $G(c_*)/4$.
+
+For attainment in the uniform problem set $x=y=(1+c_*)/2$ and $d=1/3$ in Section 3. The construction still works, with $F_0=F_1=0$ and equal priors. The four axes form a regular tetrahedron, so the four quaternion faces have identical squared distance $b+(1-b)/9$ at their centroids, with $b=(1+c_*)/2$. To see that the best triple is optimal even among four weights, apply the argument of Section 4 directly. The Gram lower bound now holds with $\gamma=2(1-c_*)/3$, the eigenvalue on the three contrasts. For the face opposite the smallest weight take its normalized centroid as $z$. The squared projections on its vertices equal $w=b+(1-b)/9$. If $h=(1+2c_*)/3$ is the common off-diagonal dot product, the opposite squared projection is $h^2/w$. Since $w=(1+2h)/3$ and $\gamma=1-h$, one has
+\[
+           h^2/w+\gamma-w=(1-h)(2+h)/(9w)\ge0 .
+\]
+Thus $\lambda_1+\lambda_4\ge w>1/2$ by \eqref{eq:floor} and the best triple is optimal. The two-way value minus the one-way value is exactly $G(c_*)/4$.
+
+\paragraph{Arithmetic certificate.}
+Run \texttt{python -B pe\_feedback\_feedback\_check.py}. The companion script uses exact rational interval endpoints and integer square roots. For every nonnegative rational endpoint $a$, a lower bound on $\sqrt a$ is $\lfloor\sqrt{\lfloor 10^{80}a\rfloor}\rfloor/10^{40}$ and adding $10^{-40}$ gives an upper bound. The script checks the Gram determinant, tangent inequalities, priors and intervals of Theorem~\ref{th:main}. It also brackets $c_*$ by rational bisection. It gives
+\[
+ 0.00883770176<G(c_*)/4<0.00883770177,\qquad
+                 T-W-G(c_*)/4>0.00010086 .
+\]
+This completes the comparison. The script checks the scalar certificates only. The analytic reductions and the protocol require the arguments above. This AI-assisted paper awaits independent review.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Han} J.-H. Han. \emph{Geometry-induced separation between local and separable discrimination of maximally entangled two-qubit states}., v1.0.0. \href{https://doi.org/10.5281/zenodo.24677687}{Zenodo 24677687}.
+\bibitem{PE5} Open Quantum Problems. \href{https://open-quantum-problems.vercel.app/np/PE5}{PE5, regular tetrahedral ensemble}. See also \href{https://github.com/jpbruneton/open_quantum_problems/issues/41}{the project discussion and review}.
+\bibitem{FA} Fable and Astra, research led by J.-P. Bruneton. \emph{Local discrimination of maximally entangled two-qubit states}. \href{https://github.com/jpbruneton/open_quantum_problems/blob/13558d92e57c3743ce3ac5423ba015a6b1bb05c0/research/entries/local-discrimination-entangled-qubits/manuscript/local-discrimination-entangled-qubits.tex}{Project source at commit 13558d9}.
+\bibitem{Uniform} Yang-Guang Yang. \emph{The sharp gain from feedback in local discrimination}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R084/papers/0003/main.pdf}{R084, paper~0003}.
+\end{thebibliography}
+\end{document}

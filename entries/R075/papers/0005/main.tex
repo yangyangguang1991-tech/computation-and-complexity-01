@@ -1,0 +1,373 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={A short-seed lower bound for purity estimation}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Short-seed purity estimation}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}A short-seed lower bound\\[.22em]for purity estimation}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+This paper constructs a common pair of priors for all the measurement schedules selected by a random seed. The resulting lower bound involves the exponential of the order-$1/2$ R\'enyi entropy of the seed. No assumptions are imposed on overlaps, label counts, or the postprocessing rule.
+\end{abstract}
+
+\section{Result}
+Each sender receives one independent copy of a density matrix on $\mathbb C^D$. In the two-state problem the sender is assigned a copy of one of two states. The targets are $\tr(\rho^2)$ and $\tr(\rho\sigma)$, respectively. A public seed $s$ of known distribution $(\pi_s)_{s=1}^R$ independent of the input can select all measurements and postprocessing. Conditional on its value the senders use a fixed schedule of arbitrary one-copy POVMs with finite classical outcome alphabets. There is no feedback, communication among senders or prior entanglement. Set
+\[
+ B=B_{1/2}=\left(\sum_s \sqrt{\pi_s}\right)^2,\qquad 1\le B\le R .
+\]
+Zero-probability seed values are omitted.
+
+\begin{theorem}\label{th:seed}
+Estimating purity or a two-state inner product with additive error at most $1/8$ and success probability at least $2/3$ on every input requires
+\[
+ T=\Omega\left(\max\left\{\sqrt D,\
+ \frac{D^{3/5}}{B^{2/5}(\log D)^{7/5}}\right\}\right)
+\]
+total copies in dimension $D$. One may replace $B$ by its upper bound $R$ for a seed count alone.
+\end{theorem}
+
+For the lower bound take identical states in both input groups. Condition first on one schedule and suppress its seed index. We restore that index when we choose a common distribution of perturbations. The frame used to differentiate a decision probability will always be the frame of the actual schedule.
+Set $\tau=I/D$. We need only prove the purity lower bound since the two input states may coincide. Refine each POVM into rank-one effects and reveal the refined outcomes. Write the effects at position $i$ as $w_{iy}P_{iy}$, where $P_{iy}$ is a pure state. Private randomization with a finite output alphabet is included in the effects. The weights obey $\sum_y w_{iy}P_{iy}=I$. Ignore all zero weights. In this proof $\tr$ is the ordinary matrix trace and $\operatorname{Tr}_{\mathcal H}$ denotes a trace on the real space $\mathcal H$ of traceless Hermitian matrices with inner product $\tr(AB)$. We use the Frobenius norm $\|\cdot\|_{\HS}$ also on that space and its tensor powers.
+
+\section{The measurement frame and derivatives of event probabilities}
+Draw a random projector $P$ by first choosing a position uniformly, then drawing its outcome with probabilities $w_{iy}/D$. With $X=P-\tau$ define
+\[
+ F=\E|X\rangle\langle X|,\qquad M=D F .
+\]
+Since $\E P=\tau$ we have $\E X=0$, $\E X^2\preceq I/D$ and $\operatorname{Tr}_{\mathcal H}F\le1$. Also $0\preceq M\preceq I_{\mathcal H}$ since $(\tr PH)^2\le\tr(PH^2)$ for Hermitian $H$.
+
+Fix any function of the reports taking values in $[0,1]$. This includes the conditional probability of a randomized decision. Let $f(A)$ be its expectation on independent copies of the trace-one state $A$, extended polynomially to the entire trace-one affine space. Fix an orthonormal basis $(H_a)$ of $\mathcal H$ and write $f_{a_1\ldots a_r}$ for derivatives in those directions. The tensor of derivatives is $\nabla^r f$ and a colon denotes full contraction in these coordinates, without complex conjugation.
+
+\begin{lemma}\label{lem:der}
+If $A\succeq I/(16D)$, then for every real or complex tensor $B$ of order $r$,
+\begin{equation}\label{eq:der}
+ |B:\nabla^r f(A)|\le \sqrt{r!}\,(4D\sqrt T)^r
+           \|(F^{1/2})^{\otimes r}B\|_{\HS}.
+\end{equation}
+For $V,W\in\mathcal H$ and $p\ge1$ we also have
+\begin{equation}\label{eq:mixed}
+ \frac{|\nabla^p f(A)[V+W,\ldots,V+W]|}{p!}
+ \le\left(T\|V\|_1+4D\sqrt T\|F^{1/2}W\|_{\HS}\right)^p .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At position $i$ the vector of likelihood derivatives is
+$Z_i=(P_{iy}-\tau)/\tr(P_{iy}A)$ for the observed outcome $y$. It has mean zero. With $Q_i=\E_A |Z_i\rangle\langle Z_i|$ we have
+\[
+ \sum_i Q_i\preceq16D\sum_{i,y}w_{iy}
+ |P_{iy}-\tau\rangle\langle P_{iy}-\tau|=16T D^2 F .
+\]
+By differentiating the product, the contraction is the expectation of the decision function times the sum of $B:(Z_{i_1}\otimes\cdots\otimes Z_{i_r})$ over ordered distinct positions. Terms with unequal underlying sets are orthogonal by centering. For the orders of any given set, Cauchy--Schwarz costs at most $r!$ in the squared norm. Summing the individual second moments and allowing repetitions in the resulting positive tensor bound gives the quadratic form of $(\sum_i Q_i)^{\otimes r}$ at $B$. This proves \eqref{eq:der}.
+
+For $a$ derivatives in direction $V$, first fix their ordered positions and their outcomes. The total absolute mass for each of these derivative factors is at most $\sum_y w_{iy}|\tr(P_{iy}V)|\le\|V\|_1$. For the remaining $b=p-a$ derivatives in direction $W$, apply \eqref{eq:der} on the remaining positions with those fixed outcomes. The same upper bound on $\sum_i Q_i$ holds. Thus the mixed derivative is bounded by
+\[
+ (T\|V\|_1)^a\sqrt{b!}\,(4D\sqrt T\|F^{1/2}W\|_{\HS})^b.
+\]
+Multilinearity, $\sqrt{b!}\le p!$ and the binomial theorem yield \eqref{eq:mixed}.
+\end{proof}
+
+\paragraph{Smooth extension.}
+To handle rare nonphysical perturbations take a smooth function $\widetilde f$ equal to $f$ when $A\succeq I/(8D)$ and zero outside $A\succeq I/(16D)$, with $0\le\widetilde f\le1$. For $T\le D$ it can be arranged that each coordinate derivative of order $j\le3$ is $O(D^{3j})$ everywhere. Indeed multiply the polynomial by the convolution of the indicator of $A\succeq 3I/(32D)$ with a smooth probability density supported on the coordinate cube of radius $1/(100 D^2)$. Use a product of rescaled fixed one-dimensional smooth densities. The cube has Frobenius radius at most $1/(100D)$ and the density derivatives have $L^1$ norms $O(D^{2j})$. On the support, derivatives of $f$ can be bounded directly by $(T\sqrt D)^j$ using $\|H_a\|_1\le\sqrt D$.
+
+\section{A pure component under Gaussian interpolation}
+Let $g$ have independent standard circular complex Gaussian coordinates, each of variance one, and put
+\[
+ Z=gg^*-\|g\|^2\tau,\qquad \alpha=2/3 .
+\]
+For a trace-one random Hermitian matrix $B$ independent of $g$, put $A=B+\alpha\sqrt\lambda\, Z/D$ for $0<\lambda<1$. In the next formula $\partial_\lambda^{(g)}$ differentiates only the displayed Gaussian amplitude and holds the law of $B$ fixed.
+
+\begin{lemma}\label{lem:gauss}
+If $\Pr(A\not\succeq I/(8D))\le D^{-100}$, then
+\[
+ \partial_\lambda^{(g)}\E\widetilde f(A)
+ =\frac{\alpha^2}{2D^2}\E\sum_a\widetilde f_{aa}(A)
+       +O(T^{3/2}/D)+O(D^{-20}).
+\]
+\end{lemma}
+\begin{proof}
+In the basis of $\mathcal H$ the coordinates of $Z$ are $g^*H_a g$. For a deterministic matrix $U$ and a smooth scalar function $\phi$ the complex Gaussian identity is
+\[
+ \E[(g^*Ug-\tr U)\phi(g)]=
+ \E\sum_{i,j} U_{ij}g_j\,\partial_{g_i}\phi(g).
+\]
+It follows by integrating $\bar g_i$ by parts with the Wirtinger derivative in $g_i$. Apply it first with $U=H_a$ to $\widetilde f_a(A)$ and then with $U=H_bH_a$ to $\widetilde f_{ab}(A)$. The derivative of $g^*H_b g$ with respect to $g_i$ is $(g^*H_b)_i$. With $\tr H_a=0$ and $\tr(H_bH_a)=\mathbf 1_{a=b}$, this gives the exact remainder after the second derivative term:
+\[
+ \frac{\alpha^3\sqrt\lambda}{2D^3}
+  \E\sum_{a,b,c}(g^*H_c H_b H_a g)\widetilde f_{abc}(A).
+\]
+All differentiations are valid by the smooth extension and Gaussian moments.
+
+On the exceptional event bound each matrix coefficient by $\|g\|^2$, use the global coordinate derivative bound, sum over at most $D^6$ triples, and apply Cauchy--Schwarz with $\E\|g\|^4=D(D+1)$. Its contribution is $O(D^{-20})$. On the good event apply \eqref{eq:der} conditionally on $A,g$ with the tensor $U_{abc}=g^*H_cH_bH_a g$. For independent draws $X_1,X_2,X_3$ from the frame distribution,
+\[
+ \E_g\|(F^{1/2})^{\otimes3}U\|_{\HS}^2
+ =\E\big|g^*X_3 X_2 X_1 g\big|^2
+ =\E\left(\|X_3 X_2 X_1\|_{\HS}^2+
+                   |\tr(X_3 X_2 X_1)|^2\right)\le 2/D^2 .
+\]
+The equality is the complex Gaussian fourth moment. The product norm bound follows by twice using $\E X^2\preceq I/D$. For the trace term condition on $X_2,X_1$ and use $\|F\|_{\op}\le 1/D$, valid on complexified matrices with the identity direction killed, and $\E\|X_2X_1\|_{\HS}^2\le1/D$. Taking a square root in the tensor estimate proves the lemma.
+\end{proof}
+
+
+
+\section{A seed-independent baseline}
+For clarity, the square-root term follows directly from the same Gaussian calculation. Use $A_\lambda=\tau+\alpha\sqrt{\lambda}\,Z/D$ with no Poisson sum, $Z=gg^*-\|g\|^2\tau$ for a standard circular complex Gaussian vector, and $\alpha=2/3$. Each $A_\lambda$ lies above $I/(5D)$ except with probability exponentially small in $D$ since $\|g\|^2\le1.1D$ except with this probability. Lemma~\ref{lem:gauss} and \eqref{eq:der}, applied on the good event with the identity as the order-two tensor, give
+\[
+ \left|\frac d{d\lambda}\E\widetilde f_s(A_\lambda)\right|
+ \le C T\|F_s\|_{\HS}+O(T^{3/2}/D)+o(1)
+ \le C T/\sqrt D+O(T^{3/2}/D)+o(1)
+\]
+for every $s$. Here $\widetilde f_s$ is the smooth extension. At $T\le c\sqrt D$ with $c$ small this makes the endpoint decision probabilities differ by less than $1/4$, uniformly in $s$, after replacing any exceptional endpoint by $\tau$. The priors are independent of the seed, and have limiting purities $0$ and $4/9$. Thresholding a successful estimator at $2/9$ would require a difference of $1/3-o(1)$ after averaging over $s$, which is impossible.
+
+\section{A common frame}
+Only the range $B\le D^{1/4}/(\log D)^{7/2}$ remains, since otherwise the second term of Theorem~\ref{th:seed} is at most $\sqrt D$. Write $F_s$ and $f_s$ for the conditional frame and decision polynomial defined above. Put $L=\log D$. Fix a large absolute $K_0$, and use
+\[
+ F=\sum_s \sqrt{\pi_s/B}\,F_s,\qquad M=DF,\qquad
+ m=\left\lceil K_0\max\{1,BT^2/D\}\right\rceil .
+\]
+There is a single input-independent distribution of projectors realizing $F$. First draw $s$ with probability $\sqrt{\pi_s/B}$, then draw the projector according to the corresponding schedule's maximally mixed outcome law at a uniformly random position. This is only a device for constructing the adversarial priors. It does not use the realized public seed. In particular the resulting projector $P$ still satisfies $\E P=\tau$.
+
+For this common frame let $X=P-\tau$, $h(x)=\sum_{j=0}^{m-1}(1-x)^j$ and $Y=h(M)X$. Use the range
+\[
+ 1\le T\le c_*D^{3/5}/(B^{2/5}L^{7/5}).
+\]
+In this range $T\le D^{3/5}$ and $BT^2/D\le c_*^2D^{1/5}B^{1/5}L^{-14/5}$, whence $m=O_{K_0}(D^{1/4})$. All the following perturbations are independent of the realized public seed.
+The same draw of $X$ is used in $Y$. Their cross moment satisfies
+\begin{equation}\label{eq:cross}
+ \E |X\rangle\langle Y|
+ =F h(M)=\big(I_{\mathcal H}-(I_{\mathcal H}-M)^m\big)/D.
+\end{equation}
+In addition,
+\begin{equation}\label{eq:y}
+ \|Y\|_{\HS}\le m,\qquad
+ \langle Y,MY\rangle\le m,\qquad
+ \E Y^2\preceq (m^2/D)I .
+\end{equation}
+The first two follow from $0\le h(x)\le m$, $x h(x)\le1$ on $[0,1]$ and $\|X\|_{\HS}\le1$. For the last, $\E|Y\rangle\langle Y|=h(M)^2 F\preceq m^2 F$. For any fixed vector $v$ the function $H\mapsto\|Hv\|^2$ is a positive quadratic form on $\mathcal H$, so $\E\|Yv\|^2\le m^2\E\|Xv\|^2\le m^2\|v\|^2/D$.
+
+To make matrix perturbations physical, we separate the spectrum at a cutoff $u>0$ to be chosen. Write $Y=Y_{\rm lo}+Y_{\rm hi}$ according to whether an eigenvalue has absolute value at most $u$ or greater than $u$. Define
+\[
+ K=|Y_{\rm hi}|,\qquad K^\circ=K-(\tr K)\tau .
+\]
+Then $K\pm Y_{\rm hi}\succeq0$, $\|Y_{\rm lo}\|_{\op}\le u$, $K\preceq Y^2/u$, $\tr K\le m^2/u$ and $\|K^\circ\|_{\HS}\le m$. In particular the deterministic cost of compensating the large eigenvalues can be charged to the trace of $K$. The small eigenvalues will be controlled in their sum.
+
+\section{Poisson sums and differentiation}
+Let $L=\log D$, $r=\lceil 20L\rceil$ and $z_i=i^2$ for $0\le i\le r$. Define the real interpolation weights $c_i$ by
+\[
+ \sum_{i=0}^r c_i p(z_i)=p'(0)\qquad(\deg p\le r).
+\]
+The Lagrange formula gives for $i\ge1$
+\[
+ |c_i|=\frac1{i^2}\prod_{\substack{1\le j\le r\\j\ne i}}
+              \frac{j^2}{|j^2-i^2|}
+       =\frac{2(r!)^2}{i^2(r-i)!(r+i)!}\le\frac2{i^2},
+ \qquad c_0=-\sum_{i\ge1}c_i .
+\]
+Thus $\sum|c_i|=O(1)$, $\sum|c_i|z_i=O(r)$ and $\sum|c_i|z_i^2=O(r^3)$.
+
+For each $(i,j,\xi,\zeta)$ with $0\le i,j\le r$, $\xi\in\{0,1\}$ and $\zeta\in\{-1,1\}$, take an independent Poisson number of increments of mean
+\begin{equation}\label{eq:rates}
+ N\big(|c_i c_j|-\lambda(2\xi-1)\zeta c_i c_j\big),
+ \qquad 0\le\lambda\le1 .
+\end{equation}
+Each increment uses a fresh independent draw of $(X,Y,K^\circ)$ as above and equals
+\begin{equation}\label{eq:inc}
+ J_{ij\xi\zeta}=a z_i \xi X+b z_j(\zeta Y+K^\circ).
+\end{equation}
+All rates are nonnegative. The sum of these trace-zero increments is $S_\lambda$. Independently draw $g$ as before and write
+\[
+ A_\lambda=\tau+ S_\lambda +\alpha\sqrt\lambda\, Z/D .
+\]
+To specify parameters take positive absolute constants $b_0,u_0,n_0$ and $a_0=\alpha^2/(4n_0 b_0)$. Set
+\begin{equation}\label{eq:params}
+ b=\frac{b_0 r}{D},\qquad u=\frac{u_0}{b_0 r^3 L},
+ \qquad N=\frac{n_0 D}{m^2 r^5 L},\qquad
+ a=\frac{a_0 m^2 r^4 L}{D}.
+\end{equation}
+In particular $Nab=\alpha^2/(4D)$. We will show that $S_\lambda$ keeps $A_\lambda$ positive with overwhelming probability, while its variation in $\lambda$ contributes the negative cross derivative prescribed by \eqref{eq:cross}.
+
+\begin{lemma}\label{lem:good}
+For $m=O_{K_0}(D^{1/4})$ and fixed $K_0$, the constants in \eqref{eq:params} can be chosen independently of $D,T$ so that uniformly for $0\le\lambda\le1$ and all sufficiently large $D$,
+\[
+ \Pr\{ A_\lambda\not\succeq I/(5D)\}\le D^{-100},
+ \qquad \E\|S_\lambda\|_{\HS}^2=o(1).
+\]
+\end{lemma}
+\begin{proof}
+We give the choices in order. For each increment let
+\[
+ w_{ij}=a z_i+b z_j m^2/u,\qquad
+ B_{ij\xi\zeta}=b z_j\zeta Y_{\rm lo}.
+\]
+The inequalities $X\succeq-\tau$ and $K+\zeta Y_{\rm hi}\succeq0$ imply $J_{ij\xi\zeta}\succeq-w_{ij}\tau+B_{ij\xi\zeta}$. Sum over the Poisson draws and denote the resulting scalar and matrix sums by $W_*$ and $B_*$. The interpolation bounds and \eqref{eq:params} give
+\begin{align}
+ \E W_*&\le C N r(a+b m^2/u)
+ \le C\left(\frac{\alpha^2}{4b_0}+\frac{n_0 b_0^2}{u_0}\right),\label{eq:w}\\
+ w_{\max}&\le r^2(a+b m^2/u)=O(m^2 r^6 L/D).\label{eq:wmax}
+\end{align}
+Here and in the next concentration estimates $C$ is an absolute constant. The dependence of \eqref{eq:wmax} on the already fixed parameters is allowed. Since $m=O_{K_0}(D^{1/4})$, $w_{\max}=o(1/\log D)$. Arrange that $\E W_*\le1/400$. The scalar Poisson exponential formula at $1/w_{\max}$ gives $\Pr(W_*>1/40)\le\exp(-c/w_{\max})$ using $e^x-1\le(e-1)x$ on $[0,1]$.
+
+The matrix part has mean zero. Indeed summing the rates over $\xi$ makes the sign $\zeta$ unbiased. Superpose the processes into a single Poisson process of mean $\Lambda$, with independent marks distributed by the relative rates and the projector law. A single matrix mark $B$ has
+\[
+ \|B\|_{\op}\le b r^2 u=\frac{u_0}{D L},\qquad
+ \Lambda\|\E B^2\|_{\op}
+ \le C N b^2 r^3\,m^2/D=\frac{C n_0 b_0^2}{D^2 L},
+\]
+by \eqref{eq:y} and $Y_{\rm lo}^2\preceq Y^2$. For $\theta=10^4 D L$ take $u_0$ small enough that $\theta\|B\|_{\op}\le1$. Then
+$\E e^{-\theta B}\preceq I+2\theta^2\E B^2$ by scalar Taylor expansion and the mean-zero property. Conditional on a fixed count $k$, iterating the Golden--Thompson inequality \cite[Eq.~(2.6)]{Tropp} and averaging the last independent mark gives
+\[
+ \E[\tr e^{-\theta B_*}\mid k]\le D(1+2\theta^2\|\E B^2\|_{\op})^k.
+\]
+Averaging the count and using the trace exponential for the lower tail shows
+\[
+ \Pr(B_*\not\succeq -I/(40D))\le
+ D\exp\left(-\theta/(40D)+2\theta^2\Lambda\|\E B^2\|_{\op}\right).
+\]
+Choose $b_0$ large enough for the first term in \eqref{eq:w}, then $u_0$ small enough for the mark bound, then $n_0$ small enough both to meet the expectation requirement in \eqref{eq:w} and to make this last probability at most $D^{-150}$. Finally $\|g\|^2\le1.1D$ except with probability exponentially small in $D$, by the exponential moment of a sum of independent mean-one exponentials. On the three good events
+\[
+ A_\lambda\succeq (1-1/40-1/40-1.1\alpha)\tau
+                  \succeq I/(5D).
+\]
+
+For the last assertion, the mean of $S_\lambda$ comes only from $K^\circ$, since $\E X=0$ and the terms with sign $\zeta$ cancel in the rates summed over $\xi$. We have $\|\E K^\circ\|_{\op}\le2 m^2/(uD)$ by $K\preceq Y^2/u$ and \eqref{eq:y}. Thus $\|\E S_\lambda\|_{\op}=O(N b r m^2/(uD))=O(1/D)$. The variance of the Poisson sum in Frobenius norm is the sum of the rate-weighted raw second moments of the marks, giving
+\[
+ \E\|S_\lambda-\E S_\lambda\|_{\HS}^2
+ \le C N r^3(a^2+b^2m^2)
+ =O(m^2 r^6 L/D+1/(D L))=o(1).
+\]
+The squared Frobenius norm of the mean is $O(1/D)$. This completes the proof.
+\end{proof}
+
+\section{Cancellation for a retained seed}
+
+
+
+Call a seed retained if $\pi_s\ge10^{-4}/B$. The total probability of omitted seeds is at most $10^{-2}$ by summing $\pi_s\le(10^{-2}/\sqrt B)\sqrt{\pi_s}$ there. For each retained seed,
+\[
+ F_s\preceq \sqrt{B/\pi_s}\,F\preceq100 B F.
+\]
+\begin{lemma}\label{lem:pois}
+Write $\partial_\lambda^{(S)}$ for the derivative through the rates alone. For each retained seed, uniformly for $0<\lambda<1$,
+\[
+ \partial_\lambda^{(S)}\E\widetilde f_s(A_\lambda)
+ =-\frac{\alpha^2}{2D^2}\E
+  \left[\big(I_{\mathcal H}-(I_{\mathcal H}-M)^m\big):
+                    \nabla^2\widetilde f_s(A_\lambda)\right]+o(1).
+\]
+The error is uniform in the decision function and all schedules.
+\end{lemma}
+\begin{proof}
+Differentiating a Poisson expectation with respect to its mean gives the expectation of the difference on adding one independent mark. This follows by differentiating its absolutely convergent series for bounded functions. Thus the rate derivative is
+\begin{equation}\label{eq:diff}
+ -N\sum_{i,j,\xi,\zeta}(2\xi-1)\zeta c_i c_j\,
+ \E\big[\widetilde f_s(A_\lambda+J_{ij\xi\zeta})
+                         -\widetilde f_s(A_\lambda)\big],
+\end{equation}
+where the new increment is independent of the current matrix. The total absolute coefficient is $O(N)$. On the event $A_\lambda\not\succeq I/(5D)$ the contribution is $O(N D^{-100})$. On its complement the full segment from $A_\lambda$ to $A_\lambda+J_{ij\xi\zeta}$ lies above $I/(8D)$ for large $D$. Indeed each added mark is bounded below by $-w_{\max}\tau-u_0 I/(DL)$ by the preceding proof. Consequently the smooth extension agrees with $f_s$ throughout that segment.
+
+Use Taylor expansion along the increment through order $r$. For the remainder apply \eqref{eq:mixed} with
+\[
+ V=a z_i\xi X+b z_j K^\circ,\qquad W=b z_j\zeta Y .
+\]
+The two terms controlling the right hand side of \eqref{eq:mixed} satisfy
+\begin{align*}
+ T\|V\|_1&\le2T r^2(a+b m^2/u)=O(T m^2 L^7/D),\\
+ 4D\sqrt T\|F_s^{1/2}W\|_{\HS}
+ &\le 40D\sqrt T\,b r^2\sqrt{Bm/D}
+       =O(L^3\sqrt{BTm/D}).
+\end{align*}
+Indeed $\|K^\circ\|_1\le2\tr K$ and $\langle Y,F_sY\rangle\le100 Bm/D$ by \eqref{eq:y}. The trace-norm contribution is bounded by
+\[
+ C_1(T L^7/D+B^2T^5 L^7/D^3)\le o(1)+ C_1 c_*^5 .
+\]
+Here $C_1$ may depend on $K_0,b_0,u_0,n_0$. The last term is a constant for fixed $c_*$. The second contribution tends to zero since
+\[
+ BT/D\le c_*D^{-2/5}B^{3/5} L^{-7/5},\qquad
+ B^2T^3/D^2\le c_*^3 D^{-1/5}B^{4/5} L^{-21/5}\le c_*^3 L^{-7}.
+\]
+In both bounds use $B\le D^{1/4}L^{-7/2}$. Fix $C_1c_*^5\le1/16$ and take $D$ large enough that each of the two contributions is at most $1/8$. These contributions bound the base of a power in \eqref{eq:mixed}. With $p=r+1$, Taylor's theorem therefore bounds the absolute remainder, after summing the rate derivatives, by
+\[
+ C_2N(1/4)^{r+1}\le C_3 D^{1-20\log 4}=o(1).
+\]
+This is the step that permits a vanishing error at the endpoint of the copy range.
+
+Conditional on a fixed good $A_\lambda$ and a fresh draw of $(X,Y,K^\circ)$, use that same draw at all grid points in the finite sum, by linearity of expectation. The Taylor polynomial is a polynomial in $z_i,z_j$ of total degree at most $r$. Applying the interpolation weights extracts its $z_i z_j$ coefficient exactly. This coefficient equals
+\[
+ ab\xi\,\nabla^2 f_s(A_\lambda)[X,\zeta Y+K^\circ].
+\]
+After multiplication by $(2\xi-1)\zeta$ and summation over $\xi,\zeta$, the correction $K^\circ$ cancels, leaving $2ab\,\nabla^2 f_s(A_\lambda)[X,Y]$. Averaging the independent fresh draw gives \eqref{eq:cross}. Since $Nab=\alpha^2/(4D)$ the main term has exactly the claimed coefficient. Extending the resulting Hessian expectation to the exceptional event costs $o(1)$ using the global derivative bounds and $\|I_{\mathcal H}-(I_{\mathcal H}-M)^m\|_{\op}\le1$. This proves the lemma.
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Averaging the residual}
+Let $G=(I_{\mathcal H}-M)^m\succeq0$. Combining the derivatives of the Gaussian amplitude and the Poisson rates by Lemmas~\ref{lem:gauss} and \ref{lem:pois}, and applying the tensor bound now with $F_s$, gives for every retained $s$
+\[
+ \left|\frac d{d\lambda}\E\widetilde f_s(A_\lambda)\right|
+ \le C T\|F_s^{1/2}G F_s^{1/2}\|_{\HS}+O(T^{3/2}/D)+o(1).
+\]
+All error terms are uniform. The squared Frobenius norm here equals
+$\|G^{1/2}F_s G^{1/2}\|_{\HS}^2$ by cyclicity. Since the latter matrices are positive semidefinite, every cross term in the squared norm of their weighted sum is nonnegative. Consequently
+\[
+ \sum_s\pi_s\|F_s^{1/2}G F_s^{1/2}\|_{\HS}^2
+ \le B\|G^{1/2}F G^{1/2}\|_{\HS}^2
+ =B\|FG\|_{\HS}^2\le\frac B{D(2m+1)} .
+\]
+Only $F$ and $G$ need commute. The final inequality follows from $x(1-x)^{2m}\le1/(2m+1)$ on $[0,1]$ and $\operatorname{Tr}_{\mathcal H}F\le1$. By Cauchy--Schwarz the retained weighted derivative is bounded in absolute value by $C_4/\sqrt{K_0}+O(T^{3/2}/D)+o(1)$. This estimate holds for every seed-dependent choice of decision functions. First take $K_0$ so that the first term is at most $1/16$, then choose the concentration parameters, and finally fix $c_*$ as in Lemma~\ref{lem:pois}. Since $T^{3/2}/D=O(D^{-1/10})$, take $D$ sufficiently large that the remaining terms, including the summed interpolation error, cost at most $1/16$. Integrate over $0<\lambda<1$ and use continuity at both ends. Omitted seeds cost at most $1/100$. Replacing either exceptional endpoint by $\tau$ costs at most $2D^{-100}$ in total by Lemma~\ref{lem:good}. The resulting joint transcript laws, seed included, have total variation at most $1/8+1/100+2D^{-100}<1/4$.
+
+The endpoint purities converge in probability to $0$ and $4/9$, respectively. Indeed $\|S_\lambda\|_{\HS}=o_{\Pr}(1)$ and $\|Z\|_{\HS}/D=(\|g\|^2/D)\sqrt{1-1/D}\to1$ in probability. Both limits are more than $1/8$ from the threshold $2/9$. A successful estimator would yield a difference at least $1/3-o(1)$ in the probabilities of exceeding this threshold, proving Theorem~\ref{th:seed} by contradiction.
+
+\paragraph{Scope.}
+This is a lower bound for arbitrary finite classical outcome sets. It does not apply to adaptive measurement schedules or to senders transmitting quantum registers. The bound can be combined with label-sensitive lower bounds but does not establish optimality for small seed budgets.
+
+\begin{thebibliography}{9}
+\bibitem{Tropp}
+J.~A. Tropp. \emph{User-friendly tail bounds for sums of random matrices}.
+Foundations of Computational Mathematics 12 (2012), 389--434. \hx{1004.4389}.
+
+
+\end{thebibliography}
+\end{document}

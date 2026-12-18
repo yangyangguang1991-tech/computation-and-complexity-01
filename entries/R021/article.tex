@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R021. A tensor-power criterion for each fixed state},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R021}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Pauli graphs and coloring \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent A tensor-power criterion for each fixed state\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For a fixed finite state \(\rho\) and \(k > 0\), a bound \(C\) \(t^{-k}\) on the fractional chromatic number at every positive threshold \(t\) and every tensor power is equivalent to membership of the one-copy vector of powered absolute Pauli expectations in STAB. If the bound holds, one may take \(C = 1\).
+\end{abstract}
+\noindent{\small\textbf{Keywords.} pauli graphs and coloring, tensoring a commuting-set law.}\par
+\section{Hypotheses and scope}
+At a fixed positive threshold the type reduction and error constants are finite. Algebraic degrees can be unbounded across examples. There is no efficiency guarantee or claim of unbounded degree for a single fixed rational input.
+\section{Mathematical argument}
+Independent draws of commuting sets give the easy direction. In the reverse direction integrate threshold layers at \(s>k\) and use separate copies at divergent prefixes so that the first disagreement determines commutation. A one-copy violation amplifies exponentially. Send \(s\) down to \(k\).
+\paragraph{Tensoring a commuting-set law.} Draw a commuting set independently in each copy. All tensor products drawn from the Cartesian product commute, since every local commutator vanishes. The inclusion probability of a label is the product of its local inclusion probabilities. If these dominate the powered expectations, a threshold \(t\) gives inclusion probability at least \(t\) to the same power. Dividing the law by this lower bound gives a fractional cover.
+\section{Evidence and reproducibility}
+For two distinct words, locate their first different symbols and compute the commutation sign. In the integral estimate, check the strict exponent inequality needed for convergence.
+\par\noindent The full proofs appear in \texttt{R021.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Jędrzej Stempin, Santiago Llorens, Felix Huber. \emph{Counterexamples to the fractional coloring conjecture for triply efficient shadow tomography}. \href{https://arxiv.org/abs/2608.20113}{arXiv:2608.20113}.
+\item Robbie King, David Gosset, Robin Kothari and Ryan Babbush. \emph{Triply efficient shadow tomography}. \href{https://arxiv.org/abs/2404.19211}{arXiv:2404.19211}. For the algorithmic role of fractional colorings, compare the shadow tomography problem studied there.
+\end{enumerate}\endgroup
+
+\end{document}

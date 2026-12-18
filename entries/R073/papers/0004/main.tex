@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Endpoint of the relaxed five-column bound}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Endpoint of the relaxed bound}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\alt}{\operatorname{Alt}}
+\newcommand{\CB}{\mathrm{CB}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\av}[1]{\left\langle #1\right\rangle_{\!R}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\newcommand{\dd}{\,d\mu}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\w}{\omega}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}The endpoint of the relaxed\\[.25em]five-column bound}\\[.85em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+We determine the exact optimum of the five-column relaxation for every feasible overlap cap. The four branches arise from two contraction estimates and two dual bounds. Finite measures attain all four. The right endpoint of equality in the second bound is the positive root of $45a^3+16a^2-6a-2=0$. The measures violate the Pauli projection identity, so the optimization has a different feasible set from the Pauli problem.
+\end{abstract}
+
+\section{Statement and inequality}
+Fix $d=2^n\ge32$ and orthogonal spaces $E,S\subset H=\C^d$ of dimensions two and five. We specify the relaxation. For each complex skew unitary $r$, put
+\[
+ \w=\sum_{i<j}r_{ij}\,e_i\wedge e_j,\qquad
+ \Omega=\tfrac12\w\wedge\w,\qquad
+ L(v\otimes w)=v\wedge w\quad(v,w\in\Lambda^2H).
+\]
+The exterior basis is orthonormal. Use $\br{\cdot}$ for integration against a finite positive measure on skew unitaries, and set $A=\br{\Omega\Omega^\dagger}/3$. Require
+\[
+ \br{\w\w^\dagger}=I,\qquad \br{(\w\otimes\w)\Omega^\dagger}=L^\dagger A .
+\]
+For the four-set diagonal $m_I$ of $A$ in every unitary frame, also require
+\[
+ \sum_{I\subseteq B,\ |I|=4}m_I\le1\quad (|B|=5),\qquad
+ \sum_{i\in I\subseteq B,\ |I|=4}m_I\le2\quad (|B|=6,\ i\in B).
+\]
+There is no projection requirement on $A$ or on the fourth moment of $\w$.
+
+Choose a frame starting with $E,S$ in that order, and write $t=|r_{12}|$. Let $Q$ project onto $\Lambda^2 E\wedge\Lambda^2 S$ and $M=\tr(QA)$. Set
+\[
+ M_*(a)=\frac{15a^2+5a}{1+2a},\qquad
+ a_0=\text{the positive root of }45a^3+16a^2-6a-2=0 .
+\]
+There is exactly one positive root by the sign rule, and $1/3<a_0<9/25$ by substitution.
+
+\begin{theorem}
+For a cap $a\in[1/3,1]$, the maximum of $M$ in the above class with $t\le a$ almost everywhere is $M_*(a)$ if $a\le a_0$. It is strictly smaller than $M_*(a)$ if $a>a_0$.
+\end{theorem}
+
+\paragraph{The upper bound.}
+Put $\alpha=r_{12}$, $V=r_{S,S}$, $Z_{ij}=-r_{1i}r_{2j}+r_{1j}r_{2i}$ on $S$. Use the squared norm of strictly upper entries for skew matrices. Let $p,q$ denote the squared singular values of $r_{E,S}$ and set $b=(p+q)/2$. With $x=\br{t^2\|V\|^2}$ we obtain
+\begin{align*}
+ &\br{t^2}=1,\quad \br{\|V\|^2}=10,\quad
+ \br b=5,\quad \br{pq}=M+x,\\
+ &M-x=\operatorname{Re}\br{(\alpha V)^\dagger Z}
+ \le\br{tb(1-b/(1+t))}
+ \le a\left(5-\frac{\br{b^2}}{1+a}\right)
+ \le a\left(5-\frac{M+x}{1+a}\right).
+\end{align*}
+The product in the second line is on upper entries. Thus $(1+2a)M\le x+5a(1+a)$ and $x\le10a^2$, giving $M\le M_*(a)$.\par Here is a derivation. Parseval gives the first three integrals. On $Q$, $\Omega$ has coefficients $\alpha V+Z$, with integrated squared norm $3M$. The mixed identity fixes the integrated inner product of the first pairing $\alpha V$ with that sum at $M$. Since $\|Z\|^2=pq$ by the Gram determinant, expansion gives the remaining identities. By unitary congruence in $E$ and $S$ arrange $\alpha=t$ and the cross block $[\operatorname{diag}(\sqrt p,\sqrt q)\ \ 0]$ with $p\le q$. A common phase on the two left coordinates can be offset on the right. Write $z=V_{12}$ and $R=1-t^2$. For the compression to rows $1,s_2$ and columns $2,s_1$, positivity of the defect of the contraction gives
+\[
+ |Rz+t\sqrt{pq}|^2\le (R-p)(R-q).
+\]
+Thus $R|z|\le R-b+tb$ by the arithmetic--geometric mean inequality. For $R>0$ this gives $|z|\le1-b/(1+t)$, and when $R=0$ the cross block vanishes. The cross term is $-t\sqrt{pq}\operatorname{Re}z$. Use $\sqrt{pq}\le b$, monotonicity in $t$ and $b^2\ge pq$ in turn.
+
+\section{Attainment through the endpoint}
+We first give an alternative choice of weights on $[1/3,a_0]$ for the construction in Section~\ref{sec:atoms}. Put
+\begin{align*}
+ B&=M_*(a)+10a^2=\frac{5a(4a+1)(1+a)}{1+2a},\\
+ y&=10a^2-1+\frac{10a^2}{1+a}-\frac{Ba^2}{(1+a)^2}
+    =\frac{45a^3+18a^2-3a-1}{(1+a)(1+2a)}.
+\end{align*}
+Use the atoms $(a,B/5,1-B/(5(1+a)),y)$, $(a,0,1,y)$ and $(0,0,0,0)$ with masses $25/B,\ a^{-2}-25/B,\ d-1-a^{-2}$, respectively. Then $\br b=5$, $\br{b^2}=B$, $\br{v^2+y}=10$ by the definition of $y$, $x=10a^2$ and $\br{tbv}=a(5-B/(1+a))=M_*(a)-x$. These are the moment tests in Section~\ref{sec:atoms}. Set $u=b/(1-a^2)$.
+
+The masses are positive since $25a^2<B$ is equivalent to $6a^2<1$ and $a^{-2}\le9$. Also $B$ increases and $B(9/25)/5<1-(9/25)^2$, so $0\le u<1$. We have $y(1/3)=3/4$, $y(a_0)=1$, and
+\[
+ y'(a)=\frac{5a(18a^3+54a^2+39a+8)}{(1+a)^2(1+2a)^2}>0 .
+\]
+The extension below works also at $y=1$, where the corresponding defect block is zero.
+
+In the adapted frame the averaged $A$ is diagonal. Its four-set entries in $E\oplus S$ with two, one and zero indices from $E$ are
+\[
+ \gamma=M_*(a)/10,\qquad y/6,\qquad m_0=y(10-y/a^2)/15,
+\]
+respectively. All entries meeting the remaining coordinates are at most $1/(d-10)$ by the triple sums and permutation symmetry. We sharpen the common bound outside $Q$ to $1/6$. Only $m_0$ needs verification. With $z=3a-1\in[0,1]$, expansion gives
+\begin{align*}
+ 30(1+z)^2(4+z)^2(5+2z)^2(1/6-m_0)
+ &=50+780z+19857z^2+29746z^3\\
+ &\quad+z^4(10647-4380z-3550z^2-600z^3)>0 .
+\end{align*}
+The parenthesis is positive even at $z=1$. Since $\gamma\ge1/5$,
+\[
+             A\preceq I/6+(\gamma-1/6)Q .
+\]
+For any $r$-space $K$, the restriction of $Q$ to $\Lambda^4K$ has rank at most $\binom{r-2}{2}$ for $r=5,6$. Indeed one can choose $r-2$ basis vectors in $E^\perp$, and a wedge with nonzero projection must include both other vectors. Thus the two occupation sums, over subspaces of ranks five and ten, are at most $3\gamma+1/3$ and $6\gamma+2/3$, respectively. The first is at most
+\[
+             3M_*(9/25)/10+1/3=3181/3225<1 .
+\]
+This proves both tests uniformly in the frame. The eigenvalue $\gamma$ remains strictly between zero and $d/4$, violating $A^2=(d/4)A$.
+
+\section{Necessity of the endpoint}
+Suppose $M=M_*(a)$ for a cap $a\in[1/3,1]$. All inequalities in Section 1 must be equalities. Therefore $x=10a^2$ and $V=0$ almost everywhere on $\{t<a\}$. Also $\br{b^2}=M+x=B$, so $p=q=b$ almost everywhere by $b^2-pq=(p-q)^2/4$. For $b>0$, the function $t\mapsto tb(1-b/(1+t))$ is strictly increasing on $[0,1]$, including when $b=1$. Consequently $b>0$ requires $t=a$ up to null sets. If $a=1$ this contradicts $b\le1-t^2$ and $\br b=5$. Assume $a<1$.
+
+We claim that on $\{t=a\}$ one has almost everywhere
+\begin{equation}\label{eq:necess}
+               \|V\|^2\le 1+\left(1-\frac{b}{1+a}\right)^2 .
+\end{equation}
+For $b=0$ use the norm bound two on the squared upper-entry norm of a five-dimensional skew contraction. In general a skew contraction of size $j$ has squared upper-entry norm at most $\lfloor j/2\rfloor$, by the paired singular values in its unitary congruence normal form.
+
+For $b>0$ apply a unitary congruence within $E,S$ to put $r_{E,S}=\sqrt b[I_2\ \ 0]$. This preserves $\|V\|$ and $|V^\dagger Z|$. Denote the five basis positions of $S$ by $s_1,\ldots,s_5$ and write $v=r_{s_1s_2}$. Then $|V^\dagger Z|=b|v|$. Equality in the pointwise contraction bound in Section~1 is necessary here since $t=a>0$. Explicitly, for the submatrix with rows $1,s_2$ and columns $2,s_1$,
+\[
+ C=\begin{pmatrix}\alpha&\sqrt b\\-\sqrt b&-v\end{pmatrix},
+ \qquad |(1-a^2)v+\overline\alpha b|\le1-a^2-b .
+\]
+The inequality follows from $\det(I-C^\dagger C)\ge0$ by completing the square. Its consequence $|v|\le1-b/(1+a)$ must be an equality. The triangle inequality then forces the displayed inequality to be an equality as well. Hence $\det(I-C^\dagger C)=0$.
+
+If $b<1-a^2$, the first diagonal entry of $I-C^\dagger C$ is positive. A nonzero null vector therefore has nonzero second component. The corresponding combination of columns $2,s_1$ of $r$ already preserves its entire norm on rows $1,s_2$. Every other row of the combination must vanish. On rows $s_3,s_4,s_5$, column 2 is zero by the cross-block form, so column $s_1$ must vanish there too. Swapping the two positions of $E$ and the first two of $S$ gives the same conclusion for column $s_2$. If $b=1-a^2$, both columns of $C$ already have norm one since $|v|=a$, and the same argument applies. Thus $V$ splits as the two-dimensional block with upper entry $v$ and a skew contraction of size three. This proves \eqref{eq:necess}.
+
+Finally $\mu\{t=a\}\le a^{-2}$ by $\br{t^2}=1$. All contributions to $\br{\|V\|^2}$, $\br b$ and $\br{b^2}$ come from this set. Integration of \eqref{eq:necess} gives
+\[
+          10\le \frac{2}{a^2}-\frac{10}{1+a}+\frac{B}{(1+a)^2}.
+\]
+Equivalently $y(a)\le1$, requiring $a\le a_0$ by strict monotonicity.
+
+For each cap in the theorem, the class is nonempty by the construction at $a=1/3$. The support constraint restricts to a compact space of skew unitaries. The total mass is $d-1$ by tracing Parseval, and the identities and all frame inequalities are closed conditions on continuous moments. Weak compactness therefore gives a maximum. If finite support is desired, the same moment values are realizable by a finite convex combination after normalizing mass, by Carath\'eodory's theorem on the real and imaginary entries of the moment tensors. Thus nonattainment of $M_*(a)$ above $a_0$ gives a strict gap for every fixed such cap.
+
+\section{The full range of caps}
+Define $P_1(s)=12s^2+3s-1$, $P_2(s)=45s^3+16s^2-6s-2$ and $P_3(s)=3s^3-9s^2+s+1$. Write $a_i$ for the root of $P_i$ in $(0,1)$, so $a_2=a_0$. Descartes' rule gives uniqueness for the first two. The third increases and then decreases on this interval and changes sign. Direct evaluation brackets the roots in $(.189,.190)$, $(.359,.360)$ and $(.430,.431)$, respectively. All decimals in the proof are rational bounds.
+
+\begin{theorem}\label{th:range}
+The class is empty for $a<1/\sqrt{d-1}$. Otherwise, for $a\le1$,
+\[
+ \max M=\begin{cases}
+ 30a^2& 1/\sqrt{d-1}\le a\le a_1,\\
+ M_*(a)&a_1\le a\le a_2,\\
+ 2+a/(1+3a)&a_2\le a\le a_3,\\
+ 2+a_3/(1+3a_3)&a_3\le a\le1.
+ \end{cases}
+\]
+Each maximum is attained by a finite measure.
+\end{theorem}
+
+\paragraph{Upper estimates.}
+The mass $d-1$ and $\br{t^2}=1$ imply the feasibility threshold. Cauchy--Schwarz gives $(M-x)^2\le x(M+x)$, hence $M\le3x\le30a^2$. Section~1 proves the second estimate. For the last two, let $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. When $R>0$ set $h=1-p/R$, $k=1-q/R$ and $B_0=\operatorname{diag}(\sqrt h,\sqrt k,1,1,1)$. Then
+\[
+ V=-t\sqrt{(1-h)(1-k)}(J\oplus0_3)+B_0U_0B_0
+\]
+for a skew contraction $U_0$. Indeed, the two normalized outward rows of $E$ are orthonormal. Taking their adjoints as the first two basis vectors for the right congruence on $E^\perp$, row orthogonality forces the opposite block $-tJ$ and zero coupling to the rest. The residual projections of the five $S$ directions are orthogonal with lengths given by $B_0$. Compress to their normalizations and fill any zero directions arbitrarily. The squared upper-entry norms of skew contractions of sizes five and three are at most two and one. Weight the full sum by $h$ and the last three coordinates by an additional $1-h$. Correcting the first pair gives
+\[
+ \|B_0U_0B_0\|^2\le1+h-h(1-k)|(U_0)_{12}|^2.
+\]
+Set $w=-\operatorname{Re}(U_0)_{12}$, $f=\sqrt{p(R-q)}/R$, $g=\sqrt{q(R-p)}/R$. Then $0\le f\le g$ and $f+g\le1$ by Cauchy--Schwarz. Expansion gives
+\begin{align*}
+ U&=-t\sqrt{pq}\operatorname{Re}z-t^2p=tRf(gw-tf),\\
+ D_0&=t^2(2-p-\|V\|^2)\ge t^2(gw-tf)^2,\\
+ C_0&=p(R-q)+b-p=R^2 f^2+R(g^2-f^2)/2 .
+\end{align*}
+At $R=0$ take $f=g=w=0$. For $0\le\rho\le1$ set $G=U-(1-\rho)D_0-\rho C_0$. The moment identities give $\br G=(1+\rho)(M-2)-\rho$. After using the bound on $D_0$, the quadratic in $gw$ is concave with derivative $tf(1-t)(1-t+2\rho t)\ge0$ at $gw=f$. If $gw\le f$, raise $gw$ to $f$ and lower $g$ to $f$ in this upper estimate. Otherwise lower $g$ to $gw$. Thus one may take $w=1$. In variables $j=(f+g)/2$, $e=(g-f)/2$ the bound becomes
+\begin{align*}
+ G&\le j^2(1-t)^2(t-\rho(1+2t))\\
+  &\quad-e^2\big(tR(1+t)+(1-\rho)t^2(1+t)^2+\rho R^2\big)\\
+ &\le (1-t)^2\max\{0,t-\rho(1+2t)\}/4 .
+\end{align*}
+Take $\rho=a/(1+2a)$ and integrate to get the third estimate. For the fourth put $u=a_3$, $\rho=u(1+u)/(2(1+u+u^2))$. On $(0,1)$ the derivative of $\phi(t)=(1-t)^2((1-2\rho)t-\rho)/(4t^2)$ has the sign of $2\rho-(1-2\rho)t(1+t)$. Consequently $G\le t^2\phi(u)$, including at zero. Since $P_3(u)=0$, $(\rho+\phi(u))/(1+\rho)=u/(1+3u)$.
+
+\section{Finite measures and basis changes}\label{sec:atoms}
+\emph{Attribution.} A privately communicated derivation supplied the finite atom construction and the coupling argument. No public author identification or published source accompanies this contribution. The proof below gives the construction and verifies the moment and coupling conditions in full. Write $O=(E\oplus S)^\perp$. An atom $(t,b,v,y)$ specifies the real compression
+\[
+ C=\begin{pmatrix}tJ&\sqrt b[I_2\ \ 0]\\
+ -\sqrt b[I_2\ \ 0]^T&(-vJ)\oplus\sqrt y J\oplus0\end{pmatrix}.
+\]
+All four parameters belong to $[0,1]$. When $b>0$ we use $v\ge t$ and $b\le(1+t)(1-v)$. Interlacing the first four coordinates reduces contractivity to that of $T=\left(\begin{smallmatrix}t&\sqrt b\\-\sqrt b&v\end{smallmatrix}\right)$. Both diagonal entries of $I-T^TT$ are nonnegative, and its determinant is $((1-t)(1+v)-b)((1+t)(1-v)-b)\ge0$. The case $b=0$ is immediate. With $D_C=\sqrt{I+C^2}$ use
+\[
+ r=\begin{pmatrix}C&D_C\\-D_C&-C\end{pmatrix}\oplus J^{\oplus(d-14)/2}.
+\]
+The blocks commute, so $r^T=-r$ and $r^2=-I$. Average independently over permutations within $E,S,O$, then over diagonal congruences with independent uniform cube roots of unity. This preserves the cap. Pad the total mass to $d-1$ with the zero compression. We will check
+\begin{align*}
+ &\br{t^2}=1,\qquad \br b=5,\qquad \br{v^2+y}=10,\qquad x=\br{t^2(v^2+y)},\\
+ &M=x+\br{tbv},\quad M+x=\br{b^2},\quad \br{v^2y}\le3,\quad M\le20/9 .
+\end{align*}
+
+\paragraph{Second and mixed moments.}
+Phases kill unequal index multisets because multiplicity differences have absolute value at most two. The first three equalities and permutations give unit second moment for each internal pair. Each internal row has integrated squared norm $d-1$. Symmetry divides its residual norm equally among exterior columns. Repeating the row argument for an exterior row gives unit second moment also for exterior pairs.
+
+Write $P_{ijkl}=r_{ij}r_{kl}+r_{jk}r_{il}+r_{ki}r_{jl}$. For distinct indices we must show that the three summands paired with $\overline{P_{ijkl}}$ have equal integrals. For internal quadruples containing at most one $E$ index this follows by permuting three $S$ indices. For two $E$ indices the $EE|SS$ contribution summed over ten quadruples is $x+\br{tbv}=M$, while all three sum to $x+2\br{tbv}+\br{b^2}=3M$. The other two split equally by symmetry, as do the ten quadruples. For a quadruple with an exterior index $l$, use row orthogonality to obtain
+\[
+ \sum_{l\notin\{i,j,k\}} r_{ij}r_{kl}\overline{P_{ijkl}}=|r_{ij}|^2.
+\]
+Repeated indices have zero Pfaffian. Cycling $i,j,k$ gives three sums with integral one. Induct on the number of exterior indices. The terms with internal $l$ have equal integrals by induction, and the remaining terms split equally by permutations of unused exterior indices. This proves the mixed identity and $\sum_l m_{\{i,j,k,l\}}=1$ for each triple.
+
+\paragraph{Occupation in all frames.}
+For internal quadruples with zero, one and two $E$ indices, summing the squared Pfaffians and dividing by three and the class size gives
+\[
+ \br{v^2 y}/15,\qquad \br{b y}/30,\qquad M/10 .
+\]
+These are bounded by $1/5,1/6,2/9$, respectively. Exterior quadruples obey the same bounds since each is at most $1/(d-10)$ by the triple sum. With zero, one or two $E$ coordinates, five-set totals are at most $1,13/15,1$. In a six-set with the marked coordinate in $E$, the two possible bounds are $10/6,2$. With a mark outside $E$ the three bounds are $2,4/5+6/6,1/5+6/6+3(2/9)$.
+
+For a $k$-plane $K$ with orthonormal basis matrix $B_K$, assign to coordinate $k$-sets $T$ probabilities $|\det (B_K)_T|^2$. Cauchy--Binet applied to $\det(B_K^\dagger\operatorname{diag}(1+x_i)B_K)$ identifies the inclusion probability of $I$ with $(\Lambda^4 P_K)_{II}$, where $P_K$ is the orthogonal projection. Thus $\tr(A\Lambda^4 P_K)$ is an average of coordinate totals. For a marked six-plane subtract the trace for the five-plane perpendicular to its marked unit vector $z$. The two laws have a coupling supported on nested sets. Indeed, for the unit volume vector $\xi$ of the five-plane, $\xi=\iota_z(z\wedge\xi)$. Projecting onto any family of five-sets uses only six-sets containing a member of that family. Since contraction by $z$ has norm one, the squared norms give the weighted Hall inequalities. The finite max-flow min-cut theorem now yields the coupling, by sending the two distributions through the inclusion graph. Each nested difference is a coordinate marked sum and hence at most two.
+
+\section{Weights attaining the four branches}
+Put $s=a$, $N=s^{-2}$ for the first three branches. The formulas agree at the switches since $M_*(s)-30s^2=-5sP_1(s)/(1+2s)$ and $M_*(s)-2-s/(1+3s)=P_2(s)/((1+2s)(1+3s))$. The first three expressions increase, and $2+a_3/(1+3a_3)<20/9$.
+
+\paragraph{First branch.}
+Assign masses $5N/8,3N/8$ to $(s,8s^2,4s,0)$ and $(s,0,0,0)$. Contractivity reduces to $P_1(s)\le0$. Direct substitution gives $x=10s^2$, $\br{tbv}=20s^2$ and $\br{b^2}=40s^2$. The mass $N$ is at most $d-1$.
+
+\paragraph{Second branch.}
+Write $B=M_*(s)+10s^2$, $n=25/B$, $b=B/5$, $v=1-b/(1+s)$, $Y=nv^2$ and $q_0=10-Y$. Use
+\[
+\begin{array}{cl}
+ n &(s,b,v,\min(1,q_0/n)),\\
+ N-n &(s,0,\sqrt z,z),\qquad z=\max(0,q_0-n)/(2(N-n)).
+\end{array}
+\]
+The identities
+\begin{align*}
+ N-n&=\frac{1-6s^2}{s^2(1+s)(4s+1)},&
+ 1-s^2-b&=\frac{(1+s)(1-6s^2)}{1+2s},\\
+ q_0&=\frac{5(3s+1)P_1(s)}{s(1+s)(1+2s)(1+4s)},&
+ 2N-n-q_0&=\frac{-P_2(s)}{s^2(1+s)(1+2s)}
+\end{align*}
+give $v>s$, positive masses, $0\le z\le1$ and $\br{v^2+y}=10$. Thus $x=10s^2$, $\br{b^2}=B$ and $\br{tbv}=M_*(s)-x$. For $q_0\le n$ the remaining occupation test is $q_0v^2<3$. Indeed $B$ increases and $v$ decreases. For $s\le.3$ use $10v^2-nv^4\le25/n=B\le B(.3)<3$. For $s\ge.3$ use $v^2<.35$ and $n\ge25/B(.36)>7$ to bound the same expression by $10(.35)-7(.35)^2<3$. If $q_0>n$, then $\br{v^2y}=Y+(N-n)z^2\le Y+(q_0-n)/2$ and
+\[
+ 3-Y-(q_0-n)/2=(6+3s-28s^2)/(2(1+s)(1+2s))>0 .
+\]
+
+\paragraph{Third branch.}
+Put $D=1-s^2$, $F=s^2/(1+3s)$, $W=F/(1-s)^2$ and
+\[
+ r_1=(2-10s^2-F)/D,\quad r_2=(1-3s^2-F)/D,\quad r_0=\max(1/2,r_1,r_2).
+\]
+Let $u$ be supported on the roots of $u(1-u)=W$ with mean $r_0$. For distinct roots give the larger root mass fraction $(r_0-u_-)/(u_+-u_-)$. At the double root use a point mass. To check feasibility, $1/4-W=P_3(s)/(4(1-s)^2(1+3s))\ge0$. With $L=D^2(1+3s)^2$,
+\begin{align*}
+ L(r_1(1-r_1)-W)&=(1-6s^2)(135s^4+100s^3-12s-2),\\
+ L(r_2(1-r_2)-W)&=-s^2(54s^4+54s^3+s^2-10s-2).
+\end{align*}
+The two quartics increase throughout $[.359,.431]$ by differentiation. The first is positive at $.359$ and the second negative at $.42$. The first product is positive through $.4$, the second through $.42$. Beyond these respective cutoffs $r_i<1/2$ since $2D(1+3s)(1/2-r_i)$ equals $3(19s^3+7s^2-3s-1)$ or $15s^3+7s^2-3s-1$, respectively, positive and increasing there. This proves $r_0(1-r_0)\ge W$.
+
+Distribute mass $N$ according to $(s,Du,1-(1-s)u,1)$. The contraction condition is tight. Since $\mathbb E u^2=r_0-W$, write $V_0=\mathbb E v^2=1-Dr_0-F$. Add mass $H_0=5-DNr_0$ on $(0,1,0,R_0/H_0)$ with $R_0=10-N(1+V_0)=DN(r_0-r_1)\ge0$. Omit this atom for $H_0=0$. For $r_0=r_1,r_2,1/2$, respectively, $H_0-R_0$ equals
+\[
+ \frac{P_2(s)}{s^2(1+3s)},\qquad
+ \frac{3s+2}{1+3s},\qquad
+ \frac{1+3s-5s^2-12s^3}{s^2(1+3s)}.
+\]
+The last numerator decreases to a positive value at $.431$, so $0\le R_0\le H_0\le5$ and $N+H_0<31$. The second moments follow by construction. Also $3-NV_0=DN(r_0-r_2)\ge0$ controls $\br{v^2y}$. Finally $x=1+V_0$ and
+\begin{align*}
+ x+NsD\mathbb E[u(1-(1-s)u)]&=2+s/(1+3s),\\
+ ND^2(r_0-W)+H_0&=x+2+s/(1+3s).
+\end{align*}
+These verify both mixed conditions.
+
+\paragraph{Fourth branch and scope.}
+Reuse the third measure at $s=a_3$. The cap constrains the support from above and need not be attained. This completes the proof of Theorem~\ref{th:range}. Each constructed $A$ has eigenvalue $M/10$ strictly between zero and $d/4$, violating $A^2=(d/4)A$. The five-column bound for genuine Pauli measures remains a separate question.
+
+
+
+
+
+
+\end{document}

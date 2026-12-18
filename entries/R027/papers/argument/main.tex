@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R027. Linear hashing and balanced simulation},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R027}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Distributed computation\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R027}{R027}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Linear hashing and balanced simulation\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For \(q=2^{B}>1\) nodes and the full quadratic Majorana sector with even \(m,\allowbreak\) exact balance requires and suffices that \(m\) be a square and \(q\) divide its square root. Transverse-field Ising potential exchange reduces to a cut.
+\end{abstract}
+\noindent\textbf{Keywords.} distributed computation, a character coefficient.\par\medskip
+\phantomsection\label{sec:argument-1}
+In distributed quantum simulation, assigning a binary label to each operator determines which node it exists at. The number of nodes a gate may span and the number of terms each node receives are two distinct optimization objectives. The provided the optimal value for the first term cost in the transverse field Ising model. For the subspace of complete quadratic operators on free fermions, whether the second term can be strictly uniform, and the cost it incurs on the first term.\par
+Main results\par
+Let \(m\) be the number of independent Majorana operators, and \(q=2^{B}>1\) be the number of nodes. In the commonly used even \(m\) model in physics, the quadratic term can be precisely distributed only when \(m\) is a square number and \(q\) divides its square root. For each such \(m\) and \(q,\allowbreak\) the minimum number of cross-node edges for the path-shaped rotation gate is \(q-1\). The star shape achieves the maximum value among all trees. The complete criterion for odd \(m\) is provided in Theorem 1.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+\(16\) Majorana operators & Precise result\\
+Four nodes & Each node has \(30\) quadratic terms. A label is assigned as \(7,\allowbreak 3,\allowbreak 3,\allowbreak 3.\)\\
+Eight nodes & \(120\) can be divided by \(8,\allowbreak\) but no linear hash can ensure that each node receives \(15\) items.\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+For \(m=16,q=4\), the quartic loads are 440 at zero and 460 at each of the three nonzero labels.\par
+\subsection*{\raggedright\color{ink}Erasure and communication bounds}
+The connection between row erasures and antipodal codes, and the separate communication bound for binary tables, are given in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R028}{R028}.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Exact equal division of the complete quadratic sector}
+Treat the index of \(m\ge 2\) independent generators as the standard basis of a binary space. The linear hash is arbitrarily specified by the label \(h_{1},\allowbreak \ldots ,\allowbreak h_{m}\in F_{2}^{B}.\)\par
+The basis element of order \(k\) corresponds to a k-element subset, and the node label is the XOR of \(h_{i}\) in it. Let \(L_{k}(y)\) be the number of k-element subsets assigned to node \(y,\allowbreak\) and \(n(y)\) be the number of generator with label \(y\). The Jordan–Wigner mapping yields 2n linearly independent Pauli labels, so the above choices are all achievable at \(m=2n\). Counted according to the complete operator algebra; when restricted to a single total parity subspace, some basis elements may merge together. If the rotating edges are connected, exchanging two generators along the edges can generate any permutation; therefore, each quadratic support can be achieved by a certain rotation sequence. [1–3]\par
+\subsection*{\raggedright\color{ink}Theorem 1}
+For \(q=1\) every \(m\) is feasible. Let \(q=2^B>1\). A labeling with all loads \(L_2(y)\) equal exists if and only if \(m=s^2\) for an integer \(s\) satisfying the following divisibility condition. If \(s\) is even, then \(q\mid s\). If \(s\) is odd, then \(q\mid(s-1)\) or \(q\mid(s+1)\). Odd values of \(m\) are included as an extension of the counting model.\par
+Necessity\par
+Take any non-trivial character \(\chi .\) Its value at \(y\) is \(-1\) raised to the power of \(\langle a,\allowbreak y\rangle ,\allowbreak\) and a is a nonzero binary vector. Let \(S(\chi )=\sum_{i}\chi (h_{i}).\)\par
+In the square expansion, first count the ordered indicators, exclude \(m\) diagonal terms, and then divide by two. Due to the character orthogonality of finite groups, the number of quadratic terms for all nodes is equal; this is exactly equivalent to the condition that all non-trivial characters satisfy the following equation, where the sum runs over all nodes \(y\).\par
+\par\smallskip{\centering\noindent \(\sum L_{2}(y)\chi (y) = [S(\chi )^{2}-m]/\allowbreak 2 = 0.\)\par}\smallskip
+Therefore, \(m=s^{2}\) and \(S(\chi )=\pm s.\) Fourier inversion yields \(q\allowbreak n(y)=m+sT(y),\allowbreak\) where \(T(y)\) is the sum of \(q-1\) symbols, which is odd. If \(s\) is even, then \(q\allowbreak n(y)=s(s+T(y)),\allowbreak\) and the latter factor is odd, hence \(q\mid s,\allowbreak\) and each \(n(y)>0.\) If \(s\) is odd, then \(q\) must divide the total number of quadratic terms \(s^{2}(s-1)(s+1)/\allowbreak 2.\) Among two adjacent even numbers \(s-1\) and \(s+1,\allowbreak\) exactly one contains and only one factor 2. Thus, \(q\) divides one of them.\par
+Sufficiency and construction\par
+Take \(z=s\) or \(-s\) to obtain \(q\mid m-z.\) Let \(c=(m-z)/\allowbreak q:\allowbreak\) assign \(c\) generators for each nonzero label, and \(c+z\) generators for zero labels. When using a negative sign, take \(q\mid s+1:\allowbreak\) then \(q\le s+1,\allowbreak\) hence \(c-s\ge 0.\) The sum of each non-trivial character on these \(m\) labels equals \(z,\allowbreak\) and the square is \(m\). Proof complete. If \(m>1\), the positive total load and uniformity imply that every node is reached. The one-generator case has zero quadratic load and carries no such implication.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Loads of every order under a common hash}
+Let \(q>1,\allowbreak\) let \(m=s^2\), and assume that this particular hash maps the unordered pairs of distinct generators uniformly onto its \(q\) buckets. Squareness and divisibility alone do not ensure this balance. For any \(k\in \{0,\allowbreak \ldots ,\allowbreak m\},\allowbreak\) set \(u=(m+s)/\allowbreak 2\) and \(v=(m-s)/\allowbreak 2,\allowbreak\) and define \(K_{k}(s)\) as the coefficient of \(t^{k}\) in the following polynomial. This is the form in which a binary Krawtchouk polynomial is expressed with a bias of \(s\). It originates from the classical generating function counting subsets by size. For the weight enumerator of equitable partitions of Hamming graphs see Krotov [3].\par
+\par\smallskip{\centering\noindent \(K_{k}(s) = [t^{k}]\allowbreak (1+t)^{u}(1-t)^{v}.\)\par}\smallskip
+\subsection*{\raggedright\color{ink}Theorem 2}
+Write \(C=\binom{m}{k}\). If \(k\) is even, then \(q\allowbreak L_{k}(0)=C+(q-1)K_{k}(s);\allowbreak\) for every nonzero \(y,\allowbreak\) we have \(q\allowbreak L_{k}(y)=C-K_{k}(s).\)\par
+If \(k\) is odd, then each node satisfies the following equation.\par
+\par\smallskip{\centering\noindent \(q\allowbreak s\allowbreak L_{k}(y) = s\allowbreak C +\allowbreak (q\allowbreak n(y)-m)K_{k}(s).\)\par}\smallskip
+\par\medskip\noindent\textbf{Proof.}\enspace The signed generating function for character \(\chi\) is \(\prod _{i}(1+t\chi (h_{i})).\) The non-trivial character bias \(S(\chi )\) is \(\pm s.\) Changing the bias sign is equivalent to replacing \(t\) with \(-t\). Therefore, each non-trivial character yields the same \(K_{k}(s)\) in even layers, and \((S(\chi )/\allowbreak s)K_{k}(s)\) in odd layers.\par
+By applying character inversion, note that for all non-trivial \(\chi ,\allowbreak\) the sum of \(S(\chi )\chi (y)\) equals \(q\allowbreak n(y)-m,\allowbreak\) yielding two equations. The constant term of \(k=0\) occurs only at the zero node, and this also matches the formula.\par
+The quartic term cannot be evenly split between them\par
+By differentiating the generating function, \((k+1)K_{k+1}=sK_{k}-(m-k+1)K_{k-1}.\) Substituting \(K_{1}=s\) and \(K_{2}=0\) yields \(K_{4}=-m(m-1)/\allowbreak 12.\) Therefore, for \(m\ge 4\), the zero node has \(m(m-1)/\allowbreak 12\) fewer quartic terms than any nonzero node. This difference applies to every hash that can evenly distribute quadratic terms.\par
+The optimal error at two nodes\par
+Even if \(m\) is not a perfect square, the minimum bucket difference of \(q=2\) can be determined accurately. Enumerate all \(0\le u\le m\) and \(u\equiv m\) (mod 2) values, take the minimum value of \(|u^{2}-m|,\allowbreak\) and divide by 2. Any such \(u\) can be achieved through the difference in the number of two types of labels. The near-uniform optimal error for \(q\) remains to be determined.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Communication cost of rotations on a tree}
+Now, let \(m=s^{2}\) be an even number, \(q>1,\allowbreak\) and \(q\mid s.\) The edge uv of the tree \(T\) represents a non-trivial rotation generated by \(i\gamma _{u}\gamma _{v},\allowbreak\) with a weight of one for each edge. The two base terms that differ by \(\{u,\allowbreak v\}\) have node labels that differ by \(h_{u}+h_{v}\). Let \(C(T)\) be the minimum number of tree edges with different endpoint labels among all linear hashes that precisely divide the quadratic terms.\par
+\subsection*{\raggedright\color{ink}Theorem 3}
+\par\smallskip{\centering\noindent \(q-1 \le C(T) \le (q-1)(m-s)/\allowbreak q.\)\par}\smallskip
+The path reaches the left end, and the star reaches the right end. Therefore, both ends represent the minimum and maximum optimal costs when traversing all \(m\) points in the tree.\par
+Lower bound. Theorem 1 indicates that in the even case, all \(q\) labels appear. After removing all non-same-color edges from a tree, each connected component has a single color, and there are at least \(q\) components. Hence, at least \(q-1\) edges are removed. By arranging the same label at adjacent positions along a path, there are exactly \(q-1\) color changes.\par
+Upper bound. The maximum number of labels in any partition does not exceed \(H=(m+(q-1)s)/\allowbreak q,\allowbreak\) because the \(q-1\) term in the inversion formula is at most \(s\) per item. The positive construction of Theorem 1 reaches \(H\). Choose a root, arrange the vertices in reverse order, divide them into \(q\) segments based on the number of vertices, assign a label to each segment, and finally use the largest category for the \(H\) vertices. Subnodes always precede parent nodes; the vertices other than the root in the last segment have the same color as the parent node. Each colored edge has a sub-node located outside the last segment, so at most \(m-H\) such sub-nodes. The center of the star can be of the same color as at most \(H-1\) leaves, and there must be at least \(m-H\) colored edges; by placing the center in the largest class, this is achieved.\par
+\paragraph{Gate and term counts.}
+When the rotation of edge uv is applied, there are exactly \(m-2\) pairs of basis terms, hence \(2(m-2)\) terms, that are coupled with each other within the complete quadratic sector, namely \(\{u,\allowbreak j\},\allowbreak \{v,\allowbreak j\},\allowbreak\) and \(j\ne u,\allowbreak v.\)\par
+Let \(b=|\{uv\in E(T):h_u\ne h_v\}|\). For each such edge, the terms indexed by \(\{u,j\}\) and \(\{v,j\}\) lie on distinct nodes. Over one gate per tree edge the count is \(b(m-2)\) crossing pairs or \(2b(m-2)\) affected term occurrences. This is a count with multiplicity for generic mixing angles. Storage, batching and communication determine the actual byte traffic.\par
+
+For comparison, rank \(B\) on the even-weight subspace alone requires at least \(B\) path edges with unequal endpoint labels. The adjacent differences \(e_i+e_{i+1}\) span this subspace, so its image is spanned by the XORs of adjacent labels. Take zero followed by \(B\) distinct standard basis vectors and then repeat the last label. The first \(B\) differences are independent, attaining the bound. Exact balance raises the requirement to \(2^B-1\).\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Linear partitions for Ising evolution}
+Orfi and others encode the positions where Pauli is concatenated as a binary vector, and distribute it via linear hashing \(M\) to the computing nodes. The rotation offset \(q\) can only span nodes when \(Mq\ne 0\) is present. They calculate the proportion of gates that may be exchanged, and additionally measure the workload imbalance [1]. Now, each gate is assigned a non-negative weight, and a more specific optimization problem is posed.\par
+The simple graph \(G\) on \(n\) vertices has \(c\) connected components. Each \(X_{i}\) gate direction has weight \(x_{i},\allowbreak\) and the \(Z_{i}Z_{j}\) direction on edge ij has weight \(w_{ij}\). Weights can count occurrences, with repeated gates combined by summation. All specified shifts span the binary space \(W\) of dimension \(n+(n-c).\) Require \(M\) to have rank \(B\) on \(W\) so that the affine hull permits all \(2^{B}\) labels, \(0\le B\le 2n-c.\) Define \(\lambda _{k}(G)\) as the minimum total edge weight whose deletion leaves at least \(k\) connected components. Sort all \(x_{i}\) in ascending order, and denote the sum of the first \(s\) values as \(P_{s},\allowbreak P_{0}=0.\)\par
+\subsection*{\raggedright\color{ink}Theorem 4: The minimum possible weight for potential swap gates}
+\par\smallskip{\centering\noindent \(E(B) =\) min \{ \(P(B-t) +\allowbreak \lambda (c+t)\) \}.\par}\smallskip
+Here, \(P(s)=P_{s}\) and \(\lambda (k)=\lambda _{k}(G)\) are written, and the minimum value traverses \(\max (0,\allowbreak B-n)\le t\le \min (B,\allowbreak n-c).\) The potential swap gate metric is used in this optimization paper, and the rank constraint is applied in the space generated by the gate offsets.\par
+\par\medskip\noindent\textbf{Proof.}\enspace Given any \(M,\allowbreak\) the direction of \(Mq=0\) is called local. Let there be \(p\) non-local directions for \(X,\allowbreak\) and the graph obtained from local ZZ edges has \(c+s\) components. The rank of the binary edge association vector for any graph is the number of vertices minus the number of components, which can be read from a generation tree of each component. The rank of the space spanned by local directions is thus \((n-p)+(n-c-s),\allowbreak\) which is contained in \(\operatorname{ker}(M|W).\) Hence \(p+s\ge B,\allowbreak\) and \(0\le s\le n-c.\) Taking \(t=\min (s,\allowbreak B),\allowbreak\) then \(p\ge B-t,\allowbreak\) the total cost is at least \(P(B-t)+\lambda (c+t).\)\par
+Take a reverse \(t\) that minimizes the objective, allow \(B-t\allowbreak X\) directions with the lowest cost, and a minimum \((c+t)\) cut across all edges spanning nodes. The rank of the remaining directions is at most dim \(W-B\). Choose a full rank \(B\) mapping in the quotient space formed by them, and linearly extend it to the entire Pauli label space. Thus, every required local direction lies within the kernel, and the total cost is at most the expression on the right side. The sum of the two directions yields equality. In coding theory, the same rank optimization can be regarded as the weighted generalized Hamming weight [4] of direction-generated codes.\par
+\phantomsection\label{sec:argument-6}
+All four \(X\) weights in the four-ring are taken as 3, and all four ZZ weights are taken as 1; the total weight is 16. The four-ring has one connected component, which is divided into at least 1, 2, 3, and 4 components, and the cut weights are successively 0, 2, 3, and 4. Theorem 4 provides the following answer for \(B=0\) to 7.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcccccccc@{}}\toprule
+Label position \(B\) & \(0\) & \(1\) & \(2\) & \(3\) & \(4\) & \(5\) & \(6\) & \(7\)\\
+Minimum gate weight & \(0\) & \(2\) & \(3\) & \(4\) & \(7\) & \(10\) & \(13\) & \(16\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+When \(B=2,\allowbreak\) the \(Z\) labels of vertices 1 and 2 are set to 00, vertices 3 and 4 are set to 01 and 10 respectively, and the all \(X\) offset labels are set to 00. The edge labels are the XOR of the labels at both ends. Edge 12 remains local, while the other three edges may be swapped. 01 and 10 are linearly independent, thus using two label bits. In this example, 3/16 represents the proportion of gate weights, and the actual number of bytes transmitted in the network also depends on the distribution of the Pauli string, the anticommute relationship, and the truncation strategy.\par
+The verification procedure enumerates the row spaces of all full-rank matrices while directly calculating the parity values for each offset. On the other hand, it independently traverses the edge deletion set to compute multi-cut cuts. 25 weighted instances include disconnected graphs, zero weights, nonuniform weights, and the four-point complete graph. A total of 64,721 row spaces are traversed, and 127 sets of instances match the optimal values for the rank. The time complexity for general graphs depends on the minimum multiway cut computation.\par
+\subsection*{\raggedright\color{ink}Related computational methods}
+Shirobokov et al., \href{https://arxiv.org/abs/2611.09822}{\emph{Discovering Formally Verified Quantum Programs with AI}}, use search to generate quantum programs and Lean to verify correctness and resource claims.\par
+Cainelli et al., \href{https://arxiv.org/abs/2610.16555}{\emph{AI Discovery in Combinatorics}}, introduce \(qt\)Bench, a benchmark of \(29\) algebraic combinatorics problems. Instance tests are pertinent to proposed algorithms. For example, the \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R026}{45-site graph} can be checked by reconstructing its edges and exhausting the four-color search. The proof for the full partition graph uses the core theorem independently.\par
+The arguments here combine analytic proofs with finite checks. No formal proof in Lean is claimed.\par
+Harada et al. use best-first search in local-complementation orbits of graph states to reduce preparation costs. In the tomography problem the demanded edges are fixed. Linear partitioning leads to the count in Theorem 4. The three objectives respectively measure preparation cost, number of settings and the weight of gates that may require communication.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Alev Orfi, Andrew Kille, J. Clayton Peacock, Jack Dunham, Lukas Devos. \emph{Scalable Pauli propagation through F2-linear partitioning}. \url{https://arxiv.org/abs/2611.17262}
+\item OpenAI. \emph{Ten advances in mathematics and theoretical computer science}. \url{https://openai.com/index/ten-advances-in-mathematics/}
+\item Denis Krotov. \emph{On weight distributions of perfect colorings and completely regular codes}. \url{https://arxiv.org/abs/0907.0001} \item Victor K. Wei. \emph{Generalized Hamming weights for linear codes}. \href{https://doi.org/10.1109/18.133259}{doi:10.1109/18.133259}. \item Sora Harada, Ryo Kuroiwa, Shin Nishio and Takeaki Uno. \emph{Optimizing locally equivalent graph states in quantum computing using greedy best-first search}. \href{https://arxiv.org/abs/2611.30738}{arXiv:2611.30738}.
+\end{enumerate}\endgroup
+\end{document}

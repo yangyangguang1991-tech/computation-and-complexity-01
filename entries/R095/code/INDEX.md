@@ -1,0 +1,66 @@
+# Programs and data for R095
+
+The verification commands in the [test instructions](../REPRODUCE.md) use independent temporary directories. Additional programs are supplied for inspection and may require NumPy, Node.js or PowerShell. Use a temporary copy for programs that write to their working directory. Only commands listed in the test instructions are covered by the executable checks.
+
+- [congruence_boxes.json](congruence_boxes.json) — Data or expected output
+- [congruence_boxes.py](congruence_boxes.py) — Python
+- [congruence_build.json](congruence_build.json) — Data or expected output
+- [congruence_build.py](congruence_build.py) — Python
+- [congruence_certificate.json](congruence_certificate.json) — Data or expected output
+- [congruence_certificate.py](congruence_certificate.py) — Python
+- [congruence_low.py](congruence_low.py) — Python
+- [congruence_mod.json](congruence_mod.json) — Data or expected output
+- [congruence_mod.py](congruence_mod.py) — Python
+- [congruence_moments.json](congruence_moments.json) — Data or expected output
+- [congruence_moments.py](congruence_moments.py) — Python
+- [congruence_rec.py](congruence_rec.py) — Python
+- [congruence_small.json](congruence_small.json) — Data or expected output
+- [congruence_small.py](congruence_small.py) — Python
+- [correction_check.json](correction_check.json) — Data or expected output
+- [correction_check.py](correction_check.py) — Python
+- [correction_diag.py](correction_diag.py) — Python
+- [correction_mom.py](correction_mom.py) — Python
+- [correction_slope.py](correction_slope.py) — Python
+- [layers_beta.py](layers_beta.py) — Python
+- [layers_build.json](layers_build.json) — Data or expected output
+- [layers_build.py](layers_build.py) — Python
+- [layers_kernel.py](layers_kernel.py) — Python
+- [layers_mod.json](layers_mod.json) — Data or expected output
+- [layers_mod.py](layers_mod.py) — Python
+- [layers_moments.json](layers_moments.json) — Data or expected output
+- [layers_moments.py](layers_moments.py) — Python
+- [layers_small.json](layers_small.json) — Data or expected output
+- [layers_small.py](layers_small.py) — Python
+- [layers_test.py](layers_test.py) — Python
+- [moment_beta.py](moment_beta.py) — Python
+- [moment_build.json](moment_build.json) — Data or expected output
+- [moment_build.py](moment_build.py) — Python
+- [moment_kernel.json](moment_kernel.json) — Data or expected output
+- [moment_kernel.py](moment_kernel.py) — Python
+- [moment_mod.json](moment_mod.json) — Data or expected output
+- [moment_mod.py](moment_mod.py) — Python
+- [moment_small.json](moment_small.json) — Data or expected output
+- [moment_small.py](moment_small.py) — Python
+- [parity_eigs.py](parity_eigs.py) — Python
+- [parity_kernel.json](parity_kernel.json) — Data or expected output
+- [parity_kernel.py](parity_kernel.py) — Python
+- [parity_terminal.json](parity_terminal.json) — Data or expected output
+- [parity_terminal.py](parity_terminal.py) — Python
+- [parity_weak.json](parity_weak.json) — Data or expected output
+- [parity_weak.py](parity_weak.py) — Python
+- [symmetric_directions.json](symmetric_directions.json) — Data or expected output
+- [symmetric_exclude.json](symmetric_exclude.json) — Data or expected output
+- [symmetric_exclude.py](symmetric_exclude.py) — Python
+- [symmetric_polys.py](symmetric_polys.py) — Python
+- [truncated_back.py](truncated_back.py) — Python
+- [truncated_d2.py](truncated_d2.py) — Python
+- [truncated_delta.py](truncated_delta.py) — Python
+- [truncated_exact.py](truncated_exact.py) — Python
+- [truncated_kraw.py](truncated_kraw.py) — Python
+- [truncated_poles.py](truncated_poles.py) — Python
+- [truncated_probe.py](truncated_probe.py) — Python
+- [truncated_second.json](truncated_second.json) — Data or expected output
+- [truncated_second.py](truncated_second.py) — Python
+- [truncated_series.py](truncated_series.py) — Python
+- [truncated_verify.json](truncated_verify.json) — Data or expected output
+- [truncated_verify.py](truncated_verify.py) — Python

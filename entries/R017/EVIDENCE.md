@@ -1,0 +1,13 @@
+# CC-01-R017 · Evidence and page map
+
+[CC-01-R017](README.md) · Computation and Complexity, Vol. 1
+
+Open the [primary argument](R017.pdf#page=3). Page numbers in the table count from the start of the [complete reading copy](R017.pdf). Each source retains its own page numbering.
+
+| Pages | Content | Local file | Source |
+| --- | --- | --- | --- |
+| 1–2 | Lift ranks and extended formulations for stretched cliques | [PDF](article.pdf) | [xelatex](article.tex) |
+| 3–23 | Definitions and proofs | [PDF](papers/argument/main.pdf) | [xelatex](papers/argument/main.tex) |
+| 24 | Perturbations in a lifted cone | [PDF](papers/0001/main.pdf) | [pdflatex](papers/0001/main.tex) |
+
+The [data and program index](code/INDEX.md) identifies the local materials. See the [test instructions](REPRODUCE.md) for the checks designated for this entry.

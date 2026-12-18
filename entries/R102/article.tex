@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R102. The full spectrum for single bit flips},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.15pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R102}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-1.8ex plus -.4ex minus -.2ex}{.7ex plus .14ex}%
+ {\normalfont\large\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+ {1.5ex plus .2ex minus .1ex}{-.9em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlist[enumerate]{itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Quantum error correction \hfill Mathematical result\par}
+\vspace{5pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent The full spectrum for single bit flips\par}
+\vspace{5pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+At \(p=2^{t}-1\) with \(t\ge 4,\allowbreak\) every integer from one through \(2^{p}/\allowbreak (p+1)\) is proposed as a complex dimension of a maximal code correcting one \(X\) error. This gives 1 through 2,048 for \(p=15\).
+\end{abstract}
+\noindent{\small\textbf{Keywords.} quantum error correction, the one-dimensional endpoint.}\par
+\section{Hypotheses and scope}
+Away from Hamming lengths only bounds are given. The endpoint check is separate from verifying every interior construction.
+\section{Mathematical argument}
+At the low endpoint a common \(X\) eigenvector has extreme expectation for each generator. Any extension would have to remain in the same one-dimensional common eigenspace. The phase and block constructions supply interior examples. Other constructions may suffice at particular dimensions. For \(p=15\) take the span of \(|000\rangle,|111\rangle\) tensored with \(|+\rangle^{\otimes12}\). The last twelve flips act as the identity, and the first three flips and the identity give four mutually orthogonal translates of the two-dimensional code. Any extension is still in the common \(+1\) eigenspace of the last twelve flips, of dimension eight. On the original code each product of two distinct errors among the four has zero compression. This forces orthogonal translates on the extension as well, so its dimension is at most \(8/4=2\).
+\paragraph{The one-dimensional endpoint.} Choose a common eigenvector of all single-site \(X\) operators. In any correcting extension the compression of each \(X\) must be scalar, with scalar equal to the corresponding eigenvalue \(\pm 1.\) Equality in the norm bound forces every vector of the extension into that same eigenspace. The joint eigenspace is one-dimensional, which proves maximality for this endpoint.\par Attainment at the specified lengths need not persist at non-Hamming lengths.
+\section{Evidence and reproducibility}
+Verify the joint eigenspace argument at dimension one. For the interior cases cross-check the columns, words and array points against the construction tables.
+\par\noindent The full proofs appear in \texttt{R102.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+\item Daniel Gottesman. \emph{Stabilizer Codes and Quantum Error Correction}. \href{https://arxiv.org/abs/quant-ph/9705052}{arXiv:quant-ph/9705052}.
+\item Bowei Liu. \emph{Rank-two scalar compressions and the dimension threshold for a correctable qubit}. \href{https://arxiv.org/abs/2612.14414}{arXiv:2612.14414}.
+\item Emanuel Knill, Raymond Laflamme. \emph{A Theory of Quantum Error-Correcting Codes}. \href{https://arxiv.org/abs/quant-ph/9604034}{arXiv:quant-ph/9604034}.
+\end{enumerate}\endgroup
+
+\end{document}

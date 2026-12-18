@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R086. Two limiting behaviors for four-state discrimination},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R086}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Local discrimination and communication \hfill Prior separation and refinements\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Two limiting behaviors for four-state discrimination\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+In one four-state example every finite-round optimum falls short of \(S\) but order \(\log (1/\allowbreak \varepsilon )\) rounds approach it to \(\varepsilon .\) In a second example even the closure stays strictly below \(S\).
+\end{abstract}
+\noindent{\small\textbf{Keywords.} local discrimination and communication, exponential gaps and message counts.}\par
+\section{Hypotheses and scope}
+Han, Theorem 7 on page 8, already exhibits strict separation for an irregular example. Compare the full input, explicit gap and convergence rate separately. No priority is claimed for the separation phenomenon.
+\section{Mathematical argument}
+For the algebraic height, let \(P_m\) denote the optimum subject to a worst-case cap of \(m\) messages. There is a constant \(\kappa>0\), independent of \(m\), such that for every \(m\ge4\), \(\kappa\,200^{-m}\le S-P_m\le S(0.274)^{m-3}\). Replacing this height by \(5797/10000\) changes both the axes and the priors. The two separable optima differ.
+\paragraph{From the gap to the message count.} If \(c b^{-m}\le S-P_m\le C a^{-m}\) with \(c,C>0\) and \(b\ge a>1\), then error at most \(\varepsilon\) requires \(m\ge\ln(c/\varepsilon)/\ln b\), while \(m\ge\ln(C/\varepsilon)/\ln a\) suffices, up to rounding and the lower cutoff. This gives logarithmic growth and excludes finite attainment. It does not imply a positive limiting gap.
+\section{Evidence and reproducibility}
+Compare Han, Theorem 7 on page 8. Preserve both the changed priors and changed axes. A difference of the two separable optimum values would not be a lower bound on either local gap.
+\par\noindent The full proofs appear in \texttt{R086.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item J.-H. Han. \emph{Geometry-induced separation between local and separable discrimination of maximally entangled two-qubit states}. \href{https://doi.org/10.5281/zenodo.24677687}{doi:10.5281/zenodo.24677687}\enspace \href{https://zenodo.org/records/24677687}{Zenodo}.
+\item Scott M. Cohen. \emph{On the structure of LOCC: finite vs. infinite rounds}. \href{https://arxiv.org/abs/1409.4807}{arXiv:1409.4807}.
+\item Open Quantum Problems. \emph{New research}. \href{https://openquantumproblems.com/new-research}{Online text}.
+\end{enumerate}\endgroup
+
+\end{document}

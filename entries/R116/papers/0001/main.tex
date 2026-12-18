@@ -1,0 +1,333 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=263mm,paperheight=345mm,margin=21mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{20,48,69}
+\definecolor{teal}{RGB}{8,102,101}
+\definecolor{muted}{RGB}{67,89,106}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,unicode]{hyperref}
+\hypersetup{pdftitle={Worst-case variance of local classical shadows},colorlinks=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}Computation and Complexity\quad / \quad First edition}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\footnotesize\color{ink}Yang-Guang Yang\quad / \quad First edition v1.0.0\quad / \quad\thepage}
+\linespread{1.06}
+\setlength\parindent{0em}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pp}{\mathbb P}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\diag}{\mathrm{sep}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\quad}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\arxiv}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\sy}{\operatorname{syn}}
+\newcommand{\one}{\mathbb{1}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Trs}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\vct}[1]{\lvert #1\rangle\!\rangle}
+\newcommand{\brav}[1]{\langle\!\langle #1\rvert}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sh}{\widehat{\rho}}
+\newcommand{\Cl}{\mathcal C}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\M}{\mathcal M}
+\newcommand{\pub}[1]{\href{https://arxiv.org/abs/#1}{\texttt{#1}}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+{\huge\bfseries\color{ink}Worst-case variance of local classical shadows\par}\medskip
+Yang-Guang Yang\par\bigskip
+\section{Worst-case variance of a single local classical shadow}
+\lead{Measurement model} On each of $k$ qubits, independently choose $X$, $Y$ or $Z$ with equal probabilities. Let $P_j$ be the rank-one projector onto the observed eigenstate at site $j$. Define
+\[
+ B=\bigotimes_{j=1}^k(3P_j-I),\qquad Z_A=\Tr(AB).
+\]
+This is the classical-shadow construction of Huang, Kueng and Preskill. If an observable acts on only $k$ of the measured qubits, only their reduced state matters. Write $\norm{A}=\norm A_\infty$ and assume $A=A^\dagger$ with $\norm A\le1$. A Pauli string of full support has second moment $3^k$. Does that bound extend to all such $A$? Can changing the measurement and reconstruction reduce the worst-case variance?
+
+\lead{Order of optimization} A scheme specifies a single-copy POVM and a Hermitian output $B$. Each effect must admit a refinement into weighted rank-one product projections. Randomized reconstruction is allowed subject to $\E_\rho B=\rho$ for every state. Neither measurement nor reconstruction may depend on $A$. We evaluate $\Tr(AB)$ after the observable is specified. Let $\Cl$ denote one of the classes of pure product states, fully separable states or all states. Define
+\[
+ V_k(\Cl)=\inf_{\text{Scheme}}\ \sup_{\rho\in\Cl,\ \norm A\le 1}
+               \Var_\rho Z_A
+\]
+Replacing the variance by $\E_\rho Z_A^2$ defines $M_k(\Cl)$. A fully separable state is a convex combination of pure product states. Separability of the measurement effects and separability of the input are distinct conditions.
+
+\subsection*{Theorem 1 \quad Conclusions for various inputs}
+\begin{enumerate}
+\item For each input class the random Pauli scheme minimizes both risks. In all three classes $V_k=M_k=3^k$ for $k=1,2$, while $V_k>3^k$ for $k\ge3$.
+\item For unrestricted inputs, $V_k\le M_k\le(13/4)^k$. For pure product and fully separable inputs, put
+\[
+ a=\frac{11-\sqrt{13}}4,\qquad b=\frac{9}{4a},\qquad C=a+b=3.06574145\ldots
+\]
+Then $c C^k/k^2\le V_k\le M_k\le C^k$ for an absolute constant $c>0$. The $k$th roots of both risks therefore converge to $C$.
+\end{enumerate}
+
+The exact base for unrestricted inputs remains open. The optimization excludes estimators specialized to a fixed observable. The lower bound on single-copy variance by itself gives no sample lower bound for biased or collective estimators.
+\clearpage
+\section{Why changing the separable measurement cannot reduce worst-case risk}
+We first prove optimality of the standard scheme. A scheme of infinite risk needs no consideration. Finite risk on pure product inputs suffices. Mix the computational basis states uniformly and test a finite basis of Hermitian directions. All entries of the output then have finite second moments under the maximally mixed state, so the conditional expectation exists.
+
+\lead{Refine} Write each effect as a positive combination of a rank-one product projection, and report the original matrix after refinement. The distribution of the refined results under the maximally mixed state is denoted as $\mu(dz)$, and the measured microelement is written as $2^k P_z\,\mu(dz)$. Here, $P_z$ is a trace product projection, and the random reconstruction seed can be incorporated into $z$. All finite separable POVMs have such a refinement. In the continuous case, the decomposition must be measurable according to the model requirements.
+
+\lead{Symmetrization} Independently take the unitary Haar for each position, and denote the product as $U$. Replace both the microelement and the original report $B_z$ with $UP_zU^\dagger$ and $UB_zU^\dagger$ respectively. Each fixed $U$ remains unbiased, as the original rule holds for all inputs. Both input classes and the operator norm unit ball are closed under these conjugations. The worst-case second moment does not increase after averaging. The conditional mean is also $\Tr(A\rho)$, so the worst-case variance does not increase either.
+
+\lead{Only keep the rotated projection} Under the maximally mixed state reference distribution, $Q=UP_zU^\dagger$ is the product of independent uniform pure state projections. For general inputs, the density of the joint distribution is $2^k\Tr(\rho Q)$, which depends solely on $Q$. Therefore, the report is replaced by the conditional expectation given $Q$, which is unbiased for all states and does not increase risk.
+
+Write $s_j\in\mathbb R^3$ as the unit Bloch vector of $Q_j$, $\sigma=(X,Y,Z)$. After fixing $z$, the rotation given by $Q$ can be further averaged over the stabilizer of each source projection, eliminating off-diagonal terms. In the reference distribution, $z$ and $Q$ are independent, so the average report takes the form
+\[
+ B(Q)=\sum_{S\subseteq[k]} c_S\,\bigotimes_{j=1}^k
+ \begin{cases}
+    s_j\cdot\sigma,&j\in S,\\ I,&j\notin S .
+ \end{cases}
+\]
+On the Pauli string with support $S$, the unbiasedness is verified by $\E s=0,\ \E ss^T=I_3/3$, yielding $2^k c_S\,3^{-|S|}=1$. The empty set gives the normalization of the trace. Therefore, the result is reported as $\bigotimes_j(3Q_j-I)$.
+
+The integrals of the first and second moments include one Born weight, and at each point, at most three $s_j$ weights. The uniform sphere has the same first to third moments as the six signed coordinate axes. Therefore, the same risk can be achieved using limited random Pauli measurements. Only this scheme will be analyzed later, and not all optimal schemes must have a unique form.
+\clearpage
+\section{Three-qubit counterexample including a pure product input}
+Take $0\le t\le1$, and let $u=(1-t)/4,\ v=1-3u$. Use $\bar x$ to represent bit-by-bit inversion
+\[
+ A_t=u(Z_1+Z_2+Z_3)+vZ_1Z_2Z_3
+       -\sqrt{1-t^2}\sum_{x\notin\{000,111\}}\ket{x}\bra{\bar x}.
+\]
+On $000,111$, the diagonal elements are $1,-1$. In each complementary pair of off-diagonal blocks, the diagonal element is $\pm t$ and the off-diagonal element is $-\sqrt{1-t^2}$; thus, $A_t^2=I$, $\operatorname{Tr} A_t=0$ and $\operatorname{Tr}(A_t^2)=8$.
+
+\lead{Calculation of the second moment} Write $A=\sum_P a_P P$. If two strings contain different non‑unit letters at some position, the product of their single estimates is zero. Otherwise, the mean of this product is
+\[
+   3^{|\operatorname{supp}P\cap\operatorname{supp}Q|}\Tr(\rho PQ).
+   \tag{1}
+\]
+Each non-unit letter requires a consistent measurement axis; the hit probability is $1/3$, and the reading is multiplied by three. The two symbols at the same position have a square of one, hence the formula (1).
+
+The antidiagonal part is supported only on strings whose letters all lie in $\{X,Y\}$. Several such strings can occur. For instance, at $t=4/5$ the coefficient of $XXX$ is $-9/20$ and those of $XYY,YXY,YYX$ are each $-3/20$. Different full support strings are incompatible, and none are compatible with a single $Z_i$. Using $\sum_P a_P^2=1$ and the expression (1), denoted as $L=\sum_{i<j}\Tr(\rho Z_iZ_j)$, we obtain
+\[
+  \E Z_{A_t}^2=27-72u^2+(2u^2+6uv)L . \tag{2}
+\]
+\lead{The first case} Take an equally weighted mixture of the two base states $000$ and $111$, so that $L=3$ and the estimator has mean zero. Take $t=7/10$, then $u=3/40$ and $v=31/40$. The variance is
+\[
+               27+18u-120u^2=\boxed{1107/40=27.675}.
+\]
+\lead{Second example} Take the pure product inputs $\big((2\ket0+\ket1)/\sqrt5\big)^{\otimes3}$ and $t=4/5$. At this time, the mean of $u=1/20,\ v=17/20,\ L=27/25$ is
+\[
+ 3u(3/5)+v(3/5)^3-(3/5)\cdot6(2/5)^3=27/625.
+\]
+The second moment is $16938/625$, and subtracting the squared mean from this gives $27+38646/390625$. When $k>3$ occurs, followed by $k-3$ letters of $Z$, and a product of $\ket{+}$ is input. At this point, the mean is zero, and the second moment multiplied by $3^{k-3}$. Thus, each $k\ge3$ strictly exceeds $3^k$.
+\clearpage
+\section{Why one and two qubits cannot exceed the bound}
+With the input fixed, the second moment is convex in $A$. A Hermitian contraction is a convex combination of Hermitian unitaries diagonal in its eigenbasis. Represent each eigenvalue as the mean of a random sign in $\{\pm1\}$. It suffices, therefore, to consider $A^2=I$. On one qubit every such observable other than $\pm I$ is given by a unit Bloch vector, and its second moment is exactly three.
+
+\lead{two-qubit} Expand $A$ into
+\[
+ \alpha I+u\cdot\sigma\otimes I+I\otimes v\cdot\sigma+
+           \sum_{i,j=1}^3 T_{ij}\sigma_i\otimes\sigma_j .
+\]
+Let $R=|u|^2+|v|^2$. The two input Bloch vectors are $r,s$, and the correlation matrix is $W_{ij}=\Tr(\rho\,\sigma_i\otimes\sigma_j)$. For any two unit directions, the product measurement values are in $[-1,1]$, so $\norm W\le1$, $\norm W_F\le\sqrt3$.
+
+From the unit terms and point terms of $A^2=I$, we can obtain
+\[
+ \alpha^2+R+\norm T_F^2=1,\quad
+ Tv=-\alpha u,\qquad T^Tu=-\alpha v .
+\]
+The diagonal part of equation (1) is $\alpha^2+3R+9\norm T_F^2$. The two distinct single points and the three types of cross terms containing the unit are added one by one, resulting in
+\[
+ \begin{split}
+ \E Z_A^2={}&9-8\alpha^2-6R
+      +2r\cdot(\alpha u+3Tv)+2s\cdot(\alpha v+3T^Tu)\\
+ &\quad+2\alpha\langle T,W\rangle_F+2u^TWv\\
+ \le{}&9-8\alpha^2-5R+4|\alpha|\sqrt{2R}
+         +2|\alpha|\sqrt{3(1-\alpha^2-R)} .
+ \end{split}
+\]
+The trace constraint of the Hermitian unitary matrix gives $|\alpha|\in\{0,1/2,1\}$. When it is zero, the above expression does not exceed nine. It equals $A=\pm I$ when it is one. When it equals $1/2$, the last term is at most $3/2$, and
+\[
+                    -5R+2\sqrt{2R}\le 2/5 .
+\]
+The second moment is therefore less than nine in this case. Variance is bounded by the second moment, and the fully supported \(Z\) string on \(\ket{+}^{\otimes k}\) attains variance \(3^k\). The optimization and witnesses show that for \(k\ge3\) each of the three classes admits a value strictly above \(3^k\). They do not prove pairwise separation of the classes. For a fixed report and observable, the second moment is linear in the input state. Its supremum over pure products equals its supremum over their separable convex hull. The subtraction of a squared mean prevents the same linearity argument for variance.
+\clearpage
+
+\section{A uniform upper bound for arbitrary inputs}
+For the $2\times2$ matrix $H$, with $\vct H=\sum_{i,j} H_{ij}\ket i_B\ket j_C$ as the convention, $B,C$ in this page denotes the row and column register. Define the linear mapping
+\[
+ T(\rho)=\sum_{P}\Tr(P\rho/3)\,\vct{3P-I}\brav{3P-I}.
+\]
+Where $P$ denotes six Pauli eigenprojections. Even when inputting $\rho$ cross-position entanglement, the weighted tensor expansion also holds
+\[
+             \E_\rho Z_A^2=\brav A T^{\otimes k}(\rho)\vct A . \tag{3}
+\]
+Here, all row registers are moved before all column registers.
+
+\lead{One-step completely positive comparison} Let $R$ be the reference register for the input, and take the unnormalized Choi matrix
+$J=\sum_{i,j}\ket i\bra j_R\otimes T(\ket i\bra j)$. Use $I,X,Y,Z$ to vectorize and divide by $\sqrt2$ to obtain the four basis vectors of the output space. On this basis, divide into output blocks, each acting on $R$, and directly expand into six projections
+\[
+ J=\frac12\begin{pmatrix}I&U^\dagger\\ U&3I_6\end{pmatrix},
+ \qquad U=\begin{pmatrix}X^T\\Y^T\\Z^T\end{pmatrix},
+ \qquad U^\dagger U=3I .
+\]
+The eigenvalues are $2,3/2,0$, and the multiplicity is $2,4,2$. Here, the eigenspace of $2$ is given by the block vector $(w,Uw)$. Its unitization embedding is
+\[
+ \frac{1}{2\sqrt2}\sum_{P=I,X,Y,Z}
+        (P^Tw)_R\otimes\vct P_{BC}=\ket\Phi_{RB}\otimes\ket w_C ,
+ \qquad \ket\Phi=(\ket{00}+\ket{11})/\sqrt2 .
+\]
+The equation uses $\sum_P P_{ij}P_{\ell h}=2\delta_{ih}\delta_{j\ell}$. Therefore
+\[
+ J\preceq \tfrac32 I+\tfrac12\ket\Phi\bra\Phi_{RB}\otimes I_C .
+\]
+On the right is the Choi matrix mapping $S(\rho)=D(\rho)\otimes I_C$, where
+$D(\rho)=\tfrac32\Tr(\rho)I+\rho/4$. Therefore, $S-T$ is completely positive. By factor-by-factor substitution, $S^{\otimes k}-T^{\otimes k}$ is also completely positive. Substituting into (3), using $AA^\dagger\preceq I$,
+\[
+ \E_\rho Z_A^2\le\Tr\big(D^{\otimes k}(\rho)\,AA^\dagger\big)
+            \le \Tr D^{\otimes k}(\rho)=(13/4)^k .
+\]
+The last step only traces $D$. If the additional column register is also included in the trace, an extra error of $2^k$ will occur.
+\clearpage
+\section{The optimal exponential upper bound for product inputs}
+Due to the equivalence of the third moment of Section~2, the second moment remains invariant when the input and measurement variables undergo any local unitary conjugation simultaneously. Therefore, an upper bound can be obtained for the pure product state $\rho_0=(\ket0\bra0)^{\otimes k}$ first, and then a convex combination of the input can be taken to cover the completely separable state.
+
+Let the single point $T(\ket0\bra0)$ be denoted as $H$. Arranged according to the row and column positions $00,01,10,11$, there is
+\[
+ H=\frac12
+ \begin{pmatrix}
+ 3&0&0&-1\\
+ 0&3&0&0\\
+ 0&0&3&0\\
+ -1&0&0&1
+ \end{pmatrix}.
+\]
+Given $a,b$ and $C$, as stated in Theorem 1, let $L=\operatorname{diag}(\sqrt a,\sqrt b)$. They satisfy
+\[
+  \sqrt{ab}=3/2,\quad (a-3/2)(b-1/2)=1/4,\quad a>3/2,\ b>1/2.
+\]
+The first equation makes the weights in the non-diagonal positions exactly equal, and the second equation makes the determinant of the remaining second-order difference matrix zero. Thus, $0\preceq H\preceq L\otimes L$. By position-wise tensorization, let the weight of the binary string $x$ be $|x|$, $w_x=a^{k-|x|}b^{|x|}$, and we obtain
+\[
+ \begin{split}
+ \E_{\rho_0} Z_A^2
+ &\le\sum_{x,y}|A_{xy}|^2\sqrt{w_x w_y}\\
+ &\le\frac12\sum_{x,y}|A_{xy}|^2(w_x+w_y)
+ \le\sum_x w_x=(a+b)^k .
+ \end{split} \tag{4}
+\]
+In the final step, the sum of squares for each row and each column of $A$ must be no greater than one. This upper bound also holds for the variance.
+
+\subsection*{How to make these two inequalities approach equality simultaneously}
+The arithmetic mean in (4) attains equality at $|x|=|y|$. We therefore use only matrix entries in the same Hamming layer. The two off-diagonal positions of $H$ allow flips according to any mask, and alternating signs cancel the negative signs from the other two positions. Over the next two pages we use both observations to attain the upper bound within a polynomial factor.
+
+Only the input is assumed to factor. The observable $A$ may be an arbitrary many-body Hermitian operator, including a linear combination of Pauli strings. Local rotations cannot in general map an entangled input to $\rho_0$. For such inputs use the completely positive comparison above.
+\clearpage
+\section{Signed matrices on a single Hamming layer}
+Take positive integers $m,h$, $h\le\min(m,k-m)$. Let $\Omega$ be all binary strings of weight $m$, $M=\binom{k}{m}$, $d=2h$. For each mask $J$ of weight $d$, choose an independent uniform sign $\xi_J=\pm1$. Define a real symmetric matrix
+\[
+ G_{xy}=\begin{cases}
+ \xi_J\,(-1)^{|x_{J^c}|}, & x,y\in\Omega,\quad J=x\oplus y,\quad |J|=d,\\
+ 0,&\text{Other}.
+ \end{cases}
+\]
+The mask also refers to its support. Each valid row has $D=\binom mh\binom{k-m}h$ non-zero elements, and the diagonal is zero. This ensures the mean on $\rho_0$ is zero.
+
+\lead{Choosing signs to control the operator norm} Expand $\E_\xi\Tr(G^{2k})$ as a sum over closed walks. A mask of odd multiplicity makes the expectation vanish. In all remaining walks the steps can be paired by equal masks. Counting a walk more than once gives an upper bound. For each of the $M$ starting vertices and a fixed pairing, the first occurrence of each pair has at most $D$ choices. On the second occurrence the mask is fixed and there is at most one next vertex. Hence
+\[
+       \E_\xi\Tr(G^{2k})\le M(2k-1)!!D^k\le(4kD)^k.
+\]
+The absolute value of the largest eigenvalue of the real symmetric matrix raised to the power of $2k$ does not exceed this trace. Therefore, there exists a set of signs such that $\norm G^2\le4kD$. Fix this set, and take $A=G/\sqrt{4kD}$.
+
+\lead{Different masks do not cause interference} In equation (3), $H$ allows only the interaction of matrix elements between matrices with the same row and column difference masks. On $J$, both indices are fixed, and each contributes $3/2$. On $J^c$, the alternating signs cancel out the negative sign of $H$, leaving a positive matrix
+\[
+ K=\frac12\begin{pmatrix}3&1\\1&1\end{pmatrix}.
+\]
+Let $r=k-2h$ and $i=m-h$, and fix a string $z$ of length $r$ and Hamming weight $i$. Define
+\[
+ F(r,i)=\sum_{|z'|=i}(K^{\otimes r})_{z,z'}
+       =2^{-r}\sum_{j=0}^{\min(i,r-i)}
+         \binom ij\binom{r-i}j\,3^{r-i-j}.
+\]
+This row does not depend on $z$. All $MD$ ordered matrix elements contribute the same row sum, and the square of the sign is one; therefore, it is precisely
+\[
+       \Var_{\rho_0} Z_A=\frac{M}{4k}(3/2)^{2h}F(r,i). \tag{5}
+\]
+\clearpage
+\section{Exact exponents for separable and product states}
+Let $v=(1,2a-3)^T$, and denote $d_0=a,d_1=b$. The equation for Section~6 ensures
+$Kv=\operatorname{diag}(a,b)v$. Construct the two-state transition matrix
+\[
+       P_{xy}=\frac{K_{xy}v_y}{d_xv_x},\qquad
+       \pi_x=\frac{d_xv_x^2}{a v_0^2+b v_1^2}\quad (x,y=0,1).
+\]
+Their row sums are equal, and $\pi_xP_{xy}=\pi_yP_{yx}$. Let $D_*=\operatorname{diag}(a,b)$ and $\Pi=\operatorname{diag}(\pi_0,\pi_1)$. Since $K$ is positive definite, $\Pi^{1/2}P\Pi^{-1/2}=D_*^{-1/2}KD_*^{-1/2}$ is positive definite. Therefore, $P^{\otimes r}$ is self-adjoint under a stationary inner product and its eigenvalue is non-negative.
+
+Let $B_i$ be the event that exactly $i$ of the $r$ positions are occupied. For the indicator function minus the constant term, using positive semidefiniteness, we have
+\[
+ \langle\mathbf1_{B_i},P^{\otimes r}\mathbf1_{B_i}\rangle_{\pi^{\otimes r}}
+        \ge \pi^{\otimes r}(B_i)^2 .
+\]
+Due to permutation symmetry, the probability of transferring from any point in $B_i$ back to that layer is the same, hence at least $\pi^{\otimes r}(B_i)$. For $z,z'$ within the same layer, the ratio of $v$ in the product exactly cancels out, resulting in
+\[
+           F(r,i)\ge a^{r-i} b^i\,\Pr\{\operatorname{Bin}(r,p)=i\},
+           \qquad p=\pi_1 .
+\]
+
+\lead{At the same time, two central layers are selected} Let $\theta=b/(a+b)$. From $0<2a-3<1$ and $b<a$, we obtain $0<p<\theta<1/2$. Take $m$ as the nearest integer to $k\theta$, and then take $h$ as the nearest integer to $(m-pk)/(1-2p)$. Thus, $h/k\to(\theta-p)/(1-2p)\in(0,\theta)$, $r$, and $k$ are of the same order, and $i-pr=O(1)$. For all sufficiently large $k$, the integer condition for Section~7 holds.
+
+Using $(3/2)^2=ab$, equation (5) gives
+\[
+ \Var_{\rho_0}Z_A\ge \frac{C^k}{4k}
+      \Pr\{\operatorname{Bin}(k,\theta)=m\}
+      \Pr\{\operatorname{Bin}(r,p)=i\}.
+\]
+By Stirling, both probabilities are at least a constant times $k^{-1/2}$. This gives $c C^k/k^2$. The lower bound from a full-support Pauli string absorbs the finitely many small values of $k$. Combining this with (4) and Section~2 proves Theorem 1. $\square$
+\clearpage
+
+\section{Statistical interpretation and independent recomputation}
+\lead{Directly usable sample bounds} Given $N$ operator norms at most one, and each support size does not exceed $k$ Hermitian measurement outcomes. Perform standard bit-by-bit random Pauli measurements for each independent sample. Take the median of the group mean for each measurement outcome in the same batch of records
+\[
+ U=(13/4)^k\quad\text{or, for fully separable inputs, take}\quad U=C^k.
+\]
+Each group uses $\lceil4U/\varepsilon^2\rceil$ units. By the Chebyshev inequality, the probability that a single group exceeds $\varepsilon$ for a given target error is at most $1/4$. Using at least $8\ln(N/\delta)$ independent groups, and choosing an odd number of groups, the probability of success is at least $1-\delta$, due to the bounded independent variables' Hoeffding bound and the union bound. The use of multiple measurements for the same recording does not affect this proof.
+
+We bound the risk of estimating a specified observable. The analysis gives no trace-distance guarantee for recovery of the entire state. The lower bound need not apply to a biased estimator specialized to a known observable or to measurements entangling different sites.
+
+\subsection*{Recomputation records}
+\lead{Exact arithmetic} The program \file{shadows_exact.py} enumerates $3^3\cdot2^3=216$ records for each three-qubit example. In the first case 186 records have positive probability. In the second all 216 do. The first calculation separates the coefficient of $\sqrt{51}$ from the rational part. The second uses the common probability denominator $30^3$ and reproduces the fractions in Section~3. Computing the second moment for a computational basis input from the entries in Section~6 again gives $1107/40$.
+
+\lead{Independently implemented} Script \file{shadows_matrices.py} Reconstruct POVM using a complex matrix, and report the unbiasedness, two counterexamples, the spectrum of Section~5, and the positive semidefinite residual. For all $(k,m,h)$ valid 50 values of $2\le k\le8$, it directly constructs a same-layer matrix, then performs local integer tensor contraction, and compares each with the counting of (5). For $k\le4$, the measurement probabilities are also calculated item by item. Additionally, an upper bound check is performed on the random states of 36 and Hermitian unitary.
+
+\lead{Integer computation of large parameters} The lower bound ensuring existence is calculated using (5), without explicitly generating a large matrix. At $k=1024,m=407,2h=616$, this value is approximately $1281.60\cdot3^k$. At $k=4096$, the $k$-th root of the lower bound is approximately $3.05244$. The limiting value is proven by Section~8; calculations for finite lengths are merely for comparison.
+
+Two programs and the original outputs are provided along with this paper. The recalculations use different representations and verification methods, and have not undergone external peer review or formal proof verification.
+\clearpage
+\section{Sources, prior work and open questions}
+\lead{Local classical shadows} Huang, Kueng and Preskill, \href{https://arxiv.org/pdf/2002.08953\#page=26}{supplementary material}, Lemma~3, give $3^k$ for a single Pauli string of weight $k$. Proposition~3, equation (S51), gives $4^k\norm A^2$ for general local operators. Lemma~4 supplies the compatibility calculation used in Section~3. Our counterexample concerns the proposed extension of the single-string bound to every Hermitian contraction. Both published bounds remain valid. Section~5 improves the general second-moment upper bound and hence the variance bound.
+
+\lead{Measurement and reconstruction} See \pub{2301.13229} for the general measurement framework and dual reconstruction.
+Postprocessing for a specified POVM and observable is studied in \pub{2601.16266}. A dual framework for local optimization appears in \pub{2511.02555}. The empirical covariance spectrum for selected observables is studied in \pub{2606.00527}, while \pub{2610.04621} treats a fixed unitary between two layers of random local gates and a full-support Pauli string. Here we fix a common unbiased matrix estimator and optimize against the worst input and general observable. Entangled effects or advance knowledge of the observable change the feasible set.
+
+\lead{Related problems} The \href{https://openquantumproblems.com/p/E27}{E27 problem} concerns Schmidt spectra, including rank seven and small registers. The question of classifying promises on $2T+1$ weight layers appears in \arxiv{2612.12924}{Ye et al., Section 5}. A separate problem concerning Werner states and Bell measurements is discussed in \arxiv{2612.22277}{work on verification with noisy shared entanglement}. These problems have different objectives from the second-moment bound proved here.
+
+
+\lead{Open questions} Tensoring the standard estimators and their input witnesses gives $M_{k+\ell}\ge M_k M_\ell$ when entangled inputs are allowed. Superadditivity of $\log M_k$ implies that $M_k^{1/k}$ has a limit. The bounds $M_k-1\le V_k\le M_k$ give the same exponential rate for the variance. The bounds here place the common rate in $[3.06574145\ldots,3.25]$. The zero-pair case of Theorem~1 in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R118/papers/0003/main.pdf}{R118, paper~0003} gives a constant-order prefactor for separable inputs. Determining the sharp constant remains open.
+
+\end{document}

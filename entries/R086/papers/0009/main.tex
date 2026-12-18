@@ -1,0 +1,347 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\ifdefined\pdfoutput
+  \ifnum\pdfoutput=0 \PassOptionsToPackage{dvipdfmx}{hyperref}\fi
+\fi
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={A strict separation from the closure of finite-round local discrimination}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Local discrimination with unequal priors}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathbb B}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\LOCC}{\mathrm{LOCC}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}A strict separation from the closure\\[.18em] of finite-round local discrimination}\\[.8em]
+{\small Four maximally entangled two-qubit states with priors equal in pairs}
+\end{center}
+
+\begin{abstract}
+For an explicit nonuniform ensemble, the best separable success probability exceeds the supremum over local protocols of all finite depths. We prove a pruning lemma for martingales of normalized local effects. It converts local restrictions on conditional terminal laws into restrictions on where a protocol can first approach a union of line segments. A finite certificate reduces 24 segments to eight short subsegments on which a single entry of the cross moment is positive. The root requires this entry to vanish. The proof uses 77 rows of rational coefficients, checked by outward-rounded integer arithmetic. It gives a strict separation without estimating the size of the success-probability gap.
+\end{abstract}
+
+\section{The ensemble and the claim}
+
+Each party holds one qubit of a single state
+\[
+ (I\otimes U_i)|\Psi^-\rangle,\qquad
+ |\Psi^-\rangle=(|01\rangle-|10\rangle)/\sqrt2,\qquad i=1,2,3,4 .
+\]
+The goal is to guess $i$ with highest probability. Local ancillas and shared randomness are allowed, with no extra shared entanglement. Let $P_m$ denote the supremum of the success probability with at most $m$ turns of local operations and classical communication. A turn belongs to one party. The finite-depth protocols may have general measurable outcomes. Write $P_{\SEP}$ for the best separable measurement value.
+
+We use the original ensemble of \cite{pairs}. For $A=\{1,2\}$ and $B=\{3,4\}$ let
+\[
+ x_A=.8477,\quad x_B=.7477,\quad h_A=.575,\quad h_B=.5797,\quad
+ b_G=\sqrt{1-h_G^2}\quad(G=A,B).
+\]
+All finite decimals in the input are exact. A label subscript may replace the corresponding group subscript. In increasing label order the signs are $+,-$. With $\sigma$ the Pauli triple put
+\[
+ n_{1,2}=(\pm b_A,0,h_A),\qquad n_{3,4}=(0,\pm b_B,-h_B),\qquad
+ U_i=\sqrt{x_i}\, I-\mathrm i\sqrt{1-x_i}\,n_i\cdot\sigma .
+\]
+Define $c_i=2x_i-1$ and $s_i=\sqrt{1-c_i^2}$. Choose $W\in(0,1)$ by
+$W s_A h_A=(1-W)s_B h_B$. Set
+\begin{equation}\label{eq:data}
+ \begin{gathered}
+ c=Wc_A+(1-W)c_B,\qquad s=\sqrt{1-c^2},\qquad L_i=1+(1-cc_i)/s,\\
+ S=(2/L_A+2/L_B)^{-1},\qquad p_i=S/L_i,\qquad \kappa=Sc/(1+s).
+ \end{gathered}
+\end{equation}
+The source probabilities are $p_i$. In particular $p_1=p_2$ is about $.26054$ and $p_3=p_4$ is about $.23946$.
+
+\begin{theorem}\label{th:gap}
+For this ensemble,
+\[
+ \boxed{\displaystyle \sup_{m<\infty}P_m < P_{\SEP}=S},
+ \qquad .45007982<S<.45007984.
+\]
+In particular the closure of finite-round local measurements has a strictly smaller optimum than the separable measurements.
+\end{theorem}
+
+The closure may be taken for four labeled effects in any matrix norm after grouping the guesses. The success functional is continuous, so taking this closure leaves the supremum unchanged. The earlier obstruction in \cite{pairs} treats each $m$ separately. Here the strict inequality applies to a single supremum over all $m$. The distinction matters even for nearby parameters. For $h_B=\sqrt{542/1613}$ with the priors recalculated, a repeating protocol in \cite{cycle} approaches the corresponding separable value.
+
+Han \cite{Han} obtained a separation from the closure for an irregular ensemble with uniform priors. The use of shared directions below builds on that work. We use the affine tests of \cite{uniform} conditionally and combine them with the product moment at each node. The normalized-effect approach is related to the separate concavity method of Abel \cite{Abel}. A different reduction to finitely many directions for isometric equality graphs is given in \cite{endpoints}. We include all arguments needed for the present instance.
+
+\section{Equality in the separable bound}
+
+Write $\B$ for the closed unit ball of $\R^3$ and $\Pi(u)=(I+u\cdot\sigma)/2$. Refine each separable effect into rank-one products, retaining the guess. An element has the form $4w\Pi(u)\otimes\Pi(v)$ with $|u|=|v|=1$. Its probability on the maximally mixed input is $w$. By expansion in the Pauli basis such a probability law gives a complete measurement exactly when
+\begin{equation}\label{eq:root}
+ \E u=\E v=0,\qquad \E uv^\top=0 .
+\end{equation}
+By the singlet correlations the reward is $\E[p_i(1-v\cdot R_i u)]$, where
+\[
+ R_i u=c_i u+(1-c_i)(u\cdot n_i)n_i+s_i n_i\times u .
+\]
+The identity $2p_i(1-(\kappa/S)c_i)=S(1-(\kappa/S)^2)$ follows from \eqref{eq:data}. Hence
+\[
+ |\kappa u-p_i R_i u|^2=(S-p_i)^2-2\kappa p_i(1-c_i)(u\cdot n_i)^2.
+\]
+Since $\kappa>0$ and $S>p_i$, the continuous slack
+\begin{equation}\label{eq:slack}
+ D_i(u,v)=S-p_i(1-v\cdot R_i u)-\kappa v\cdot u
+\end{equation}
+is nonnegative by Cauchy--Schwarz. Its mean is $S$ minus success by \eqref{eq:root}. Equality requires $u\perp n_i$ and $v=(\kappa u-p_i R_i u)/(S-p_i)$. Put
+\begin{equation}\label{eq:maps}
+ \ell_i=\frac{c-c_i}{1-cc_i},\qquad
+ m_i=\frac{s s_i}{1-cc_i},\qquad
+ T_i^\pm(z)=\ell_i z\pm m_i z\times n_i .
+\end{equation}
+The zero set for label $i$ is the circle
+\[
+ Z_i=\{(u,T_i^+(u)):\ |u|=1,\ u\perp n_i\}
+    =\{(T_i^-(v),v):\ |v|=1,\ v\perp n_i\}.
+\]
+Indeed $\ell_i^2+m_i^2=1$ and $z\mapsto z\times n_i$ squares to $-I$ on the transverse plane. Thus the two maps there are inverse isometries.
+
+\paragraph{A separable law attaining equality.}
+We recall the construction of \cite{pairs} to fix the signs. Let $W_A=W$, $W_B=1-W$, and select group $G$ with probability $\beta_G=W_G(1-cc_G)/s^2$, followed by an equal choice of its two labels. The definitions give
+\[
+ \sum_G\beta_G=1,\qquad \sum_G\beta_G\ell_G=0,\qquad
+ \beta_A m_A h_A=\beta_B m_B h_B .
+\]
+Put $a=h_A^2(1-h_B^2)/(1-h_A^2h_B^2)$ and
+$b=h_B^2(1-h_A^2)/(1-h_A^2h_B^2)$. Thus $a=h_A^2(1-b)$ and $b=h_B^2(1-a)$. For sign $\delta$ of the label select $u$ from the following table, giving both overall signs of each chosen vector equal probability. Set $v=T_i^+(u)$.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Axis & First vector & Mass & Second vector & Mass\\
+\midrule
+$(\delta b_A,0,h_A)$ & $e_y$ & $b$ & $(h_A,0,-\delta b_A)$ & $1-b$\\
+$(0,\delta b_B,-h_B)$ & $e_x$ & $a$ & $(0,h_B,\delta b_B)$ & $1-a$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each pair lies on its equality circle and both means vanish. In either group the conditional second moment of $u$ is $\operatorname{diag}(a,b,1-a-b)$. The vectors $u$ and $u\times n_i$ have disjoint coordinate supports for these choices. Thus $M=\E uv^\top$ has zero diagonal. Also $\E[v\times u]=\E[m_i n_i]=0$, so $M$ is symmetric. Invariance under the proper rotation $\operatorname{diag}(-1,-1,1)$, with the paired labels interchanged, leaves only the two $xy,yx$ entries possible.
+
+With $F=\operatorname{diag}(-1,1,1)$, mix this law equally with its image under $(u,v)\mapsto(Fv,Fu)$ and the permutation of labels $1,2$. This image stays on the correct circles because the reflection changes the sign of the cross product and the exchange uses the inverse map. Its cross moment is $FM^\top F=-M$. The mixture therefore satisfies \eqref{eq:root} and proves $P_{\SEP}=S$.
+
+\section{What survives in a limit of protocols}
+
+Run the local protocol on the maximally mixed input. Along each branch the accumulated effect on the two input qubits is a product. Divide each local effect by its trace and write the two normalized effects as $\Pi(x),\Pi(y)$. The starting vectors are zero. A local split of the first effect leaves $y$ fixed and changes $x$ with conditional mean $x$, since the subeffects sum to the old effect and their relative trace weights are the conditional probabilities. The same reasoning applies to the other party, with integration for general outcomes. One may refine the Kraus indices and use a final spectral split of each local input effect keeping the guess. The latter two splits need only be formal refinements for an upper bound. Record the acting party before a split, using an unchanged step to reveal a random choice when necessary.
+
+Thus the pairs evolve by a martingale in $\B\times\B$ in which each step changes at most one coordinate, specified before that step. Write $(X,Y)$ for the terminal pair. At a node with current pair $(x,y)$ the conditional terminal law satisfies
+\begin{equation}\label{eq:cond}
+ \begin{gathered}
+ \E X=x,\qquad \E Y=y,\qquad \E XY^\top=xy^\top,\\
+ \E[f(X)_+ h(Y)_+]\ge f(x)_+h(y)_+\qquad
+ \text{for all real affine } f,h\text{ on }\R^3 ,
+ \end{gathered}
+\end{equation}
+where $q_+=\max(q,0)$. The entries of the outer product $xy^\top$ are martingales. The last assertion follows from conditional Jensen because the test is convex in each variable separately. These facts hold also at bounded stopping times. For general conditional laws one can first use affine functions with rational coefficients and then pass by continuity to all coefficients.
+
+Suppose $\sup_m P_m=S$. Take a sequence of finite protocols with success tending to $S$, and a weak limit along a subsequence of their terminal laws with labels. Compactness gives such a limit. It is supported on the equality circles by \eqref{eq:slack}, nonnegativity and continuity. Call a point on $Z_i$ shared if its first or second vector is perpendicular to some other axis $n_j$, $j\ne i$.
+
+\begin{lemma}\label{lem:shared}
+Every support point of the limit is shared.
+\end{lemma}
+\begin{proof}
+At an unshared point $(u,v)$ on $Z_i$, choose
+$f(x)=1-u\cdot x-\eta$ and $h(y)=1-v\cdot y-\eta$. For sufficiently small $\eta\in(0,1)$ both functions are strictly positive on the corresponding projections of every other circle, by compactness. On $Z_i$ their values agree by the transverse isometry. Hence $fh-f_+h_+$ is nonnegative on the union and positive at the proposed point. By \eqref{eq:cond} at the origin its limiting expectation is at most zero, since $\E[f(X)h(Y)]=f(0)h(0)$ and both constant terms are positive. This excludes the point from the support.
+\end{proof}
+
+Every pair of axes in the ensemble is nonparallel. For $i<j$ put
+$a_{ij}=(n_i\times n_j)/|n_i\times n_j|$. Order the pairs as $12,13,14,23,24,34$. Within each use $A=a_{ij}$ and then $A=-a_{ij}$. Number the resulting choices by $g=0,\ldots,11$, starting at zero. For $0\le t\le1$ define
+\begin{equation}\label{eq:chords}
+ \begin{aligned}
+ C_g(t)&=\big(A,(1-t)T_i^+(A)+tT_j^+(A)\big),\\
+ C_{g+12}(t)&=\big((1-t)T_i^-(A)+tT_j^-(A),A\big).
+ \end{aligned}
+\end{equation}
+Each shared vector is a common perpendicular to two axes. Reading the equality circle in the appropriate direction shows that all possible terminal pairs in the limit lie among the 48 endpoints in \eqref{eq:chords}. The entire chords will be used to analyze intermediate states.
+
+\section{Pruning a union of chords}
+
+For a nonempty finite $E\subset\B\times\B$, say that $E$ is \emph{reachable in the limit} if there is a sequence of finite-horizon martingales as above, all starting at $(0,0)$, whose expected terminal distance to $E$ tends to zero. Use Euclidean distance in the product. The terminal vectors need not be pure in this definition. By Lemma~\ref{lem:shared} the initial set of endpoints is reachable in the limit if the assumed supremum is $S$. We henceforth work in this larger martingale model. No physical implementation of changes to these martingales is required.
+
+\begin{lemma}\label{lem:mesh}
+For reachability in the limit one can require finite branching and increments of size at most $\eta$ for any prescribed $\eta>0$.
+\end{lemma}
+\begin{proof}
+First preserve the expectation of the terminal distance while making the branching finite. At a node, pair the next local vector with the conditional expected terminal distance after that step. The current vector and expected distance are their joint barycenter. One may select finitely many actual children and probabilities representing this barycenter, and proceed inductively down the finite depth.
+
+Here are details for general outcomes. One may take conditional laws on finite histories of pairs and speaker choices, which belong to standard Borel spaces. The martingale conditions persist by conditioning down to these histories. At each selected node use a full-measure set of children whose remaining conditional laws satisfy the martingale conditions. In finite dimension a barycenter lies in the convex hull of the values on any such set. Indeed it belongs to the closed convex hull. At a relative boundary a supporting hyperplane contains the values almost surely, reducing the dimension. In the relative interior the barycenter already belongs to the convex hull, as can be seen by approximating vertices of a small surrounding simplex. Apply Carath\'eodory's theorem. Only finitely many choices are then made at each depth.
+
+Replace each finite split by binary splits of conditional means of groups of children. For each binary split take a finite mesh on the segment between the children, including the parent, of spacing at most $\eta$. Walk between adjacent mesh points with probabilities preserving the current mean and stop at either endpoint. The walk is absorbed almost surely since there is a positive probability of reaching an endpoint in a bounded number of steps uniformly over the finite mesh. Its endpoint probabilities are the prescribed ones by the mean identity. A split into identical vectors just reveals an unchanged random choice. Truncate the walks after sufficiently many steps, ending unfinished paths where they are. The total probability of such truncations can be made arbitrarily small since there are only finitely many original splits. Bounded distances control the change in expectation and truncation preserves the increment bound.
+\end{proof}
+
+Define $K(E)$ as the set of pairs $(x,y)$ admitting a law on $E$ satisfying \eqref{eq:cond}. This set is compact by the compact simplex of laws on $E$ and closedness of the constraints. A useful consequence is that for any compact set $H$ disjoint from $K(E)$ there is a number $\alpha_H>0$ such that every conditional law from a node in $H$ has
+\begin{equation}\label{eq:compact}
+             \E\,\dist((X,Y),E)\ge\alpha_H .
+\end{equation}
+Indeed otherwise weak compactness on $\B\times\B$ would give a law supported on $E$ at some limiting pair in $H$. The continuous tests in \eqref{eq:cond} pass to the limit. This argument is independent of the number of remaining steps.
+
+\begin{lemma}[Pruning]\label{lem:prune}
+Let $\mathcal S$ be a finite union of closed chords in $\B\times\B$, each parallel to one factor, with endpoint set $E$ and $(0,0)\notin\mathcal S$. Let $\mathcal S'$ be a nonempty closed union of finitely many retained subchords with endpoint set $E'$. Entire chords may be removed. Suppose every $z\in\mathcal S\setminus\mathcal S'$ has a neighborhood $O_z$ with
+\begin{equation}\label{eq:local}
+                   K(E)\cap O_z\subset\mathcal S .
+\end{equation}
+If $E$ is reachable in the limit, so is $E'$.
+\end{lemma}
+\begin{proof}
+Fix $\epsilon>0$. For all sufficiently small $\delta>0$ the compact set
+\[
+ H=\left\{z\in\B\times\B:\ \delta/2\le\dist(z,\mathcal S)\le\delta,\quad
+                                     \dist(z,\mathcal S')\ge\epsilon\right\}
+\]
+misses $K(E)$. Otherwise a sequence of points in the intersections with $\delta\downarrow0$ would approach, along a subsequence, a point of $\mathcal S\setminus\mathcal S'$. Condition \eqref{eq:local} would force all sufficiently late points of the subsequence onto $\mathcal S$, contradicting their strictly positive distance from it.
+
+Choose such a $\delta$ also smaller than the distance of the origin from $\mathcal S$. By Lemma~\ref{lem:mesh}, take finite-branching processes with increments at most $\delta/2$ and expected terminal distance $d$ to $E$ tending to zero. Stop at first entrance into the closed $\delta$-neighborhood of $\mathcal S$, or at the original terminal time in the absence of entrance. The latter event has probability at most $d/\delta$. At entrance the distance from $\mathcal S$ is at least $\delta/2$ by the preceding step. If the distance from $\mathcal S'$ is at least $\epsilon$ there, the pair lies in $H$. Its conditional expected \emph{original} terminal distance to $E$ is at least $\alpha_H$ by \eqref{eq:compact}. Summing over these disjoint first entrances bounds their probability by $d/\alpha_H$, taken as zero for empty $H$. The expected distance at stopping from $\mathcal S'$ is therefore at most
+\[
+                \epsilon+2\sqrt2\,(d/\delta+d/\alpha_H).
+\]
+First choose $\delta$ for a given $\epsilon$, then take $d$ sufficiently small. Letting $\epsilon$ decrease to zero gives stopped laws approaching $\mathcal S'$ in expected distance.
+
+It remains to pass from the subchords to their endpoints. For a sequence of stopped pairs tending to a retained point $(A,y_0)$ on a chord with endpoints $(A,b),(A,c)$, do nothing if that point is an endpoint. Otherwise $y_0=(1-\theta)b+\theta c$ is strictly inside the ball by strict convexity. At a nearby pair $(x,y)$ keep $x$ fixed. Replace each $v=b,c$ by
+\[
+          v'=(1-\gamma)v+\gamma y_0+(y-y_0),\qquad
+          \gamma=\frac{|y-y_0|}{1-|y_0|}.
+\]
+For nearby pairs $\gamma<1$, and $|v'|\le1$ by the triangle inequality. The probabilities $1-\theta,\theta$ now give mean $y$, and the two resulting pairs tend to the designated endpoints. Exchange coordinates for a chord parallel to the first factor.
+
+This argument gives uniform approximation near $\mathcal S'$. Otherwise there would be a sequence approaching $\mathcal S'$ for which every such split, including doing nothing, has expected distance to $E'$ bounded away from zero. A subsequence converging to a retained point contradicts the construction. Apply the splits separately at the finitely many stopped leaves. Boundedness controls the leaves farther away. This proves reachability in the limit for $E'$.
+\end{proof}
+
+\section{Local certificates}
+
+Consider a current chord $\{A\}\times[Y_0,Y_1]$ and a target point $(A,B_t)$ on it. In our application $B_t$ is the second component of \eqref{eq:chords}, with $t$ always measured on the original chord, even when the current parameter interval is shorter. A certificate consists of a real $3\times3$ matrix $M$, nonnegative coefficients $d_j$ and real affine functions $f_j,h_j$. Write
+\[
+ \begin{aligned}
+ W_j(u,v)&=f_j(u)h_j(v)-f_j(u)_+h_j(v)_+,\\
+ \Phi_b(u,v)&=(u-A)^\top M(v-b)+\sum_j d_jW_j(u,v).
+ \end{aligned}
+\]
+We require the following strict tests on the current endpoints,
+\begin{equation}\label{eq:cert}
+ \begin{aligned}
+ &f_j(A)>0,\qquad h_j(Y_0)>0,\qquad h_j(Y_1)>0
+                                  &&\text{for each }j,\\
+ &\Phi_{B_t}(u,v)>10^{-7}
+         &&\text{for all other endpoints }(u,v)\in E .
+ \end{aligned}
+\end{equation}
+For a parameter interval one need only check the last line at its two ends, since $\Phi_{B_t}(u,v)$ is affine in $t$.
+
+\begin{lemma}\label{lem:test}
+Conditions \eqref{eq:cert} imply \eqref{eq:local} at the target point. In fact every nearby point of $K(E)$ lies on the designated current chord.
+\end{lemma}
+\begin{proof}
+Let $(x,y)\in K(E)$ be close to $(A,B_t)$. Use the \emph{actual} $y$ in place of $B_t$ in $\Phi$. The finitely many strict inequalities off the chord persist by continuity. At the two designated endpoints $\Phi_y$ is identically zero by the sign conditions. Also $f_j(x),h_j(y)>0$ for every $j$ by affinity on the chord and continuity. For any representing law in \eqref{eq:cond},
+\[
+ \E[(X-A)(Y-y)^\top]=0,\qquad
+ \E W_j(X,Y)\le f_j(x)h_j(y)-f_j(x)_+h_j(y)_+=0 .
+\]
+Thus $\E\Phi_y(X,Y)\le0$. Strict positivity at all other endpoints forces the law onto the two designated ones, proving the assertion.
+\end{proof}
+
+\paragraph{Symmetries.}
+For $\xi,\eta,\delta\in\{-1,1\}$ put $F=\operatorname{diag}(\xi,\eta,1)$. Apply $\delta F$ to both vectors, exchanging them when $\det F=-1$. Relabel the axes by $n_i\mapsto Fn_i$. Indeed
+\[
+ (\delta F u)\times(Fn_i)=\delta\det(F) F(u\times n_i).
+\]
+For a reflection the change of sign in \eqref{eq:maps} is canceled by using the inverse map after exchange. These operations preserve \eqref{eq:cond}, since the affine tests are closed under composition with the isometries and the matrix identity transforms by conjugation and possibly transposition. Consequently \eqref{eq:local} transfers to all images whenever the current endpoint list is invariant. The orbits obtained from \eqref{eq:chords} are
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+Representative & Indices\\
+\midrule
+10 & $10,11,22,23$\\
+0  & $0,1,12,13$\\
+2  & $2,3,8,9,16,17,18,19$\\
+4  & $4,5,6,7,14,15,20,21$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For representatives 0 and 10, choosing $\xi=\eta=\delta=-1$ fixes the common direction in the equatorial plane and interchanges the two labels. This takes $t$ to $1-t$. For representatives 2 and 4 the first label always belongs to group $A$ and the second to $B$, so the symmetries preserve $t$.
+
+\section{The finite reduction and contradiction}
+
+The data for \eqref{eq:cert} are grouped into 29 records. We number both records and rows from one, in file order. Write $\mathcal O_g$ for the orbit of $g$. Lemmas~\ref{lem:prune} and \ref{lem:test} apply at every stage. Each current chord has one unit coordinate, so the union misses the origin. Each retained collection is nonempty.
+
+\paragraph{Removing the two orbits from pairs within one group.}
+Record 1, rows 1--9, covers $0\le t\le1/2$ on representative 10 against the other 46 endpoints. Symmetry covers the remaining half and the whole orbit. Delete $\mathcal O_{10}$. Record 2, rows 10--14, does the same for representative 0, now against 38 other endpoints. Delete $\mathcal O_0$. This leaves 16 chords with $0\le t\le1$.
+
+\paragraph{Shortening all 16 surviving chords.}
+The first step of Table~\ref{tab:prune} starts with $[L,R]=[0,1]$. Each subsequent step starts with the preceding retained interval. For retained interval $[a,b]$ the certificate rows cover $[L,a]$ and $[b,R]$ on each representative. In particular \eqref{eq:local} holds on all the parts removed. Both records in a step use the \emph{same} list of 32 endpoints at $L,R$, before any shortening at that step. Only after both orbits have been checked do we apply the pruning lemma and replace the list by the endpoints at $a,b$.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+Step & Records & Retained $[a,b]$ & Rows for 2 & Rows for 4\\
+\midrule
+1 & 3, 4 & $[.398,.598]$ & 15--21 & 22--28\\
+2 & 5, 6 & $[.443,.553]$ & 29--30 & 31--32\\
+3 & 7, 8 & $[.468,.528]$ & 33--34 & 35--36\\
+4 & 9, 10 & $[.4815,.5145]$ & 37--38 & 39--40\\
+5 & 11, 12 & $[.489,.507]$ & 41--42 & 43--44\\
+6 & 13, 14 & $[.493,.503]$ & 45--46 & 47--48\\
+7 & 15, 16 & $[.4952,.5008]$ & 49--50 & 51--52\\
+8 & 17, 18 & $[.4964,.4996]$ & 53--54 & 55--56\\
+9 & 19, 20 & $[.4971,.4989]$ & 57--58 & 59--60\\
+10 & 21, 22 & $[.4973,.4987]$ & 61--62 & 63--64\\
+11 & 23, 24 & $[.4975,.4985]$ & 65--66 & 67--68\\
+12 & 25, 26 & $[.49761,.49839]$ & 69--70 & 71--72\\
+13 & 27, 28 & $[.49772,.49828]$ & 73--74 & 75--76\\
+\bottomrule
+\end{tabular}
+\caption{All parameters refer to the original parametrizations \eqref{eq:chords}. The two row ranges at each step are checked before passing to the new endpoints.}
+\label{tab:prune}
+\end{table}
+
+\paragraph{The last orbit.}
+Record 29, row 77, covers all of $[.49772,.49828]$ on representative 4 against the other 30 endpoints. Delete $\mathcal O_4$. Only the 16 endpoints of the eight shortened chords in $\mathcal O_2$ remain. Direct substitution at each gives
+\begin{equation}\label{eq:final}
+       u_1v_1>.14,\qquad
+       (u,v)=C_g(t),\quad g\in\mathcal O_2,\quad
+                       t\in\{.49772,.49828\}.
+\end{equation}
+Here subscript 1 means the first spatial coordinate. By the pruning lemma this final endpoint set would be reachable in the limit. Any weak limit of such terminal laws would be supported there and have $\E X_1Y_1=0$ by \eqref{eq:cond} at the root. This contradicts \eqref{eq:final} and proves Theorem~\ref{th:gap}.
+
+\section{Certificate format and verification}
+
+Run \texttt{python -I -B pe\_four\_prune.py} in the directory containing the three files below. The computation requires Python 3.8 or later and only the standard library.
+\begin{itemize}
+\item \texttt{pe\_four\_prune.py} checks the row coverage, inequalities \eqref{eq:cert}, and final signs \eqref{eq:final}.
+\item \texttt{pe\_four\_closure\_note.md} contains the integer data in its JSON block.
+\item \texttt{pe\_four\_twopairs.py} supplies the axes, coefficients \eqref{eq:maps} and rational interval operations. Its segment disjointness checks also run, though the pruning argument uses the local certificates directly.
+\end{itemize}
+
+Each record stores the representative index and an ordered list of rows. A row gives the two parameter bounds in units of $10^{-5}$, nine entries of $M$ in row-major order, and the list of tests. A test gives $d_j$ followed by the four coefficients of each of $f_j,h_j$, constant first. All entries of $M$ and of the tests are in units of $10^{-11}$. For example row 1 concerns representative 10 and covers $[0,.18]$. Its two tests have coefficients $d_1=.01699220955$, $d_2=.09119578567$.
+The matrix acts against the nine products $(u_i-A_i)(v_k-(B_t)_k)$ in increasing order of $i$, then $k$.
+
+Floating-point linear programs were used to find candidate rows. Verification treats the stored integers as exact. For a closed interval with endpoints in $10^{-20}\mathbb Z$, arithmetic uses outward rounding by integer division. The lower square-root numerator for an endpoint $n/10^{20}$ is $\lfloor\sqrt{n\,10^{20}}\rfloor$, and adding one gives a safe upper numerator. Denominators must be strictly positive. The positive-part operation is applied monotonically to the two interval endpoints. The program checks signs on the current chord and the strict off-chord margin of \eqref{eq:cert} at both ends of every row. The count of these latter comparisons is
+\[
+            9\cdot 2\cdot 46+5\cdot 2\cdot 38+63\cdot 2\cdot 30=4988.
+\]
+Across 77 rows and 528 weighted tests the minimum lower endpoint for these comparisons is
+\[
+              \frac{2033471470069}{20000000000000000000}>10^{-7}.
+\]
+This quantity measures the slack in the local inequalities. Recovering a lower bound for the success gap itself would require quantitative control of the compactness steps. The verification program concerns finite numerical inequalities. The limiting argument is given in Sections 3--5. This paper has not received external peer review.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Han} J.-H. Han. \emph{Geometry-induced separation between local and separable discrimination of maximally entangled two-qubit states}., v1.0.0. \href{https://doi.org/10.5281/zenodo.24677687}{Zenodo 24677687}.
+\bibitem{Abel} S. Abel. \emph{Complete Certificates for LOCC State Discrimination and the Exact Domino Value}. \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7573038}{SSRN 7573038}, October 2026.
+\bibitem{uniform} Yang-Guang Yang. \emph{The sharp gain from feedback in local discrimination}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R084/papers/0003/main.pdf}{R084, paper~0003}.
+\bibitem{pairs} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R086}{R086}. \emph{Two pairs of maximally entangled qubits with unequal priors}.
+\bibitem{endpoints} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R086}{R086}. \emph{Only circle intersections survive in an asymptotically optimal protocol}.
+\bibitem{cycle} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R086}{R086}. \emph{Unbounded communication depth for optimal discrimination of four maximally entangled qubit pairs}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,118 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R105. A gain from extensions outside the stabilizer class},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R105}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Quantum error correction\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R105}{R105}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}A gain from extensions outside the stabilizer class\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+Two examples on 172 physical and 158 logical qubits allow a largest stabilizer extension of 2K. The respective claimed complex extension optima are 5K/2 and 3K for initial dimension \(K\).
+\end{abstract}
+\noindent\textbf{Keywords.} quantum error correction, the stabilizer dimension constraint.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}How far can a code be extended while retaining the original code?}
+For two quantum code families the exact answer depends on which errors carry the added states to the same space.\par
+Select two stabilizer codes capable of correcting errors at any location. Each code encodes 158 logical qubits using 172 physical qubits. Let the dimension of the original code be \(K = 2^{158}\). The expansion must preserve all states and the error correction capability of the original code.\par
+For correction of one arbitrary single-site error, the initial code has dimension \(K\) and its stabilizer extensions have maximum dimension \(2K\). Allowing general complex subspaces raises this maximum to \(5K/2\) and \(3K\) in the two examples. The gains over \(2K\) are \(25\%\) and \(50\%\). Relative to \(K\) they are \(150\%\) and \(200\%\).\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Stabilizer extensions (both examples) & \(2K\)\\
+First example, arbitrary extensions & \(2.5K\)\\
+Second example, arbitrary extensions & \(3K\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The two 236-bit binary classical codes also achieve these two expansion ratios respectively. The comparison benchmark for the classical codes is the optimal linear expansion.\par
+Why can only the second example be expanded to 3K?\par
+Each added direction uses only sectors with syndromes outside the radius-two error ball. For the first example the three holes satisfy pair bounds \(d_a+d_b\le K\) from the joint projections. Summing the three inequalities and dividing by two bounds the total increment by \(3K/2\).\par
+For the 172-site five-hole example, \(Z_{65},X_{48},Z_{152}\) take syndromes \(2251,6805,10711\), respectively, to \(8940\) in zero-based coordinates. The triangle contributes at most \(K\), and the other pair contributes at most \(K\).\par
+For attainment remove 2251. Use the splitting Pauli \(D\) in the record with removed syndrome 2251 in \nolinkurl{code/witness_systematic.json}. All 45 crossing errors anticommute with it. Selecting the indicated half-spaces adds \(2K\), for total dimension \(3K\).\par
+The other two codes for correcting three errors cannot be further expanded\par
+For each code, errors of weight at most six cover all syndromes, while radius five misses some. The Walsh self-convolution of the indicator of the syndrome ball of radius three (including weight zero) measures ordered decompositions. Its number of nonzero positions equals the number of covered syndromes, because each error through weight six splits into two errors through weight three and conversely each such sum has weight at most six. The sum of the convolution counts includes multiplicity.\par\par For length 45 the \(15{,}226\) syndromes of weights zero through three give convolution minimum \(100\). Restricting to the \(14{,}190\) syndromes of weight exactly three gives \(60\). For the 28-site Pauli example both conventions give \(20\).
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Code & Syndromes & Labels through weight six & First missed label at radius five\({}^{1}\)\\
+Binary classical code \([45,\allowbreak 26,\allowbreak 7]\) & \(524,\allowbreak 288\) & \(9,\allowbreak 531,\allowbreak 040\) & \(47\)\\
+Quantum code \([[28,\allowbreak 4,\allowbreak 7]]\) & \(16,\allowbreak 777,\allowbreak 216\) & \(300,\allowbreak 275,\allowbreak 914\) & \(238\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+\({}^{1}\) One uncovered syndrome at radius five is shown. The label count includes the identity.\par
+The maximum dimension applies only to the specified original code. The global optimal dimension when allowing substitution of the original code requires further study.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Stopping ranks under random deletion}
+Start with a uniformly sampled full-rank check matrix satisfying the purity constraints. In the Pauli model impose commutation as well. At each step retain the original code and select uniformly among admissible directions of rank reduction. This distribution differs from that of a deletion chosen by exhaustive optimization.\par
+Let \(q\) be a fixed prime power and fix the error order \(t\). Write \(D\) for the number of nonzero error labels of weight at most \(2t\). With initial rank \(\lceil2\log_q D\rceil\), let \(j\) be the nearest integer to \(\log_q(D/\ln D)\). The probability of stopping at either \(j\) or \(j-1\) tends to one. The table compares the observed proportion stopping at \(j\) in the binary bit-flip model with the asymptotic expression evaluated at each length.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+Length & Trials at \(j\) & Observed & Asymptotic estimate\\\midrule
+79 & 595/800 & \(74.4\%\) & \(34.4\%\)\\
+119 & 565/800 & \(70.6\%\) & \(38.3\%\)\\
+261 & 467/800 & \(58.4\%\) & \(37.9\%\)\\\bottomrule
+\end{tabular}
+\end{center}
+The finite frequencies differ substantially from the asymptotic estimates. See \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R107/R107.pdf}{R107} for the two stopping laws.\par For detection through weight six, \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R112/R112.pdf}{R112} proves that the minimum maximal size has order \(2^n/n^6\) at every sufficiently large length in the specified binary and full-Pauli models. Finite examples alone cannot establish this asymptotic result.\par
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Daniel Gottesman. \emph{Stabilizer Codes and Quantum Error Correction}. \url{https://arxiv.org/abs/quant-ph/9705052}
+\item Bowei Liu. \emph{Rank-two scalar compressions and the dimension threshold for a correctable qubit}. \url{https://arxiv.org/abs/2612.14414}
+\end{enumerate}\endgroup
+\end{document}

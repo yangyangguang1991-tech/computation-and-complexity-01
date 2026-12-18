@@ -1,0 +1,407 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Local discrimination of maximally entangled states}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\sep}{P_{\mathrm{SEP}}}
+\newcommand{\one}{P_{\to}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\B}{\mathbb B}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Unbounded communication depth for optimal\\[.18em]discrimination of four maximally entangled qubit pairs}\\[.8em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+Can a finite number of rounds always attain the best local minimum-error discrimination probability for four maximally entangled two-qubit states? We give an explicit negative answer. A single-copy ensemble has separable optimum $S=0.45007982796583\ldots$ and one-message optimum below $0.44122$. Every fixed finite round bound gives a strict gap from $S$, yet a protocol with a geometrically decaying tail reaches $S$ in the limit. Its expected number of turns is finite for every input, while the optimal worst-case depth for accuracy $\epsilon$ is $\Theta(\log(1/\epsilon))$. This example lies in a continuous family. A nearby example with a strict asymptotic gap admits a 21-turn protocol within $8.4\cdot10^{-11}$ of its own separable bound.
+\end{abstract}
+
+\section{Question and result}
+One of four known states $(I\otimes U_i)|\Psi^-\rangle$ is supplied, with $\Psi^-$ the singlet. Each party holds a qubit. There is one copy and no extra shared entanglement. A local protocol may have local ancillas and randomness. Its reward is the probability of guessing the label correctly. Write $P_m$ for the supremum with at most $m$ local turns, allowing a result to be sent at each turn. Write $\one$ for the best success with one classical message in either direction and $\sep$ for the separable optimum. Consecutive turns by one party may be combined. Taking a supremum over all finite bounds is different from fixing a bound and optimizing the outcomes of the individual measurements.
+
+We use the axes and probabilities of the companion two-pair construction \cite{two} with an exact change of one parameter. Use groups $A=\{1,2\}$ and $B=\{3,4\}$, and put
+\[
+ x_A=.8477,\quad x_B=.7477,\quad h_A=\frac{23}{40},\qquad
+ h_B=\sqrt{\frac{542}{1613}},\qquad b_G=\sqrt{1-h_G^2}.
+\]
+Finite decimals in the input denote rationals. The two signs in increasing label order specify
+\[
+ n_{1,2}=(\pm b_A,0,h_A),\qquad n_{3,4}=(0,\pm b_B,-h_B),\qquad
+ U_i=\sqrt{x_i}I-\mathrm i\sqrt{1-x_i}\,n_i\cdot\sigma.
+\]
+The Pauli vector is $\sigma$, and a group subscript may be replaced by any label in that group. Write $c_i=2x_i-1$, $s_i=\sqrt{1-c_i^2}$. The rotation $R_i$ of $U_i$ acts by
+\[
+       R_i u=c_i u+(1-c_i)(u\cdot n_i)n_i+s_i n_i\times u .
+\]
+Define $W\in(0,1)$ by $W s_A h_A=(1-W)s_B h_B$. Put
+\begin{equation}\label{eq:price}
+ \begin{gathered}
+ c=Wc_A+(1-W)c_B,\quad s=\sqrt{1-c^2},\quad
+ L_i=1+(1-c c_i)/s,\\
+ S=\left(2/L_A+2/L_B\right)^{-1},\qquad
+ p_i=S/L_i,\qquad t=Sc/(1+s).
+ \end{gathered}
+\end{equation}
+The $p_i$ are the priors. In particular $p_1=p_2\simeq.260540$ and $p_3=p_4\simeq.239460$.
+
+\begin{theorem}\label{th:main}
+For this single ensemble,
+\[
+ \begin{gathered}
+  \one<.44122,\qquad P_m<S\quad\text{for every finite }m,\\
+  \sup_m P_m=\sep=S\in(.45007982796583,.45007982796584).
+ \end{gathered}
+\]
+There is an explicit binary local protocol such that, for every $N\ge1$,
+\[
+                 0\le S-P_{N+3}\le S(.274)^N .
+\]
+An untruncated version terminates almost surely and attains $S$. The advantage over one message exceeds $.00885982$. The strict fixed-depth obstruction and limiting equality persist under sufficiently small changes of $x_A,x_B,h_A$ with $h_B$ adjusted by \eqref{eq:tune} below and the priors updated by \eqref{eq:price}.
+\end{theorem}
+
+\paragraph{Relation to other results.}
+The distinction between finite and unbounded local communication is established in the general theory of LOCC \cite{CLMOW,Cohen}. In particular, protocols that repeat after a failure occur in earlier measurement constructions \cite{Cohen}. Here the objective is a guessing probability, so a fixed target measurement that requires arbitrarily many rounds would not suffice. We must exclude every competing measurement having the same value at each fixed depth. The source states are pure and nonorthogonal. Results about perfect discrimination of orthogonal states \cite{FLM} have different hypotheses. The equality conditions and fixed-depth argument below build on the two-pair paper \cite{two} and on the product-effect geometry used by Han \cite{Han}. We make no priority claim.
+
+\section{A sharp product bound}
+For a Bloch vector $u$ let $\Pi(u)=(I+u\cdot\sigma)/2$. Refine a separable measurement into rank-one products $4w\Pi(u)\otimes\Pi(v)$, keeping the guesses. Here $w$ is the probability on the maximally mixed input, $|u|=|v|=1$, and completeness gives
+\[
+             \E u=\E v=0,\qquad \E uv^{\mathsf T}=0 .
+\]
+The reward equals $\E[p_i(1-v\cdot R_i u)]$ by the singlet correlations. One can add $t v\cdot u$ inside this expectation. The prices in \eqref{eq:price} give $S>p_i$ and
+\[
+     |tu-p_iR_i u|^2=(S-p_i)^2-2tp_i(1-c_i)(u\cdot n_i)^2 .
+\]
+This follows by expanding and using $2p_i(1-(t/S)c_i)=S(1-(t/S)^2)$. Consequently
+\[
+              p_i(1-v\cdot R_i u)+t v\cdot u\le S .
+\]
+Here $t>0$. Equality holds precisely when $u\perp n_i$ and $v=(tu-p_i R_i u)/(S-p_i)$. In terms of the isometries of $n_i^\perp$ defined by
+\begin{equation}\label{eq:maps}
+ \ell_i=\frac{c-c_i}{1-cc_i},\quad m_i=\frac{s s_i}{1-cc_i},\qquad
+ T_i^\pm(z)=\ell_i z\pm m_i z\times n_i ,
+\end{equation}
+this is equivalent to either description
+\[
+       u\perp n_i,\quad v=T_i^+(u)
+       \qquad\Longleftrightarrow\qquad
+       v\perp n_i,\quad u=T_i^-(v) .
+\]
+Indeed $\ell_i^2+m_i^2=1$ and the two maps are inverses on the transverse plane.
+
+\section{Two compatible lines of local effects}
+The reason for the algebraic height is the identity
+\begin{equation}\label{eq:tune}
+     h_B^2=\frac{1-2h_A^2}{2-3h_A^2},
+     \qquad 2(1-h_A^2)(1-h_B^2)=1-h_A^2 h_B^2.
+\end{equation}
+Let $a$ be the normalization of $n_3\times n_1$ and set $b=(a_x,a_y,-a_z)$. Explicitly,
+\[
+ a=\frac{(b_B h_A,-h_B b_A,-b_A b_B)}
+          {\sqrt{1-h_A^2 h_B^2}} .
+\]
+Thus $a$ is perpendicular to axes 1 and 3, $b$ is perpendicular to axes 2 and 4, and $a_z^2=1/2$. In particular $a\cdot b=0$.
+
+Set $W_A=W$, $W_B=1-W$ and $\beta_G=W_G(1-cc_G)/s^2$. The three balance identities
+\[
+   \beta_A+\beta_B=1,\qquad
+   \beta_A\ell_A+\beta_B\ell_B=0,\qquad
+   \beta_A m_A h_A=\beta_B m_B h_B
+\]
+follow directly from \eqref{eq:price} and the definition of $W$. Thus
+\[
+       g=\beta_A m_A n_1+\beta_B m_B n_3
+         =-\beta_A m_A n_2-\beta_B m_B n_4
+\]
+is horizontal with positive first and second coordinates. It is orthogonal to both $a,b$. Let $\lambda=|g|$. Then $0<\lambda<1$ by the triangle inequality and the nonparallel axes. The cross product $a\times g$ has positive last coordinate, hence equals $\lambda b$, and $b\times g=-\lambda a$. Substituting in \eqref{eq:maps} gives
+\begin{equation}\label{eq:chords}
+ \boxed{\begin{aligned}
+       \beta_A T_1^+(a)+\beta_B T_3^+(a)&=\lambda b,\\
+       \beta_A T_2^-(b)+\beta_B T_4^-(b)&=-\lambda a .
+ \end{aligned}}
+\end{equation}
+The opposite signs are essential. A node with normalized effects $(a,\lambda b)$ can finish by a split on Bob's side. A node $(-\lambda a,b)$ can finish by a split on Alice's side. Both statements are unchanged by simultaneous negation.
+
+\section{A protocol with a geometric tail}
+At a node described under the maximally mixed input by normalized effects $(x,y)$, a split of Alice's vector $x=\sum_j d_j x_j$ with nonnegative coefficients summing to one is an actual local operation. For an invertible accumulated effect $E$ proportional to $\Pi(x)$ choose subeffects $E_j=d_j\operatorname{tr}(E)\Pi(x_j)$. With accumulated operator $\sqrt E$ the POVM is $E^{-1/2}E_j E^{-1/2}$, with an outcome-dependent unitary correction to leave accumulated operator $\sqrt{E_j}$. All splits below act on invertible effects. The coefficients are probabilities for the trace law, and the same description holds for Bob.
+
+Alice and Bob first measure the binary effects $\Pi(\pm\lambda a)$ and $\Pi(\pm\lambda b)$, exchanging the signs. At the start of every attempt the normalized pair is
+\[
+             (\sigma\lambda a,\ \tau\lambda b),\qquad
+                    \sigma,\tau\in\{-1,1\}.
+\]
+Use the probabilities
+\[
+                   d=\frac{2\lambda}{1+\lambda},
+                   \qquad q=1-d=\frac{1-\lambda}{1+\lambda}.
+\]
+\begin{itemize}
+\item If $\sigma=\tau$, Alice splits $\sigma\lambda a$ into $\sigma a$ with weight $d$ and $-\sigma\lambda a$ with weight $q$. On the pure outcome Bob finishes by the first split in \eqref{eq:chords}, with signs multiplied by $\sigma$, reporting 1 or 3.
+\item If $\sigma=-\tau$, Bob splits $\tau\lambda b$ into $\tau b$ with weight $d$ and $-\tau\lambda b$ with weight $q$. On the pure outcome Alice finishes by the second split in \eqref{eq:chords}, with signs multiplied by $\tau$, reporting 2 or 4.
+\end{itemize}
+The means are correct because $d-q\lambda=\lambda$. Every failure flips exactly one sign and leads to another attempt. On every finished branch the corrected reward is $S$.
+
+Under the trace law the unfinished mass after $N$ attempts is $q^N$. A protocol truncated there makes any fixed guess on unfinished branches. On each such branch $x\cdot y=0$, so its corrected reward is nonnegative, also for mixed effects. The product moment identity applies to this partially refined tree. The loss is therefore at most $S q^N$, using at most $N+3$ turns. The interval checks below give $q<.274$. On every input state, the tail probability is at most $4q^N$, since a density operator is bounded by four times the maximally mixed state. Thus the expected number of turns is finite even conditional on any particular input state. The limit achieves $S$ and establishes the separable optimum as well.
+
+\section{Why no finite number of rounds suffices}
+We include the argument to distinguish the optimization over a fixed depth from the analysis of the constructed tree. For $i<j$ put $a_{ij}=(n_i\times n_j)/|n_i\times n_j|$. For each fixed sign $\epsilon$ the twelve closed segments
+\[
+     [T_i^\epsilon(\delta a_{ij}),T_j^\epsilon(\delta a_{ij})],
+            \qquad i<j,\quad \delta=\pm1
+\]
+are disjoint from each other. This is the first finite interval check below. Any three axes are independent, since two belong to one group and span a coordinate plane missing the third axis.
+
+Consider a finite tree on the trace law of a local protocol, appending a local rank-one refinement for each party at the end without changing the guess. The normalized accumulated effects $X,Y$ are in the Bloch ball. At a step one changes with its conditional mean preserved, the other stays fixed. In particular they are the conditional means of the two terminal unit vectors. The same identities hold for general outcome spaces by conditioning.
+
+Suppose the tree attains $S$. Then all terminal pairs obey the equality relations almost surely. At any node with $X$ pure and $Y$ mixed, the terminal first vector must equal $X$ almost surely. At least two labels are needed, since otherwise the second vector would be unique. At most two are possible by triple independence. Hence $X=\delta a_{ij}$ and $Y$ belongs to its plus segment. Disjointness means that $Y$ determines $X$ uniquely in this situation. Similarly a mixed $X$ determines a pure $Y$ using the minus segments.
+
+Both coordinates cannot be mixed at the terminal level. If they cannot both be mixed just after a step, they cannot both be mixed just before it either. For example, when Alice acts with Bob's vector mixed, all her new vectors would have to be pure and equal to the unique vector determined by the unchanged one. Their mean would be pure too. This induction contradicts the initial pair $(0,0)$.
+
+Finally the same strict inequality holds for the supremum at any fixed depth. Pad trees to depth $m+2$, permitting unchanged steps. On the compact product of the corresponding closed balls, finite speaker sets and terminal label set, the laws satisfying initialization, terminal purity, unchanged-coordinate and conditional mean requirements form a compact set. Indeed the support constraints are closed and conditional mean identities are tested against all continuous functions of the past and the current speaker. The reward is continuous on this compact set of laws. Every law still satisfies the product moment identity by the martingale property of $XY^{\mathsf T}$, and the same induction excludes equality. This proves $P_m<S$.
+
+\section{A bound covering all one-way strategies}
+We give the upper-bound part of the arbitrary-prior formula of \cite[Theorem 1]{four}, extending the uniform expression of \cite{FA}. For $w$ in the probability simplex $\Delta_4$ put
+\[
+ D(w)=\sum_i w_i/p_i,\qquad R(w)=\sum_i w_i R_i .
+\]
+Then
+\begin{equation}\label{eq:one}
+ P_\to\ \le\
+ \max_{w\in\Delta_4}\frac{1+\sqrt{1-\sigma_{\min}(R(w))^2}}{D(w)} .
+\end{equation}
+For completeness, a rank-one Alice effect proportional to $\Pi(-z)$ leaves Bob with states $\Pi(R_i z)$ and unchanged priors. It suffices for an upper bound to refine all such effects to rank one. Fix unit $z$, write $r_i=R_i z$, and, for $\alpha\in\Delta_4$, let $d=\sum\alpha_i p_i$, $b=\sum\alpha_i p_i r_i$. Define $K=\max_\alpha(d+\sqrt{d^2-|b|^2})$. Then $K\ge\max_i p_i$ and $2Kd-|b|^2\le K^2$ with equality at a maximizer. At that maximizer the directional derivative of $2Kd-|b|^2$ toward each vertex is nonpositive. This gives
+\[
+ 2p_i(K-b\cdot r_i)\le K^2-|b|^2,\qquad |b-p_i r_i|\le K-p_i .
+\]
+Consequently $(KI+b\cdot\sigma)/2$ dominates each $p_i\Pi(r_i)$, bounding Bob's success by its trace $K$. Substituting $w_i=\alpha_i p_i/d$ gives $d=1/D(w)$ and $b=dR(w)z$. Maximizing over $z$ yields \eqref{eq:one}. Exchanging the parties replaces $R(w)$ by its transpose and gives the same bound.
+
+\paragraph{Quaternion spectrum.}
+Define the unit quaternions and their real moment matrix by
+\[
+ q_i=(\sqrt{x_i},\sqrt{1-x_i}\,n_i),\qquad Q(w)=\sum_i w_i q_iq_i^\top .
+\]
+Write $\lambda_1\ge\lambda_2\ge\lambda_3\ge\lambda_4$ for its eigenvalues. Here $\lambda_1\ge Q_{00}\ge x_B>1/2$. We have
+\begin{equation}\label{eq:spec}
+ \sigma_{\min}(R(w))=2(\lambda_1+\lambda_4)-1.
+\end{equation}
+Indeed, every oriented orthogonal transformation of $\R^4$ acts on unit quaternions by fixed left and right multiplications. For such a transformation $O$, the map $q\mapsto O(1)^{-1}O(q)$ fixes $1$ and acts by a proper rotation on the imaginary subspace, hence by quaternion conjugation. Such left and right multiplications induce fixed left and right rotations on all $R_i$ and preserve the singular values of their mean. We may therefore diagonalize $Q$ in decreasing order with the first eigenvalue in the scalar coordinate. The rotation of a unit quaternion $(r,v)$ maps $z$ to
+\[
+ (2r^2-1)z+2(v\cdot z)v+2r\,v\times z .
+\]
+Averaging in these coordinates gives a diagonal matrix with entries $2(\lambda_1+\lambda_j)-1$, $j=2,3,4$. All are positive, proving \eqref{eq:spec}.
+
+\paragraph{A certificate over the entire simplex.}
+Within this paragraph use $T=.44122$, $t=w_1+w_2$, and write
+\[
+ D(t)=t/p_1+(1-t)/p_3,\qquad y(t)=T D(t)-1,\qquad
+ H(t)=\frac{1+\sqrt{1-y(t)^2}}2 .
+\]
+We have $0<y(t)<1$ by the two endpoint checks. By \eqref{eq:one} and \eqref{eq:spec}, it suffices to prove
+\begin{equation}\label{eq:goal}
+ \lambda_1(Q(w))+\lambda_4(Q(w))>H(t)
+\end{equation}
+pointwise, since the expression in \eqref{eq:one} is continuous on a compact simplex.
+
+Let $w^0=(W,W,1-W,1-W)/2$. The matrix $Q(w^0)$ is diagonal. The signs cancel every off-diagonal entry except the scalar--$z$ entry, which vanishes by the equation for $W$. Its smallest diagonal entry exceeds $.05599$. Join $w^0$ to each of the four faces to cover the simplex by four tetrahedra. For one face, choose a nonzero test vector $v\in\R^4$ and a number $\tau$ from the table below. Put
+\[
+ B(w)=\frac{v^\top Q(w)v}{v^\top v}+\lambda_4(Q(w))
+              -H(\tau)-H'(\tau)(t-\tau),\qquad
+ H'(\tau)=-\frac{y(\tau)T(1/p_1-1/p_3)}{2\sqrt{1-y(\tau)^2}} .
+\]
+Since $H$ is concave, $B$ bounds the excess in \eqref{eq:goal} from below. Moreover, $B$ is concave in $w$ because the minimum eigenvalue is an infimum of linear forms. Its positivity on the tetrahedron follows by checking its four vertices. The last two columns give strict lower bounds at each of the three vertices of the specified face and at $w^0$, respectively.
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Omitted label & $\tau$ & $v$ & Face vertices & $w^0$\\
+\midrule
+$2$ & $.38693$ & $(.985382,.142099,0,-.093970)$ & $.000044$ & $.01188$\\
+$4$ & $.70082$ & $(.988190,0,.129165,.082443)$ & $.000053$ & $.01648$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the simplex vertices $\lambda_4=0$ and the Rayleigh quotient is $(v\cdot q_i)^2/|v|^2$. At $w^0$ the Rayleigh quotient is the weighted sum of these four values. Reflection in the quaternion $x$ coordinate interchanges labels $1,2$, preserving the eigenvalues and $t$. Reflection in the $y$ coordinate does the same for $3,4$. Using the correspondingly reflected $v$ handles the other two faces. This proves the strict one-way bound, including all strategies using four guesses.
+
+\paragraph{Reproducible bounds.}
+All ingredients of the segment and face tests are rational operations and square roots. The supplied script \texttt{pe\_four\_cycle.py} rounds intervals outward to multiples of $10^{-20}$, using integer square roots on scaled endpoints. It checks every face representative in the table, the two endpoint tests for $H$, and the diagonal minimum. It also gives
+\[
+ .57027488<\lambda<.57027490,\qquad
+ .27366234<q<.27366236 .
+\]
+For each orientation, of the 66 pairs of segments $[a,b],[u,v]$, 52 have
+\[
+              |(a-u)\cdot((b-a)\times(v-u))|>.09 ,
+\]
+which excludes intersection of the supporting lines. Each of the other 14 pairs has projected intervals at distance greater than $.57$ on at least one coordinate axis. The checks are made independently for the two orientations. The exact balances and orthogonality used by the protocol were proved algebraically. Interval checks containing zero only provide consistency tests for these identities.
+
+All strict checks persist by continuity along the algebraic height constraint. The signed identities hold identically there. In particular a continuum of ensembles exhibits a strict fixed-depth obstruction and asymptotic attainment. This proves Theorem~\ref{th:main}. The precise numerical enclosure of $S$ above refers to the given input.
+
+
+\section{How many turns buy a prescribed accuracy?}\label{sec:rate}
+We strengthen the compactness argument to a bound uniform in the depth. All distances between pairs are maximum distances on their two Euclidean coordinates.
+\begin{theorem}\label{th:rate}
+For the ensemble of Theorem~\ref{th:main} there is a constant $\kappa>0$, independent of $m$, such that
+\[
+          \kappa\,200^{-m}\le S-P_m\le S(.274)^{m-3}
+                    \qquad(m\ge4).
+\]
+Consequently the least worst-case number of turns required for additive error at most $\epsilon$ from the optimal local success is $\Theta(\log(1/\epsilon))$ as $\epsilon\downarrow0$. The untruncated protocol has bounded expected length. The assertion about worst-case depth does not apply to the expectation.
+\end{theorem}
+
+The argument uses the geometry of shared directions, following the approach of Han \cite{Han}. We first prove a quantitative version of the localization argument of \cite{endpoints}. Let $Z_i$ be the graph of $O_i=T_i^+$ on the unit circle in $n_i^\perp$, with its label $i$. Extend $O_i$ to an orthogonal map of $\mathbb R^3$. Write
+\[
+      L(u,v,i)=S-p_i(1-v\cdot R_i u)-t\,v\cdot u
+\]
+for the corrected nonnegative slack on terminal unit pairs. Its zero set is the union of the $Z_i$. On a graph $Z_i$, call a point shared if either coordinate belongs to the domain or, respectively, image circle of a different label. These are exactly the points used as endpoints of the plus and minus segments, with their appropriate coordinates fixed. The terminal variables are denoted by $U,V,I$.
+
+\begin{lemma}\label{lem:localize}
+For each fixed open neighborhood $\mathcal U$ of the shared pairs, there is a finite constant $C_{\mathcal U}$ such that every finite local protocol with terminal product refinement satisfies
+\[
+             \Pr\{(U,V)\notin\mathcal U\}\le C_{\mathcal U}\,\E L .
+\]
+The constant does not depend on the number of rounds or outcomes.
+\end{lemma}
+
+\begin{proof}
+Use the trace probabilities throughout. At every node, including a bounded stopping time, the conditional terminal law satisfies
+\[
+      \E U=x,\qquad \E V=y,\qquad \E UV^{\mathsf T}=xy^{\mathsf T}
+\]
+with $(x,y)$ the normalized pair there. This holds because $X,Y,XY^{\mathsf T}$ are martingales. In estimates for such a conditional law let $D$ denote its expected terminal slack.
+
+Fix an unshared point $(a,b)$ of graph $i$. We first claim that for mean pairs sufficiently near $(a,b)$,
+\begin{equation}\label{eq:variance}
+                   2-|x|^2-|y|^2\le C D
+\end{equation}
+for a constant depending only on the point and the ensemble. Here and in this proof constants $C$ can increase from one occurrence to the next. Let $\hat x=x/|x|$, $\hat y=y/|y|$ and $d_x=1-|x|$, $d_y=1-|y|$. By compactness there is $\eta>0$ such that on all other labels $j\ne i$,
+\[
+    L(u,v,j)+(1-\hat x\cdot u)(1-\hat y\cdot v)\ge\eta
+\]
+throughout a neighborhood of mean pairs. Indeed at the center, a zero of this sum would share the first or second coordinate of $(a,b)$. The cross moment therefore gives
+\[
+             \Pr\{I\ne i\}\le (D+d_x d_y)/\eta .
+\]
+On label $i$ we have $1-v\cdot O_i u\le C L(u,v,i)$. To see this, write $M_i=(tI-p_iR_i)/(S-p_i)$, where $I$ in this expression is the identity matrix. Then
+\[
+ L(u,v,i)=\tfrac12(S-p_i)|v-M_i u|^2
+         +\frac{t p_i(1-c_i)}{S-p_i}(n_i\cdot u)^2 .
+\]
+The matrices $M_i,O_i$ agree on $n_i^\perp$, so $|(M_i-O_i)u|\le C |n_i\cdot u|$. This proves the assertion. On other labels simply use $1-v\cdot O_i u\le2$. Combining these inequalities,
+\[
+    \tfrac12(d_x+d_y)\le1-|x||y|
+      \le1-y\cdot O_i x\le C D+2d_xd_y/\eta .
+\]
+Shrink the neighborhood to absorb the product term, proving \eqref{eq:variance}.
+
+Choose an open ball $B$ of radius $R<1$ around $(a,b)$ on whose closure \eqref{eq:variance} holds. There are $\rho\in(0,R/2)$ and $\eta'>0$ such that a conditional law with mean outside $B$ and either $|x-a|\le\rho$ or $|y-b|\le\rho$ has $D\ge\eta'$. Otherwise, take a weak limit of laws with slack tending to zero and one coordinate of the mean tending to the specified unit vector. It must be supported on the equality graphs, and that coordinate is pure, hence fixed almost surely. By the unshared property the other coordinate is also fixed, which forces the limit mean to be the center. This contradicts the closed condition of being outside $B$.
+
+Stop at the first entrance into $B$, setting the stopping time to the horizon on nonentrance. The initial point is outside. If the first entrance is within $\rho$ of the center then the preceding node shares a coordinate with it, and its conditional expected slack is at least $\eta'$. This event has probability at most $\E L/\eta'$ by the maximal inequality for the nonnegative martingale of conditional expected slack. At all entrances, the conditional expected value of $|U-x|^2+|V-y|^2$ equals the left side of \eqref{eq:variance}. Thus by Markov's inequality the probability of an entrance followed by displacement of at least $\rho/2$ is at most $4C\E L/\rho^2$. These events cover all terminal outcomes within $\rho/2$ of $(a,b)$.
+
+The equality pairs outside $\mathcal U$ form a compact set of unshared pairs. A finite subcover of the last neighborhoods controls them and an open neighborhood of them. On the compact remainder outside $\mathcal U$ the slack has a positive minimum. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:rate}]
+For every $i<j$ and $z=\pm a_{ij}$ take the two products of closed convex sets
+\[
+ \{z\}\times [T_i^+(z),T_j^+(z)],\qquad
+ [T_i^-(z),T_j^-(z)]\times\{z\}.
+\]
+Their union contains the shared pairs. The 24 first-coordinate projections are pairwise at distance greater than $.0225$, and the same holds for the second-coordinate projections. For two segments this follows from the checks above. A nonzero triple product larger in absolute value than $.09$ gives distance greater than $.09/4$ between the supporting lines, since the two segment lengths are at most two. Otherwise use the coordinate separation. For distinct singletons, and for a singleton $z$ and any segment endpoint $v$ of the appropriate orientation, the additional interval tests give $1-z\cdot v>.05$. The latter inequality extends to the whole segment by linearity, and implies $|z-v|>.05$.
+
+Enlarge each factor by its closed $.001$-neighborhood inside the ball. The resulting products $A_i\times B_i$ still have compact convex factors with pairwise distances at least $\delta=.02$ on each side. Now $i$ indexes products. Let $F(x,y)$ be the distance to the union of the products in maximum distance. We have $F(0,0)\ge .999$ because each original product has a unit singleton factor. Also $0\le F\le2$. Since the enlarged union contains an open neighborhood of the shared pairs, Lemma~\ref{lem:localize} gives
+\[
+                         \E F(U,V)\le C\,\E L
+\]
+with a depth-independent constant.
+
+For an Alice step with conditional mean $x=\E X'$ at fixed $y$, we show
+\[
+                         F(x,y)\le200\,\E F(X',y).
+\]
+If $y$ is at distance at least $\delta/2$ from every $B_i$, the inequality follows from $F\le2$. Otherwise a unique $B_j$ is closer than $\delta/2$. Whenever $F(X',y)<\delta/2$, the distance must be to $A_j\times B_j$. On the remaining outcomes the distance to this particular product is at most $2\le (4/\delta)F(X',y)$. Distance to a convex set is convex, so Jensen gives the displayed bound with $4/\delta=200$. The proof for Bob is identical. Iterating over at most $m+2$ steps including refinements gives
+\[
+ .999\le 200^{m+2} C\,\E L=200^{m+2} C(S-P)
+\]
+for the success $P$ of any such protocol. This proves the lower bound after taking the supremum. The upper bound follows from the explicit protocol. Taking logarithms proves the turn-complexity assertion.
+\end{proof}
+
+The same lower-bound argument applies to the rational height in the next section. It controls the gap from its separable value, which is strictly higher than its limiting local value. The number 200 is a convenient constant. The two bounds give the order of growth of the required depth and do not give a sharp exponential decay rate.
+
+\section{Transfer to the nearby rational height}
+Change $h_B$ to $.5797$ and recompute the priors and rotations as in \eqref{eq:price}. Write a prime on quantities of the changed ensemble. This is the example of \cite{two}. In particular the earlier paper proves $\sep'=S'$, $\one'<.44122$, $P'_m<S'$ for every finite $m$, and
+\[
+ .45007982966231<S'<.45007982966233 .
+\]
+Keep the \emph{original} protocol of this paper, including both original measurement directions and original split probabilities. The laws on the maximally mixed input are unchanged. Only the reward and its correction change.
+
+For a terminal product of direction $(u,v)$ guessing $i$ define
+\[
+         D_i=S'-p'_i(1-v\cdot R'_i u)-t'v\cdot u .
+\]
+These slacks are nonnegative. Simultaneous negation leaves them unchanged. The table gives strict upper bounds by direct interval evaluation.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Label & Terminal pair & Upper bound on $10^{12}D_i$\\
+\midrule
+1 & $(a,T_1^+(a))$ & 2\\
+2 & $(T_2^-(b),b)$ & 2\\
+3 & $(a,T_3^+(a))$ & 78\\
+4 & $(T_4^-(b),b)$ & 198\\
+\bottomrule
+\end{tabular}
+\end{center}
+This small loss is consistent with the exact identity
+\[
+ D_i=\frac{S'-p'_i}{2}
+ \left|v-\frac{t'u-p'_iR'_i u}{S'-p'_i}\right|^2
+       +\frac{t'p'_i(1-c_i)}{S'-p'_i}(n'_i\cdot u)^2
+\]
+for unit $u,v$, in which both squares vanish at the tuned height. On unfinished branches the two mixed vectors still have dot product zero. Their slack is at most $S'<1$. Hence for every $N\ge1$
+\[
+    0<S'-P'_{N+3}<2\cdot10^{-10}+(.274)^N .
+\]
+At $N=18$ this gives $P'_{21}>S'-3\cdot10^{-10}$, in particular $P'_{21}-\one'>.00885982$. This exceeds the maximum for uniform ensembles in \cite{uniform}. The companion proofs \emph{prune} and \emph{quantitative} establish $\sup_m P'_m<S'$ for this rational height. The perpendicularity condition $a\cdot b=0$ used in the exact protocol fails at the rational height.
+
+\paragraph{A sharper mean bound.}
+For the trace law the four sign pairs are uniform immediately after the initial measurements. A failure has the same probability $q$ in each case and permutes the four sign pairs. Conditional on survival, the distribution therefore stays uniform. Each successful attempt uses the first line of \eqref{eq:chords} half the time and the second line half the time. The mean corrected loss on successful attempts is consequently
+\[
+ \bar D=\tfrac12\left[\beta_A(D_1+D_2)+\beta_B(D_3+D_4)\right]
+           \in(6.927,6.929)\cdot10^{-11}.
+\]
+The interval uses the unrounded slacks in the checker. If unfinished branches always guess label 1, averaging over the signs cancels their bilinear terms. Thus for the actual truncated protocol of success $P'_{\rm test}$ we have
+\[
+ S'-P'_{\rm test}=(1-q^N)\bar D+q^N(S'-p'_1),
+                    \qquad S'-p'_1<.19.
+\]
+This improves the 21-turn loss to less than $8.4\cdot10^{-11}$ and gives loss below $7\cdot10^{-11}$ at 24 turns. The limiting optimal local loss is at most $\bar D$. We do not assert optimality of this particular protocol on the changed ensemble.
+
+\paragraph{Minimal alphabet and ordinary classical bits.}
+After removing zero-prior labels, three or fewer quaternions span a space of dimension at most three. For arbitrary positive priors the separable upper bound in \cite{arbitrary} is attained by a one-message protocol in this case. Thus four is the least alphabet size allowing the depth phenomenon of Theorem~\ref{th:rate}. In the binary communication tree model with the speaker determined by the public transcript and no timing channel, $B$ bits give at most $B$ communicated local turns and one final local decision. Private steps between transmissions can be combined by party, since operations on distinct parties commute and no information crosses in those steps. Conversely the displayed protocol communicates single bits at its splits and at most two additional bits to report a final label. It follows that the optimal worst-case classical bit cost for the tuned instance also has order $\log(1/\epsilon)$, with bounded expected bit cost in the untruncated version. In particular, a budget of $m$ messages allowing a final uncommunicated decision gives at most $m+1$ turns. The gap bound then holds with prefactor $\kappa/200$ in front of $200^{-m}$.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{endpoints} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R086}{R086}. \emph{Only circle intersections survive in an asymptotically optimal protocol}.
+\bibitem{two} Yang-Guang Yang. \emph{Two pairs of maximally entangled qubits with unequal priors}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R086/papers/0013/main.pdf}{R086, paper~0013}.
+\bibitem{CLMOW} E. Chitambar, D. Leung, L. Man\v{c}inska, M. Ozols and A. Winter. \emph{Everything You Always Wanted to Know About LOCC (But Were Afraid to Ask)}. \href{https://arxiv.org/abs/1210.4583}{arXiv:1210.4583}.
+\bibitem{Cohen} S. M. Cohen. \emph{On the structure of LOCC: finite vs.\ infinite rounds}. \href{https://arxiv.org/abs/1409.4807}{arXiv:1409.4807}.
+\bibitem{FLM} H. Fu, D. Leung and L. Man\v{c}inska. \emph{When asymptotic LOCC offers no advantage over finite LOCC}. \href{https://arxiv.org/abs/1312.5350}{arXiv:1312.5350}.
+\bibitem{Han} J.-H. Han. \emph{Geometry-induced separation between local and separable discrimination of maximally entangled two-qubit states}., v1.0.0. \href{https://doi.org/10.5281/zenodo.24677687}{Zenodo 24677687}.
+\bibitem{FA} Fable and Astra, research led by J.-P. Bruneton. \emph{Local discrimination of maximally entangled two-qubit states}. \href{https://github.com/jpbruneton/open_quantum_problems/blob/13558d92e57c3743ce3ac5423ba015a6b1bb05c0/research/entries/local-discrimination-entangled-qubits/manuscript/local-discrimination-entangled-qubits.tex}{Source at commit 13558d9}.
+\bibitem{uniform} Yang-Guang Yang. \emph{The sharp gain from feedback in local discrimination}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R084/papers/0003/main.pdf}{R084, paper~0003}. Section~6, Theorem~4.
+\bibitem{arbitrary} Yang-Guang Yang. \emph{Unequal priors increase the largest gain from feedback}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R085/papers/0003/main.pdf}{R085, paper~0003}. Section~2, separable upper bound and its equality condition.
+\bibitem{four} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R085}{R085}. \emph{Four guesses can be necessary for one-way discrimination}. Theorem 1.
+\end{thebibliography}
+\end{document}

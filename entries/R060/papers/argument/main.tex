@@ -1,0 +1,397 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R060. Sampled tomography of a typical eigenframe},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R060}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Quantum tomography\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R060}{R060}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Sampled tomography of a typical eigenframe\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For fixed \(B\ge2\) and Haar eigenframes with maximum eigenvalue at most \(B/\allowbreak r\) and \(n^{-a}\le \varepsilon \le 1/\allowbreak 64\) in full trace norm, the proposed leading terms of log2 settings and \(\log _{2}(\)copies times \(\varepsilon ^{2})\) are \(n\allowbreak g(\alpha )\) and \(n(1+\alpha +g(\alpha )).\)
+\end{abstract}
+\noindent\textbf{Keywords.} quantum tomography, a spectral consistency condition.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Two complexities of noisy product tomography}
+The optimal exponent for the number of settings and the number of copies in the random eigenbasis\par
+Each time an independent copy of the unknown quantum state is taken, a measurement along the Pauli axis is performed on \(n\) qubits. If only a finite sample of the joint distribution is known, how many copies and how many different settings are required? This paper studies any pre-specified spectrum and Haar random eigenbasis. It is only required that the largest eigenvalue does not exceed a constant multiple of the average positive eigenvalue, and no gap exists between the positive eigenvalues.\par
+We determine all asymptotic exponents of the two complexities. When the logarithm of the rank differs from \(n\) by a fixed proportion, the upper and lower bounds also match up to a polynomial factor in \(n\). The upper bounds use the same nonadaptive measurements and polynomial-time estimator. The copy lower bound allows adaptive selection of arbitrary separable measurements one copy at a time.\par
+The boundary setting is the same as that for no noise in the general state with the spectral argument. When the rank index is lower than \((\log_2 3)/2\), bit-by-bit reading reaches the reference index for single-copy measurement. Beyond this value, each bit can be selected as an arbitrary axis, or even fractional measurement can be used, but additional index costs due to locality must be paid.\par
+of the research. The upper bounds include the eigenbasis, measurement tables, and sampling results. It is not guaranteed that every given eigenbasis has the same performance.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Statistical Models and Success Criteria}
+Let \(D=2^{n},\allowbreak\) with rank \(r\) and \(1\le r\le D.\) Given a positive number \(\lambda _{1},\allowbreak \ldots ,\allowbreak \lambda _{r},\allowbreak\) and the sum being one. Let \(\Lambda\) be its diagonal matrix, and \(U\) be the Haar random orthogonal frame of \(D\) rows and \(r\) columns, that is, the first \(r\) columns of the unitary matrix Haar. The state to be estimated is\par
+\par\smallskip{\centering\noindent \(\rho =U\Lambda U^{\dagger} ,\allowbreak \max _{i}\allowbreak \lambda _{i}\le B/\allowbreak r.\)\par}\smallskip
+Fix the constant \(B\ge 2.\) The estimator knows \(n,\allowbreak r,\allowbreak\) and the error target \(\varepsilon .\) For each valid spectrum, it is required that a density matrix is output with a probability of at least 2/3, such that \(\Vert \widehat{\rho }\allowbreak -\rho \Vert _{1}\le \varepsilon .\) Here, the trace norm is used without division by two. The error satisfies \(n^{-a}\le \varepsilon \le 1/\allowbreak 64,\allowbreak\) and \(a>0\) is an arbitrarily pre-specified constant.\par
+The product setting refers to selecting a two-result orthogonal basis, resulting in an n-bit word. For the upper bound, only \(X,\allowbreak Y,\allowbreak\) and \(Z\) are chosen. \(T\) represents the total number of copies, and \(K\) represents the number of different settings, both measured based on the maximum consumption along a execution path. The upper bound also gives the failure probability below any fixed inverse polynomial. Even if the difficult spectrum used in the lower bound is known to the estimator in advance, the conclusion remains valid.\par
+The lower bound for copies allows any separable POVM for each copy, that is, each effect can be written as a sum of positive semidefinite single-qubit matrix tensor products. This choice can rely on all previous classical records. No quantum joint operations are performed between different copies.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Main Theorem: The exponential of all ranks}
+Write \(\ell=\log_2 3\), \(\theta =\ell /\allowbreak 2,\allowbreak \alpha =(\log_2 r)/\allowbreak n.\) Let \(H\) be the binary entropy, \(h(v)=H(v)+\ell v.\) Let \(u(\alpha )=1/\allowbreak 2\) be \(0\le \alpha \le \theta .\) If \(\theta <\alpha \le 1,\allowbreak\) then \(u(\alpha )\) is the unique solution of \(h(u)=1+\alpha\) in (1/2,3/4].\par
+\par\medskip\noindent\textbf{Definition.}\enspace\nopagebreak[4]
+\par\smallskip{\centering\noindent \(g(\alpha )=\alpha +1-H(u(\alpha )).\)\par}\smallskip
+The following equations represent the upper bound of simultaneous reachability and the lower bounds required individually.\par
+\par\smallskip{\centering\noindent \(\log _{2}\allowbreak K=n\allowbreak g(\alpha )+o(n),\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\log _{2}(T\allowbreak \varepsilon ^{2})=n\allowbreak [1+\alpha +g(\alpha )]+o(n).\)\par}\smallskip
+For any \(\kappa >0,\allowbreak\) within the entire interval of \(\alpha \le 1-\kappa ,\allowbreak\) both errors can be replaced by \(O(\log \allowbreak n).\) All asymptotic estimates are consistent within the given parameter range, and the constants can depend on the powers of \(B,\allowbreak\) a, \(\kappa ,\allowbreak\) and the target failure probability. The \(o(n)\) version over the entire interval does not require rank index convergence.\par
+The lower bounds are worst-case statements over the specified spectral class with \(B\ge2\). In particular, a flat full-rank spectrum fixes the state to \(I/D\) and requires no samples. The copy bound concerns the separable measurements above. The setting bound applies to any product orthogonal basis and adaptive selection, provided that \(\log _{2}(T+1)\) is at most \(n^b\) for fixed \(b\). This condition allows the number of copies to be much larger than the optimal value. The upper bounds are obtained using the same scheme, and the computational cost involves polynomials of \(D,\allowbreak T,\allowbreak\) and \(1/\allowbreak \varepsilon .\)\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Boundaries and quantifiers}
+When \(r\le 3^{n/\allowbreak 2},\allowbreak\) the two scales are \(r\) and \(Dr^{2}/\allowbreak \varepsilon ^{2},\allowbreak\) and both allow polynomial factors. If the exponent of \(r\) exceeds \(\theta\) by a fixed positive number, both increase by an exponent factor relative to their respective bases. From \(h' (1/\allowbreak 2)=\ell\) and \(H^{\prime\prime}(1/\allowbreak 2)=-4/\allowbreak \ln \) 2, there is a point on the right side of the critical point\par
+\par\smallskip{\centering\noindent \(g(\alpha )-\alpha \sim 2(\alpha -\theta )^{2}/\allowbreak (\ell ^{2}\) ln \(2).\)\par}\smallskip
+By combining the two types of errors from the main theorem, an equivalent criterion for any order list is obtained. A solution that involves both \(K\le r\allowbreak \operatorname{poly}(n)\) and \(T\le Dr^{2}\allowbreak \operatorname{poly}(n)/\allowbreak \varepsilon ^{2}\) exists if and only if\par
+\par\smallskip{\centering\noindent \(\max (0,\allowbreak \log _{2}\allowbreak r-\theta n)=O(\sqrt{n\log n}).\)\par}\smallskip
+In fact, it is only required that the boundary of the copy also satisfies the same condition. It is only necessary to retain the restriction of \(\log _{2}(T+1)\) when setting the boundary. The necessity can be achieved by excluding the infinite subsequence of \(\alpha \ge (1+\theta )/\allowbreak 2\) first, and then using quadratic expansion within the remaining fixed interval.\par
+For \(r\le D/\allowbreak 2,\allowbreak\) the difficult spectrum can take a uniform positive spectrum. Therefore, only the restoration of the random rank \(r\) projection divided by \(r\) is required, with the same exponent. For \(r>D/\allowbreak 2,\allowbreak\) the theorem takes the worst case in the spectral class. Taking \(r=D\) as an example, the completely uniform spectrum corresponds to the known maximum mixed state, and certainly no samples are needed.\par
+\phantomsection\label{sec:argument-5}
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.94\linewidth,height=.55\textheight,keepaspectratio]{figure-01.png}}\par\medskip
+\subsection*{\raggedright\color{ink}The same curve indicates two additional costs}
+Take \(D=2^{n}\). Divide \(K\) by \(r,\allowbreak\) and divide \(T\varepsilon ^{2}\) by \(Dr^{2}\). Take the two ratios and take the binary logarithm, then divide by \(n\). The asymptotic lower bounds are both \(g(\alpha )-\alpha ,\allowbreak\) and there exists a common solution that achieves both bounds.\par
+Figure 1 has the vertical axis as \(1-H(u).\) Full rank endpoint refers to taking the worst case for the spectral class, and the measurement only requires limited sample error. The exact probability model yields different answers at full rank.\par
+Diagramming script\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}Differences from related tomography problems}
+Acharya and other studies on Pauli-based measurements in the worst case, and treat low-rank tomography as the subsequent direction.\par
+Chandramouli and others also relate rank and measurement constraints. In this paper, a random eigenbasis is chosen, thereby allowing linear measurements on the weight layer to be transformed into a matrix with a set of separable signals. For any given state, the subsequent separation argument does not provide guarantees.\par
+Nayak and Zhou study rank dependence under single-copy measurements, and a single internal measurement can be used for entanglement measurement. Its \(Dr^{2}/\allowbreak \varepsilon ^{2}\) scale serves as a comparison reference here. The lower bound for this paper will be proven separately, as the difficulty of worst-case inputs cannot be directly transferred to the random orbits here.\par
+Acharya et al., tomography of the Pauli layer and section 1.2, Chandramouli et al., Section 6 Nayak and Zhou, single-copy tomography\par
+The target for pure state fidelity and the scheme allowing shallow entanglement circuits are described in the following two papers. When comparing sample sizes, it is necessary to consider error metrics, input distributions, and whether a single measurement can induce entanglement.\par
+Grewal et al., pure state and Pauli measurement of Cho and Kim, shallow Clifford measurement\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Argumentation approach and topic selection}
+In tomography, start with all Pauli strings of odd weight, and read a batch of them for each sample. The average matrix contains many nearly orthogonal copies of the true state, along with a batch of negative transpose terms. Comparing the positive part with adjacent labels can filter out the true state, even when its small eigenvalue is overwhelmed by other terms. When near full rank, truncate directly. The lower bound computes the common information for low weights only once, and then controls each information for high weights.\par
+Classical clues come from the extended domain projection. First, perform a complete equalization classification, then apply the same result to multi-input multiplication. Additionally, compare the binary maximal rank using Boolean normal forms. The two lines intersect in the coverage issue of the Pauli measurement table. The stabilizer entropy of rank eight continues the accompanying analysis on the four-element code, retaining the parts where the original problem remains unsolved.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Extract a signal layer from the measurement results}
+Choose a Hermitian Pauli representative $P_v$ for each $v\in\mathbb F_2^{2n}$, fixing its phase. Products correspond up to phase to addition of labels. With $[v,b]$ denoting the binary symplectic pairing, the commutation sign is $\chi_v(b)=(-1)^{[v,b]}$. Write $|v|$ for the number of nonidentity factors and $y(v)$ for the number of $Y$ factors. Then $P_v^\top=\tau_vP_v$ with $\tau_v=(-1)^{y(v)}$, and $\operatorname{Tr}(P_vP_b)=D\mathbf{1}_{v=b}$.\par
+Take an odd number \(w,\allowbreak\) and let\par
+\par\smallskip{\centering\noindent \(C=C(n,\allowbreak w),\allowbreak L=C\allowbreak 3^{w}\).\par}\smallskip
+Here, \(C(n,\allowbreak w)\) denotes the binomial coefficient. Assume that for each position, \(s\) is uniformly chosen from three independent axes. If \(S\) is a subset of positions, \(P_{s,\allowbreak S}\) represents the sequence in which these positions are retained, while the rest are assigned to I. The observation result \(z\in \{1,\allowbreak -1\}^{n}\) corresponds to the value read at that position in the sequence, which is \(z_{S}=\prod _{i\in S}\allowbreak z_{i}\). Define\par
+\par\smallskip{\centering\noindent \(Y(s,\allowbreak z)=(D/\allowbreak C)\allowbreak \sum _{|S|=w}\allowbreak z_{S}\allowbreak P_{s,\allowbreak S}.\)\par}\smallskip
+Taking expectations for both the setup and results, we obtain\par
+\par\smallskip{\centering\noindent \(R(\rho )=(D/\allowbreak L)\allowbreak \sum _{|b|=w}\allowbreak \operatorname{Tr}(P_{b}\allowbreak \rho )\allowbreak P_{b}\).\par}\smallskip
+The mean value of this linear estimate is zero in a uniform state. It cannot be an identity mapping for any input. The key to the proof lies in understanding its effect on the random eigenbasis.\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}Gauss comparison on Haar orbit}
+Here are two matrix estimates used repeatedly. Fix a Hermitian matrix A of arbitrary order \(D\). Let \(Q\) be a unitary matrix of type Haar, and let the entries of \(G\) be independent standard circularly symmetric complex Gaussian variables divided by \(\sqrt{D}.\) In the polar decomposition \(G=\mathrm{QS}\) the factors \(S=(G^{\dagger} G)^{1/\allowbreak 2}\) and \(Q\) are independent, and the distribution of \(S\) is invariant under unitary conjugation. For every linear map \(M\) and every \(p\ge 1\) we have\par
+\par\smallskip{\centering\noindent \(\Vert M(\mathrm{QAQ}^{\dagger} -I\allowbreak \operatorname{Tr}(A)/\allowbreak D)\Vert _{L^{p}} \le c\allowbreak \Vert M(\mathrm{GAG}^{\dagger} -I\allowbreak \operatorname{Tr}(A)/\allowbreak D)\Vert _{L^{p}}.\)\par}\smallskip
+Here, the operator norm or absolute value is taken with probability \(p\) norm, and \(c\) is an absolute constant. Since A can be complemented by zeros, the result also applies to Haar frame.\par
+In fact, \(E[\mathrm{SAS}]=aA+b\) Tr(A)I. The diagonal phase and permutation indicate that the units of the non-diagonal matrix are multiplied by the same number; the diagonal part is a combination of itself and the trace term. A second-order real rotation transforms a diagonal difference into a non-diagonal sum, so the two types have the same trace coefficient. Substituting I yields \(a+Db=1\). Taking the linear mapping as a matrix of order \(D^{2}\) and computing its trace gives\par
+\par\smallskip{\centering\noindent \(a=[E(\operatorname{Tr}\allowbreak S)^{2}-1]/\allowbreak (D^{2}-1).\)\par}\smallskip
+Because when \(S\) is fixed, the trace of the mapping is (Tr \(S)^{2}.\) The first term in the numerator refers to the expectation of the square.\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}Compare constant and scalar tail limits}
+With probability tending to one, \(\Vert G\Vert \le 10\) and \(\operatorname{Tr}(G^{\dagger} G)\ge D/\allowbreak 2.\) The latter can be obtained from the variance of the independent squared sum. The former can be taken on the unit sphere with 1/4 network, and the network size is at most \(9^{2D}\) in terms of volume. For the two network points \(x,\allowbreak z\) and \(P(|x^{\dagger} Gz|>5)=\exp (-25D),\allowbreak\) the triangle inequality of the network is applied. Thus Tr \(S\ge \operatorname{Tr}(S^{2})/\allowbreak \Vert S\Vert \ge D/\allowbreak 20,\allowbreak\) and therefore a has an absolute positive lower bound. Given \(Q,\allowbreak\) the conditional expectation is taken, and the Jensen inequality yields the comparison formula.\par
+In particular, with the Hermitian matrix \(N\) fixed, there is\par
+\par\smallskip{\centering\noindent \(\Vert \operatorname{Tr}[N(\mathrm{QAQ}^{\dagger} -I\allowbreak \operatorname{Tr}(A)/\allowbreak D)]\Vert _{L^{p}} \le c\allowbreak p\allowbreak \Vert N\Vert _{F}\allowbreak \Vert A\Vert _{F}\allowbreak /\allowbreak D,\allowbreak p\ge 2.\)\par}\smallskip
+The right-bottom subscript \(F\) represents the Frobenius norm. By diagonalizing the two matrices separately using Gaussian methods, independent exponential variables with mean one minus one are obtained, and the product of the two sets of eigenvalues divided by \(D\) serves as the coefficient. This coefficient is denoted as \(c_{i}\). When \(|t|\max \allowbreak |c_{i}|\le 1/\allowbreak 2,\allowbreak\) the moment generating function logarithm is at most \(2t^{2}\sum c_{i}^{2},\allowbreak\) and \(t\) is taken as half the reciprocal of the norm and its negative value required for the moment bound.\par
+Thus, by taking a sufficiently large polynomial in \(p\) with respect to \(n,\allowbreak\) multiple scalar readings can be controlled simultaneously. A stronger operator norm estimate than individual summation is also required below.\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}The four elements of a second-order Gaussian matrix}
+Let the linear mapping \(M\) be written as \(A_{ij}=M(E_{ij}),\allowbreak\) and \(E_{ij}\) be the matrix unit. Denote\par
+\par\smallskip{\centering\noindent \(V=\max \{\Vert \sum\allowbreak A_{ij}\allowbreak A_{ij}^{\dagger} \Vert ^{1/\allowbreak 2},\allowbreak \Vert \sum\allowbreak A_{ij}^{\dagger}\allowbreak A_{ij}\Vert ^{1/\allowbreak 2}\},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(J=\max \{\Vert [A_{ij}]\Vert ,\allowbreak \Vert [A_{ji}]\Vert \}.\)\par}\smallskip
+For a fixed Hermitian matrix A and \(p\ge 2,\allowbreak\) the second matrix of \(J\) only exchanges block indices while preserving the entries within the blocks\par
+\par\smallskip{\centering\noindent \(\Vert M(\mathrm{QAQ}^{\dagger} -I\allowbreak \operatorname{Tr}(A)/\allowbreak D)\Vert _{L^{p}}\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\le\allowbreak c\allowbreak (p+\log \allowbreak D)\allowbreak [V\allowbreak \Vert A\Vert _{F}+J\allowbreak \Vert A\Vert ]/\allowbreak D.\)\par}\smallskip
+First use the Gaussian comparison, then set A to be diagonal with eigenvalue \(\lambda _{k}.\) Take an independent copy \(G' ;\allowbreak\) using Jensen, the centered method can be replaced by the difference between two copies as an upper bound. Dividing both sum and difference by \(\sqrt{2}\) yields an independent Gaussian distribution again. Expand the two cross terms, and by the triangle inequality, only the norm below twice is needed to estimate\par
+\[D^{-1}\sum_{i,j,k}\lambda_k g_{ik}\overline{h_{jk}}A_{ij},\]
+Here, \(g,\allowbreak h\) is an independent standard complex Gaussian matrix. The following explains why the two contractions yield exactly \(V,\allowbreak J.\)\par
+Bandeira et al., Iteration of matrix chaos; Khintchine inequality, Theorem 2.4\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}Control them sequentially based on two indicators}
+For independent standard Gaussian coefficients \(g_i\), the \(L^p\) norm of the operator norm of \(\sum_i g_i B_i\) is bounded by an absolute constant times\par
+\[\sqrt{p+\log(d_1+d_2)}\,\max\left\{\left\lVert\sum_i B_i B_i^\ast\right\rVert^{1/2},\left\lVert\sum_i B_i^\ast B_i\right\rVert^{1/2}\right\}.\]
+\(d_{1},\allowbreak d_{2}\) is the number of rows and columns per unit cell, and the second term indicates vertical stacking. This expression is derived from the tail integral of the matrix Gaussian series, and the complex Gaussian can be divided into real and imaginary parts.\par
+First, fix \(h\) and use this inequality with \(g\) to obtain two types of random matrices arranged horizontally or vertically along \((i,\allowbreak k).\) For each of them, apply \((j,\allowbreak l)\) again. The coefficient block is \(1_{k=l}\allowbreak \lambda _{k}\allowbreak A_{ij},\allowbreak\) and the dimension of all matrices is at most a fixed power of \(D\). When both indicators are arranged horizontally or vertically, the root of the block norm after squaring and summing is at most \(V\Vert A\Vert _{F}.\) In the opposite direction, diagonalize into blocks according to \(k=l,\allowbreak\) where each block is \(\lambda _{k}\) times \([A_{ij}]\) or \([A_{ji}],\allowbreak\) with an upper bound of \(J\Vert A\Vert .\) The estimate above is obtained by multiplying the two Gaussian factors.\par
+The key is that the second term multiplies only the maximum absolute value of the spectrum. If we replace it with the Frobenius norm, the high rank will result in the loss of a factor that increases with the rank.\par
+Tropp, the Gaussian series of matrices and the boundary of matrix Bernstein\par
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}The eigenvalues of the two block matrices}
+Define the symplectic Fourier coefficient of the weight layer\par
+\par\smallskip{\centering\noindent \(f_{v}=L^{-1}\sum _{|b|=w}\allowbreak \chi _{v}(b).\)\par}\smallskip
+First, calculate \(J\) from \(R\). In the order without swapping the block indicators, obtain\par
+\par\smallskip{\centering\noindent \([R(E_{ij})]=(D/\allowbreak L)\sum _{|b|=w}\allowbreak P_{b}^{T}\allowbreak \otimes\allowbreak P_{b}\).\par}\smallskip
+Using \(|\Phi \rangle =D^{-1/\allowbreak 2}\sum\allowbreak e_{i}\otimes e_{i}\) and \(|\Phi _{v}\rangle =(I\otimes P_{v})|\Phi \rangle\) as an orthogonal basis, the eigenvalue is \(D\allowbreak f_{v}\). Since \(P_{b}\allowbreak P_{v}\allowbreak P_{b}=\chi _{v}(b)P_{v}.\) After swapping the block indices, the first factor becomes \(P_{b}\). With the additional symbol \(\tau _{b}=(-1)^{w}\allowbreak \chi _{y}(b),\allowbreak\) the new eigenvalue is\par
+\par\smallskip{\centering\noindent \(-D\allowbreak f_{v+y}\).\par}\smallskip
+Here, \(w\) is an odd number. The large eigenvalue in the two block matrices makes it insufficient to directly apply the estimate from the preceding argument to \(R\). We will eliminate these terms separately. Meanwhile, the orthogonality of Pauli directly provides.\par
+\par\smallskip{\centering\noindent \(\sum _{i,\allowbreak j}\allowbreak R(E_{ij})R(E_{ij})^{\dagger} =(D^{3}/\allowbreak L)I.\)\par}\smallskip
+The order of swapping products is the same. This quantity determines the required weight layer.\par
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}The small weight portion decreases gradually}
+\(f_{v}\) depends solely on \(s=|v|,\allowbreak\) and we also denote it as \(f_{s}\). Let \(J\) be the intersection of the set of random \(w\) positions and the fixed \(s\) set. At the intersection points, two of the three non-unit letters bear a negative sign, thus\par
+\par\smallskip{\centering\noindent \(f_{s}=E(-1/\allowbreak 3)^{J},\allowbreak |f_{s}|\le (1-2w/\allowbreak (3n))^{s}.\)\par}\smallskip
+The latter inequality arises from applying the elementary symmetric mean inequality to the random product average of \(w\) 1/3 out of \(n\) items, with the remaining items being 1.\par
+Take \(w\ge n/\allowbreak 2,\allowbreak\) write \(b=1-4w/\allowbreak (3n).\) By drawing \(s\) symbols without replacement, or by differentiating \((1+z)^{n-w}(1-z/\allowbreak 3)^{w}\) in a generative manner to compare coefficients, there is\par
+\par\smallskip{\centering\noindent \(f_{0}=1,\allowbreak f_{1}=b,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \((n-s)\allowbreak f_{s+1}=(nb-2s/\allowbreak 3)\allowbreak f_{s}-(s/\allowbreak 3)\allowbreak f_{s-1}\).\par}\smallskip
+Let \(b\) have a fixed positive lower bound. For \(m=\lceil c_{0}\) log \(n\rceil\) and all \(0\le s<m,\allowbreak\) when \(n\) is sufficiently large\par
+\par\smallskip{\centering\noindent \(b/\allowbreak 2\le f_{s+1}/\allowbreak f_{s}\le b\le 1/\allowbreak 3.\)\par}\smallskip
+Just summarize. The upper bound is obtained from \(b\le 1/\allowbreak 3,\allowbreak\) and the lower bound can be reduced by \(O(s/\allowbreak (nb))\) at each step. The constant \(c_{0}\) can be set to any fixed large value according to the precision requirements. The above conclusion also holds for \(b\ge c\allowbreak n^{-1/\allowbreak 4},\allowbreak\) because\par
+\par\smallskip{\centering\noindent \(m=o(nb^{2}).\)\par}\smallskip
+\phantomsection\label{sec:argument-15}
+\subsection*{\raggedright\color{ink}Separate the two sets of matrices from the linear estimation}
+Before reaching the nearest full rank branch, use \(w\ge n/\allowbreak 2\) and the odd layers of \(b\ge c\allowbreak n^{-1/\allowbreak 4}.\) Write \(S=\{v:\allowbreak |v|\le m\},\allowbreak s_{0}=|S|=\exp (O((\log \allowbreak n)^{2})).\) Let\par
+\par\smallskip{\centering\noindent \(F(X)=\sum _{v\in S}\allowbreak f_{v}\allowbreak [P_{v}\allowbreak X\allowbreak P_{v}-P_{y+v}\allowbreak X^{T}\allowbreak P_{y+v}]\).\par}\smallskip
+\(F(I)=0,\allowbreak R(I)=0.\) Take \(M=R-F\). The noncommuting block matrix of the mapping \(X\mapsto P_{v}\allowbreak X\allowbreak P_{v}\) is \(D|\Phi _{v}\rangle \langle \Phi _{v}|;\allowbreak\) after commutation, it becomes a unitary operator with norm one. When input is transposed first, the two block operations are exchanged. Therefore, the two quantities in the previous section satisfy\par
+\par\smallskip{\centering\noindent \(J(M)\le D(2/\allowbreak 3)^{m}+s_{0},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(V(M)\le \sqrt{D^{3}/\allowbreak L}+2s_{0}\sqrt{D}.\)\par}\smallskip
+The second formula uses the row and column norm triangle inequality; the contributions from each conjugate and transpose are all \(\sqrt{D}.\)\par
+Let \(p\) be a sufficiently large constant multiple of \(n\). Using \(\Vert \Lambda \Vert \le B/\allowbreak r,\allowbreak \Vert \Lambda \Vert _{F}\le \sqrt{B/\allowbreak r},\allowbreak\) and the central term disappearing, we obtain the exponential small probability term,\par
+\par\smallskip{\centering\noindent \(r\allowbreak \Vert R(\rho )-F(\rho )\Vert \le c_{B}\allowbreak n\allowbreak [\sqrt{Dr/\allowbreak L}+s_{0}\sqrt{r/\allowbreak D}+(2/\allowbreak 3)^{m}+s_{0}/\allowbreak D].\)\par}\smallskip
+It can be derived from the \(p\) moment bound using the Markov inequality. The separation here is merely for proof purposes; the algorithm has no knowledge of \(U,\allowbreak\) and there is no need to compute \(F(\rho ).\)\par
+\phantomsection\label{sec:argument-16}
+\subsection*{\raggedright\color{ink}Set the average error}
+Let \(\varepsilon \ge n^{-a}\) and \(\eta =\varepsilon\allowbreak n^{-8}\) be such that \(m\) is sufficiently large, and\par
+\par\smallskip{\centering\noindent \(L\ge Dr\allowbreak n^{24}/\allowbreak \varepsilon ^{2},\allowbreak \log _{2}(D/\allowbreak r)\ge n^{1/\allowbreak 2}.\)\par}\smallskip
+From the previous equation, excluding the zero-crossing probability, we have \(\Vert R(\rho )-F(\rho )\Vert \le \eta /\allowbreak r.\) First, independently draw \(K\) product settings, which may coincide by chance. Let \(Y_{s}=E[Y(s,\allowbreak z)|s,\allowbreak \rho ].\) In the basis of setting \(s,\allowbreak\) its diagonal elements are all \(\operatorname{Tr}(N\rho ),\allowbreak\) where\par
+\par\smallskip{\centering\noindent \(N=(D/\allowbreak C)\sum _{|S|=w}\allowbreak z_{S}\allowbreak P_{s,\allowbreak S},\allowbreak \Vert N\Vert _{F}=D\sqrt{D/\allowbreak C}.\)\par}\smallskip
+\(N\) has no trace. Taking \(p\) as a sufficiently large multiple of \(n,\allowbreak\) the scalar moment bound is used, and the union bound is applied to all \(6^{n}\) types of results. Thus, for the same typical \(\rho ,\allowbreak\) all settings yield the same result\par
+\par\smallskip{\centering\noindent \(\Vert Y_{s}\Vert \le c_{B}\allowbreak n\allowbreak \sqrt{D/\allowbreak (rC)}.\)\par}\smallskip
+Fix such an \(\rho\) below. Under this state, these \(K\) settings remain independent. The Hoeffding or Bernstein bounds of the Hermitian matrix mean value indicate that when\par
+\par\smallskip{\centering\noindent \(K=\lceil n^{24}\allowbreak Dr/\allowbreak (C\allowbreak \varepsilon ^{2})\rceil\)\par}\smallskip
+When \(K\) times \(Y_{s}\) has an average of \(R(\rho ),\allowbreak\) the operator norm difference is at most \(\eta /\allowbreak r,\allowbreak\) and the failure probability is exponentially small. Specifically, the magnitude of the bound is at most \(c_{B}\allowbreak n\allowbreak \sqrt{D/\allowbreak (rC)}\allowbreak \sqrt{n/\allowbreak K}.\)\par
+\phantomsection\label{sec:argument-17}
+\subsection*{\raggedright\color{ink}Each setting uses only a limited number of copies}
+Also, using the same scalar moment estimate, with \(N\) being the one-dimensional projection of any product result, and the mean being \(1/\allowbreak D.\) Thus, the probability of all outcomes is at most \(c_{B}\allowbreak n/\allowbreak D.\)\par
+When \(s\) is fixed, the norm of \(Y(s,\allowbreak z)\) is at most \(D,\allowbreak\) and under a uniform result distribution, its mean square is \((D^{2}/\allowbreak C)I.\) The latter equation is derived from the orthogonality of the signs of different subsets and Pauli, which equals I. Therefore, under a true result distribution,\par
+\par\smallskip{\centering\noindent \(E[Y(s,\allowbreak z)^{2}|s,\allowbreak \rho ] \le c_{B}\allowbreak n\allowbreak D^{2}\allowbreak I/\allowbreak C.\)\par}\smallskip
+Use an equal number of fresh copies for each of the \(K\) sampled settings. Take \(T=K\lceil n^{24}r^2D^2/(KC\varepsilon^2)\rceil\). Let \(Y\) be the mean of all single-copy matrices \(Y(s,z)\). Conditional on the settings, the outcomes are independent but need not be identically distributed. Except on an event of exponentially small probability, the matrix Bernstein inequality bounds the distance from \(Y\) to the average of the \(Y_s\) by\par
+\[c_B\left(\frac{nD}{\sqrt{CT}}+\frac{nD}{T}\right)\le \frac{\eta}{r}.\]
+The sum of the three errors gives \(\Vert Y-F(\rho )\Vert \le 3\eta /\allowbreak r.\) The values of \(K\) and \(T,\allowbreak\) when rounded up on the right-hand side of the equation, only affect the absolute constant. During calculation, all results are added directly without prior estimation of the probabilities of many small outcomes.\par
+\phantomsection\label{sec:argument-18}
+\subsection*{\raggedright\color{ink}Nearly orthogonal eigenspaces}
+Extend \(S\) to \(S^\prime=\{v:|v|\le m+1\}\). Form \(W\) by concatenating the columns of \(P_vU\) and \(P_{y+v}\overline U\) for \(v\in S^\prime\). Except on an event of superpolynomially small probability,
+\par\smallskip{\centering\noindent \(\Vert W^{\dagger} W-I\Vert \le \exp (-c\sqrt{n}).\)\par}\smallskip
+Take a \(D\times r\) matrix \(G\) with independent centered circular complex Gaussian entries of variance \(1/D\), and set \(U=G(G^\dagger G)^{-1/2}\). For each Pauli \(P\) we use
+\[\left\|G^\dagger PG-\frac{\operatorname{Tr}(P)}D I\right\|\le\delta,\qquad \|G^\dagger P\overline G\|\le\delta.\]
+Where \(\delta =(r/\allowbreak D)^{1/\allowbreak 4}.\) The constant scaling does not affect the following derivation. For the quadratic form, the deviation over each fixed unit vector pair is a real Gaussian-centered quadratic form, with operator norms \(O(1/\allowbreak D)\) and \(O(1/\allowbreak \sqrt{D})\) for the norms Frobenius. This is because the real linear operator norm \(O(1/\allowbreak \sqrt{D})\) from an independent real Gaussian to a pair of vectors Gx,Gz or Gx, conjugate to \((G)z\) has an output dimension at most 4D. The latter pair has a zero mean, and global phase invariance can be used to verify this.\par
+\phantomsection\label{sec:argument-19}
+\subsection*{\raggedright\color{ink}At the same time, perform orthogonalization}
+The real quadratic form is diagonalized. Using the one-dimensional Gaussian quadratic moment function and the exponential variable estimation method, the failure probability for each fixed pair is at most \(c\allowbreak \exp (-c' D\delta ^{2}).\) For the union of two 1/4 networks and all \(4^{n}\) labels, since \(D\delta ^{2}=\sqrt{Dr}\) is much larger than \(r+n,\allowbreak\) the above operator bound can also hold.\par
+Taking \(P=I,\allowbreak\) we have \(G^{\dagger} G\) close to I. Therefore, after normalization according to the polar decomposition, the cross-block norm Gram between any two different frames is \(O(\delta ).\) Different labels within the same class yield a traceless Pauli phase multiple. A second estimate is used between the two classes, which applies even when the two labels are the same. There are \(\exp (O((\log \allowbreak n)^{2}))\) frames in total, and the sum over the blocks yields the conclusion above.\par
+Take \(W' =W(W^{\dagger} W)^{-1/\allowbreak 2}.\) All columns are strictly orthogonal. For \(\Vert W-W' \Vert \le \exp (-c\sqrt{n}),\allowbreak\) reduce \(c\) if necessary. \(F(\rho )\) can be written as \(W\allowbreak \operatorname{diag}(f_{v}\allowbreak \Lambda ,\allowbreak -f_{v}\allowbreak \Lambda )\allowbreak W^{\dagger} ;\allowbreak\) the new outer coefficients are set to zero. Replace with \(W'\) to obtain matrix A. The modification of the norm is at most\par
+\par\smallskip{\centering\noindent \((c_{B}/\allowbreak r)\allowbreak \exp (-c\sqrt{n}).\)\par}\smallskip
+Let \(A_{+}\) be the positive part of A, yielding the non-negative blocks of the first class on the same orthogonal basis. The estimation of the positive part must control the operator norm error; the contraction property of the Frobenius norm cannot be directly used.\par
+\phantomsection\label{sec:argument-20}
+\subsection*{\raggedright\color{ink}Error of the truncated positive operator}
+If \(X,\allowbreak Z\) is Hermitian and the norm is at most \(M,\allowbreak\) and the norm of the difference is \(\delta \in (0,\allowbreak M],\allowbreak\) then\par
+\par\smallskip{\centering\noindent \(\Vert X_{+}-Z_{+}\Vert \le c\allowbreak \delta\allowbreak [1+\ln (M/\allowbreak \delta )].\)\par}\smallskip
+\par\smallskip{\centering\noindent For the proof use \(X_{+}=(X+|X|)/\allowbreak 2\) and\par}\smallskip
+\par\smallskip{\centering\noindent \(|X|=(2/\allowbreak \pi )\int _{0}^{\infty}\allowbreak X^{2}(X^{2}+t^{2}I)^{-1}\) dt.\par}\smallskip
+On \(0<t\le\delta\) the integrands differ in norm by at most two. On \([\delta,M]\) write the integrand as the average of \(X(X+itI)^{-1}\) and \(X(X-itI)^{-1}\). The resolvent identity and \(X=(X\pm itI)\mp itI\) bound the difference by \(\delta/t\). On \(t\ge M\) use \(I-t^2(X^2+t^2I)^{-1}\) and \(\|X^2-Z^2\|\le2M\delta\) to obtain \(2M\delta/t^2\). Integrating gives the stated estimate.\par
+\par\smallskip{\centering\noindent Take \(H=Y_{+}\). Due to \(\Vert A\Vert \le B/\allowbreak r,\allowbreak \Vert Y-A\Vert \le 4\eta /\allowbreak r,\allowbreak\) we obtain\par}\smallskip
+\par\smallskip{\centering\noindent \(\Vert H-A_{+}\Vert \le c_{B,\allowbreak a}\allowbreak \eta\) log \(n\allowbreak /\allowbreak r.\)\par}\smallskip
+Taking the positive part removes the negative blocks produced by transposition and retains the positive low-weight blocks, including the central term \(f_0=1\). Their eigenvalues may exceed smaller eigenvalues in the true spectrum, so retaining the first \(r\) eigendirections of \(H\) need not recover the desired subspace.\par
+\phantomsection\label{sec:argument-21}
+\subsection*{\raggedright\color{ink}Separate the center using a single-qubit neighbor}
+Let \(E\) be a set of 3n weight-1 labels. The algorithm computes\par
+\par\smallskip{\centering\noindent \(Z=H-\sum _{e\in E}\allowbreak (P_{e}\allowbreak H\allowbreak P_{e}-H)_{+},\allowbreak X=Z_{+}.\)\par}\smallskip
+To explain its role we first compute the ideal version in an orthonormal basis of \(W' \). Set \(f_{v}\) to zero by convention when \(|v|>m\). Substitute \(A_{+}\) for \(H,\allowbreak\) and replace \(P_{e}\allowbreak H\allowbreak P_{e}\) by the matrix \(A_{e}\) with \(f_{v+e}\Lambda\) on the first class of \(v\) blocks and zero elsewhere. The labels range over \(S' ,\allowbreak\) with out-of-range values taken as zero.\par
+At the center \(v=0\), every unit direction satisfies \(f_e=b\le1/3\), so no item is deducted. For \(1\le |v|\le m,\allowbreak\) select \(e\) and remove any nonzero position, resulting in \(|v+e|=|v|-1\). Then \(f_{v+e}\ge 3f_{v}.\) This single item deducts at least \(2f_{v}\allowbreak \Lambda .\) The remaining non-center zero blocks also only deduct non-negative amounts. Therefore, after taking the positive part, only the central block \(\Lambda\) remains.\par
+This comparison holds for each diagonal element of \(\Lambda\) simultaneously, without needing to know which eigenvalue belongs to which block. If eigenvalues are repeated, the positive part still has a unique matrix meaning, and the entire computation does not rely on the continuity of individual eigenvectors.\par
+\phantomsection\label{sec:argument-22}
+\subsection*{\raggedright\color{ink}Error synthesis and output}
+In the original frame, the conjugate \(P_{e}\) transforms the label \(v\) into \(v+e,\allowbreak\) and the added phase cancels out in the projection. Thus, \(\Vert P_{e}\allowbreak A_{+}\allowbreak P_{e}-A_{e}\Vert \le (c_{B}/\allowbreak r)\allowbreak \exp (-c\sqrt{n}).\) Rigorously, both sides can be returned to \(W\) as a sum of weighted outer products, and then converted back to \(W'\) respectively.\par
+The error of each difference matrix is at most \(c_{B,\allowbreak a}\allowbreak \eta\) log \(n/\allowbreak r.\) The positive part is multiplied by a logarithmic factor, and after summation, the error of \(Z\) is at most \(c_{B,\allowbreak a}\allowbreak n\eta (\log \allowbreak n)^{2}/\allowbreak r.\) Both \(Z\) and the norm of the ideal matrix are at most \(c_{B}\allowbreak n/\allowbreak r.\) Finally, the positive part is taken again, and the central frame is replaced back to \(U,\allowbreak\) yielding\par
+\par\smallskip{\centering\noindent \(\Vert X-\rho \Vert \le c_{B,\allowbreak a}\allowbreak n\eta (\log \allowbreak n)^{3}/\allowbreak r \le \varepsilon /\allowbreak (16r).\)\par}\smallskip
+The first \(r\) eigenvalues of \(X\) and their corresponding projections form \(X_{r}\). Since the rank of \(\rho\) is \(r,\allowbreak\) the \(r+1th\) eigenvalue is at most \(\varepsilon /\allowbreak (16r),\allowbreak\) thus \(\Vert X_{r}-\rho \Vert \le \varepsilon /\allowbreak (8r).\) The rank of the difference is at most 2r, and consequently the trace norm is at most \(\varepsilon /\allowbreak 4.\) Normalization by Tr \(X_{r}\) results in an additional increase of \(\varepsilon /\allowbreak 4.\) If the denominator becomes zero during execution, any fixed state can be output, which does not occur in successful events.\par
+Computation only requires finite sums over data, single-qubit conjugation, and Hermitian spectra of order \(O(n)\) by \(D\). The following describes how polynomial computational costs are preserved under rational approximations.\par
+\phantomsection\label{sec:argument-23}
+\subsection*{\raggedright\color{ink}How to select the weight layer}
+Assume \(\log _{2}(D/\allowbreak r)\ge \sqrt{n}.\) Let \(w\) be the smallest odd number not less than \(n/\allowbreak 2\) that satisfies \(L=C(n,\allowbreak w)3^{w}\ge Dr\allowbreak n^{24}/\allowbreak \varepsilon ^{2};\allowbreak\) it is sought only before 3n/4. Take the term with the highest probability from the binomial expansion,\par
+\par\smallskip{\centering\noindent \(nH(w/\allowbreak n)-\log _{2}(n+1)\le \log _{2}\allowbreak C(n,\allowbreak w)\le nH(w/\allowbreak n).\)\par}\smallskip
+Therefore, there exists a feasible layer near the peak value. More precisely, \(h(3/\allowbreak 4)=2,\allowbreak h' (3/\allowbreak 4)=0,\allowbreak\) and \(h^{\prime\prime}\) are negative and bounded in their neighborhood. Choose an odd number near \(3n/\allowbreak 4-c\allowbreak n^{3/\allowbreak 4},\allowbreak\) and take a sufficiently small constant \(c>0,\allowbreak\) resulting in \(n\allowbreak h(w/\allowbreak n)\ge 2n-\sqrt{n}/\allowbreak 2.\) Here, the polynomial budget consumes only \(O(\log \allowbreak n).\) Thus, the minimum feasible layer satisfies the \(b\ge c'\allowbreak n^{-1/\allowbreak 4}\) used earlier.\par
+If \(w\) is the first candidate odd number, then use \(w/\allowbreak n=1/\allowbreak 2+O(1/\allowbreak n).\) Otherwise, compare \(w\) and \(w-2,\allowbreak\) resulting in\par
+\par\smallskip{\centering\noindent \(h(w/\allowbreak n)=1+\alpha +O((\log \allowbreak n)/\allowbreak n).\)\par}\smallskip
+At \(\alpha \le \theta ,\allowbreak w/\allowbreak n=1/\allowbreak 2+O((\log \allowbreak n)/\allowbreak n)\) is derived from this. At \(\alpha >\theta ,\allowbreak h\) is strictly increasing over the applicable interval, and the second derivative has a negative constant upper bound; the inverse function error is at most \(O(\sqrt{(\log n)/n}).\) If \(\alpha \le 1-\kappa ,\allowbreak\) and the inverse function derivative is bounded, the error is \(O_{\kappa}((\log \allowbreak n)/\allowbreak n).\)\par
+\phantomsection\label{sec:argument-24}
+\subsection*{\raggedright\color{ink}Convert the layer size into two types of costs}
+\(H\) is bounded on [1/2,3/4], and its derivative is also bounded. Substituting the choices for \(K\) and \(T\) yields\par
+\par\smallskip{\centering\noindent \(\log _{2}\allowbreak K\le n+\log _{2}\allowbreak r-nH(w/\allowbreak n)+O(\log \allowbreak n),\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\log _{2}(T\allowbreak \varepsilon ^{2})\le 2n+2\log _{2}\allowbreak r-nH(w/\allowbreak n)+O(\log \allowbreak n).\)\par}\smallskip
+Therefore, this branch reaches the upper bound required by the main theorem. If a single setting is randomly selected multiple times, copies are still prepared in independent batches, and the actual number of settings will be even lower.\par
+The constant a in the error target is fixed, so \(1/\allowbreak \varepsilon ^{2}\) contributes only a polynomial factor. For the linear multiplier used in the \(p\) moment and the logarithmic multiplier of the truncated order \(m,\allowbreak\) the required failure probability can be determined first, and then a sufficiently large fixed constant can be chosen. \(m\) and the orthogonalization of the frame appear only in the proof.\par
+The previous frame argument requires placing many nearly orthogonal r-dimensional subspace within the vast Hilbert space.\par
+When \(r\) approaches \(D,\allowbreak\) this property may not hold. In such cases, the requirement for exponential precision allows for the omission of a relatively small portion of the Pauli coordinates. On the calculation below, this situation is handled directly using square error.\par
+\phantomsection\label{sec:argument-25}
+\subsection*{\raggedright\color{ink}Truncation at near full rank}
+\par\smallskip{\centering\noindent Let \(\log _{2}(D/\allowbreak r)<\sqrt{n},\allowbreak\) take \(w_{+}=\lceil 3n/\allowbreak 4+n^{4/\allowbreak 5}\rceil ,\allowbreak\) and if necessary, limit to \(n\). Let \(a_{v}=\operatorname{Tr}(P_{v}\rho ).\)\par}\smallskip
+Due to the invariance of Haar, all non-unit strings have equal \(E\allowbreak a_{v}^{2}\) values, because the spectra are identical. By orthogonal expansion,\par
+\par\smallskip{\centering\noindent \(\sum _{v}\allowbreak a_{v}^{2}=D\allowbreak \operatorname{Tr}(\rho ^{2})\le \mathrm{BD}/\allowbreak r.\)\par}\smallskip
+The dimension ratio \(\sum _{i>w_{+}}\allowbreak C(n,\allowbreak i)3^{i}/\allowbreak 4^{n}\) is the binomial tail probability of parameter 3/4, at most \(\exp (-2n^{3/\allowbreak 5}).\) Therefore, the expected square coefficients of these coordinates are discarded, and at most\par
+\par\smallskip{\centering\noindent \(2B\cdot 2^{\sqrt{n}}\allowbreak \exp (-2n^{3/\allowbreak 5}).\)\par}\smallskip
+Using Markov as a boundary, this part must satisfy a confidence requirement that the inverse polynomial is less than \(\varepsilon ^{2}/\allowbreak 64\) for any given value.\par
+For the remaining non-unit strings, \(K=\lceil n^{3}\allowbreak 3^{w_+}\rceil\) strings are randomly selected and assigned independently. The number of times a string of weight \(i\) is read is a binomial variable, with a mean of \(K/\allowbreak 3^{i}.\) The multiplication Chernoff bound and the union bound of at most \(4^{n}\) terms indicate that, except for the small exponential probability, each string appears at least \(K/\allowbreak (2\cdot 3^{i})\) times.\par
+\phantomsection\label{sec:argument-26}
+\subsection*{\raggedright\color{ink}Recovery when approaching full rank}
+Each setting uses \(\lceil n^{c}\allowbreak D^{2}/\allowbreak \varepsilon ^{2}\rceil\) independent copies, and \(c\) is chosen according to the power of the target failure probability. For each retained coordinate, only a sample mean of all its results is used; the unit coordinate is set to one directly. The condition is on the qualification table, and the sum of the expected squared errors of all retained coordinates shall not exceed\par
+\par\smallskip{\centering\noindent \(4^{n}\allowbreak \cdot\allowbreak 2\cdot 3^{w_+}\allowbreak / T \le 2\varepsilon ^{2}/\allowbreak n^{c+3}.\)\par}\smallskip
+Here, \(T\) is the actual total number of samples, and there is no need for independence among the coordinates. With a corresponding high probability, the squared error after discarding some data is at most \(\varepsilon ^{2}/\allowbreak 16.\) By multiplying by \(1/\allowbreak D\) and Pauli, a Hermitian matrix \(Y\) is obtained. The orthogonality and the comparison between the trace norm and the Frobenius norm provide further insights\par
+\par\smallskip{\centering\noindent \(\Vert Y-\rho \Vert _{1}\le \sqrt{D}\allowbreak \Vert Y-\rho \Vert _{F}\le \varepsilon /\allowbreak 4.\)\par}\smallskip
+When projected into the negative spectrum space and the trace is taken, the negative part of \(Y\) has a trace at most \(\varepsilon /\allowbreak 4.\) Therefore, the error after taking the positive part and normalizing it has at most \(3\varepsilon /\allowbreak 4,\allowbreak\) where Tr \(Y=1\) is used in this context.\par
+At this point, \(\alpha =1-o(1),\allowbreak g(1)=3\ell /\allowbreak 4.\) Then \(\log _{2}\allowbreak K\le n\allowbreak g(1)+o(n),\allowbreak \log _{2}(T\varepsilon ^{2})\le n[2+g(1)]+o(n).\) Due to continuity, this covers all the remaining rank, including the full rank.\par
+\phantomsection\label{sec:argument-27}
+\subsection*{\raggedright\color{ink}Implementation with finite precision}
+Time is measured in \(D,\allowbreak T,\allowbreak\) and \(1/\allowbreak \varepsilon .\) A conservative rational implementation is described. In the low-rank branch, \((X-\varepsilon I/\allowbreak (8r))_{+}\) replaces the retained \(r\) terms. For a successful event, the \(r+1th\) eigenvalue is below the threshold, resulting in a matrix rank at most \(r,\allowbreak\) with an error in the true operator at most \(3\varepsilon /\allowbreak (16r).\) The total trace norm error before and after normalization is at most \(3\varepsilon /\allowbreak 4.\allowbreak \varepsilon\) can be arbitrarily approximated by rational numbers from below, or first rounded down to the adjacent binary grid.\par
+The norm of all matrices can be uniformly controlled by the polynomial \(M\) of \(n\) and \(D,\allowbreak\) since the norm of a single estimation is at most \(D\). The positive part does not increase the norm, and conjugate operations and sums introduce at most polynomial multiples. At near full rank, using at most \(D^{2}\) coefficients with absolute values not exceeding one also satisfies this bound.\par
+On \([-M,\allowbreak M],\allowbreak\) the scalar positive part is approximated by a polynomial of Bernstein. The consistent error of order \(d\) is at most \(M/\allowbreak \sqrt{d},\allowbreak\) which is obtained from the standard deviation of the binomial variable and first-order Lipschitz property. The same matrix error can be derived using the spectral theorem. It is sufficient that each order of error is less than \((\varepsilon /\allowbreak (nD))^{10},\allowbreak\) since the positive part is an orthogonal projection onto the positive semidefinite cone under the Frobenius norm, and the entire operation consists of only constant layers and \(O(n)\) additive terms. The final trace error is also less than the reserved amount. The polynomial values are non-negative. Calculated using rational numbers, both the degree and the intermediate bit length of the polynomial are as such.\par
+\phantomsection\label{sec:argument-28}
+\subsection*{\raggedright\color{ink}Local stochastic family of the lower boundary}
+Below, we construct related random states with the same prior spectrum. Let \(\tau =16\varepsilon \le 1/\allowbreak 4,\allowbreak c=\sqrt{1-\tau ^{2}}.\) Using two orthogonal coordinate systems \(U\) and \(W,\allowbreak\) both with the same dimension \(s,\allowbreak\) and with orthogonal spaces. Set \(V=cU+\tau W.\)\par
+If \(r\le D/\allowbreak 2,\allowbreak\) take \(s=r\) and \(U\) as the uniform frame, and \(W\) is uniformly taken in the orthogonal complement of \(U\). The true state and center are respectively\par
+\par\smallskip{\centering\noindent \(\rho =\mathrm{VV}^{\dagger} /\allowbreak s,\allowbreak \rho _{0}=\mathrm{UU}^{\dagger} /\allowbreak s.\)\par}\smallskip
+If \(r>D/\allowbreak 2,\allowbreak\) select a uniformly random subspace \(H\) of dimension \(r;\allowbreak\allowbreak s=\lfloor r/\allowbreak 2\rfloor\) and \(U\) are selected uniformly in \(H;\allowbreak\allowbreak W\) is selected uniformly in \(H\) in the part orthogonal to \(U\). Let \(\Pi _{H}\) be the projection of this space, and define\par
+\par\smallskip{\centering\noindent \(\rho =\Pi _{H}/\allowbreak (2r)+\mathrm{VV}^{\dagger} /\allowbreak (2s),\allowbreak \rho _{0}=\Pi _{H}/\allowbreak (2r)+\mathrm{UU}^{\dagger} /\allowbreak (2s).\)\par}\smallskip
+In both cases, the spectral bound \(B/\allowbreak r\) is satisfied, and the edge distribution of the true state is exactly the Haar random eigenbasis. The second approach uses two eigenvalues and does not impose the near-full rank conclusion on the flat spectrum.\par
+Let the common known parts \(U\) and \(H\) (if any) be denoted as A. Given A, \(W\) adopts a uniform frame in the dimension \(d\ge D/\allowbreak 4,\allowbreak d\ge s.\) Write \(\Delta =\rho -\rho _{0}.\) Its nonzero eigenvalues are \(\pm a_{0}\tau /\allowbreak s,\allowbreak\) each with multiplicity \(s\), hence \(2s\) in total, the first type is \(a_{0}=1,\allowbreak\) and the second type is \(a_{0}=1/\allowbreak 2.\) This is directly obtained from each second-order rotation block. Therefore, \(\Delta\) also belongs to the Haar orbits with a fixed spectrum, and \(\Vert \Delta \Vert _{F}\le c_{1}\varepsilon /\allowbreak \sqrt{r}.\)\par
+\phantomsection\label{sec:argument-29}
+\subsection*{\raggedright\color{ink}How much information is needed for a successful operation}
+Fix A. If the two states corresponding to \(W,\allowbreak W'\) have trace-norm distance at most \(2\varepsilon ,\allowbreak\) compress the difference matrix from the column space of \(U\) to the orthogonal complement containing \(W\) to obtain\par
+\par\smallskip{\centering\noindent \((a_{0}\allowbreak c\allowbreak \tau /\allowbreak s)\allowbreak \Vert W-W' \Vert _{1} \le 2\varepsilon .\)\par}\smallskip
+Using \(|\operatorname{Tr}((W' )^{\dagger} (W' -W))|\le \Vert W' -W\Vert _{1},\allowbreak a_{0}\ge 1/\allowbreak 2,\allowbreak\) and \(c\ge \sqrt{15}/\allowbreak 4,\allowbreak\) for a fixed \(W' ,\allowbreak\) it must hold that Re \(\operatorname{Tr}((W' )^{\dagger} W)\ge s/\allowbreak 2.\) The real part of each inner product is at most one, so the real part of the \(s/\allowbreak 3\) column is at least 1/4. The probability is at most \(\exp (-c_{2}sD).\)\par
+More explicitly, generate the columns of \(W\) in order. Conditional on all preceding columns, column \(j\) is uniform on a complex sphere of dimension \(d-j+1\). For every fixed unit vector the probability of an absolute inner product at least 1/4 is at most \((1-1/\allowbreak 16)^{d-j},\allowbreak\) by normalizing independent exponential variables. Discard the last \(\lfloor s/\allowbreak 6\rfloor\) columns. Each remaining step has \(d-j+1\ge d/\allowbreak 6,\allowbreak\) and at least \(s/\allowbreak 6\) steps must reach the threshold. A union bound over at most \(2^{s}\) choices of the position set proves the claim. This argument also covers \(s=1\).\par
+If the sphere with any trace norm radius \(\varepsilon\) is not empty, an appropriate parameter \(W'\) within the sphere can be selected for comparison. Therefore, given A, the probability of success for any estimate independent of \(W\) is at most \(\exp (-c_{3}Dr).\) On the calculation below, the information required for measuring all execution records using this small sphere estimate is presented.\par
+\phantomsection\label{sec:argument-30}
+\subsection*{\raggedright\color{ink}Lower bound of conditional information}
+Let the complete classical record be \(Z,\allowbreak\) which includes the random seed of the algorithm itself. Among the real joint distribution and given A, with \(W\) and \(Z\) conditionally independent and the marginal distribution unchanged, the relative entropy equals \(I(W;\allowbreak Z|A).\) Only the bit indicating success is retained, and the relative entropy does not increase. If the actual success probability is at least 1/2, the binary relative entropy can be expressed as\par
+\par\smallskip{\centering\noindent \(I(W;\allowbreak Z|A) \ge c_{4}\) Dr.\par}\smallskip
+The information content here and below is expressed in natural logarithm. The binary entropy is at most ln 2 and can be absorbed by the main term. This argument allows the estimator to additionally know A.\par
+Later, the random parameters will be restricted to favorable events \(G\) with probability \(1-o(1).\) If necessary, those that affect \(P(G|A)\allowbreak <1/\allowbreak 2\)’s A will be removed, and their probability is also \(o(1).\) Thus, given the retained A, the probability of each small particle in the conditional distribution is at most twice the original limit. The original success rate is at least 2/3, and even after conditioning, it remains at least 1/2. Therefore, the lower bound for the same information persists.\par
+The difficulty lies in the fact that many settings can be read repeatedly for low-weight strings. Each of these readings may provide a lot of information. First, these coefficients should be uniformly expressed with the given precision, and only then can the contributions of higher weights yield sufficiently small per-reading information bounds.\par
+\phantomsection\label{sec:argument-31}
+\subsection*{\raggedright\color{ink}Choose coordinates that can be revealed in advance}
+\par\smallskip{\centering\noindent Take an integer \(j\in [0,\allowbreak \lfloor 3n/\allowbreak 4\rfloor ],\allowbreak\) and define\par}\smallskip
+\par\smallskip{\centering\noindent \(N=\sum _{i<j}\allowbreak C(n,\allowbreak i)3^{i},\allowbreak M=\sum _{i\ge j}\allowbreak C(n,\allowbreak i).\)\par}\smallskip
+If \(\alpha \le \theta\) or \(r<n^{8}\) equals \(j=0,\allowbreak N=0,\allowbreak\) or \(M=D;\allowbreak\) otherwise, take the maximum valid value of \(N\le Dr/\allowbreak n^{10},\allowbreak\) which is \(j\).\par
+Here, \(N\) represents the total number of low-weight coordinates, and \(M\) represents the number of subsets that may be used in the high-weight part. The difference between the two determines the final exponent.\par
+For the label \(|v|<j,\allowbreak\) round \(\operatorname{Tr}(P_{v}\rho )\) to the precision \(\xi =1/\allowbreak [(T+1)D^{5}].\) The resulting data is denoted as \(Z_{0}\). If \(\log (T+1)\le n^{2},\allowbreak\) then the number of bits required is \(O(N\allowbreak n^{2})=o(Dr).\) When the number of copies increases, the lower bound for the required copies is automatically established. If setting the lower bound allows \(\log (T+1)\le n^{b},\allowbreak\) simply replace the threshold \(n^{10}\) with \(n^{10+b},\allowbreak\) and all logarithmic error conclusions remain unchanged.\par
+Given A and \(Z_{0},\allowbreak\) how much information can the true state provide about the unknown heavy components? We answer with a bound that holds for all product directions simultaneously. Thus, even if measurements are chosen based on history, no union bound on the measurement paths is required.\par
+\phantomsection\label{sec:argument-32}
+\subsection*{\raggedright\color{ink}High weight residual in any product direction}
+Let \(x=(x_{1},\allowbreak \ldots ,\allowbreak x_{n})\) be a family of vectors within the unit ball of Bloch, \(P(x_{i})=x_{i1}\allowbreak X+x_{i2}\allowbreak Y+x_{i3}\allowbreak Z\). Let \(\tau _{x}=\otimes _{i}\allowbreak (I+P(x_{i}))/\allowbreak 2,\allowbreak\) and let \(\tau _{x}^{\ge j}\) retain only those terms that contain at least \(j\allowbreak P\) factors in the expansion. All Hilbert–Schmidt are orthogonal, hence\par
+\par\smallskip{\centering\noindent \(\Vert \tau _{x}^{\ge j}\Vert _{F}^{2} \le M/\allowbreak D.\)\par}\smallskip
+First, draw a Euclidean network with radius 1/(4n) for each point. The total number of nodes is at most \(\exp (O(n\) log \(n)).\) Taking Haar as the scalar moment bound, \(p=n^{2}\) is used, and using the fixed spectral property of \(\Delta ,\allowbreak\) along with \(o(1)\) as the probability, all nodes are considered\par
+\par\smallskip{\centering\noindent \(|\operatorname{Tr}(\tau _{x}^{\ge j}\allowbreak \Delta )| \le c_{5}\allowbreak n^{2}\allowbreak \varepsilon\allowbreak \sqrt{M/\allowbreak (Dr)}/\allowbreak D.\)\par}\smallskip
+The upper bound is doubled, which holds for all \(x\) simultaneously. In fact, this function is affine for each \(x_{i}\). When the remaining positions are fixed, the norm of the linear part on the unit sphere is at most the total upper bound of the original function, as can be seen by subtracting the opposite points. By replacing each of the \(n\) positions, the total loss is at most the upper bound of 1/4. This argument also applies to the function after subtracting a constant.\par
+Here, the Frobenius norm of the entire high-weight matrix is used, avoiding the possible difference between \(M\) and \(\sqrt{M}\) due to the addition of individual absolute values.\par
+\phantomsection\label{sec:argument-33}
+\subsection*{\raggedright\color{ink}Upper bound on the individual information that can be measured separately}
+If \(r\ge n^{8},\allowbreak\) then apply the same net and scalar moment bounds to \(\rho ,\allowbreak\) so that all \(x\) satisfy \(\operatorname{Tr}(\tau _{x}\rho )\ge 1/\allowbreak (2D)\) simultaneously. The error bound is \(O(n^{2}/\allowbreak (D\sqrt{r})).\) Taking two consistent estimates is an event. Given \(A,\allowbreak Z_{0},\allowbreak\) choose any two possible good states. Their deviation from the center with high weight is controlled by the previous formula. The expected difference for the low-weight part is at most \(2\xi \cdot 4^{n}/\allowbreak D,\allowbreak\) because the absolute values of the Pauli coefficients of \(\tau _{x}\) do not exceed one.\par
+To ensure that the low-weight rounding error is inevitably negligible, \(\xi\) can be multiplied by \(\varepsilon .\) The information overhead remains at the original level. Therefore, for any product state \(\tau _{x},\allowbreak\) the difference between the expected values of the two states is at most\par
+\par\smallskip{\centering\noindent \(\gamma /\allowbreak D,\allowbreak \gamma =c_{6}\allowbreak n^{2}\allowbreak \varepsilon\allowbreak \sqrt{M/\allowbreak (Dr)}.\)\par}\smallskip
+Any nonzero separable effect, when reduced to trace one, is a convex combination of product states. If the trace of the effect of a certain result is \(t_{z},\allowbreak\) the probability difference between the two states at that result is at most \(\gamma t_{z}/\allowbreak D,\allowbreak\) and each probability is at least \(t_{z}/\allowbreak (2D).\) Thus, the relative entropy of the two result distributions is at most its \(\chi ^{2}\) divergence, and further at most\par
+\par\smallskip{\centering\noindent \(\sum _{z}\allowbreak 2\gamma ^{2}\allowbreak t_{z}/\allowbreak D=2\gamma ^{2}.\)\par}\smallskip
+The continuous result can use this bound for any finite binning, and then take the supremum. After updating the posterior based on previous records, all remaining candidates still satisfy the same pairwise bounds.\par
+\phantomsection\label{sec:argument-34}
+\subsection*{\raggedright\color{ink}The lower bound for synthesizing copies from individual information pieces}
+Condition on \(A,Z_0\) and the observed history. Write \(\pi\) for the posterior, \(P_\theta\) for the next-outcome law and \(\bar P=\int P_\theta\,d\pi(\theta)\). The posterior is supported on eligible candidates. Convexity of relative entropy in its second argument gives
+\[
+ \int D(P_\theta\Vert\bar P)\,d\pi(\theta)
+ \le\iint D(P_\theta\Vert P_{\theta'})\,d\pi(\theta')\,d\pi(\theta)
+ \le2\gamma^2.
+\]
+The last step uses the pairwise estimate for the chosen measurement. No bound relative to the uniform outcome law is needed. Indeed, effects \(0.9I,0.1I\) give identical but nonuniform laws for every state. The chain rule charges the information in \(Z_0\) once, then sums these conditional contributions.\par
+
+
+
+
+
+
+\par\smallskip{\centering\noindent \(c_{4}Dr \le o(Dr)+2T\gamma ^{2}.\)\par}\smallskip
+therefore\par
+\par\smallskip{\centering\noindent \(T \ge c_{7}\allowbreak D^{2}\allowbreak r^{2}/\allowbreak (n^{4}\allowbreak \varepsilon ^{2}\allowbreak M).\)\par}\smallskip
+When \(j=0,\allowbreak\) even if \(r\) is large, there is no one who can reveal it in advance. In the high-rank region, taking advantage of the fact that \(N\) is much smaller than Dr, the low-weight parts are obtained almost for free. This is the reason for the additional exponential cost.\par
+This reasoning applies to any separable POVM, including measurements chosen based on previous classical results, without restricting the number of results. Devices using coherent quantum memory between iterations are not included in this model. The situation where the probability of the true result at low rank may be arbitrarily close to zero, and the denominators become unavailable, is also considered below.\par
+\phantomsection\label{sec:argument-35}
+\subsection*{\raggedright\color{ink}Avoid division by very small probabilities during low rank times}
+When \(r<n^{8},\allowbreak j=0,\allowbreak \rho _{0}=\mathrm{UU}^{\dagger} /\allowbreak r.\) Write \(\sigma =\mathrm{WW}^{\dagger} /\allowbreak r.\) Using the scalar moment bound and the same network, good events can be obtained for all product states and all normalized separable effects \(E\)\par
+\par\smallskip{\centering\noindent \(w=\operatorname{Tr}(E\sigma )\le c_{8}\allowbreak n^{2}/\allowbreak D.\)\par}\smallskip
+Let \(u=\operatorname{Tr}(E\rho _{0}).\) Given A, use the known \(c^{2}\rho _{0}+\tau ^{2}\allowbreak I/\allowbreak D\) as a reference, where \(c=\sqrt{1-\tau ^{2}}.\)\par
+Due to the inequality of Cauchy for the cross-term, the difference between the true expectation and the reference expectation is at most\par
+\par\smallskip{\centering\noindent \(\tau ^{2}(w+1/\allowbreak D)+2c\tau \sqrt{uw}.\)\par}\smallskip
+After squaring and dividing by \(c^{2}u+\tau ^{2}/\allowbreak D,\allowbreak\) the first term contributes at most a constant times \(\tau ^{2}\allowbreak n^{4}/\allowbreak D,\allowbreak\) and the second term contributes at most a constant times \(\tau ^{2}w.\) Multiplying by the trace of each effect and summing up, all measured single-sample relative entropies equal \(O(\varepsilon ^{2}n^{4}).\) For any given history time, the average relative entropy to the reference distribution is always an upper bound on mutual information.\par
+The chain rule likewise gives \(T\ge c' Dr/\allowbreak (\varepsilon ^{2}n^{4}).\) Since \(r<n^{8}\) this differs from \(Dr^{2}/\allowbreak \varepsilon ^{2}\) by at most a polynomial factor. This branch is independent of the existing collective-measurement lower bound.\par
+\phantomsection\label{sec:argument-36}
+\subsection*{\raggedright\color{ink}How many different settings should be selected}
+Now focusing on the product orthogonal basis. Each new configuration is specified by \(n\) roots on an arbitrary axis. The product expectation corresponding to each high-weight support \(S\) of the configuration, plus the revealed low-weight Pauli expectation, allows obtaining the entire result distribution through binary Fourier inversion. The expectation in the low-weight direction is a linear combination of at most \(3^{n}\) known coefficients, with absolute values at most one.\par
+Consider a simulator. It first obtains \(Z_{0},\allowbreak\) and then, upon encountering a new setting, it requests \(M\) rounding values with a high weight expectation from the responder who knows the true state. Both parties share all randomness, so they can calculate the next setting without transmitting any additional continuous parameters. Repeated settings only refer to the old table. Using the aforementioned \(\xi\) and multiplying by \(\varepsilon ,\allowbreak\) the error of each resulting probability is at most \(3^{n}\allowbreak \xi .\) After setting negative values to zero and normalizing, the total variation per instance is at most \(2D\cdot 3^{n}\allowbreak \xi .\)\par
+By coupling step by step according to the same history, the total probability of \(T\) failures is \(o(1).\) If the budget of the real algorithm is limited to the possible history, the simulator can stop directly after reaching the budget. There is still at least a probability of 1/2 for success events. The simulation records are functions of independent common randomness and at most \(K\) responses. Therefore\par
+\par\smallskip{\centering\noindent \(c\) Dr \(\le\allowbreak O((N+\mathrm{KM})\allowbreak \log (\mathrm{DT}/\allowbreak \varepsilon )).\)\par}\smallskip
+This holds for any adaptive rule. In particular, given \(K\ge Dr/\allowbreak [M\allowbreak \operatorname{poly}(n)],\allowbreak\) where the polynomial allows growth bounded by \(\log (T+1).\)\par
+\phantomsection\label{sec:argument-37}
+\subsection*{\raggedright\color{ink}Why do the lower and upper bounds meet?}
+When \(\alpha \le \theta\) takes \(j=0,\allowbreak\) then \(M=D\) is obtained, which is a branch of \(g(\alpha )=\alpha .\) If \(\alpha >\theta ,\allowbreak\) the binomial coefficient boundary indicates\par
+\par\smallskip{\centering\noindent \(j/\allowbreak n=u(\alpha )+O(\sqrt{(\log n)/n}).\)\par}\smallskip
+For \(1\le j\le 3n/4\), let \(N=\sum_{i=0}^{j-1}\binom ni3^i\). The summands are increasing, so the last one bounds \(N\) below and \(j\) times that term bounds it above. Hence \(\log_2 N=nh((j-1)/n)+O(\log n)\). Near the peak \(N\) is at least \(4^n\) divided by a polynomial. Comparing the budgets at \(j\) and \(j+1\) yields \(h(j/n)=1+\alpha+O((\log n)/n)\). For \(\alpha\le1-\kappa\) inversion on the increasing branch gives error \(O_\kappa((\log n)/n)\).\par
+There is again \(\log _{2}\allowbreak M=nH(\max (1/\allowbreak 2,\allowbreak j/\allowbreak n))+O(\log \allowbreak n).\) Therefore, each lower bound above is written in binary form, yielding\par
+\par\smallskip{\centering\noindent \(\log _{2}\allowbreak K \ge n\allowbreak g(\alpha )-o(n),\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\log _{2}(T\allowbreak \varepsilon ^{2}) \ge n\allowbreak [1+\alpha +g(\alpha )]-o(n).\)\par}\smallskip
+When \(\alpha \le 1-\kappa ,\allowbreak\) the error is only \(O_{\kappa}(\log \allowbreak n).\) Here, the argument based on finite precision communication is not applied to infinite precision probabilities. Conversely, the noise-free dimension count is not directly regarded as a lower bound under finite samples. The main theorem is thus proven.\par
+\phantomsection\label{sec:argument-38}
+For each nonempty weight layer of \(n=1\) to 4, the program directly constructs a Hermitian Pauli matrix, and examines the Bell basis actions for both block orders, resulting in a total of 2,504 eigenvector pairs. Additionally, all 5,910 combinations of settings and results are generated item by item (counted repeatedly per layer), and the Born weighted sum and the second moment of the uniform results are evaluated. Here, the expression is in Gaussian integer form; after removing the common denominator, they are equal item by item within the precision range.\par
+For each \(w\) of \(2\le n\le 64,\allowbreak\) sum the intersection counts and recalculate \(L\allowbreak f_{s}\). Then perform 87,360 integer recurrence checks. Subsequently, use weight (1000,17,17,1) to filter neighbors, and iterate over all retained labels of \((n,\allowbreak w,\allowbreak m)=(20,\allowbreak 11,\allowbreak 2)\) and (40,21,3), with 1,771 and 273,901 respectively. In these tests, neighbors of the larger eigenvalue will exceed the central minimum eigenvalue.\par
+These finite checks test the layer counts, the operator identities and the selection of neighboring subspaces.\par
+
+
+\clearpage\phantomsection\label{sec:argument-39}
+\subsection*{\raggedright\color{ink}Why eigenvalue ordering alone can fail}
+Consider the five-qubit code with stabilizer generators \(XZZXI\), \(IXZZX\), \(XIXZZ\) and \(ZXIXZ\). Let \(\Pi\) project onto their joint \(+1\) eigenspace, and set \(\bar Z=Z^{\otimes5}\). The sixteen projections \(P_e\Pi P_e\), including \(P_0=I\) and the fifteen weight-one Pauli errors, have rank two and mutually orthogonal ranges. This follows from the distinct syndromes, or directly by multiplying the projections. Define
+\[
+ \rho=\frac12\Pi\left(I+\frac78\bar Z\right),\qquad
+ Y=\rho+\frac1k\sum_{|e|=1}P_e\rho P_e,\qquad k\in\{4,5,6\}.
+\]
+
+
+The logical operator \(\bar Z\) commutes with \(\Pi\) and anticommutes with the logical \(X^{\otimes5}\), so its two eigenvalues on the code space are \(1\) and \(-1\). Thus \(\rho\) has nonzero eigenvalues \(15/16\) and \(1/16\). Each neighboring block of \(Y\) contributes \(15/(16k)\) and \(1/(16k)\). Since \(15/(16k)>1/16\), truncation to the two largest eigenvalues discards one direction of the code space. For each \(k\), the numerical check instead computes the positive part, subtracts it from each neighbor, takes positive parts again, and applies rank reduction and normalization. The resulting trace norm error is below \(10^{-9}\).\par
+This floating-point test is evaluated independently for post-processing. It does not simulate random eigenbasis or sampling errors. The above recursive, finite-layer, and operator checks help identify phase and normalization errors, and all asymptotic quantifiers remain the responsibility of the proof.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Jayadev Acharya, Abhilash Dharmavarapu, Yuhan Liu, Nengkun Yu. \emph{Pauli measurements are not optimal for single-copy tomography}. \href{https://arxiv.org/abs/2502.18170}{arXiv:2502.18170}. \href{https://arxiv.org/pdf/2502.18170\#page=2}{p.~2}.
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \url{https://arxiv.org/abs/2611.23827}
+\item Sabee Grewal, Meghal Gupta, William He, Aniruddha Sen, Mihir Singhal. \emph{Nearly Time-Optimal Pure State Tomography with Pauli Measurements}. \url{https://arxiv.org/abs/2601.04444}
+
+\end{enumerate}\endgroup
+\end{document}

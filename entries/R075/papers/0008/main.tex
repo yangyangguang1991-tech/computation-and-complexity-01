@@ -1,0 +1,422 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,hyperref}
+\usepackage[margin=26mm]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\pp}{\mathcal P}
+\setlength{\emergencystretch}{1em}
+\title{Purity estimation through a fixed family of small quantum subspaces}
+\author{Yang-Guang Yang}
+\date{}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend a fixed-vector lower bound to a finite family of subspaces
+of bounded dimension. Encoders may perform arbitrary quantum operations
+on the allowed compressions and the referee may retain quantum outputs.
+For bounded frame operator and bounded sum of fourth powers of
+cross-subspace overlaps, the optimal order for a suitable family at
+fixed small accuracy is $D/\log D$. Two ingredients are a comparison
+of Gaussian Poisson experiments on symmetric tensor powers and a
+positive matrix-valued moment-matching construction.
+\end{abstract}
+
+\section{Access model}
+Fix isometries $E_i:\mathbb C^{r_i}\to\mathbb C^D$,
+$1\le r_i\le r$, $1\le i\le M$. Assume
+\[
+ \left\|\sum_i E_i E_i^*\right\|_{\op}\le C,\qquad
+ F=\sum_{i\ne j}\|E_i^*E_j\|_{\rm F}^4.
+\]
+Both $C\ge1$ and $r$ are fixed. We have $\sum_i r_i\le CD$.
+At each step a fresh copy passes through a trace-preserving channel
+of the form
+\begin{equation}\label{eq:channel}
+              \mathcal A(X)=\sum_i\mathcal L_i(E_i^*X E_i)
+\end{equation}
+with completely positive maps $\mathcal L_i$. The specified maps
+may depend measurably on earlier classical information. The referee may
+retain the resulting quantum systems and perform joint operations.
+There is no coherent interaction of a fresh input with earlier systems
+before the channel. Classical outputs can be included as orthogonal
+flags. The isometries are fixed before the unknown state is chosen.
+
+\begin{theorem}
+For $0<\eps\le1/1024$ every such protocol estimating $\tr(\rho^2)$
+within $\eps$ with probability at least $2/3$ for every state requires
+\[
+             \Omega_{C,r}\!\left(\frac{D}{\log D+F}\right)
+\]
+copies as $D\to\infty$. The same holds for estimation of
+$\tr(\rho\sigma)$ in total copies. In particular $F=O(\log D)$
+suffices for the $D/\log D$ lower bound.
+\end{theorem}
+The fixed-basis construction in \cite{companion} attains the latter
+order at fixed accuracy for some families with $r_i=1$ and bounded
+$F$. In contrast to a fixed list of measurement vectors, the model
+allows a continuum of measurement directions within each subspace.
+It also permits transmitting the compressed state itself along with
+a subspace label whenever the compressions define an instrument.
+
+\section{Poisson experiments with quantum outputs}
+For a positive matrix $B$ define the density operator
+\[
+       \pp(B)=\bigoplus_{n\ge0} e^{-\tr B}\frac{B^{\otimes n}}{n!}.
+\]
+It consists of a Poisson count with mean $\tr B$ and that many
+copies of $B/\tr B$ when the count is positive. Independent
+$\pp(B),\pp(H)$ can simulate $\pp(B+H)$ by randomly interleaving
+the two lists and forgetting their origins. This follows from the
+binomial expansion over ordered tensor positions. On the support of
+a positive definite reference $H$,
+\[
+ \tr\big(\pp(B)^2\pp(H)^{-1}\big)
+ =\exp\big(\tr((B-H)^2H^{-1})\big)
+\]
+by summing the exponential series. For products of these experiments
+the traces multiply. If the sum of the exponents is $x$, half trace
+norm distance is bounded by $\min\{1,\sqrt{e^x-1}/2\}=O(\sqrt x)$.
+Indeed for states $P,Q$, the Hilbert--Schmidt Cauchy--Schwarz bound
+gives $\|P-Q\|_1^2\le\tr(P^2Q^{-1})-1$ on the support of $Q$.
+In countable direct sums one may apply the same inequality to finite
+truncations of $P-Q$ and pass to the limit.
+
+Given $\bigotimes_i\pp(T E_i^*\rho E_i)$, draw independent uniform
+arrival times on $[0,T]$ conditional on the counts and order the
+systems by arrival time. For any fixed channel \eqref{eq:channel},
+trace preservation implies
+$\sum_i E_i\mathcal L_i^*(I)E_i^*=I$, so each
+$\mathcal L_i^*(I)\preceq I$. Realize $\mathcal L_i$ as the success
+branch of an instrument on each type-$i$ input. Discard failures.
+The accepted rate is one and the accepted state, after forgetting
+its type, is $\mathcal A(\rho)$. The procedure simulates the
+protocol by continuing with each newly selected channel. Conditional
+on $\rho$, future arrivals are fresh after each stopping time, and
+the accepted waiting times are independent mean-one exponentials.
+Thus any protocol using at most $T/2$ copies is simulated up to
+probability $o(1)$ if $T\to\infty$.
+
+\section{Gaussian comparison on symmetric powers}
+Let $g$ be a standard circular complex Gaussian in $\mathbb C^D$,
+$x_i=E_i^*g$ and $m=\sum_i r_i$. Let
+$G=(E_i^*E_j)_{ij}$, so $x=(x_i)_i$ has covariance $G$, and put
+$A=G-I_m$. Define
+\[
+ P=\E_g\bigotimes_i\pp(zx_ix_i^*),\qquad
+ Q=\bigotimes_i\E_g\pp(zx_ix_i^*).
+\]
+The reference uses independent Gaussian vectors in the different
+subspaces. Both operators are supported on
+$\bigotimes_i\bigoplus_{n_i\ge0}\sym^{n_i}\mathbb C^{r_i}$.
+
+\begin{lemma}\label{lem:gaussian}
+For sufficiently small $z$ and $z\sqrt F$ depending on $C,r$,
+\[
+                       \tr(P^2 Q^{-1})-1\lesssim_{C,r} z^2 F.
+\]
+\end{lemma}
+\begin{proof}
+For a matrix $B$ on $\mathbb C^m$ write
+$\Gamma(B)=\bigoplus_{k\ge0}\sym^k B$ for its action on the
+symmetric tensor powers, using the operator on each homogeneous
+degree. These operators multiply degree by degree and
+$\tr\Gamma(B)=\det(I-B)^{-1}$ when $\|B\|_{\op}<1$,
+as follows by triangularizing $B$ and summing geometric series.
+Use the standard decomposition
+\[
+  \sym^k\left(\bigoplus_i\mathbb C^{r_i}\right)=
+  \bigoplus_{|\mathbf n|=k}\bigotimes_i\sym^{n_i}\mathbb C^{r_i}
+\]
+and write $\Pi_{\mathbf n}$ for each summand projection.
+The identification uses normalized symmetrization, so the projection
+of $x^{\otimes k}/\sqrt{k!}$ identifies with
+$\bigotimes_i x_i^{\otimes n_i}/\sqrt{n_i!}$ by the multinomial
+formula.
+
+Put $p=z/(1+z)$ and $K=zG(I+zG)^{-1}$. Then
+\[
+ P=\sum_{\mathbf n}\Pi_{\mathbf n}
+         \frac{\Gamma(K)}{\det(I+zG)}\Pi_{\mathbf n},\qquad
+ Q=(1+z)^{-m}\Gamma(pI_m).
+\]
+Indeed at total degree $k$ integrate
+$e^{-z\|x\|^2}z^k(x x^*)^{\otimes k}/k!$ before the projections.
+In an eigenbasis of $G$, independent coordinate phases kill
+off-diagonal entries in the occupation basis. Each eigenvalue $s$
+and occupation number $j$ contributes
+$(zs)^j/(1+zs)^{j+1}$ by exponential integration. This also handles
+zero eigenvalues. Taking all eigenvalues equal to one gives $Q$.
+
+Projection onto the count blocks is averaging conjugation by
+$\Gamma(Z)$ for independent uniform phases
+$Z=\bigoplus_i e^{\mathrm i\phi_i}I_{r_i}$.
+Since $Q$ is scalar in each total degree, two independent phase
+averages in the square reduce to a single relative phase. Thus
+\begin{align*}
+ \tr(P^2Q^{-1})
+ &=\frac{(1+z)^m}{\det(I+zG)^2}
+     \E_Z\det(I-p^{-1}KZKZ^*)^{-1}\\
+ &=\E_Z\det(I-p A Z A Z^*)^{-1}\\
+ &=\sum_{\mathbf n}p^{|\mathbf n|}
+       \|\Pi_{\mathbf n}\Gamma(A)\Pi_{\mathbf n}\|_{\rm F}^2.
+\end{align*}
+For the second equality multiply the matrix in the first determinant
+on the left by $I+zG$ and on the right by $I+zZGZ^*$. The product
+equals $(1+z)(I-p A Z A Z^*)$. The final equality expands the
+symmetric-power trace and averages the phases, using $A=A^*$.
+All displayed series converge absolutely for sufficiently small $z$
+because $p^{-1}\|K\|_{\op}^2<1$ and $p\|A\|_{\op}^2<1$.
+
+Let $U=\bigoplus_iU_i$ with independent Haar $U_i\in U(r_i)$.
+Schur orthogonality for the product group gives
+\[
+ \E_U|\det(I+aAU)|^{-2}
+ =\sum_{\mathbf n}\frac{a^{2|\mathbf n|}}{d_{\mathbf n}}
+       \|\Pi_{\mathbf n}\Gamma(A)\Pi_{\mathbf n}\|_{\rm F}^2,
+ \qquad
+ d_{\mathbf n}=\prod_i\dim\sym^{n_i}\mathbb C^{r_i}.
+\]
+To see this, expand the trace degree by degree. Each block acts
+irreducibly and inequivalent blocks have different central
+characters. Irreducibility also follows directly by projecting to
+individual occupation vectors using diagonal phases and using
+two-coordinate rotations to transfer one occupation at a time
+within each subspace. The integrated squared trace of a fixed
+coefficient matrix times an irreducible unitary is its squared
+Frobenius norm divided by the dimension.
+As $d_{\mathbf n}\le r^{|\mathbf n|}$, taking $a^2=pr$ bounds
+$\tr(P^2Q^{-1})$ from above.
+
+For completeness, this last Haar integral is controlled by the
+scalar phase method in \cite{companion,plus}. Write $U=HZ_0$ with
+$H$ independently block Haar and $Z_0$ consisting of independent
+phases in all $m$ individual coordinates. Conditionally on $H$ the
+matrix $B=AH$ has zero diagonal since $A_{ii}=0$ in blocks,
+operator norm at most $C+1$, and
+\[
+                  \sum_{u,v}|B_{uv}|^4
+                  \le\sum_{i\ne j}\|A_{ij}\|_{\rm F}^4=F .
+\]
+The determinant bound in \cite[Section 2]{plus} applies conditionally
+on $H$ without any Hermitian symmetry assumption on $B$. We detail
+the fourth-moment estimate to emphasize that entries within blocks
+may be dependent. Set $R=(I+aBZ_0)^{-1}B$, $J_{uv}=|R_{uv}|^2$
+and $f=-2\operatorname{Re}\log\det(I+aBZ_0)$. The convergent
+series give $\E R=B$ and $\E f=0$, with expectations over $Z_0$.
+Because $\partial_{\phi_k}R_{uv}=-\mathrm i a(Z_0)_{kk}R_{uk}R_{kv}$,
+the Gaussian rotation inequality of \cite[Section 2]{companion} gives
+\[
+ \E|R_{uv}-B_{uv}|^4\le c a^4\E\big[((J^2)_{uv})^2\big].
+\]
+Here phases are generated from independent scalar Gaussians by the
+normal distribution function, and $J^2$ is the matrix product.
+For each realization, the row and column sums of $J$ are bounded by
+$\|R\|_{\op}^2\le4(C+1)^2$. Thus
+\[
+ \E\|J\|_{\rm F}^2\le8F+8c a^4\E\|J^2\|_{\rm F}^2
+ \le8F+128c a^4(C+1)^4\E\|J\|_{\rm F}^2.
+\]
+For sufficiently small $a$ this gives $\E\|J\|_{\rm F}^2\le16F$.
+The zero mean of $R_{uu}$ and Gaussian Poincar\'e give
+$\sum_u\E|R_{uu}|^2\lesssim a^2\E\sum_{u,v}J_{uv}J_{vu}
+ \lesssim a^2 F$.
+Consequently $\E\|\nabla f\|^2\lesssim a^4 F$, and the Hessian of
+$f$ is $O_C(a)$ in operator norm by the row and column bounds on
+$|R_{uv}R_{vu}|$ and the chain rule. The gradient-moment
+interpolation in \cite[Section 2]{plus} therefore gives
+$\E e^f\le\exp(O_C(a^4 F))$. All bounds are uniform in $H$.
+Averaging over $H$ and using $a^2=pr\le rz$ gives
+\[
+                \tr(P^2Q^{-1})\le\exp(O_{C,r}(z^2 F)).
+\]
+Subtracting one proves the claimed comparison for small $z\sqrt F$.
+\end{proof}
+\section{Positive matrix-valued contamination}
+Fix $s\le r$, let $x$ be a standard circular complex Gaussian in
+$\mathbb C^s$, and set $Y=\gamma(xx^*-I_s)$ with $\gamma=1/8$.
+
+\begin{lemma}\label{lem:contam}
+For any fixed $\eta_*>0$ and integer $n\ge3$ there are random
+positive semidefinite matrices $W_0,W_1$ of size $s$ with common
+mean $M_s\preceq\eta_* I_s$, uniformly bounded second Frobenius
+moments and $\|\tr W_b\|_{L^n}\lesssim_{r,\eta_*}n^2$.
+For independent $W_1,Y$, the laws of $W_0$ and $W_1+Y$ agree on
+all real polynomials of total degree at most $n$ in their entries.
+\end{lemma}
+\begin{proof}
+Choose a real basis $B_1,\ldots,B_d$ of the Hermitian matrices,
+$d=s^2$, with $I\preceq B_i\preceq3I$. For instance use $2I$ and
+$2I$ plus each element of a Frobenius orthonormal traceless basis.
+Identify a vector $u$ with the matrix $\sum_i u_i B_i$.
+The coordinate vector $y$ of $Y$ has mean zero and an exponential
+moment of $\|y\|_1$ at some positive argument depending only on $r$.
+
+Use the scalar nodes $\{0\}\cup\{La:a\in\mathcal A\}$ of
+\cite[Section 3]{companion} with
+$\mathcal A=\{j^2:1\le j\le n\}\cup\{2,3\}$ and $L$ large.
+Let $\ell_a$ be the univariate cardinal polynomials including $a=0$.
+For multi-indices $\alpha\in(\{0\}\cup\mathcal A)^d$ define
+$L_\alpha(u)=\prod_i\ell_{\alpha_i}(u_i)$.
+We leave the origin fixed and translate every other grid node
+by the \emph{same} bounded vector $t$, $\|t\|_1\le1$. The following
+polynomials are cardinal on the resulting grid,
+\[
+ \widetilde L_0^t(u)=L_0(u-t)/L_0(-t),\qquad
+ \widetilde L_\alpha^t(u)=L_\alpha(u-t)
+               -L_\alpha(-t)\widetilde L_0^t(u)\quad(\alpha\ne0).
+\]
+This follows by substitution, with $L_0(-t)$ bounded away from zero
+for large $L$. They span the same tensor-product polynomial space,
+which contains all polynomials of total degree at most $n$.
+
+Set $c_\alpha(t)=\E_y\widetilde L_\alpha^t(y)$. Uniformly in $n,t$,
+\[
+ |c_\alpha(t)|\le K_r L^{-2}
+       \prod_{i:\alpha_i>0}\alpha_i^{-3}\quad(\alpha\ne0),
+ \qquad c_0(t)\ge1/2.
+\]
+Here are details of the estimate. The scalar product bound for the
+square nodes and the two extra nodes in \cite[Section 3]{companion}
+gives
+\[
+ \ell_a(v)=\beta_a v\prod_{b\in\mathcal A,\ b\ne a}(1-v/(Lb)),
+ \quad |\beta_a|\lesssim L^{-1}a^{-3}
+\]
+for $a>0$, and $\ell_0$ is the full product without the linear
+prefactor. Each such product has magnitude at most
+$\exp(c|v|/L)$ and differs from one by at most
+$(c|v|/L)\exp(c|v|/L)$ since $\sum_b b^{-1}=O(1)$.
+If at least two coordinates of $\alpha$ are positive, their
+prefactors give the required $L^{-2}$ directly, including the
+correction at $-t$. If just coordinate $i$ is positive, replacing
+the products and $\widetilde L_0^t$ by one leaves the linear term
+$\beta_{\alpha_i}y_i$ of mean zero. The product error bounds
+give the extra factor $L^{-1}$ in expectation by the exponential
+moment. Sum over $\alpha\ne0$ and use partition of unity for $c_0$.
+
+Let $t$ now be drawn from the law of $y$ conditional on
+$\|y\|_1\le1$, an event of probability $p_*>0$.
+Indeed when $x=0$ the first coordinate of $y$ is $-\gamma/2$
+and all others are zero, so a neighborhood of zero suffices.
+Use a fresh independent copy in $c_\alpha(t)$. The signed measure
+\[
+ \nu=\E_t\left[c_0(t)\delta_0+
+               \sum_{\alpha\ne0}c_\alpha(t)\delta_{L\alpha+t}\right]
+\]
+matches the moments of $Y$ through order $n$.
+Give $W_1$ mass $\pi_\alpha=2K_r L^{-2}
+ \prod_{i:\alpha_i>0}\alpha_i^{-3}/p_*$
+at each $L\alpha$, $\alpha\ne0$, and the remaining mass $\pi_0$
+at zero. Define
+\[
+             \Law(W_0)=\pi_0\nu+
+                   \sum_{\alpha\ne0}\pi_\alpha\Law(L\alpha+Y).
+\]
+Each negative contribution from $\nu$ is dominated by the conditional
+portion of its corresponding shifted law. Crucially the translation
+is common to all coordinates even when some $\alpha_i$ are zero.
+For $\alpha\ne0$ the matrix $L\alpha$ dominates $LI$ and $Y\succeq
+-\gamma I$, so the resulting probability law is supported on positive
+matrices. The moment identities follow by interpolation and independence.
+The mean of $W_1$ has operator norm $O_r(1/L)$ and its second moment is
+bounded by summing the product weights, using
+$\sum_{a\in\mathcal A}a^{-1}=O(1)$. Its trace is at most
+$3dLn^2$. Taking $L$ large and using the moment identities and
+$\|\tr Y\|_{L^n}=O_r(n)$ proves all assertions.
+\end{proof}
+
+\section{Proof of the theorem}
+Take $n=\lceil4\log D\rceil$ and use Lemma~\ref{lem:contam}
+independently in each subspace with $\eta_*=1/(8C)$.
+Write $W_{bi}$ for the matrices and $M_i$ for their means.
+Independently draw the common $g$ of Lemma~\ref{lem:gaussian}.
+Use the trace-one priors
+\begin{align*}
+ H_b&=\sum_i E_i(W_{bi}-M_i)E_i^*,\\
+ h_b&=b\gamma(\|g\|^2/D-1)+\tr H_b/D,\\
+ \rho_b&=D^{-1}\big((1-b\gamma-h_b)I+b\gamma gg^*+H_b\big),
+ \qquad b=0,1 .
+\end{align*}
+Replace the state by $I/D$ if $|h_b|>1/4$. On the good event
+it is positive because $H_b\succeq-I/8$. Independence gives
+$\E h_b^2=O_{C,r}(1/D)$ and $\E\|H_b\|_{\rm F}^2=O_{C,r}(D)$.
+As a result the purities converge in probability to zero and
+$\gamma^2$, respectively.
+
+Put $\lambda=c_{C,r}/(\log D+F)$ and $T=\lambda D$.
+In the Poisson experiment replace the intensity matrices
+$T E_i^*\rho_b E_i$ by
+\[
+               \lambda X_{bi}=\lambda\big((1-b\gamma)I+
+                 b\gamma x_ix_i^*+W_{bi}-M_i\big),
+ \qquad X_{bi}\succeq I/2 .
+\]
+Before exceptional replacement the difference divided by $\lambda$ is
+\[
+ -h_b I+\sum_{j\ne i}
+ E_i^*E_j(W_{bj}-M_j)E_j^*E_i.
+\]
+The sum over $i$ of expected squared Frobenius norms is
+$O_{C,r}(1+F)$ by independence of the centered summands and
+$\|RWR^*\|_{\rm F}\le\|R\|_{\rm F}^2\|W\|_{\rm F}$.
+Using the product comparison in Section 2 conditionally on
+the good event, then averaging and adding the exceptional probability,
+costs $O_{C,r}(\sqrt{\lambda(1+F)})+O_{C,r}(1/D)$ in half trace norm.
+The resulting latent variables have their original unconditioned laws.
+
+For $b=1$ separate the Gaussian contribution using the interleaving
+channel in Section 2. Lemma~\ref{lem:gaussian} at $z=\lambda\gamma$
+allows independent Gaussians in different subspaces at cost
+$O_{C,r}(\lambda\sqrt F)$.
+We are left with products of mixtures of $\pp(\lambda X)$ where the
+two choices within each subspace are
+\[
+                   X_0=I-M_i+W_{0i},\qquad
+                   X_1=I-M_i+W_{1i}+Y .
+\]
+The two positive matrices have matching moments through degree $n$
+and $\|\tr X_b\|_{L^n}\le A_{C,r} n^2$.
+In the block of count $j<n$, expand the exponential in
+$\pp(\lambda X_b)$ through order $n-1-j$.
+All terms cancel on taking the difference of expectations:
+each is a polynomial of total degree at most $n-1$.
+The trace norm of the remainder for either law is bounded by
+$\E(\lambda\tr X_b)^n/(j!(n-j)!)$ because
+$\|X_b^{\otimes j}\|_1=(\tr X_b)^j$. For counts at least $n$,
+use the factorial moment bound $\E(\lambda\tr X_b)^n/n!$.
+A telescoping product estimate costs at most
+$2M(2e A_{C,r}\lambda n)^n=o(1)$ after decreasing $c_{C,r}$.
+
+Choose $c_{C,r}$ small enough that the two final experiment
+states have half trace norm distance below $1/5$ for sufficiently
+large $D$. If $T$ exceeds an absolute constant, a Poisson tail
+bound makes the simulation error below $1/40$ under either prior
+for protocols using at most $T/2$ copies. This contradicts an
+acceptance gap at least $1/3-o(1)$ obtained by thresholding a
+successful purity estimate. When $T$ is bounded by that absolute
+constant, the lower bound follows from the need for at least one
+copy. Taking the inputs equal proves the two-state claim.
+\hfill$\square$
+
+\begin{thebibliography}{2}
+\bibitem{companion}
+Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R075}{R075},
+\emph{The cost of estimating purity from a fixed collection of bases}.
+\bibitem{plus}
+Companion paper to \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R075}{R075},
+\emph{Growing fourth-power overlap budgets in fixed-dictionary purity
+estimation}.
+\end{thebibliography}
+\end{document}

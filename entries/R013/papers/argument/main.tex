@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R013. The quantum graph speed and three colors},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R013}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Pauli graphs and coloring\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R013}{R013}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}The quantum graph speed and three colors\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+The normalized exponent for quantum h-bar-perfect graphs is either 1/2 or 2/3. The latter is equivalent to including every three-colorable graph, equivalently every member \(F_{N}\) of the three-basis family for all \(N\).
+\end{abstract}
+\noindent\textbf{Keywords.} pauli graphs and coloring, realizing a coloring.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Equal counting exponents for perfect and h-perfect graphs}
+With normalization \(N=\binom{n}{2},\allowbreak\) perfect and h-perfect graphs both have counting entropy 1/2. This refutes the proposed strict inequality in Xu et al., arXiv:2511.13531v1, Section \(V,\allowbreak\) (16). The counting entropy of \(\hbar\)-perfect graphs must be either 1/2 or 2/3. The distinction between \(h\) and \(\hbar\) is essential.\par
+\subsection*{\raggedright\color{ink}Definitions and the proposed chain of counting exponents}
+Section \(V\) (PDF page 9) of the cited paper proposes formula (16) after discussing the number of different graph classes, and assumes that the optimal exponent constant satisfies the following strict chain. Here, according to the asymptotic expressions used later in the same paper, let \(c\mathcal{P}=\operatorname{lim}\allowbreak \log _{2}|\mathcal{P}_{n}|/\allowbreak N\) and \(\mathcal{P}_{n}\) be the labeled graphs of the class on the vertex set \([n]\).\par
+Equation~(16) proposes the chain \(\tfrac12\le c_{\mathrm{perfect}}<c_{h\text{-perfect}}<c_{\hbar\text{-perfect}}<1\).\par
+The first strict inequality fails. In fact,\par
+\[c_{\mathrm{perfect}}=c_{h\text{-perfect}}=\tfrac12,\qquad c_{\hbar\text{-perfect}}\in\{\tfrac12,\tfrac23\}.\]
+Therefore, the original strict chain has been refuted; there is no need to determine the value of the last constant in advance.\par
+A graph is perfect if every induced subgraph has chromatic number equal to clique number. Write \(\mathrm{STAB}(G)\) for the convex hull of independent-set indicators. A graph is h-perfect if \(\mathrm{STAB}(G)\) is described by nonnegativity, the clique inequalities \(\sum_{v\in K}x_{v}\le 1\) and the odd-cycle inequalities \(\sum_{v\in C}x_{v}\le (|C|-1)/\allowbreak 2.\) It is \(\hbar\)-perfect if \(\beta (G,\allowbreak w)=\alpha (G,\allowbreak w)\) for all \(w\ge 0.\) Here \(\beta\) maximizes the weighted sum of squared expectations for Pauli observables with the prescribed anticommutation graph, and \(\alpha\) is the maximum independent-set weight. These three definitions are distinct.\par
+The computational significance lies in the fact that these classes connect classical independent set polyhedra, quantum uncertainty, and Pauli measurement complexity. Classes that are strictly contained may have the same quadratic leading exponent; even with a larger finite number of elements, this exponent is not necessarily larger.\par
+\subsection*{\raggedright\color{ink}Uniquely uses the external counting theorem}
+Let \(H(r,\allowbreak s)\) denote the graphs whose vertices can be partitioned into \(s\) cliques and \(r-s\) independent sets, allowing empty parts. For a hereditary class \(\mathcal{P}\) define \(r(\mathcal{P})=\max \{r:\allowbreak\) by requiring that some \(H(r,\allowbreak s)\) be wholly contained in \(\mathcal{P}\}.\) The Alekseev–Bollobá s–Thomason counting theorem, stated explicitly in the paper Alon–Balogh–Bollobá s–Morris, gives:\par
+\par\smallskip{\centering\noindent \(|\mathcal{P}_{n}| = 2^{(1-1/\allowbreak r(\mathcal{P})+o(1))N}.\)\par}\smallskip
+We invoke the Alekseev--Bollobás--Thomason counting theorem. The calculations below determine the graph parameters needed for that application, including explicit obstructions and separating points. Excluding every partition type with \(r\) groups also excludes all higher types, because the extra groups may be empty.\par
+To determine the exponent for h-perfect graphs, start with the cycle 0–1–2–3–4–0. Add vertex 5 adjacent to 0,1,4. Thus 5 is a true twin of 0. The graph \(F\) is a known small obstruction to h-perfection. The following calculation verifies it directly.\par
+{\small\noindent\hspace*{1em}\(E(F) = \{01,\allowbreak 12,\allowbreak 23,\allowbreak 34,\allowbreak 40,\allowbreak 05,\allowbreak 15,\allowbreak 45\}\)\par}
+{\small\noindent\hspace*{1em}\(x = (1/\allowbreak 4,\allowbreak 1/\allowbreak 2,\allowbreak 3/\allowbreak 8,\allowbreak 3/\allowbreak 8,\allowbreak 1/\allowbreak 2,\allowbreak 1/\allowbreak 4).\)\par}
+The stability number of \(F\) is 2. An independent set includes at most one of 0,5. Replacing 5 by 0 gives an independent set of the five-cycle, and \{0,2\} attains 2. The maximal cliques are the triangles \{0,1,5\} and \{0,4,5\} and the edges \{1,2\}, \{2,3\}, \{3,4\}. Each triangle has coordinate sum 1.\par
+\phantomsection\label{sec:argument-2}
+\par\smallskip{\centering\noindent The three edge sums are \(7/\allowbreak 8,\allowbreak 3/\allowbreak 4\) and \(7/\allowbreak 8,\allowbreak\) respectively. All clique inequalities therefore hold.\par}\smallskip
+The only simple odd cycles are the two triangles and the two five-cycles on \{0,1,2,3,4\} and \{5,1,2,3,4\}. Both five-cycle sums equal 2. Thus \(x\) satisfies every h-constraint. But \(\Sigma x_{v}=9/\allowbreak 4>2=\alpha (F),\allowbreak\) so \(x\) is outside \(\mathrm{STAB}(F)\) and \(F\) is not h-perfect.\par
+The graph \(F\) belongs to \(H(3,\allowbreak 0),\allowbreak H(3,\allowbreak 1),\allowbreak H(3,\allowbreak 2)\) and \(H(3,\allowbreak 3).\) In each partition the cliques precede the independent sets.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Number of clique parts \(s\) & Three groups of vertices\\
+\(0\) & \(\{0,\allowbreak 2\};\allowbreak\allowbreak \{1,\allowbreak 4\};\allowbreak\allowbreak \{3,\allowbreak 5\}\)\\
+\(1\) & \(\{0,\allowbreak 1,\allowbreak 5\};\allowbreak\allowbreak \{2,\allowbreak 4\};\allowbreak\allowbreak \{3\}\)\\
+\(2\) & \(\{0,\allowbreak 1,\allowbreak 5\};\allowbreak\allowbreak \{2,\allowbreak 3\};\allowbreak\allowbreak \{4\}\)\\
+\(3\) & \(\{0,\allowbreak 1,\allowbreak 5\};\allowbreak\allowbreak \{2,\allowbreak 3\};\allowbreak\allowbreak \{4\}\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The h-perfect graphs are closed under induced subgraphs, so the forbidden graph \(F\) rules out all four three-part classes and \(r\le 2.\) Every bipartite graph is h-perfect, giving \(r\ge 2.\) The counting theorem yields \(r=2\) and \(c_{\text{\(h\)-perfect}}=1/\allowbreak 2.\)\par
+Every perfect graph is \(h\)-perfect, so the exponent for perfect graphs is at most \(1/2\). Conversely, any choice of edges across a fixed balanced bipartition yields a perfect graph. This gives \(2^{\lfloor n^2/4\rfloor}\) labeled graphs. Hence \(c_{\mathrm{perfect}}=c_{h\text{-perfect}}=1/2\), disproving the first strict inequality in equation~(16).\par
+Heredity and the bipartite lower bound\par
+Let \(H\) be an induced subgraph of \(G\). Extend a vector \(x\) satisfying the h-constraints on \(H\) by zero outside \(H\). The clique inequalities are preserved. For an odd cycle of \(G\) not contained in \(H,\allowbreak\) remove a vertex with coordinate zero and pair up the remaining vertices along the cycle. Summing the edge inequalities on these pairs gives the odd-cycle inequality. If \(G\) is h-perfect, the extension therefore lies in \(\mathrm{STAB}(G),\allowbreak\) and its restriction lies in \(\mathrm{STAB}(H).\)\par
+For a bipartite graph with parts \(L\) and \(R,\allowbreak\) suppose \(0\le x_{v}\le 1\) and \(x_{u}+x_{v}\le 1\) on every edge. Draw \(t\) uniformly in [0,1]. Select \(u\) in \(L\) when \(t<x_{u}\) and \(v\) in \(R\) when \(t>1-x_{v}\). The selected vertices always form an independent set and each has its required marginal. Thus the edge relaxation with the box constraints equals STAB, proving h-perfection.\par
+\subsection*{\raggedright\color{ink}The exponent of quantum graph classes has only two possible values}
+Let A be the complement of the seven-cycle \(C_{7}\). A three-qubit realization and an unnormalized Gaussian-integer state are given below. In the strings the first character is the least significant qubit.\par
+Pauli axes in order are XII, IXI, ZII, ZZI, YYX, YZZ, XZY.\par
+\par\smallskip{\centering\noindent \(v = (41+41i,\allowbreak 24i,\allowbreak -17-17i,\allowbreak -24,\allowbreak 57,\allowbreak 17-17i,\allowbreak -24,\allowbreak -17-17i).\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\langle v|v\rangle = 10073,\allowbreak \psi = v/\allowbreak \sqrt{10073}.\)\par}\smallskip
+The seven expectation numerators, in the same order, are 5538, \(-5524,\allowbreak\) 5457, 5457, 5524, 5538, \(-5524\).\par
+\par\smallskip{\centering\noindent \(\Sigma \langle P_{j}\rangle ^{2} = 212440314\allowbreak / 101465329\)\par}\smallskip
+\par\smallskip{\centering\noindent \(=\allowbreak 2 +\allowbreak 9509656\allowbreak / 101465329 > 2 = \alpha (A).\)\par}\smallskip
+The anticommutation graph of these Paulis is exactly A, so A is not \(\hbar\)-perfect. This gives an integer certificate for the known complement-of-seven-cycle obstruction. Xu, Schwonnek and Winter established the violation \(\beta >\alpha .\)\par
+The graph A belongs to \(H(4,\allowbreak s)\) for each of the five choices of \(s\).\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Number of clique parts \(s\) & Four groups of vertices\\
+\(0\) & \(\{0,\allowbreak 1\};\allowbreak\allowbreak \{2,\allowbreak 3\};\allowbreak\allowbreak \{4,\allowbreak 5\};\allowbreak\allowbreak \{6\}\)\\
+\(1\) & \(\{0,\allowbreak 2,\allowbreak 4\};\allowbreak\allowbreak \{1\};\allowbreak\allowbreak \{3\};\allowbreak\allowbreak \{5,\allowbreak 6\}\)\\
+\(2\) & \(\{0,\allowbreak 2,\allowbreak 4\};\allowbreak\allowbreak \{1,\allowbreak 3,\allowbreak 5\};\allowbreak\allowbreak \{6\};\allowbreak\) \{\}\\
+\(3\) & \(\{0,\allowbreak 2,\allowbreak 4\};\allowbreak\allowbreak \{1,\allowbreak 3,\allowbreak 5\};\allowbreak\allowbreak \{6\};\allowbreak\) \{\}\\
+\(4\) & \(\{0,\allowbreak 2,\allowbreak 4\};\allowbreak\allowbreak \{1,\allowbreak 3,\allowbreak 5\};\allowbreak\allowbreak \{6\};\allowbreak\) \{\}\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Closure of the \(\hbar\)-perfect class under induced subgraphs gives \(r\le 3.\) Conversely, for any anticommuting pair we have \(\langle P\rangle ^{2}+\langle Q\rangle ^{2}\le 1.\) On a bipartite graph the vector of squared expectations belongs to STAB by the threshold construction. This gives the upper bound \(\alpha .\) The commuting observables of an independent set admit a common eigenstate.\par
+\phantomsection\label{sec:argument-3}
+Such a state gives the matching lower bound, so all bipartite graphs are \(\hbar\)-perfect and \(r\ge 2.\) The counting theorem yields \(c_{\text{\(\hbar\)-perfect}}\in \{1/\allowbreak 2,\allowbreak 2/\allowbreak 3\}.\) This argument does not distinguish the two values.\par
+Heredity of the \(\hbar\)-perfect class\par
+Given a Pauli realization \(S_{i}\) of an induced subgraph \(H,\allowbreak\) add one ancilla in \(|0\rangle\) per old vertex and replace \(S_{i}\) by \(S_{i}\otimes Z_{i}.\) For each new vertex \(v,\allowbreak\) apply \(X\) on the ancillas corresponding to its old neighbors and tensor this with an operator from a realization of the graph on the new vertices. This enforces all commutation signs while preserving the old expectations. Extend the weights by zero. Any witness for \(\beta >\alpha\) on \(H\) persists on \(G,\allowbreak\) proving that \(\hbar\)-perfection is hereditary.\par
+For the six-vertex h-imperfect obstruction \(F\) there are partitions into three parts with (number of cliques, number of independent sets) equal to (0,3), (1,2), (2,1) or (3,0).\par
+For the seven-vertex quantum obstruction A, the complement of the seven-cycle, the corresponding four-part partitions realize (0,4), (1,3), (2,2), (3,1) and (4,0).\par
+Consequences for counting and encoding\par
+Both perfect and h-perfect graphs have labeled count \(2^{n^{2}/\allowbreak 4+o(n^{2})}.\) Removing labels costs a factor at most \(n!\). Since \(\log _{2}(n!)=o(n^{2}),\allowbreak\) the leading exponents for isomorphism classes also agree. For \(G(n,\allowbreak 1/\allowbreak 2),\allowbreak\) the probability of h-perfection is \(2^{-N/\allowbreak 2+o(N)}.\) The probability of \(\hbar\)-perfection is at most \(2^{-N/\allowbreak 3+o(N)}.\)\par
+Equality of the leading exponents leaves the ratio of the counts and all lower-order differences undecided. The adjacency labeling theorem of Bonamy, Esperet, Groenland and Scott gives optimal asymptotic label length \(n/\allowbreak 4+o(n)\) bits per vertex for h-perfect graphs.\par
+One hundred floating-point optimizations, including tests on seven OR products, gave no strict OR violation beyond numerical fluctuations of order \(10^{-13}\). These tests play no part in the counting proof and cannot establish multiplicativity.\par
+\subsection*{\raggedright\color{ink}Scope of the refutation}
+The precise target is the chain in (16) of version 1. The counting theorem, six-vertex obstruction and quantum violation on the complement of a seven-cycle are existing ingredients. Combining them disproves the first strict inequality.\par
+\phantomsection\label{sec:argument-4}
+The accompanying finite certificate can be checked independently of the asymptotic counting argument.\par
+The OR-product question, the choice between the two \(\hbar\)-perfect exponents and the general shadow conjecture are separate issues.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Reducing the three-color conjecture to three Pauli bases}
+Reduction theorem. For \(N\ge 1\) let \(F_{N}\) have all nonidentity \(X^{s},\allowbreak Z^{s}\) and \(Y^{s}\) as vertices, where \(s\in \mathbb{F}_{2}^{N}\setminus \{0\}.\) Every three-colorable graph is \(\hbar\)-perfect if and only if each \(F_{N}\) is \(\hbar\)-perfect.\par
+This is an equivalent reduction, and its validity on the right side has not been proven yet. It preserves the original conjecture, without replacing "any three-colored graph" with a smaller class of graphs.\par
+Complete proof of induced embedding\par
+Operators of the same class commute with each other; two labels \(s,\allowbreak t\) of different classes anticommute if and only if \(s\cdot t=1\) (modulo 2). Given a three-colored graph \(G,\allowbreak\) each edge is assigned a coordinate, such that both endpoints have the label 1 at that coordinate, and the other labels are 0. Each vertex is also assigned a private coordinate 1. This ensures that each label is nonzero and distinct from the others.\par
+Two vertices of different colors share a nonzero coordinate precisely when they are adjacent. In that case the only such coordinate is their common edge. Their binary inner product is therefore the adjacency indicator. Vertices of one color are nonadjacent and their operators commute. Thus, an induced embedding from \(G\) to \(F_{|E|+|V|}\) is obtained. The empty graph is treated separately and trivially. By the known invariance under realization and inheritance by induced subgraphs, one implication follows from this embedding. The other follows immediately from the three color classes of \(F_{N}\) itself. This proves the assertion. The underlying properties are due to Xu and coauthors (2025), Sections III and \(X\).\par
+\paragraph{Maximal independent sets.}
+Let \(A,B,C\) be the three label sets of an independent set, with the color retained as part of each vertex. Labels of different colors are mutually orthogonal. Passing from each set to the nonzero elements of its linear span preserves this condition. A maximal independent set therefore corresponds to a triple of subspaces \(U,V,W\) satisfying
+\[ U=(V+W)^\perp,\qquad V=(U+W)^\perp,\qquad W=(U+V)^\perp. \]
+Indeed, if any one subspace were properly contained in the indicated orthogonal complement, we could add a label of that color. Conversely, the three equalities prevent every such addition. Enumerate \(U\), then \(V\le U^\perp\), set \(W=(U+V)^\perp\), and check the remaining two equalities. For nonnegative weights a maximum-weight independent set extends to a maximal one of the same weight. The enumeration thus gives an exact algorithm, but its cost grows rapidly with \(N\).\par
+
+
+
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcccc@{}}\toprule
+\(N\) & Vertices & Subspaces & Orthogonal pairs & Maximal sets\\
+\(1\) & \(3\) & \(2\) & \(3\) & \(3\)\\
+\(2\) & \(9\) & \(5\) & \(12\) & \(10\)\\
+\(3\) & \(21\) & \(16\) & \(66\) & \(42\)\\
+\(4\) & \(45\) & \(67\) & \(513\) & \(267\)\\
+\(5\) & \(93\) & \(374\) & \(5769\) & \(2439\)\\
+\(6\) & \(189\) & \(2825\) & \(95706\) & \(34620\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Across \(23{,}064\) three-color graph embedding tests, the verification examines \(807{,}081\) label pairs. For \(N\le 4\), the subspace enumeration agrees term by term with an independent graph search. For \(N=5,6\), each reported set is checked for independence and maximality. Completeness in these two cases follows from the preceding classification.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}Numerical tests and their scope}
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}
+\noindent\begin{tabular}{@{}lrrl@{}}\toprule
+Model & Starts & Observed \(\beta/\alpha\) & Support size (count)\\\midrule
+\(F_5\), unrestricted & \(1848\) & \(1.000000000000002\) & \(3\ (148),\ 6\ (6)\)\\
+\(F_5\), \(w_i\le 1/8\) & \(1920\) & \(1.0000000000000016\) & \(21\ (2),\ 22\ (6)\)\\
+ & & & \(23\ (9),\ 24\ (143)\)\\\bottomrule
+\end{tabular}\par\endgroup\smallskip
+The alternating searches use 120 and 60 starts and at most eight alternating steps. For five qubits we also expose linear-program optima along 160 directions per weight constraint. The unrestricted run retains 154 distinct weight vectors supported on three or six vertices. The cap \(w_i\le1/8\) yields 160 distinct vectors supported on 21 to 24 vertices. Each receives twelve state initializations. Deviations from one are at the level of floating-point roundoff. The recorded searches prove neither a strict violation nor an upper bound.\par
+
+
+
+
+
+
+
+
+
+The graph embedding and its linear-algebraic realization establish a reduction. The three-color conjecture remains open.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}The quantum counting exponent and the three-color conjecture}
+Let \(c\) be the counting exponent of labelled \(\hbar\)-perfect graphs, so \(|\mathcal{P}_{n}|=2^{(c+o(1))\binom n2}.\) We prove that \(c=2/\allowbreak 3\) if and only if every three-colorable graph is \(\hbar\)-perfect. Otherwise \(c=1/\allowbreak 2.\) The three-color conjecture itself remains open. \(G_{8}\) is a known eight-vertex obstruction. We use it to certify the counting reduction.\par
+\subsection*{\raggedright\color{ink}Original problem and counting theorem}
+In Section \(X,\allowbreak\) Xu et al. ask whether every \(\hbar -\)imperfect graph has chromatic number at least four. Equivalently, is every three-colorable graph \(\hbar\)-perfect? The equality \(\beta (G,\allowbreak w)=\alpha (G,\allowbreak w)\) must hold for all nonnegative weights, including nonuniform choices.\par
+Let \(H(r,\allowbreak s)\) consist of graphs partitionable into \(s\) cliques and \(r-s\) independent sets, allowing empty parts. For a hereditary class \(\mathcal{P}\) let \(r(\mathcal{P})=\max \{r\allowbreak |\allowbreak H(r,\allowbreak s)\subseteq \mathcal{P}\) for some \(s\}.\) By the Alekseev–Bollobás–Thomason theorem, \(c=1-1/\allowbreak r(\mathcal{P}).\) It remains to determine which partition types can be contained in \(\mathcal{P}.\)\par
+\subsection*{\raggedright\color{ink}A very small weighted obstacle certificate}
+Using \(G_{8}\) from the original figure 11(a), it is renumbered as \(0,\allowbreak \ldots ,\allowbreak 7\) according to the original vector diagram, with its edges and weights being:\par
+\(E=\{03,\allowbreak 04,\allowbreak 05,\allowbreak 06,\allowbreak 14,\allowbreak 15,\allowbreak 17,\allowbreak 25,\allowbreak 26,\allowbreak 27,\allowbreak 36,\allowbreak 37,\allowbreak 46,\allowbreak 57,\allowbreak 67\},\allowbreak w=(1,\allowbreak 1,\allowbreak 1,\allowbreak 1,\allowbreak 1,\allowbreak 1,\allowbreak 2,\allowbreak 2).\)\par
+Its entire maximal independent set is \{0,1,2\}, \{1,2,3\}, \{1,6\}, \{2,3,4\}, \{3,4,5\}, \{4,7\}, \{5,6\}, \{0,7\}, and each weight is 3. Therefore, \(\alpha (G_{8},\allowbreak w)=3.\)\par
+The first letter of the following Pauli string is applied to the lowest qubit, and the basis vectors are sorted in integer order of \(0,\allowbreak \ldots ,\allowbreak 7.\) Direct multiplication can be used to verify that its anticommutation graph is exactly the one described by \(G_{8}:\allowbreak\)\par
+\(S=(\mathrm{XII},\allowbreak\) IXI, IIX, ZII, ZZI, ZZZ, YIY, XYY), \(|\psi \rangle =(0,\allowbreak 3,\allowbreak -1,\allowbreak -1,\allowbreak -2,\allowbreak 1,\allowbreak 2,\allowbreak -1)^{T}/\allowbreak \sqrt{21},\allowbreak 21\cdot (\langle S_{0}\rangle ,\allowbreak \ldots ,\allowbreak \langle S_{7}\rangle )=(-6,\allowbreak -16,\allowbreak 4,\allowbreak -3,\allowbreak -9,\allowbreak -9,\allowbreak -18,\allowbreak -10),\allowbreak \sum_{i}w_{i}\langle S_{i}\rangle ^{2}=1327/\allowbreak 441=3+4/\allowbreak 441>3.\)\par
+Thus \(G_8\notin\mathcal P\). The weighted violation for this graph is known. The third-party correction labeled HP10 gives another exact witness. We use the calculation as a check of the obstruction.\par
+\subsection*{\raggedright\color{ink}Which group types are excluded?}
+\(H(3,\allowbreak 1).\) Clique \{6,7\} and independent sets \{0,1,2\} and \{3,4,5\}.\par
+\(H(3,\allowbreak 2).\) Cliques \{0,3,6\} and \{1,5,7\} and independent set \{2,4\}.\par
+\(H(3,\allowbreak 3).\) Cliques \{0,3,6\}, \{1,4\} and \{2,5,7\}.\par
+\(H(4,\allowbreak 0):\allowbreak\) independent set \{0,1,2\}, \{3,4,5\}, \{6\}, \{7\}.\par
+Add empty parts to the first three partitions to obtain the other \(H(4,\allowbreak s)\) types. Thus no \(H(4,\allowbreak s)\) is contained in \(\mathcal{P},\allowbreak\) and neither are \(H(3,\allowbreak 1),\allowbreak H(3,\allowbreak 2)\) or \(H(3,\allowbreak 3).\) The graph \(G_{8}\) is itself not three-colorable. Once triangle \{2,6,7\} has three colors, 3 must match 2, 0 must match 7, 5 must match 6 and 1 must match 2. Vertex 4 sees all three colors on 0, 1 and 6.\par
+Check the grouping\par
+\par\smallskip{\centering\noindent \(H(3,\allowbreak 1)\)\par}\smallskip
+\par\smallskip{\centering\noindent \(H(3,\allowbreak 2)\)\par}\smallskip
+\phantomsection\label{sec:argument-8}
+\(H(3,\allowbreak 3)\allowbreak H(4,\allowbreak 0)\allowbreak H(4,\allowbreak 1)\allowbreak H(4,\allowbreak 2)\allowbreak H(4,\allowbreak 3)\allowbreak H(4,\allowbreak 4)\)\par
+Conditions and lower bounds of the 4. counting theorem\par
+\(\mathcal{P}\) closes the induced subgraph. Specifically, if the induced subgraph of \(F\subseteq G\) violates the condition where a certain weight is achieved by Pauli with \(S_{i},\allowbreak\) an ancilla qubit in \(|0\rangle\) is added to each old vertex of \(F,\allowbreak\) and \(S_{i}\) is replaced by \(S_{i}\otimes Z_{i}.\) Each new vertex \(v\) uses \(\prod _{i\in N(v)\cap F}X_{i}\) on these ancilla qubits, and then a tensor of an Pauli operator implementing \(G-F\) is constructed. The relationship between the old and new vertices is consistent with \(G;\allowbreak\) the old vertices remain unchanged. Set the weight of the new vertex to 0, and the optimal value of the independent set remains unchanged, so the violation extends from \(F\) to \(G\).\par
+All two-part graphs are in \(\mathcal{P}:\allowbreak\) anticommute edges yield \(q_{u}+q_{v}\le 1,\allowbreak\) where \(q_{i}=\langle S_{i}\rangle ^{2}.\) If the two sides of the two-part graph are \(L\) and \(R,\allowbreak\) for any vector satisfying these edge constraints and \(0\le q\le 1,\allowbreak\) take a uniform \(z\in [0,\allowbreak 1].\) Select a vertex \(z<q_{u}\) in \(L,\allowbreak\) and a vertex \(z>1-q_{v}\) in \(R\). The resulting set must be an independent set, and the probability of selecting each vertex is \(q_{i}\). Therefore, \(q\) is a convex combination of the indicator vector of an independent set, \(\beta \le \alpha ;\allowbreak\) the opposite inequality is obtained from common eigenstates. Thus, \(r(\mathcal{P})\ge 2.\)\par
+Two directions of 5. equivalence\par
+The four partitions of \(G_{8}\) and the lower bound give \(2\le r(\mathcal{P})\le 3\) and \(c\in \{1/\allowbreak 2,\allowbreak 2/\allowbreak 3\}.\) If all three-colorable graphs are \(\hbar\)-perfect then \(H(3,\allowbreak 0)\subseteq \mathcal{P},\allowbreak r=3\) and \(c=2/\allowbreak 3.\) Conversely, if \(c=2/\allowbreak 3\) then \(r=3\) and some \(H(3,\allowbreak s)\) is contained in \(\mathcal{P}.\) The witness \(G_{8}\) rules out \(s=1,\allowbreak 2,\allowbreak 3.\) Thus \(s=0\) and every three-colorable graph belongs to \(\mathcal{P}.\)\par
+A three-colorable \(\hbar -\)imperfect graph, even one requiring nonuniform weights, would settle \(c=1/\allowbreak 2\) as well. The odd edge subdivision theorem rules out a broad strategy for constructing unweighted counterexamples. The universal conjecture remains unproved.\par
+Section \(V\) of the cited work relates the chromatic conjecture to 3/4. Under the counting normalization used here, the conjecture would instead imply 2/3. The chromatic question is unresolved. The unconditional contradiction concerns the strict counting chain in equation (16).\par
+6.\par
+The exact computation enumerates 256 vertex subsets and \(3^8=6{,}561\) color assignments and checks eight required partitions. Gaussian integer matrices verify the commutation signs of all 64 ordered pairs of the eight operators and the strict separation. The enumeration theorem is an independent mathematical input.\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}The counting exponent and its normalization} Xu et al., \href{https://arxiv.org/html/2511.13531v1}{Section V, Eq.~(16), version 1}, propose the chain \(1/2\le c_{\mathrm{perfect}}<c_{h\text{-perfect}}<c_{\hbar\text{-perfect}}<1\). The surrounding expression \(2^{c\binom n2+o(n^2)}\) specifies the normalization. Strict inclusion of classes alone cannot establish strict inequalities between these exponents. The separate conjecture on three-colorability in Section~X is outside this conclusion.\par The \href{https://arxiv.org/html/0905.1942}{introduction of Alon, Balogh, Bollobás and Morris}, before Theorem~1, states the Alekseev--Bollobás--Thomason theorem with the coloring number defined through \(H(r,v)\). Permuting groups identifies the types with \(H(r,s)\) here. A hereditary class of finite positive coloring number \(r\) has exponent \(1-1/r\).\par\medskip\noindent\textbf{Six-vertex obstruction.} Add a true twin of vertex zero to \(C_5\), labeling it five. The edges of \(F\) are \(01,12,23,34,40,05,15,45\), and \(\alpha(F)=2\).\par
+\phantomsection\label{sec:argument-10}
+The vector \(x=(1/4,1/2,3/8,3/8,1/2,1/4)\) satisfies all clique and odd-cycle inequalities, yet its coordinates sum to \(9/4\). The maximal cliques are two triangles and three edges. The two triangles and two five-cycles give the odd-cycle checks. The graph \(F\) belongs to each \(H(3,s)\), \(0\le s\le3\). Thus no entire three-part type lies in the \(h\)-perfect class. The coloring number is at most two. Bipartite graphs supply the reverse bound by integrality of their stable-set description. To check heredity, extend a feasible point on an induced subgraph by zero. Any odd cycle leaving the subgraph contains a zero coordinate. Pair the remaining vertices along the resulting even path and sum their edge inequalities. This proves validity of the extension. Applying the counting theorem gives \(c_{h\text{-perfect}}=1/2\). The inclusions of bipartite graphs in perfect graphs and perfect graphs in \(h\)-perfect graphs then give \(c_{\mathrm{perfect}}=1/2\).\par\medskip\noindent\textbf{Quantum obstruction.} The known obstruction \(A_7=\overline{C_7}\) has independence number two and lies in every \(H(4,s)\), \(0\le s\le4\). The Gaussian-integer Pauli witness gives squared-expectation sum \(212440314/101465329\), exceeding two by \(9509656/101465329\). To extend a violation to a containing graph, append separate \(Z\) ancillas to the old operators. Use the corresponding \(X\) factors on the new operators to realize old--new adjacency, and implement new--new signs on a separate register. Preparing the old ancillas in \(\lvert0\rangle\) preserves every old expectation. Extend weights by zero. This proves heredity of the \(\hbar\)-perfect class. Edge uncertainty and bipartite stable-set integrality include all bipartite graphs. Consequently the coloring number is two or three and \(c_{\hbar\text{-perfect}}\in\{1/2,2/3\}\). Resolving this alternative is unnecessary for the first failed strict step of Eq.~(16).\par
+\phantomsection\label{sec:argument-11}
+The finite checks cover sixteen nonempty cliques, four odd cycles, the four partition types for \(F\), all \(49\) ordered Pauli commutation pairs and five partition types for \(A_7\). The squared state norm is \(10073\). The expectation numerators in order are \(5538,-5524,5457,5457,5524,5538,-5524\). These checks establish the finite witnesses. The counting step uses the Alekseev--Bollobás--Thomason theorem. Both graph obstructions are known. The consequence for the displayed speculation of Xu et al. is equality of the first two exponents at \(1/2\).\par
+\phantomsection\label{sec:argument-12}
+\par\smallskip{\centering\noindent Counting exponents and prior corrections\par}\smallskip
+In \href{https://arxiv.org/abs/2511.13531v1}{Section V, equation (16)}, Xu et al. speculate that the counting exponents satisfy a chain of strict inequalities. The first comparison fails at the level of exponents normalized by \(N=\binom n2\). An exact finite count or a limiting ratio of the numbers of graphs would be a stronger statement.\par
+\phantomsection\label{sec:argument-13}
+Korea Superintelligence Labs and Machina Mathematica, \emph{\(\hbar\)-perfect graphs: exact certificates for simultaneous Pauli-variance violations, and three errata}, Theorems~5.1--5.3, report corrections concerning a nine-vertex independence number, inconsistent bounds for the same drawing and an induced obstruction. The original locator is \nolinkurl{https://ideosphere.ai/papers/hbar-perfect}. These separate corrections are not premises of the argument here. The calculation uses hereditary closure, the Alekseev--Bollobás--Thomason speed theorem and the known six-vertex obstruction to determine the coloring number.\par
+\phantomsection\label{sec:argument-14}
+For perfect-graph enumeration see Prömel and Steger, \href{https://doi.org/10.1017/S0963548300000079}{\emph{Almost all Berge graphs are perfect}}, and Böttcher, Taraz and Würfl, \href{https://doi.org/10.1017/S0963548312000181}{\emph{Perfect Graphs of Fixed Density}}.\par
+\phantomsection\label{sec:argument-15}
+The proof gives \(c_{\mathrm{perfect}}=c_{h\text{-perfect}}=1/2\), contradicting the proposed strict inequality. This argument makes no claim of priority.\par
+\phantomsection\label{sec:argument-16}
+\subsection*{\raggedright\color{ink}The remaining counting exponent in equation (16) of Xu et al}
+The argument excludes the specified Hoggar-product family as a source of a three-color counterexample. For \(N=\binom n2\), the two possible exponents for the \(\hbar\)-perfect class are \(1/2\) and \(2/3\). In Section~X of \href{https://arxiv.org/abs/2511.13531v1}{Xu et al.}, the assertion that every \(\hbar\)-imperfect graph has chromatic number at least four is a conjecture. Their finite analysis records \(78\) undecided nine-vertex cases. The certificate \nolinkurl{three_colour_entropy_certificate.json} checks their known \(G_8\) obstruction in the mixed classes \(H(3,s)\), \(s=1,2,3\). For weights \((1,1,1,1,1,1,2,2)\) the weighted independence number is \(3\), while the given vector yields \(1327/441>3\). By the hereditary speed theorem, \(c_{\hbar\text{-perfect}}=2/3\) precisely when every three-colorable graph is \(\hbar\)-perfect. The value \(1/2\) occurs precisely when a three-colorable obstruction exists. Neither finite negative searches nor strict containment of graph classes settles this alternative.\par
+\phantomsection\label{sec:argument-17}
+The numerical sample contains 400 graphs, 200 of each type. The largest floating-point excess is \(6.04\cdot 10^{-14}.\) This sample does not test the quantum optimum on a hard facet. The complete canonical three-basis families have \(3(2^{n}-1)\) vertices. For \(n=3,\allowbreak 4,\allowbreak 5,\allowbreak 6\) their vertex counts are 21,45,93,189, and their numbers of maximal independent sets are 42,267,2439,34620. Optimization from 120,300,120,60 initial points, respectively, gives maxima equal to one within rounding error. The two largest cases use eight iterations. In the \(n=5\) exposed-normal test, 160 directions give 154 distinct weights, each tested from 12 initial points. These finite tests do not establish the general claim. Edge-specific coordinates plus private coordinates make the binary dot products encode precisely the edges. This universal embedding does not make checks through \(n=6\) exhaustive. Known graph operations do not repair this logical gap. Substitution by nonempty graphs retains the original graph as an induced transversal, hence cannot turn a four-chromatic obstruction into a three-colour graph. Taking joins/disjoint unions also retains the obstruction. Deleting vertices can destroy its violation. Odd subdivision is not a general preservation theorem for \(\hbar\)-perfectness; the preceding argument already established the weighted boundary and a failure of the stronger closure claim.\par
+\phantomsection\label{sec:argument-18}
+\paragraph{A three-color obstruction for a family of states.} In a proper \(k\)-coloring, a uniformly chosen color class is independent and includes every vertex with probability \(1/k\). Downward closure of the stable-set polytope then places every nonnegative vector with entries at most \(1/k\) in that polytope. For the flagged Hoggar state, each nonidentity squared Pauli moment belongs to \(\{0,1/9,2/9\}\). Thus no three-colorable induced measurement set witnesses a violation, even with arbitrary nonnegative weights. In particular, deleting vertices from the 36-point witness cannot preserve its violation while reducing its chromatic number to three.\par\paragraph{Arbitrary logical states on one block.} Set \(h=(-1+2i,1,1,1,1,1,1,1)^{\mathsf T}/\sqrt{12}\). Consider the isometry with columns \(|0\rangle\otimes h\) and \(e^{i\pi/4}|1\rangle\otimes\overline h\). Compressing each physical Pauli to these columns gives either zero or a scalar \(c\) times a logical Pauli. Direct multiplication gives the following multiplicities.\begin{center}\small\begin{tabular}{lrr}Logical operator&\(|c|\)&Count\\\hline \(I\) (physical identity)&1&1\\ \(I\) (other labels)&\(1/3\)&63\\ \(X\)&\(\sqrt2/3\)&36\\ \(Y\)&\(\sqrt2/3\)&36\\ \(Z\) (flag)&1&1\\ \(Z\) (other labels)&\(1/3\)&63\\ Zero compression&0&56\end{tabular}\end{center}Let \((r_x,r_y,r_z)\) be the logical Bloch vector, \(t=r_z^2\), and \(q(P)=|\operatorname{Tr}(\rho P)|^2\) for the encoded state \(\rho\). Write \(z(P)\) for the inclusion probability under a uniform choice among the 135 Lagrangians containing the physical flag \(Z\). Both the identity and the flag have inclusion probability one. A nonzero class in the six-dimensional symplectic quotient has probability \(7/63=1/9\), by symmetry. This accounts for the 63 other logical identities and the 63 other logical \(Z\) labels. The logical \(X,Y\) labels anticommute with the flag and have probability zero.\par Define \(b(I)=1\) and \(b(P)=1/3\) for \(P\ne I\). Then \[q(P)\le t z(P)+(1-t)b(P).\tag{A}\] For the identity there is equality, and for the flag the right side is \(t+(1-t)/3\ge t\). The remaining logical \(I,Z\) labels have squared moments \(1/9,t/9\), respectively, at most \(t/9+(1-t)/3\). For \(s\in\{x,y\}\) the moment is \(2r_s^2/9\le(1-t)/3\), and zero compressions satisfy the inequality trivially. On a three-colorable set, \(b\) is realized by choosing one color of the nonidentity vertices uniformly and always including the identity if present. Mixing this law with the Lagrangian law in the proportions \(1-t,t\) therefore gives the required domination.\par
+\phantomsection\label{sec:argument-19}
+\paragraph{Independent blocks and convex mixtures.} Fix a proper three-coloring \(c\) of the global measurement graph. For the product state \(\rho=\bigotimes_{i=1}^m\rho_i\) choose the following filters independently over blocks. With probability \(t_i\), draw a Lagrangian through the flag and retain \(P=\bigotimes_i P_i\) if its local factor belongs to that Lagrangian. Otherwise draw a uniform \(a_i\in\{1,2,3\}\) and retain \(P\) if \(P_i=I\) or \(c(P)=a_i\). Return the intersection of all retained sets.\par For two surviving words, if both are nonidentity in some color-filter block, their global colors must agree. Hence they commute. Otherwise, in every such block at least one factor is the identity, and on the Lagrangian blocks the local factors commute. In either case the intersection is independent. By independence and (A), the inclusion probability is \[\prod_i\big[t_i z_i(P_i)+(1-t_i)b(P_i)\big]\ \ge\ \prod_i|\operatorname{Tr}(\rho_i P_i)|^2=|\operatorname{Tr}(\rho P)|^2.\] Here \(b(I)=1\) is essential. Convexity of the squared moment extends the inequality to mixtures, and Clifford conjugation preserves Pauli commutation and permutes labels up to sign. The argument makes no assumption that the global coloring factors across blocks. It excludes this family of witnesses, leaving arbitrary entangled logical states and the general three-color conjecture unresolved. This conclusion is compatible with the generalized exponent \(\kappa>2\) on unrestricted graphs.\par\paragraph{Prior work.} Xu, Schwonnek and Winter, \href{https://doi.org/10.1103/PRXQuantum.5.020318}{PRX Quantum 5, 020318}, \href{https://arxiv.org/abs/2308.00753}{arXiv:2308.00753}, give the odd-cycle equality and the complement-of-cycle obstructions.\par
+\phantomsection\label{sec:argument-20}
+These results do not establish the three-color case. The complement of the seven-cycle has chromatic number four, so this obstruction alone cannot determine the remaining hereditary speed constant.\par Xu et al., \href{https://arxiv.org/abs/2511.13531v1}{Sections~V and X}, formulate the chromatic statement as a conjecture. In comparing the related convex bodies, absolute first moments must be distinguished from squared expectations. For two anticommuting Pauli observables, the state with Bloch components \(1/\sqrt2,1/\sqrt2,0\) gives a sum of absolute first moments equal to \(\sqrt2>1\), but the corresponding sum of squares is exactly one. Thus the first-moment example on \(K_2\) supplies no violation for squared moments.\par Liu et al., \href{https://arxiv.org/abs/2607.26154v1}{\emph{Graph Theoretic Approach to Quantum Nonstabilizerness}}, treat a perfect frustration graph with restrictions on sign dependencies. The three-setting interpretation alone does not imply the quadratic inequality here. The finite errata cited above do not supply the entropy inequality or settle the three-color conjecture.\par
+\phantomsection\label{sec:argument-21}
+The flagged Hoggar state, arbitrary logical states in its two-dimensional code, and their products, mixtures and global Clifford images cannot supply a three-color counterexample. This exclusion leaves the general three-color question and the final counting constant open.\par
+\phantomsection\label{sec:argument-22}
+\subsection*{\raggedright\color{ink}Three-colorability in the eight- and nine-vertex tables of Xu et al}
+The tables contain 18 eight-vertex graphs and 1,419 nine-vertex graphs. All 1,437 need at least four colors. The histograms for chromatic numbers 4, 5 and 6 are (17,1,0) and (1281,137,1), respectively. Among the 9 and 295 graphs marked as hard, the corresponding counts are (8,1,0) and (232,62,1). The one-based indices of all 304 hard instances match the graph6 rows in the reference data. The per-row results and source hashes appear in \nolinkurl{betanumber_candidate_checks.json.}\par
+This negative result applies to the specific tables. The benchmarks were selected by quantum optimization parameters. They cannot settle the counting constant for \(\hbar\)-perfect graphs of arbitrary order, nor establish exact violations from floating-point semidefinite programs.\par
+Here \(\chi\) denotes the ordinary integer chromatic number.\par
+Three examples from the nine-vertex table\par
+Row 586 (HCrUqz\(\sim )\) has chromatic number 5 and 28 unlabeled partitions into five independent sets.\par
+Row 1416 (HUzrv\(\sim \})\) has chromatic number 5 and seven such partitions.\par
+Row 262 (HCQf\(`\sim \{)\) has chromatic number 4 and 27 partitions into four independent sets. The graph6 string in the extracted article contains a spurious character. The corresponding line in newres9.txt has the matching prefix and the two displayed values 0.2991193922 and 0.2988311453. The calculation uses the data row directly.\par
+Verification methods\par
+Read the graph6 adjacency bits in the order (0,1), (0,2), (1,2), \(\ldots\) . For each graph, first enumerate all partitions via restricted growth strings and count partitions into independent sets for every number of colors. Next use dynamic programming on vertex subsets, removing at each step a nonempty independent set containing a fixed pivot. The minimum counts agree graph by graph. Reconstruct the edges from the Pauli strings by counting sites with distinct nonidentity factors. An odd count gives an edge. Both algorithms on the reconstructed graph give the same partition counts as the graph6 calculation for each color count. Floating-point parameters serve only to identify the printed examples.\par
+Source and input data\par
+Xu et al., Optimal strategies for shadow tomography with limited resources, Appendix \(D.2.3\).\par
+\par\smallskip{\centering\noindent \url{https://arxiv.org/html/2608.08429v1#A4.SS2.SSS3}\par}\smallskip
+\url{https://github.com/wangjie212/BetaNumber/tree/467eb611c09631fcf310da8dc73c35cb3b8fe098/src/seesaw-shadow-tomography/data}\par
+\phantomsection\label{sec:argument-23}
+From the code directory run node \nolinkurl{verify_betanumber_candidates.cjs.} This uses the local graph tables and the Node.js standard library. The SHA-256 digests of test8.txt and test9.txt, in that order, are\par
+{\small\noindent\hspace*{1em}96d6ad0be9\allowbreak{}33af0c4f76\allowbreak{}3dc8e5a08d\allowbreak{}825d413b05\allowbreak{}3235a91cf9\allowbreak{}340d8ca1a3\allowbreak{}adbd\par}
+{\small\noindent\hspace*{1em}1eb261786d\allowbreak{}59004f6373\allowbreak{}b54016ca55\allowbreak{}c88a36b6f2\allowbreak{}bdb01edbe5\allowbreak{}38d71b2f69\allowbreak{}ede7\par}
+The output includes the four remaining input digests and the row-by-row comparison.\par
+\phantomsection\label{sec:argument-24}
+On the published catalogue of 18 eight-vertex and 1,419 nine-vertex candidate graphs, two algorithms give chromatic numbers at least four in every case. The exclusion applies only to that catalogue.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Zhen-Peng Xu, Jie Wang, Qi Ye, Gereon Koßmann, René Schwonnek, Andreas Winter. \emph{Simultaneous variances of Pauli strings, weighted independence numbers, and a new kind of perfection of graphs}. \url{https://arxiv.org/abs/2511.13531}
+\item Lluis Eriksson. \emph{Edmonds-Majorana hbar-Perfection, Symplectic Sym\textsuperscript{2} Conservation Laws, Clifford-Square Self-Duality, and Exact Forbidden-Subgraph Anatomy for Pauli Frustration Graphs}. \url{https://airr.science/papers/ARR-2026-22QX3K79HR8H0V3H/versions/v1/}
+\item Zhen-Peng Xu, Jie Wang, Qi Ye, Gereon Koßmann, René Schwonnek, Andreas Winter. \emph{Simultaneous variances of Pauli strings, weighted independence numbers, and a new kind of perfection of graphs}. \url{https://arxiv.org/pdf/2511.13531v1}
+\item \emph{Zenodo record 24731581}. \url{https://doi.org/10.5281/zenodo.24731581}
+\end{enumerate}\endgroup
+\end{document}

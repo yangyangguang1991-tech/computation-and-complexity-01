@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R048. Full-weight budgets and a missing-pattern exponent},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R048}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Covering and coding\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R048}{R048}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Full-weight budgets and a missing-pattern exponent\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For ternary tables the claimed upper limit of \(R/\allowbreak O\) is below 1.26 and the lower limit of \(O/\allowbreak M\) exceeds 1.15. \(R\) is the expected-target budget for sampling without replacement, \(O\) the optimal budget and \(M\) the counting relaxation.
+\end{abstract}
+\noindent\textbf{Keywords.} covering and coding, order of the two limits.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}The worst budget ratio for full-weight measurement}
+Include each site independently with probability \(p\), independently of all symbol choices. The required symbols are independent uniform letters. In particular \(W\sim\operatorname{Bin}(n,p)\).\par Arrange \(K\) rows of settings on \(n\) sites, each with \(q\ge 2\) possible symbols. Each target site requires a match with fixed probability \(p\in (0,\allowbreak 1),\allowbreak\) and the required symbols are independent and uniform. Write \(W\) for the number of required sites and \(b_{j}=P(W=j).\) For an arbitrary K-row array A, denote the mean fraction of patterns covered on uniformly chosen \(j\) columns by \(F_{j}(A).\) The mean coverage \(\sum b_{j}\allowbreak F_{j}(A)\) must be at least \(1-\delta .\) For ternary Pauli measurements take \(q=3\) and \(p=3/\allowbreak 4.\)\par
+Let \(O_{n}\) be the minimum number of rows required to achieve the target, and \(R_{n}\) be the minimum number of rows required to achieve the desired coverage rate when uniformly sampling without replacement from all \(q^{n}\) rows. Chandramouli and others represent the optimal constants for full weight cases. The deterministic coverage bound provides strict bounds in both directions, and the linear-block construction determines the critical expansion for a single linear block.\par
+This section allows any nonlinear table. We present a variation formula that does not involve measurement length, code rate, or target error, which is exactly the upper limit of \(R_{n}/\allowbreak O_{n}\) for all fixed non-median errors. The same formula gives an upper bound for the median error. The formula contains a decreasing limit, and its numerical value has not yet been determined in this paper.\par
+Chandramouli et al., leads to 1 and Section VI\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Define auxiliary extreme values using an independent sampling scheme}
+The total number of columns is not fixed for now. Let \(\mu\) be the probability distribution of all column vectors with height \(K\) in an q-letter alphabet. Randomly select \(j\) columns, then remove duplicate rows in the resulting \(K\) rows based on different patterns. The expected number is divided by \(q^{j}\) to obtain \(f_{j}\). \(K=0\) is allowed; in that case, all values are zero. Repeating rows is not a problem. Provide an integer \(m\ge 0\) and a real price \(t>0;\allowbreak\) let\par
+\par\smallskip{\centering\noindent \(H_{m}=\sum _{j\ge 1}\allowbreak f_{j}-m,\allowbreak x=K/\allowbreak q^{m},\allowbreak L_{m}(t)=\max _{K,\allowbreak \mu}(H_{m}-tx).\)\par}\smallskip
+This is finite-dimensional optimization. Since \(f_{j}\le \min (1,\allowbreak K/\allowbreak q^{j})\) and \(K\ge 1\) satisfy \(H_{m}\le \log _{q}\allowbreak x+q/\allowbreak (q-1),\allowbreak\) take \(K=q^{m},\allowbreak\) with all elements independently uniform; then \(H_{m}\ge -\sum _{i\ge 0}\allowbreak \exp (-q^{i}),\allowbreak\) and thus \(t\). When any compact positive interval is considered, only bounded \(x\) needs to be taken into account, and when \(m\) is large, \(x\) is uniformly far from zero. The remaining finite number of \(K\) forms a compact simplex, and the series is uniformly controlled by the geometric tail.\par
+The infinite sum can even be completely eliminated. For a nonempty set of rows I, let \(p_{I}\) be the probability that a single row is identical in all these rows. Using the inclusion-exclusion formula with different word counts, there is\par
+\par\smallskip{\centering\noindent \(H_{m}+m=\sum _{I\ne \emptyset}\allowbreak (-1)^{|I|+1}\allowbreak p_{I}/\allowbreak (q-p_{I}).\)\par}\smallskip
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Prefix extraction yields monotonicity}
+Auxiliary extremes of the control lengths \(m+1\) and \(m\). Randomly select the first column and uniform letters, keeping all rows containing those letters, resulting in a random number of rows \(K'\) and a restricted distribution \(\mu \prime\) for the remaining columns. Given the retained set, the subsequent columns remain independent and identically distributed. Thus\par
+\par\smallskip{\centering\noindent \(H_{m+1}-t\allowbreak K/\allowbreak q^{m+1} = f_{1}-1 +\allowbreak E[H_{m}(\mu \prime )-t\allowbreak K' /\allowbreak q^{m}].\)\par}\smallskip
+Thus, \(L_{m+1}(t)\le L_{m}(t).\) From the lower bound on the preceding argument, the limit \(U(t)=\operatorname{lim}\allowbreak L_{m}(t)\) exists and is finite. It is a convex function. \(U(qt)=U(t)-1\) can be obtained from \(L_{m+1}(qt)=L_{m}(t)-1.\) Within a compact positive interval, the optimal \(x\) of \(L_{m}\) is uniformly bounded, hence it converges uniformly.\par
+Repeat extracting column \(m-d\). If \(L_{m}(t)\) is obtained in the initial table, then\par
+\par\smallskip{\centering\noindent \(\sum _{1\le j\le m-d}(1-f_{j}) \le L_{d}(t)-L_{m}(t).\)\par}\smallskip
+This estimate ensures that the losses below the critical layer do not spread to further left tails. Knowing only the limit for each fixed offset is not sufficient to transform the unweighted sum into a true binomial weight.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Theorem A: For any integer sequence \(m=np+O(\sqrt{n}),\allowbreak\) take the upper bound of the limit of all tables, and denote}
+\par\smallskip{\centering\noindent \(Z_{n}(A)=[\sum\allowbreak b_{j}\allowbreak F_{j}(A)-P(W\le m)]/\allowbreak b_{m}.\)\par}\smallskip
+For each fixed \(t>0\), put \(x_n=K/q^m\). Then \(\limsup_n[Z_n(A)-t x_n]\le U(t)\). Conversely, there exists a sequence such that the difference approaches \(U(t).\) Therefore, at this price, when the number of rows to be selected is allowed, the extreme value can be precisely achieved.\par
+Stirling's formula gives \(b_j/b_m\le C\) uniformly and \(b_{m+h}/b_m\to1\) for each fixed \(h\). The nonpositive lower layers can be discarded for an upper bound. Above the central layer the covered fraction is at most \(\min(1,x_nq^{-h})\). Splitting at \(\lceil\log_q^+x_n\rceil\) and summing the geometric tail gives
+\[Z_n(A)\le C'\bigl(1+\log^+x_n\bigr),\]
+where \(\log^+x=\max(0,\log x)\) for positive \(x\), and \(\log^+0=0\). Therefore \(Z_n(A)-t x_n\to-\infty\) along every subsequence with \(x_n\to\infty\), since \(t>0\) is fixed. It suffices to bound subsequences with \(x_n\le M\). For fixed \(d,D>0\) discard the nonpositive terms at \(j\le m-d\). Terms with \(j>m+D\) contribute at most \(CMq^{-D}/(q-1)\), and the other \(d+D\) relative weights may be replaced by one at cost \(o(1)\).\par
+In a without-replacement random draw, select \(m-d\) columns, then independently choose uniform words, and take all rows that contain these columns. The number of rows \(K'\) satisfies \(E\allowbreak K' =K/\allowbreak q^{m-d}.\) For the remaining columns, sequentially select 1 to \(d+D\) distinct columns. Calculate the coverage rates for these retained rows and average them, which exactly correspond to the coverage rates of the intermediate layers in the original table. Here, only uniform supports and letters are utilized; prefixes do not need to cover all possibilities.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Replace with independent column selection and prove that it achieves}
+For each prefix, replace the subsequent draws with uniform random sampling from the remaining \(n-m+d\) positions. The coverage rate per layer can change by at most \(C(d+D,\allowbreak 2)/\allowbreak (n-m+d),\allowbreak\) as they can be fully coupled before the first index repetition. Now, \(L_{d}(t)\) can be applied to each random sub-table. Add the non-negative terms after the offset \(D\) and subtract \(t\allowbreak K' /\allowbreak q^{d};\allowbreak\) the average then gives the result\par
+\par\smallskip{\centering\noindent \(Z_{n}(A)-tx \le L_{d}(t)+O(x\allowbreak q^{-D})+o(1).\)\par}\smallskip
+Take the upper limit in \(n\) with the window fixed. The bound on \(x_n\) makes the tail uniform, so \(D\) and then \(d\) may tend to infinity. This proves the upper bound.\par
+To prove this, under the optimal distribution \(\mu\) of \(m,\allowbreak n\) is drawn independently to form a table, where the expected coverage per layer is exactly \(f_{j}\). The total loss of the first \(m-d\) layers does not exceed \(L_{d}(t)-U(t),\allowbreak\) and the right tail is controlled by a geometric series. The bounded relative binomial weights can be ignored. The weights of the intermediate terms tend to 1. Thus, the normalized value of the expectation minus tx tends to \(U(t).\) By using a table that is not lower than the average and applying the upper bound, the proof is established.\par
+In this section, reinserting lines is merely for convenience in construction. If reinsertion is necessary, remove the duplicate lines and insert additional lines instead. Here, \(m/\allowbreak n\to p<1;\allowbreak\) the budget is ultimately less than \(q^{n}\).\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}What fixed budgets already have precise limits}
+Let \(V(x)=\operatorname{inf}_{t>0}[U(t)+tx],\allowbreak x>0.\) The upper limit of the normalized value \(Z_{n}\) of any table \(K/\allowbreak q^{m}\to x\) is at most \(V(x).\) If \(U\) is differentiable at \(t\) and \(x=-U' (t),\allowbreak\) then the optimal normalized value of the budget sequence tends exactly to\par
+\par\smallskip{\centering\noindent \(V(x).\)\par}\smallskip
+Indeed, the optimal density \(x_{m}\) of \(L_{m}(t)\) satisfies \(L_{m}(s)\ge L_{m}(t)-(s-t)x_{m}.\) Taking a limit and approaching \(t\) from both sides, it follows that \(x_{m}\to x\) is differentiable. The positive lower bound and finite upper bound also ensure that \(x\) is strictly positive and finite. The construction of Theorem A gives \(U(t)+tx=V(x).\) The budget must also be adjusted from \(x_{m}\) to the specified density.\par
+For any nonempty table, let \(S_{j}\) be the average proportion of words that appear only once after projection among all words. By reading one more character, each such word will at most continue for its \(1/\allowbreak q,\allowbreak\) and the coverage proportion of other words does not increase. Therefore\par
+\par\smallskip{\centering\noindent \(S_{j}\le q(F_{j}-F_{j+1})/\allowbreak (q-1),\allowbreak j<n.\)\par}\smallskip
+Deleting a uniformly chosen row decreases mean coverage of layer \(j\) by only \(S_{j}/\allowbreak K.\) Sum the inequalities and include the top layer. The \(Z_{n}\) cost of one deletion is at most (sup \(b_{j}/\allowbreak b_{m})[1+q/\allowbreak (q-1)]/\allowbreak K.\)\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Adjust the density and random baseline}
+Continue to select the deletion method that does not exceed the average loss. Reduce the number of rows to \(K' \ge 1,\allowbreak\) and the total cost is at most a constant multiplied by \(\ln (K/\allowbreak K' ).\) When increasing the number of rows, additional rows can be added directly. Therefore, the fixed budget conclusion can also be extended to all differentiable points, giving the closure of the density; this can be achieved using the concavity and continuity of \(V\) on the positive half-axis. If \(U\) has turning points, it cannot be determined from this step whether the budget between the derivatives on both sides fully lies within this envelope.\par
+Define the critical function for independent row-wise sampling\par
+\par\smallskip{\centering\noindent \(B(x)=\sum _{h\in Z}[1-\exp (-x\allowbreak q^{-h})-1_{h\le 0}],\allowbreak x>0.\)\par}\smallskip
+When \(K/\allowbreak q^{m}\to x,\allowbreak\) the normalized expectation of the without-replacement random table tends to \(B(x).\) Indeed, the miss rate at layer \(j\) is \(\prod _{i=0}^{K-1}[1-q^{n-j}/\allowbreak (q^{n}-i)];\allowbreak\) when there are not enough rows to select from, it becomes zero. With \(j-m=h\) fixed and \(K/\allowbreak q^{n}\to 0,\allowbreak\) taking the logarithm yields the limit \(\exp (-x\allowbreak q^{-h}).\) The miss rate in the left tail is at most \(\exp (-K/\allowbreak q^{j}),\allowbreak\) and the hit rate in the right tail is at most \(K/\allowbreak q^{j}.\) Therefore, taking the limit term by term is valid.\par
+\(B\) can be differentiated term by term on the compact positive interval; it is strictly increasing and strictly concave, and \(B(qx)=B(x)+1.\) Hence, the positive half-axis maps fully onto the real axis.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Theorem \(B:\allowbreak\) The variation formula for the worst budget ratio}
+Define the price functions \(P(t)=\max _{x>0}[B(x)-tx],\allowbreak t>0.\) The logarithmic growth and positive derivative of \(B\) ensure that the maximum value is uniquely attained internally. \(P\) is continuous and strictly decreasing, and \(P(qt)=P(t)-1;\allowbreak\) thus, an inverse function exists. Let\par
+\par\smallskip{\centering\noindent \(C_{q} = \max _{1\le t\le q}\allowbreak t\allowbreak / P^{-1}(U(t)).\)\par}\smallskip
+Fix \(0<p<1\) and \(0<\delta <1.\) For any alphabet size \(q\ge 2,\allowbreak\) we have limsup \(R_{n}/\allowbreak O_{n}\le C_{q}.\) If \(\delta \ne 1/\allowbreak 2\) or \(p\) is an irrational number, then\par
+\par\smallskip{\centering\noindent limsup\({}_{n\to \infty}\allowbreak R_{n}/\allowbreak O_{n}=C_{q}.\)\par}\smallskip
+In particular, in the ternary full-weight Pauli model, this upper limit is the same for all fixed non-median errors. If only the minimum upper limit that applies to all fixed errors is required, it is also equal to \(C_{3}\).\par
+Note that for fixed \(q\) the ratios are invariant under \(t\mapsto qt\). By definition, \(U(t)\le P(t/\allowbreak C_{q}),\allowbreak\) so\par
+\par\smallskip{\centering\noindent \(V(x) \le \operatorname{inf}_{t>0}[P(t/\allowbreak C_{q})+tx] = B(C_{q}\allowbreak x).\)\par}\smallskip
+In the final step, \(t=C_{q}\allowbreak B' (C_{q}\allowbreak x)\) can be directly taken, and the tangent formula is applied to \(B\). This ensures that the upper envelope of the linear price is sufficient to determine the worst-case budget ratio, without requiring each budget to reach \(V\).\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}Location of the target layer}
+Let \(\Phi\) be the standard normal distribution function, \(z=\Phi ^{-1}(1-\delta ),\allowbreak \sigma =\sqrt{p(1-p)}.\) Choose any \(m=np+z\sigma \sqrt{n}+O(1),\allowbreak\) and define\par
+\par\smallskip{\centering\noindent \(\alpha _{n}=[1-\delta -P(W\le m)]/\allowbreak b_{m}.\)\par}\smallskip
+then\par
+\par\smallskip{\centering\noindent \(\alpha _{n}=np+z\sigma \sqrt{n}-m-1/\allowbreak 2-(1-2p)(1-z^{2})/\allowbreak 6+o(1).\)\par}\smallskip
+To verify the grid symbols, write \(y=(j-np)/\allowbreak (\sigma \sqrt{n})\) and \(\varphi\) as the standard normal density. Stirling is expanded up to the first correction, yielding\par
+\par\smallskip{\centering\noindent \(b_{j}=[\varphi (y)/\allowbreak (\sigma \sqrt{n})]\allowbreak [1+(1-2p)(y^{3}-3y)/\allowbreak (6\sigma \sqrt{n})+O((1+|y|^{6})/\allowbreak n)].\)\par}\smallskip
+Use this expansion for $|y|\le\sqrt{A\log n}$ with a sufficiently large constant $A$. Outside this interval the exponential binomial bound and the Gaussian tail bound give a total error $o(n^{-1/2})$. The correction consists of a cubic term from the expansion of binary relative entropy and a linear term from the denominator.\par
+The cumulative error \(O(1/\allowbreak n)\) is obtained by taking the midpoint around each grid point, with the integration upper limit being \(m+1/\allowbreak 2.\) From \([(1-y^{2})\varphi (y)]' =(y^{3}-3y)\varphi (y),\allowbreak\) the expansion of \(\alpha _{n}\) can be derived.\par
+The local estimates use the binomial mass function and Stirling bounds at fixed offsets from the central layer.\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}Upper bound of any table and phase selection}
+Let \(m\) be the floor of \(np+z\sigma \sqrt{n},\allowbreak\) then \(\alpha _{n}\) is bounded. First, take \(\alpha _{n}\to \alpha\) along any subsequence. The random critical function is strictly increasing, so \(R_{n}/\allowbreak q^{m}\to B^{-1}(\alpha )\) is obtained by the upper and lower convergence toward the target. Clearly, \(O_{n}\le R_{n}.\)\par
+\(O_{n}/\allowbreak q^{m}\) is also consistently far from zero, because if this ratio approaches zero, coverage in each fixed-offset layer will approach zero due to the number of rows in each fixed offset layer. Retaining the loss of any number of layers below \(m,\allowbreak\) with the right tail being at most a constant multiple of \(O_{n}/\allowbreak q^{m},\allowbreak\) contradicts the boundedness of the target.\par
+Take another subsequence such that \(O_{n}/\allowbreak q^{m}\to x>0.\) The optimal representation is achieved for the target, hence \(\alpha \le V(x)\le B(C_{q}\allowbreak x).\) Therefore, the limit of the ratio on this subsequence is at most \(C_{q}\).\par
+To achieve reverse approximation, the target must pass through the density corresponding to the chosen price. When \(z\ne 0\) or \(p\) are irrational, \(\alpha _{n}\) can approach any given real number on a subsequence, and \(m\) may vary by bounded integers near the aforementioned center. If \(p\) is rational and \(z\ne 0,\allowbreak\) fix a congruence class of \(n,\allowbreak\) the square root term is monotonically unbounded and the step size approaches zero, hence the fractional part is dense. If \(p\) is irrational, at any precision, a finite number of continuous multiples can be taken on the circle to form a network; this network remains valid after translation, and the square root terms over the same length intervals at the far ends approach zero.\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}Approaching the upper bound and remaining constraints}
+Take any \(0<c<C_{q}\). Due to continuity and the density of differentiable points for convex functions, we can choose \(t>0\) such that \(U\) is differentiable at that point, and \(c<t/\allowbreak P^{-1}(U(t)).\) Let \(x=-U' (t)>0\) and \(b=U(t)+tx,\allowbreak\) then\par
+\par\smallskip{\centering\noindent \(b>P(t/\allowbreak c)+tx\ge B(cx).\)\par}\smallskip
+Choose \(\alpha\) such that it lies strictly between \(B(cx)\) and \(b\). The phase selection above yields a subcolumn of \(\alpha _{n}\to \alpha .\) By constructing according to Theorem A and density adjustment in row \(\lfloor x\allowbreak q^{m}\rfloor ,\allowbreak\) the normalization tends to \(b,\allowbreak\) thus achieving the goal. However, \(R_{n}/\allowbreak q^{m}\to B^{-1}(\alpha )>cx.\) Hence, the upper limit of the ratio is at least \(c\). As \(c\) increases, the proof is complete.\par
+For \(q=3,\allowbreak\) by combining the deterministic coverage bound, we obtain \(1/\allowbreak 0.965\le C_{3}\le 1.40.\) Substituting \(U\) in the formula with \(L_{m}\) yields a sequence of numbers that can be approximated term by term and decrease to \(C_{q}\). The inner part involving the finite value \(m\) can be optimized using rational functions on a finite number of compact simplexes, while the outer part \(B\) and its derivatives have controllable series tails. The compact price interval can be defined using grids and slope bounds.\par
+This does not provide the bidirectional valid error of \(L_{m}-U,\allowbreak\) nor does it determine the exact value of \(C_{3}\). It is not possible to assert convergence of the ratio based on the upper limit. When \(\delta =1/\allowbreak 2\) and \(p\) are rational, the remainder yields only a finite phase; whether the same upper limit is reached remains to be proven.\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}Theorem \(C:\allowbreak\) A stronger numerical bound for ternary tables}
+Remember that \(C_{3}\) is the value of the previous variational formula. Additionally, \(M_{n}\) represents the minimum real number \(K\) required to achieve the goal after replacing the coverage of each layer with \(\min (1,\allowbreak K/\allowbreak 3^{j}).\) It is the counting threshold for the deterministic coverage bound. For the ternary alphabet and all fixed \(p,\allowbreak \delta \in (0,\allowbreak 1),\allowbreak\) there is\par
+\par\smallskip{\centering\noindent limsup \(R_{n}/\allowbreak O_{n} \le C_{3} < 1.26,\allowbreak\) liminf \(O_{n}/\allowbreak M_{n} > 1.15.\)\par}\smallskip
+The key is to connect the coverage losses of different layers using the same probability in the subsequent columns on the same row. Take the independent sampling distribution of \(s,\allowbreak\) and let it be \(T=\sum _{j\ge 1}\allowbreak f_{j}\). We will prove that as long as \(s\ge 170,\allowbreak\)\par
+\par\smallskip{\centering\noindent \(T \le \log _{3}\allowbreak s +\allowbreak 0.233\).\par}\smallskip
+This inequality only requires independent and identically distributed columns, allowing any dependencies within the same column. Theorem A then applies it to any finite table within the critical region.\par
+Since the optimal number of rows of \(L_{m}(t)\) tends to infinity as \(m\) increases, we have \(U(t)\le \operatorname{sup}_{x>0}(\log _{3}\allowbreak x+0.233-tx).\)\par
+Choose the slope \(t=1/\allowbreak (x\) ln 3) of the log curve at a fixed \(x,\allowbreak\) and obtain \(V(x)\le \log _{3}\allowbreak x+0.233\).\par
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}Incorporate row pair collisions into the recursion}
+Let \(p_{a\beta}\) be the same probability for the a,bth row on a single column, and \(P\) be the sum of all unordered different row pairs \(p_{a\beta}.\) Let \(c(k)=k(k-1)/\allowbreak 2.\) For each non-negative parameter \(r,\allowbreak\) let \(W_{s}(r)\) be the maximum value of \(T+r^{2}P\) across all \(s\) rows. When \(s\) is 0 or 1, the value is 0 or 1/2.\par
+Divided into three row categories according to the first column, denoted as \(B,\allowbreak\) with size \(k,\allowbreak\) and empty categories are allowed. Independence yields \(3T=E\sum _{B}(1_{k>0}+T_{B}),\allowbreak\) where \(T_{B}\) is calculated using the distribution of \(B\) in the subsequent column. A non-negative parameter \(u_{k}\) is chosen for each category, and \(T_{B}\) is defined by the known \(W_{k}(u_{k}).\) Thus, the row \(a,\allowbreak b\) contributes a negative term\par
+\(-p_{a\beta}\allowbreak E[I_{a\beta}\allowbreak u_{k}^{2}],\allowbreak I_{a\beta}\) indicates that the two rows are the same in the first column.\par
+Here, \(k\) refers to the class size that contains two rows. When the indicator is zero, the product is considered zero. \(p_{a\beta}=E\allowbreak I_{a\beta};\allowbreak\) therefore, it is governed by the Cauchy inequality and any \(z\ge 0,\allowbreak\)\par
+\par\smallskip{\centering\noindent \(-p_{a\beta}\allowbreak E[I_{a\beta}\allowbreak u_{k}^{2}] \le -(E[I_{a\beta}\allowbreak u_{k}])^{2} \le z^{2}-2z\allowbreak E[I_{a\beta}\allowbreak u_{k}]\).\par}\smallskip
+For each pair of summary rows, plus \(3r^{2}P,\allowbreak\) this step converts all unknown row pair probabilities into their respective magnitudes.\par
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}The three splits yield a complete upper bound}
+For every \(k<s\) let \(A_k(u)\ge W_k(u)\) be a certified upper bound on the finite candidate grid. Define\par
+\par\smallskip{\centering\noindent \(D_{k}(z)=1_{k>0}+\min _{u}[A_{k}(u)-2zu\allowbreak c(k)].\)\par}\smallskip
+Fix \(r,\allowbreak z.\) For \(k_{1}+k_{2}+k_{3}=s\) and non-negative integers of \(k_{i}<s,\allowbreak\) take the maximum value from the expression, and also take the maximum with zero, denoted as \(M\).\par
+\par\smallskip{\centering\noindent \(\sum _{i=1}^{3}\allowbreak [D_{k_{i}}(z)+3r^{2}\allowbreak c(k_{i})].\)\par}\smallskip
+Only the splitting of \((s,\allowbreak 0,\allowbreak 0)\) and its rearrangement remain. In this case, \(u_{s}=r\) is used in the complete class, and \(W_{s}(r)\) itself serves as the boundary.\par
+From the preceding argument,\par
+\par\smallskip{\centering\noindent \(3W_{s}(r) \le z^{2}c(s)+\max \{M,\allowbreak 1+W_{s}(r)+(3r^{2}-2zr)c(s)\}.\)\par}\smallskip
+Therefore, \(W_{s}(r)\) is not greater than the larger of the two numbers below\par
+\par\smallskip{\centering\noindent \([z^{2}c(s)+M]/\allowbreak 3,\allowbreak [1+(z^{2}+3r^{2}-2zr)c(s)]/\allowbreak 2.\)\par}\smallskip
+Take the minimum of candidate \(z,\allowbreak\) resulting in \(A_{s}(r).\) Finally, let \(a(s)\) be the sum of \(c(k_{i})\) after dividing it equally into three parts.\par
+Each column contributes at least \(a(s)\) identical readings, hence \(T\le \min _{r}[A_{s}(r)-r^{2}a(s)];\allowbreak\) the right side is denoted as \(J_{s}\).\par
+\phantomsection\label{sec:argument-15}
+\subsection*{\raggedright\color{ink}How finite certificates cover all line counts}
+Let \(D=100000\). For \(s=2\) to 519, let \(r\) be \(i/\allowbreak (10s)\) and rounded to the nearest \(1/\allowbreak D;\allowbreak\allowbreak i\) ranges from 0 to 30. \(z\) is handled in the same way; for \(s\le 75,\allowbreak i\) ranges from 0 to 20, and then from 12 to 20. In each step, A is rounded up to a multiple of \(1/\allowbreak D^{2}.\) Initial values are \(A_{0}=0\) and \(A_{1}=1/\allowbreak 2;\allowbreak\) only \(r=0\) is used. These grids are used solely to select valid upper bounds, and no optimization is required for continuous parameters.\par
+The program checked the following two sets of inequalities, with the minimum residual values being \(s=405\) and \(k=159\) respectively.\par
+\par\smallskip{\centering\noindent \(170\le s\le 519\) when, \(J_{s} < \log _{3}\allowbreak s +\allowbreak 0.233\).\par}\smallskip
+\par\smallskip{\centering\noindent \(0\le k<170\) when, \(1_{k>0}+J_{k} < \log _{3}\allowbreak 520 +\allowbreak 0.233 +\allowbreak (3k/\allowbreak 520-1)/\allowbreak \ln \allowbreak 3\).\par}\smallskip
+Inductive for any \(s\ge 520.\) The right-hand side of the second equation increases only when 520 is replaced by \(s\). For \(k\ge 170\) and \(k<s,\allowbreak\) using the tangent line of \(1+\log _{3}\allowbreak k+0.233\) at \(k=s/\allowbreak 3\) according to the inductive hypothesis yields the same right-hand side. By splitting into three and taking the average, the linear terms cancel out. If the first column is constant, the full class brings \((1+T)/\allowbreak 3,\allowbreak\) and this alone allows at most \(T=1/\allowbreak 2.\) Taking the maximum gives the required upper bound.\par
+Finite upper bounds with row-pair terms and numerical verifiers\par
+\phantomsection\label{sec:argument-16}
+\subsection*{\raggedright\color{ink}Replace the numerical bounds with the settings}
+On \(1\le x\le 3,\allowbreak\) the program proves \(B(x)>\log _{3}\allowbreak x+0.024\). This holds for all \(x>0\) under scaling. Thus, \(V(x)\le \log _{3}\allowbreak x+0.233,\allowbreak\) and\par
+\par\smallskip{\centering\noindent \(0.233-0.024 < \log _{3}\allowbreak 1.26\).\par}\smallskip
+By comparing the logarithmic upper bound of \(U\) with the price function \(P,\allowbreak C_{3}\le 3^{0.209}<1.26\) can be obtained. This estimate does not require reaching the worst phase.\par
+Take \(m=\lfloor \log _{3}\allowbreak M_{n}\rfloor\) as the counting threshold. It differs from the target center by a bounded amount, which can be determined by the upper bound of the random threshold and the lower bound controlled layer by layer along the rows. Along the subsequence, let \(M_{n}/\allowbreak 3^{m}\to x\in [1,\allowbreak 3].\) The limit of the critical normalized target \(\alpha _{n}\) is exactly \(x/\allowbreak 2,\allowbreak\) because the counting upper bound is saturated at layer \(m\) and below, and the relative weights above layer \(m\) tend to 1. The coverage rate forms a geometric sequence. Let \(O_{n}/\allowbreak 3^{m}\to y,\allowbreak\) then \(x/\allowbreak 2\le V(y)\le \log _{3}\allowbreak y+0.233\). Therefore\par
+\par\smallskip{\centering\noindent liminf \(O_{n}/\allowbreak M_{n} \ge 3^{[\min _{1\le x\le 3}(x/\allowbreak 2-\log _{3} x)-0.233]} > 1.15.\)\par}\smallskip
+The minimum value is achieved at \(x=2/\allowbreak \ln \) 3. The program directly uses the natural logarithm to verify the last strict inequality.\par
+The upper bound of the integer for the total number of lines and the minimum remainder\par
+\phantomsection\label{sec:argument-17}
+\subsection*{\raggedright\color{ink}Rounding direction of numerical checks}
+Test \(B(x)\) on \(x=i/16\) for \(16\le i\le48\). Retain \(-2\le h\le9\), deduct \(2^{-26}\) for the omitted negative tail, and omit the nonnegative upper tail. Enclose \(e^{-a}\), \(0\le a\le27\), by the degree 21 and 20 Taylor polynomials at \(-a/32\) followed by five squarings with outward rounding. Concavity of \(B\) bounds it below by the interpolating chord. Since \(|(\log_3 x)^{\prime\prime}|<1\), the interpolation loss is at most \(1/2048\). The remaining margin exceeds \(0.00063\).\par
+Reduce a logarithm by extracting powers of three. For \(1\le y\le3\), put \(u=(y-1)/(y+1)\). Use the first thirty terms of \(2\sum_{i\ge0}u^{2i+1}/(2i+1)\) and the rational tail bound \(2u^{61}/(61(1-u^2))\). The verifier uses rational arithmetic for these comparisons.\par
+The supplied \texttt{tools/recurrence.py} scales the recurrence by \(D^2\) and rounds each upper bound upward by integer division. It checks \(0\le A\le100\), \(rs\le3.003\), and \(zs\le2.003\). As \(c(k)\le k^2/2\) and the three split sizes sum to \(s\), the scaled intermediate sums are bounded by \(500D^2\), well within signed 64-bit arithmetic.\par
+\phantomsection\label{sec:argument-18}
+\subsection*{\raggedright\color{ink}Two random affine blocks yield a reverse bound}
+It can also be proven that \(C_{3}>1.0683388\). Consider two independent m-dimensional random affine blocks; the row density in the price variable is \(x=2\). The limiting hit rate for each layer is \(1-(1-\gamma _{h})^{2},\allowbreak\) and \(\gamma _{h}\) is the critical coverage of a single linear block of the linear-block construction. The positive tail is controlled by \(2\cdot 3^{-h},\allowbreak\) while the negative tail loss is at most \(3^{2h}/\allowbreak 4,\allowbreak\) because the rank loss probability on the short side of each block is at most \(3^{h}/\allowbreak 2.\) Therefore\par
+\par\smallskip{\centering\noindent \(V(2) \ge \sum _{h\in Z}[2\gamma _{h}-\gamma _{h}^{2}-1_{h\le 0}] > B(2\cdot 1.0683388).\)\par}\smallskip
+The first inequality is derived from the expectation selection table and Theorem A. By combining with \(V(2)\le B(2C_{3}),\allowbreak\) it is proved.\par
+For a rigorous comparison, let \(d=|h|\) be denoted. The limit probability \(p_{r}\) of the short side deficiency rank \(r\) satisfies\par
+\par\smallskip{\centering\noindent \(p_{0}=\prod _{k\ge 1}(1-3^{-d-k}),\allowbreak p_{r}/\allowbreak p_{r-1}=3/\allowbreak [(3^{r}-1)(3^{d+r}-1)].\)\par}\smallskip
+Compute \(\gamma_h=\min(1,3^{-h})\sum_r p_r3^{-r}\) using only \(r\le4\) for a lower bound, truncating the product for \(p_0\) after 22 factors and subtracting an upper bound for the omitted tail. On the left keep \(-10\le h\le19\) and discard the nonnegative upper tail. For the negative tail one must deduct at most \(\sum_{j=11}^\infty 3^{-2j}/4=1/(32\cdot3^{20})\). On the right keep \(-2\le h\le19\) and add an upper bound for the positive tail. The corrected margin still exceeds \(1.8757\times10^{-8}\).\par
+Integer verifier for affine lower bounds\par
+Two groups of rational bounds and differences\par
+\phantomsection\label{sec:argument-19}
+\subsection*{\raggedright\color{ink}Explicit asymptotic formula under the large alphabet}
+Treat \(q\) as a parameter that varies externally. Along a prime power, set \(q\to \infty\)\par
+\par\smallskip{\centering\noindent \(C_{q}=w+O(1/\allowbreak w),\allowbreak\) where \(w>0\) satisfies \(w\allowbreak \exp (w)=q.\)\par}\smallskip
+First, count layer by layer from any table, with \(A(x)=\sum _{h\in Z}[\min (1,\allowbreak x\allowbreak q^{-h})-1_{h\le 0}].\) On \([1,\allowbreak q],\allowbreak\) it is exactly \(x/\allowbreak (q-1);\allowbreak\) when scaled, it becomes \(A(qx)=A(x)+1.\) Defined by the extreme values of the price, it is \(U(t)\le \operatorname{sup}_{x}[A(x)-tx].\)\par
+Take \(r=B^{-1}(1/\allowbreak (q-1)).\) The concave function \(B(rx)\) is equal to \(A(x)\) at both ends 1 and \(q,\allowbreak\) hence it is always greater than or equal to \(A(x).\) Therefore, \(C_{q}\le r.\)\par
+The rank comparison uses the waiting-time expansion in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R051/papers/argument/main.tex}{R051, the random linear construction}.\par On the other hand, the critical normalization increment of the single-block linear construction in a finite field tends to 0, as seen in Theorem 7 in the critical-window analysis; hence \(V(1)\ge 0,\allowbreak\) leading to \(C_{q}\ge B^{-1}(0).\)\par
+Let \(y=w+O(1).\) The exponential tail with negative shift can be ignored, and the positive shift is expanded term by term, giving\par
+\par\smallskip{\centering\noindent \(B(y)=-\exp (-y)+y/\allowbreak (q-1)+O(y^{2}/\allowbreak q^{2}).\)\par}\smallskip
+Using \(\exp (-w)=w/\allowbreak q,\allowbreak\) substitute \(y=w\pm A\allowbreak w/\allowbreak q,\allowbreak\) and take a sufficiently large fixed A to obtain \(B^{-1}(0)=w+O(w/\allowbreak q).\) Similarly, by substituting \(y=w+1/\allowbreak w\pm A/\allowbreak w^{2},\allowbreak\) one can obtain \(r=w+1/\allowbreak w+O(1/\allowbreak w^{2}).\) This proves the conclusion.\par
+\phantomsection\label{sec:argument-20}
+\subsection*{\raggedright\color{ink}The exponential interval of any nonlinear code}
+Theorem \(A\)’s method can also continue with Theorem VIII of the critical-window analysis. Here, \(p\) is the probability of retaining the erasure channel coordinate, \(R\in (0,\allowbreak 1),\allowbreak m=Rn+O(1),\allowbreak K\) are equally likely messages, and \(x=K/\allowbreak q^{m}.\) Let\par
+\par\smallskip{\centering\noindent \(\lambda =p(1-R)/\allowbreak [R(1-p)],\allowbreak \beta =q\lambda .\)\par}\smallskip
+Take case one for \(1/\allowbreak q<\lambda <1,\allowbreak\) and case two for \(1<\lambda <q.\) Define it in the same independent sampling model\par
+\par\smallskip{\centering\noindent Case \(1:\allowbreak\allowbreak J_{m}=\sum _{j\ge 1}\allowbreak \beta ^{j-m}\allowbreak f_{j},\allowbreak L_{m}(t)=\max (J_{m}-tx).\)\par}\smallskip
+\par\smallskip{\centering\noindent Case \(2:\allowbreak\allowbreak D_{m}=\sum _{j\ge 1}\allowbreak \beta ^{j-m}\allowbreak (K/\allowbreak q^{j}-f_{j}),\allowbreak L_{m}(t)=\max (tx-D_{m}).\)\par}\smallskip
+Both equations use \(t>0\) and allow \(K=0\). The loss in the second equation may be infinite; it is agreed that the objective of this distribution is negative infinity. Here, \(L_{m}\) and its limits are used only within this section. Let \(b_{m}=P(\)Bin\((n,\allowbreak p)=m).\)\par
+Theorem \(D\). In both cases, \(L_{m}(t)\) converges to a finite positive value \(U(t).\) Let \(t\) be a differentiable point; in case one, set \(x_{0}=-U' (t),\allowbreak\) and in case two, set \(x_{0}=U' (t),\allowbreak\) both being strictly positive. When \(K/\allowbreak q^{m}\to x_{0},\allowbreak\) denote the minimum decoding error rate among all nonlinear or linear codes as \(P*\)\par
+\par\smallskip{\centering\noindent Case \(1:\allowbreak\allowbreak (1-P*)/\allowbreak b_{m}\allowbreak \to\allowbreak t+U(t)/\allowbreak x_{0}.\)\par}\smallskip
+\par\smallskip{\centering\noindent Case \(2:\allowbreak\allowbreak P*/\allowbreak b_{m}\allowbreak \to\allowbreak t-U(t)/\allowbreak x_{0}.\)\par}\smallskip
+\phantomsection\label{sec:argument-21}
+\subsection*{\raggedright\color{ink}The density that maximizes price will not escape}
+Write \(a=\log _{q}\allowbreak \beta .\) In case one we have \(0<a<1,\allowbreak\) and in case two \(1<a<2\). Starting from the layer constraints \(f_{j}\le \min (1,\allowbreak x\allowbreak q^{m-j}),\allowbreak\) split the sum where \(h=j-m\) is approximately \(\log _{q}\allowbreak x\). In case one we obtain \(J_{m}\le\) a constant times \(x^{a}\). In case two, for \(x\ge q^{2}\) choose \(h=\lfloor \log _{q}\allowbreak x\rfloor -1\) and obtain \(D_{m}\ge\) a positive constant times \(x^{a}\). Both optimizations can therefore be restricted to bounded density and \(K\) is finite. The truncated objective in case two decreases as the truncation grows. Its upper semicontinuous limit attains a maximum on the compact simplex.\par
+Both price objectives have a uniform positive lower bound. Choose fixed small density \(x=q^{-u}\) and \(m>u\) with all symbols independent and uniform. In case one restrict attention to \(h=-u\) to obtain \(J_{m}\ge (1-1/\allowbreak e)x^{a}.\) In case two use the loss bound \(x\lambda ^{h}\) on \(h<-u\) and the union bound \(x^{2}(\lambda /\allowbreak q)^{h}\) over colliding row pairs on \(h\ge -u.\) This gives \(D_{m}\le\) a constant times \(x^{a}\). Choose \(u\) sufficiently large. Consequently the optimal density also stays uniformly away from zero.\par
+Fix the first column and uniform letters, while the weights of the remaining columns are exactly the weights after a one-dimensional reduction. In case one, the contribution of the first column \(\beta ^{-m}\) may introduce minor errors, which are precisely adjusted in the argument below. In case two, the loss of the first column is non-negative, and there is a direct \(L_{m+1}\le L_{m}.\)\par
+\phantomsection\label{sec:argument-22}
+\subsection*{\raggedright\color{ink}Normalization adjustment and price limits}
+Case 1: Take\par
+\par\smallskip{\centering\noindent \(\widetilde{L}\allowbreak {}_{m}(t)=L_{m}(t)+\beta ^{1-m}/\allowbreak (\beta -1).\)\par}\smallskip
+The first column contributes at most \(\beta ^{-m},\allowbreak\) hence \(L_{m+1}\le L_{m}+\beta ^{-m},\allowbreak\) that is \(\widetilde{L}\allowbreak {}_{m+1}\le \widetilde{L}\allowbreak {}_{m}\). Equivalently, the ideal coverage of \(j\le 0\) is also added to the definition of \(J_{m}\). The correction term does not affect the limit. In both cases, \(U\) is a convex function and satisfies \(U(t/\allowbreak \lambda )=U(t)/\allowbreak \beta .\) The latter formula is obtained by holding \(K\) fixed, increasing \(m\) by one and replacing the price \(t\) by \(t/\lambda\) in the uncorrected objective. The density \(K/q^m\) is thereby divided by \(q\). Similar to Theorem A, using the left and right difference quotients, the optimal density of a differentiable point tends to the specified \(x_{0}\). Any integer power of \(q\) multiplied by such densities also results from differentiable points.\par
+Convert back to a real erasure channel. The condition is to retain column \(j,\allowbreak\) and the decoding success rate is \(q^{j}\allowbreak F_{j}/\allowbreak K.\) The exact exponential tilt identity is\par
+\par\smallskip{\centering\noindent \(b_{m+h}/\allowbreak b_{m} = \lambda ^{h}\) P(Bin\((n,\allowbreak R)=m+h)/\allowbreak P(\)Bin\((n,\allowbreak R)=m).\)\par}\smallskip
+The last ratio on the right side is denoted as \(w_{h}\). It is at most \(1+o(1)\) for all \(h,\allowbreak\) approaches 1 when \(h\) is constant, and since the difference between \(m\) and the mode of the skewed distribution is bounded. Therefore, \(x\) multiplied by the actual success rate or error rate, divided by \(b_{m},\allowbreak\) and then added together after replacing \(J_{m}\) or \(D_{m}\) with \(F_{j}\) and weighted \(w_{h}\). The complement of \(j=0\) in both cases is at most a constant multiplied by \(\beta ^{-m}\) and \(x\lambda ^{-m},\allowbreak\) and tends to zero.\par
+\phantomsection\label{sec:argument-23}
+\subsection*{\raggedright\color{ink}Truncation, reaching the specified budget}
+In case one, the left and right tails are controlled by geometric series \(\beta ^{h}\) and \(x\lambda ^{h}\) respectively. According to Theorem A, \(m-d\) prefixes are fixed, and then the inclusive and exclusive sampling of column \(d+D\) are compared. The upper bound on the price is used to truncate both sides. For reverse sampling of column \(n,\allowbreak\) the expectation is achieved.\par
+In case two, by retaining only the non-negative loss of \(-d<h\le D,\allowbreak\) the upper bound on the price target is obtained. After replacing the prefix with an independent column, only the truncated version \(L_{d}\) up to \(d+D\) is used. When \(d\) is fixed, this upper bound decreases with increasing \(D\) and reaches \(L_{d}\).\par
+Set \(D_{0}\) constant so that \(\lambda^{D_0}>t\) is obtained. Due to \(f_{j}\le 1,\allowbreak\) the loss of keeping only \(h=D_{0}\) ensures that the optimal number of rows for \(D\ge D_{0}\) is bounded. Take a convergent subsequence of the maximal element within the compact set; use continuity for each fixed truncation point, and then relax the truncation. Finally, let \(d\) also increase. Conversely, take the optimal independent column distribution and select \(n\) columns; from the boundedness of \(w_{h}\le 1+o(1)\) and the total optimal loss, it follows that the average loss does not exceed the value of the independent model plus \(o(1).\)\par
+In case one, when adjusting the density, removing row \(o(q^{m})\) within a finite window results in a loss of only \(o(1);\allowbreak\) the window uses geometric tails.\par
+In case two, removing rows does not increase losses; an independent uniform new row \(\varepsilon q^{m}\) is inserted. For \(h<0,\allowbreak\) the expected increment per layer is at most \(\varepsilon \lambda ^{h}.\) For \(h\ge 0,\allowbreak\) the union boundary where it collides with existing rows is at most \(\varepsilon (x+\varepsilon )(\lambda /\allowbreak q)^{h},\allowbreak\) multiplied by \(w_{h}\). Then \(\varepsilon \to 0\) is taken. Finally, divided by \(x_{0},\allowbreak\) the theorem is obtained. It is not asserted that all densities correspond to differentiable prices.\par
+\phantomsection\label{sec:argument-24}
+\subsection*{\raggedright\color{ink}The cost of near-complete coverage}
+\par\medskip\noindent\textbf{Theorem 9.}\enspace Consider an arbitrary \(K\) by \(n\) array on \(q \ge 2\) symbols. Let \(F_{j}\) be the mean fraction of the \(q^{j}\) words seen on a uniformly random j-subset of columns. For \(2 \le j \le n\) put \(H = n-j+2\). Then\par
+\par\smallskip{\centering\noindent \(1\allowbreak -\allowbreak F_{j} \ge [H\allowbreak \cdot\allowbreak 2^{-2qK/\allowbreak q^{j}}\allowbreak -\allowbreak 1]\allowbreak / [q^{2}(H\allowbreak -\allowbreak 1)].\)\par}\smallskip
+\par\medskip\noindent\textbf{Proof.}\enspace Fix \(j-2\) columns and an assignment to them. Retain the \(s\) rows that realize the assignment. Make the \(H\) remaining columns the vertices of a graph. Two columns are adjacent when all \(q^{2}\) ordered pairs occur in the retained rows. In each column choose its two smallest symbol classes and fix an order for them, breaking ties arbitrarily.\par
+Randomly permute the retained rows. The event that all members of the first class precede all members of the second has probability \(1/\allowbreak C(a+b,\allowbreak a)\) for class sizes a and \(b\). Since \(a+b \le 2s/\allowbreak q,\allowbreak\) this probability is at least \(2^{-2s/\allowbreak q},\allowbreak\) including when a class is empty.\par
+The events for adjacent columns are disjoint. Rows in the two opposite off-diagonal cells would have to precede one another. Thus a clique has size at most \(2^{2s/\allowbreak q}.\) Turán’s bound implies that the fraction of nonedges is at least \((H\allowbreak \cdot\allowbreak 2^{-2s/\allowbreak q}-1)/\allowbreak (H-1).\) Each nonedge misses at least one pair. Average over prefixes and their assignments. Since the mean of \(s\) is \(K/\allowbreak q^{j-2},\allowbreak\) convexity of the exponential gives the stated inequality. Every j-set has the same number of choices of its last pair, so this average is exactly the one defining \(F_{j}\).\par
+\phantomsection\label{sec:argument-25}
+\subsection*{\raggedright\color{ink}The miss probability exponent near full coverage}
+Theorem 9 on the critical window provides a lower bound on the cost of any nonlinear table covering with a fixed weight. This study investigates whether there is a definite exponent when the coverage approaches one. Select \(q\ge 2\) letters, randomly choose \(j\) distinct positions in \(n\) columns, and then independently and uniformly assign letters to these positions. Let \(\varepsilon (n,\allowbreak j,\allowbreak t)\) be the minimum probability of missing the target when using at most \(\lfloor t\allowbreak q^{j}\rfloor\) rows. Any nonlinear table is allowed. In ternary time, this is the coverage metric evaluated separately based on the weight \(j\) for the setting of Pauli. For the erasure channel, the success rate equals \((1-\varepsilon )q^{j}\) divided by the number of messages, assuming the same integer budget, equal probability of messages, and a uniform \(j\) subset for reception.\par
+Let \(E(n,\allowbreak j,\allowbreak t)=-\ln \allowbreak \varepsilon (n,\allowbreak j,\allowbreak t)/\allowbreak t.\) The inner limit of the following conclusion requires that \(j\) and \(n-j\) both tend to infinity. The relative speed between them is arbitrary.\par
+\par\smallskip{\centering\noindent \(\operatorname{lim}_{t\to \infty}\) liminf \(E(n,\allowbreak j,\allowbreak t) = \operatorname{lim}_{t\to \infty}\) limsup \(E(n,\allowbreak j,\allowbreak t) = \lambda _{q}.\)\par}\smallskip
+\(\lambda _{q}\) has a clear variable form, and \(1\le \lambda _{q}\le 2q\) ln 2. When \(q\) is a prime power and at least three, there is an even stronger lower bound. Here, the missing characters are counted based on individual uniform targets. The requirement that \(q^{j}\) characters appear simultaneously across the entire support is another partial coverage criterion.\par
+Other criteria and related work for partial coverage arrays\par
+\phantomsection\label{sec:argument-26}
+\subsection*{\raggedright\color{ink}Change from precise budget to mean budget}
+For \(d\ge 2,\allowbreak\) first select the number of rows \(K,\allowbreak\) then \(q\) elements on the \(K\) matrix vector for the distribution \(\mu .\) Independently, draw \(d\) columns according to \(\mu ,\allowbreak\) and independently specify \(d\) uniform letters. The probability of no hit in a row is denoted as \(e_{d}(K,\allowbreak \mu ).\) If \(K=0\) is taken, the result is missing.\par
+\par\smallskip{\centering\noindent For \(c>0,\allowbreak\) define\par}\smallskip
+\par\smallskip{\centering\noindent \(A_{d}(c)=\operatorname{inf}\allowbreak E\allowbreak e_{d}(K,\allowbreak \mu ),\allowbreak E\allowbreak K\le c\allowbreak q^{d}\).\par}\smallskip
+The outer layer allows random selection of \((K,\allowbreak \mu ).\) The inner layer with fixed \(K\) is a polynomial minimization on finite simplices.\par
+Then replace the items in \(K>L\) with zero rows, resulting in only a decrease in the average budget, while the miss probability increases by at most \(c\allowbreak q^{d}/\allowbreak L.\) Thus, any precision requires a finite number of rows and a finite-dimensional probability distribution.\par
+For any scheme of the \(d+1\) column, first draw the first column and a uniform letter, and keep only the \(K'\) row that is hit. Given the retained set, the remaining \(d\) columns remain independent and identically distributed. Due to \(E\allowbreak K' =E\allowbreak K/\allowbreak q,\allowbreak\) this is proved\par
+\par\smallskip{\centering\noindent \(A_{d+1}(c)\ge A_{d}(c).\)\par}\smallskip
+Let the limit be \(A(c).\) Even for a fixed \(c,\allowbreak\) it is not known whether the deterministic budget and the mean budget are equivalent. However, the following can still be proved\par
+\par\smallskip{\centering\noindent \(\lambda _{q} = \operatorname{sup}_{c>0}\allowbreak [-\ln \allowbreak A(c)]/\allowbreak c.\)\par}\smallskip
+\phantomsection\label{sec:argument-27}
+\subsection*{\raggedright\color{ink}The missing value cannot drop too quickly}
+First, look at the two columns. Given \(K,\allowbreak\) for each column, the two smallest letter classes of appropriate size are selected; in case of a tie, the predetermined order is followed.\par
+Arrange the rows uniformly so that the probability that all elements of the first type appear before those of the second type is at least \(2^{-2K/\allowbreak q},\allowbreak\) since the total number of elements in both types is at most \(2K/\allowbreak q.\) If two columns cover all characters together, the two corresponding events are incompatible; by choosing two opposite intersecting cells, the contradiction can be seen.\par
+Therefore, the size of a column family that completely covers all pairs is at most \(2^{2K/\allowbreak q}.\) When two columns are selected, the probability of incomplete coverage is at least \(2^{-2K/\allowbreak q}.\) This weighted version can first achieve a rational probability distribution using repeated columns, compute the edges according to the Turán theorem, and then extend it through continuity. The absence of at least one character contributes \(1/\allowbreak q^{2}.\) From the Jensen inequality and the monotonicity of the prefix, we obtain\par
+\par\smallskip{\centering\noindent \(A_{d}(c)\ge A_{2}(c)\ge q^{-2}\allowbreak \exp (-2q\allowbreak c\) ln \(2).\)\par}\smallskip
+For a depth \(d\) target take \(N\sim\operatorname{Poisson}(cq^d)\) rows of independent uniform letters. For any specified target, the conditional miss probability is \((1-q^{-d})^N\), with mean \(e^{-c}\). Thus the Poissonized optimum is at most \(e^{-c}\). For a fixed budget \(\lfloor cq^d\rfloor\) use intensity \((c-\varepsilon)q^d\), padding shorter tables and bounding the probability of excess by \(o(1)\). Let \(d\) grow and then \(\varepsilon\downarrow0\) to get \(A(c)\le e^{-c}\). For submultiplicativity stack two independent tables with independent uniform symbol permutations in every column. Conditional on the target, the miss probabilities multiply.\par
+\par\smallskip{\centering\noindent \(A_{d}(b+c)\le A_{d}(b)\allowbreak A_{d}(c),\allowbreak A(b+c)\le A(b)A(c).\)\par}\smallskip
+\phantomsection\label{sec:argument-28}
+\subsection*{\raggedright\color{ink}The stretched budget reaches its limit}
+In the product property of the preceding argument, \(K\) and \(\mu\) in the two tables are each independently selected. After independent permutation of each column, the stacked table remains independent and identically distributed column by column when given the two sets of parameters. Thus, the same model is indeed used\par
+Define A as a monotonically non-increasing function. Fix \(c>0;\allowbreak\) by allocating \(\lfloor t/\allowbreak c\rfloor\) units within the budget of \(t,\allowbreak\) we obtain\par
+\par\smallskip{\centering\noindent \(\operatorname{lim}_{t\to \infty}\allowbreak [-\ln \allowbreak A(t)]/\allowbreak t = \operatorname{sup}_{c>0}\allowbreak [-\ln \allowbreak A(c)]/\allowbreak c.\)\par}\smallskip
+Because for a fixed \(c,\allowbreak\) the lower limit on the left is at least the corresponding term on the right, and the upper limit cannot exceed the supremum. Thus, as shown above, \(1\le \lambda _{q}\le 2q\) ln 2.\par
+Back to the real table. Fix \(d\le j;\allowbreak\) first, draw \(j-d\) without replacement and with uniform distribution. The average number of retained rows is at most \(t\allowbreak q^{d}\). On the corresponding sub-table of the remaining \(n-j+d\) column, change the last \(d\) column to a with-replacement sampling method. If the sampling indices do not collide, both sampling methods can be identical. Therefore\par
+\par\smallskip{\centering\noindent \(\varepsilon (n,\allowbreak j,\allowbreak t) \ge A_{d}(t)\allowbreak -\allowbreak C(d,\allowbreak 2)/\allowbreak (n-j+d).\)\par}\smallskip
+Fix \(t;\allowbreak\) first take the inner limit, then increase \(d\). Hence the upper limit of the inner limit of \(E\) is at most \(-\ln \allowbreak A(t)/\allowbreak t.\) This provides the upper bound required for the main conclusion.\par
+\phantomsection\label{sec:argument-29}
+\subsection*{\raggedright\color{ink}The difference between the mean elimination budget and the integer budget}
+Fix \(c>0\) and \(0<\eta <1/\allowbreak 4.\) In the mean budget model of \(d=j,\allowbreak\) assume a distribution where the average missing value is at most \(A(c)+\eta .\) This is derived from \(A_{j}(c)\le A(c).\) Conditioned on \(K\le c\allowbreak q^{j}/\allowbreak \eta ,\allowbreak\) the retained probability is at least \(1-\eta .\) Thus, the values in each block row divided by \(q^{j}\) are bounded, and their mean is at most \(c/\allowbreak (1-\eta ),\allowbreak\) with the average missing value at most\par
+\par\smallskip{\centering\noindent \(b=[A(c)+\eta ]/\allowbreak (1-\eta ).\)\par}\smallskip
+\(\eta\) can be made sufficiently small so that \(b<1\). From this distribution, \(M=\lfloor t(1-2\eta )/\allowbreak c\rfloor\) blocks are drawn independently. Each block produces \(n\) columns, which are stacked after a letter permutation as in the preceding argument. For each fixed \(j\) support and fixed target character, the average missing value is at most \(b^{M}\). Since the columns of the original table are generated independently, the distribution of the original \(j\) columns remains unchanged for any different index.\par
+After dividing the budget by \(q^{j},\allowbreak\) its total mean is at least \(\eta t/\allowbreak (1-\eta )\) less than \(t\). The total variance is at most \(M(c/\allowbreak \eta )^{2}.\) By Chebyshev's inequality, when \(t\) is sufficiently large, the probability that the budget does not exceed \(t\) is at least half, and the threshold is independent of \(j,\allowbreak n.\) An instance satisfying the budget and with at most \(2b^{M}\) missing rows is sufficient. The number of rows is an integer, automatically satisfying the floor constraint. Duplicate rows can be removed.\par
+\phantomsection\label{sec:argument-30}
+\subsection*{\raggedright\color{ink}Combining upper and lower bounds and ternary instances}
+The previous statement holds for all \(j\ge 2\) and \(n\ge j.\) First, let \(t\) tend to infinity, then let \(\eta\) tend to zero, and take the supremum of \(c;\allowbreak\) thus, the infimum of \(E\) is at least \(\lambda _{q}.\) When combined with the upper bound, it is proven that both iterative limits exist and are equal. Especially when a given positive tolerance is provided, for all sufficiently large \(t,\allowbreak\) as long as \(j\) and \(n-j\) exceed the threshold dependent on \(t,\allowbreak\) the exponent of the determined budget lies within the tolerance.\par
+When \(q\) is a prime power, take \(K=q^{j}\) from the linear block of the linear-block construction; any column is given by an independent and uniform linear functional. The coverage of the \(j\) layer equals \(E\allowbreak q^{\operatorname{rank}-j},\allowbreak\) and the rank is the rank of a j-order uniform matrix. Only the negative rank zero and one or two terms are retained\par
+\par\smallskip{\centering\noindent \(\lambda _{q} \ge -\ln (1-P_{q}[1+1/\allowbreak (q-1)^{2}]),\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(P_{q}=\prod _{i\ge 1}(1-q^{-i}).\)\par}\smallskip
+Indeed the full-rank probability tends to \(P_{q}\) and the ratio of the rank-deficiency-one probability to the full-rank probability tends to \(q/\allowbreak (q-1)^{2}.\) Apply the definition of A(1). Since \(P_{q}\ge 1-1/\allowbreak (q-1)\) the lower bound exceeds one at \(q\ge 4.\) In the ternary case \(P_{3}\ge (2/\allowbreak 3)\allowbreak (8/\allowbreak 9)(1-1/\allowbreak 18)=136/\allowbreak 243,\allowbreak\) so\par
+\par\smallskip{\centering\noindent \(\lambda _{3}\ge \ln (243/\allowbreak 73)>1.\)\par}\smallskip
+This indicates that the three-element mode achieves a strictly better missing index than independent sampling rows. The above formula is only a lower bound, and it does not claim that linear blocks are optimal.\par
+\phantomsection\label{sec:argument-31}
+\subsection*{\raggedright\color{ink}At the same time, when increasing the dimension and budget, both ends should be enlarged}
+Now, it is allowed for \(t\) and \(j,\allowbreak n-j\) to increase together, and \(t=o(\ln (n-j))\) is required. Define\par
+\par\smallskip{\centering\noindent \(B_{d}=\operatorname{sup}_{c>0}\allowbreak [-\ln \allowbreak A_{d}(c)]/\allowbreak c,\allowbreak \Lambda _{q}=\operatorname{lim}_{d\to \infty}\allowbreak B_{d}\).\par}\smallskip
+The aforementioned monotonicity and product argument indicate that \(B_{d}\) decreases, and \(\lambda _{q}\le \Lambda _{q}\le 2q\) ln 2. Along all the above combined paths, the total lower limit of \(E\) is exactly \(\lambda _{q},\allowbreak\) and the total upper limit is exactly \(\Lambda _{q}.\)\par
+The lower estimate follows by eliminating the mean budget and taking a diagonal sequence. For the upper estimate, fix \(d\). In the prefix inequality \(A_d(t)\ge\exp(-B_dt)\), while the collision error alone is \(o(\exp(-B_dt))\). Subtracting it leaves at least \((1-o(1))\exp(-B_dt)\). Taking the logarithmic rate gives a limit superior at most \(B_d\). Now let \(d\) tend to infinity.\par
+To achieve \(\Lambda _{q},\allowbreak\) take \(c\) and the mean budget distribution for each \(j,\allowbreak\) so that \(-\ln (\) averages to be missing \()/\allowbreak c\) by at least \(B_{j}-1/\allowbreak j.\) It is still possible to truncate the large row count and condition it further; the budget and index are only subject to arbitrarily small disturbances. Repeat the aforementioned independent stacking; ensure \(t\) is large enough so that \(E\) is at least \(B_{j}-2/\allowbreak j.\) Then take \(n-j\ge \exp (jt)\) to ensure compliance with the required joint path constraints.\par
+No exchange of supremum and limit occurs here. Whether the two constants are equal remains undecided. The previously determined single exponent corresponds to the order of first increasing dimensionality and then increasing budget.\par
+\phantomsection\label{sec:argument-32}
+
+
+
+
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \url{https://arxiv.org/abs/2611.23827}
+\item Kaushik Sarkar, Charles J. Colbourn, Annalisa De Bonis, Ugo Vaccaro. \emph{Partial Covering Arrays: Algorithms and Asymptotics}. \url{https://arxiv.org/abs/1605.02131}
+\end{enumerate}\endgroup
+\end{document}

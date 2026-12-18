@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R029. Smallest order beating a coloring template},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R029}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Readout and schedules \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Smallest order beating a coloring template\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For local product Pauli settings the first possible strict advantage is at eleven vertices. The supplied 26-edge example uses ten rows against eleven.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} readout and schedules, size of the covering test.}\par
+\section{Hypotheses and scope}
+Minimality refers to vertex count only. Neither the edge count nor uniqueness follows. The supplied graph catalogue and fixed-edge computations are finite evidence. Catalogue exhaustiveness is an external input.
+\section{Mathematical argument}
+The ten columns of settings transposed to site labels cover 234 edge-pattern requirements. Three triangle chains constrain a four-coloring. The exclusion below order eleven reduces to 215 noncomplete critical graphs of orders 7 through 10, split as 1, 3, 24, 187. Normalize a fixed edge and search compatible row partitions.
+\paragraph{Size of the covering test.} There are nine ordered axis pairs for each of 26 edges. The incidence test must therefore check 234 different edge-word pairs. A ten-row solution gives ten observations per edge. Surjectivity on an edge forces eight words to occur once and the remaining word twice. This multiplicity condition can be tested edge by edge.
+\clearpage
+\section{Evidence and reproducibility}
+The catalogue contains 215 critical graphs. For row budgets ten, eleven and twelve the numbers of normalized fixed-edge representatives are 1, 4 and 10. The reported search size is 4,697,164 nodes. Distinguish the reference graph data from the generated search inputs.
+\par\noindent The full proofs appear in \texttt{R029.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kiara Hansenne, Rui Qu, Lisa T. Weinbrenner, Carlos de Gois, Haifei Wang, Yang Ming, Zhengning Yang, Paweł Horodecki, Weibo Gao, Otfried Gühne. \emph{Optimal Overlapping Tomography}. \href{https://arxiv.org/abs/2408.05730}{arXiv:2408.05730}.
+\item Sebastian Raaphorst. \emph{Variable strength covering arrays}. \href{https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/OOU/TC-OOU-23684.pdf\#page=74}{Section 2.2.4, p. 42}. \item Sebastian Raaphorst. \emph{Variable strength covering arrays}. \href{https://ruor.uottawa.ca/handle/10393/23684}{University of Ottawa record}.
+\item Brendan D. McKay. \emph{Combinatorial data. Graph catalogues}. \href{https://users.cecs.anu.edu.au/~bdm/data/graphs.html}{Online text}. \item Karen Meagher. \emph{Covering arrays on graphs: qualitative independence graphs and extremal set partition theory}. \href{https://arxiv.org/abs/math/0701553}{arXiv:math/0701553}. \item Karen Meagher. \emph{Covering arrays on graphs: qualitative independence graphs and extremal set partition theory}. \href{https://www.site.uottawa.ca/~lucia/grads/karen/KarenThesis.pdf}{Full text}. \item Karen Meagher and Brett Stevens. \emph{Covering arrays on graphs}. \href{https://doi.org/10.1016/j.jctb.2005.03.005}{doi:10.1016/j.jctb.2005.03.005}. \item C. D. Godsil and M. W. Newman. \emph{Independent sets in association schemes}. \href{https://arxiv.org/abs/math/0311535}{arXiv:math/0311535}. \item C. J. Colbourn, G. Kéri, P. P. Rivas Soriano and J.-C. Schlage-Puchta. \emph{Covering and radius-covering arrays: constructions and classification}. \href{https://old.sztaki.hu/~keri/arrays/Colbourn_Keri_Rivas-Soriano_Schlage-Puchta.pdf}{Full text}. \item Bruna G. M. Araújo, Márcio M. Taddei, Daniel Cavalcanti and Antonio Acín. \emph{Local quantum overlapping tomography}. \href{https://arxiv.org/abs/2112.03924}{arXiv:2112.03924}.
+\end{enumerate}\endgroup
+
+\end{document}

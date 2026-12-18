@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R028. Whole-row erasures and commutation tables},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R028}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Distributed computation\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R028}{R028}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Whole-row erasures and commutation tables\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+Surviving \(\lambda -1\) row losses requires each ordered axis pair at least \(\lambda\) times. For two internally commuting lists the minimum physical qubit count for a cross-commutation table A is its binary rank.
+\end{abstract}
+\noindent\textbf{Keywords.} distributed computation, factorization of the cross table.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Two-axis measurements resilient to the loss of entire settings}
+In each of \(N\) rows select \(X\) or \(Z\) at every site. For every pair of distinct sites each of \(XX,XZ,ZX,ZZ\) must occur at least \(\lambda\) times. Equivalently coverage survives deletion of any \(\lambda-1\) rows when \(1\le\lambda\le N\). Write \(K(N,\lambda)\) for the maximum number of sites. For a single site the pair condition is vacuous.\par
+It is also the number of columns in the covering array of strength two, binary, exponential \(\lambda .\) [5]\par
+\subsection*{\raggedright\color{ink}Theorem 4. Finite-length bounds in both directions}
+Let \(A_{\pm} (N,\allowbreak d)\) be the largest number of words in an antipodal binary code of length \(N\) and minimum distance at least \(d\). Antipodal means that the code contains the bitwise complement of each word. Suppose \(N\ge 4\lambda ,\allowbreak \lambda \ge 1\) and \(p=2^{-N}\binom{N}{\lfloor N/2\rfloor},\allowbreak\) and set \(c\) equal to 2 for even \(N\) and to 1 for odd \(N\). Then\par
+\[\frac{p A_{\pm}(N,2\lambda)}{c}\ \le\ K(N,\lambda)\ \le\ \frac{A_{\pm}(N,2\lambda)}{2}.\]
+\emph{Upper bound.} Include each column and its bitwise complement. For two distinct columns the rows of types \(01\) and \(10\) give at least \(2\lambda\) disagreements, while types \(00\) and \(11\) give at least \(2\lambda\) agreements. Complementing exactly one column interchanges these counts. A word and its own complement have distance \(N\). Thus the \(2K\) words are distinct and form an antipodal code of minimum distance at least \(2\lambda\).\par
+Lower bound. XOR every word of a largest antipodal code with the same uniform random N-bit string. The expected number of words in the layer of weight \(w=\lfloor N/\allowbreak 2\rfloor\) is \(pA_{\pm} .\) Choose a translate attaining at least this mean. For even \(N\) take one word from each complementary pair. For odd \(N\) the lower middle layer already takes at most one endpoint of each pair. The distances \(d'\) and \(N-d'\) between the selected columns are both at least \(2\lambda .\) For two columns of weight \(w,\allowbreak\) the counts of 01 and 10 are each \(d' /\allowbreak 2,\allowbreak\) that of 11 is \(w-d' /\allowbreak 2\) and that of 00 is \(N-w-d' /\allowbreak 2.\allowbreak d'\) is even, and when \(N\) is odd, \(d' \le N-2\lambda -1\) is automatically taken. Therefore, in all four cases, at least \(\lambda\) is used.\par
+Since \(p\ge1/(N+1)\), the difference of the normalized logarithms of the two capacities is \(O((\log N)/N)\). Fix \(0<\rho<1/4\) and set \(\lambda=\lceil\rho N\rceil\). Combining \(A_\pm\le A_2\) with the binary-code bound in [6, Theorem 1.1 of the binary-code chapter] gives
+\[
+ \limsup_{N\to\infty}N^{-1}\log_2 K(N,\lceil\rho N\rceil)
+ \le \kappa_{\mathrm{bin}}(2\rho)<M_2(2\rho).
+\]
+Here \(M_2\) denotes the classical second MRRW bound. The improvement is inherited from [6]. The reduction does not determine the exact asymptotic rate.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Capacity with one more measurement setting}
+In a model that tolerates the loss of any \(\lambda -1\) rounds, at least \(4\lambda\) rounds are required for the total of the four axes for every one bit. We compare the number of bits that can be supported by using exactly \(4\lambda\) rounds versus using one extra round.\par
+\subsection*{\raggedright\color{ink}Theorem 5: A strict upper bound for a finite length}
+For \(N=4\lambda+1\) rows one has \(K(N,\lambda)\le4\lambda\). Equality holds exactly when a sign matrix \(H\) of order \(N\) satisfies \(H^{\mathsf T}H=4\lambda I+J\), where \(J\) is the all-ones matrix. The Gram eigenvalues are \(4\lambda\) with multiplicity \(N-1\) and \(8\lambda+1\) on the constant vectors. Since \(\det(H)^2=(4\lambda)^{4\lambda}(8\lambda+1)\), equality requires \(8\lambda+1\) to be a square. The same Gram matrix occurs in the equality case of the classical Barba determinant bound.\par
+\par\medskip\noindent\textbf{Proof.}\enspace When there are at least two columns, each of the two axes appears at least \(2\lambda\) times. By swapping \(X\) and \(Z\) for each column as needed, the weight of each column can be normalized to \(2\lambda .\) Let 0 and 1 correspond to \(+1\) and \(-1,\allowbreak\) respectively; the sum of the symbols in each column equals 1. In any two columns, the number of 10 and 01 is equal; since 11 has at least \(\lambda\) elements and the column multiplicity is \(2\lambda ,\allowbreak\) 10, 01, and 11 each have exactly \(\lambda\) elements, and 00 has \(\lambda +1\) elements. Therefore, the inner product of different symbol columns is exactly 1. When one additional column is added, the Gram matrix of all columns becomes \(4\lambda I+J.\) Positivity implies that the total number of columns does not exceed \(N\).\par
+Equality makes \(H\) square. Its Gram matrix has eigenvalues \(4\lambda\) with multiplicity \(4\lambda\) and \(8\lambda +1.\) Since \(\operatorname{det}(H)\) is an integer, \(8\lambda +1\) must be a perfect square. Conversely, given such an \(H,\allowbreak\) change row signs to make one column all ones and delete it. All remaining column sums and pairwise inner products are 1. The binary joint-count formula gives \(\lambda +1,\allowbreak \lambda ,\allowbreak \lambda\) and \(\lambda\) occurrences of the four axis pairs, attaining exactly \(4\lambda\) qubits.\par
+A completely determined infinite family\par
+When \(\lambda =2^{a}\) and \(a\ge 1,\allowbreak\) the maximum number of bits for \(4\lambda\) and \(4\lambda +1\) rounds is both \(4\lambda -1.\) Specifically, the \(4\lambda\) row is marked with binary vectors, and the \(4\lambda -1\) column is marked with all nonzero vectors, with column values taken via the binary inner product. Any two columns are linearly independent, and each of the four axes appears \(\lambda\) times.\par
+In round \(4\lambda ,\allowbreak\) the symbol column and the full column are orthogonal to each other, so this is optimal. After one more round, if another column can be added, then \((u-1)\allowbreak (u+1)=8\lambda\) is a power of two. Two even positive numbers differing by 2 that are both powers of two can only be 2 and 4, corresponding to \(\lambda =1,\allowbreak\) which is a contradiction. There is indeed an exception for \(\lambda =1:\allowbreak\) the fifth-order matrix \(J-2I\) satisfies the above Gram conditions.\par
+For example, to tolerate any three rounds of loss, 16 rounds can cover at most 15 bits; adding to 17 rounds still only covers 15 bits. This conclusion is independent of the asymptotic code rate bound.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Communication matrices realized by two commuting Pauli families}
+Alice knows an index \(i\) and Bob knows \(j\). Both tables of operators are public. Within each table the Pauli strings commute pairwise, and different indices can designate the same string. The problem is to decide whether the two selected strings anticommute. Write the communication matrix A with entry 1 for anticommutation and 0 for commutation.\par
+\subsection*{\raggedright\color{ink}Proposition 6: the exact minimum number of qubits}
+Any finite nonempty Boolean matrix A can be represented by such two tables. The minimum number of qubits is exactly \(r_{2}=\operatorname{rank}_{2}(A).\) The all-zero matrix can represent the identity operator with zero qubits. This conclusion can also be derived from the existing representation theory of alternating matrices. [7,8]\par
+Lower bound. On \(n\) bits, the Pauli string after phase cancellation belongs to a 2n-dimensional binary symplectic space. The anticommute value is given by the symplectic inner product. Any set of internal commutation implies that it spans a isotropic subspace \(U;\allowbreak\allowbreak U\) is contained in its own orthogonal complement, hence dim \(U\le n.\) The binary rank of the truth table is at most dim \(U,\allowbreak\) therefore \(n\ge r_{2}.\)\par
+Upper bound. Take a full-rank binary factorization \(A=\mathrm{UV}.\) For row \(i\) put \(X\) at the nonzero coordinates of row vector \(u_{i}\) in row \(i\) of \(U\). For column \(j\) put \(Z\) at the nonzero coordinates of column vector \(v_{j}\) in column \(j\) of \(V\). Put I elsewhere. All strings have length \(r_{2}\) and the anticommutation bit is exactly the binary inner product \(u_{i}\cdot v_{j}.\) The public table is locally computable, and each party can choose a local representative of repeated strings. Thus the model includes every deterministic two-way communication truth table.\par\par For a one-way protocol the row holder sends the \(r_2\) binary coordinates of \(u_i\), and the column holder outputs their binary inner product with \(v_j\). The stronger communication estimate uses the external result cited below.
+\paragraph{Communication consequence of the Cogentic bound.}
+Let \(r\) be the real rank of A. Any integer minor nonzero modulo two is also nonzero over the reals, so \(r_{2}\le r.\) For \(\varepsilon =0.000005\) and \(r\ge 2,\allowbreak\) the communication bound in reference [9], applied to this representation, gives an upper bound of \(750\cdot 2^{38}\allowbreak r^{1/\allowbreak 2-\varepsilon}\) bits for deterministic testing of anticommutation. Independently of that result one party can send the \(r_{2}\) binary coordinates, using at most \(r_{2}\) bits.\par
+The same construction identifies the polylogarithmic deterministic communication bound for these tables with the log-rank conjecture. Commutativity is required within each group. The cross-group commutation signs encode the table and may vary.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Evidence, attribution and open questions}
+Run python \nolinkurl{verify_erasure.py} with Python 3.10 or later. The program uses only the standard library. It enumerates 766,754 label multiplicity vectors across 78 parameter sets, counting unordered pairs directly. For 18 labelings it also computes the XOR of the generator values for 658,464 subsets to check the formulas for all orders.\par
+For sixteen generators and four nodes the two possible multisets of generator-label multiplicities are \(\{7,3,3,3\}\) and \(\{5,5,5,1\}\). The minimum numbers of bichromatic edges are three on the path and nine on the star. The measurement calculation uses \(8+16+32+128+256=440\) candidate columns in five groups and performs \(\sum_j\binom{n_j}{2}=41{,}412\) within-group column-pair comparisons, with maximum-clique computations for five small parameter sets. The symplectic representation test covers all \(512\) binary \(3\times3\) matrices.\par\par Both multiplicity patterns give quadratic load \(30\).
+\paragraph{Relation to prior work.}
+Orfi et al.\ [1] distinguish potential exchanges from actual communication in distributed propagation. Miller et al.\ [2] study propagation by Majorana degree. The quadratic sector gives a tractable load problem [1--3]. Weight enumerators and group labeling supply related tools [4,10]. Unlike an \(A\)-cordial labeling, the balancing constraint here concerns only the quadratic sector.\par
+The resource identity is a rank factorization over \(\mathbb F_2\). The additional deterministic communication estimate uses the separate result [9]. The two statements require different notions of rank.\par
+Problem boundaries\par
+The exact balancing statement assumes a full sector, equal weights and a static binary linear hash. Weighted interactions and dynamic reassignment require a separate analysis.\par
+\phantomsection\label{sec:argument-5}
+\section*{References}\begingroup\small\raggedright\emergencystretch=5em\relax\begin{enumerate}\setlength{\itemsep}{3pt} \item A. Orfi et al. \emph{Scalable Pauli propagation through \(\mathbb F_2\)-linear partitioning}. \href{https://arxiv.org/abs/2611.17262}{arXiv:2611.17262}.  \item A. Miller et al. \emph{Simulation of fermionic circuits using Majorana propagation}. \href{https://arxiv.org/abs/2503.18939}{arXiv:2503.18939}.  \item \(R\). Jozsa, A. Miyake, Matchgates and classical simulation of quantum circuits, 2008.  \item \(F\). \(J\). MacWilliams, A theorem on the distribution of weights in a systematic code, 1963.  \item \(M\). Calbert, \(R\). Dougherty, Upper Bounds for Covering Arrays of Higher Index, 2022.   \item OpenAI. \emph{Ten Advances in Mathematics and Theoretical Computer Science}. \href{https://cdn.openai.com/pdf/ten-proofs-oai.pdf}{Binary-code chapter, Theorem 1.1}.  \item \(D\). Gottesman, Stabilizer Codes and Quantum Error Correction, 1997.  \item Minimal qubit representations of Hamiltonians via conserved charges, Physical Review A, 2024.   \item Cogentic, Google Research. \emph{Breaking the Square-Root Barrier for the Log-Rank Conjecture}. \href{https://github.com/google-research/google-research/blob/master/cogentic_research_papers/logrank_conjecture/paper.pdf}{Manuscript}.  \item \(R\). Patrias, \(O\). Pechenik, Path-cordial abelian groups, 2021.  \item \(D\). Krotov, On weight distributions of perfect colorings and completely regular codes, 2011.  \item \(R\). \(P\). Brent, Finding many D-optimal designs by randomised decomposition and switching; see Barba boundary in the introduction. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{enumerate}\endgroup
+\end{document}

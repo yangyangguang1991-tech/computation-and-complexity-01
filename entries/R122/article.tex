@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R122. Maximal pure detecting codes need not span},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R122}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Quantum error correction \hfill Witness and asymptotic claim\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Maximal pure detecting codes need not span\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+A 27-qubit pure detecting code has dimension \(2^{20}\) and error span fraction 75/128 yet permits no strict complex extension. Separately the proposed minimum dimension is \((1/\allowbreak 2+O(n^{-1/\allowbreak 3}))\) \(2^{n}/\allowbreak (1+\nu\) \(n),\allowbreak\) for \(\nu =1\) or 3.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} quantum error correction, dimension of the error span.}\par
+\section{Hypotheses and scope}
+Maximality is by inclusion. The model detects a single \(X\) or all single Paulis, according to nu. It is distinct from arbitrary single-error correction. The finite witness does not prove the asymptotic constant or give a general efficient encoder.
+\section{Mathematical argument}
+The finite example leaves only flag-zero directions in the orthogonal complement. Their flag-Z expectation prevents extension. The general lower argument uses opposite eigenvalues and real constraints. The upper construction requires simultaneous frames, commuting checks and the flag argument.
+\paragraph{Dimension of the error span.} The identity and the 81 nonidentity single-site Pauli labels give at most 82 images of a \(2^{20}-\)dimensional space. A span fraction 75/128 in dimension \(2^{27}\) means span dimension \(75\cdot 2^{20},\allowbreak\) leaving \(53\cdot 2^{20}\) orthogonal dimensions. A vector in this complement satisfies cross conditions only. Its own compression conditions still have to hold for an extension.\par In the 27-site example the image span occupies \(75/128\) of the ambient space. Every residual direction has flag \(Z\) expectation one, violating the self-term condition for a pure extension.
+\clearpage
+\section{Evidence and reproducibility}
+In the 27-qubit witness, six branch checks generate sixteen translations. The error span has dimension \((64+10+1)\cdot 2^{20},\allowbreak\) or 75/128 of the ambient space. The test for maximality concerns arbitrary complex extensions. The general existence argument is separate.
+\par\noindent The full proofs appear in \texttt{R122.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Emanuel Knill, Raymond Laflamme. \emph{A Theory of Quantum Error-Correcting Codes}. \href{https://arxiv.org/abs/quant-ph/9604034}{arXiv:quant-ph/9604034}.
+\item Daniel Gottesman. \emph{Stabilizer Codes and Quantum Error Correction}. \href{https://arxiv.org/abs/quant-ph/9705052}{arXiv:quant-ph/9705052}.
+\item A. R. Calderbank (1), E. M Rains (2), P. W. Shor (1), N. J. A. Sloane (1), ((1) AT\&T Research, (2) Institute for Defense Analyses). \emph{Quantum Error Correction via Codes over GF(4)}. \href{https://arxiv.org/abs/quant-ph/9608006}{arXiv:quant-ph/9608006}.
+\item Bowei Liu. \emph{Rank-two scalar compressions and the dimension threshold for a correctable qubit}. \href{https://arxiv.org/abs/2612.14414}{arXiv:2612.14414}.
+\end{enumerate}\endgroup
+
+\end{document}

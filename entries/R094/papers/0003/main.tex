@@ -1,0 +1,62 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec,adjustbox}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{RGB}{20,48,68}
+\definecolor{sea}{RGB}{5,100,98}
+\definecolor{slate}{RGB}{67,81,94}
+\hypersetup{pdftitle={Mathematical overview},pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0},colorlinks=true,linkcolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\footnotesize Computation and Complexity}
+\fancyhead[R]{\footnotesize First edition v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}
+\newcommand{\lead}[1]{\par{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\titleline}[1]{\par\noindent{\LARGE\bfseries\color{ink}#1\par}\nobreak\vspace{.5em}\nobreak}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\loc}{P_{\overline{\rm LOCC}}}
+\newcommand{\sep}{P_{\rm SEP}}
+\newcommand{\one}{P_{\to}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\begin{document}
+\titleline{Which symmetric functions allow the query count to be halved?}
+
+\lead{Group all inputs according to the number of 1 elements}
+Consider a $2N$-bit non-uniform Boolean function. The function depends solely on the number of 1s in the input string and is defined for each input. The possible numbers of $0,1,\ldots,2N$s are referred to as the Hamming weight. Among the two outputs, the one with the smaller Hamming weight is considered accepted. For example, weights 0 and $N$ are both considered as one layer, even though they involve significantly different numbers of input strings.
+
+\lead{The complete classification covers weights from one to thirteen}
+If there are $m+1$, $0\le m\le12$, and $m<N$ accepted weights, then the necessary and sufficient condition for the exact quantum query count to equal $N$ is that the accepted weights exactly form
+\[
+       \boxed{\quad N-m,\ N-m+2,\ \ldots,\ N+m\quad}.
+\]
+$N$ has no upper limit. Since the minimal output occupies at most $N$ units of weight, for every positive even input length $2N$ that does not exceed 26, all symmetric total functions that reach the lower bound are also generated. Including the output flip, there are a total of $2N$ cases. The classical deterministic algorithm must read $2N$ bits in the worst case.
+
+\lead{Use 40 bits of input to observe the newly added range}
+When only weight $8,10,\ldots,32$ is accepted, there are thirteen weights that are accepted. Twenty quantum queries can provide the correct answer for each input. If $10,30$ is replaced by $9,31$ while maintaining symmetry and depth, at least twenty-one queries are required. Both have a classical deterministic query complexity of forty.
+
+The lower bound and the original problem can be found in \href{https://arxiv.org/pdf/2612.12924\#page=7}{Ye, etc. Section 5 } and \href{https://arxiv.org/pdf/2612.09507\#page=23}{Xu Grade, Section 3.4.2}. Single-layer case, as well as\href{https://arxiv.org/pdf/1608.02374\#page=3}{Double-layer algorithm with a distance of two units} Existing literature. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R093}{R093} studies the more general promise problem; a fixed query budget can generate a limited list of exceptions. In \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R094}{R094}, one to five layers of classification and the necessity of layers six to thirteen are performed sequentially. here, the structure of layers six to thirteen is completed, and the program for excluding other shapes is reimplemented.
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8\baselineskip\newpage\else\medskip\fi
+\titleline{How a finite certificate covers arbitrary input lengths}
+
+\lead{Step one \quad Exclude other arrangements}
+For any fixed $m$, the weight is recorded using the offset from the relative center. The exact query algorithm yields a decomposition into two squares. After removing a portion of the rejection probability, the remaining conditions can be expressed as polynomial values and derivatives at specified points. As long as the offset arrangement deviates from the central layer family, it follows that a non-zero polynomial related to $N$ must be zero. Its number of occurrences is at most $2m$, so each such arrangement has at most $2m$ opportunities to reach the lower bound on $N$.
+
+When $1\le m\le12$, under the condition that the product at the endpoints is equal, there remain 1,588 non-target arrangements. Strict concavity eliminates 265 arrangements, along with 534 asymmetric arrangements and 789 symmetric arrangements. After establishing the above relationships one by one, integer finite differences prove that none of them have allowed integer roots. The program does not truncate $N$ in advance.
+
+\lead{Step two \quad Restore the probability to the actual query}
+Working backwards from the final state. Each query swaps the amplitudes between two adjacent segments. By choosing appropriate polynomials, the highest-order terms can cancel out, and the system returns to the initial state independent of the input. Reversing these operations constitutes the required quantum algorithm. When the two segments merge, the polynomials are proportional; thus, only one direction and the corresponding squared length need to be determined. The challenge lies in ensuring that the square length allocated in each step is non-negative.
+
+
+\lead{How to independently review}
+\end{document}

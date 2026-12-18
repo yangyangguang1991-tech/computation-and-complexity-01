@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R016. Stretching vertices and integer certificates for ordered words},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R016}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Pauli graphs and coloring \hfill Mathematical result\par}
+\vspace{4pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Stretching vertices and integer certificates for ordered words\par}
+\vspace{4pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For center cost a, original weight \(t,\allowbreak\) wing weights \(b_{i}\) and sum \(S,\allowbreak\) the sharp increment is \(\max (a,\allowbreak S-\min (t,\allowbreak b_{1},\allowbreak ...,\allowbreak b_{d})).\) Ordered stretches with core positions and clique expansions have weighted equality.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} pauli graphs and coloring, gluing over a binary state.}\par
+\enlargethispage{0.65\baselineskip}
+\section{Hypotheses and scope}
+Arbitrary words refer to this ordered construction. Integral certificates assume integral input. Negative target coordinates require additional nonnegativity rows. General graph stretching is outside the equality claim.
+\section{Mathematical argument}
+Multiply the wings to recover the old commutation signs. Local five-cycle marginals glue along shared binary states. Integral flow decomposition yields at most \(6d+2\) terms for \(H_{d}\) with word \(\mathrm{C}\mathrm{S}^{d}\mathrm{C}\) and \(2N+2\) for general words on \(N=3d+q\) unexpanded vertices.
+\paragraph{Gluing over a binary state.} Suppose two nonnegative integer tables have the same counts \(m_{0},\allowbreak m_{1}\) on a shared bit. For each bit value, order the two lists of occurrences and match equal positions. The resulting table has the original marginals. Empty lists cause no division by zero. Iterating this argument along a chain is legitimate because a new table intersects the preceding union only in the shared state.
+\section{Evidence and reproducibility}
+Check consistency on every shared binary marginal before decomposing the flow. For an integer certificate, add up the multiplicities and reconstruct every vertex weight.
+\par\noindent\small For proofs see \texttt{R016.pdf}. \texttt{EVIDENCE.md} lists sources and pages. \texttt{REPRODUCE.md} describes the checks.
+\par\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\normalsize\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item Zhen-Peng Xu, Jie Wang, Qi Ye, Gereon Koßmann, René Schwonnek, Andreas Winter. \emph{Simultaneous variances of Pauli strings, weighted independence numbers, and a new kind of perfection of graphs}. \href{https://arxiv.org/abs/2511.13531}{arXiv:2511.13531}\enspace \href{https://arxiv.org/abs/2511.13531v1}{arXiv:2511.13531v1}.
+\item Yu Hin (Gary) Au and Levent Tunçel. \emph{Stable set polytopes with rank \textbar{}V(G)\textbar{}/3}. \href{https://arxiv.org/abs/2501.07413v3}{arXiv:2501.07413v3}.
+\item Yu Hin Au and Levent Tunçel. \emph{Stable Set Polytopes with High Lift-and-Project Ranks for the Lovász-Schrijver SDP Operator}. \href{https://arxiv.org/abs/2303.08971}{arXiv:2303.08971}. This work develops constructions with high lift-and-project rank.
+\item Yu Hin Au and Levent Tunçel. \emph{On Rank-Monotone Graph Operations and Minimal Obstruction Graphs for the Lovász--Schrijver SDP Hierarchy}. \href{https://arxiv.org/abs/2401.01476}{arXiv:2401.01476}. See the rank-monotonicity results for graph operations.
+\end{enumerate}\endgroup
+
+\end{document}

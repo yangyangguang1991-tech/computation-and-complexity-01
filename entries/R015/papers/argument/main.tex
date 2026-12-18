@@ -1,0 +1,307 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R015. Weighted Pauli bounds on subdivisions of K4},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R015}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Pauli graphs and coloring\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R015}{R015}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Weighted Pauli bounds on subdivisions of K4\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For all positive integral edge lengths and nonnegative vertex weights the squared-expectation bound equals the weighted independence number. With length three on every edge the uniform marginal is 7/16.
+\end{abstract}
+\noindent\textbf{Keywords.} pauli graphs and coloring, normalizing the coefficients.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Closed-form measurement parameters and optimal strategies on subdivisions of \(K_{4}\)}
+The measurement model involves individual measurements of each state, with no quantum memory retained between states. Joint Clifford measurements can be used within each state. The term "optimal" refers to parameter \(\delta ;\allowbreak\) it does not claim to provide the exact optimal constant for a finite sample size, nor does it claim that the circuit satisfies additional geometric local or fixed depth constraints.\par
+The edge-length vector is ordered as \(01,02,03,12,13,23\). The implementation limits the graph to \(1{,}000{,}000\) vertices. The theorem permits arbitrary positive integer lengths.\par
+\subsection*{\raggedright\color{ink}Problem and Closed-Form Solution}
+Label the four branch vertices \(0,1,2,3\). Replace edge \(ij\) by a path of length \(L_{ij}\ge1\), using disjoint sets of internal vertices. The number of vertices is \(n=\sum_{i<j}L_{ij}-2\). Let \(g\) be the length of the shortest odd cycle; when there is no odd cycle, the term containing \(g\) is omitted.\par
+For the branch subset \(S,\allowbreak\) write \(s_{i}=1\) when \(i\in S,\allowbreak\) and 0 otherwise. \(S\) is said to be available if every core edge satisfies \(L_{ij}\ge 1+s_{i}+s_{j}\) and \(L_{ij}-1-s_{i}-s_{j}\) is even. If there exists an available \(S,\allowbreak\) let \(s*=\min |S|;\allowbreak\) otherwise, the term containing \(s*\) is omitted.\par
+\par\smallskip{\centering\noindent \(\delta (G)=\min \) \{ \(1/\allowbreak 2,\allowbreak (g-1)/\allowbreak (2g),\allowbreak (n-2+s*)/\allowbreak [2(n+s*)]\) \}. \(\chi _{f}(G)=1/\allowbreak \delta (G).\)\par}\smallskip
+To compute \(g,\allowbreak\) only the total lengths of the paths corresponding to four triangles and three quadrilaterals in the core \(K_{4}\) need to be checked; to compute \(s*,\allowbreak\) only 16 branch subsets need to be examined. Therefore, the solution involves only a fixed number of integer operations. All fractions are precisely simplified without using floating-point optimization.\par
+Direct formula when all six paths have equal length\par
+If the common length \(\ell\) is even, the graph is a bipartite graph, \(\delta =1/\allowbreak 2.\) If \(\ell\) is odd, \(n=6\ell -2\) and \(\delta =(3\ell -2)/\allowbreak (6\ell -2).\) In this case, there is no need for linear programming to determine the distribution on branch vertices: each single-branch subset receives a mass of \(1/\allowbreak n,\allowbreak\) each double-branch subset receives a mass of \((\ell -1)/\allowbreak n,\allowbreak\) and the remaining mass is 0. The total mass is \([4+6(\ell -1)]/\allowbreak n=1,\allowbreak\) and the marginal mass of each branch is \([1+3(\ell -1)]/\allowbreak n=\delta .\) The joint selection probability for each pair of branches is \((\ell -1)/\allowbreak n,\allowbreak\) which exactly meets the upper bound of the following odd path criterion, thus the graph can be completed along each path. This includes \(K_{4}\) of \(\ell =1,\allowbreak\) as well as an example of 7/16 when \(\ell =3\) occurs.\par
+Order the six paths by \(01,02,03,12,13,23\). Condition on the branch vertices selected by an independent set. For an oriented path let \(r_j=\Pr(\text{left endpoint and vertex }j\text{ both selected})\). A uniform marginal schedule assigns every vertex selection probability \(\delta\).\par
+
+
+
+
+
+
+
+
+
+
+
+\subsection*{\raggedright\color{ink}Matching upper and lower bounds}
+Let \(\beta (G,\allowbreak w)=\max _{\rho}\sum_{i}w_{i}\langle P_{i}\rangle ^{2}\) and \(\alpha (G,\allowbreak w)\) be the values of the maximum weighted independent set. \(\delta (G)=\min _{w\ge 0,\allowbreak \Sigma w=1}\beta (G,\allowbreak w)\) is defined using the existing measurement parameters. Its relationship with the above measurement model and the optimality of Clifford on the \(\hbar\)-perfect diagram stem from Xu, etc. (2026), and the equation (2) and theorem 1.\par
+The complete proof of the preceding argument shows that this graph family has \(\beta =\alpha\) for all non-negative real weights. Hence, the finite-dimensional minimal-maximal theorem is established\par
+\(\delta (G)=\min _{w\in \Delta}\allowbreak \max _{x\in \mathrm{STAB}(G)}\allowbreak w\cdot x =\max _{x\in \mathrm{STAB}(G)}\allowbreak \min _{i}\allowbreak x_{i} =\max \) \{ \(t\ge 0:\allowbreak\allowbreak t\cdot 1\in \mathrm{STAB}(G)\) \}.\par
+The last step uses the downward closure of STAB. Equivalently, among all distributions on independent sets one maximizes the minimum vertex inclusion probability.\par
+Barahona and Mahjoub (1994), \href{https://www.lamsade.dauphine.fr/~mahjoub/Papers/BM94c.pdf\#page=7}{Theorem~4.4 and Sections~5 and~6}, give a complete classical description. In the notation used here it consists of nonnegativity, edge inequalities, induced odd-cycle inequalities and one inequality for each admissible set \(S\).\par
+\par\smallskip{\centering\noindent \(\sum_{v\in V}x_{v}+\sum_{i\in S}x_{i} \le (n-2+|S|)/\allowbreak 2.\)\par}\smallskip
+Substitute \(x=t\cdot 1:\allowbreak\) the side yields \(t\le 1/\allowbreak 2;\allowbreak\) the odd cycle yields \(t\le (g-1)/\allowbreak (2g),\allowbreak\) and the strongest among them is the shortest odd cycle; the additional face yields \(t\le 1/\allowbreak 2-1/\allowbreak (n+|S|),\allowbreak\) and the strongest among them is the smallest \(|S|\). This is precisely the formula mentioned. The classification and its completeness belong to the original author; the preceding argument has been checked page by page, and we do not claim to prove the classification again this time.\par
+Take the inequality \(a\cdot x\le b\) that achieves the minimum value, and set \(w=a/\allowbreak (\Sigma a),\allowbreak\) so as to obtain a precise quantum upper bound \(\beta (G,\allowbreak w)=b/\allowbreak (\Sigma a)=\delta .\)\par
+In the next section, the grouping distributions achieving the same value are presented. Thus, it is shown that both the quantum upper bound and the achievable lower bound are covered.\par
+\subsection*{\raggedright\color{ink}Path Exact Probability Lemma}
+Consider first a path \(X_{0},\allowbreak \ldots ,\allowbreak X_{L}\) of length \(L\). \(X_{j}\in \{0,\allowbreak 1\}\) indicates whether the point is included; adjacent points cannot both be 1. All marginal points \(\operatorname{Pr}(X_{j}=1)=t,\allowbreak\) among which there is \(0\le t\le 1/\allowbreak 2.\) Let \(p=\operatorname{Pr}(X_{0}=X_{L}=1)\) be denoted as such. Such a path distribution exists if and only if \(0\le p\le t\)\par
+\par\smallskip{\centering\noindent \(L=2k:\allowbreak\allowbreak p\ge \max \{0,\allowbreak (2k+1)t-k\};\allowbreak\allowbreak L=2k+1:\allowbreak\allowbreak p\le \min \{t,\allowbreak k(1-2t)\}.\)\par}\smallskip
+\par\medskip\noindent\textbf{Proof.}\enspace Let \(r_{j}=\operatorname{Pr}(X_{0}=X_{j}=1),\allowbreak\) then \(r_{0}=t\) and \(r_{L}=p\). In the conditional sector of \(X_{0}=1,\allowbreak\) adjacent points cannot be selected simultaneously to obtain \(r_{j}+r_{j+1}\le t;\allowbreak\) in the sector of \(X_{0}=0,\allowbreak r_{j}+r_{j+1}\ge 3t-1\) is obtained. Therefore, it is sufficient\par
+\par\smallskip{\centering\noindent \(0\le r_{j}\le t,\allowbreak \max \{0,\allowbreak 3t-1\}\le r_{j}+r_{j+1}\le t.\)\par}\smallskip
+These conditions are also sufficient. For \(A=X_{0}\in \{0,\allowbreak 1\},\allowbreak\) take the total mass \(M_{1}=t\) and \(M_{0}=1-t;\allowbreak\) the masses of node 1 are taken as \(u_{j}^{1}=r_{j}\) and \(u_{j}^{0}=t-r_{j}\) respectively.\par
+The traffic matrix of adjacent nodes is taken as\par
+\phantomsection\label{sec:argument-3}
+\par\smallskip{\centering\noindent \(F_{j}^{A} =\) [ \([M^{A}-u_{j}^{A}-u_{j+1}^{A},\allowbreak u_{j+1}^{A}],\allowbreak [u_{j}^{A},\allowbreak 0]\) ].\par}\smallskip
+The matrix is non-negative, and the sum of rows and columns equals the mass of the endpoints. By normalizing the rows, a Markov chain with A as the initial value is obtained; rows with zero mass cannot be accessed and can be defined arbitrarily. It never generates 11 edges, and all specified marginal conditions are satisfied.\par
+Finally, determine the reachable interval for \(r\). Let \(\ell =\max \{0,\allowbreak 3t-1\}\) be the starting point; taking one step from the interval \([a,\allowbreak b]\) yields \([\max \{0,\allowbreak \ell -b\},\allowbreak t-a],\allowbreak\) and the initial interval is \([t,\allowbreak t].\) By induction, even-step intervals are \([\max \{0,\allowbreak t-k(t-\ell )\},\allowbreak t],\allowbreak\) and odd-step intervals are \([0,\allowbreak \min \{t,\allowbreak k(t-\ell )\}].\) Simplify at \(t\le 1/\allowbreak 3\) and \(t\ge 1/\allowbreak 3\) to obtain the above closed-form conditions. At \(L=1,\allowbreak p=0\) is forced and also included. Proof complete.\par
+\subsection*{\raggedright\color{ink}Strategy construction with only 16 possible branch states}
+For each branch subset \(B\subseteq \{0,\allowbreak 1,\allowbreak 2,\allowbreak 3\},\allowbreak\) set the mass to \(\lambda _{B}\ge 0,\allowbreak\) requiring \(\Sigma \lambda =1\) and \(\sum_{B\ni i}\lambda _{B}=t.\) For the core edge ij, define \(p_{ij}=\sum_{B\supseteq \{i,\allowbreak j\}}\lambda _{B},\allowbreak\) and add a bound from the corresponding path lemma. There are only 16 principal variables, at most 11 equations or inequalities.\par
+Take \(t=\delta ;\allowbreak\) the STAB conclusion from the previous section ensures that this linear programming is feasible. The program uses the first-stage simplex method for rational numbers BigInt and the Bland rule to find feasible points; all constraints are then rechecked precisely. No external LP solver is called here.\par
+For each path, the reachable interval is calculated in reverse order based on its endpoint \(p_{ij},\allowbreak\) and then \(r_{j}\) is selected in the forward direction. When a full graph's independent set is randomly generated, a subset of branches is selected first according to \(\lambda ,\allowbreak\) and then the bridge under the condition that both endpoints are known is sampled for each path using the above Markov chain. After the four branches are specified, sampling occurs independently.\par
+The distribution of endpoint pairs is consistent with the projection of \(\lambda ,\allowbreak\) so each path has an unconditional distribution that remains a constructed chain, with all margins being \(t\). Every edge in the whole graph belongs to some path, thus each output is an independent set. The probability of selecting each vertex is exactly \(\delta ,\allowbreak\) and the construction reaches the upper bound.\par
+The program computes the conditional transition probability using unbiased rational numbers, and generates unbiased BigInt random numbers via rejection sampling. There is no step where the endpoint bridge is mistaken for unconditional path independent sampling. Constructing the certificate requires \(O(n)\) arithmetic operations and \(O(n)\) output values; integer bit length cannot be considered costless. Sampling also requires a linear number of rational operations, and its bit complexity is separate. Implementing to receive at most 1,000,000 vertices.\par
+The output is a Pauli group that can be measured simultaneously. Given the actual Pauli string, this group can be diagonalized into Clifford measurements using standard stabilizer elimination; this program does not generate hardware gate-level circuits.\par
+\subsection*{\raggedright\color{ink}Exact closure under gluing along a clique}
+Suppose \(G_{1}\) and \(G_{2}\) intersect in a common clique \(K\) and no edge joins their two outside parts. If both satisfy \(\hbar\)-perfect then the union satisfies \(\hbar\)-perfect and \(\delta (G_{1}\cup G_{2})=\min \{\delta (G_{1}),\allowbreak \delta (G_{2})\}.\)\par
+\par\medskip\noindent\textbf{Proof.}\enspace The restrictions of any vector \(x\) of squared expectations to the two parts belong to the corresponding STAB. Take distributions on independent sets realizing these restrictions. An independent set meets the clique in the empty set or in a single vertex. The common marginals \(x_{v}\) therefore determine the law of this intersection, with Pr( for intersection \(=\{v\})=x_{v},\allowbreak\) and Pr( for the empty intersection \()=1-\sum_{v\in K}x_{v}.\) Couple the distributions conditional on the common intersection. Their union is independent and preserves every marginal.\par
+Thus, \(x\in \mathrm{STAB}(G).\) By applying the same argument to the consistent marginal \(t,\allowbreak\) the minimum formula for \(\delta\) can be obtained. The zero-probability intersection does not require conditionalization. Proof.\par
+This yields a larger graph family formed by repeatedly concatenating subdivision of \(K_{4}s\) along cliques. This closure is a direct quantum consequence of the classic clique concatenation idea, and its priority is not claimed separately. When the two common vertices are not adjacent, the joint probability of the intersection cannot be determined solely by the two margins, and this proof cannot be applied directly.\par
+The classical two-vertex gluing construction adds the five-cycle \(U-A-V-C-B-U\) and uses its face \(\Sigma x=2.\) We considered adding ancillary qubits while preserving the old quantum state so that the squared expectations lie on this face. In general this fixed-state extension fails.\par
+Take \(|\varphi \rangle =(2|0\rangle +(1+i)|1\rangle )/\allowbreak \sqrt{6},\allowbreak\) the old reduced state \(|\varphi \rangle \otimes |\varphi \rangle ,\allowbreak U=Z\otimes I,\allowbreak V=I\otimes Z.\) The expectations for single-qubit \(X,\allowbreak Y,\allowbreak Z\) are 2/3, 2/3, 1/3. Any extension that retains this pure reduced state must be a tensor product of the old state and auxiliary states.\par
+A anticommutes with \(U\) and \(V;\allowbreak\) thus the factor on its old qubit is \(X/\allowbreak Y\otimes X/\allowbreak Y,\allowbreak\) and the square expectation is at most 16/81. \(B\) anticommutes only with \(U,\allowbreak\) and \(C\) anticommutes only with \(V;\allowbreak\) their square expectations are at most 4/9 respectively. The absolute expectation of the ancilla qubit Pauli factor does not exceed 1. Therefore, no matter how many ancilla qubits are added,\par
+\phantomsection\label{sec:argument-4}
+\par\smallskip{\centering\noindent \(\langle U\rangle ^{2}+\langle V\rangle ^{2}+\langle A\rangle ^{2}+\langle B\rangle ^{2}+\langle C\rangle ^{2} \le 2/\allowbreak 9+16/\allowbreak 81+4/\allowbreak 9+4/\allowbreak 9=106/\allowbreak 81<2.\)\par}\smallskip
+The strict gap is 56/81. The remaining exchange relations involving five additional cycles only further restrict it, and do not invalidate this upper bound. The Gaussian integer state certificate and verifier verify all old two-qubit Pauli expectations. This negates the fixed-state expansion step, but does not negate the general non-edge-two-vertex concatenation closure, nor resolves all \(W_{4}\) minor-free graphs.\par
+\subsection*{\raggedright\color{ink}Verification and Attribution}
+Precisely check 729 templates with lengths in \{1,2,3\}, 400 longer path instances, and 12 display instances, totaling 1,141 certificates; for short graphs, enumerate 1,974,944 vertex subsets, and for long graphs, use a custom reverse path recurrence. Verify 108,594 path edge conditions, 4,427 precise Markov path distributions, 288 output groups, and reject all 12 damaged certificates.\par
+The analytical proof is responsible for the conclusions of infinite graph families, while the finite program is responsible for verifying formulas, certificates, and implementations.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Equality of \(\beta\) and \(\alpha\) for every subdivision of \(K_{4}\) with nonnegative weights}
+Theorem \((\beta =\alpha ).\) Replace every edge of \(K_{4}\) with a path of arbitrary positive integral length. Require the interiors of the paths to be pairwise disjoint. For every nonnegative weight vector the resulting graph \(G\) satisfies\par
+\par\smallskip{\centering\noindent \(\forall\allowbreak w\in \mathbb{R}_{\ge 0}^{V(G)},\allowbreak \beta (G,\allowbreak w)=\alpha (G,\allowbreak w).\)\par}\smallskip
+This covers all path lengths and all nonnegative weights. The proof uses the cited classical classification of stable-set polytopes and supplies a quantum star-subdivision lemma valid at any degree.\par
+\(\alpha\) is the value of the maximum weighted independent set; \(\beta\) is the maximum of all Pauli operators that satisfy the exchange relations in the diagram, and all quantum states under \(\sum_{i}w_{i}\langle S_{i}\rangle ^{2}.\) Edges indicate anticommute, while non-edges indicate commutation. Since the independent set operators have common eigenstates, there always exists \(\beta \ge \alpha ;\allowbreak\) the following proves the reverse inequality for this family of diagrams.\par
+\subsection*{\raggedright\color{ink}A local inequality of any dimension}
+Let \(A_1,\ldots,A_d,V\) be Hermitian involutions, so \(A_i^2=V^2=I\). Assume the \(A_i\) commute pairwise and \(V\) anticommutes with every \(A_i\). For every state and \(d\ge1\) we have\par
+\par\smallskip{\centering\noindent \((d-1)\langle V\rangle ^{2} +\allowbreak \sum_{i}\langle A_{i}\rangle ^{2} \le d-1 +\allowbreak \langle A_{1}\cdots A_{d}\rangle ^{2}.\)\par}\smallskip
+The operator can be a general binary quantum observable; it is not required to be independent of Pauli or \(A_{i}\). The following proves all cases directly.\par
+Two-dimensional constraints in conditional states\par
+Let \(R,X\) be Hermitian involutions with \(RX=-XR\). For \(\sigma\succeq0\) of trace \(p\), put \(r=\operatorname{Tr}(\sigma R)\), \(x=\operatorname{Tr}(\sigma X)\). Then \((rR+xX)^2=(r^2+x^2)I\), whence \(r^2+x^2\le p\sqrt{r^2+x^2}\), proving \(p^2\ge r^2+x^2\).\par
+\par\medskip\noindent\textbf{Proof.}\enspace \(L=rR+xX\) satisfies \(L^{2}=(r^{2}+x^{2})I,\allowbreak\) hence \(r^{2}+x^{2}=\operatorname{Tr}(\sigma L)\le p\sqrt{r^{2}+x^{2}}.\) This holds directly for zero values. Therefore, no further division by conditional probability is required.\par
+\par\smallskip{\centering\noindent \(d=2\)\par}\smallskip
+The product \(B=A_{1}A_{2}\) commutes with \(A_{1}\) and \(V\). On each \(\pm 1\) eigenspace of \(B\) take the unnormalized conditional state of trace \(p_{\pm}.\) Let \(r_{\pm}\) and \(x_{\pm}\) be the unnormalized expectations of \(A_{1}\) and \(V\). Then \(p_{+}+p_{-}=1,\allowbreak p_{\pm}^{2}\ge r_{\pm}^{2}+x_{\pm}^{2},\allowbreak \langle A_{1}\rangle =r_{+}+r_{-},\allowbreak \langle A_{2}\rangle =r_{+}-r_{-}\) and \(\langle B\rangle =p_{+}-p_{-}.\) Expanding gives\par
+\par\smallskip{\centering\noindent \(1+\langle B\rangle ^{2}-\langle V\rangle ^{2}-\langle A_{1}\rangle ^{2}-\langle A_{2}\rangle ^{2} =2\sum_{s=\pm}(p_{s}^{2}-r_{s}^{2}-x_{s}^{2})+(x_{+}-x_{-})^{2} \ge 0.\)\par}\smallskip
+\par\smallskip{\centering\noindent \(d=3\)\par}\smallskip
+Let \(B=A_{1}A_{2}A_{3},\allowbreak D_{1}=A_{1}B,\allowbreak D_{2}=A_{2}B,\allowbreak D_{1},\allowbreak D_{2}\) commute pairwise, and they also commute with \(B\) and \(V\). Within the four common subspaces of \(D_{1}\) and \(D_{2},\allowbreak\) denoted by \(s=(s_{1},\allowbreak s_{2},\allowbreak s_{1}s_{2});\allowbreak\) the trace of each condition state and the expected values of \(B\) and \(V\) are respectively \(p_{s},\allowbreak r_{s},\allowbreak\) and \(x_{s}\). In this subspace, \(A_{i}=s_{i}B,\allowbreak\) and \(B\) and \(V\) anticommute, so \(p_{s}^{2}\ge r_{s}^{2}+x_{s}^{2}.\)\par
+The inner product of the four symbol vectors satisfies \(s\cdot s=3,\allowbreak\) with different vectors \(s\cdot t=-1.\) Let \(R=\Sigma r_{s}\) and \(X=\Sigma x_{s}\) be such that \(\sum_{i}\langle A_{i}\rangle ^{2}=4\Sigma r_{s}^{2}-R^{2}\) is obtained. This yields a complete non-negative decomposition:\par
+\par\smallskip{\centering\noindent \(2+R^{2}-2X^{2}-\sum_{i}\langle A_{i}\rangle ^{2} =2\sum_{s}(p_{s}^{2}-r_{s}^{2}-x_{s}^{2}) +4\sum_{s<t}(p_{s}p_{t}-x_{s}x_{t}+r_{s}r_{t}) \ge 0.\)\par}\smallskip
+Each cross term is non-negative: Apply Cauchy–Schwarz to vectors \((x_{s},\allowbreak r_{s})\) and \((x_{t},\allowbreak -r_{t}),\allowbreak\) then use their respective norms \(\le p_{s}\) and \(p_{t},\allowbreak\) resulting in \(x_{s}x_{t}-r_{s}r_{t}\le p_{s}p_{t}.\) The empty subspace \(p_{s}=0\) is also covered.\par
+\phantomsection\label{sec:argument-6}
+Generally \(d\)\par
+\(d=1\) is an equation. For \(d\ge 3,\allowbreak\) first combine \(A_{1},\allowbreak A_{2},\allowbreak\) and \(A_{3}\) into \(B_{3}=A_{1}A_{2}A_{3}\) using the above equation. It remains a commutation by Hermitian, commutes with the remaining \(A_{i},\allowbreak\) and anticommutes with \(V\). Repeat this process, reducing two operators each time, adding a constant, and adding a coefficient of 2 for \(\langle V\rangle ^{2},\allowbreak\) until only one or two operators remain. The expected square of the intermediate product cancels out, and the final coefficient equals \(d-1\). The mixed state, operator dependence, and any dimension do not affect the argument.\par
+\subsection*{\raggedright\color{ink}Theorem on Star Decomposition of General Graphs}
+Take a vertex \(v\) of degree \(d\ge 1\) in an arbitrary graph, with initial weight \(t\ge 0.\) Subdivide each edge incident to \(v\) once, adding \(d\) vertices of degree 2.\par
+Change the weight of \(v\) to \((d-1)t,\allowbreak\) set the weight of each new point to \(t,\allowbreak\) and keep the other weights as any non-negative values they were originally. Let the results be \(G^\star\) and \(w^\star .\) Then\par
+\par\smallskip{\centering\noindent \(\alpha (G^\star ,\allowbreak w^\star )=\alpha (G,\allowbreak w)+(d-1)t,\allowbreak \beta (G^\star ,\allowbreak w^\star )\le \beta (G,\allowbreak w)+(d-1)t.\)\par}\smallskip
+Quantum upper bound\par
+Let the new center operator be \(V,\allowbreak\) and the new point operator be \(A_{1},\allowbreak \ldots ,\allowbreak A_{d}.\) The new points are not adjacent to each other, so \(A_{i}\) commutes; they all anticommute with \(V\). The original ith neighbor only anticommutes with \(A_{i},\allowbreak\) and commutes with other \(A_{j}s\). Therefore, \(B=\prod A_{i}\) anticommutes with all old neighbors, and commutes with other old operators. Replacing the old center with \(B\) exactly restores a Pauli implementation of the original graph.\par
+Apply the Section 1 inequality to the central and new point parts of the new image target, then multiply by \(t\) to obtain \((d-1)t+t\langle B\rangle ^{2}.\) Adding the remaining old point terms results in at most \((d-1)t+\beta (G,\allowbreak w).\) Taking the supremum over all implementations and states proves the result.\par
+Classic equation\par
+When the old independent set contains \(v,\allowbreak\) all new points are used to replace \(v;\allowbreak\) when it does not contain \(v,\allowbreak\) a new center is added. In both cases, \((d-1)t\) is increased. Conversely: if the new independent set contains a center, at most \((d-1)t\) is lost after removing the center; if neither center exists nor all new points are selected, the loss is at most \((d-1)t\); if all new points are selected, there are no old neighbors, and all new points can be replaced by the original center, resulting in a reduction of \((d-1)t.\) The upper and lower bounds match.\par
+Consequently the quantum-classical difference \(\beta -\alpha\) does not increase. The specified weight transformation is a hypothesis. No preservation of \(\hbar\)-perfect by star subdivision with arbitrary weights is asserted.\par
+\subsection*{\raggedright\color{ink}Clearly lists the classic inputs}
+We use the facet classification of Barahona and Mahjoub, \href{https://doi.org/10.1137/S089548019018268X}{\emph{Compositions of Graphs and Polyhedra III}}, Theorem~4.4. Their Theorems~4.1 and~4.3 describe the edge and star operations starting from the clique inequality of \(K_4\). We now express the resulting inequalities in terms of branch vertices.\par
+Label the branch vertices \(0,1,2,3\), write \(L_{ij}\) for the six path lengths and set \(n=\sum_{i<j}L_{ij}-2\). For \(S\subseteq\{0,1,2,3\}\) put \(s_i=\mathbf1[i\in S]\). Admissibility means that every pair satisfies\par
+\par\smallskip{\centering\noindent \(L_{ij} \ge 1+s_{i}+s_{j},\allowbreak\) and \(L_{ij}-1-s_{i}-s_{j}\) is an even number.\par}\smallskip
+\(\mathrm{STAB}(G)\) is fully described by non-negative constraints, edge constraints, induced odd cycle constraints, and the following constraints corresponding to each available \(S:\allowbreak\)\par
+\par\smallskip{\centering\noindent \(\sum_{z\in V}x_{z} +\allowbreak \sum_{i\in S}x_{i} \le (n-2+|S|)/\allowbreak 2.\)\par}\smallskip
+Use the full-support classification of \href{https://www.lamsade.dauphine.fr/~mahjoub/Papers/BM94c.pdf\#page=7}{Barahona and Mahjoub, Theorem~4.4}, with their Lemma~2.2 and Theorem~4.2. On a path of length at least four take three consecutive internal vertices \(p,u,v\) of equal coefficient and the next vertex \(q\). Contract \(p,u,v,q\) to \(pq\), removing \(u,v\). This reduces the length by two and the right side by the common coefficient. Stop at lengths at most three. On these \(3^6=729\) labeled templates, classify branch coefficients by putting \(i\in S\) exactly when its coefficient is two. The three possibilities for \(s_i+s_j=0,1,2\) allow reduced lengths \(\{1,3\},\{2\},\{3\}\), respectively. Reversing a contraction adds two internal unit coefficients, increasing the right side by one. This preserves parity and gives precisely the stated rule.\par
+\subsection*{\raggedright\color{ink}Main Theorem Proof: Covers all weights}
+Let \(x_{i}=\langle S_{i}\rangle ^{2}.\) Clearly \(x_{i}\ge 0.\) Two anticommute operators yield the edge constraint \(x_{i}+x_{j}\le 1.\) The induced odd cycle constraint is obtained by repeatedly applying the triangle's \(\beta =1\) and the preceding argument's odd edge subdivision theorem.\par
+Now fix any admissible \(S\). Start with \(K_{4}\) with all weights 1, for which \(\beta =\alpha =1.\) Apply star subdivision Section 2 of degree 3 in succession to every branch vertex of \(S\). The original center still has weight 1 before each step. Afterward its weight is 2, each of the three new vertices has weight 1, and the upper bound increases by 2. Thus ij path lengths become \(1+s_{i}+s_{j},\allowbreak\) the branch weights are \(1+s_{i}\) and the internal weights are 1.\par
+\phantomsection\label{sec:argument-7}
+Extend each path to length \(L_{ij}\), adding two internal vertices at a time. On an already subdivided path choose an edge incident with an internal vertex of weight one. For a path of length one the two endpoints cannot both have weight two. Thus the selected edge \(uv\) satisfies \(t=1\ge\min(w_u,w_v)\). The weighted subdivision lemma increases the quantum upper bound by at most one per step.\par
+The number of extensions is \(k=\tfrac12\sum_{ij\in E(K_4)}(L_{ij}-1-s_i-s_j)\). The resulting upper bound is\par
+\par\smallskip{\centering\noindent \(1+2|S|+k = (n-2+|S|)/\allowbreak 2.\)\par}\smallskip
+This is precisely the right-hand side corresponding to the additional constraints, proving that every available \(S\) constraint holds for the square expectation. The classical complete description thus yields \(x\in \mathrm{STAB}(G),\allowbreak\) so any non-negative \(w\) satisfies \(\Sigma w_{i}x_{i}\le \alpha (G,\allowbreak w).\) Combined with \(\beta \ge \alpha ,\allowbreak\) the main theorem is established. It is not merely that a few weights are proven: satisfying the complete surface description implies covering the entire non-negative weight cone.\par
+\subsection*{\raggedright\color{ink}An explicit strategy for the quantum optimum}
+There are at most \(2^4=16\) selections of the four branch vertices. For each state, the independent set within the six paths can be optimized using two-state dynamic programming. Thus, \(\alpha ,\allowbreak\) which corresponds to \(\beta\) in this graph family, requires only \(O(n)\) arithmetic operations; the integer bit complexity depends on the number of bits of the input weights. The classic dynamic programming method used here is a standard approach, and the quantum results enable an accurate computation of \(\beta .\)\par
+\paragraph{Finite templates.}
+List the path lengths in edge order \(01,02,03,12,13,23\). Each length counts edges, so the vertex count is \(\sum_e L_e-2\). We use the two branch-weight assignments \(\mathbf1\) and \(2\mathbf1\), with all internal weights equal to one. These are finite instances of the formula.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrl@{}}\toprule
+\(01\)&\(02\)&\(03\)&\(12\)&\(13\)&\(23\)&Vertices&Branch weights\\\midrule
+1&1&1&1&1&1&4&\(\mathbf1,\;2\mathbf1\)\\
+1&1&1&1&1&3&6&\(\mathbf1,\;2\mathbf1\)\\
+1&1&1&1&3&3&8&\(\mathbf1,\;2\mathbf1\)\\
+1&1&1&3&3&3&10&\(\mathbf1,\;2\mathbf1\)\\
+1&1&2&1&2&2&7&\(\mathbf1,\;2\mathbf1\)\\
+1&1&2&3&2&2&9&\(\mathbf1,\;2\mathbf1\)\\
+1&1&3&1&3&3&10&\(\mathbf1,\;2\mathbf1\)\\
+1&1&3&3&1&1&8&\(\mathbf1,\;2\mathbf1\)\\
+1&1&3&3&1&3&10&\(\mathbf1,\;2\mathbf1\)\\
+1&1&3&3&3&3&12&\(\mathbf1,\;2\mathbf1\)\\
+1&2&2&2&2&1&8&\(\mathbf1,\;2\mathbf1\)\\
+1&2&2&2&2&3&10&\(\mathbf1,\;2\mathbf1\)\\
+1&2&3&2&3&2&11&\(\mathbf1,\;2\mathbf1\)\\
+1&3&3&3&3&1&12&\(\mathbf1,\;2\mathbf1\)\\
+1&3&3&3&3&3&14&\(\mathbf1,\;2\mathbf1\)\\
+2&2&2&3&3&3&13&\(\mathbf1,\;2\mathbf1\)\\
+2&2&3&3&2&2&12&\(\mathbf1,\;2\mathbf1\)\\
+3&3&3&3&3&3&16&\(\mathbf1,\;2\mathbf1\)\\
+\bottomrule\end{tabular}\end{center}
+The solver accepts arbitrary positive integer path lengths and nonnegative rational vertex weights.\par
+\phantomsection\label{sec:argument-8}
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Example & Vertex count & \(\alpha =\beta\)\\
+All six paths have a length of \(3,\allowbreak\) and their weights are all \(1\) & \(16\) & \(7\)\\
+As shown in the figure, the weights of the four branches are \(2,\allowbreak\) and the rest are \(1\) & \(16\) & \(9\)\\
+Path length \(17-22,\allowbreak\) rational weights at each point & \(115\) & \(639/\allowbreak 7\)\\
+Path length \(165-170,\allowbreak\) rational weights at each point & \(1003\) & \(28087/\allowbreak 13\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+All inputs, optimal independent sets, and the 16 branch scores are present in the example file. The maximum independent set provides a lower bound certificate, and the full theorem gives a quantum upper bound.\par
+Enter an array of six lengths values, an array of weights integer numerators arranged in the prescribed vertex order, and an optional common denominator.\par
+For a complete description, see the reproduction document.\par
+\subsection*{\raggedright\color{ink}Review, Attribution, and Boundaries}
+Symbol check verifies two non-negative decomposition identities; 1920 Gaussian integer states and / mixed state cover 1–6 bits, 1–8 operators and operator dependencies, zero probability branches; 18648 classical star cases pass. \(K_{4}\) partial enumeration of 729 length templates, checking a total of 1882384 vertex subsets, verifying 113 additional normal vector methods and 2187 solver weight cases.\par
+\phantomsection\label{sec:argument-9}
+1., weights of old vertices \(p,\allowbreak q\) and new vertices \(a,\allowbreak b;\allowbreak\) the smallest graph-independent increment \(\beta\) is exactly \(\max (a,\allowbreak b,\allowbreak \min (p,\allowbreak q)).\) The general upper bound is derived from the preceding theorem and the monotonicity of weights; K2 and K3 with a sufficiently large third weight prove necessity. Optimality means that fixed to the four weights, for any original graph and other weights, it cannot be mistakenly assumed that every original graph reaches the upper bound.\par
+The original graph is the complement of \(C_{7}\) with edge 01 added, hence the complement of a path. It satisfies \(\beta =\alpha\) for all nonnegative weights. The bipartite maximum-flow construction proves the weighted assertion directly.\par
+After 3. divides 01 into 0-7-8-1, the old seven-point induced anti-C7 occurs. The classical positive weight value 41 is achieved by the independent set \{1,2,7\}; all independent sets have been enumerated.\par
+The integer state vector has squared norm \(10{,}073\). Checking all \(9^2=81\) ordered pairs fixes the commutation signs. The normalized expectations yield a strict gap of \(88727791/101465329\).\par
+5. For equal weights the general upper bound and the independence lower bound give \(\beta =\alpha =3.\)\par
+6. All weights are strictly positive. The example contains the known complement of the seven-cycle, so it need not be a minimal obstruction. A four-color example does not refute the three-color conjecture.\par
+7. The positive-weight family violates the inequality on the stated sufficient interval and satisfies equality for \(t\ge r.\) The intervening interval remains unresolved.\par
+The argument has demonstrated the counterproof of the unconditional closure theorem proposed earlier; it has not been attributed to the original paper author. The three-colored theorem of the original paper remains unknown.\par
+448 times floating-point optimization provides only a lower bound, which matches the value of a more powerful formula, and cannot support a universal upper bound. No equality is established with these lower bounds as a proof.\par
+An independent BigInt dense Pauli matrix check was used, and no floating-point detection program was invoked. The 625 group of four-parameter examples covers a five-value grid; the 142965 group of classic cases covers the 2 to 4 point labeling diagram and three-value weights. These finite cases do not replace general proofs.\par
+\phantomsection\label{sec:argument-10}
+In a separate robustness test all eight deliberately corrupted certificates were rejected.\par
+\phantomsection\label{sec:argument-11}
+Replace every edge of \(K_{4}\) by a path of arbitrary positive length, with disjoint sets of internal vertices. Then \(\beta (G,\allowbreak w)=\alpha (G,\allowbreak w)\) for every real vector \(w\ge 0.\)\par
+Local Quantum Lemma Review\par
+1. All \(A_i\) and \(V\) are Hermitian and satisfy \(A_i^2=V^2=I\). The \(A_i\) commute pairwise, and \(V\) anticommutes with each of them. No independence or real-matrix assumption is needed.\par
+Decompose 2. \(d=2\) into blocks by A1A2 and \(d=3\) by A1B and A2B. The projectors used commute with both operators of each anticommuting pair in a block. The conditional states remain positive.\par
+3. uses \(p^{2}\ge r^{2}+x^{2}\) for unnormalized conditional states, and \(p=0\) does not require division. The four-symbol vector Gram matrix of the three operators and the cross term Cauchy–Schwarz direction are correct.\par
+4. Two non-negative decompositions are reviewed using precise polynomials. \(d\ge 4\) reduces the number of operators through the product of three operators; the product of three anticommutes remains negative. The intermediate expectations are correctly eliminated, resulting in the final coefficient \(d-1\).\par
+5. 1920 mixed state Gaussian integer states / mixed state cover 1 to 6 bits and 1 to 8 operators, including 17 group of operator-dependent configurations and 3791 zero-probability sectors. Finite states do not replace analytical proofs.\par
+For a center of degree \(d\ge1\), fix \(t\ge0\). Assign weight \((d-1)t\) to the new center and \(t\) to each new vertex. All other weights remain fixed and nonnegative.\par
+7. The product of operators at new points anticommutes with each old neighbor (exactly one new point adjacent), and commute with other old points. Thus, the original graph is indeed restored, and no incorrect assumption that the quantum state can maintain all old means is made.\par
+8. For the classical equality for \(\alpha ,\allowbreak\) distinguish selection of the new center, omission of at least one of the new leaves, and selection of every new leaf. The argument includes zero weights and \(d=1\).\par
+9. This is the lifting theorem with specified weights, and it refers to the graph-type closure under any new weights, not arbitrary ones.\par
+\subsection*{\raggedright\color{ink}Subdivisions of the complete graph on four vertices}
+The complete classical STAB description is due to Barahona and Mahjoub. The application of their Theorem 4.2 requires equality of the specified coefficients and the advertised paths in each graph.\par
+Each branch expansion increases the coefficient of its center from one to two and increases its three incident path lengths by one. After expanding precisely the branches in \(S\), length \(1+s_i+s_j\) is attained on \(ij\). Further two-vertex extensions preserve \(S\). The uniform weights in the numerical table are test vectors. For lengths \(112122\) the admissible branch coefficients are \(1112\), whereas \(122221\) has no admissible set \(S\).\par
+12. For each admissible \(S\) first perform \(|S|\) star lifts of degree 3, then apply a safe extension by length 2. If the original path has length 1 its two endpoints cannot both have weight 2. On every other path we can choose an edge incident to an internal vertex of weight 1. This respects the hypotheses of the earlier weighted edge lift.\par
+13. The quantum upper bound \(1+2|S|+k\) equals \((n-2+|S|)/\allowbreak 2.\) The squared-expectation vector satisfies all edge, odd-cycle and additional facet inequalities, hence belongs to STAB. This proves the claim for every nonnegative weight vector, beyond the 113 listed normals.\par
+All 14. 729 short templates are enumerated; the validity of 113 normal vectors, as well as full rank, 72 star shapes, and 246 edge enhancement constructions, are precisely checked. They verify the literature rewrite and constructions, and cannot replace the classical classification completeness.\par
+15. The argument does not establish the claim for arbitrary three-colorable graphs, arbitrary subdivisions of \(K_{5}\) or all graphs with no \(W_{4}\) minor. Further gluing operations require separate quantum bounds.\par
+Solver review\par
+16. fixes the 16 states of the four branches; each path is derived by two adjacent selection states, and the endpoint conditions are directly handled for the length 1 path. Independent enumeration matches the result with the 2187 weight group.\par
+For rational input use a common positive denominator and arbitrary-precision integer numerators. Reject negative weights, zero denominators and integers outside the safe range of the input format. A linear scan orders the selected vertices in \(O(n)\) arithmetic operations. The bit cost of these operations depends on the sizes of their operands.\par
+\phantomsection\label{sec:argument-12}
+18. 300003 example of vertex-long path verifies the optimal value 150001 and the independent set is valid; integers within the super Number safety range are checked through precise scaling.\par
+\subsection*{\raggedright\color{ink}Attribution and scope}
+beta definition, existing perfect graph / cycle results, and classical polyhedron classification are clearly cited by the original author.\par
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}Statement of the main result}
+For any positive integer path length, the K4 subdivision graph has a closed-form value for the memoryless measurement parameter delta, and there exists a precise commute partition distribution that achieves it. Optimality covers all quantum states and Pauli implementations, depending on the full weight \(\beta =\alpha\) proof provided in the preceding argument; delta is not equated with a precise finite sample constant or hardware local line optimality.\par
+\subsection*{\raggedright\color{ink}Closed-form Formula Review}
+\(\delta =\min _{w}\allowbreak \alpha =\max _{x}\allowbreak \min _{i}\allowbreak x_{i}=\max \{t:\allowbreak t*1\) in STAB\}: utilize finite-dimensional minimal-maximal and downward closure. The classical complete description of facet comes from Barahona–Mahjoub and is assigned. The strongest odd cycle term takes the shortest odd cycle, and the additional surface term takes the smallest available branch set \(S\). This term is omitted when there are no odd cycles or \(S,\allowbreak\) and infinite floating-point operations are not used.\par
+The checker verifies that each active odd cycle has no chord. For the \(K_4\) facets it tests all parity and length conditions. The resulting normalized facet normal certifies the quantum upper bound.\par
+\subsection*{\raggedright\color{ink}Path Probability Lemma}
+Dividing the left-hand variable 0/1 into two sectors yields \(\max (0,\allowbreak 3t-1)\le r_{j}+r_{j+1}\le t.\) The explicit non-negative 2x2 flow matrix satisfies the proof conditions, ensuring the feasibility of the full-state combination without any omissions. The recurrence for the reachable intervals provides bounds on the joint probabilities for endpoints of even and odd lengths, including \(t=0,\allowbreak t=1/\allowbreak 3,\allowbreak\) and \(t=1/\allowbreak 2,\allowbreak\)\par
+\par\smallskip{\centering\noindent \(L=1\).\par}\smallskip
+6060 rational lattice points are cross-verified via independent set recursion; finite lattice points do not replace the general interval induction proof.\par
+\subsection*{\raggedright\color{ink}Full-Image Strategy}
+There are sixteen branch masses, five normalization or marginal equations and at most six path constraints. Phase I uses auxiliary artificial variables and Bland's pivot rule while retaining sixteen original variables. Sample each path as a Markov bridge conditional on both endpoints. Their joint law matches the branch distribution, so every unconditional vertex marginal is \(\delta\).\par
+All values are rational numbers of BigInt. --out ensures UTF-8, avoiding encoding differences due to PowerShell redirection. 1,000,000 vertices represent upper limits rather than theorem constraints. \(O(n)\) arithmetic operations do not equate to ignoring the linear bit complexity associated with integer bit length; sampled rational messages also incur bit complexity costs.\par
+\subsection*{\raggedright\color{ink}Concatenation}
+An independent set intersects the shared clique in either the empty set or a single vertex. The marginals determine this distribution completely. Conditional coupling gives closure for hbar and the minimum rule for delta. General gluing along two nonadjacent vertices remains open.\par
+An extension fixing the old pure state \(\varphi \otimes \varphi\) with \(\varphi =(2,\allowbreak 1+i)/\allowbreak \sqrt{6}\) must be a product state. The old factor of the new operator A is a tensor product of two \(X\) or \(Y\) factors, and \(B\) and \(C\) have one such factor each. Thus the five-cycle sum is at most 106/81, a gap of at least 56/81 below 2. This rules out the fixed-state extension step only. An argument that modifies or decomposes the original state remains possible.\par
+\subsection*{\raggedright\color{ink}Three-base reduction}
+Each edge has a shared coordinate, each vertex has a private coordinate, the labels are nonzero and injected, and the dot products of different colors correspond to adjacency. All three-colored graphs embed in some \(F_{N},\allowbreak\) while the reverse \(F_{N}\) itself is three-colored, thus forming an equivalent reduction. Each class of labels for the independent set can be linearly extended, and maximality is equivalent to three orthogonal complement equations, whose proof establishes completeness.\par
+\(N\le 4\) is checked item by item using another graph algorithm; \(N=5,\allowbreak 6\) did not run the second complete graph enumerator, so it cannot be described as a double full enumeration. 23064 examines the embedded instances; 807081 deals with labels.\par
+\subsection*{\raggedright\color{ink}Value exploration boundaries}
+F5 and F6 are respectively at the starting point of 120/60, alternating for at most 8 rounds, with no numerical violations. In the direction 154, without a weight limit, only 148 points of 3 are supported, and 6 points of 6 are supported, which falls within the range of existing small graphs; it cannot be considered a difficult candidate coverage. In the direction 160 with an upper limit of 1/8, 21 to 24 points are supported, with a starting point of 12 in each direction, and still no numerical violations. These local optimizations lack global upper bounds, and do not prove the three-coloring conjecture.\par
+\subsection*{\raggedright\color{ink}Related results}
+\phantomsection\label{sec:argument-14}
+1,141 measurement certificates passed; 1,974,944 subsets, 108,594 path edges, 4,427 Markov distributions, 6,060 path criterion nodes, and 288 sample checks; 12 damaged certificates rejected.\par
+\phantomsection\label{sec:argument-15}
+Use the edge order 01, 02, 03, 12, 13, 23 on branch vertices 0 through 3. Number the internal vertices from 4 onwards in this edge order, proceeding from the smaller endpoint to the larger.\par
+The input weights are nonnegative integer numerators. Arbitrarily large integers may be supplied as decimal strings. The common denominator is positive and defaults to one. The theorem applies to nonnegative real weights, while the implementation works in exact rational arithmetic.\par
+The output gives an optimal independent set, the optimum internal path score for each branch choice and the value of \(\alpha .\) The value betaNumeratorByTheorem is inferred from the theorem. It is not an independent numerical solution of the quantum optimization problem.\par
+\phantomsection\label{sec:argument-16}
+\subsection*{\raggedright\color{ink}The weighted bound and a counterexample to closure}
+\par\smallskip{\centering\noindent \(\beta (G' ,\allowbreak w' ) \le \beta (G,\allowbreak w)+\max \{a,\allowbreak b,\allowbreak \min (p,\allowbreak q)\}.\)\par}\smallskip
+\(p,\allowbreak q\) are the weights of old endpoints, while a, \(b\) are the weights of the two new points. This is the minimal universal constant that depends solely on four weights; examples of \(K_{2}\) and \(K_{3}\) cover all parameters and reach the upper bound.\par
+Equality for unit weights does not imply \(\hbar\)-perfection. Replace one edge of a perfect graph on seven vertices by a path of length three. The resulting nine-vertex graph \(F\) satisfies \(\alpha =\beta =3\) for unit weights. For the weights (20,20,20,20,20,20,20,1,1), however, \(\alpha =41\) and an explicit integer vector for four qubits gives\par
+\par\smallskip{\centering\noindent \(\beta \ge 41+88727791/\allowbreak 101465329\allowbreak >41\).\par}\smallskip
+\phantomsection\label{sec:argument-17}
+\subsection*{\raggedright\color{ink}Weighted equality for all subdivisions of \(K_{4}\)}
+Each edge can be replaced by a path of any length, and the weight at each point can be any non-negative real number:\par
+\par\smallskip{\centering\noindent \(\beta (G,\allowbreak w)=\alpha (G,\allowbreak w).\)\par}\smallskip
+This provides a solution for the weights of an infinite graph family, and transforms the quantum optimization of this graph family into 16 branch selection and path dynamic programming.\par
+\phantomsection\label{sec:argument-18}
+\subsection*{\raggedright\color{ink}Optimal measurements on subdivisions of \(K_{4}\)}
+In the result of the all-nonnegative weight \(\beta =\alpha\) theorem, the argument provides a closed-form formula for the optimal quantumless memory measurement parameter \(\delta ,\allowbreak\) and a precise random grouping generator that achieves this value. Only 16 branch states are required, and the path length can vary arbitrarily.\par
+An example of 16 points on six paths, each of length 3: \(\delta =7/\allowbreak 16;\allowbreak\) the measured probability for all vertices precisely reaches this value, and the quantum upper bound prevents further improvement.\par
+Complete proof, precise strategy, and interaction examples \(\cdot\) generator without external dependencies \(\cdot\) 12 certificates \(\cdot\) reproduction commands\par
+Joining: Prove that the boundary is clear\par
+Gluing along a clique preserves \(\hbar\)-perfection, and \(\delta\) is the minimum of the component values. For gluing along two nonadjacent vertices, an explicit pure state shows that fixing the original state and adjoining ancillas can fall short of the five-cycle face by 56/81.\par
+The cases of general gluing along a nonedge and of graphs with no \(W_4\) minor remain open here.\par
+Three-color conjecture: unified reduction\par
+Proofs, exact enumeration and related work\par
+The measurement strategy involves 1,141 precise examples, 197 ten thousand vertex subsets checks, 4,427 path distribution checks; 12 damaged certificates are all rejected. Reduction checks 23,064 graph instances. All numerical explorations and strict proofs are labeled separately.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Francisco Barahona and Ali Ridha Mahjoub. \emph{Compositions of Graphs and Polyhedra II: Stable Sets}. \url{https://doi.org/10.1137/S0895480190182678}
+\item Zhen-Peng Xu, Jie Wang, Qi Ye, Gereon Koßmann, René Schwonnek, Andreas Winter. \emph{Simultaneous variances of Pauli strings, weighted independence numbers, and a new kind of perfection of graphs}. \url{https://arxiv.org/abs/2511.13531}
+\item Zhen-Peng Xu, Qi Ye, Jie Wang, Gereon Koßmann, Andreas Winter, René Schwonnek. \emph{Optimal strategies for shadow tomography with limited resources}. \url{https://arxiv.org/abs/2608.08429}
+\end{enumerate}\endgroup
+\end{document}

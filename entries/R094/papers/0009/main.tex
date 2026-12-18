@@ -1,0 +1,326 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Extremal symmetric functions through thirteen minority layers}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Central weights in exact quantum queries}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\calT}{\mathcal T}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\un}{\mathrm{Unif}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\bz}{\boldsymbol z}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\QE}{Q_{\mathrm E}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\sffamily COMPUTATION AND COMPLEXITY}\\[10pt]
+{\LARGE\bfseries\color{ink} Which symmetric total functions attain\\[4pt] the exact quantum query bound?}\\[8pt]
+{\large A classification through thirteen minority layers}\\[7pt]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+On $2N$ bits every nonconstant symmetric total Boolean function needs at least $N$ exact quantum queries. Suppose that the less frequent output among the $2N+1$ Hamming weights occurs on at most thirteen weights. We show that equality holds precisely when those weights form a centered arithmetic progression of step two. There is no upper bound on $N$. The proof combines a polynomial obstruction to other arrangements with a construction by reversing individual queries. An integer certificate decides the signs required by the construction over an infinite quadrant. Independently of the cutoff, a fixed nonalternating arrangement with $m+1$ minority weights can attain equality for at most $2m$ values of $N$.
+\end{abstract}
+
+\section{Result and scope}
+Use the usual bit oracle, arbitrary input-independent unitaries and unrestricted workspace. Write $\QE$ for the minimum number of queries giving certainty. We count weights, giving weight zero and weight $N$ one vote each. Call the minority label acceptance and write $A$ for its set of centered coordinates $t=N-|x|$. Put $m=|A|-1$, so $0\le m<N$. Set
+\[
+        A_m=\{-m,-m+2,\ldots,m\},\qquad
+        B_{N,m}(x)=\mathbf 1\{N-|x|\in A_m\}.
+\]
+\begin{theorem}\label{th:main}
+For every $N\ge1$ and $0\le m\le\min(12,N-1)$ a nonconstant symmetric total Boolean function on $2N$ bits with $m+1$ minority weights has $\QE=N$ if and only if $A=A_m$.
+\end{theorem}
+\begin{corollary}
+For every even input length $2N\le26$, $N\ge1$, there are exactly $2N$ labeled nonconstant symmetric total functions attaining $N$ queries. They are the $N$ functions $B_{N,m}$ and their complements. Each has deterministic query complexity $2N$.
+\end{corollary}
+Indeed any nonconstant symmetric total function changes label between two neighboring weights $h,h+1$. Answer the first $2N-1$ distinct classical queries with $h$ ones and $2N-1-h$ zeros in a fixed order. Both completions remain possible.
+
+The lower bound follows from the layer theorem of Ye, Huang, Li and Zheng \cite[Theorem 1.1]{ye}, see also Xu, Xue, Zhang and Wu \cite[Section 3.4.2]{xu}. The question in \cite[Section 5]{ye} includes promises on arbitrary numbers of bits. Here all layers are promised and the length is even. The single-layer case is known \cite[Theorem 1.3]{ye}, as is the two-layer construction \cite{ain}. The papers \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R093}{R093} and \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R094}{R094} \cite{internal} developed the truncation argument, algorithms through $m=4$ and necessity through $m=12$. This paper gives the combined proof, including a fresh implementation of necessity and uniform certificates for the additional algorithms. The cutoff is a range of certification. The case of fourteen minority weights and unbounded $N$ remains open here.
+
+\section{Truncating the rejection probability}
+Write $s=t^2$, $d=N-m$ and $W_l(s)=\prod_{h=0}^{l-1}((N-h)^2-s)$. Suppose there is an $N$-query algorithm. By the symmetric sum-of-squares decomposition \cite[Lemmas 2.3 and 3.1]{ye}, its average acceptance and rejection probabilities on layers extend to polynomials
+\[
+      P=\sum_{l=0}^N W_l U_l,\qquad R=\sum_{l=0}^N W_l V_l,\qquad P+R=1.
+\]
+Here $U_l,V_l$ are sums of squares of real polynomials in $t$ of degree at most $N-l$ before squaring. The identity follows at $2N+1$ points and hence everywhere. On integer inputs $W_l$ is strictly positive for $|t|\le N-l$ and zero otherwise.
+
+\begin{lemma}\label{lem:trunc}
+We have $A\subseteq[-m,m]$ and $-m,m\in A$. Put
+\[
+      C=\{-m,\ldots,m\}\setminus A,\quad
+      G=\sum_{l<d}W_l V_l,\quad
+      W=\frac{W_d(s)}{W_d(0)},\quad F_N(t)=1/W.
+\]
+Then $|C|=m$ and $H=(1-G)/W$ is a polynomial of degree at most $2m$ in $t$ with
+\[
+                 H(a)=F_N(a),\qquad H'(a)=F_N'(a)\quad(a\in A).
+\]
+\end{lemma}
+\begin{proof}
+For $l<d$ there are at least $2d+m-2l>N-l$ rejected points where $W_l>0$, so $U_l=0$. All points with $|t|>m$ are therefore rejected. Also $V_d=0$ by the $m+1$ accepted points. Thus $G=1$ on the two outer runs of $d$ points and has double zeros on $A$. These facts give the claim about $H$.
+
+The derivative $G'$ has $2(d-1)$ roots between successive points of the two outer runs, $m+1$ roots on $A$, and $m$ more between successive accepted points. This exhausts its degree $2N-1$. Consequently $G$ lies strictly between zero and one in the open gaps from the ends of the span of $A$ to the adjacent outer runs. If $l>d$ and $V_l\ne0$, at least $l-d+1$ accepted points must lie outside $[-(N-l),N-l]$ by the degree bound. Each side can hold at most $l-d$, so both sides occur. At any integer in those open gaps the corresponding $W_l$ thus vanishes. There $R=G$, impossible for a total function. The span must reach both endpoints.
+\end{proof}
+
+\section{A relation for every nonalternating arrangement}
+\begin{theorem}\label{th:rigid}
+For every $m\ge1$, each fixed $A\ne A_m$ of size $m+1$ can give equality for at most $2m$ integers $N\ge m+1$. Summed over these arrangements the number of pairs $(N,A)$ is at most $2m(\binom{2m-1}{m-1}-1)$.
+\end{theorem}
+\begin{proof}
+For $1\le a\le m$, telescoping gives the rational extensions in $N$
+\begin{align*}
+ F_N(a)&=\prod_{i=0}^{a-1}\frac{(N-i)(m+i+1)}{(m-i)(N+i+1)},\\
+ F'_N(a)&=F_N(a)\sum_{i=1-a}^a\left(\frac1{m+i}-\frac1{N+i}\right).
+\end{align*}
+The prime denotes differentiation in $t$. The $2m+1$ functions $1,F_N(a),F'_N(a)$ become polynomials of degree at most $2m$ upon multiplication by $D(N)=\prod_{i=1}^m(N+i)^2$. Factors with $i\le0$ in the sum cancel against the numerator and the rational functions are bounded at infinity. They are linearly independent over the constants. At the largest index $a$ in any putative relation the double pole at $N=-a$ first eliminates the derivative term, then the simple pole eliminates the value term. Descend and finally eliminate the constant. It suffices to exhibit one nonzero constant-coefficient relation that must hold at the particular $N$ in question.
+
+For $A\ne-A$ interpolate the values and derivatives at all $m+1$ points. The coefficient of $t^{2m+1}$ in the unique Hermite interpolant of degree at most $2m+1$ must be zero by Lemma~\ref{lem:trunc}. The basis polynomial for the derivative at $a$ is
+\[
+              (t-a)\prod_{b\in A,\ b\ne a}\left(\frac{t-b}{a-b}\right)^2 .
+\]
+Its leading coefficient is positive. A nonzero unpaired node gives a nonzero coefficient after reflecting negative arguments by evenness and oddness, as required.
+
+For $A=-A$, the Hermite interpolant is even and has degree at most $2m$. The values and derivatives at positive accepted radii, together with the value at zero if accepted, are $m+1$ independent coordinates for it. Zero data would give at least $2m+2$ roots counted with multiplicity, using automatic vanishing of the derivative at zero. In the variable $s$ this is the full space of degree at most $m$. Evaluations of $H$ at any set of at most $m+1$ distinct nonnegative radii are therefore independent as rational functions of $N$.
+
+Let $a_i=m-i$ and let $i$ be the first index where acceptance differs from the rule that $i$ is even. Write
+\[
+ \frac P W=\sum_{j=0}^m D_j I_j,\qquad \frac{R-G}W=\sum_{j=0}^m D_j J_j,
+ \qquad D_j=\prod_{h=0}^{j-1}(a_h^2-s).
+\]
+The sums of squares $I_j,J_j$ have degree bound $m-j$ before squaring. For $j\le i$ the discarded $j$ outer pairs contain $2\lfloor j/2\rfloor$ rejected and $2\lceil j/2\rceil$ accepted points. Thus for even $j$, $J_j=0$ and $I_j$ is a nonnegative multiple of $\prod_{c\in C,\ |c|\le a_j}(t-c)^2$. For odd $j$, $I_j=0$ and $J_j$ is a nonnegative multiple of $\prod_{a\in A,\ |a|\le a_j}(t-a)^2$. This follows by counting the required roots in the interval where $D_j>0$ on the grid.
+
+At each earlier even index $h<i$ the first sum takes the value $F_N(a_h)$. At each earlier odd index the second sum takes the value $H(a_h)$. In both cases the equations are triangular with positive diagonal, since all terms with $j>h$ vanish. For odd $i$ the point $a_i$ is accepted but $I_i=0$, forcing $F_N(a_i)$ to be a constant linear combination of the earlier even-index values. For even $i$ the point is rejected but $J_i=0$, forcing $H(a_i)$ to be a combination of the earlier odd-index values. Either relation is nontrivial by independence. Clearing denominators proves the root bound. Counting choices for the $m-1$ interior accepted points proves the last assertion.
+\end{proof}
+
+\section{Excluding integer roots}
+For the finite part of necessity we use two filters valid for all $m\ge1$. At either endpoint only $I_0$ can contribute to $P/W$. Its squared factors are exactly those indexed by $C$, by the degree bound even without symmetry. Since $F_N(m)=F_N(-m)$ we obtain equality of the endpoint products for $C$ and, taking the complementary product, also
+\begin{equation}\label{eq:ends}
+           \prod_{a\in A\setminus\{-m,m\}}(m+a)
+           =\prod_{a\in A\setminus\{-m,m\}}(m-a).
+\end{equation}
+If all $\pm m,\pm(m-1),\pm(m-2)$ are accepted, the first two inner indices $I_1,I_2$ vanish by root count. Hence $\lambda W\prod_{c\in C}(t-c)^2$ with $\lambda>0$ takes value one at $m-2,m-1,m$. Its logarithm is strictly concave on this interval, since the real linear factors are nonconstant and nowhere zero there. This is impossible.
+
+The standalone checker \texttt{symmetric\_exclude.py} enumerates every subset of each parity of distances $y=m+a$ in $\{1,\ldots,2m-1\}$. It matches pairs of subsets with total size $m-1$ and reciprocal products of $y/(2m-y)$, exactly \eqref{eq:ends}. It omits $A_m$ and applies concavity first. For every other shape it performs the following computation.
+
+\begin{enumerate}
+\item For an asymmetric set, form the matrix of evaluations and derivatives of $1,t,\ldots,t^{2m+1}$ at $A$. Solve its transpose against the last unit vector to recover the leading-coefficient functional.
+\item For a symmetric set use the equations for the label of the first deviation up to and including that point. Form a column for each allowed product of squared roots multiplied by $D_j$ at these radii. There is one fewer column than rows. Append the last unit vector and solve the transpose against this vector to obtain the annihilator of the original columns. For rejection, pull this functional back to Hermite data using the transpose of the even-monomial interpolation matrix. Reflect the data at negative nodes in either calculation.
+\item Clear denominators, multiply by $D(N)$, and evaluate the relation for $N=m+1,\ldots,3m+1$ by the original product for $F_N$ and its derivative. Use a common integer multiplier over all nodes. The resulting nonzero polynomial $p(X)$, $X=N-m-1$, has degree at most $2m$.
+\item At $h=0$ form $d_i=\Delta^ip(h)$ by forward differences. Check $d_0\ne0$. While signs are mixed replace $d_i$ simultaneously by $d_i+d_{i+1}$, taking the last missing entry as zero. This advances $h$ by one. Check the new $d_0$ each time. Eventually all entries have one weak sign, by the leading term of each nonzero difference. From then on $p(h+x)=\sum_i d_i\binom{x}{i}$ has strict constant sign for every integer $x\ge0$.
+\end{enumerate}
+The exact counts are given in Table~\ref{tab:check}. No surviving relation has an admissible root for $m\le12$. The previous calculation in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R094}{R094} applied concavity last, removing six candidate pairs. Changing the order allows the present check to use separate code for every interpolation and elimination step.
+
+\section{Synthesizing an algorithm one query at a time}
+For $m=0$ the center layer can be recognized by repeatedly querying a uniform superposition of the remaining positions in phase. Project onto the uniform direction or its orthogonal complement. In the former case reject. In the latter, the pair isometry below yields a pair of opposite signs upon measurement. Remove it and continue, accepting after $N$ removals. Balanced inputs always give the second outcome. No unbalanced input can complete all removals.
+
+For $m\ge1$ we detail the construction. At stage $k$ use level $l=k-j$ for $j=0,\ldots,k$, put $r=N-k$, and call $R_j=r+j$ the radius of this level. Each level carries a polynomial of degree at most $j$ and parity $j$, multiplied by $\sqrt{W_{k-j}(s)}$ and a normalized vector on lists of $k-j$ disjoint ordered pairs. The vector is proportional to the product over the listed pairs of the differences of the two input signs $(-1)^{x_i}$. The squared norm of the unnormalized vector is $8^{k-j} W_{k-j}(s)$, since each remaining pair contributes a sum of squared differences $8(R_j^2-s)$ when appending to that level. Zero-prefactor levels are absent. Different levels are orthogonal.
+
+A single bit query with answer qubit in the minus state effects the transformation on channels at $j,j-1$ given by
+\begin{equation}\label{eq:query}
+        (a,b)\longmapsto \left(\frac{ta+(R_j^2-s)b}{R_j},
+                                      \frac{a-tb}{R_j}\right).
+\end{equation}
+Indeed after a nonzero prefix there are $2R_j$ positions left, of mean sign $t/R_j$. The uniform vector and the centered sign direction are the query encodings. The latter is converted to pair differences by the fixed isometry $v\mapsto((v_i-v_h)/\sqrt{4R_j})_{i\ne h}$ on zero-sum vectors. Multiplication by signs has diagonal entries $t/R_j,-t/R_j$ and off-diagonal entries $\sqrt{1-s/R_j^2}$ in this basis. When the off-diagonal entry vanishes the second channel has zero norm, and only the uniform direction is needed. If the entire prefix has zero norm neither channel is present. The factors $W_l$ give \eqref{eq:query}. All these encodings act on fixed subspaces determined by the prefix and extend to unitaries by adjoining workspace. Orthogonal channels share one query.
+
+Write a level polynomial as $\sqrt{\alpha_j}Q_{r,j}$ with $Q_{r,j}$ monic of degree $j$. A common polynomial times a vector of constants is equivalent by an input-independent rotation. The invariant is
+\[
+                     \sum_{j=0}^k W_{k-j}(s)\alpha_j Q_{r,j}(t)^2=1
+\]
+as polynomials. Define $E_{k+1}=0$, $E_j=\alpha_j-E_{j+1}$ down to $j=0$. Normalization implies $E_0=0$ for $k>0$ by its highest coefficient. If all $E_j\ge0$, split each scalar direction into channels of lengths $\sqrt{E_j},\sqrt{E_{j+1}}$. Pair equal lengths at $j$ and $j-1$. Equation~\eqref{eq:query} lowers the degrees by cancellation of the leading monomials and preserves normalization. At the next stage the first channel in \eqref{eq:query} is indexed by $j-1$ and the second by $j-2$. The operation is involutive, so reaching the constant unit vector at $k=0$ suffices for an exact algorithm by reversal.
+
+\section{Why the two incoming polynomial directions agree}
+For any $m\ge1$ start with the monic polynomials
+\[
+ Q_{0,j}=\prod_{i=0}^{j-1}(t-j+1+2i)\quad(0\le j\le m+1),
+ \qquad Q_{r,j}=t^{j-m-1}q(t)\quad(j\ge m+1),\quad
+ q=Q_{0,m+1}.
+\]
+The second specification applies at every stage, defining the polynomials also at unused indices. Set $Q_{r,0}=1$ and $Q_{r,1}=t$.
+\begin{lemma}\label{lem:cohere}
+One can define all remaining $Q_{r,j}$, of degree $j$ and parity $j$, with positive $d_{r,j}$ and nonnegative $c_{r,j}$ such that
+\begin{align}
+  t Q_{r,j-1}-Q_{r,j}&=c_{r,j} Q_{r+1,j-2},\label{eq:upper}\\
+  t Q_{r,j}+(R_j^2-s)Q_{r,j-1}&=d_{r,j} Q_{r+1,j-1},\label{eq:lower}\\
+  c_{r,j}+d_{r,j}&=R_j^2 .
+\end{align}
+The first right side is interpreted as zero for $j=1$. Here $c_{r,j}>0$ for $2\le j\le m+1$ and $c_{r,j}=0$ otherwise. Thus two contributions to the same level of the next stage are proportional.
+\end{lemma}
+\begin{proof}
+Define the next row by normalizing the left side of \eqref{eq:lower} to be monic. We first justify the normalization and interlacing. Write $c_{r,j}$ for the coefficient of $t^{j-2}$ on the left of \eqref{eq:upper} when $j\ge2$. For $j\ge m+2$ the conclusions are immediate. For $j\le m+1$ induct on $r$ with the hypotheses that the roots of $Q_{r,j}$ are simple, in $(-R_j,R_j)$, and strictly interlace those of $Q_{r,j-1}$, with the larger set on the outside. The initial polynomials satisfy this. For $j\ge2$, partial fractions give
+\[
+ \psi(t)=t-\frac{Q_{r,j}(t)}{Q_{r,j-1}(t)}
+              =\sum_i\frac{\lambda_i}{t-u_i},
+ \qquad \lambda_i>0,\qquad c_{r,j}=\sum_i\lambda_i .
+\]
+Indeed the residues have positive signs by interlacing, and parity cancels the constant term. The poles and residues are symmetric about zero. Hence $c_{r,j}\le R_j\psi(R_j)<R_j^2$ by pairing poles and by positivity of the monic quotient at $R_j$. Thus $d_{r,j}=R_j^2-c_{r,j}>0$, also immediate at $j=1$. At consecutive roots of $Q_{r,j}$, the second left side has alternating signs by the positive factor $R_j^2-s$. Therefore $Q_{r+1,j-1}$ strictly interlaces $Q_{r,j}$ and has all roots in its required interval.
+
+At $r=0$, \eqref{eq:upper} follows from $Q_{0,j}=(s-(j-1)^2)Q_{0,j-2}$ for $2\le j\le m+1$, using \eqref{eq:lower} at $j-1$. In general once \eqref{eq:upper} holds at row $r$, combining it at $j+1$ with \eqref{eq:lower} gives
+\[
+      d_{r,j+1} Q_{r+1,j}=R_{j+1}^2 Q_{r,j}
+                           -c_{r,j+1} t Q_{r+1,j-1}.
+\]
+At the roots of $Q_{r+1,j-1}$ the sign on the right is that of $Q_{r,j}$. Hence the adjacent polynomials in row $r+1$ strictly interlace, including the outer two roots by monicity. The top polynomial $Q_{r+1,m+1}=q$ has its roots in the required interval as well. We may thus normalize \eqref{eq:lower} for row $r+1$. To propagate \eqref{eq:upper}, use
+\begin{align*}
+ tQ_{r+1,j-1}-Q_{r+1,j}
+ &=\frac{R_{j+1}^2}{d_{r,j+1}}\big(tQ_{r+1,j-1}-Q_{r,j}\big)\\
+ &=\frac{R_{j+1}^2 c_{r,j}}{d_{r,j+1}R_j^2}
+      \big(t Q_{r+1,j-1}+(R_j^2-s) Q_{r+1,j-2}\big).
+\end{align*}
+The bracket is the new lower formula at $j-1$ since $(r+1)+(j-1)=R_j$. This proves the identities by induction.
+\end{proof}
+
+For $j\ge m+1$ the scalar coefficients at each stage are uniquely forced by evaluating normalization at the exterior nodes $s=R_j^2$. Both these coefficients and the edges $E_j$ in this range are positive. To see this directly, set $D_0(u)=\prod_{1\le a\le m,\,a\equiv m\bmod 2}(1-a^2u)^2$. With $u=1/s$, $q(t)^2=s^{m+1}D_0(u)$. The interpolant of $u^k/D_0(u)$ at the nodes $1/R_i^2$ in descending index order from $k$ down to $j$ is
+\[
+                    \sum_{i=j}^k\alpha_i\prod_{a=i+1}^k(R_a^2u-1).
+\]
+Its Newton coefficients are positive by the nonnegative power series, and the interpolation error at 0 gives $E_j$ equal to a positive divided difference times the product of those nodes. Here the interpolant at zero is $(-1)^{k-j}E_j$, while the error at zero has sign $(-1)^{k-j+1}$. All nodes are inside the disk of convergence and the divided differences are strictly positive by the contribution from $u^k$.
+
+\paragraph{Output rule.}
+At stage $k=N$ accept the levels $j\le m$ with $j\equiv m\bmod 2$. For $|t|>j$ the prefactor of level $j$ is zero. When $|t|\le j$, the initial polynomial vanishes on every integer of opposite parity. At $t\in A_m$ the higher levels vanish because of $q$. Thus the rule is exact once a nonnegative normalized terminal decomposition has been constructed and reduced back to $k=0$.
+
+\section{A rational description of the directions}
+For fixed $m$ we need to follow an unbounded number of stages. Put $R=m+r$. At every root $a\in A_m$ of $q$, the lower identity \eqref{eq:lower} at $j=m+1$ multiplies the value of $Q_{r,m}$, up to a common positive factor, by $1-a^2/(R+1)^2$. Iterating gives the values
+\[
+ Q_{0,m}(a)\prod_{\ell=1}^r\left(1-\frac{a^2}{(m+\ell)^2}\right)
+ =Q_{0,m}(a)\prod_{i=0}^{|a|-1}
+ \frac{(m-i)(R+i+1)}{(m+i+1)(R-i)}
+\]
+up to the same positive normalization at each node. Interpolate in $t$ and divide by the leading coefficient, which is positive since the initial values have the signs of the Lagrange denominators. This gives $Q_{r,m}$ with coefficients rational in $r$. For $j=m-1,\ldots,0$ use
+\[
+             Q_{r,j}=\operatorname{monic}(t Q_{r-1,j+1}-Q_{r-1,j+2}).
+\]
+The latter formula gives rational expressions valid initially for $r\ge m-j$. The finite initial rows must also be checked.
+
+The file \texttt{symmetric\_directions.json} gives a table for $1\le m\le12$ of polynomials $L_j(r,t)$ with integer coefficients such that
+\[
+       \ell_j(r)=[t^j]L_j(r,t),\qquad Q_{r,j}=L_j(r,t)/\ell_j(r),\qquad
+       \delta_j=\deg_r L_j .
+\]
+For each $m$ the indices are $j=0,\ldots,m+1$, then the ascending powers of $t$, then the ascending powers of $r$. An empty coefficient vector represents zero. The generator \texttt{symmetric\_polys.py} clears denominators and cancels common factors. A verifier need not trust the generator.
+
+Check that $\ell_j$ has nonnegative coefficients and positive constant term, that parity is correct, that row zero has the given roots, and that $L_{m+1}$ is independent of $r$. In \eqref{eq:upper} and \eqref{eq:lower} take $c_{r,j}$ from the coefficient of $t^{j-2}$, zero at $j=1$, and $d_{r,j}=R_j^2-c_{r,j}$. Multiply each identity by $\ell_j(r)\ell_{j-1}(r)$ and the leading coefficient at the target index at $r+1$. The differences are polynomials of degrees at most $3\max_i\delta_i+2$ in $r$ and $j+1$ in $t$. Testing each variable at all integers from zero up through its bound proves the identities for every $r$. The defining lower recurrence and Lemma~\ref{lem:cohere} now identify the table uniquely on all rows, including the initial ones.
+
+\section{The remaining sign problem}
+Write $x_j=R_j^2$ and $P_j(s)=Q_{r,j}(t)^2$. The latter is monic in $s$ of degree $j$. We have $P_j(x_j)>0$ by the root bounds, also for $j=0$ and the exterior levels. Thus even allowing signed coefficients, normalization determines the $\alpha_j$ uniquely. Starting at $j=k$, evaluate at $x_j$, subtract the determined term and divide by $x_j-s$, continuing to the constant term. This also proves existence of the signed decomposition.
+
+For $k\ge m$ put $b=k-m=N-R$. The part remaining after removal of the terms with $j>m$, divided by $W_{k-m}(s)/W_{k-m}(0)$, is a polynomial $H_m$ of degree at most $m$. The exterior terms were already determined by the Newton interpolation above. Each of them contains the factor $q^2$. Hence $H_m$ is exactly the Hermite interpolant of
+\[
+ f(s)=\prod_{h=R+1}^N\frac{h^2}{h^2-s}
+ \quad\text{on the multiset}\quad
+ (z_0,\ldots,z_m)=\operatorname{sort}\{a^2:a\in A_m\}.
+\]
+Positive nodes occur twice and zero, if present, occurs once. For $k<m$ take $H_k=1$. Put $p=\min(k,m)$ and let $B=W_{k-m}(0)$ if $k\ge m$, otherwise $B=1$. For the remaining terms set $A_j=B\alpha_j$ and $e_j=BE_j$. Starting with $e_{p+1}=[s^p]H_p$ use
+\begin{equation}\label{eq:div}
+ A_j=\frac{H_j(x_j)}{P_j(x_j)},\qquad
+ H_{j-1}=\frac{H_j-A_jP_j}{x_j-s},\qquad
+ e_j=[s^{j-1}]H_{j-1}=A_j-e_{j+1}
+ \quad(j=p,\ldots,1).
+\end{equation}
+Indeed $H_j=A_jP_j+(x_j-s)H_{j-1}$. For $k>m$ the leading coefficient at the start equals $BE_{m+1}$ by cancellation in the full normalization. Otherwise it is zero for $k>0$. At the end $A_0=H_0=e_1$. Thus strict positivity of $e_1,\ldots,e_p$ suffices, since the exterior edges have already been handled.
+
+Once the signs hold, choose the resulting terminal amplitudes. Each application of \eqref{eq:query} to the split amplitudes produces the prescribed directions by Lemma~\ref{lem:cohere}. Fixed rotations merge parallel polynomial channels, squaring and adding their constants. The resulting norm identity forces exactly the unique coefficients for the next stage. This justifies using \eqref{eq:div} for each stage separately. At $k=0$ the state is constant of unit norm. Reverse all operations and use the output rule.
+
+\section{An integer certificate over all input lengths}\label{sec:cert}
+We give two verification procedures. The first, \texttt{symmetric\_grid.py}, takes the direction table as untrusted input and uses only the Python standard library. For $k\ge m$ multiply $H_m$ by
+\[
+ M=\Lambda\prod_{i=0}^{m-1}(R-i)^2(N+i+1)^2,\quad
+ \Lambda=\operatorname{lcm}(1,\ldots,2m)
+ \prod_{\substack{0\le i<h\le m\\z_i\ne z_h}}(z_h-z_i).
+\]
+For $a\ge0$ with $a^2$ a node we have
+\begin{align*}
+ f(a^2)&=\prod_{i=0}^{a-1}\frac{(N-i)(R+i+1)}{(R-i)(N+i+1)},\\
+ f'(a^2)&=\frac{f(a^2)}{2a}\sum_{i=1-a}^{a}
+                 \left(\frac1{R+i}-\frac1{N+i}\right)\quad(a>0).
+\end{align*}
+The derivative here is in $s$. The products clear every variable denominator, with numerator factors canceling any remaining terms in the derivative. Since interpolation is a constant linear map on these data, the coefficients of $\widehat H_m=M H_m$ have total degree at most $4m$ in $r,b$ and degree at most $2m$ in $b$. The constant $\Lambda$ clears the successive divided-difference denominators, including the $2a$ in derivative data. For $k<m$ start instead with $\widehat H_k=1$.
+
+Set $\widehat P_j=L_j(r,t)^2$, viewed as a polynomial in $s$, and $C_j=\widehat P_j(x_j)>0$. The new scaled recursion is
+\begin{align}
+ \widehat H_{j-1}(s)&=\frac{C_j\widehat H_j(s)-\widehat H_j(x_j)\widehat P_j(s)}{x_j-s},\label{eq:scale}\\
+ \widehat e_j&=\widehat H_j(x_j)\ell_j^2-C_j\widehat e_{j+1},
+ \qquad \widehat e_{j+1}=[s^j]\widehat H_j .\nonumber
+\end{align}
+Equation~\eqref{eq:scale} is polynomial division with zero remainder and multiplies the previous positive scale by $C_j$. For a degree bound give $r,b$ weight one and $s$ weight two. Each step increases weighted degree by at most $c_j^*=2(\delta_j+j)$ and then decreases it by two upon division. The initial weighted degree is at most $6m$ in the main case. Taking the coefficient of $s^{j-1}$ gives the bounds
+\[
+ \deg_r\widehat e_j\le 4m+\sum_{i=j}^m c_i^*,\qquad
+ \deg_b\widehat e_j\le2m.
+\]
+For $1\le k<m$ substitute $r=m+1-k+X$, $X\ge0$. The bound $\deg_X\widehat e_j\le\sum_{i=j}^k c_i^*$ suffices.
+
+Evaluate on the integer rectangle from zero to each individual degree bound plus one. Compute the starting Hermite data by multiplying the original factors for $h=R+1,\ldots,N$ and differentiating the denominator by the product rule. Use confluent Newton differences, then evaluate at all $x_i$. Equation~\eqref{eq:scale} requires only evaluations at $x_i$ for $i<j$ and the leading coefficient. All integer divisions are checked for zero remainder. Take forward differences first in $b$ then in $r$, or just in $X$ for short stages. Each redundant final difference vanishes. The other entries are coefficients in the basis $\binom{r}{u}\binom{b}{v}$ or $\binom{X}{u}$. Every coefficient is nonnegative and every constant coefficient positive. This is a sign proof on all nonnegative integer arguments, by the degree bounds.
+
+The second verifier, \texttt{symmetric\_signs.py}, regenerates the directions, checks identities by multiplying polynomials, uses the telescoped Hermite data and explicit cardinal polynomials, then performs exact division in the power basis. In the main case it checks each coefficient of $b^v$ as a polynomial in $r$. Twelve columns need a check at $r=0$ and a shift $r=1+X$ before all coefficients become nonnegative. The others work directly. Short stages use univariate power coefficients with the allowed shift. The two implementations share the mathematics and direction values. The grid checker imports no code from the other implementation.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Counts for the obstruction and the sign certificates.}\label{tab:check}
+\begin{tabular}{rrrrrrcrrr}
+\toprule
+$m$ & Eq.~\eqref{eq:ends} & Concave & Asym. & Sym. & Max $h$ & Grid & Main & Short & Shifts\\
+\midrule
+1 & 0 & 0 & 0 & 0 & 0 & $8\times4$ & 12 & 0 & 0\\
+2 & 0 & 0 & 0 & 0 & 0 & $20\times6$ & 124 & 1 & 0\\
+3 & 1 & 0 & 0 & 1 & 0 & $34\times8$ & 437 & 13 & 0\\
+4 & 2 & 0 & 0 & 2 & 0 & $58\times10$ & 1304 & 62 & 0\\
+5 & 5 & 1 & 0 & 4 & 0 & $84\times12$ & 2862 & 178 & 0\\
+6 & 9 & 1 & 0 & 8 & 157 & $124\times14$ & 5984 & 451 & 0\\
+7 & 23 & 4 & 4 & 15 & 108 & $166\times16$ & 10699 & 919 & 0\\
+8 & 40 & 5 & 6 & 29 & 106 & $226\times18$ & 18752 & 1788 & 1\\
+9 & 81 & 15 & 12 & 54 & 145 & $288\times20$ & 29824 & 3076 & 1\\
+10 & 125 & 21 & 0 & 104 & 168 & $372\times22$ & 46980 & 5173 & 3\\
+11 & 491 & 64 & 232 & 195 & 1006 & $458\times24$ & 69217 & 8033 & 3\\
+12 & 811 & 154 & 280 & 377 & 1764 & $570\times26$ & 101464 & 12314 & 4\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.97\linewidth}\footnotesize
+The first count excludes $A_m$. Concavity removes 265 of 1,588 arrangements. The two following columns count the 534 asymmetric and 789 symmetric relations tested, all root-free on the required integers. Max $h$ is the furthest difference shift used. Grid gives the largest main rectangle including redundant nodes. Main and Short count strictly positive binomial coefficients, 319,667 in total. Shifts counts columns shifted in the main power-basis check.
+\end{minipage}
+\end{table}
+
+This proves the required signs for every $N\ge m+1$, $1\le k\le N$ and $1\le m\le12$. Together with the obstruction and the single-layer case, it proves Theorem~\ref{th:main}. \hfill$\square$
+
+\section{Reproduction and open cases}
+Use Python 3.10 or later with assertions enabled in a writable copy of the entry-level \texttt{code/} directory. The four commands below regenerate the direction table and the three reports.
+\begin{verbatim}
+python -I -B symmetric_exclude.py 12
+python -I -B symmetric_polys.py 12
+python -I -B symmetric_grid.py
+python -I -B symmetric_signs.py 12
+\end{verbatim}
+The underlying open questions are whether the sign inequalities hold for every $m$, and whether any nonalternating arrangement survives at a larger $m$. A negative edge would invalidate this synthesis for those parameters. A lower bound for all algorithms would require a separate argument. The present finite computations use exact integer or rational arithmetic. The manuscript has not had external peer review or formal proof-assistant verification, and makes no claim of priority.
+
+\begin{thebibliography}{9}
+\bibitem{ye} Z. Ye, Y. Huang, L. Li and S. Zheng. \href{https://arxiv.org/pdf/2612.12924}{A tight lower bound on exact quantum query complexity for symmetric Boolean functions}. arXiv:2612.12924 (2026).
+\bibitem{xu} G. Xu, S. Xue, H. Zhang and M. Wu. \href{https://arxiv.org/pdf/2612.09507}{Estimating exact quantum query complexity, bounds and NP-hardness}. arXiv:2612.09507 (2026).
+\bibitem{ain} A. Ambainis, J. Iraids and D. Nagaj. \href{https://arxiv.org/pdf/1608.02374}{Exact quantum query complexity of $\mathrm{EXACT}_{k,l}^n$}. arXiv:1608.02374 (2016).
+\bibitem{internal} Yang-Guang Yang. \emph{Extremal promises in exact quantum query complexity}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R093/papers/0002/main.pdf}{R093, paper~0002}. \emph{Exact quantum algorithms for three and four central weights}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R094/papers/0006/main.pdf}{R094, paper~0006}. \emph{Five central Hamming weights and scalar query recurrences}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R094/papers/0007/main.pdf}{R094, paper~0007}. \emph{Two finite-exception theorems for exact quantum queries}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R094/papers/0008/main.pdf}{R094, paper~0008}.
+\end{thebibliography}
+\end{document}

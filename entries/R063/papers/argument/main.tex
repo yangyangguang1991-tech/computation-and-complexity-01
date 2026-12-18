@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R063. A counting obstruction for ordinary binary tensor rank},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R063}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Finite fields and tensors\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R063}{R063}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}A counting obstruction for ordinary binary tensor rank\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+Under ordinary tensor rank over F2, the even and odd formulas in the publisher abstract undercount the maximum for orders \(n\ge 15.\) At \(n=24\) the proposed 354,294 summands can encode at most 13,817,466 bits.
+\end{abstract}
+\noindent\textbf{Keywords.} finite fields and tensors, counting binary pure terms.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Checking the published binary maximum-rank formula}
+Let \(M_{n}\) be the maximum ordinary tensor rank of all tensors in the \(n\) tensor product of \((F_{2}^{2}).\) The full formulas for Stavrou and Low are given in the publisher abstract of the cited paper\par
+\par\smallskip{\centering\noindent \(r_{n}=2\cdot 3^{n/\allowbreak 2-1}\) (even \(n),\allowbreak\)\par}\smallskip
+\[r_n=3^{\lfloor n/2\rfloor}\qquad(n\text{ odd}).\]
+According to the above rank definition, all \(n\ge 15\) have \(M_{n}>r_{n}\). This can be proven using the counting of finite sets. Each element has three nonzero vectors, and there are \(N=3^{n}\) nonzero pure tensors in total. The duplicates cancel out, so the number of tensors that can be represented by at most \(r\) terms is at most\par
+\par\smallskip{\centering\noindent \(\sum _{j=0}^{r}\allowbreak C(N,\allowbreak j) \le (1+t)^{N}\allowbreak / t^{r} \le (eN/\allowbreak r)^{r},\allowbreak\)\par}\smallskip
+Where \(1\le r\le N\) and \(t=r/\allowbreak N.\) The size of the whole space is \(2^{2^{n}}\). If the counting upper bound is strictly smaller than this number, at least one tensor cannot be expressed using at most \(r\) terms. Thus\par
+\[M_n>r.\]
+This paper only examines the equations in the published abstract. The full proof of the paper has not been obtained, and it is not assumed which specific step requires correction. The following does not claim that this contradiction was discovered first.\par
+Stavrou and Low, Linear and Multilinear Algebra 69, 394–402\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Exclude all higher-order numbers from the starting points of two integers}
+\par\smallskip{\centering\noindent In \(n=15,\allowbreak 16,\allowbreak\) the given \(r_{n}\) are respectively \(2,\allowbreak 187\) and \(4,\allowbreak 374,\allowbreak\) and \(N/\allowbreak r_{n}\) are respectively \(6,\allowbreak 561\) and \(9,\allowbreak 841.5.\)\par}\smallskip
+Using \(e<11/\allowbreak 4,\allowbreak\) only the following two integer inequalities can be directly verified.\par
+\par\smallskip{\centering\noindent \((11N)^{4} < 2^{59}\allowbreak (4r_{n})^{4},\allowbreak 59r_{n} < 4\cdot 2^{n}.\)\par}\smallskip
+Let \(n\) increase by 2k along the same parity. \(r_{n}\) becomes \(3^{k}\) times its original value, and \(N/\allowbreak r_{n}\) also becomes \(3^{k}\) times its original value. Therefore the base-two logarithm of the number of representable tensors is bounded above by\par
+\par\smallskip{\centering\noindent \(3^{k}\allowbreak r_{n}\allowbreak (59/\allowbreak 4+2k).\)\par}\smallskip
+In each step, the multiple increase is at most \(3\cdot 67/\allowbreak 59<4,\allowbreak\) and the binary logarithm of the total space size becomes four times in each step. Thus, none of the \(n\ge 15\) values can satisfy the given equation.\par
+At \(n=24\), padding with the zero term gives at most \((3^{24}+1)^{354294}\) ordered descriptions, even with repetitions. Each slot can be encoded in 39 bits. Thus \(354294\cdot39=13\,817\,466<2^{24}=16\,777\,216\). The count disproves the stated bound for ordinary binary tensor rank under the interpretation of the cited abstract. It neither identifies a particular error in a full proof nor determines the exact maximum.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Existing asymptotic orders and equivalent Boolean problems}
+Treat each binary vector as a one-bit function truth table, with three nonzero choices being 1, \(x,\allowbreak\) and \(1+x\). A pure tensor is simply the bitwise product of these functions, and tensor addition corresponds to XOR. Therefore, \(M_{n}\) equals the worst value of the shortest normal form of a Boolean polynomial. The conclusions for Bashov and Selezneva are already included\par
+\par\smallskip{\centering\noindent \(M_{n}=\Theta (2^{n}/\allowbreak n).\)\par}\smallskip
+The lower bound can be expressed as \((3^{n}+1)^{M_{n}}\ge 2^{2^{n}}.\) The upper bound can be obtained via asymmetric covering. Choose a family of centers \(S,\allowbreak\) such that each subset is either a center itself or can be extended by one element from a center. It is known that \(O(2^{n}/\allowbreak n)\) centers can be chosen. Assign a unique parent center to each non-center.\par
+Process \(S\) by increasing size. Use \(e_{1}\) for factors inside \(S\) and \(e_{0}+a_{i}\allowbreak e_{1}\) outside, with \(a_{i}\) the coefficient still needed by the assigned subset \(S\cup \{i\}.\) Set all other entries to zero. If needed, add one basis tensor to correct \(S\) itself. All other changes occur at least two layers higher, leaving the previously fixed coefficients unchanged. There are at most two terms per center. This is a tensor formulation of the existing covering method.\par
+The Boolean representation is an XOR of products of literals, allowing both variables and their complements, with empty product 1. See M. A. Bashov and S. N. Selezneva, \href{https://www.mathnet.ru/eng/dm1286}{\emph{On the length of functions of \(k\)-valued logic in the class of polynomial normal forms modulo \(k\)}}, Diskr. Mat. 26(3), 131--136 (2014), and K. D. Kirichenko, \href{https://www.mathnet.ru/eng/dm117}{\emph{An upper bound for the complexity of polynomial normal forms of Boolean functions}}, Diskr. Mat. 17(3), 80--88 (2005). For the covering method see J. N. Cooper, R. B. Ellis and A. B. Kahng, \href{https://arxiv.org/abs/math/0309081}{\emph{Asymmetric Binary Covering Codes}}, J. Combin. Theory Ser. A 100 (2002).\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Stavros Georgios Stavrou and Richard M. Low. \emph{The maximum rank of 2 × ... × 2 tensors over F2}. \url{https://www.tandfonline.com/doi/abs/10.1080/03081087.2020.1758019}
+\item Stavros Georgios Stavrou and Richard M. Low. \emph{The maximum rank of 2 × ... × 2 tensors over F2}. \url{https://www.researchgate.net/publication/340793979_The_maximum_rank_of_2_2_tensors_over_2}
+\end{enumerate}\endgroup
+\end{document}

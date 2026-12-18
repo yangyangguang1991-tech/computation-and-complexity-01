@@ -1,0 +1,241 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={A sender cut criterion for all crossed quantum budgets}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Heterogeneous quantum messages}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dt}{d_{\rm tr}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\newcommand{\HS}{\mathrm F}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\I}{I}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\Prob}{\mathbb P}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}A sender cut criterion for all\\[.16em]crossed quantum budgets}\\[.8em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+We characterize simultaneous quantum closeness testing up to absolute constants at small trace-norm gaps when one list has smaller quantum dimensions but larger combined output dimensions across every pair of senders. Both coordinates may vary arbitrarily within each list. A partition of qubits into blocks of binary widths permits many different quantum dimensions to share one family of shears. Keeping the label bits outside these blocks allows arbitrary classical budgets. An allocation by ratios reduces all remaining cases to these experiments. The resulting criterion also has a formula using only type counts.
+\end{abstract}
+
+\section{Result}
+Use the simultaneous model of \cite{Crossed}. Each sender on $A$ sees one fresh copy of $\rho$, each on $B$ one of $\sigma$, on $\mathbb C^D$. Sender $i$ transmits one of $k_i$ labels and a $q_i$-dimensional register. Allow an input-independent public seed, independent private coins and arbitrary joint decoding, without prior entanglement, interaction or feedback. Success distinguishes equality from $\|\rho-\sigma\|_1\ge\eps$ with probability at least $2/3$ on every promised input. Take $D\ge2$, full trace norm, $0<\eps\le1/16384$, $T=D^4/\eps^4$.
+
+Let $[x]$ denote dyadic rounding down. Discard trivial links $k_iq_i=1$ and assume both lists nonempty. Set
+\[
+ u_i=[\min(q_i,D)],\qquad v_i=\max(2,u_i,[\min(k_i q_i,D)]/2).
+\]
+A type $(u,v)$ permits messages with $v/u$ labels and quantum dimension $u$, as does any type above it coordinatewise, by the packing argument of \cite{Crossed}. Assume the crossed inequalities
+\[
+              u_i\le u_j,\quad v_i\ge v_j \qquad(i\in A,\ j\in B).
+\]
+For a pair put $M_{ij}=\min(u_i,u_j)\min(v_i,v_j)$ and $W(X,Y)=\sum_{i\in X,j\in Y}M_{ij}$, including diagonals. Define
+\[
+ \Phi=\min_{A_0\subseteq A,\,B_0\subseteq B}
+ [W(A_0,A_0)+W(B_0,B_0)+W(A\setminus A_0,B\setminus B_0)].
+\]
+
+Write $Q=\max_{j\in B}v_j$, $M=Q^{-1}\sum_{j\in B}v_j$. For $A$ use exact counts $n_{u,v}$ and totals $n_u=\sum_v n_{u,v}$. Split $A$ by $n_u\le M$ and $n_u>M$, calling the parts $A^-$ and $A^+$. For each distinct type $(b_i,v_i)$ on $B$ use count $m_i$. Put $U=\sum_{n_u>M}u n_u$, $c_i=m_i b_i$ and $w_i=m_i v_i$. Define
+\[
+ S_-=\sum_{u:\,n_u\le M}\sum_v u n_{u,v}\min(v n_{u,v},MQ),
+ \qquad S_+=\sum_i w_i\min(c_i,U).
+\]
+
+\begin{theorem}\label{th:main}
+Under the crossed inequalities there are absolute $C,c,c_0>0$ with the following properties, without further restrictions on either list.
+\begin{itemize}
+ \item Either $\Phi\ge CT$ or $S_-+S_+\ge CT$ suffices for success with $O(\log D)$ public bits.
+ \item For $\eps\le c_0/\sqrt D$ success implies $\Phi\ge cT$ and $S_-+S_+\ge cT$.
+\end{itemize}
+In fact $\Phi\asymp S_-+S_+$ as a statement about arbitrary finite crossed lists.
+\end{theorem}
+The result also holds with lists reversed. Section 5 explains how to apply it when the crossed inequalities hold before rounding. If a list is empty, the corresponding score vanishes and testing is impossible.
+
+The simultaneous model follows the known-reference work \cite{CDSW}. For two unknown states, the original sender cuts \cite{Cuts} fail as a sufficient criterion on arbitrary lists \cite{Anti}. Our question concerns the crossed class. The construction here removes the restrictions on counts, ordering and dimension spacing in \cite{Crossed,Shears} for that class.
+
+\paragraph{Reduction.}
+For any list $X$ with exact counts $t_{u,v}$,
+\[
+ W(X,X)\lesssim\sum_{u,v} uv\,t_{u,v}^2
+\]
+since normalizing each kernel entry by the geometric mean of the diagonal entries gives $2^{-\|\log_2 p-\log_2 p'\|_1/2}$ on type pairs $p,p'$, with bounded row sums. Delete the types in $A^-$ with $v n_{u,v}\le MQ$, and on $B$ delete those with $c_i\le U$. The two self-terms plus the surviving cross term are at most a constant times $S_-+S_+$. Thus $\Phi\lesssim S_-+S_+$. By \cite[Theorem 1.1]{Cuts}, success implies $\Phi+D^6\gtrsim T$ after accounting for rounding. This proves necessity in the stated range. A sufficiently large $S_-$ suffices by \cite[Proposition 2.1]{Crossed}. Henceforth use only $A^+$ and suppose $U>0$. In particular
+\begin{equation}\label{eq:mass}
+             U>M u_{\max},\qquad u_{\max}=\max_{i\in A^+}u_i .
+\end{equation}
+
+
+Keep this $U$, $u_{\max}$ and the original $Q$ fixed even when discarding or reducing senders on $B$. Reductions and merges below change the type counts used by the protocol only.
+
+\section{A common quantum register and separate label bits}
+Let $a=u_{\max}$. Consider any dyadic $L,R$ with $a\le L$ and $LR=Q$. A collection of distinct second-list types $(b_i,v_i)=(b_i,b_i r_i)$ fits this choice if $a\le b_i\le L$ and $1\le r_i\le R$. Assume each $v_i\ge2$. We will share a quantum register of dimension $L$ and allow up to $R$ labels. The construction uses a sublist of $A^+$ with mass $U'$, the sum of its quantum dimensions.
+
+\paragraph{A variance estimate from the companion paper.}
+Pad by zero to dimension $N$, the least power of two at least $D$. On fresh copies in one repetition apply a common Haar rotation. For each of a set of distinct nonidentity Hermitian tensor Paulis $H$ on the rotated space suppose at least $a_H,b_H\ge2$ sender messages on the respective sides retain $H$. The retained observable algebras must lift to the rotated input preserving products and adjoints, as is true for fixed unitary processing and prefix compression. No restriction on overlaps between sender sets is imposed. For weights $0<w_H\le\min(a_H,b_H)^2$ write $Z=\sum_H w_H$. Section 2 of \cite{Shears} proves that a single joint comparison observable has mean $\mu=\tr((\rho-\sigma)^2)$ and variance at most
+\begin{equation}\label{eq:variance}
+ C_1\big(\mu^2+D\mu/\sqrt Z+D^2/Z\big).
+\end{equation}
+The conditional mean given the rotation has second moment $O(\mu^2)$. The bound on overlapping pairs uses the norm $N$ of the full matrix of symplectic signs. This permits an arbitrary selection of masks in the following argument.
+
+\begin{lemma}\label{lem:pool}
+Take a fixed positive integer $k$ of repetitions. Suppose the fitted types satisfy $m_i\ge4k$ and $c_i=m_i b_i\le4U'$. If $U'\ge4kLa$, there are $k$ experiments using disjoint senders, each satisfying \eqref{eq:variance} with
+\[
+                   Z\gtrsim k^{-2}\sum_i r_i c_i^2 .
+\]
+\end{lemma}
+\begin{proof}
+Partition the first $\log_2 L$ qubits into a mandatory block of width $\log_2 a$ (omitted when $a=1$) and optional blocks of total width $h=\log_2(L/a)$. Use optional widths
+\[
+             1,2,4,\ldots,2^{j-1},\qquad h-(2^j-1),
+ \qquad 2^j\le h+1<2^{j+1},
+\]
+omitting zero widths and taking the initial sequence empty if $j=0$. Every width from $0$ to $h$ is a subset sum. Indeed the initial sequence realizes $0$ through $2^j-1$, and the remainder is at most $2^j-1$. Even if two widths agree their qubits are separate. For each $b$ choose once and for all a set of optional blocks realizing $\log_2(b/a)$. Together with the mandatory block call these the selected blocks for $b$. Different values of $b$ give different sets.
+
+Use the next $\log_2 R$ bits only for classical labels. Write $(x,z)$ for the binary $X,Z$ masks of a Pauli. The family for $(b,br)$ is given by the following rules.
+\begin{itemize}
+ \item On each selected block of width $t$, $x$ is arbitrary and $z$ is nonzero as a $t$-bit vector.
+ \item On all unselected quantum blocks both masks vanish.
+ \item On label bits $x=0$. Treat $z$ there as an integer with the first label bit least significant. Use $0$ for $r=1$ and $r/2\le z<r$ for $r>1$. All remaining qubits carry zero masks.
+\end{itemize}
+These families are disjoint by the nonzero quantum blocks in $z$ and by the label interval. They contain no identity because $br\ge2$, including when $b=1$. The size is at least $b^2r/32$. In fact the product of $1-2^{-t}$ over the selected blocks is at least $1/16$. The first optional width contributes at least $1/2$ and the optional powers of two greater than one together contribute at least $1-\sum_{t\ge2}2^{-t}=1/2$. The remainder and mandatory block each contribute at least $1/2$. The label choice retains at least half the possibilities.
+
+A sender of the second type permutes the selected qubits to the front and places the first $\log_2 r$ label bits next. It keeps the former quantum mechanically, dephases the latter and traces out everything else. Thus all of its family's masks are available. Divide these $m_i$ senders as evenly as possible over repetitions.
+
+On the first list use the symmetric shears of \cite[Section 3]{Shears} independently on each quantum block. On a block of width $t$ they have the form
+\[
+       (x,z)\longmapsto (x+J_s z,z),\qquad s\in\mathbb F_{2^t},
+\]
+up to known signs. For fixed $z\ne0$ the shifts $J_s z$ run bijectively through all $2^t$ possible masks. This follows by taking $(J_s)_{ij}=\ell(s e_i e_j)$ in a binary field basis with any nonzero binary linear functional $\ell$. The matrices are symmetric and hence implemented by Hadamards, diagonal phases and controlled signs as proved there. Each sender uses one fixed tuple of parameters, followed by the prefix channel at $(u,Q)$ for its own $u$. In particular all $Z$ bits on the label register are untouched by the shears. No $X$ bits can appear there or in an unselected block.
+
+Group the first-list senders by $u$. In each complete group of $kL$ senders, assign each repetition the $L$ tuples of block parameters once each. A mask of the family for $b$ transforms uniformly over all $b$ possibilities for the selected $X$ bits. The first $\log_2 u$ bits lie in the mandatory block, so exactly $Lu/b$ senders in the repetition support the direction. When $a=1$ this requires zero $X$ bits everywhere after transformation and the same count holds. Incomplete groups lose less than $kL\sum_{u\le a}u\le2kLa$ mass. Thus $a_H\ge U'/(2kb_i)\ge m_i/(8k)$ and $b_H\ge m_i/(2k)$. Moreover $a_H\ge2$ since $U'\ge4kLa$ and $b_i\le L$. Take weight $(m_i/(8k))^2$ on every direction of type $i$. The cardinalities give the asserted estimate.
+\end{proof}
+
+\section{Allocating all types at or below the mass threshold}
+Consider any collection of distinct types $(b_i,v_i)=(b_i,b_i r_i)$ with $a\le b_i$, $2\le v_i\le Q$, and $0<c_i=m_i b_i\le U$. Put
+\[
+                      H=\sum_i r_i c_i^2 .
+\]
+We show that $H\ge C_2T$ suffices for success. Constants may be fixed by first choosing a sufficiently large absolute integer $k$ and then taking $C_2$ large in terms of $k$. Discard types with $m_i<4k$. Their lost score is at most $16k^2\sum_{b,v}bv\le64 k^2D^2$ by dyadic summation. In this section use $H$ for the remaining score.
+
+Group the types by $r_i=r$ with group cost $C_r=\max_{i:\,r_i=r} c_i$. Visit the nonempty groups in decreasing order of $r$. Take the prefix ending where the sum of costs first reaches $U$, or the whole sequence if it never does. The prefix cost is at most $2U$. Let $H_1$ denote its score.
+
+\paragraph{Why the prefix and one further experiment suffice.}
+If there is a remaining group, write $r_0$ for the last ratio in the prefix. By Cauchy--Schwarz,
+\[
+ H_1\ge \sum_{\rm prefix} r C_r^2
+     \ge U^2\bigg/\sum_{\rm prefix}\frac1r\ge U^2 r_0/2 .
+\]
+Among the remaining types let $H_2$ be the score from those with $b_i\le Q/r_0$. The others in a given ratio $r<r_0$ have quantum dimension strictly above $Q/r_0$ and at most $Q/r$. There are at most $\log_2(r_0/r)$ such distinct types. Their total score is bounded by
+\[
+ U^2\sum_{r<r_0} r\log_2(r_0/r)
+ \le U^2 r_0 \sum_{j\ge1} j\,2^{-j}=2U^2 r_0\le4H_1 .
+\]
+Thus $H\le5H_1+H_2$, taking $H_2=0$ when no groups remain. The protocol may choose the larger of $H_1,H_2$ and ignore the other branch.
+
+\paragraph{Implementing the prefix.}
+For each prefix ratio use $L_r=Q/r$, $R_r=r$. Assign to it
+$\lfloor n_u C_r/(2U)\rfloor$ senders of every $u$ in $A^+$, disjointly over the prefix. This costs at most the available counts. Its assigned mass $U_r$ satisfies $U_r\ge C_r/2-2a$. For $C_r\ge 16 kL_r a$ this yields $U_r\ge C_r/4$ and $U_r\ge4k L_r a$. Lemma~\ref{lem:pool} applies since $b_i\le L_r$ and $c_i\le C_r\le4U_r$.
+
+Groups failing this count cutoff have total score at most
+\[
+ (16k)^2\sum_{r:\,L_r\ge a}
+         r L_r^2 a^2\big(1+\log_2(L_r/a)\big)
+                  =O(k^2 D^4).
+\]
+Indeed the number of distinct quantum dimensions lies between one and $1+\log_2(L_r/a)$ for a nonempty group. Use $1+\log_2(L_r/a)\le L_r/a$ for dyadic ratios and $\sum_{r\ge1}r^{-2}\le 4/3$ over powers of two. The resulting bound is $O(k^2 Q^3 a)$.
+
+When this branch is chosen, combine the accepted groups by averaging their observables in proportion to their scores $Z_r$ from the lemma, using a common rotation per repetition. The registers of different groups are disjoint. Hence conditional variances add with squared weights, and the conditional means have weighted-average second moment $O(\mu^2)$ by convexity. Since $\sum_r Z_r^{3/2}\le(\sum_rZ_r)^{3/2}$, \eqref{eq:variance} holds with $Z=\sum_r Z_r\gtrsim H/k^2$ for large enough $C_2$.
+
+\paragraph{Implementing the remaining branch.}
+All types counted by $H_2$ fit $L=Q/r_0$, $R=r_0$. Use all of $A^+$ with mass $U$. If $U<4kLa$, then
+\[
+ H_2\le U^2(1+\log_2(L/a))\sum_{r<r_0}r
+           \lesssim k^2 L^3 a r_0\lesssim k^2 D^4.
+\]
+Here $L\ge a$ since the prefix has a type at $r_0$. Such a branch cannot be the larger one when $C_2$ is sufficiently large. Otherwise Lemma~\ref{lem:pool} applies directly to the entire collection counted by $H_2$ and gives $Z\gtrsim H/k^2$ when this branch is chosen.
+
+\paragraph{Decoding.}
+The average of the $k$ independent repetitions has mean $\mu$ and variance
+\[
+ O\left(\mu^2/k+D\mu/\sqrt H+k D^2/H\right).
+\]
+Since $\mu=0$ under equality and $\mu\ge\eps^2/D$ on the alternative, the threshold $\eps^2/(2D)$ gives error at most $1/4$ by Chebyshev's inequality with the stated order of choices. The assignments, shears and permutations are deterministic. As in \cite[Section 5]{Crossed}, moments of the measured statistic through order two involve at most four occupied sites and rotation monomials of bidegree at most $(4,4)$. Carath\'eodory gives a law on polynomially many rotations matching these moments, and rounding the joint probabilities of $k$ repetitions within total variation $1/24$ uses $O(\log D)$ public bits. This proves the claimed sufficient condition for all types with $c_i\le U$.
+
+\section{Reduction of the remaining types}
+We treat the contribution of $c_i>U$ to $S_+$. Its value is $U\sum_{i:c_i>U}m_i v_i$. For each common $v$ among these types, merge the senders into one type at the smallest quantum dimension $b(v)$ in that group. With the combined count $m(v)$, one has $m(v)b(v)>U$ because the original group attaining this minimum already had product greater than $U$. The contribution $Um(v)v$ is unchanged.
+
+For $m(v)<U/a$ lower the quantum dimension to
+\[
+                    b'(v)=[U/m(v)] .
+\]
+It lies between $a$ and $b(v)$, and $U/2<m(v)b'(v)\le U$. These types remain distinct because their $v$ values differ. Their score in Section 3 is
+\[
+              \sum_v m(v)^2 b'(v)v
+                         \ge \tfrac12 U\sum_v m(v)v
+\]
+over this part. They may be treated as a separate experiment from the original types with $c_i\le U$, so collisions with such types after reduction are immaterial.
+
+For $m(v)\ge U/a$ reduce the quantum dimension to $a$. Write $V$ for $\sum_v m(v)v$ on this part and $v_*$ for its largest combined dimension when nonempty. Then $V\ge U v_*/a$ and $V\le MQ<UQ/a$. These are exactly the hypotheses for the large-group allocation of \cite[Section 4.2]{Shears} with smallest dimension $a$ and the original $Q$. We recall explicitly how it applies. Put $H'=U/a$, so $V\le H'Q$. If $UV$ is at least a sufficiently large constant times $T$, then $UV\le a Q(H')^2$ implies $H'\ge64kD$. Each surviving group splits into $\lceil m(v)/H'\rceil$ blocks each with at least $H'/4$ senders. Their total requested width lies between $V/H'$ and $2V/H'\le2Q$, assigning width $v$ per block. Sorting widths in decreasing order places them consecutively with aligned dyadic starts. None straddles a multiple of $Q$. Retain the fuller half of $[0,2Q)$ and translate to $[0,Q)$. The retained width is at least $V/(2H')$.
+
+Use the offset construction of \cite[Section 3]{Shears} with $d=a$ and all of $A^+$. The first-list senders support at least $H'/(2k)$ copies per direction in each repetition. Each retained block supports at least $av/4$ directions in its own interval, on at least $H'/(8k)$ copies each. The offset is implemented by controlled signs on a fixed nonzero $X$ bit and the high label bits, using a Hadamard for the purely classical case $a=1$. The intervals give distinct directions between blocks. With weights $(H'/(8k))^2$ the score is at least a constant times $a(V/H')(H'/k)^2=UV/k^2$. Thus the same variance bound and decoding apply.
+
+Choose the largest contribution among $S_-$, the original $c_i\le U$ part, and the two parts just handled. It carries at least a quarter of $S_-+S_+$. Only that protocol is needed. This proves sufficiency with absolute constants and the small-gap criterion.
+
+\section{Comparison of the scores and rounding}
+For $S=S_-+S_+$ we already proved $\Phi\lesssim S$. Here is a direct converse $S\le12\Phi$. Fix any cut and put $V=MQ$ and $a_0=\max_{i\in A}u_i$. Call a sender deleted if it belongs to $A_0$ or $B_0$. On $A^-$, the types with at least half their count deleted contribute at most $4W(A_0,A_0)$ to $S_-$ by the diagonal type terms. If the surviving $B$ mass in the $v$ coordinate is at least $V/2$, every remaining type's contribution is bounded by four times its surviving cross term. Otherwise
+\[
+ S_-\le V\sum_{u:\,n_u\le M}u n_u\le 2a_0 M V,\qquad
+ W(B_0,B_0)\ge a_0 V^2/(4Q)
+\]
+by $\min(v_i,v_j)\ge v_i v_j/Q$ on $B$. Thus $S_-$ is at most eight times the cost of this cut.
+
+If $U>0$ and at least $U/2$ of the first-coordinate mass on $A^+$ is deleted, then $W(A_0,A_0)\ge QU^2/(4a)>UV/4\ge S_+/4$, with $a=u_{\max}$ as in Section 2. Otherwise the types on $B$ with at least half their count deleted contribute at most $4W(B_0,B_0)$ to $S_+$, and all remaining types together contribute at most four times the surviving cross term. Hence $S_+$ is bounded by four times the cut cost also when $U=0$. Minimizing gives the claim.
+
+For crossed inequalities on the unrounded coordinates $\bar u_i=\min(q_i,D)$ and $\bar v_i=\min(k_i q_i,D)$, an independently monotone rounding is useful. One may take
+\[
+     u_i=\max(1,[\bar u_i]/2),\qquad v_i=\max(2,[\bar v_i]/2).
+\]
+These points are coordinatewise below the original rounding, hence physically available. Each coordinate decreases by at most a factor four from the unrounded one. The proof uses only physical availability of the rounded type, dyadic coordinates $1\le u_i\le v_i\le[D]$ with $v_i\ge2$, and the constant-factor comparison of pair weights for the converse. In particular the construction of \cite[Sections 3--5]{Crossed} uses the given rounded types only. Thus this argumenting preserves the theorem with absolute constants and preserves the unrounded crossed inequalities. The criterion does not concern arbitrary lists that cannot be put in a single crossed orientation. The joint measurement need not be efficient. All cited companion manuscripts remain subject to independent review.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{CDSW} K.~Chen, M.~Doosti, R.~Sweke and C.~Wadhwa.
+\emph{Distributed quantum property testing with quantum carrier pigeons}. \hx{2609.08864}.
+\bibitem{Cuts} Companion result \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R081}{R081}. \emph{Resource cuts in heterogeneous quantum closeness testing}.
+\bibitem{Anti} Companion result \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R081}{R081}. \emph{When all cuts pass and quantum comparison still fails}.
+\bibitem{Crossed} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R081}{R081}. \emph{Crossed quantum and classical message budgets}.
+\bibitem{Shears} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R081}{R081}. \emph{Crossed message lists with decreasing combined dimensions}.
+\end{thebibliography}
+\end{document}

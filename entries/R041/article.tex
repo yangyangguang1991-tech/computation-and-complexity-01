@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R041. A graph test for shortest schedules},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R041}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Clocks and combinatorics \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent A graph test for shortest schedules\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For independent stationary sites on r-uniform requests, a \(q^{r}-\)row schedule requires and, under the stated model, is realized by an \(a_{p}-\)fold coloring with at most \(r\) \(a_{p}\) colors for every prime exponent \(a_{p}\) in \(q\).
+\end{abstract}
+\noindent{\small\textbf{Keywords.} clocks and combinatorics, sliding the shortest window.}\par
+\section{Hypotheses and scope}
+Heterogeneous alphabets require checking every edge's prime layers and the local state budgets. An ordinary coloring alone is insufficient.
+\section{Mathematical argument}
+Exact coverage forces a bijection in every consecutive shortest window. Sliding by one repeats the departing tuple. Hence each site on an edge has periodic support. Independent phases then impose the prime-layer conditions. For alphabet sizes two and three on one edge, periods two and three cover all six tuples by coprimality.
+\paragraph{Sliding the shortest window.} A complete window of \(q^{r}\) rows contains each of the \(q^{r}\) possible words once. The next complete window deletes one word and adds one. Equality of their multiplicity vectors forces the added word to equal the deleted word. Thus each supported coordinate repeats with period dividing \(q^{r}\).
+\section{Evidence and reproducibility}
+Compare two shortest windows shifted by one time step. Identify the tuple that must reappear, then verify that the resulting periodic supports work for all allowed phases.
+\par\noindent The full proofs appear in \texttt{R041.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Sándor Szabó. \emph{Completing codes and the Rédei property of groups}. \href{https://doi.org/10.1016/j.tcs.2006.02.002}{doi:10.1016/j.tcs.2006.02.002}.
+\end{enumerate}\endgroup
+
+\end{document}

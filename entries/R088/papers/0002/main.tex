@@ -1,0 +1,415 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Exact parallel completion for a family of private sampling channels}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Private sampling with message deadlines}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\calT}{\mathcal T}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Exact parallel completion for a family\\[.15em]of private sampling channels}\\[.8em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+Two parties must sample a common output on each of $k$ independent pairs of private bits. Each output reveals one bit and fixes the posterior bias of the other. The public transcript may convey no further information. We determine the largest probability of finishing every coordinate by its own message deadline while retaining an almost surely terminating exact continuation. For each fixed starting party, independent copies of a single geometric protocol attain the product of the one-coordinate optima, simultaneously for all deadlines. The result permits different, asymmetric biases and arbitrary dependence among one party's coordinates during the protocol. The proof uses signed product expansions, a change of basis at each message, and an affine bound obtained by minimizing on vertices before mixing. Every average optimizer for this event with fixed starter agrees on each input with the independent protocol. Independence also maximizes the probability of at least one timely completion on each input. For two copies we obtain a joint stochastic order conditional on each output.
+\end{abstract}
+
+\section{Problem and symmetric answer}
+
+A single public message can carry information about many instances. Can it bring several private sampling tasks to completion sooner than running them independently? Consider independent uniform signs $A_i,B_i$ for $1\le i\le k$. Alice holds the string $A$, Bob holds $B$. Fix $0<a<1$ and take the four possible outputs to be
+\[
+   \calT=\{(1,a),(-a,1),(-1,-a),(a,-1)\}.
+\]
+For input signs $c,d$, output $z=(x_z,y_z)$ is to have probability
+\[
+              K(z\mid c,d)=\tfrac14(1+c x_z)(1+d y_z).
+\]
+On every input the output vector must follow the product channel. Given that vector, the public transcript must disclose no further information about the input strings. Equivalently the final posterior is the product of independent sign laws with the specified means. The equivalence, including the output weights, is justified in Section~\ref{sec:model}.
+
+We count messages, with no bound on their length. The choice of speaker is public. Local coins are private and independent, and public coins are included in the record. All tasks must eventually be completed almost surely. In particular, a branch missing a deadline must still have a valid continuation. Write $L_i$ for the first time the final output of task $i$ is determined by the public record. The protocol can declare it then at no cost.
+
+\begin{theorem}[Symmetric case]\label{th:sym}
+Let $q=(1-a)/(1+a)$. For arbitrary $k\ge1$ and finite nonnegative integer deadlines $m_1,\ldots,m_k$,
+\[
+ \max_{\text{protocols}}\Prb\{L_i\le m_i\text{ for all }i\}
+ =\prod_{i=1}^k D_a(m_i),\qquad
+ D_a(m)=
+ \begin{cases}
+  0 &m<2,\\
+  1-q^{m-2}/(1+a)&m\ge2 .
+ \end{cases}
+\]
+A single protocol attains the formula for all deadlines. The same value holds with either prescribed starter, or with public randomization of that choice.
+\end{theorem}
+
+For example, at $a=1/3$ a single task has probability $1/4$ of finishing by message two and $5/8$ by message three. Even allowing the messages to encode arbitrary joint information, the best probability of completing two tasks by those respective deadlines is $5/32$. We prove the result as a special case of Theorem~\ref{th:main}.
+
+\paragraph{Relation to earlier work.}
+Aumann and Hart's bi-martingale example \cite[Example 2.5]{ah} already gives the four-point cycle for $a=1/3$ up to scaling and orientation. The unbounded exact stopping phenomenon has this direct precedent. Paes Leme et al.\ \cite[Fig.~5]{bc} study alternating concavification on a finite mesh with a different payoff. The finite-round geometry of randomized functions is studied in \cite{bkmn,bkmn26}. The single-coordinate deadline formulas here extend our preceding calculations \cite{prior}. Our question also differs from parallel repetition with a bound on total communication \cite{suruga} and from winning independent entangled games \cite{openai}. A useful parallel is the role of positivity when multiplying bounds for independent measurements \cite{mw}. Here some entries after a change of basis can be negative. The proof controls their absolute values on a restricted collection of vertices. No claim of priority is made.
+
+\section{Channel, transcript and completion}\label{sec:model}
+Write $\nu(x)$ for the law assigning probability $(1+c x)/2$ to $c\in\{-1,1\}$. All formulas below allow the parameters to vary with the coordinate. Temporarily omit its subscript. Choose
+\[
+ -1<x_-<0<x_+<1,\quad -1<y_-<0<y_+<1,\qquad
+ x_-<x_0<x_+,\quad y_-<y_0<y_+.
+\]
+Here $+$ and $-$ denote signs, and $0$ denotes the initial value. The input distribution is the product of $\nu(x_0)\otimes\nu(y_0)$ over the coordinates. Specify the four target pairs by
+\[
+      \calT=\{(e,y_e),(x_e,-e):e=\pm1\}.
+\]
+Every target has exactly one pure coordinate, meaning a sign known with certainty.
+
+\paragraph{Existence and uniqueness of the channel.}
+A split from mean $x$ to means $z_j$ with probabilities $b_j$ preserving that mean is implemented by a message with conditional probabilities $b_j(1+c z_j)/(1+c x)$ on input $c$. Inputs with zero denominator are conditionally impossible. Alice first splits to $x_-$ or $x_+$. Given $x_e$, Bob splits to $-e$ or $y_e$. The former completes the task. From $(x_e,y_e)$ Alice splits to $e$ or $x_{-e}$. On continuation Bob splits to $e$ or $y_{-e}$. This repeats with signs reversed. Four successive continuation probabilities have product strictly less than one. This gives an almost surely terminating protocol with every target having positive probability.
+
+The constant, the two posterior means and their product are martingales since only one party's posterior changes at a time. Hence the target probabilities $w_z$ solve
+\[
+    \sum_z w_z(1,x_z,y_z,x_zy_z)=(1,x_0,y_0,x_0y_0).
+\]
+These equations are invertible. A polynomial affine in each variable separately and zero at all targets vanishes at the four inner corners by running the corner protocol and taking expectations. Its four corner values determine it. Bayes' rule now gives the channel
+\[
+ K(z\mid c,d)=w_z\frac{(1+c x_z)(1+d y_z)}
+                          {(1+c x_0)(1+d y_0)} .
+\]
+The four target distributions form a basis of signed measures on the four input pairs, by the same moment calculation. The tensor product basis therefore forces the product output weights whenever every terminal posterior has the required product form. Conversely the product channel and the transcript condition force exactly those posteriors by Bayes' rule.
+
+\paragraph{Transcript conventions.}
+Let $P,Q$ be the posterior probability vectors on the two whole strings. Conditional on public randomness the two parties' private data, including their coins, start independent. Conditioning on one public message only updates the sender's distribution given the history. Thus the joint input posterior is always $P\otimes Q$. Each step splits one vector with fixed conditional mean and leaves the other fixed. We do not impose any factorization within $P$ or $Q$. All posterior arguments are conditional expectation identities on finite input indicators, valid up to null events. Messages need not have finite alphabets.
+
+The public record includes termination and the identities of the speakers. There is no timing channel. We may batch consecutive messages by one party, including all their contents, then alternate the speakers. Batching can only move completion earlier. Infinite blocks have probability zero by eventual termination. After termination pad by null messages. In particular any increase in deadline performance by batching is harmless for upper bounds.
+
+\begin{lemma}[Recognizing completion]\label{lem:hit}
+The output in a coordinate is determined exactly when one input in that coordinate is pure in the posterior. From then on both local factors for that coordinate are fixed and independent of the remaining coordinates on their respective sides.
+\end{lemma}
+\begin{proof}
+Each output forces a particular sign on one side. Conversely, if a sign is certain it stays certain, and only one of the four terminal targets is compatible with it. By the terminal product requirement, the conditional probability law of the other bit at termination is then fixed and factors from the other bits. Taking conditional expectations preserves a fixed factor. The argument applies after every further message as well.
+\end{proof}
+
+The formulation with separate private views of honest participants also agrees with the public condition for this channel. If both output the same vector, conditional independence of their views given the record makes it a public function. For any given vector, its input support is a Cartesian product of two sets of strings. Privacy for Alice makes the transcript law at fixed Alice input constant across the compatible Bob inputs. Privacy for Bob gives the converse invariance, hence constancy on the rectangle. Conversely the private coins of each party, conditional on that party's input and the record, provide no further information about the other side by conditional independence.
+
+\section{The product formula}\label{sec:formula}
+Use the continuation probabilities
+\[
+ u(e)=\frac{1-e x_e}{1-e x_{-e}},\qquad
+ v(e)=\frac{1-e y_e}{1-e y_{-e}} .
+\]
+Write $U_j(e)$ for the product of the first $j$ terms of $u(e),u(-e),u(e),\ldots$, and $V_j(e)$ for its analogue with $v$. Empty products are one. Put
+\[
+ G_r(e)=U_{\lceil r/2\rceil}(e)V_{\lfloor r/2\rfloor}(e),
+ \qquad \pi_e=\frac{x_0-x_{-e}}{x_e-x_{-e}} .
+\]
+For Alice first define the one-coordinate probability
+\begin{equation}\label{eq:cdf}
+ D^A(m)=1-\sum_{e=\pm1}\pi_e G_{m-2}(e)\frac{1+e y_0}{1+e y_e}
+     \quad(m\ge2),\qquad D^A(0)=D^A(1)=0.
+\end{equation}
+It is attained by the protocol in Section~\ref{sec:model}. On first choosing $e$ with probability $\pi_e$, survival through Bob's first split has probability $(1+e y_0)/(1+e y_e)$. From the continuing corner the factors alternate as $u(e),v(e),u(-e),v(-e),\ldots$. Define $D^B$ by applying the same formula in the rotated coordinates $(y,-x)$ with knots $(y_e,-x_{-e})$ and initial means $(y_0,-x_0)$.
+
+\begin{theorem}[Individual deadlines and unequal biases]\label{th:main}
+With fixed first party $D\in\{A,B\}$ the maximum probability of $\bigcap_i\{L_i\le m_i\}$ is
+\[
+                      \prod_{i=1}^k D_i^D(m_i).
+\]
+One independent protocol realizes all these probabilities simultaneously. If the starter is free to choose for the given event, the answer is the larger of the two products. The same conclusions hold if deadlines are imposed only on a subset of coordinates.
+\end{theorem}
+
+For the lower bound run the independent protocols with the common starter. Concatenate the messages in a turn, recording a null symbol in copies that have finished. Each copy uses private coins independent of all other copies. A public choice of starter cannot beat the better fixed starter because the following upper bound applies conditionally on that choice. Unconstrained coordinates can be omitted from the bound by projection onto the specified ones. Their inputs become independent local randomness. It remains to prove the upper bound for Alice first and $m_i\ge2$, since no coordinate can finish in one message. In fact after Alice's first message the unchanged Bob mean is strictly between the two inner knots, so Alice's input cannot be pure by Lemma~\ref{lem:hit}.
+
+\section{Nonnegative expansions forced by eventual completion}
+Use sign vectors $s,t\in\{-1,1\}^k$. The inner product laws $P_s=\bigotimes_i\nu(x_{i,s_i})$ form a basis because the two one-coordinate laws are linearly independent. Write $p_s(P)$ for the possibly signed coefficient of $P_s$ in $P$. For the analogous laws $Q_t$ write $q_t(Q)$. For example,
+\[
+ p_s(P)=\E_P \prod_i
+       \frac{A_i-x_{i,-s_i}}{x_{i,s_i}-x_{i,-s_i}}.
+\]
+The coefficients on each side sum to one. We also need two simplices with product vertices. In each coordinate the allowed vertex means and the affine coefficient of the inner choice are as follows.
+\[
+\begin{array}{c|cc|c}
+  &\text{pure}&\text{inner}&\text{coefficient of inner choice}\\ \hline
+ \X(t)&t&x_{-t}& h^X_t(x)=(1-tx)/(1-tx_{-t})\\
+ \Y(s)&-s&y_s& h^Y_s(y)=(1+sy)/(1+sy_s)
+\end{array}
+\]
+In the table the coordinate subscript is suppressed. Each simplex is the convex hull of all $2^k$ independent choices of these endpoints in the product laws. Vertex coefficients are expectations of the products of the appropriate functions $h$ or $1-h$ on the actual signs. They too are unique.
+
+\begin{lemma}[Support restriction]\label{lem:support}
+At every public history, almost surely,
+\[
+ q_t(Q)\ne0\ \Longrightarrow\ P\in\X(t),
+ \qquad
+ p_s(P)\ne0\ \Longrightarrow\ Q\in\Y(s).
+\]
+Immediately after Alice's first message all $p_s(P)$ are nonnegative.
+\end{lemma}
+\begin{proof}
+Let $d(P)$ be any one vertex coefficient for $\X(t)$. The function
+\[
+                    (-d(P))_+\,|q_t(Q)|
+\]
+is bounded and convex separately in the two probability vectors. It is therefore a submartingale. At a terminal product law, a negative coefficient requires a negative factor $1-h^X_{t_i}$, since $h^X_{t_i}\ge0$. This is possible only at the opposite pure mean $-t_i$. The corresponding Bob mean is $y_{i,-t_i}$, so $q_t(Q)=0$. Thus the submartingale vanishes at termination. Bounded convergence for the padded process forces it to vanish at every finite history. This proves the first implication. For $\Y(s)$ the negative factor requires Bob's pure mean $s_i$ and hence Alice's inner mean $x_{i,-s_i}$, giving the other implication.
+
+After the first message the unaltered Bob product has every inner coefficient positive. For each $s$, the coefficient of the all-pure vertex of $\X(s)$ is then nonnegative. It is $p_s(P)$ times a positive constant, by the formula for $1-h^X_s$. This proves the last assertion.
+\end{proof}
+
+\section{A bound that changes basis after each message}
+Let $n_i$ be the number of messages remaining until deadline $i$, and let $I$ contain the indices whose deadlines are still ahead. We work on paths that have met all earlier deadlines. Continue using the full vectors $P,Q,s,t$ even when only a subset of coordinates remains in the event. With the coordinate subscript again suppressed set
+\begin{align}
+ C_n^A(s,t)&=V_{\lceil(n-1)/2\rceil}(s)U_{\lfloor(n-1)/2\rfloor}(-t),\nonumber\\
+ C_n^B(s,t)&=U_{\lceil(n-1)/2\rceil}(-t)V_{\lfloor(n-1)/2\rfloor}(s)
+ \qquad(n\ge1).\label{eq:constants}
+\end{align}
+For next party $D$ define
+\begin{equation}\label{eq:bound}
+ F_{\boldsymbol n}^D(P,Q;s,t)=
+ \E_{P\otimes Q}\prod_{i\in I}
+ \left[1-C_{i,n_i}^D(s_i,t_i)h^X_{i,t_i}(A_i)h^Y_{i,s_i}(B_i)\right].
+\end{equation}
+For Alice next we allow any $t$ with $q_t(Q)\ne0$ and any $s$ with $Q\in\Y(s)$. For Bob next we allow any $s$ with $p_s(P)\ne0$ and any $t$ with $P\in\X(t)$. There are always such choices by Lemma~\ref{lem:support}. In both cases $P\in\X(t)$ and $Q\in\Y(s)$. On pairs of their vertices, each factor evaluated at the vertex means lies in $[0,1]$. As $F$ is affine in each probability vector separately, this also gives $0\le F\le1$ on the two simplices. This argument uses independence at the vertices only.
+
+\begin{lemma}[One message]\label{lem:switch}
+The probability of meeting all remaining deadlines is at most \eqref{eq:bound} for every allowed choice. For an Alice message and fixed $t$, the comparison with the next bound on a successful child holds on each vertex of $\X(t)$ used by that child, simultaneously for all admissible old choices of $s$.
+\end{lemma}
+\begin{proof}
+Work backwards from an empty index set, when the bound equals one. Suppose Alice speaks next and obtains a child $P'$. The vector $Q$ is unchanged. Thus $P'\in\X(t)$. Choose $s'$ with $p_{s'}(P')\ne0$ and keep $t$. This gives an admissible Bob bound for the next message.
+
+Consider a coordinate with $n\ge2$ on a pair of old vertices, using their means $x,y$. We claim that the absolute value of the new factor with parameters $(n-1,B,s',t)$ is bounded by the old factor with $(n,A,s,t)$. At $x=t$ both equal one. At $x=x_{-t}$ the X coefficient is one. If $y=-s$ the old factor is one. The new Y coefficient is either zero or $2/(1+s'y_{s'})<2$, and multiplication by $C_{n-1}^B\le1$ gives the absolute value bound. At $y=y_s$ the two possibilities are
+\[
+ \begin{aligned}
+   s'=-s:\quad &h^Y_{-s}(y_s)=v(s),&
+   v(s)C_{n-1}^B(-s,t)&=C_n^A(s,t),\\
+   s'=s:\quad &h^Y_s(y_s)=1,&
+   C_{n-1}^B(s,t)&\ge C_n^A(s,t).
+ \end{aligned}
+\]
+In the second line one final $V$ multiplier has been omitted. Both new factors in this case are nonnegative. For a Bob message keep $s$ and change $t$ to a supported $t'$. The flip identity is
+\[
+     h^X_{-t}(x_{-t})=u(-t),\qquad
+     u(-t)C_{n-1}^A(s,-t)=C_n^B(s,t).
+\]
+Without a flip the new constant omits one final $U$ multiplier. On a pure old X vertex the changed coefficient is zero or $2/(1-t'x_{-t'})<2$. These comparisons prove both directions.
+
+A coordinate due on this message has $n=1$. If the child misses any such deadline its contribution to the success probability is zero. Otherwise at least one side in each due coordinate has a pure mean by Lemma~\ref{lem:hit}. In any old vertex expansion with positive weight, that coordinate on the pure side must equal the corresponding pure vertex. The old factor is then one, so deletion of this factor is exact. This also covers already completed coordinates.
+
+Multiply the absolute value comparisons on each old vertex pair of positive weight. With Alice speaking, average first over the old Y vertices for $Q$, keeping a single old X vertex $W$ of $P'$ fixed. The left side after taking a signed average is the next bound evaluated at $W,Q$ and is no larger than the old bound there. For due coordinates the pure-vertex property holds for each admissible choice of the old Y basis. This proves the simultaneous comparison. Now average over $W$ and then over Alice's message, using $\E P'=P$. The induction hypothesis on the child uses the actual child law, for which the next bound is admissible. At a single old vertex we need only the algebraic comparison, not admissibility of a new protocol there. The Bob case follows by the same averaging in the opposite order.
+\end{proof}
+
+\section{The first two messages}
+\begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
+After Alice's first message write $P=\sum_e p_e P_e$, now with $p_e\ge0$. Condition also on Bob's second message, obtaining $Q$. For every $e$ with $p_e>0$ we have $Q\in\Y(e)$. Select any $t$ with $q_t(Q)\ne0$. For $n_i=m_i-2$ the claim at this node is the upper bound
+\begin{equation}\label{eq:initial}
+       \sum_{e:p_e>0}p_e\,\E_Q
+              \prod_{i=1}^k[1-G_{i,n_i}(e_i) h^Y_{i,e_i}(B_i)] .
+\end{equation}
+Every term is nonnegative by evaluation in the corresponding Y simplex. Thus we can assume that deadlines at message two have been met. At such coordinates Alice's mean is a mixture of inner knots and cannot be pure. Bob's mean is therefore pure and necessarily $-e_i$ for every supported $e$. The corresponding factors in \eqref{eq:initial} are one. If no later deadlines remain the claim follows.
+
+For the remaining coordinates we need the old sign $s$ to depend on the component $e$ in the mixture. A minimum of affine bounds at $P$ need not be bounded above by the average of their separate minima. Instead, for each vertex $W$ of $\X(t)$ put
+\[
+     J(W)=\min_{e:p_e>0}F_{\boldsymbol n}^A(W,Q;e,t)
+\]
+and extend $J$ affinely from the vertices of that simplex. For each child $P'$ of the third message, the bound for the next Bob step is at most $J(P')$. Indeed Lemma~\ref{lem:switch} compares with every one of the old bounds on each vertex $W$ used by $P'$. We take the minimum there and then average. If a deadline is missed, zero is bounded by $J(P')$ as well. Thus the conditional success probability is at most $J(P)$ by averaging the third message.
+
+Every $P_e$ belongs to $\X(t)$ because its one-bit means lie in the respective intervals. Consequently
+\[
+  J(P)=\sum_e p_e J(P_e)
+        \le\sum_{e:p_e>0}p_e F_{\boldsymbol n}^A(P_e,Q;e,t).
+\]
+At a remaining coordinate,
+\[
+          h^X_t(x_e)\,C_n^A(e,t)\ \ge\ G_n(e).
+\]
+For $t=e$, the coefficient $u(e)$ supplies the first X multiplier, giving equality. For $t=-e$, the coefficient is one and the product lacks its last X multiplier. The factors stay nonnegative when evaluated on the Y vertices of $\Y(e)$. This proves \eqref{eq:initial}.
+
+The right side no longer depends on the choice of $t$. Averaging over Bob's message restores his initial product law. Averaging over Alice's message replaces each $p_e$ by $\prod_i\pi_{i,e_i}$ by linearity of the inner basis coefficients. Factoring the resulting expression gives exactly the product of \eqref{eq:cdf}. In the symmetric case the two continuation multipliers are $q$ and the initial signs are uniform, proving Theorem~\ref{th:sym}.
+\end{proof}
+
+\section{Rigidity and the cost of parallel completion}
+
+\begin{theorem}[Rigidity for a specified event]\label{th:rigidity}
+Fix the starter and the vector of deadlines. Let $E$ be the event that all specified deadlines are met. Every protocol attaining the average optimum for $E$ has the same conditional probability of $E$ on every input as the independent protocol. Its joint probabilities of $E$ and each output vector also coincide with those of the independent protocol.
+\end{theorem}
+\begin{proof}
+Change the initial input law by a density proportional to
+\[
+              W=\prod_i(1+\lambda_i A_i)(1+\mu_i B_i)
+\]
+for all sufficiently small real parameters. The density is positive so the set of compatible inputs at any record is unchanged up to null sets. In particular completion as in Lemma~\ref{lem:hit} and the event $E$ are unchanged. At the initial and terminal product laws each mean $x$ on Alice's side transforms to $(x+\lambda_i)/(1+\lambda_i x)$, and analogously for Bob. These increasing maps fix pure signs, preserve the interior initial positions and keep inner knots on opposite sides of zero for small parameters. The tested protocol satisfies the hypotheses with the new parameters. No coordinatewise transformation is assumed at correlated intermediate laws. For the independent protocol all intermediate laws are products within each side, so its endpoints transform in the same way. Preservation of conditional means fixes its split probabilities. Thus it remains the reference protocol for the tilted problem.
+
+Write $\Delta(A,B)$ for the difference in conditional success probabilities between the reference and the test. Theorem~\ref{th:main} for the tilted law gives $\E[W\Delta]\ge0$ in a neighborhood of the origin, with equality at zero by optimality. This expression is affine in each parameter separately. Its values on the vertices of a small centered cube average to zero and are all nonnegative, so every such value is zero. Interpolation makes the polynomial identically zero. Its coefficients are all signed input moments of $\Delta$. Since every input has positive probability, $\Delta$ is identically zero. Finally $E$ is measurable from the record. The joint input mass on $E$ expands in the terminal product basis with coefficients $\Prb(E,Z=z)$. Uniqueness of that expansion proves the last assertion.
+\end{proof}
+
+The theorem concerns optimizers of the average all-completed probability. For general $k$ the comparison against protocols sacrificing average performance remains open. Theorem~\ref{th:two} below handles two copies. A tie in the choice of starter also matters. In the uniform symmetric one-copy problem at deadline two, put $c=a/(1+a)$. On input $(i,j)$ the probabilities for the independent protocols with Alice and Bob first are $c(1-aij)$ and $c(1+aij)$, respectively. The averages agree. For a freely randomized optimal starter one obtains the corresponding mixture of the optimizing fixed-starter laws.
+
+\begin{corollary}[Expected length and limiting window]\label{cor:expect}
+In the identical symmetric case let $T=\max_i L_i$, $b=1/(1+a)$ and $\gamma=\log(1/q)$. The minimum expected number of messages to complete the whole vector is
+\[
+ 2+\sum_{j\ge0}\big[1-(1-bq^j)^k\big]
+ =2+\sum_{\ell=1}^k(-1)^{\ell+1}\binom{k}{\ell}\frac{b^\ell}{1-q^\ell}
+ =\frac{\log k}{\gamma}+O_a(1).
+\]
+For the optimal independent protocol, along any sequence $k\to\infty$ and integers $m=m(k)$ with $kbq^{m-2}\to\lambda\in[0,\infty)$, the probability of completing by $m$ tends to $\exp(-\lambda)$.
+\end{corollary}
+\begin{proof}
+The same protocol maximizes every deadline probability. Sum its tails and use the binomial theorem. The upper tail beyond $j=\lceil\log(kb)/\gamma\rceil$ is bounded by summing $kbq^j$. The deficit from one below that index is bounded by summing $\exp(-kbq^j)$ backwards, a bounded sum since the exponents grow geometrically. This gives the stated order with bounded additive error. The limit follows from $(1-bq^{m-2})^k$.
+\end{proof}
+
+In particular for $0<\delta<1$, the exact least deadline with overrun probability at most $\delta$ equals
+\[
+  2+\max\!\left(0,\left\lceil
+     \frac{\log\big(b/[1-(1-\delta)^{1/k}]\big)}{\gamma}
+  \right\rceil\right).
+\]
+For $k=1$ the mean formula reduces to $2+1/(2a)$. The message-length convention is essential. The construction transmits up to $k$ bits per message. We have not optimized their total number.
+
+\section{Completing at least one task}\label{sec:none}
+The same change of basis gives a bound in the opposite direction for the event of missing every deadline. This also answers a different question about parallel repetition. Can joint messages make it more likely that at least one task finishes on time?
+
+\begin{theorem}\label{th:none}
+For this theorem allow arbitrary $-1<x_-<x_+<1$ and $-1<y_-<y_+<1$, keeping $x_0,y_0$ strictly inside the respective intervals. With a fixed starting party $D$,
+\[
+  \min_{\text{protocols}}\Prb\{L_i>m_i\text{ for every }i\}
+                  =\prod_i(1-D_i^D(m_i)).
+\]
+The independent protocol minimizes this probability even conditional on each prescribed pair of input strings. Consequently it maximizes the probability of at least one timely completion both on average and on each input.
+\end{theorem}
+\begin{proof}
+Discard coordinates with $m_i<2$ since they necessarily miss their deadlines. The support restriction uses only ordered knots and interior initial means. Keep the same admissibility conditions and constants as in \eqref{eq:bound}, replacing the potential by
+\[
+ H^D_{\boldsymbol n}(P,Q;s,t)=
+ \E_{P\otimes Q}\prod_{i\in I}
+        C^D_{i,n_i}(s_i,t_i)h^X_{i,t_i}(A_i)h^Y_{i,s_i}(B_i).
+\]
+It lower bounds the probability that all remaining deadlines are missed. To see this, repeat the induction of Lemma~\ref{lem:switch}. On old vertices a pure choice gives zero in the old factor and the new factor is always nonnegative. At two inner choices the flip identities give equality, and retaining the sign gives a factor at least as large. This uses no upper bound on a changed coefficient at a pure vertex. If a due task succeeds on the child, the old product vanishes on every used vertex pair, exactly as required for a lower bound on the all-missed event. Otherwise simply delete the due factors, whose old values are at most one. The comparison on each used old vertex is simultaneous over the admissible choices of the old sign. When no deadlines remain the empty product is one.
+
+For initialization, use the \emph{maximum} of the old $H$ values on each X vertex $W$ over $e$ with $p_e>0$, then extend affinely as before. After message two the resulting lower bound, using the same inequality $h^X_t(x_e)C_n^A(e,t)\ge G_n(e)$, gives
+\[
+       \sum_{e:p_e>0}p_e\,\E_Q\prod_i G_{i,m_i-2}(e_i) h^Y_{i,e_i}(B_i).
+\]
+If any task due at message two has already completed, each term here is zero because Bob is pure on that coordinate. Otherwise including the due factors with $G_0=1$ only reduces the bound on Y vertices. Averaging the first two messages proves the formula. Independent copies attain it.
+
+Finally use the input tilt in Theorem~\ref{th:rigidity}, now with \emph{arbitrary} parameters in $(-1,1)$ on every bit. Inner knots remain ordered, and the transformed initial means stay between them, even after the knots move to one side of zero. The reference protocol remains optimal under each tilt. Concentrating these product input laws on any one pair of strings proves the conditional assertion by continuity on the finite input space.
+\end{proof}
+
+For the symmetric model with Alice first this yields the explicit conditional lower bound
+\[
+ \Prb\{\forall i,\ L_i>m_i\mid A=c,B=d\}
+ \ \ge\ \prod_{i:m_i\ge2}
+ \frac{q^{m_i-2}}{1+a}\bigl(1+(-1)^{m_i}a^2 c_i d_i\bigr).
+\]
+Indeed on a surviving single-coordinate path the two means have magnitude $a$, opposite signs after an odd number of messages and matching signs after an even number. The two possible orientations have equal mass. Bayes' rule gives the displayed expression for the independent protocol. With Bob first the sign of each cross term reverses.
+
+\section{Increasing rewards beyond the two extremes}\label{sec:monotone}
+Let $f:\{0,1\}^k\to\{0,1\}$ be increasing in each coordinate. The reward is $f$ evaluated on the indicators of meeting the individual deadlines. This includes the event that at least a given number of tasks finish on time. Its multi-affine extension $\widehat f$ is the expectation of $f$ under independent Bernoulli variables of the given parameters on $[0,1]^k$. We also evaluate this polynomial at some negative arguments.
+
+\begin{theorem}\label{th:mon}
+Under the hypotheses of Theorem~\ref{th:main}, suppose
+\[
+ \sum_i\frac{1-\min(|x_{i,-}|,|x_{i,+}|)}2\le1,\qquad
+ \sum_i\frac{1-\min(|y_{i,-}|,|y_{i,+}|)}2\le1.
+\]
+Then for every fixed starter the independent protocol maximizes the expectation of every increasing reward on the deadline indicators. In the identical symmetric model this sufficient condition is $a\ge1-2/k$.
+\end{theorem}
+\begin{proof}
+We first record an elementary sign estimate. Suppose a vector $z$ has entries in $[-b_i,1]$ with $b_i\ge0$ and $\sum_{i:z_i<0} b_i/(1+b_i)\le1$. Suppose also $p\in[0,1]^k$ dominates $z$, with $p_i=1$ whenever $z_i<0$. Then
+\[
+                         \widehat f(z)\le\widehat f(p).
+\]
+By coupling the nonnegative coordinates monotonically it suffices to fix their Bernoulli values at the smaller probabilities and compare the negative coordinates to all ones. If the restricted function at all ones vanishes, it is identically zero. Otherwise it suffices to show its extension at the negative vector is at most one. Write $z_i=-d_i$ on that vector and let $\mathcal D$ be the downward closed family of sets on which the restricted function is zero. Then
+\[
+  1-\widehat f(-d)=
+  \prod_i(1+d_i)\sum_{S\in\mathcal D}(-1)^{|S|}
+                          \prod_{i\in S}\frac{d_i}{1+d_i}.
+\]
+The weight in every odd layer is at most the weight in the preceding even layer times $\sum_i d_i/(1+d_i)\le1$, by deleting an element and summing all possible extensions. The displayed sum is therefore nonnegative.
+
+Replace the product in \eqref{eq:bound} by $\widehat f$ of its individual factors, inserting the observed deadline indicators for past deadlines. The expression is still affine in each whole probability vector, and on product vertices it is the polynomial at the vertex means. In an Alice step a negative new factor is possible only where the old Y choice is pure, so the old success argument is one. Its negative magnitude is at most
+\[
+ \frac{2}{1+\min(|y_{i,-}|,|y_{i,+}|)}-1 .
+\]
+The corresponding ratio $b_i/(1+b_i)$ is precisely the summand of the Y condition. Bob's step uses the X condition. At a due coordinate the observed value is at most the old argument, since a hit forces that argument to be one on the child's used old vertices. The sign estimate proves the same vertex comparison and induction. In the first two messages, previously due misses can be fixed at zero. A hit at message two forces the factor in \eqref{eq:initial} to equal one on all used vertices. All other initialization comparisons are monotone on the unit cube. The affine minimum argument and final averaging thus give $\widehat f$ at the independent completion probabilities. Every increasing real reward on the finite cube is a constant plus a nonnegative linear combination of increasing indicators.
+\end{proof}
+
+It suffices to apply the ratio condition separately at each step to coordinates still undergoing a basis change, using the actual maximum possible negative magnitude there. For instance, in the symmetric case with $n_i\ge2$ messages left, one may use $b_i=\max(0,(1+q)q^{n_i-2}-1)$. The condition is a limitation of the vertex estimate. If the ratios sum to more than one, the extension of the indicator of at least two successes exceeds one at the all-negative vector with those magnitudes. That calculation alone gives no protocol outperforming independence.
+
+\section{Two copies conditional on a prescribed output}\label{sec:two}
+For two copies one can optimize a much larger class of rewards. This section uses a different argument. It does not require the pure-vertex absolute value bound.
+
+\begin{theorem}\label{th:two}
+Fix the starting party and $k=2$. For any output pair $z$, and any bounded nonnegative function $\Phi$ nonincreasing in each argument, the independent protocol maximizes
+\[
+                \E[{\bf1}_{\{Z=z\}}\Phi(L_1,L_2)] .
+\]
+It thus maximizes the conditional reward given each output, and also given each pair of input strings. For example one can optimize the event $L_1+L_2\le M$. Ordered inner knots and interior initial positions suffice.
+\end{theorem}
+
+\begin{proof}
+We give a representation that can be chosen before each split and remains valid at all children of that split. First note a conditional version of the one-coordinate restriction. If a conditional X mean given the other Alice bit exceeds $x_+$, the corresponding Y mean given \emph{any} value of the other Bob bit is $y_+$. This follows by conditioning the future on both other bits. At the starting history the two restrictions have product probabilities. Their joint probability process divided by its initial value is a density martingale. Under this tilt the remaining means evolve by single-coordinate updates and have the same four terminal targets. Apply conditional Jensen to the separately convex function $(x-x_+)_+|y-y_+|$, which vanishes at all targets. Only positive-probability conditioning events are needed. Similarly $x<x_-$ forces $y=y_-$, and $y$ outside in direction $s$ forces $x=x_{-s}$. In particular an outlying marginal forces an independent inner factor on the other side. These statements do not require that the knots straddle zero.
+
+\paragraph{Nonnegative representations.}
+On one pair use the following two bases of four product distributions, specified by their means, with both signs allowed.
+\[
+ \begin{array}{c|cc}
+   &\text{completed point}&\text{corner}\\ \hline
+   \text{X basis}&(x_s,-s)&(x_s,y_s)\\
+   \text{Y basis}&(t,y_t)&(x_{-t},y_t)
+ \end{array}
+\]
+These are bases by first expanding one side at its inner knots and then the other at its two indicated endpoints. Use a tensor product of two such bases to expand the entire law $P\otimes Q$. We maintain one of three representations with nonnegative weights.
+\begin{itemize}
+\item All X when $p\ge0$. Expand first using $p_s$ and then use $Q\in\Y(s)$ on each supported sign vector. All Y is available analogously when $q\ge0$.
+\item Mixed when both strings factor across coordinates, with an independent Alice inner factor on the X coordinate and a Bob inner factor on the Y coordinate. The other means lie in the indicated intervals by Lemma~\ref{lem:support} applied to the one-pair projections.
+\end{itemize}
+
+Here is the step special to two copies. If $p$ and $q$ both have negative entries, there must be an outlying marginal. Indeed otherwise the signed two-by-two tables have all row and column sums nonnegative. At a negative $p_s$ one has $q_s=0$ by the support restriction. The two entries adjacent to that zero are nonnegative. Also $q_{-s}\ge0$ since $Q\in\Y(s)$ and its all-pure coefficient is a positive multiple of $q_{-s}$. This contradicts negativity of $q$. If Alice has an outlying marginal, Bob has an independent inner factor there and his two-bit law is a product. A negative entry of $q$ then requires Bob's other marginal to be outlying, in turn forcing Alice to factor. The reverse direction is identical. Thus in this case the mixed representation is available.
+
+\paragraph{Value of a representation.}
+After $j$ actual messages retain the times and targets of actual hits. At any vertex with positive weight these coordinates agree with the actual target by purity. For each remaining coordinate assign time $j+1$ if its formal vertex is completed. At an unfinished corner run the independent geometric trials starting with the next speaker, passing when the inactive party is called. This assigns a simulated time and target. Average the stated reward over independent vertex continuations and then over the expansion weights. With the table of vertex rewards fixed the value is linear in the entire input law.
+
+When Alice is next, replacing X by Y before the split can only decrease this value at an inner pair. To verify it at $(x_s,y_t)$, if $s=t$ the Y expansion is exactly Alice's first trial from the X corner, with its successful branch timed at $j+1$ and the continuing corner waiting for Bob. This gives equality. If $t=-s$ the Y corner must wait for Bob. The X expansion performs Bob's first trial in advance. Couple the trial outcomes identically. Its success is timed at $j+1$ in X rather than $j+2$ in Y, and on failure the X continuation can use Alice's turn immediately. The eventual targets agree and X is never later. This comparison applies simultaneously on both coordinates when $p,q\ge0$ by expanding at pairs of inner corners with weights $p_s q_t$. For switching one coordinate in a product state interpolate on that inner rectangle and keep the other coordinate unchanged.
+
+\paragraph{Choosing the basis before Alice's split.}
+The following cases exhaust the maintained representations.
+\begin{enumerate}
+\item In all Y, keep the basis, since $q$ is unchanged.
+\item In all X with $q\ge0$, switch both to Y.
+\item In all X with a negative $q$ entry but no independent Bob inner factor, keep all X. A child with a negative $p'$ entry would contradict the two-by-two observation.
+\item In all X with a negative $q$ entry and an independent Bob inner factor, the other Bob marginal is outlying. It pins Alice's factor on that other coordinate before and after the split. Both strings are products. Switch the Bob-fixed coordinate to Y, giving a mixed basis valid on every child. The switched pair lies in its inner rectangle since $p\ge0$.
+\item In a mixed representation let the X coordinate have Alice mean $x_s$. If the Bob mean there is $y_s$, switch that coordinate to Y. Now $q\ge0$. Otherwise no child can have a conditional Alice mean beyond $x_s$ in direction $s$, by the conditional restriction above. Multiply each inequality by its conditioning mass. These linear inequalities are tight at the parent, so remain tight at almost every child. Alice's fixed independent inner factor persists and the mixed representation stays valid.
+\end{enumerate}
+Rotate for Bob. With the selected basis held fixed, the old value averages exactly over children. Updating the vertex time table can only decrease the value. A formal completed vertex either becomes a true hit at $j+1$ or its time moves to $j+2$. For an unfinished corner the same future trials are unchanged if a pass was due, and otherwise are delayed. Such a corner cannot have positive weight on a child with an actual hit at that coordinate. Coupling preserves the simulated targets throughout. This proves the comparison for the joint reward.
+
+After the first Alice message use all X, available by Lemma~\ref{lem:support}. No coordinate has hit yet. Formal completions receive time two and the X corners start their active trials at time three. Averaging the first message gives exactly the independent protocol's timed output law since the initial inner expansion and Bob's prior are products. The subsequent values cannot increase in expectation. At almost sure completion they give the actual reward, proving the bound by bounded convergence. Conditioning on a specified output divides by its fixed positive mass. Given an output, the record is independent of the inputs. Summing the conditional rewards with the prescribed channel probabilities therefore proves the input assertion.
+\end{proof}
+
+\section{Checks and limitations}
+The accompanying exact-arithmetic program \texttt{parallel\_verify.py} checks both basis changes on rational rectangles, independent tree recursions, and the vertex minimum before averaging. In particular it tests negative new factors and signed inner coefficients. The separate tests for mixed deadlines and rigidity are described in the reproducibility guide. These finite checks complement the all-parameter argument. The proof has not been formalized in a proof assistant.
+
+The hypotheses include an exact product channel, transcript privacy and an almost surely valid continuation. For three or more copies we leave open general increasing rewards outside the sufficient parameter range of Theorem~\ref{th:mon}. The all-completed upper bound uses that the inner knots straddle zero in each variable. Removing this restriction would require further control of the pure-vertex absolute values. The scalar channel was motivated by a two-direction local quantum protocol \cite{prior}. The bound is for classical posterior processes in the model specified here. It does not bound arbitrary collective quantum measurements.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{ah} R. J. Aumann and S. Hart. \href{https://math.huji.ac.il/hart/papers/bi-co.pdf}{Bi-Convexity and Bi-Martingales}. Israel J. Math. 54 (1986), 159--180.
+\bibitem{bc} R. Paes Leme, J. Schneider, H. Shang and S. Zheng. \href{https://arxiv.org/abs/2307.08827}{Bayesian Conversations}. arXiv:2307.08827.
+\bibitem{bkmn} S. Basu, H. A. Khorasgani, H. K. Maji and H. H. Nguyen. \href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN23.pdf}{Randomized Functions with High Round Complexity}. TCC 2023.
+\bibitem{bkmn26} The same authors. \href{https://arxiv.org/abs/2608.07794}{Solving polynomial inequalities over spaces of convex sets and applications}. arXiv:2608.07794, 2026.
+\bibitem{mw} A. Molina and J. Watrous. \href{https://cs.uwaterloo.ca/~watrous/Papers/HedgingWithQuantumStrategies.pdf}{Hedging bets with correlated quantum strategies}.
+\bibitem{suruga} D. Suruga. \href{https://arxiv.org/abs/2611.01339}{The Exact Communication Threshold for Parallel Repetition}. arXiv:2611.01339, 2026.
+\bibitem{openai} OpenAI. \href{https://cdn.openai.com/pdf/ten-proofs-oai.pdf}{Ten advances in mathematics and theoretical computer science}. Chapter 6, 2026.
+\bibitem{prior} Companion papers \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R086}{R086} and \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R087}{R087}. \emph{Unbounded communication depth for optimal discrimination of four maximally entangled qubit pairs} and \emph{Sharp message tails for implementing a four-output channel}.
+\end{thebibliography}
+\end{document}

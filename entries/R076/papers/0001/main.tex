@@ -1,0 +1,306 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Learning derivatives of a repeated-input binary measurement}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Repeated-input binary measurements}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Learning derivatives of a repeated-input\\[.22em]binary measurement}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+
+
+
+\begin{abstract}
+A memoryless binary measurement accepts $T$ identical copies of a state on each call and returns one bit. We consider a fixed mixed derivative of its mean along a simplex of diagonal inputs at a vertex. For total derivative order $J$ the optimal number of calls at additive error $\eps T^J$ and failure probability $\alpha$ is of order $\eps^{-2}\log(1/\alpha)\min(T,\log(1/\eps))^{2J}$. The same rate holds for recovering a prescribed symmetrized diagonal entry with $J$ nonzero symbols to additive error $\eps$. These rates allow arbitrary adaptive choices of identical input states. We prove matching bounds for weighted linear differentiation and for arbitrary procedures subject to deterministic errors. The constructions are classical and apply equally to hidden multinomial count scores.
+\end{abstract}
+
+\section{The query model}
+Fix a positive multi-index $\mathbf j=(j_1,\ldots,j_d)$ with $j_i\ge1$ and let $J=\sum_i j_i$. The integer $T\ge J$ may vary. Define the simplex and the corresponding states by
+\[
+ \Delta_d=\{p\in[0,1]^d:\ \textstyle\sum_i p_i\le1\},\qquad
+ p_0=1-\sum_{i=1}^d p_i,\qquad
+ \rho(p)=\sum_{i=0}^d p_i|i\rangle\langle i| .
+\]
+An unknown fixed Hermitian contraction $M$ on $(\mathbb C^{d+1})^{\otimes T}$ defines a binary measurement with effects $(I\pm M)/2$. On each call one chooses any density operator $\sigma$ and receives a fresh sign of mean $\tr(M\sigma^{\otimes T})$. Adaptive classical randomization is allowed. There is no access to other outputs, retained purifications or control of distinct inputs in different tensor positions of the same call.
+
+Our function of interest is
+\[
+ f(p)=\tr(M\rho(p)^{\otimes T})=
+ \sum_{|\mathbf h|\le T} a_{\mathbf h}
+ \frac{T!}{(T-|\mathbf h|)!\mathbf h!}\,p^{\mathbf h}p_0^{T-|\mathbf h|}.
+\]
+Here $\mathbf h\in\mathbb N_0^d$, $|\mathbf h|=\sum_i h_i$, $\mathbf h!=\prod_i h_i!$ and $p^{\mathbf h}=\prod_i p_i^{h_i}$. The coefficient $a_{\mathbf h}$ is the average diagonal entry of $M$ over strings having $h_i$ occurrences of each $i\ge1$. It belongs to $[-1,1]$. Conversely, all such arrays occur by taking a diagonal operator constant on each count class. For these diagonal measurements, querying any $\sigma$ gives exactly the law of a diagonal query with $p_i=\langle i|\sigma|i\rangle$.
+
+Write $\mathcal B_{T,d}$ for this class of real polynomials. Equivalently $f(p)$ is the expectation of a bounded score on $T$ independent categorical draws, with only its binary randomized output visible. A score depending on all ordered draws can be replaced by its conditional mean given the counts. The same upper bounds apply if each basis projector in $\rho(p)$ is replaced by a fixed known density operator, by expansion of the tensor product. We require the diagonal setting for the matching lower bounds.
+
+\begin{theorem}\label{th:sample}
+Write $D^{\mathbf j}=\prod_i \partial_{p_i}^{j_i}$. There exists $\eps_{\mathbf j}>0$ such that for $0<\eps\le\eps_{\mathbf j}$, $0<\alpha\le1/4$ the two tasks below have the same minimax order of calls.
+\begin{enumerate}
+ \item Estimate $D^{\mathbf j} f(0)$ within $\eps T^J$.
+ \item Estimate $a_{\mathbf j}$ within $\eps$.
+\end{enumerate}
+The common order at failure probability at most $\alpha$ is
+\[
+ \Theta_{\mathbf j}\!\left(
+     \eps^{-2}\log(1/\alpha)\,\min\{T,\log(1/\eps)\}^{2J}\right).
+\]
+The upper bounds use nonadaptive queries. The lower bounds apply to randomized adaptive strategies, also with worst-case expected call budgets and almost surely finite stopping times.
+\end{theorem}
+
+All logarithms are natural. The count of elementary input states consumed is $T$ times the number of calls. Allowing a specified basis string in one measurement would make a coefficient easy to sample directly. The restriction to repeated identical inputs is essential. The theorem is independent of private purity estimation, where the resource being counted is different.
+
+\section{Weighted differentiation}
+Consider any finite signed Borel measure $\Lambda$ on $\Delta_d$. For $0\le\beta_i\le j_i$ put $\boldsymbol\beta=(\beta_i)_i$, $B=\sum_i\beta_i$ and $p^{\boldsymbol\beta}=\prod_i p_i^{\beta_i}$ with $0^0=1$. Define
+\[
+ E(\Lambda)=\sup_{f\in\mathcal B_{T,d}}
+    \left|\int f\,d\Lambda-D^{\mathbf j}f(0)\right|,\qquad
+ V_{\boldsymbol\beta}(\Lambda)=\int p^{\boldsymbol\beta}\,d|\Lambda|.
+\]
+These are worst-case bias and weighted sensitivity. The scalar grid argument of the companion note \cite{Grid} is included for completeness.
+
+\begin{theorem}\label{th:weighted}
+For $0\le\delta\le J!/(2J^J)$ let $n_\delta=\min(T,\log(1/\delta))$ with $n_0=T$. Then
+\[
+ \inf_{\Lambda:\ E(\Lambda)\le\delta T^J}
+               V_{\boldsymbol\beta}(\Lambda)
+        \asymp_{\mathbf j}(T n_\delta)^{J-B}.
+\]
+The upper bound uses $O_{\mathbf j}(n_\delta^d)$ nodes and one rule valid simultaneously for all these weights.
+\end{theorem}
+
+\subsection{Interpolation on the simplex}
+
+We first construct a grid on the nonnegative line in auxiliary coordinates. Fix a derivative order $j\ge1$ and a set $E$ of $j+1$ distinct positive integers that are not perfect squares, for example the first $j+1$ such integers. For $r\ge j$ an integer set
+\[
+ \mathcal S_r=\{0,1^2,2^2,\ldots,r^2\}\cup E.
+\]
+Let $\ell_u$ be the Lagrange basis polynomial for $u\in\mathcal S_r$ and $d_u=\ell_u^{(j)}(0)$. Thus for all polynomials $p$ of degree at most $r$,
+\begin{equation}\label{eq:rule}
+ \sum_{u\in\mathcal S_r}d_u p(u)=p^{(j)}(0).
+\end{equation}
+
+\begin{lemma}\label{lem:weights}
+For a constant depending only on $j$,
+\[
+ \sum_{u\in\mathcal S_r}|d_u|(1+u^j)\le C_j .
+\]
+\end{lemma}
+\begin{proof}
+At $u\ne0$,
+\[
+ \ell_u(z)=\frac{z}{u}
+ \prod_{v\ne0,u}\frac{v}{v-u}
+ \prod_{v\ne0,u}(1-z/v),
+\]
+with all products over grid points. The coefficient of $z^{j-1}$ in the last product has absolute value at most $(\sum_{v\ne0}1/v)^{j-1}/(j-1)!$, bounded in terms of $j$ since the grid consists of squares and a fixed finite set. Hence $|d_u|\le C_j|\ell_u'(0)|$. For $u=i^2$ the factors from the other positive square nodes obey
+\[
+ \prod_{\substack{1\le h\le r\\h\ne i}}\frac{h^2}{|h^2-i^2|}
+ =\frac{2(r!)^2}{(r-i)!(r+i)!}\le2 .
+\]
+The factors from $E$ have product bounded by $C_j i^{-2(j+1)}$. Including the initial factor $1/i^2$ gives $|d_{i^2}|\le C_j i^{-2j-4}$. For $u\in E$ the products over square nodes are bounded since their tail factors are $1+O_j(h^{-2})$. The weight at zero is controlled by $\sum d_u=0$ from \eqref{eq:rule}. This proves the estimate.
+\end{proof}
+
+
+For an integer $J\le r\le T$, apply the construction separately to each $j_i$, with nodes $\mathcal S_{r,i}$ and weights $d_{i,u}$. Write $\mathbf u=(u_i)_i$ for a node in the product grid. Put
+\[
+ s=\frac{c_{\mathbf j}}{Tr},\qquad
+ \Lambda=s^{-J}\sum_{\mathbf u}
+           \left(\prod_i d_{i,u_i}\right)\delta_{s\mathbf u} ,
+\]
+where $\delta_p$ denotes point mass. Since $\sum_i u_i\le C_{\mathbf j}r^2$, we can fix $c_{\mathbf j}$ so small that
+$\sum_i s u_i\le r/(8e T)$. All these points belong to $\Delta_d$. Tensoring \eqref{eq:rule} gives exact differentiation of polynomials of total degree at most $r$. The weight estimate and $u^{\beta_i}\le1+u^{j_i}$ give
+\[
+ V_{\boldsymbol\beta}(\Lambda)\le C_{\mathbf j}(Tr)^{J-B}.
+\]
+
+For a node $p=s\mathbf u$ put $x=\sum_i p_i$. If $x>0$, the restriction $t\mapsto f(tp)$ is of the form $g(tx)$ for $g\in\mathcal B_{T,1}$. Condition on the number of nonzero draws, whose internal labels then have probabilities $p_i/x$. Direct differentiation of a degree-$T$ univariate Bernstein polynomial replaces the coefficients by $T$ times their forward differences at degree $T-1$. Hence $\sup_{[0,1]}|g^{(r+1)}|\le(2T)^{r+1}$ when $r<T$. Taylor expansion at zero through degree $r$ has remainder at each node bounded by
+\[
+               (2Tx)^{r+1}/(r+1)!\le4^{-(r+1)},
+\]
+also valid at $x=0$. The truncated Taylor expansion along a ray is the restriction of the multivariate Taylor polynomial of total degree $r$. Thus the differentiation bias is at most $C_{\mathbf j}(Tr)^J4^{-(r+1)}$ when $r<T$ and is zero when $r=T$. Taking $r=\min(T,\lceil C'_{\mathbf j}(1+\log(1/\delta))\rceil)$ for $\delta>0$ with sufficiently large constant, or $r=T$ for $\delta=0$, proves the upper bound.
+
+\subsection{A univariate witness}
+Write $\|p\|_{B,T}$ for the largest absolute Bernstein coefficient of a univariate polynomial at degree $T$.
+
+
+\begin{lemma}\label{lem:witness}
+For $j\ge1$, $0\le\beta\le j$ and $2j\le n\le T/2$ there is a degree-at-most-$T$ real polynomial $p$ with
+\begin{align*}
+ \|p\|_{B,T}&\le6^n,\\
+ |p(x)|&\le C_j(T n x)^\beta\qquad (0\le x\le1),\\
+ |p^{(j)}(0)|&\ge b_j(Tn)^j
+\end{align*}
+where $b_j>0$ depends only on $j$.
+\end{lemma}
+\begin{proof}
+Let $\mathsf T_n$ be the Chebyshev polynomial defined by $\mathsf T_n(\cos t)=\cos(nt)$. Put
+\[
+ \mathsf T_n(1-2z)=\sum_{h=0}^n (-1)^h u_h z^h,\qquad
+ u_h=\frac{4^h}{(2h)!}\prod_{\ell=0}^{h-1}(n^2-\ell^2) .
+\]
+The formula follows by substituting the power series in
+$z(1-z)p''+(1/2-z)p'+n^2 p=0$, obtained by differentiating the cosine identity, starting with $u_0=1$. All $u_h$ are nonnegative. Their sum is $\mathsf T_n(3)\le6^n$ by the hyperbolic cosine expression of the same polynomial for arguments at least one.
+
+Use $k=\lceil\beta\rceil$ with $k=0$ for $\beta=0$. Define
+\begin{equation}\label{eq:witness}
+ z=\frac{Tx}{16n},\qquad
+ p(x)=(1-x)^{T-n}\sum_{h=k}^n(-1)^h u_h z^h .
+\end{equation}
+For each $h$, the polynomial $(1-x)^{T-n}x^h$ has one nonzero Bernstein coefficient at degree $T-n+h$, namely $1/\binom{T-n+h}{h}$. Raising the degree to $T$ cannot increase the largest coefficient magnitude. Indeed a single degree elevation replaces each interior coefficient by a convex combination of its neighbors and preserves the two endpoints. For $1\le h\le n$,
+\[
+ \binom{T-n+h}h\ge (T/(2h))^h,\qquad
+ \frac{(T/(16n))^h}{\binom{T-n+h}h}\le1 .
+\]
+For $h=0$ the ratio is one. This proves $\|p\|_{B,T}\le\sum_h u_h\le6^n$.
+
+Write $v=Tnx$. When $v\le1$, $u_h z^h\le(v/4)^h/(2h)!$, giving $|p(x)|\le C v^k\le C v^\beta$. When $v\ge1$, first use the full Chebyshev sum. Its product with $(1-x)^{T-n}$ has magnitude at most one for $z\le1$. For $z>1$, $\mathsf T_n(2z-1)\le(4z)^n$ and $(1-x)^{T-n}\le e^{-Tx/2}=e^{-8nz}$, so the same upper bound holds. The subtracted terms $0\le h<k$ contribute at most $C_j v^\beta$ by $u_h z^h\le(v/4)^h/(2h)!$ and $h\le\beta$. This proves the weighted bound including the case $k=0$.
+
+All contributions to the degree-$j$ Taylor coefficient of \eqref{eq:witness} have sign $(-1)^j$. The term $h=j$ is present since $k\le j$, so
+\[
+ |p^{(j)}(0)|\ge j!u_j\left(\frac T{16n}\right)^j
+ \ge \frac{j!}{(2j)!}\left(\frac3{16}\right)^j(Tn)^j .
+\]
+The last step uses $\ell<j\le n/2$. This proves the lemma.
+\end{proof}
+
+
+For $\beta=0$ the proof gives $\sup_{[0,1]}|p|\le1$. Also for $0\le h\le j$ it gives
+\begin{equation}\label{eq:low}
+                  |p^{(h)}(0)|\le C_j(Tn)^h .
+\end{equation}
+Indeed one multiplies the bounds $u_\ell z^\ell\le (Tn x/4)^\ell/(2\ell)!$ on monomial magnitudes by the binomial coefficients of $(1-x)^{T-n}$ and uses $\binom{T-n}{h-\ell}\le T^{h-\ell}$.
+
+\subsection{A product witness with shared counts}
+For a multi-index $\boldsymbol\ell$ write $|\boldsymbol\ell|=\sum_i\ell_i$, with $\boldsymbol\ell\le\mathbf j$ understood coordinatewise. Split the $T$ trials into $d$ deterministic disjoint groups of sizes $T_i$ differing by at most one. For sufficiently large $n_\delta$ depending only on $\mathbf j$, take
+\[
+ n=\left\lfloor\min\left\{\tfrac12\min_i T_i,
+                   \frac{\log(1/\delta)}{2d\log6}\right\}\right\rfloor,
+\]
+where the second term is infinite at zero. Then $n\asymp_{\mathbf j} n_\delta$ and $n\ge2\max_i j_i$. Use Lemma~\ref{lem:witness} with $T_i,j_i,\beta_i,n$ to obtain $p_i^*$, and put $P(p)=\prod_i p_i^*(p_i)$. We have
+\begin{align}
+ P/6^{dn}&\in\mathcal B_{T,d},\qquad
+              |P(p)|\le C_{\mathbf j}(Tn)^B p^{\boldsymbol\beta},\label{eq:prod}\\
+ |D^{\mathbf j}P(0)|&\ge b_{\mathbf j}(Tn)^J,\qquad
+ |D^{\boldsymbol\ell}P(0)|\le C_{\mathbf j}(Tn)^{|\boldsymbol\ell|}
+                        \quad(\boldsymbol\ell\le\mathbf j).\label{eq:der}
+\end{align}
+For the membership assertion use on group $i$ a bounded binomial score representing $p_i^*/6^n$ for the number of occurrences of label $i$. Independence of the groups gives the product as expectation. Conditioning on the global counts gives a legal bounded multinomial score. The remaining bounds follow by multiplication and $T_i\asymp_d T$.
+
+For any feasible measure in Theorem~\ref{th:weighted}, applying the rule to $P/6^{dn}$ shows
+\[
+ C_{\mathbf j}(Tn)^B V_{\boldsymbol\beta}(\Lambda)
+ \ge b_{\mathbf j}(Tn)^J - 6^{dn}\delta T^J .
+\]
+Since $6^{dn}\delta\le\sqrt\delta$, this gives the result for large enough $n_\delta$.
+
+When $n_\delta$ is bounded use the single count score
+\begin{equation}\label{eq:count}
+ G(p)=\frac{(T)_J}{\mathbf j!}p^{\mathbf j}p_0^{T-J},
+ \qquad (T)_h=T!/(T-h)! .
+\end{equation}
+This is in $\mathcal B_{T,d}$, with $D^{\mathbf j}G(0)=(T)_J\ge(J!/J^J)T^J$. Also $G(p)\le T^B p^{\boldsymbol\beta}$. In fact let $I=\{i:Tp_i\le1\}$ and write $N_i$ for the categorical counts. The indicator of the target counts is bounded by $\prod_{i\in I}\binom{N_i}{j_i}$. Its expectation is therefore at most
+$\prod_{i\in I}(Tp_i)^{j_i}/j_i!$ by counting disjoint assigned positions in the $T$ draws. This last expression is at most $\prod_i(Tp_i)^{\beta_i}$. The prescribed upper bound on $\delta$ proves the remaining lower bound and completes Theorem~\ref{th:weighted}.
+
+\section{Proof of Theorem~\ref{th:sample}}
+We first relate derivatives to the coefficients. For $\boldsymbol\ell\le\mathbf j$ use the product binomial notation $\binom{\mathbf j}{\boldsymbol\ell}=\prod_i\binom{j_i}{\ell_i}$. Then
+\begin{align}
+ \frac{D^{\mathbf j}f(0)}{(T)_J}
+    &=\sum_{\boldsymbol\ell\le\mathbf j}
+       (-1)^{J-|\boldsymbol\ell|}\binom{\mathbf j}{\boldsymbol\ell}
+       a_{\boldsymbol\ell},\label{eq:diff}\\
+ a_{\mathbf j}
+    &=\sum_{\boldsymbol\ell\le\mathbf j}
+       \binom{\mathbf j}{\boldsymbol\ell}
+       \frac{D^{\boldsymbol\ell}f(0)}{(T)_{|\boldsymbol\ell|}}.\label{eq:inv}
+\end{align}
+The first formula follows by taking the Taylor coefficient of $p^{\mathbf j}$ in the multinomial expansion and multiplying by $\mathbf j!$. Applying it to each lower index and using binomial inversion in each coordinate gives the second formula.
+
+\paragraph{Upper bounds.}
+Use Theorem~\ref{th:weighted} with zero weights $\beta_i=0$ and $\delta=\eps/2$. Divide the resulting signed coefficients by $T^J$ to estimate $D^{\mathbf j}f(0)/T^J$. Their total variation is at most $C_{\mathbf j}n_\eps^J$ and the bias is at most $\eps/2$. For $a_{\mathbf j}$ use \eqref{eq:inv} with rules for each lower index of positive total order, restricting to the face with its inactive coordinates set to zero. For the zero index use evaluation at the origin. Taking $\delta=c_{\mathbf j}\eps$ with small enough constant gives total bias at most $\eps/2$ since $T^h/(T)_h$ is bounded for $0\le h\le J\le T$. The total variation of this combined rule is also at most $C_{\mathbf j}n_\eps^J$.
+
+For either rule with signed weights $w_i$ and total variation $V=\sum_i|w_i|$, sample a node with probability $|w_i|/V$, query its diagonal input, and multiply the returned sign by $V\operatorname{sgn}(w_i)$. The expectation is exactly the linear rule. The range lies in $[-V,V]$. Averaging $O(V^2\eps^{-2}\log(1/\alpha))$ independent records gives the result by Hoeffding's inequality.
+
+\paragraph{Two hard measurements.}
+When $n_\eps$ is sufficiently large choose the product witness \eqref{eq:prod} with $\delta=\eps$ and $\boldsymbol\beta=0$. It has supremum at most one and $|D^{\mathbf j}P(0)|/T^J\ge b_{\mathbf j} n^J$. The coefficient $a_{\mathbf j}(P)$ also satisfies $|a_{\mathbf j}(P)|\ge b'_{\mathbf j}n^J$ for sufficiently large $n$. Indeed the top term in \eqref{eq:inv} has magnitude at least $b_{\mathbf j}n^J$ and by \eqref{eq:der} the sum of all lower terms has magnitude at most $C_{\mathbf j}n^{J-1}$.
+
+Take $f_\pm=\pm a P$ with $a=C_{\mathbf j}\eps/n^J$ and a sufficiently large fixed constant. The magnitudes of both normalized targets are at least $2\eps$. Because $a6^{dn}\le C_{\mathbf j}\sqrt\eps$, these are legal members of $\mathcal B_{T,d}$ for small enough $\eps$. When $n_\eps$ is bounded use $f_\pm=\pm aG$ from \eqref{eq:count} with $a=2\eps J^J/J!$. This works for both targets since $a_{\mathbf j}(G)=1$. In all cases, choosing $\eps_{\mathbf j}$ sufficiently small,
+\[
+            \sup_{p\in\Delta_d}|f_\pm(p)|
+                \le C_{\mathbf j}\eps/n_\eps^J\le1/2.
+\]
+
+Realize these two functions by diagonal measurements as described in Section~1. Thus even arbitrary choices of $\sigma$ give Bernoulli probabilities in $[1/4,3/4]$ separated by at most $C_{\mathbf j}\eps/n_\eps^J$. The conditional divergence per call is at most $C'_{\mathbf j}\eps^2/n_\eps^{2J}$ by the Bernoulli bound $\mathrm{KL}(p\|q)\le(p-q)^2/(q(1-q))$. This holds after every history and for every random choice of input.
+
+For a strategy stopping at $\tau$, truncate after $k$ calls, recording a fixed null symbol after stopping. The chain rule bounds the divergence from the plus transcript to the minus transcript by $C'_{\mathbf j}\eps^2 n_\eps^{-2J}\E_+\min(k,\tau)$. The randomization kernels of the strategy have zero conditional divergence. For either target, the event of stopping by $k$ and reporting an estimate with the sign of the plus target has probabilities converging to at least $1-\alpha$ under the plus law and at most $\alpha$ under the minus law. Data processing, lower semicontinuity and monotone convergence therefore give
+\[
+       C'_{\mathbf j}\eps^2 n_\eps^{-2J}\E_+\tau
+       \ge (1-2\alpha)\log((1-\alpha)/\alpha)
+       \ge c\log(1/\alpha).
+\]
+This gives the lower bounds.
+
+\section{Deterministic errors and arbitrary nonlinear procedures}
+Suppose one may query $g(p)$ on the simplex where $f\in\mathcal B_{T,d}$ is unknown and
+\[
+                      |g(p)-f(p)|\le\eta p^{\boldsymbol\beta}.
+\]
+Allow any randomized adaptive procedure with finitely many queries and measure worst-case expected absolute error for $D^{\mathbf j}f(0)$ over all admissible $f,g$.
+
+\begin{theorem}
+For $\eta>0$, let $u=\eta/T^B$ and $m=\min(T,\log(e+1/u))$. The minimax error has order
+\[
+                    T^J\min(1,u\,m^{J-B})
+\]
+up to positive factors depending only on $\mathbf j$. At $\eta=0$ it is zero.
+\end{theorem}
+\begin{proof}
+For $u\le J!/(2J^J)$, take $\delta=u$ in Theorem~\ref{th:weighted}. The linear rule has error at most $u T^J+C_{\mathbf j}\eta (T m)^{J-B}$. The zero estimate has error at most $2^J T^J$ by \eqref{eq:diff}, sufficient by itself for larger $u$. Exact interpolation settles zero noise.
+
+For large enough $m$, use \eqref{eq:prod} with $\delta=u$ and the prescribed $\boldsymbol\beta$. Then $n\asymp_{\mathbf j}m$. Set $a=c_{\mathbf j}u/n^B$ with sufficiently small constant. We have $a6^{dn}\le c_{\mathbf j}\sqrt u/n^B\le1$ and $|a P(p)|\le\eta p^{\boldsymbol\beta}$. The two functions $\pm aP$ have the same permissible oracle $g\equiv0$, forcing expected absolute error at least
+\[
+                 a|D^{\mathbf j}P(0)|\ge c'_{\mathbf j}u\,T^J m^{J-B}.
+\]
+Indeed for any common distribution of the estimate, the larger of its two expected absolute errors is at least half the target separation. For bounded $m$ use $\pm\min(1,u)G$ instead. The bound on $G$ following \eqref{eq:count} again permits the zero oracle, and its derivative gives the claimed order.
+\end{proof}
+
+\clearpage
+\paragraph{Scope.}
+The upper bounds use precise control of the chosen density matrices and arbitrarily accurate classical arithmetic. The theorem for deterministic errors concerns a uniform envelope on oracle values. It does not model uncertainty in the prepared inputs. The companion paper \cite{Light} treats a different infinite count model arising from coherent optical probes. These manuscripts are papers pending independent review, with no claim of priority.
+
+\begin{thebibliography}{9}
+\bibitem{Grid} Yang-Guang Yang. \emph{Weighted costs of differentiating binomial expectations}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R078/papers/0002/main.pdf}{R078, paper~0002}.
+\bibitem{Light}
+companion paper \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R076}{R076}, \emph{Estimating finite-photon measurement statistics with coherent probes}.
+\end{thebibliography}
+\end{document}

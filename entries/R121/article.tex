@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R121. Independent domination in fixed prime-power Hamming graphs},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R121}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Covering and coding \hfill Finite reduction and limit\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Independent domination in fixed prime-power Hamming graphs\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For every fixed prime power \(q\) and all integer lengths \(n\) tending to infinity the proposed independent domination number is asymptotic to \(q^{n}/\allowbreak (1+(q-1)n).\)
+\end{abstract}
+\noindent{\small\textbf{Keywords.} covering and coding, the universal lower bound.}\par
+\section{Hypotheses and scope}
+The alphabet size is fixed. The ordinary covering may have adjacent centers. Independent domination forbids them. The assertion is asymptotic and does not give exact finite-length optima.
+\paragraph{Prior work and scope.} The ordinary covering limit is used as an external theorem. The independent-center requirement is an additional combinatorial condition.
+\section{Mathematical argument}
+The finite conversion accepts a radius-one covering with adjacent centers. In the \(q=4,\allowbreak n=21\) quotient test, 2,560 of 65,536 states are centers, with density 5/128. Cohen et al., Section 3, Proposition 3.3 on page 194 supplies the ordinary covering limit. The English paper also derives the input separately.\par Extend the ordinary covering before applying the affine tail construction. The interpolation needs the prime ratio raised to the growing exponent to converge to one. Convergence of the ratio alone would be insufficient.
+\paragraph{The universal lower bound.} A closed radius-one ball in the q-ary Hamming graph contains \(1+n(q-1)\) vertices. The union of the balls centered at a dominating set contains all \(q^{n}\) vertices. The cardinality is consequently at least \(q^{n}/\allowbreak [1+n(q-1)].\) A matching all-length upper bound must control its input covering family for every sufficiently large integer length.
+\clearpage
+\section{Evidence and reproducibility}
+Cohen et al., Covering Radius 1985–1994, Section 3, \(p\). 192, distinguish the lower limit from the ordinary limit of the minimum covering density. Proposition 3.3 on \(p\). 194 gives the ordinary radius-one limit for fixed prime powers. This covers all growing lengths. The conversion to independent centers requires its own proof.
+\par\noindent The full proofs appear in \texttt{R121.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item G. D. Cohen, S. N. Litsyn, A. C. Lobstein and H. F. Mattson. \emph{Covering radius 1985–1994}. \href{https://www.researchgate.net/publication/261264974_Covering_radius_1985-1994}{Full text}\enspace \href{https://doi.org/10.1007/s002000050061}{doi:10.1007/s002000050061}.
+\item G. A. Kabatiansky and V. I. Panchenko. \emph{Unit Sphere Packings and Coverings of the Hamming Space}. \href{https://www.mathnet.ru/eng/ppi717}{Online text}.
+\item Pierre Dusart. \emph{Estimates of Some Functions Over Primes without R.H.}. \href{https://arxiv.org/pdf/1002.0442\#page=8}{p.~8}.
+\item Frank Harary and Marilynn Livingston. \emph{Independent domination in hypercubes}. \href{https://doi.org/10.1016/0893-9659(93)90027-K}{doi:10.1016/0893-9659(93)90027-K}.
+\item Debabani Chowdhury, Debesh K. Das, Bhargab B. Bhattacharya. \emph{Improved Upper Bound on Independent Domination Number for Hypercubes}. \href{https://arxiv.org/abs/2205.06671}{arXiv:2205.06671}.
+\item Wolfgang Haas and Jörn Quistorff. \emph{On Mixed Codes with Covering Radius 1 and Minimum Distance 2}. \href{https://doi.org/10.37236/969}{doi:10.37236/969}.
+\item Jerrold R. Griggs. \emph{Spanning Trees and Domination in Hypercubes}. \href{https://arxiv.org/abs/1905.13292}{arXiv:1905.13292}.
+\item zbMATH Open. \emph{Mathematics review 4114553}. \href{https://zbmath.org/4114553}{Online text}.
+\end{enumerate}\endgroup
+
+\end{document}

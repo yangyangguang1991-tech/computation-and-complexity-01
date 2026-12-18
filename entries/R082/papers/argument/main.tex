@@ -1,0 +1,177 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R082. Logarithmic cost of optical channel equality},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R082}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Optical channels\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R082}{R082}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Logarithmic cost of optical channel equality\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+Fix finitely many input modes, finite output dimension at least two, energy \(E>0\) and fixed risk \(0<\alpha\le1/4\). With full trace norm error \(\varepsilon\) the proposed leading terms of ln \(T\) are \(16E/\allowbreak \varepsilon ^{2}\) at unlimited brightness and \(32E\ln(1/\allowbreak \varepsilon )/\allowbreak \varepsilon ^{2}\) at a fixed positive peak.
+\end{abstract}
+\noindent\textbf{Keywords.} optical channels, peak restriction and logarithmic scale.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Equality testing with coherent light}
+Two optical devices can be queried sequentially with laser pulses. The task is to detect a discrepancy witnessed by an energy-constrained signal. Even with unrestricted probe brightness the worst-case query count grows exponentially.\par
+For a fixed positive mean signal energy \(E\) and fixed risk, the minimum total number \(T\) of queries satisfies\par
+\par\smallskip{\centering\noindent log \(T \sim 16\allowbreak E\allowbreak / \varepsilon ^{2}.\)\par}\smallskip
+Distances in this argument use the full trace norm. Logarithms are natural.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Signal energy and probe brightness}
+Let \(\Phi\) and \(\Psi\) be memoryless channels with a fixed number \(d\) of bosonic input modes and fixed output dimension \(q\ge 2.\) The signal \(S\) may be entangled with an arbitrary reference \(R\). Let \(N\) denote the total photon-number operator on \(S\). For \(s>0\) and \(E_{s}>0\) define\par
+\par\smallskip{\centering\noindent \(D =\) sup \(\Vert ((\Phi -\Psi )\allowbreak \otimes\allowbreak id_{R})(\omega )\Vert _{1},\allowbreak \operatorname{Tr}(N^{s}\allowbreak \omega _{S}) \le E_{s}.\)\par}\smallskip
+The supremum runs over joint states satisfying the moment constraint. The promise is \(\Phi =\Psi\) or \(D\ge \varepsilon .\) In each actual query the tester selects one device classically and sends a fresh coherent state \(C(z).\) Its mean photon number is \(B=\Vert z\Vert ^{2}.\)\par
+The tester may adapt to classical outcomes, retain quantum outputs and perform joint measurements. Each error probability is at most \(\alpha .\) The budget \(T\) is the least deterministic bound on the total number of queries to both devices, including vacuum queries.\par
+The signal constraint determines the alternatives to be detected. The probe constraint limits how the tester can detect them. Certification against a specified target channel has a different null hypothesis.\par
+For background see Rahimi-Keshari et al. on coherent-state process tomography and Pereira, Zhuang and Banchi on generalization from low-energy probes.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Query complexity under an exponential brightness constraint}
+Let \(\varepsilon\) tend to zero and \(K=(16\allowbreak E_{s}/\allowbreak \varepsilon ^{2})^{1/\allowbreak s}\) tend to infinity. The energy may vary. Set \(A=\log (1/\allowbreak \alpha )\) with \(0<\alpha \le 1/\allowbreak 4.\) For every promised pair of channels, the average over all calls of the expectations of \(\exp (\lambda B)\) must be at most a fixed \(M>1\). The parameter \(\lambda \ge 0\) may depend on the accuracy. Denote the optimal budget by \(T_{\lambda}.\)\par
+\par\smallskip{\centering\noindent \(u =\) arcosh\((1+\lambda /\allowbreak 2),\allowbreak F(\lambda ) = u\) coth \(u,\allowbreak F(0) = 1.\)\par}\smallskip
+\[\log(T_\lambda/A)\sim\max\{F(\lambda)K,2\log(1/\varepsilon)\}.\]
+The ratio tends to one. Uniformly in \(\alpha\) and \(\lambda ,\allowbreak\) the absolute difference between the two sides is bounded by a constant depending only on \(d,\allowbreak q,\allowbreak s\) and \(M\) times\par
+\[F(\lambda)\left[\varepsilon^2 K+\sqrt{K(1+E_s^{1/s}+\log K)}\right].\]
+Setting \(\lambda =0\) allows unrestricted brightness. At \(s=1\) with fixed \(E\) and risk, the leading term is 16 \(E/\allowbreak \varepsilon ^{2}.\) The same term holds under any fixed positive upper bound on average probe intensity. At very small signal energies the vacuum term can dominate.\par
+This equivalence concerns the logarithm of the query count. Exponentiation alone does not give a ratio tending to one for the counts themselves.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}A common spectral operator for both bounds}
+Identify \(|m\rangle \langle n|\) with \(|m,\allowbreak n\rangle\) on the doubled space. Let \(C(z)=|z\rangle \langle z|\) be the coherent-state projector and \(B=\Vert z\Vert ^{2}.\) For \(\nu >0\) the Gaussian weight is \(\exp (-\nu \Vert z\Vert ^{2})\) relative to complex Lebesgue measure \(d^{2d}z/\allowbreak \pi ^{d}.\) The positive operator of the squared response acts by\par
+\par\smallskip{\centering\noindent \(G_{\nu}\allowbreak X = \int\allowbreak \exp (-\nu B)\allowbreak C(z)\allowbreak \operatorname{Tr}(C(z)X)\allowbreak d^{2d}z\allowbreak / \pi ^{d}.\)\par}\smallskip
+Set \(u=\)arcosh\((1+\nu /\allowbreak 2),\allowbreak w=\exp (-u)\) and \(a=\)coth \(u\). Let \(J\) be the total photon-number operator on the doubled space. A two-mode squeezing unitary \(S\) preserving the photon-number difference satisfies\par
+\par\smallskip{\centering\noindent \(G_{\nu} = S\allowbreak w^{J+d}\allowbreak S^\dagger .\)\par}\smallskip
+Directions of small eigenvalue are hard to recover from coherent probes and provide alternatives with small responses. For a vacuum-to-k-photon matrix unit transformed by \(S^\dagger ,\allowbreak\) the variable \(J/\allowbreak a\) concentrates near \(k\). The inversion variance and the inverse squared hidden response therefore have the same leading exponent.\par
+Namiki's work on quantum benchmarks gives the corresponding one-mode Gaussian operator. The proof derives the spectrum and pointwise bound from generating functions, fixing a common normalization for the statistical estimates.\par
+See also the review of Gaussian quantum information by Weedbrook et al.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Truncation for the upper bound}
+Keeping the entire square up to total photon number \(K\) would require estimating entries with two large indices. The energy constraint restricts the mass in these blocks. Allocate the error according to the energy actually used in each of four regions.\par
+Estimate the vacuum entry separately to error smaller than \(\varepsilon ,\allowbreak\) so that the estimate remains useful when the energy tends to zero.\par
+If both indices are at most \(K/\allowbreak 16,\allowbreak\) invert the entire low-photon block.\par
+When the larger index approaches \(K,\allowbreak\) invert only the strip in which the other index is at most \(h\). Here \(h\) is the integer part of a fixed multiple of \(E_{s}^{1/\allowbreak s}.\)\par
+Beyond a cutoff slightly above \(K,\allowbreak\) project the purified input first. If the discarded mass is \(p,\allowbreak\) the combined error of the two channels is at most \(4\sqrt{p}.\)\par
+Energy spent in the untested middle blocks reduces the budget available to the far tail. This reduction absorbs the middle-block error and gives strict slack before taking the supremum over joint inputs. The full proof converts the squared spectral projection error to trace norm and specifies the cutoffs.\par
+Take \(\nu =\lambda +(1+\lambda )/\allowbreak K,\allowbreak\) sample from the Gaussian distribution and use the median of group means of the inversion scores. Inserting vacuum queries enforces the exponential brightness constraint at a cost polynomial in \(K\).\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}Lower bound for adaptive testers}
+Construct a Hermitian contraction \(H\) and measure the effects \((I\pm H)/\allowbreak 2,\allowbreak\) reporting a classical bit. Under the alternative, the two devices use opposite labelings of this measurement. Under the null both output fair bits.\par
+A superposition of vacuum and \(k\) photons with high-energy probability \(p\) gives full trace distance \(4\sqrt{p(1-p)}\) under exact exchange. Let \(p_{0}\) be the smaller root giving distance \(\varepsilon .\) Put \(k=\lfloor (E_{s}/\allowbreak p_{0})^{1/\allowbreak s}\rfloor .\) The exact-exchange construction keeps this integer, while the approximation argument subtracts one to accommodate its error.\par
+A geometric series over high spectral levels bounds the squared coherent-state expectation of \(H\) multiplied by \(\exp (-\lambda B),\allowbreak\) uniformly in the amplitude. Thus an exceptionally bright probe does not invalidate the information bound under the average constraint.\par
+Enlarge the transcript to include each bit emitted by the devices. Conditional on this history, the tester has the same memory update and selection rules under the two hypotheses. In the chain rule for relative entropy only the bit distributions contribute, with expectation under the alternative. This argument allows arbitrary joint measurements.\par
+A Weyl-transform cutoff gives another lower bound.\par
+The exact-exchange and signed two-window constructions yield positive square-root corrections under the stated assumptions.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}A second-order estimate and the hard intensity cap}
+Retain the integer \(k\) above. The exact-exchange argument combines two Gaussian tails, controls finitely many Hermite coefficients directly and uses a sum-of-squares identity for the rest. With no brightness cap it gives\par
+\par\smallskip{\centering\noindent \(\log (T_{0}\) / A) \(\ge\allowbreak k +\allowbreak 1 +\allowbreak 1.06\allowbreak \sqrt{k+1}\allowbreak -\) log \(4096\).\par}\smallskip
+The coefficient comes from a feasible construction. This lower bound alone gives no matching second-order upper bound. With variable energy the difference between \(k\) and \(K\) can be of order \(1+\varepsilon ^{2}K,\allowbreak\) so one cannot freely interchange them in the correction term.\par
+Now impose \(B\le L\) at every call. If \(L/\allowbreak K\) tends to infinity, discarding the rare samples above \(L\) preserves the unrestricted leading term. If \(L/\allowbreak K\) tends to zero, the leading term is the larger of \(K\allowbreak \log (K/\allowbreak L)\) and the vacuum cost.\par
+If \(L/\allowbreak K\) tends to a positive constant \(c,\allowbreak\) the weighted response estimate holds for every fixed \(\lambda \ge 0.\) Removing the weight costs at most a factor \(\exp (\lambda L)\) per call. Hence\par
+\par\smallskip{\centering\noindent lim inf \(\log (T\) / A) / \(K \ge\) sup \(\{F(\lambda )\allowbreak -\allowbreak c\lambda\allowbreak |\allowbreak \lambda \ge 0\}.\)\par}\smallskip
+The expansion \(F(\lambda )=1+\lambda /\allowbreak 3+O(\lambda ^{2})\) gives a strict increase above one when \(c<1/\allowbreak 3.\) This identifies a range of costly caps. The exact critical ratio and optimal coefficient for every fixed \(c\) require further analysis.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Deterministic generation of probe amplitudes}
+A separate question counts distinct settings when the output distance at each setting is known. Allow an arbitrary common output space. Fix \(d\) and positive mean signal energy \(E\). For integer \(H>0\) and a rational cap \(L>0,\allowbreak\) or no cap, set\par
+\par\smallskip{\centering\noindent \(n = H\allowbreak / \log (e +\allowbreak H/\allowbreak L).\)\par}\smallskip
+For sufficiently large \(n\) there is a deterministic generator of \(O(n^{d}\) log \(n)\) amplitudes. If every corresponding output distance is at most \(\exp (-H),\allowbreak\) then the worst-case energy-constrained distance is \(O(1/\allowbreak \sqrt{n}).\) The matching lower bound determines the number of settings up to constant factors.\par
+Each amplitude uses \(O(H)\) bits. For an input encoding of \(L\) of length \(b,\allowbreak\) both the delay per amplitude and workspace are polynomial in \(H+b\). Here \(H\) is the precision parameter itself. Repeated calls to estimate the output distances incur an additional statistical cost.\par
+The proof bounds horizontal derivatives of bihomogeneous polynomials on complex projective space and uses stereographic projection to obtain a rational mesh. The finite calculations check the mesh and layer parameters. They do not implement the full high-precision generator.\par
+\phantomsection\label{sec:argument-9}
+Number of coherent probe settings and the cost of testing channel equality. Arbitrary point sets, low-energy lower bounds and a statistical test for two unknown devices.\par
+The two optical devices perform similarly under a limited set of coherent light inputs. If the inputs can be entangled with any reference system, how can this be transformed into a guarantee for the worst case? How many times must the devices be called repeatedly to make a reliable determination? These two issues will be solved separately.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Fix the test energy, allowing arbitrary dispersion & In a single mode with no limit on probe intensity, the minimum number of settings is on the order of \(n\) log \(n.\)\\
+points & The complete radius and phase grid require \(n^{2}\) settings.\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Under fixed positive upper limits for intensity and fixed positive average energy, the dominant constants for whether two unknown channels with the minimum number of calls are identical are provided.\par
+In the worst case, multiple exponential calls are still required. The cancellation between multiple pairs of photon numbers reduces the upper bound of probe intensity and yields an exponential lower bound.\par
+These conclusions allow any reference system. The setting number theorem does not limit the output dimension, while the upper bound for statistical judgment requires a fixed output dimension. \par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}The same distance, two experiments}
+The input contains \(d\) Bose modes. The coherent state \(C(z)\) is specified using the complex vector \(z,\allowbreak\) with an average photon number of \(\Vert z\Vert ^{2}.\) The maximum allowed average photon number per probe is denoted as \(L\). Let \(\Phi\) and \(\Psi\) be two quantum channels with identical output spaces, \(\Delta =\Phi -\Psi .\allowbreak \widehat{N}\) represents the operator for the total number of photons in the input.\par
+Given a positive number \(s,\allowbreak\) the joint input \(\omega\) is allowed such that the \(s-th\) moment of the signal part does not exceed \(E_{s}\). The dimension and energy of the reference system \(R\) are not restricted. This paper uses the full trace norm, and the discussed distance is\par
+\[D=\sup_{\omega:\ \operatorname{Tr}(\widehat N^s\omega_{\mathrm{signal}})\le E_s}\lVert(\Delta\otimes\operatorname{id}_R)(\omega)\rVert_1.\]
+The first experiment presets a limited set of amplitudes. If the difference in output corresponding to each amplitude is at most \(\eta ,\allowbreak\) an upper bound for \(D\) must be derived. The question is: how many amplitudes are required at minimum? During testing, it is assumed that the results of each comparison are known.\par
+The second experiment uses only two memoryless devices. Each time, one device and a fresh coherent state are selected in a classical manner, allowing selection to be changed based on observations, while the quantum output is retained and combined for measurement. The null hypothesis is that the devices are identical. The alternative is distance \(D\ge\varepsilon\), and the probability of both types of errors must not exceed \(\alpha .\) Let \(T\) be the minimum worst-case budget, and the vacuum input be counted as one.\par
+Original problem and extrapolation background, Pereira, Zhuang, and Banchi, Section 7 the coherent-state estimate, the worst error on the entire coherent state sphere\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}Dominant constant of the grading}
+Fixed pattern count \(d,\allowbreak\) output dimension \(q\ge 2,\allowbreak\) and moment order \(s>0\). Let \(\varepsilon\) approach zero, \(0<\alpha \le 1/\allowbreak 4,\allowbreak A=\log (1/\allowbreak \alpha ).\) In the following equation, \(K\) must approach infinity, and the energy can increase or approach zero. The full logarithmic scale is based on \(e\).\par
+\par\smallskip{\centering\noindent \(K = (16\allowbreak E_{s}\allowbreak / \varepsilon ^{2})^{1/\allowbreak s}.\)\par}\smallskip
+For a positive per-call peak \(L\) satisfying \(L/K\to0\), possibly fixed or growing, the following equivalence holds uniformly over the stated risks. It concerns the logarithm of the normalized call budget.\par
+\[\log(T/A)\sim\max\{K\log(K/L),\,2\log(1/\varepsilon)\}.\]
+Here, \(\sim\) indicates that the ratio of the two sides approaches one. By taking \(s=1,\allowbreak\) a fixed average energy \(E>0,\allowbreak\) a fixed positive finite value \(L,\allowbreak\) and a fixed risk, we obtain\par
+\[\log T\sim 32E\varepsilon^{-2}\log(1/\varepsilon).\]
+Here, 32 depends on the distance using the convention of a full trace norm. Even if the optimal logarithmic term is accurately calculated, it cannot be directly taken to the exponent as a constant factor for \(T\). When the energy is very small, the \(\varepsilon -\)order deviation between constant-energy channels may determine the main cost.\par
+If the sequential upper limit is changed to the average value of \(\exp (\lambda\allowbreak B^{\beta})\) expectations for all probes, which is at most \(M,\allowbreak\) and if \(\lambda >0,\allowbreak M>1,\allowbreak\) and \(\beta >1\) are fixed, and \(B\) represents the intensity at each time, then the first term in the above equation becomes \((1-1/\allowbreak \beta )\allowbreak K\) log \(K\). The second term remains unchanged.\par
+English theorems 1.1 and 1.2, containing risk and brightness budgets in complete quantifiers\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}Why is the photon number scale equal to \(K\)}
+The lower bound assumes a device that produces fair random bits in both cases. In another case, the binary measurement effect \((I\pm W)/\allowbreak 2\) is used, where \(W\) exchanges vacuum and the \(k\) photon state of the first mode, and all other values are zero. \(k\) is positioned slightly below \(K\). With a probability weight of \(p=E_{s}/\allowbreak k^{s},\allowbreak\) the \(k\) photon state is coherently superimposed with vacuum, thereby obtaining\par
+The output trace norm difference \(=\allowbreak 4\sqrt{p(1-p)} \ge \varepsilon .\)\par
+This explains 16 in \(K\). For a coherent probe with any intensity \(B,\allowbreak\) the square of the difference in the two Bernoulli success probabilities is at most 4 \(\exp (-2B)\allowbreak B^{k}/\allowbreak k!\) By accumulating this small amount using the chain rule of relative entropy, a lower bound applicable to adaptive selection and quantum memory output is obtained. The constant-channel case also yields \(T\ge A/\allowbreak \varepsilon ^{2}.\)\par
+The upper bound truncates the signal slightly above \(K\). The projection removes the high-photon portion, resulting in an output loss of at most \(4\sqrt{E_{s}/\allowbreak (k+1)^{s}}.\) Matrix blocks with high photon numbers at both ends contribute probability mass only once. The reference operator trace norm for the remaining non-vacuum blocks is at most \(\sqrt{E_{s}},\allowbreak\) which ensures error control when the energy approaches zero.\par
+Use the retained matrix elements as coefficients of the coherent-state expansion. Its total degree cutoff is \(D=(1+o(1))K\). A tensor Chebyshev grid in \(2d\) real coordinates can use \((D+1)^{2d}\) distinct probes. Estimate the vacuum separately. Repeated evaluations to control sampling error also count toward the total call complexity \(T\). The leading asymptotic statement concerns \(\log T\), and the polynomial degree alone does not bound the number of calls.\par
+Prove sections 2 to 4, including truncated residual and coefficient amplification\par
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}The arbitrary brightness may still be insufficient}
+Under a fixed positive bound on brightness averaged over the entire sequence of calls, or without a brightness constraint, the minimum number of calls satisfies the following estimate. An average constraint permits individual calls above that bound.\par
+\par\smallskip{\centering\noindent \(\log (T/\allowbreak A) = \Theta (K +\allowbreak \log (1/\allowbreak \varepsilon )).\)\par}\smallskip
+The single vacuum coherent term can only provide the coefficient log 2 for \(K\). To further reduce the response of all coherent probes, we exchange the photon numbers 2j and \(k+2j\) simultaneously, adjusting the real weights of each pair of exchanges. Let \(k\) be a multiple of 500 and at least 1000, and let \(u\) be the intensity of the first mode divided by \(k\). Thus, the expectation value of the coherent state contains an additional factor\par
+\par\smallskip{\centering\noindent \(Q(u) = (1-6u^{2})^{0.042k}\allowbreak (1-1.76u^{2})^{0.14k}.\)\par}\smallskip
+All exchange pairs are disjoint. The mean value inequality for symmetric polynomials ensures that the absolute value of each weight is at most one, and the exchange weight between the vacuum and the \(k\) photon state remains one. The positive half-axis is divided into three segments based on two positive roots, and the logarithm on each segment is controlled by the tangent of a strictly concave function\par
+\par\smallskip{\centering\noindent \(\log (T/\allowbreak A) \ge (0.913-o(1))\allowbreak K\).\par}\smallskip
+Weighted exchange construction and rational certificates of strict upper bounds for three intervals He, identity channel authentication, and brightness constraints\par
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}The composite null hypothesis}
+Both channels are accessed through queries. The null hypothesis permits any common channel, including the channel that ignores the input and returns a fair classical bit. A lower bound may therefore compare a perturbed pair against this common output law. A test against a known identity channel has a different null hypothesis. The composite-null argument does not follow simply by identifying one member of the pair with the identity.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Jason L. Pereira, Quntao Zhuang, Leonardo Banchi. \emph{Out-of-distribution generalisation for learning quantum channels with low-energy coherent states}. \url{https://arxiv.org/abs/2502.04454}
+\item Zixuan He. \emph{Brightness limits in quantum channel certification with coherent light}. \url{https://zenodo.org/records/23644816}
+\end{enumerate}\endgroup
+\end{document}

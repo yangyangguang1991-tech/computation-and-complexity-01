@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R010. Simultaneous replacement of arbitrary Pauli rotations},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R010}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Measurements and circuits\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R010}{R010}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Simultaneous replacement of arbitrary Pauli rotations\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+Three arbitrary-angle rotations always permit one Clifford probability law for all squared Pauli transfers. Four may fail on two or more qubits. Weights are nonnegative and sum to one.
+\end{abstract}
+\noindent\textbf{Keywords.} measurements and circuits, separation of paths.\par\medskip
+\phantomsection\label{sec:argument-1}
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.94\linewidth,height=.55\textheight,keepaspectratio]{figure-01.png}}\par\medskip
+\subsection*{\raggedright\color{ink}Four Pauli rotations, squared minors and random permutations}
+For the equal-angle family specified below, a common probability distribution on Clifford operations reproduces the squared Pauli transfer matrix exactly when \(x=\cos ^{2}(2\theta )\) lies in [0,1/3] \(\cup\) \{1/2,1\}. The squared minors of the associated orthogonal matrix have precisely the same feasibility region.\par
+\subsection*{\raggedright\color{ink}Definitions and main results}
+Let \(G_{ij}(\varphi )\) be the identity outside the coordinate plane spanned by \(e_{i}\) and \(e_{j}\). On that plane its first row is \((\cos \varphi ,\allowbreak \sin \varphi )\) and its second row is \((-\sin \varphi ,\allowbreak \cos \varphi ).\) Define\par
+\(O(\varphi )=G_{23}(\varphi )\allowbreak G_{13}(\varphi )\allowbreak G_{24}(\varphi )\allowbreak G_{14}(\varphi ),\allowbreak c=\cos \varphi ,\allowbreak s=\sin \varphi ,\allowbreak x=c^{2},\allowbreak \varphi =2\theta .\)\par\par The coordinate-plane rotation uses twice the circuit angle. This continuous parameter should be distinguished from a count of discrete \(T\) gates.
+\[
+ O(\varphi)=
+ \begin{pmatrix}
+ c^2&0&s&cs\\
+ -2cs^2&c^2&cs&s(c^2-s^2)\\
+ s(s^2-c^2)&-cs&c^2&-2cs^2\\
+ -cs&-s&0&c^2
+ \end{pmatrix}.
+ \]\par
+For a real orthogonal matrix $O$ of order $m$, let $I,J\subseteq\{1,\ldots,m\}$ be $k$-element index sets. Write $T^{(k)}_{J,I}=\det(O_{J,I})^2$. We ask whether a single probability law on $S_m$ satisfies $T^{(k)}_{J,I}=\Pr\{\sigma(I)=J\}$ for every $I,J$. A stronger requirement is that the same law work for every $k$. In the present family it suffices to consider $k=2$.\par
+\paragraph{Theorem A.} For $O(\varphi)$, a random permutation realizes the squared minors of order two if and only if $x\in[0,1/3]\cup\{1/2,1\}$. In this region one law realizes all five orders $0,1,2,3,4$ simultaneously.\par
+Quantum consequence. Let \(U(\theta ) = e^{i\theta  \mathrm{IZ}}\allowbreak e^{i\theta  \mathrm{XY}}\allowbreak e^{i\theta  \mathrm{ZX}}\allowbreak e^{i\theta  \mathrm{YI}}\) and \(R_{U}(Q,\allowbreak P) = \operatorname{Tr}(\mathrm{QUPU}^{\dagger} )/\allowbreak 4.\) A common probability distribution on Cliffords satisfying \(R_{U}(Q,\allowbreak P)^{2} = \sum _{C}\allowbreak \lambda _{C}\allowbreak 1[\mathrm{CPC}^{\dagger} = \pm Q]\) for all two-qubit Pauli labels \(P,\allowbreak Q\) exists exactly when \(x \in\) [0,1/3] \(\cup\) \{1/2,1\}. Tensoring with the identity on additional qubits preserves this criterion for every \(n \ge 2\).\par
+The feasible interval has endpoints 0 and 1/3. The two isolated feasible values are 1/2 and 1.\par
+At \(x=16/\allowbreak 25\) the second separating inequality below gives a strict obstruction.\par
+All certificates use exact arithmetic. Rounded angles play no role in the proof.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Recovering one-coordinate marginals from higher-order minors}
+The marginal constraints follow from the higher-order data. For any real orthogonal matrix of order \(m\) and any \(1\le k\le m-1,\allowbreak\)\par
+\begin{equation}\sum_{\substack{|I|=|J|=k\\i\in I,\ j\in J}} T^{(k)}_{J,I}=\binom{m-2}{k-2}+\binom{m-2}{k-1}O_{ji}^{2}.\tag{1}\end{equation}\par
+\begin{proof}Take out-of-range binomial coefficients to be zero. Fix $I$ and let $V=O_{:,I}$. Cauchy--Binet and the matrix determinant lemma give \[\sum_{|J|=k}t^{\mathbf{1}_{j\in J}}\det(V_{J,:})^2=\det\bigl(V^\top[I_m+(t-1)e_je_j^\top]V\bigr)=1+(t-1)\sum_{r\in I}O_{jr}^{2}.\] Compare the coefficients of $t$ and sum over $I$ containing $i$. The term with $r=i$ occurs $\binom{m-1}{k-1}$ times, and each other term occurs $\binom{m-2}{k-2}$ times. Since each row of $O$ has unit norm, this gives (1). Applying (1) to permutation matrices and taking expectations recovers the one-coordinate marginals, because $\binom{m-2}{k-1}>0$.\end{proof}\par
+For $m=4$ and $k=2$ the right-hand side is $1+2O_{ji}^2$. The zeros $O_{12}=O_{43}=0$ exclude all permutations sending $2$ to $1$ or $3$ to $4$. Inclusion--exclusion leaves $24-6-6+2=14$ permutations.\par
+\subsection*{\raggedright\color{ink}Two short inequalities exclude all infeasible angles}
+Write $B[j,i]=\Pr\{\sigma(i)=j\}$ and $T[J,I]=\Pr\{\sigma(I)=J\}$. Denote an unordered pair $\{i,j\}$ by $ij$. Every law on $S_4$ satisfies\par
+\begin{align}T[12,12]&\le T[24,24]+B[1,2]+B[4,3],\tag{2}\\T[13,24]&\le T[34,12]+B[1,2]+B[4,3].\tag{3}\end{align}\par
+It suffices to consider a deterministic permutation outside the two exceptional events. In (2), preservation of $12$ forces $\sigma(2)=2$ and $\sigma(1)=1$. The condition $\sigma(3)\ne 4$ then forces $\sigma(3)=3$ and $\sigma(4)=4$. In (3), if $\sigma(24)=13$, then $\sigma(2)=3$ and $\sigma(4)=1$. Consequently $\sigma(3)=2$ and $\sigma(1)=4$, so $\sigma(12)=34$. Taking expectations proves both inequalities.\par
+Both exceptional events have zero probability for the proposed marginals. The differences between the left and right sides of (2) and (3) are\par
+\begin{align*}\Delta_1&=x^4-(-x^2+3x-1)^2=(2x-1)(x-1)(3x-1),\\\Delta_2&=x^2(1-x)^2-(1-x)^4=(1-x)^2(2x-1).\end{align*}\par
+\par\smallskip{\centering\noindent The first difference is positive for \(1/\allowbreak 3<x<1/\allowbreak 2\) and the second for \(1/\allowbreak 2<x<1.\)\par}\smallskip
+This eliminates all parameters of \([0,\allowbreak 1]\setminus ([0,\allowbreak 1/\allowbreak 3]\cup \{1/\allowbreak 2,\allowbreak 1\}).\) For \(x=9/\allowbreak 25,\allowbreak\) it is \(\Delta _{1}=224/\allowbreak 15625;\allowbreak\) for \(x=16/\allowbreak 25,\allowbreak\) it is \(\Delta _{2}=567/\allowbreak 15625.\) The second counterexample can be \(\theta =\)arctan\((1/\allowbreak 3),\allowbreak\) and its plane rotation satisfies \(c=4/\allowbreak 5\) and \(s=3/\allowbreak 5.\) All \(0<|\theta |<\pi /\allowbreak 8\) lie within the infeasible interval in the second paragraph, so the counterexample can approach the identity operation arbitrarily closely; specifically, \(\theta =0\) is feasible.\par
+\subsection*{\raggedright\color{ink}Feasible interval and explicit decomposition of isolated points}
+The table specifies the law on the fourteen remaining permutations. Each word gives the four images in the order $\sigma(1),\ldots,\sigma(4)$. Put\par
+\[ a=x(1-x)^2,\qquad b=x(1-x)(2x-1),\qquad z=(1-x)^2(1-2x).\]\par
+\begin{center}\begin{tabular}{rcc@{\qquad}rcc}
+\toprule
+Index & Permutation & Weight & Index & Permutation & Weight\\
+\midrule
+0&1234&$x^4$&7&3214&$b+v$\\
+1&1324&$x^3(1-x)$&8&3412&$z-u-v$\\
+2&1423&$a-u$&9&3421&$u$\\
+3&1432&$b+u$&10&4213&$a-v$\\
+4&2314&$a-v$&11&4231&$x^3(1-x)$\\
+5&2413&$2a+u+v$&12&4312&$v$\\
+6&2431&$a-u$&13&4321&$x^2(1-x)^2$\\
+\bottomrule
+\end{tabular}\end{center}\par
+\phantomsection\label{sec:argument-3}
+For all real \(u\) and \(v\) these coefficients sum to one. Summing them over permutations that map I to \(J\) recovers the squared minor of order \(|I|\). Each of the 70 identities is a polynomial identity with integer coefficients. Both free parameters cancel. A probability law results whenever all coefficients are nonnegative.\par
+For $0\le x\le 1/3$ put $u=v=x(1-x)(1-2x)$. Then $b+u=b+v=0$, $a-u=a-v=x^2(1-x)$, $z-u-v=(1-x)(1-2x)(1-3x)$ and $2a+u+v=2x(1-x)(2-3x)$ are nonnegative. At $x=1/2$ and $x=1$, set $u=v=0$ and check the entries directly.\par
+This proves sufficiency and completes the proof of Theorem A.\par
+Dimension of the affine solution space\par
+Order the pairs as 12, 13, 14, 23, 24 and 34. Form a 36 by 14 matrix A whose columns are the row-major vectorizations of the six by six pair permutation matrices.\par
+The minor with zero-based row indices 0,1,2,3,4,5,6,7,8,9,10,12 and column indices 0,1,2,3,4,5,6,7,8,10,11,13 has determinant one. The independent vectors multiplying \(u\) and \(v\) lie in the kernel. Thus A has rank 12 and the table describes the entire affine solution space. The proof of Theorem A is independent of this rank calculation.\par
+\subsection*{\raggedright\color{ink}Minimum rotation count for arbitrary angles}
+\paragraph{Theorem B.} Products of at most three Givens rotations, interspersed with arbitrary signed permutations, admit a common random-permutation representation for the squared minors of every order. For $m\ge4$, four rotations can already violate the representation at every order $2\le k\le m-2$.\par
+\paragraph{Proof of the upper bound.}\par
+Move each signed permutation to an endpoint by conjugating the intervening rotations. This merely relabels the coordinates and may reverse the sign of an angle. Squaring the minors removes the signs, and the endpoint permutations can be composed with the random permutation.\par
+Draw one edge for each rotation and decompose the graph into connected components. If a component has at most three vertices, the matrix of squared entries is doubly stochastic. The Birkhoff--von Neumann theorem realizes it by a random permutation. Complementation of minors of an orthogonal matrix then gives all other orders in this component. Independent choices on different components work simultaneously, since a block-diagonal minor vanishes if its row and column sets meet a block in different cardinalities and otherwise factors up to sign.\par
+A component on four vertices must be a tree with three distinct edges. Follow an input subset in the exterior power representation. A rotation with exactly one endpoint in the subset either preserves it or exchanges the two endpoints, with squared coefficients $\cos^2\varphi$ and $\sin^2\varphi$. If both or neither are present the subset stays fixed. Two distinct paths with the same endpoints would give a nonempty zero sum of edge incidence vectors over $\mathbb F_2$. This is impossible in a forest, by deleting a leaf. Thus no two contributing amplitudes interfere. Independently applying each transposition with probability $\sin^2\varphi$ gives the required law in every order.\par
+\paragraph{Sharpness at every interior order.}\par
+Use $O(\varphi)\oplus I_{m-4}$ at an infeasible value of $x$. Equation (1) forces the law to fix every added coordinate almost surely. For $2\le k\le m-2$ adjoin the same $k-2$ fixed coordinates to both pairs of active indices. The hypothesized law would realize the squared minors of order two of $O(\varphi)$, a contradiction.\par
+Orders $0$ and $m$ are deterministic. Orders $1$ and $m-1$ always admit a common law by the doubly stochastic decomposition and complementation. This explains the restriction on $k$.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Exact correspondence with two-qubit Pauli operators}
+For background on the relation between $\mathrm{SU}(4)$ and $\mathrm{Spin}(6)$ and the signed permutation representation of the two-qubit Clifford group, see Glaudell, Ross and Taylor, Section 3 and Lemma 4.8. We give the conventions and derivation explicitly.\par
+\[\Gamma_1=XI,\quad\Gamma_2=YI,\quad\Gamma_3=ZX,\quad\Gamma_4=ZY,\quad\Gamma_5=ZZ.\]
+Set $B_{i6}=\Gamma_i$ and $B_{ij}=-i\Gamma_i\Gamma_j$ for $1\le i<j\le5$.\par
+The five generators anticommute pairwise. The fifteen operators below are the nonidentity two-qubit Pauli labels, up to signs that disappear on squaring.\par
+Signed Pauli representatives for the coordinate pairs\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Coordinate pair ij & \(B_{ij}\)\\
+\(12\) & ZI\\
+\(13\) & \(-\mathrm{YX}\)\\
+\(14\) & \(-\mathrm{YY}\)\\
+\(15\) & \(-\mathrm{YZ}\)\\
+\(16\) & XI\\
+\(23\) & XX\\
+\(24\) & XY\\
+\(25\) & XZ\\
+\(26\) & YI\\
+\(34\) & IZ\\
+\(35\) & \(-\mathrm{IY}\)\\
+\(36\) & ZX\\
+\(45\) & IX\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+\(46\) & ZY\\
+\(56\) & ZZ\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Let $J_{ij}=E_{ij}-E_{ji}$. The assignment $J_{ij}\mapsto i B_{ij}/2$ preserves brackets. For instance $[i\Gamma_i/2,i\Gamma_j/2]=-i B_{ij}/2$ for distinct $i,j\le5$, and the remaining identities follow by anticommutation. Under the identification of $J_{ij}$ with $e_i\wedge e_j$, orthogonal conjugation acts by the second exterior power. In particular $e^{i\theta B_{ij}}$ acts by the second compound of $G_{ij}(2\theta)$. This fixes both the sign convention and the factor of two in the angles.\par
+Two different Pauli labels anticommute exactly when the corresponding edges of $K_6$ meet. The five-element cliques in its line graph are precisely the six vertex stars. Indeed three edges forming a triangle have no fourth common neighbor, and three incident edges force any further adjacent edge through their common vertex. Hence a Clifford permutes the stars and thereby the six vertices. Conversely, conjugation by $e^{i\pi B_{ij}/4}$ permutes the labels as the transposition $(ij)$ up to signs. These gates are Clifford and the transpositions generate $S_6$.\par
+It follows that a single Clifford law realizes all squared Pauli transfers if and only if a single permutation law realizes all squared second-order minors of the associated six-dimensional orthogonal action. The identity Pauli is fixed automatically.\par
+The four axes in right-to-left order are $YI=B_{26}$, $ZX=B_{36}$, $XY=B_{24}$ and $IZ=B_{34}$. The embedding $(1,2,3,4)\mapsto(2,3,4,6)$ therefore gives $O(\varphi)$ on the active coordinates and fixes the other two. Equation (1) forces those two coordinates to be fixed under any realizing law. Theorem A applies in both directions.\par
+Tensoring with identities preserves feasibility. Conversely, every positive-weight Clifford in an extension fixes every Pauli label on the spectator qubits, since those columns of the target distribution are deterministic. The spectator subspace is symplectically nondegenerate. Its orthogonal complement, the original two-qubit label space, is consequently invariant. Restricting the Clifford action to that space gives a symplectic map realized by a two-qubit Clifford. This recovers a law on the original system.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Reproducible calculations and scope}
+Run the independent verifier: node \nolinkurl{verify_compound_rotation_boundary.cjs.} Use only the Node.js built-in module. The certificate includes all 70 minor probability polynomials, 14 weight formulas, the determinant equal to 1, two witnesses, and Pauli base mapping. The verifier computes using a \(c,\allowbreak s\) integer-coefficient polynomial modulo \(c^{2}+s^{2}=1,\allowbreak\) without using floating-point tolerance or linear programming solvers; it also independently derives the multiplication phase from the explicit \(2\times 2\) Pauli matrix, and checks the elements of the 3,375 generator matrices with the 184,320 linear / symplectic relations of the 720 six-point permutation.\par
+\subsection*{\raggedright\color{ink}Relation to earlier results}
+Heyraud, (2023), Theorem III.1, and Appendix \(A/\allowbreak B\) discuss the average channel of random rotation angles that satisfies independence and symmetry conditions. Here, we present the complete probability table for each fixed angle, so counter-examples do not refute this average mapping.\par
+Drury’s earlier result concerns the convex hull of compound matrices. Here the parameter classification is restricted to four rotations. The global optimum of the shadow score over arbitrary unitaries remains open.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}Probabilistic Clifford replacement always works for three rotations and can fail for four}
+Drury gave an earlier counterexample to the general convex-combination claim about minors. The argument below addresses the minimum number of Pauli rotations. Its priority remains uncertain.\par
+Consider the matrix of squared Pauli transition coefficients of a fixed unitary. On \(n\ge 2\) qubits exactly four arbitrary-angle Pauli rotations are necessary and sufficient to produce a matrix outside the convex hull of Clifford permutations. The representation always exists on one qubit. Arbitrary Clifford gates are free, and every non-Clifford single-qubit rotation counts. This threshold concerns the stated rotation model. A T-gate threshold or a general lower bound on classical simulation requires a separate argument.\par
+\subsection*{\raggedright\color{ink}Problem and Operable Meaning}
+Let \(d=2^{n}\) and \(P,\allowbreak Q\) traverse the phase-free string Hermitian Pauli, which contains the identity. Define\par
+{\small\noindent\hspace*{1em}\(R_{U}(Q,\allowbreak P)=\operatorname{Tr}(Q\allowbreak U\allowbreak P\allowbreak U^{\dagger} )/\allowbreak d,\allowbreak M_{U}(Q,\allowbreak P)=R_{U}(Q,\allowbreak P)^{2}.\)\par}
+Desired substitution: There exist the same distributions \(\lambda _{C}\ge 0\) and \(\sum_{C}\allowbreak \lambda _{C}=1,\allowbreak\) such that \(M_{U}(Q,\allowbreak P)=\sum_{C}\allowbreak \lambda _{C}\allowbreak \cdot\) 1[ \(C\allowbreak P\allowbreak C^{\dagger} =\pm Q\) ] holds for all \(P,\allowbreak Q\) simultaneously.\par
+" "The same distribution" is a fundamental requirement; if allowing a different distribution for each input \(P,\allowbreak\) the problem degenerates. \(M_{U}\) is a doubly stochastic matrix. It can also be directly understood as the transition probabilities in the Bell basis: for the vectorized Pauli basis \(|P\rangle \rangle ,\allowbreak\) the matrix element of \(U\otimes\)conj(U) is \(R_{U}(Q,\allowbreak P),\allowbreak\) and conj represents the complex conjugate of each term. Here, it is required that the random selection by the Clifford gate precisely reproduce this complete probability table, without requiring reproduction of amplitudes or the entire quantum channel. The gate count model is fixed within the n-bit unitary circuit, excluding measurement, post-selection, discard auxiliary systems, and free non-Clifford local operations.\par
+The natural but incorrect conjecture is that all \(U\) possess such replacements. A rigorous counterexample is provided below, and it is shown that the number of Pauli rotations is minimal. The global conjecture regarding the original shadow fractions is not refuted thereby, as it only uses a specific linear function of the probability table.\par
+\paragraph{The positive result for at most three rotations.}
+\par\medskip\noindent\textbf{Theorem.}\enspace For any \(n\) and any angle, a circuit with at most three \(\exp(i\theta P)\) rotations and arbitrary Clifford gates admits the stated positive-weight representation. For any number of rotations the representation also holds under the additional hypothesis that the binary labels of the transformed axes are linearly independent. Absorbing the Clifford gates into the axes does not imply independence. For example, with identity interleavings the labels \(3,6,13,8\) have zero XOR.\par
+First, move each interlaced Clifford gate to one end using \(C\allowbreak \exp (i\theta P)=\exp (i\theta \mathrm{CPC}^{\dagger} )C;\allowbreak\) the negative sign of Pauli is absorbed into the angle. Multiplying both ends by Clifford merely permutes the rows and columns of \(M,\allowbreak\) thus maintaining replaceability. Therefore, only the pure Pauli rotation sequence needs to be studied.\par
+Linearly independent axes\par
+For the current Pauli \(Q,\allowbreak\) if \([A,\allowbreak Q]=0,\allowbreak\) the rotation remains at \(Q;\allowbreak\) otherwise\par
+\par\smallskip{\centering\noindent \(\exp (i\theta A)\allowbreak Q\allowbreak \exp (-i\theta A)=\cos (2\theta )Q+i\allowbreak \sin (2\theta )\mathrm{AQ}.\)\par}\smallskip
+The output label of the propagation path is \(Q\) plus the sum of the axis labels of each "sine branch". When the axes are linearly independent, different sets of valid branches do not merge into the same output label, so there is no cross interference in the square coefficients. Independently for each gate, choosing I with \(\cos ^{2}(2\theta )\) and \(\exp (i\pi A/\allowbreak 4)\) with \(\sin ^{2}(2\theta )\) yields exactly the same \(M\). On the path that commutes with A, both Clifford choices maintain the current Pauli, and the probabilities add up to 1. All inputs use this distribution simultaneously, so the proof is a unified replacement.\par
+\phantomsection\label{sec:argument-7}
+All relevant cases for at most three axes\par
+If the label rank is less than 3, only the following cases apply.\par
+Rank 1: All nonzero axes are identical, and rotations are combined into one operation; the previous formula directly gives the mixture of two points.\par
+If the restriction has rank two, choose an anticommuting basis \(A,B\) and extend it to a symplectic basis. In the corresponding Clifford frame all rotations act on one logical qubit. Each nontrivial transition block is the entrywise square \(O\circ O\) of the same real orthogonal \(3\times3\) matrix. Every row and column sums to one. Apply the Birkhoff decomposition once and implement each axis permutation by a single-qubit Clifford with suitable signs. The same mixture works in every spectator sector. Conjugating back gives the required mixture on all \(n\) qubits, independently of the number of rotations.\par
+Rank 2, the restricted symplectic form is zero: all axes commute. Repeated axes can be merged; if three distinct axes remain, they must be \(A,\allowbreak B,\allowbreak A+B.\)\par
+For any input \(Q,\allowbreak\) the anticommute index satisfies \(\chi (A+B,\allowbreak Q)=\chi (A,\allowbreak Q)\oplus \chi (B,\allowbreak Q);\allowbreak\) thus, exactly 0 or 2 of the three axes have valid rotations. The two valid axes are linearly independent, and no other rotations change their anticommute index. Selecting Clifford according to \(\cos ^{2}/\allowbreak \sin ^{2}\) does not result in a valid path convergence.\par
+This exhausts all the ranks and symplectic types of labels up to three rotations. Step Birkhoff can be constructed: the positive support of the doubly stochastic matrix contains a perfect match, and after removing the smallest positive element matching it, the process continues; at each step, at least one positive element is eliminated, and the process terminates after a finite number of steps. This is a classic tool, not a newly created concept in this context.\par
+\paragraph{A counterexample with four rotations.}
+Take two bits, let \(\theta =\)arctan\((1/\allowbreak 2),\allowbreak\) and set them in the order of usual right-to-left application\par
+\par\smallskip{\centering\noindent \(U = \exp (i\theta\allowbreak I\otimes Z)\allowbreak \cdot\allowbreak \exp (i\theta\allowbreak X\otimes Y)\allowbreak \cdot\allowbreak \exp (i\theta\allowbreak Z\otimes X)\allowbreak \cdot\allowbreak \exp (i\theta\allowbreak Y\otimes I).\)\par}\smallskip
+Each rotation is \((2I+iP)/\allowbreak \sqrt{5};\allowbreak\) therefore all matrix elements of \(U\) are Gaussian integers divided by 25.\par
+\par\smallskip{\centering\noindent \(\cos (2\theta )=3/\allowbreak 5,\allowbreak \sin (2\theta )=4/\allowbreak 5.\)\par}\smallskip
+To simplify the inequalities, the Pauli label uses each bit as \(I=0,\allowbreak X=1,\allowbreak Z=2,\allowbreak Y=3,\allowbreak\) and two bits combine to form \(a=p_{1}+4p_{2}\). For example: \(5=\mathrm{XX},\allowbreak 6=\mathrm{ZX},\allowbreak 13=\mathrm{XY};\allowbreak\allowbreak M_{b,\allowbreak a}\) represents the output \(b\) and the input a. All Clifford combinations satisfy the conditions\par
+{\small\noindent\hspace*{1em}\(M_{5,5} \le M_{6,6}\)\par}
+{\small\noindent\hspace*{1em}\(+\allowbreak M_{4,1} +\allowbreak M_{10,1} +\allowbreak M_{11,1} +\allowbreak M_{3,2}\)\par}
+{\small\noindent\hspace*{1em}\(+\allowbreak M_{10,4} +\allowbreak M_{9,8} +\allowbreak M_{9,12}.\allowbreak (\star )\)\par}
+For \(U\) above, all seven additional terms are zero, while\par
+{\small\noindent\hspace*{1em}\(R_{U}(5,\allowbreak 5)=81/\allowbreak 625,\allowbreak R_{U}(6,\allowbreak 6)=-31/\allowbreak 625.\)\par}
+\par\smallskip{\centering\noindent \(M_{5,5}-M_{6,6} = (81^{2}-31^{2})/\allowbreak 625^{2} = 224/\allowbreak 15625 > 0.\)\par}\smallskip
+Hence \(M_U\) lies outside the convex hull of the Clifford permutation matrices. Integer arithmetic certifies unitarity, all \(256\) transfer coefficients and the strict violation of \((\star)\). The certificate is independent of the numerical procedure used to find the separating inequality.\par
+\subsection*{\raggedright\color{ink}Short analytical proof of nine-item inequality}
+Fix a binary symplectic map \(H\) for Clifford, and denote \(a=H(1),\allowbreak b=H(2),\allowbreak c=H(4),\allowbreak d=H(8).\) If \(H(5)\ne 5\) or \(H(6)=6,\allowbreak (\star )\) holds, it is obvious. Just prove that: \(H(5)=5\) and the seven additional indicators on the right side being zero will force \(H(6)=6.\)\par
+By \(a+c=5\) and \(B(a,\allowbreak c)=0,\allowbreak\) a belongs to \{1,4,10,11,14,15\}. The first three excluded items make \(a\ne 4,\allowbreak 10,\allowbreak 11;\allowbreak\allowbreak H(4)\ne 10\) also excludes \(a=15\).\par
+Therefore, a can only be 1 or 14. The symplectic basis condition \(B(a,\allowbreak b)=B(c,\allowbreak d)=1,\allowbreak\) with all other cross pairs being zero, yields the following complete table:\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcccc@{}}\toprule
+a & \(c\) & \(b\) & Allowed \(d\) & Results\\
+\(1\) & \(4\) & \(2\) & \(8,\allowbreak 12\) & \(H(6)=b+c=6\)\\
+\(1\) & \(4\) & \(3\) & \(8,\allowbreak 12\) & Excluded by \(H(2)\ne 3\)\\
+\(1\) & \(4\) & \(6\) or \(7\) & \(9,\allowbreak 13\) & \(d=9\) or \(c+d=9,\allowbreak\) exclude\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+\phantomsection\label{sec:argument-8}
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcccc@{}}\toprule
+\(14\) & \(11\) & \(13\) & \(7,\allowbreak 12\) & \(H(6)=b+c=6\)\\
+\(14\) & \(11\) & \(3\) & \(7,\allowbreak 12\) & Excluded by \(H(2)\ne 3\)\\
+\(14\) & \(11\) & \(6\) or \(8\) & \(2,\allowbreak 9\) & \(d=9\) or \(c+d=9,\allowbreak\) exclude\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Therefore, if \(H(5)=5\) and \(H(6)\ne 6,\allowbreak\) then at least one of the seven additional indicators is 1. This shows that for each Clifford, \((\star );\allowbreak\) taking the expectation of the probability mixture yields the conclusion.\par
+\subsection*{\raggedright\color{ink}Continuous Family of Counterexamples and Exact Boundaries}
+Keep the four axes unchanged, and make all four angles equal to any \(\theta .\) Let \(c=\cos (2\theta )\) and \(x=c^{2}\) be such, and directly propagate by Pauli\par
+{\small\noindent\hspace*{1em}\(R_{5,5}=c^{4},\allowbreak R_{6,6}=-c^{4}+3c^{2}-1,\allowbreak\)\par}
+The seven penalty amplitudes vanish identically.\par
+\par\smallskip{\centering\noindent \(M_{5,5}-M_{6,6}=(2x-1)(x-1)(3x-1).\)\par}\smallskip
+The indicated witness is strictly positive on \(1/\allowbreak 3<x<1/\allowbreak 2.\) A zero value of this witness alone is inconclusive. The other witness and the constructive argument in Theorem A settle the remaining values. In particular \(x=9/\allowbreak 25\) gives the rational example.\par
+The minimum number of rotations that can obstruct a common Clifford law is four for every \(n\ge 2.\) The upper example extends by tensoring with the identity, since the symplectic restriction argument fixes all spectator labels. The proof for at most three rotations applies in every dimension.\par
+For a single qubit, the three by three matrix of squared transfer coefficients is doubly stochastic. Every permutation of the three nonidentity labels is realized up to signs by a Clifford, so the Birkhoff decomposition suffices.\par
+Moreover, every circuit whose non-Clifford rotation axes are linearly independent is replaceable. The labels in the four-rotation counterexample satisfy \(3\oplus 6\oplus 13\oplus 8=0;\allowbreak\)\par\par Test linear independence of the transported axes after absorbing all Clifford factors into the frame.
+The first possible four-way interference indeed breaks positive-weight replacement here. It follows that this specific \(U\) requires exactly four rotations in the model with free Clifford gates and arbitrary-angle Pauli rotations counted.\par
+\subsection*{\raggedright\color{ink}Consequences for the shadow measurement problem}
+The score of the localized random structure on both sides is a linear function of \(M_{U}\). Therefore, the positive theorem here, combined with the existing optimal value of Clifford for Nie, strictly implies that: for any scale and any Clifford circuit, inserting no more than three rotations at any angle Pauli does not exceed the optimal score of Clifford. The longer sequence of linearly independent axes also follows the same principle.\par
+The four-rotation counterexample rules out a convex decomposition of the entire transition table of the indicated kind. It leaves the cost of other classical algorithms open.\par
+
+The independent full verifier uses built-in Node.js functionality. It enumerates all 720 two-qubit phase permutations using the symplectic basis conditions, verifies \((\star ),\allowbreak\) and independently checks unitarity of \(U\) and 256 transition coefficients by Gaussian integer matrix multiplication. Integer polynomials verify the continuous family of counterexamples. For all 3,375 ordered choices of three axes it verifies the constructed Clifford mixture entry by entry at a rational rotation angle, for a total of 864,000 entries. The guarantee for all angles comes from the classification proof in Section 2, rather than from this set of fixed angle tests. The results and certificates.\par
+Nemkov's Eq.~(5) treats a reduction to Clifford points after averaging over independent angles. Theorem~1 and Lemmas~1--2 of Heyraud, Chomet and Tilly use symmetry of the angle distribution in a cubature formula for the averaged tensor channel. Here the angles are fixed and the retained data are the squared transition probabilities. We use standard Pauli propagation, trigonometric expansions and Birkhoff decomposition. The comparison with these works establishes the distinction between the models and carries no priority claim.\par
+\phantomsection\label{sec:argument-9}
+Simultaneous squared Pauli transfer probabilities\par
+The target matrix is \(M_{U}(Q,\allowbreak P)=[\operatorname{Tr}(\mathrm{QUPU}^{\dagger} )/\allowbreak 2^{n}]^{2}.\) One probability distribution on Cliffords must reproduce all columns \(P\) and rows \(Q\) simultaneously. A separate distribution for each \(P\) would permit more choices. This constraint concerns squared Pauli transition amplitudes, with no assertion about simulating the full channel or its classical computational cost.\par
+Absorb the free Clifford gates into the axes. With at most three rotations the binary rank is at most three. Independent axes prevent path collisions. Repeated axes on a line combine into one rotation. A nondegenerate plane reduces to one logical qubit. In an isotropic plane the three nonzero axes commute, and an input anticommutes with either zero or two of them. Each case admits a common law for all inputs.\par
+The axes in action order are $[3,6,13,8]=[YI,ZX,XY,IZ]$. Each factor is $(2I+iP)/\sqrt5$, so multiplying the four factors gives a Gaussian integer matrix divided by $25$.\par
+Seven nonnegative penalty probabilities enter the inequality. For a Clifford transformation, \(H(5)=5\) together with seven vanishing penalties forces \(H(6)=6.\) The two branches of the symplectic-basis table exhaust the remaining possibilities. Direct enumeration of the 720 permutations arising from symplectic bases gives the same upper bound of zero.\par
+In the exact counterexample \(R_{55}=81/\allowbreak 625\) and \(R_{66}=-31/\allowbreak 625.\) Seven amplitudes vanish, and the inequality is violated by 224/15625. Multiplication of Gaussian-integer matrices checks all 256 entries independently of Pauli propagation.\par
+In the equal-angle family the seven exceptional amplitudes are zero, $R_{55}=c^4$ and $R_{66}=-c^4+3c^2-1$. Their squared difference in the separating functional is $(2x-1)(x-1)(3x-1)$.\par
+The pointwise fixation of spectator labels allows the two-qubit obstruction to be embedded at any larger register size.\par
+At fixed rational angle parameters the two-qubit test enumerates 3375 ordered triples of axes, with exact nonnegative mixtures and 864000 entrywise equalities.\par
+The analytic rank classification is independent of these finite checks.\par
+The obstruction is compatible with the two-qubit shadow optimum of Nie and collaborators. It does not settle the shadow score conjecture in general. The count is for arbitrary-angle Pauli rotations, not for \(T\) gates.\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}Complete classification of angles}
+All plane rotations in the product have the same angle \(\varphi =2\theta .\) The Pauli rotation angle is \(\theta .\)\par
+The feasible set for \(x=\cos ^{2}\varphi\) is the interval [0,1/3] and the isolated points 1/2 and 1.\par
+The two deterministic event inclusions give separating inequalities after taking expectations. The marginal identity makes both penalty terms vanish, and the two strict violations exhaust the infeasible set.\par
+On the closed interval the table gives a law with \(u=v=x(1-x)(1-2x).\) At either isolated point set \(u=v=0\). Normalization, nonnegativity and agreement of every minor follow independently of the separating inequalities.\par
+The verifier checks 70 integer polynomial identities. Rational evaluations provide separate tests at the boundary.\par
+Recovery of marginals and spectator coordinates\par
+The Cauchy–Binet expansion and the rank-one determinant identity give (1) by summing over input subsets through a fixed coordinate.\par
+Since the coefficient of the squared entry is strictly positive, the marginal identity forces each spectator coordinate to be fixed almost surely.\par
+Adjoining \(k-2\) fixed coordinates to each pair reduces the proposed order-k realization to the order-two obstruction.\par
+Minimal number of rotations\par
+Signed permutations can be absorbed into relabelings and angle signs. With at most three rotations there are only the two component types in the proof of Theorem \(B\).\par
+Linear independence of the binary incidence vectors of forest edges rules out collisions of distinct contributing paths in the exterior power representation.\par
+The four-rotation construction attains the lower bound on the number of rotations needed for an obstruction.\par
+Exterior powers and Pauli operators\par
+The displayed signed basis follows directly from the five anticommuting generators.\par
+The direct check uses exact Gaussian integer Pauli matrices and all 3375 structure coefficients. The axes \(B_{26},\allowbreak B_{36},\allowbreak B_{24}\) and \(B_{34}\) act on the active coordinates in the order (2,3,4,6).\par
+Every Clifford permutes the six maximal stars of cardinality five. Conversely each coordinate transposition has a Clifford implementation.\par
+The finite calculation tests the binary linear and symplectic identities for all 720 coordinate permutations.\par
+When additional qubits are present, the spectator subspace is nondegenerate and its orthogonal complement is invariant.\par
+\subsection*{\raggedright\color{ink}Prior work}
+\(S\). \(W\). Drury gave a counterexample to the general question of Merikoski and Virtanen on compounds of unitary matrices. The failure of a convex decomposition in that general setting is established prior work.\par
+The comparison with Drury concerns the general counterexample. Attribution of the threshold at four rotations and the specific four-cycle feasibility set remains open.\par
+\phantomsection\label{sec:argument-11}
+An identity for the channel averaged over random angles, as in the work of Heyraud and collaborators, addresses a different quantity from the simultaneous squared transfer matrix at fixed angles.\par
+Scope\par
+The threshold result concerns simultaneous squared transfer probabilities. Global optimality for arbitrary unitary shadow measurements remains open.\par
+\phantomsection\label{sec:argument-12}
+For \(n\ge 2\) the least number of arbitrary-angle Pauli rotations for which simultaneous replacement by a probability law on Clifford operations can fail is 4.\par
+Treat the transfer coefficients of a unitary operation's square Pauli as a probability table, requiring the same positive weight Clifford distribution to reproduce all inputs simultaneously. By adding at most 3 rotations at any angle Pauli in any Clifford circuit, this replacement can always be achieved; with 4, a strict counterexample exists.\par
+A single-qubit can always be replaced, and two qubits are sufficient to produce a counterexample.\par
+\(U=\exp (i\theta\) IZ) \(\exp (i\theta\) XY) \(\exp (i\theta\) ZX) \(\exp (i\theta\) YI), \(\theta =\)arctan\((1/\allowbreak 2).\)\par
+A nine-term Clifford probability inequality is strictly violated, with the difference being \(=224/\allowbreak 15625.\)\par
+The upper bound construction matches the lower bound proof. The proof supports any angle, any scale, and any Clifford interspersion, and provides continuous counterexample intervals. Verification requires only integer arithmetic; no linear or semidefinite programming solvers are needed.\par
+For a linear score in the squared transition coefficients, a convex combination of Clifford permutations cannot improve on the best Clifford score. The three-rotation representation therefore gives the same upper bound for every circuit with at most three arbitrary-angle Pauli rotations and otherwise Clifford gates. The four-rotation obstruction concerns that representation. It does not imply an advantage for a particular score, a lower bound on the cost of classical simulation or a threshold for \(T\) gates.\par
+\phantomsection\label{sec:argument-13}
+For \(U(\theta)=e^{i\theta IZ}e^{i\theta XY}e^{i\theta ZX}e^{i\theta YI}\), a single probability distribution on Clifford operations reproduces all squared Pauli transition amplitudes if and only if\par
+\[\cos^2(2\theta)\in[0,1/3]\cup\{1/2,1\}.\]
+The table assigns explicit weights to fourteen permutations for every admissible parameter. Two four-term probability inequalities exclude all remaining parameters. In particular, \(0<|\theta|<\pi/8\) is infeasible, so the obstruction persists arbitrarily close to the identity.\par
+In the classical version, all minor squares of all orders can be reproduced using the same random permutation distribution, with Givens rotations up to three times for any dimension;\par
+For each \(m\ge 4\) and \(2\le k\le m-2,\allowbreak\) failure can occur as little as four times. This conclusion is supported by proofs of non-interference of forest paths and proofs of embedding four-dimensional counterexamples, without relying on dimension enumeration.\par
+\subsection*{\raggedright\color{ink}Relation to classical minor inequalities}
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Xiaotian Nie, Tao Zhang, Yadong Wu, Linghui Chen. \emph{Exact Clifford Optimality for Two-Sided Locally Randomized Classical Shadows}. \href{https://arxiv.org/abs/2610.04621}{arXiv:2610.04621}\enspace \href{https://arxiv.org/pdf/2610.04621}{Alternate link}.
+\item S. W. Drury. \emph{A counterexample to a question of Merikoski and Virtanen on the compounds of unitary matrices}. \href{https://www.sciencedirect.com/science/article/pii/002437959290296M}{Full text}\enspace \href{https://doi.org/10.1016/0024-3795(92)90296-M}{doi:10.1016/0024-3795(92)90296-M}.
+\end{enumerate}\endgroup
+\end{document}

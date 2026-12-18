@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R081. Equality testing for two heterogeneous budget lists},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R081}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Distributed computation \hfill Restricted criteria\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Equality testing for two heterogeneous budget lists\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Three large aggregate budgets and the naive cuts alone need not suffice. We give restricted criteria when all cross-list pairs are coordinatewise comparable or all are crossed.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} distributed computation, comparable and crossed pairs.}\par
+\section{Hypotheses and scope}
+The matching necessity uses \(\varepsilon \le c_0/\allowbreak \sqrt{D}\) along with the uniform small-error assumption. Comparable-list necessity has an additive \(D^{6}\) term. These are not matching bounds for arbitrary mixed lists or all fixed gaps.
+\section{Mathematical argument}
+Comparable pairs satisfy \((u_{i}-u_{j})(v_{i}-v_{j})\ge 0\) and crossed pairs satisfy the reverse inequality. Directions can vary by pair. A counterexample at \(\varepsilon =1/\allowbreak D\) passes the naive cuts. The crossed sufficient condition uses \(\Phi \ge CT\).
+\paragraph{Comparable and crossed pairs.} If both coordinates of one item are no larger than those of another, their pair weight equals the smaller product. For a crossed pair with \(u_{i} < u_{j}\) and \(v_{i} > v_{j},\allowbreak\) the weight is \(u_{i}\) \(v_{j}\). For positive coordinates this is strictly below each individual product. Summation of separate individual capacities cannot capture that loss.
+\section{Evidence and reproducibility}
+Classify each pair of senders using the sign of the product of the two coordinate differences. Check the naive cuts and the crossed constraints on the same instance.
+\par\noindent The full proofs appear in \texttt{R081.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kenny Chen, Mina Doosti, Ryan Sweke, Chirag Wadhwa. \emph{Distributed Quantum Property Testing with Quantum Carrier Pigeons}. \href{https://arxiv.org/abs/2609.08864}{arXiv:2609.08864}.
+\item Mina Doosti, Ryan Sweke, Chirag Wadhwa. \emph{Distributed Quantum Property Testing with Communication Constraints}. \href{https://arxiv.org/abs/2604.05962}{arXiv:2604.05962}.
+\end{enumerate}\endgroup
+
+\end{document}

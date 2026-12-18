@@ -1,0 +1,78 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec,adjustbox}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{RGB}{20,48,68}
+\definecolor{sea}{RGB}{5,100,98}
+\definecolor{slate}{RGB}{67,83,94}
+\hypersetup{pdftitle={Mathematical overview},pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0},colorlinks=true,linkcolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\footnotesize Computation and Complexity}
+\fancyhead[R]{\footnotesize First edition v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}
+\newcommand{\lead}[1]{\par{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\titleline}[1]{\par\noindent{\LARGE\bfseries\color{ink}#1\par}\nobreak\vspace{.5em}\nobreak}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\loc}{P_{\overline{\rm LOCC}}}
+\newcommand{\sep}{P_{\rm SEP}}
+\newcommand{\one}{P_{\to}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\begin{document}
+\titleline{Functions attaining the exact quantum query bound through 36 bits}
+
+\lead{An exact algorithm for every $N\ge5$}
+Write $w$ for the Hamming weight of the unknown $2N$-bit input. The acceptance set removes the weights $1,3,2N-3,2N-1$ from odd parity. For 100 bits it consists of the 46 odd weights from 5 to 95. The algorithm decides exactly whether
+\[
+                      \boxed{\qquad w\in\{5,7,\ldots,2N-5\}.\qquad}
+\]
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcc}
+\toprule
+model & Optimal query count & 100 input bits\\
+\midrule
+Adaptive exact quantum queries & $N$ & 50\\
+Nonadaptive exact quantum queries & $2N-1$ & 99\\
+Classical deterministic query & $2N$ & 100\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{center}
+The parallel bound follows from \href{https://arxiv.org/pdf/1111.0475\#page=18}{Montanaro, Jozsa and Mitchison, Theorem 12}. A classical adversary places four ones among the first $2N-1$ distinct queried positions, so the last bit decides acceptance. The cost counts queries only. Input-independent unitaries are unrestricted.
+
+\lead{The 36 extremal functions on 36 bits}
+A total symmetric Boolean function is determined by its values on the $2N+1$ weights. Call the label on fewer weights the minority label. For each $1\le N\le18$, a nonconstant function has exact quantum query complexity $N$ if and only if its minority label occurs precisely at
+\[
+             N-m,\ N-m+2,\ldots,N+m,\qquad 0\le m<N .
+\]
+Each $m$ allows either choice of minority label. This gives $2N$ functions.
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8\baselineskip\newpage\else\medskip\fi
+\titleline{From query amplitudes to distances between random subsets}
+
+\lead{The four lowest orders}
+For accepted weights $d,d+2,\ldots,2N-d$, start from a valid terminal state and undo the queries. Adjacent layers must receive pieces of equal norm. The high-order sign theorem reduces nonnegativity to the first $d-1$ squared norms for arbitrary $d$. At $d=5$ there are exactly four such quantities.
+
+\lead{Record the normalization using a random variable}
+The normalized amplitude of each layer is the mean product of the signs of a random subset. Theorem 3 proves that the probability of selecting the largest subset in adjacent layers is ordered, and controls the difference in the averages of the sizes of the two subsets. When the intermediate weight is sufficient, it is shown that a pair of orthogonal polynomial roots interlace. When the intermediate weight is less, the root products are directly compared.
+
+Draw two subsets independently from the same layer. Let $H_i$ be half the number of positions that belong to exactly one of the subsets. This is an integer. Make each input bit independently equal to 1 with probability $p$, and set $z=(1-2p)^2$. Averaging the original normalization identity gives
+\[
+                      1=\sum_{i=0}^k t_i(1-z)^i\,\mathbb E z^{H_i}.
+\]
+Here $t_i$ is a rescaled layer coefficient. Comparing the first three powers of $1-z$ requires only the first three factorial moments of $H_i$. When the subset size is highly concentrated, an input with exactly two negative signs sharpens the variance bound. These estimates prove positivity of the first four squared norms.
+
+\lead{Finite parameter checks}
+Theorem~6 treats large parameters analytically. For the remaining 705 parameter pairs, rational interval certificates use direct quadratic minimization on 5,640 intervals. An independent Bernstein coefficient calculation uses 7,755 intervals. Both methods cover every real point in the intervals. For Corollary~7 two implementations exclude 66,190 non-target patterns at length 36.
+
+Reversing the queries from the final state checks 8,416 squared norms. Counts of subset intersections verify 2,793 stages separately. For the general construction with $d\ge6$, low-order terms still require control. The classification at arbitrary lengths and the general promise problem remain open.
+\end{document}

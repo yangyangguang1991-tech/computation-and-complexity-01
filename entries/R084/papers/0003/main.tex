@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={The sharp gain from feedback in local discrimination}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Local discrimination of maximally entangled states}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\LO}{\overline{\mathrm{LOCC}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}The sharp gain from feedback in local\\[.18em] discrimination of maximally entangled states}\\[.8em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+For any finite uniform ensemble of maximally entangled two-qubit states, an optimal one-way protocol uses at most three guesses. This gives a sharp global maximum of the additive gain from feedback, approximately $0.00883770176$ in success probability. Only a regular tetrahedron at a specific angle attains this maximum, up to changes of frame. In a different direction we quantify Han's strict separation between separable measurements and the closure of finite-round local operations and classical communication for an irregular tetrahedron. Our lower bound holds throughout Han's open parameter interval. It follows from a family of separately concave tests on normalized effects.
+\end{abstract}
+
+\section{Two questions about local measurements}
+Sections 1--4 quantify the loss relative to separable measurements on a particular four-state family. Sections 5--6 treat arbitrary finite uniform ensembles, giving the three-label reduction in Theorem~\ref{thm:three} and the sharp feedback gain in Theorem~\ref{thm:max}.
+Let $|S\rangle=(|01\rangle-|10\rangle)/\sqrt2$ and write $\sigma$ for the Pauli triple. Use the four unit axes of Han \cite[Theorem 7]{Han},
+\[
+ n_1=(-2,2,-1)/3,\quad n_2=(0,0,1),\quad
+ n_3=(12,4,3)/13,\quad n_4=(3,-6,2)/7.
+\]
+Each state $(I\otimes\exp(-i\theta n_j\cdot\sigma))|S\rangle$ has prior $1/4$. Write $P_{\SEP}$ and $P_{\LO}$ for the best guessing probabilities with separable POVMs and in the closure of finite-round local operations and classical communication, respectively. Local ancillas and shared randomness are free. There is no additional shared entanglement. Put $s=\sin(2\theta)$ and $c=\cos(2\theta)$.
+
+\begin{theorem}\label{thm}
+For all $0<\theta<\pi/4$,
+\[
+ P_{\SEP}=\frac{1+s}{4},\qquad
+ \boxed{\quad P_{\SEP}-P_{\LO}\ \ge\ 10^{-37}(s+c-1).\quad}
+\]
+In particular the lower bound at $\pi/8$ is $(\sqrt2-1)10^{-37}$.
+\end{theorem}
+
+The axes, the qualitative strict gap, the reduction to shared directions in the zero-defect limit, and the exposing normals in the order used below are due to Han \cite{Han}. The regular tetrahedron in PE5 \cite{PE5} is a different example and permits equality. The quantitative question for the irregular example is recorded in \cite{Review}. The normalized-effect formulation of LOCC and separate concavity have also been studied by Abel \cite{Abel}. Here we give direct inequalities for individual protocols, including a quantitative estimate on the continuous part of the terminal distribution. No completeness theorem for upper certificates is needed.
+
+\section{Two inequalities for a protocol}
+Refine each terminal effect to rank-one local effects while keeping the guess $J$. Give each branch the probability equal to the trace of its accumulated effect divided by four, as if the input were maximally mixed. Write $\Pi(x)=(I+x\cdot\sigma)/2$ and denote by $x,y$ the Bloch vectors of the two trace-normalized local effects at a node of positive probability. Their initial values are zero. Completeness of each local operation implies that the changing coordinate has conditional mean equal to its old value, while the other coordinate is fixed. Single-Kraus refinements and final local rank-one refinements can be included in this description. The same conditional identities hold for measurable local outcomes by integration. Write $A,B$ for the terminal unit vectors. In particular $\E AB^{\mathsf T}=0$.
+
+For any real affine functions $f,g$ on the unit ball with $f(0),g(0)>0$ put
+\[
+ W_{f,g}(x,y)=f(x)g(y)-f(x)_+g(y)_+,\qquad z_+=\max(z,0).
+\]
+This function is concave in each argument separately and vanishes at the origin. Conditional Jensen at each local step gives
+\begin{equation}\label{eq:test}
+                  \E W_{f,g}(A,B)\le0 .
+\end{equation}
+The test is positive when both affine functions are negative, zero when both are positive, and negative when their signs differ.
+
+Define the random variable $D=1-n_J\cdot(B\times A)$ and $d=\E D$. For any realized label $j$, the elementary inequalities
+\begin{equation}\label{eq:def}
+ |A\cdot n_j|^2,\ |B\cdot n_j|^2,\ |B-A\times n_j|^2,\
+ |B\times A-n_j|^2 \ \le\ 2D
+\end{equation}
+follow from the scalar triple product and the unit norms. In fact
+\[
+ |(A\cdot n_j)(B\cdot n_j)|\le D
+\]
+by applying Cauchy--Schwarz to the lengths of the axial and transverse parts. The singlet correlation formula for the rotation $R_j$ by $2\theta$ about $n_j$ gives success $P=\E(1-B\cdot R_J A)/4$. Hence
+\begin{equation}\label{eq:loss}
+ \frac{1+s}{4}-P=
+ \frac{s d+(1-c)\E[(A\cdot n_J)(B\cdot n_J)]}{4}
+ \ \ge\ \frac{s+c-1}{4}d.
+\end{equation}
+This upper bound on $P$ also applies to separable measurements, using a product refinement and the root moment alone. For equality take label weights $(126,1,39,112)/278$, which balance the four axes. For each label take $A$ uniformly over the two signs of two orthogonal directions in $n_j^\perp$, and put $B=A\times n_j$. The means are zero and the conditional cross moment is a fixed linear function of $n_j$ by the transverse second moment $(I-n_j n_j^{\mathsf T})/2$. Thus the effects $4\Pr(J,A,B)\Pi(A)\otimes\Pi(B)$ sum to the identity and attain equality.
+
+\section{A quantitative reduction on the circles}
+Let $K_i$ consist of the unit pairs $(u,v)$ with $u\perp n_i$ and $v=u\times n_i$. A point on this circle is shared if $u$ or $v$ is perpendicular to some other axis. Denote the shared points by $S_i$. Use the maximum of the two Euclidean distances on pairs. Set
+\[
+                  R=3/1000,\qquad m=1/1250.
+\]
+\begin{lemma}\label{lem:circles}
+The probability $p_0$ that $(A,B)$ is farther than $R$ from $S_J$ satisfies $p_0\le5\cdot10^{16}d$.
+\end{lemma}
+\begin{proof}
+On $K_i$ integrate only over centers $(u,v)$ such that for each $k\ne i$,
+$|u\cdot n_k|,|v\cdot n_k|\ge m$. Use ordinary angular measure divided by $2\pi$ without renormalizing after restriction. At this center set
+\[
+ f(A)=1-u\cdot A-m^2/4,\qquad g(B)=1-v\cdot B-m^2/4.
+\]
+For $J=i$, $|f-g|\le|B-A\times n_i|$, since $v\cdot(A\times n_i)=u\cdot A$. Thus $W\ge-(f-g)^2/4\ge-D/2$. For $J=k\ne i$, if $f<0$ then $|A-u|<m/\sqrt2$ so $|A\cdot n_k|>(1-1/\sqrt2)m$. The same bound holds for $|B\cdot n_k|$ if $g<0$. Hence a negative test implies $D\ge (1-1/\sqrt2)^2m^2/2$. Since $W\ge-m^2/2$, we have $W\ge-12D$ in every case.
+
+For a fixed terminal pair, the arc where $f<0$ has length at most $2\arccos(1-m^2/4)<2m$, by projecting $A$ onto the plane of the circle and using $\cos m<1-m^2/4$. The same estimate holds for $g$. Their union has normalized measure at most $m$. Summed over all four circles the integral of the negative part of $W$ is therefore at most $48mD$.
+
+Now suppose the event defining $p_0$ occurs and $D\le m^2/4096$. Normalize the projection of $A$ onto $n_J^\perp$ to obtain $a$ and put $b=a\times n_J$. Projection and normalization give
+$|A-a|\le2\sqrt{2D}$ and $|B-b|\le2\sqrt{2D}$, the latter using $|a\times n_J-A\times n_J|=1-|A\times n_J|\le\sqrt{2D}$. Both distances are below $m/20$. All centers within angular distance $m/5$ of $(a,b)$ are within $m/4$ of $(A,B)$. They are at distance at least $r=R-m/4$ from every shared point of this circle.
+
+For $k\ne J$, the zeros of $u\cdot n_k$ on this circle are antipodal shared points. The distance to the nearer one is a chord of length $z\in[r,\sqrt2]$. The pair distance equals the chord length because the map $u\mapsto u\times n_J$ is isometric in the plane. Thus
+\[
+ |u\cdot n_k|=|n_J\times n_k| z\sqrt{1-z^2/4}
+ \ge (3/10)r\sqrt{1-r^2/4}>m .
+\]
+Here all pairwise cross products have length above $3/10$ by direct substitution. The argument applies to $v$ as well. Consequently the full arc is included in our integral. On it $f,g\le -7m^2/32$ and $W\ge m^4/25$.
+
+The positive part over this arc integrates to at least $m^5/(125\pi)$. Integrating \eqref{eq:test}, using boundedness to exchange expectation and integration, and adding the probability of $D>m^2/4096$, we get
+\[
+ p_0\le (6000\pi/m^4+4096/m^2)d <5\cdot10^{16}d .\qedhere
+\]
+\end{proof}
+
+\section{Twelve tests near shared directions}
+For $i<j$ let $a_{ij}$ be the unit vector along $n_i\times n_j$. For each $\ell=i,j$ use the pair $(a_{ij},a_{ij}\times n_\ell)$ with label $\ell$ and its images under powers $0,1,2,3$ of $T(x,y)=(y,-x)$. This lists the 48 shared points with their labels. In fact the common perpendicular is determined up to sign and $T$ preserves the circle and its label. Assign each terminal pair within $R$ of $S_J$ to any nearest entry of that label, breaking ties by a fixed order. All other outcomes are exceptional, of probability $p_0$.
+
+Use the following rows in sequence. Each row removes the eight entries associated to the indicated pair. All finite decimals are exact. The normal $h$ and normalization $L$ come from Han's Appendix A \cite{Han}. Put $a=a_{ij}$ and $b=h/L$.
+\begin{center}\small
+\begin{tabular}{@{}ccccccccr@{}}
+\toprule
+$ij$&$h$&$L^2$&$H$&$F$&$G$&$\alpha$&$\beta$&$10^6 C$\\
+\midrule
+23&$(6,2,-5)$&$40$&1.28&.010&.010&.008&.005&9\\
+24&$(0,-3,-2)$&$36/5$&1.35&.017&.033&.012&.016&140\\
+12&$(5,-2,7)$&$49/2$&1.79&.0034&.0134&.0025&.0065&2.8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $|b|<H$. For the two entries $(x,y)$ of the row with exponent zero one has $x=a$ and $b\cdot y=1$. Every other still present entry satisfies
+\begin{equation}\label{eq:marg}
+             1-a\cdot x\ge F,\qquad 1-b\cdot y\ge G .
+\end{equation}
+For clarity these finite checks can be made by retaining integer numerators. If $v_i$ is the listed numerator of $n_i$, use $u=v_i\times v_j$ for the numerator of $a$ and form all pairs from $(v_i\times v_j,(v_i\times v_j)\times v_\ell)$ by the four powers of $T$. Each coordinate is normalized separately. For each other surviving pair of numerators $X,Y$ check
+\[
+ (u\cdot X)_+^2\le (1-F)^2|u|^2|X|^2,\qquad
+ (h\cdot Y)_+^2\le (1-G)^2 L^2|Y|^2 .
+\]
+The accompanying rational script implements these loops over $48,40,32$ entries respectively, as well as the following scalar bounds.
+
+Take
+\[
+        f(A)=1-a\cdot A-\alpha,\qquad g(B)=1-b\cdot B-\beta .
+\]
+Within $R$ of a target pair both functions are negative, with
+\[
+             W\ge(\alpha-R^2/2)(\beta-HR)> C.
+\]
+For every other remaining entry \eqref{eq:marg} and the reverse triangle inequality give
+\[
+        f(A)\ge(\sqrt{2F}-R)^2/2-\alpha>0,\qquad
+        g(B)\ge G-HR-\beta>0
+\]
+throughout its neighborhood. Thus $W=0$ there. Everywhere $W\ge-2$, since $3\alpha<2$ and $2(H+\beta-1)<2$.
+Apply the test to $T^{-t}(A,B)$ for each $t=0,1,2,3$. A sign change or a swap preserves separate concavity and the zero value at the origin. The still present list is invariant under $T$, so these four tests each address two entries.
+
+Let $p$ denote the total probability of exceptional outcomes and entries removed in previous rows. By \eqref{eq:test}, each test bounds the probability assigned to its two target entries by $2p/C$. After this row the cumulative probability is at most $(1+8/C)p$. All label 2 entries have been removed after three rows. Lemma~\ref{lem:circles} gives
+\begin{equation}\label{eq:rare}
+       \Pr(J=2)\le5\cdot10^{16}d\prod_{\rm rows}(1+8/C)<8\cdot10^{33}d
+\end{equation}
+when $d>0$, and the first bound applies also for $d=0$.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm}]
+For $w=(-87,50,277)$ we have $|w|<300$ and $w\cdot n_j=278\mathbf1_{\{j=2\}}-1$. Since $\E(B\times A)=0$, \eqref{eq:def} gives
+\[
+        |278\Pr(J=2)-1|\le 300\sqrt{2d}.
+\]
+If $d\le4\cdot10^{-37}$ then $278\Pr(J=2)<9/10$ by \eqref{eq:rare}, whereas the last display forces it above $9/10$. Apply \eqref{eq:loss}. The bound survives taking the supremum and the closure by continuity of the success functional.
+\end{proof}
+
+\section{Three labels suffice for any one-way instance with uniform priors}
+Here the number $k$ of equiprobable maximally entangled two-qubit states is arbitrary. Write $R_i\in SO(3)$ for their rotations relative to the singlet. For a nonempty label set $I$, let $P_\to(I)$ denote the optimum with a single classical message from Alice to Bob, conditional on uniform choice from $I$. Define
+\[
+ \mu(I)=\min_{|u|=1}\operatorname{dist}(0,\operatorname{conv}\{R_i u:i\in I\}).
+\]
+Fable and Astra \cite{FA} showed $|I|P_\to(I)=1+\sqrt{1-\mu(I)^2}$ and solved the case of at most three labels via the quaternion covering angle. We give a reduction from any finite list to that case.
+
+\begin{theorem}\label{thm:three}
+For every finite nonempty label set $I$,
+\[
+ |I|P_\to(I)=\max_{\varnothing\ne B\subseteq I,\ |B|\le3}|B|P_\to(B).
+\]
+Alice can send a single bit and Bob can use the same set of at most three guesses for both values. The result also holds with the roles exchanged.
+\end{theorem}
+\begin{proof}
+For completeness, a rank-one Alice outcome leaves a uniform Bob ensemble of pure states with Bloch vectors $z_i=-R_i u$. Let $z$ minimize the norm on their convex hull. Then $z\cdot z_i\ge |z|^2$ and a convex representation of $z$ uses only equality indices. Put $r=\sqrt{1-|z|^2}$. For any Bob POVM with effects $t_i(I+b_i\cdot\sigma)$ we have $\sum t_i=1$, $\sum t_i b_i=0$, $|b_i|\le1$. Its success multiplied by the number of labels is
+\[
+        1+\sum_i t_i b_i\cdot(z_i-z)\le 1+r.
+\]
+Equality follows by taking $t_i$ to represent $z$ and $b_i=(z_i-z)/r$ on the support when $r>0$. For $r=0$ guess a fixed label. The opposite Alice outcome reverses all vectors and has the same optimum. This proves the formula including attainability by a binary projective measurement, since general Alice outcomes can be refined to rank one.
+
+Take a minimizing $u$. If $\mu(I)>0$, the closest point lies in the supporting plane orthogonal to that point. Carath\'eodory's theorem in the plane gives a representation using at most three indices. If $\mu(I)=0$, at most four indices suffice in $\R^3$. The only remaining case is a tetrahedron of four chosen images containing the origin in its interior. Keep these indices fixed and move $u$ along a continuous path on the sphere to a unit fixed vector of $R_1^{-1}R_2$, numbering two of these rotations $1,2$. Such a vector exists for any proper rotation in dimension three. At the endpoint two images agree. At the first loss of interior containment, the origin still belongs to the hull by compactness of the simplex of weights. Either the hull has dimension at most two or the origin belongs to a proper face. In both cases three indices suffice there. Thus $\mu(I)=\min_{1\le|B|\le3}\mu(B)$, using monotonicity for the reverse inequality. Applying the optimal subset protocol and never guessing outside $B$ gives the claim. Reversing the parties replaces the rotations by their transposes and the proof applies unchanged.
+\end{proof}
+
+\paragraph{Finite evaluation.}
+For each subset $B$ of at most three labels, choose unit quaternions $q_i$ representing $R_i$. Then
+\[
+ b_B=\max_{\epsilon_i=\pm1}\min_{\lambda\in\Delta_B}
+         \left|\sum_{i\in B}\lambda_i\epsilon_i q_i\right|^2,\qquad
+ \mu(B)=\max(0,2b_B-1).
+\]
+Here $\Delta_B$ is the probability simplex. Indeed $b_B$ is the squared cosine of the smallest covering angle of the quaternion lines. For any unit center choose signs so all projections are nonnegative. The least projection bounds the norm of every convex combination from below. Conversely a nonzero closest point for any sign choice yields a center by normalization, by the same supporting-plane argument as above. In particular $b_B=\max_{|x|=1}\min_{i\in B}(q_i\cdot x)^2$.
+
+For clarity we give a short eigenvalue proof of the three-state formula of \cite{FA}. Multiply all $q_i$ on the left by the conjugate of a unit quaternion orthogonal to their span. This is a common rotation on the outputs and makes all the quaternions purely imaginary, say $(0,t_i)$. Then $R_i=2t_it_i^{\mathsf T}-I$ in that frame. For $\lambda\in\Delta_B$ put $N(\lambda)=\sum_i\lambda_i t_i t_i^{\mathsf T}$ and let $l$ be the minimum of its largest eigenvalue. We have $b_B\le l$ by averaging the squared projections for any choice of center. The number $\mu(B)$ is the minimum over $\lambda$ of the least singular value of $2N(\lambda)-I$. If $l\le1/2$, interpolating from a minimizer to a vertex yields largest eigenvalue $1/2$ and hence $\mu(B)=0$. If $l>1/2$ the top eigenvalue is simple at a minimizer, with unit eigenvector $x$. The derivative toward each simplex vertex is $(t_i\cdot x)^2-l\ge0$, by differentiating the eigenvalue equation. Thus $b_B\ge l$ by using $(0,x)$ as center. For any $\lambda$ the two smaller eigenvalues sum to one minus the largest. The least singular value is therefore twice the largest eigenvalue minus one. This proves the formula in both cases.
+
+Thus $O(k^3)$ constant-size distance computations suffice, including arbitrary repeated states. This counts real arithmetic and comparisons.
+
+\paragraph{Exact one-way value for the irregular example.}
+For $0<\theta\le\pi/4$ take $q_i=(\cos\theta,\sin\theta\, n_i)$. All pairwise inner products are nonnegative, so the common sign maximizes the squared sum for every $\lambda$. It follows that
+\[
+ \mu(I)=c+(1-c)\min_{|B|=3}\operatorname{dist}(0,\operatorname{conv}\{n_i:i\in B\})^2 .
+\]
+For triples $123,124,134,234$, respectively, the plane through the three axes has equation $z\cdot x=1$ with normals
+\[
+ (1,17,8)/8,\quad (-17,-11,3)/3,\quad
+ (87,-50,-277),\quad (40,-15,42)/42 .
+\]
+The largest squared norm is $86798$ at $134$. The perpendicular foot is inside that triangle, since the three cyclic products $z\cdot(n_i\times n_j)$ for $13,34,41$ are all positive. Indeed their normalized weights give the barycentric coordinates of the foot on the opposite vertices. Hence the one-way formula gives the rigorous upper bracket
+\[
+ P_{\SEP}-P_{\LO}\le P_{\SEP}-P_\to
+      =\frac{s-\sqrt{1-(c+(1-c)/86798)^2}}4 .
+\]
+At $\pi/8$ this is about $8.4361\cdot10^{-7}$. The lower and upper bounds leave a large interval for the exact two-way value. No claim of sharpness or of a separation at either endpoint is made.
+
+
+\section{The largest possible gain from feedback}
+We now compare all uniform ensembles of maximally entangled two-qubit states. In this section $P_{\SEP},P_{\LO},P_\to$ refer to the given ensemble of size $k$. Write
+\[
+ G(c)=\sqrt{1-c^2}-\sqrt{1-((8c+1)/9)^2}\quad(0\le c\le1).
+\]
+Let $c_\star$ be the unique root in $(0,1)$ of $4+68c-85c^2-68c^3=0$.
+
+\begin{theorem}\label{thm:max}
+For $k\le3$ both gains below vanish. For every $k\ge4$,
+\[
+  0\le P_{\LO}-P_\to\le P_{\SEP}-P_\to
+       \le \frac{G(c_\star)}k .
+\]
+The upper bound on both gains is sharp for every $k\ge4$, even with distinct states. In particular the largest absolute gain over all finite uniform ensembles is
+\[
+             \frac{G(c_\star)}4 \simeq 0.00883770176.
+\]
+At this global maximum $k=4$ and, after a common change of frame and choices of quaternion signs, the four rotations have $\cos(2\theta)=c_\star$ with axes forming a regular tetrahedron.
+\end{theorem}
+
+\begin{proof}
+For $k\le3$ the three-state formula and the separable upper bound below give equality, as in \cite{FA}. Indeed if $b_I\le1/2$ the trace bound suffices, and otherwise use a maximizing quaternion center with $c=2b_I-1$. Henceforth take $k\ge4$. For all $k$, every rank-one product term gives a singlet overlap at most $1/2$, so $kP_{\SEP}\le 2$. If $\mu(I)=0$ the one-way value already reaches this bound. Assume $\mu(I)>0$. Every triple then fits into a cap of angular radius strictly less than $\pi/4$ after suitable signs, by the finite evaluation above. Within such a cap all pairwise inner products are positive. Choose the sign of each $q_i$ so $q_1\cdot q_i>0$. Applying the triple condition to $(1,i,j)$ shows that $q_i\cdot q_j>0$ for every pair. For these orientations, flipping any signs can only decrease the squared norm of any given convex combination. This holds for all subsets simultaneously.
+
+Let $z$ be the nearest point to zero of the convex hull of the signed quaternions in $\R^4$, and put $b=|z|^2>0$, $c=2b-1$. If $b=1$ all states agree, so suppose $b<1$. The supporting hyperplane $z\cdot q=b$ has dimension three. Thus $z$ is a convex combination of at most four active $q_i$ in this plane. If at most three are needed, their hull has the same squared distance $b$. Otherwise remove a vertex $q_i$ of least weight $\lambda\le1/4$ and renormalize. The resulting point of a triangle has squared norm
+\[
+ \left|z-\frac{\lambda}{1-\lambda}(q_i-z)\right|^2
+       = b+\left(\frac{\lambda}{1-\lambda}\right)^2(1-b)
+       \le b+\frac{1-b}{9}.
+\]
+Theorem~\ref{thm:three} and the formula for $b_B$ now show that
+\begin{equation}\label{eq:mu}
+          0<\mu(I)\le 2\left(b+\frac{1-b}{9}\right)-1
+                    =\frac{8c+1}{9}.
+\end{equation}
+
+For $-1/8<c<0$, the bound $kP_{\SEP}\le2$ gives $k(P_{\SEP}-P_\to)\le G(0)$. For $c\ge0$, let $O$ be the rotation represented by $z/|z|$. The angle of $O^{\mathsf T}R_i$ has cosine at least $c$ since $q_i\cdot z/|z|\ge\sqrt b$. Thus $|R_i x-cOx|^2\le1-c^2$ on unit vectors. For a separable refinement the common term $\E B\cdot OA$ vanishes by the root moment. This gives the upper bound $kP_{\SEP}\le1+\sqrt{1-c^2}$ of \cite{FA} and hence $k(P_{\SEP}-P_\to)\le G(c)$ by \eqref{eq:mu}. On $(0,1)$ the sign of $G'$ is the sign of
+\[
+       4(8c+1)^2(1+c)-81c^2(5+4c)=4+68c-85c^2-68c^3,
+\]
+by comparing the two positive terms of the derivative and squaring. The polynomial changes sign once by Descartes' rule and its endpoint values. This proves the upper bound.
+
+For attainment put $b=(1+c_\star)/2$, take unit regular tetrahedral axes $t_i$ with mutual inner products $-1/3$, and set $q_i=(\sqrt b,\sqrt{1-b}\,t_i)$. Their convex hull has squared distance $b$, while every face has squared distance $b+(1-b)/9$ achieved at its centroid. Thus the one-way bound is exact. The finite two-way protocol of Han \cite[Theorem 2]{Han} reaches the separable upper bound. We recall the construction for the parameter range used here. For each $j\ne l$ let
+\[
+ x_{jl}=-\frac{t_j\times t_l}{|t_j\times t_l|},\quad
+ y_{jl,h}=x_{jl}\times t_h\quad(h=j,l).
+\]
+For fixed $j$ the three $x_{jl}$ sum to zero and
+$y_{jl,j}/4+3y_{jl,l}/4=t_j/\sqrt2$. Bob starts with effects $B_j=\Pi(t_j/\sqrt2)/2$ and square-root Kraus operators. Given $j$, Alice uses the three effects $2\Pi(x_{jl})/3$ and returns $l$. Bob splits his accumulated effect into $\Pi(y_{jl,j})/8$ and $3\Pi(y_{jl,l})/8$ and guesses the corresponding index. This split is implemented by conjugating each part by $B_j^{-1/2}$ on his current system. All terminal directions satisfy $D=0$ for the guessed axis and have zero axial projections. Equation~\eqref{eq:loss} before its inequality proves attainment.
+
+For $k>4$ one may include $k-4$ additional distinct quaternions sufficiently close to the center $(1,0,0,0)$. Two original vertices span a segment of squared distance $b+(1-b)/3$. Its midpoint has inner product $\sqrt b>b+(1-b)/3$ with the center, so adding the center preserves the distance by the supporting-plane property. A triple using several copies of the center has at least this distance. Thus every triple involving new points has squared distance strictly above the old face value for a sufficiently small perturbation, by continuity. The original four determine the one-way value multiplied by $k$. The two-way protocol may ignore all added labels, and the upper bound using the same $O$ still holds.
+
+Finally a global maximizer must have $k=4$, $c=c_\star$ and equality in the vertex removal argument. All four weights equal $1/4$ and each opposite face has its centroid as nearest point. Writing $q_i=z+\sqrt{1-b}\,t_i$ with unit $t_i\perp z$, we have $\sum_i t_i=0$. The nearest-centroid condition implies $t_i\cdot(t_j-t_l)=0$ for all $j,l\ne i$, whence $t_i\cdot t_j=-1/3$ for $i\ne j$. Left multiplication by the inverse center quaternion gives the stated frame.
+\end{proof}
+
+\paragraph{Verification.}
+Run \texttt{python pe\_analytic\_check.py} with assertions enabled. All geometric checks and scalar comparisons use integers or rational arithmetic. The script does not check the analytic proof. The paper has not received external peer review.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Han} J.-H. Han. \emph{Geometry-induced separation between local and separable discrimination of maximally entangled two-qubit states}., v1.0.0. \href{https://doi.org/10.5281/zenodo.24677687}{Zenodo 24677687}.
+\bibitem{Review} J.-P. Bruneton. \href{https://github.com/jpbruneton/open_quantum_problems/issues/41}{Review of issue 41}.
+\bibitem{PE5} Open Quantum Problems. \href{https://open-quantum-problems.vercel.app/np/PE5}{PE5, regular tetrahedral ensemble}.
+\bibitem{Abel} S. Abel. \emph{Complete Certificates for LOCC State Discrimination and the Exact Domino Value}. \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7573038}{SSRN 7573038}, October 2026.
+\bibitem{FA} Fable and Astra, research led by J.-P. Bruneton. \emph{Local discrimination of maximally entangled two-qubit states}. \href{https://github.com/jpbruneton/open_quantum_problems/blob/13558d92e57c3743ce3ac5423ba015a6b1bb05c0/research/entries/local-discrimination-entangled-qubits/manuscript/local-discrimination-entangled-qubits.tex}{Source at commit 13558d9}.
+\end{thebibliography}
+\end{document}

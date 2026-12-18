@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Optimal coherent probe counts for a fixed energy constraint}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Coherent probe counts at fixed energy}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Optimal coherent probe counts\\[.22em]for a fixed energy constraint}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+
+
+
+
+\begin{abstract}
+Consider a fixed number $d$ of bosonic input modes and a fixed positive bound on the mean total photon number. We ask how many coherent amplitudes must be prescribed in order to bound the energy-constrained diamond distance between two unknown channels from pointwise trace-norm comparisons at those amplitudes. For fixed finite positive probe intensity cap and comparison tolerance $\eta$, put $H=\log(1/\eta)$ and $n\asymp H/\log H$. We prove that order $n^d\log n$ amplitudes are necessary and sufficient for a diamond distance bound of order $1/\sqrt n$. We give a uniform version for varying intensity caps up to $n^{1-\delta}$, with $\delta>0$ fixed. The upper bound recovers matrix units on pairs of photon shells whose occupation bounds have small product. The converse uses disjoint pairs of shells and binary-output channels agreeing exactly on the prescribed probes.
+\end{abstract}
+
+\section{Problem and main theorem}
+For $d\ge1$ let $A$ be the Fock space of $d$ input modes. Write $|\mathbf m\rangle$ for the Fock vectors with $\mathbf m\in\mathbb N_0^d$, and set $|\mathbf m|=\sum_i m_i$, $\mathbf m!=\prod_i m_i!$, $z^{\mathbf m}=\prod_i z_i^{m_i}$. The photon number operator $N$ and coherent projectors $C(z)$ are defined by
+\[
+ N|\mathbf m\rangle=|\mathbf m|\,|\mathbf m\rangle,\qquad
+ C(z)=|\psi_z\rangle\langle\psi_z|,\qquad
+ |\psi_z\rangle=e^{-\|z\|_2^2/2}\sum_{\mathbf m}
+       \frac{z^{\mathbf m}}{\sqrt{\mathbf m!}}|\mathbf m\rangle .
+\]
+The total mean photon number of this probe is $\|z\|_2^2$.
+
+Let $\Delta=\Phi-\Psi$ be the difference of any two quantum channels from $A$ to a common output, possibly infinite dimensional. For an energy bound $0<E<\infty$ use the convention
+\[
+ \|\Delta\|_{\diamond,E}=
+ \sup_{R,\omega_{AR}:\ \tr(N\omega_A)\le E}
+       \|(\Delta\otimes{\rm id}_R)(\omega_{AR})\|_1 ,
+\]
+where the supremum is over reference systems and joint states. We use trace norm without a factor of $1/2$. Given an intensity cap $0<L\le\infty$ and $0<\eta\le e^{-1}$ write
+\begin{equation}\label{eq:n}
+ H=\log(1/\eta),\qquad
+ \lambda=\log(e+H/L),\qquad
+ n=\max(1,H/\lambda),
+\end{equation}
+with $1/\infty=0$. All logarithms are natural unless a base is displayed.
+
+For $C_*>0$ let $M_{d,E}(\eta,L;C_*)$ be the least cardinality of a finite set $\mathcal Z\subset\{z\in\mathbb C^d:\|z\|_2^2\le L\}$ for which the following implication holds simultaneously for all channel pairs,
+\begin{equation}\label{eq:imp}
+ \max_{z\in\mathcal Z}\|\Delta(C(z))\|_1\le\eta
+      \quad\Longrightarrow\quad
+            \|\Delta\|_{\diamond,E}\le C_*/\sqrt n .
+\end{equation}
+Set the minimum to infinity if there is no such set, and regard the premise as vacuous for an empty set. The set can depend on $d,E,\eta,L$ and the desired constant. It must be fixed independently of the channels.
+
+\begin{theorem}\label{th:main}
+Fix $d\ge1$, $0<E<\infty$ and $\delta>0$. There is a constant $C_0=C_0(d,E,\delta)$ such that for every fixed $C_*\ge C_0$,
+\[
+              M_{d,E}(\eta,L;C_*)\asymp_{d,E,\delta,C_*} n^d\log n
+\]
+for all sufficiently large $n$ in the regime $0<L\le n^{1-\delta}$. The lower bound holds for all caps $0<L\le\infty$ and every fixed $C_*>0$. In the lower bound the channels have classical binary outputs and agree exactly on all prescribed probes.
+\end{theorem}
+
+In particular, for any fixed $0<L<\infty$ one may take $\delta=1/2$ for all sufficiently small $\eta$. In that case $n\asymp H/\log H$ and the setting count is of order $H^d/(\log H)^{d-1}$. The formulation with a fixed energy bound is essential. Requiring a single set to achieve a bound of order $\eta+\sqrt{E/n}$ for every $E$ allows the converse to take $E$ proportional to $n$, which is a different problem.
+
+\paragraph{Background.}
+Pereira, Zhuang and Banchi \cite[Sections VII--VIII]{PZB} raised the question of controlling energy-constrained diamond distance from coherent-state comparisons. The companion paper \cite{Diamond} gives the order $\min(2,\eta+\sqrt{E/n})$ for the worst-case distance under the premise imposed on the full coherent ball, with a finite sufficient set of order $n^{2d}$ uniform in $E$. The present problem asks how far one can reduce the size of that set for fixed energy. Our proof is self-contained and uses the coefficient representation of coherent-state process tomography \cite{RK}. The resource counted is the number of amplitudes. No finite sample guarantee for verifying trace distances at the output of an unknown channel is assumed.
+
+\section{A rectangular array of matrix units from a small grid}
+Write $E_{ab}=|a\rangle\langle b|$ in one mode. We first prove an approximation statement for all pairs with one small index and one possibly much larger index. The approximating weights may be complex. Only trace-norm comparisons on physical states appear in \eqref{eq:imp}.
+
+\begin{lemma}\label{lem:one}
+Fix an integer $p\ge1$. For $n$ sufficiently large, integers $1\le A_0\le B_0\le n$ and $0<x\le n^{-6}$, there exists a grid of $O_p(A_0 B_0)$ single-mode coherent amplitudes of squared modulus at most $x$ with the following property. Whenever $\min(a,b)\le A_0$ and $\max(a,b)\le B_0$, there are complex coefficients on the grid such that
+\begin{align}
+ X_{ab}&=\sum_z w_z C(z),\qquad
+              \|X_{ab}-E_{ab}\|_1\le C_p n^{-6p},\label{eq:unit}\\
+ \sum_z |w_z|&\le\exp\!\big(C_p B_0\log(n/x)\big).\label{eq:weights}
+\end{align}
+The grid is independent of $a,b$ within these ranges.
+\end{lemma}
+\begin{proof}
+Set $J=2A_0+p$ and $M=8B_0+2p+6$. Use the amplitudes
+\[
+ \sqrt{x y_j}\,e^{{\rm i}\theta_k},\qquad
+ y_j=\frac{3+\cos((j+1/2)\pi/(J+1))}{4}\ (0\le j\le J),\qquad
+ \theta_k=2\pi k/M\ (0\le k<M).
+\]
+Thus $y_j\in[1/2,1]$ and there are $(J+1)M=O_p(A_0 B_0)$ points. Put $\ell=a-b$, $l=|\ell|$, $s=\min(a,b)$ and $\ell_\pm=\max(0,\pm\ell)$. At a radius parameter $y\in[1/2,1]$ form
+\[
+ G_\ell(y)=\frac{\sqrt{l!}\,e^{xy}}{(xy)^{l/2}}
+       \frac1M\sum_{k=0}^{M-1} e^{-{\rm i}\ell\theta_k}
+             C(\sqrt{xy}\,e^{{\rm i}\theta_k}) .
+\]
+Inserting the coherent-state expansion retains precisely the indices $u,v\ge0$ with $u-v\equiv\ell\pmod M$. The terms with $u-v=\ell$ and $\min(u,v)\le J$ give the polynomial
+\[
+ P_\ell(y)=\sum_{t=0}^J(xy)^t
+          \sqrt{\frac{l!}{(l+t)!\,t!}}\,
+                      E_{t+\ell_+,t+\ell_-}.
+\]
+The remaining terms with $u-v=\ell$ have total trace norm at most $\sum_{t>J}x^t\le2x^{J+1}$. All other retained indices have $|u-v|\ge M-l$, hence $u+v\ge M-l$ and $\max(u,v)\ge l$. Consequently $\sqrt{l!/(u!v!)}\le1$. Their total trace norm is bounded by
+\[
+ \sum_{h\ge M-l}(h+1)x^{(h-l)/2}
+       \le C(M+1)x^{(M-2l)/2}\le C_p x^{J+1}.
+\]
+The first inequality follows by summing the geometric series and its first moment with ratio $\sqrt x\le1/2$. For the second, $(M-2l)/2\ge3B_0+p+3\ge J+2$ and $(M+1)x$ is bounded. These estimates justify termwise use of the series and show
+\begin{equation}\label{eq:alias}
+           \sup_{1/2\le y\le1}\|G_\ell(y)-P_\ell(y)\|_1
+                    \le C_p x^{J+1}.
+\end{equation}
+
+There exist real coefficients $d_{s,j}$ extracting $[y^s]P(y)$ exactly from values at the $y_j$ for every polynomial of degree at most $J$, with $\sum_j |d_{s,j}|\le84^J$. Indeed, expand in $\mathsf T_i(4y-3)$ where $\mathsf T_i(\cos t)=\cos(it)$. By discrete cosine orthogonality on these nodes, each expansion coefficient is a linear combination of the values with absolute sum at most two. The orthogonality follows by summing cosines at the indicated midpoint angles. The sum of absolute monomial coefficients of $\mathsf T_i$ is at most $3^i$ by its three-term recurrence. Replacing the variable by $4y-3$ increases this bound to $21^i$. Combining the bounds gives $2(J+1)21^J\le84^J$ for $J\ge1$. These scalar identities also hold for polynomials with trace-class coefficients.
+
+Set
+\[
+       X_{ab}=x^{-s}\sqrt{\frac{(l+s)!\,s!}{l!}}\,
+                      \sum_{j=0}^J d_{s,j}G_\ell(y_j).
+\]
+Since $l+s=\max(a,b)\le B_0$, the square root is at most $B_0^s$. Replacing $G_\ell$ by $P_\ell$ gives exactly $E_{ab}$. By \eqref{eq:alias} the error is at most
+\[
+ C_p 84^J B_0^s x^{J+1-s}
+    \le C_p84^{2A_0+p} n^{A_0-6(A_0+p+1)}
+    \le C'_p n^{-6p}
+\]
+for all sufficiently large $n$. Finally, the absolute sum of the weights is at most
+\[
+       84^J (B_0/x)^s\,\sqrt{l!}\,e^x (2/x)^{l/2}
+       \le \exp\!\big(C_p B_0\log(n/x)\big),
+\]
+using $l!\le B_0^l$ and $J=O_p(B_0)$. This proves the lemma.
+\end{proof}
+
+\section{Upper bound with an arbitrary reference}
+A channel and its extensions by identities contract the trace norm of all trace-class operators, including non-Hermitian ones. Indeed an adjoint channel is unital and completely positive, thus is an operator-norm contraction by the Schwarz inequality. Duality proves the assertion. In particular the induced trace norm of $\Delta$ and its extensions is at most two.
+
+\subsection{Choice of grids}
+Assume $n$ sufficiently large and $L\le n^{1-\delta}$. Fix
+\[
+                    p=2d+2,\qquad x=n^{-6}\min(1,L/d).
+\]
+Here $n=H/\lambda$ and $H\ge n$. Hence
+\begin{equation}\label{eq:cap}
+ \lambda\ge\log(n/L)\ge\delta\log n,\qquad
+ \log(n/x)=7\log n+\log^+(d/L)\le C_{d,\delta}\lambda,
+\end{equation}
+where $\log^+ t=\max(0,\log t)$ and we used $\lambda\ge1$. This is the only step of the proof requiring the indicated upper bound on $L$.
+
+Let $r=\lfloor c n\rfloor$ with $0<c\le1$ small depending only on $d,\delta$. Put $q_i=2^i$ for integers $i\ge0$. Let the zeroth photon shell consist of all indices $\mathbf m$ with $|\mathbf m|\le1$ and shell $i\ge1$ of all indices with $q_i/2<|\mathbf m|\le q_i$. For every ordered pair of shells with $q_i q_j\le r$, use the Cartesian product over $d$ modes of the single-mode grid in Lemma~\ref{lem:one}, with
+\[
+               A_0=\min(q_i,q_j),\qquad B_0=\max(q_i,q_j).
+\]
+All resulting coherent amplitudes have intensity at most $dx\le L$. The total number in the union is at most
+\begin{equation}\label{eq:count}
+ C_d\sum_{i,j:\ q_i q_j\le r}(q_i q_j)^d
+   =C_d\sum_{k=0}^{\lfloor\log_2 r\rfloor}(k+1)2^{dk}
+   \le C'_d r^d\log(e+r).
+\end{equation}
+
+For $\mathbf m,\mathbf k$ in such a pair of shells, every coordinate pair satisfies the hypotheses of Lemma~\ref{lem:one}, regardless of its order. Tensor the approximations to obtain $X_{\mathbf m\mathbf k}$ for $E_{\mathbf m\mathbf k}=|\mathbf m\rangle\langle\mathbf k|$. The trace norm is multiplicative on tensor products. A telescoping sum and $\|X_{ab}\|_1\le1+C_p n^{-6p}$ give error at most $C_d n^{-6p}$. Since a product of coherent projectors is a coherent projector over the modes, the absolute sum of the tensor weights is bounded by
+\[
+ \exp\!\big(d C_p B_0\log(n/x)\big)
+       \le\exp(C'_{d,\delta}\,c n\lambda)
+       \le e^{H/2},
+\]
+on fixing $c$ sufficiently small, by \eqref{eq:cap} and $B_0\le r$. The premise of \eqref{eq:imp} on these grids then gives
+\begin{equation}\label{eq:units}
+           \|\Delta(E_{\mathbf m\mathbf k})\|_1
+              \le 2C_d n^{-6p}+e^{-H/2}.
+\end{equation}
+
+\subsection{Summing over shells}
+For a joint input state $\omega$ let $P_i$ project onto shell $i$ of $A$ and act as the identity on the reference. Put $p_i=\tr(P_i\omega)$ and $u_i=\sqrt{q_i p_i}$. The energy condition yields
+\[
+              \sum_i u_i^2=\sum_i q_i p_i\le 1+2E.
+\]
+Moreover $\|P_i\omega P_j\|_1\le\sqrt{p_i p_j}$, by factoring through $\omega^{1/2}$ and using the Hilbert--Schmidt product inequality. The shell expansion converges absolutely in trace norm because
+$\sum_i\sqrt{p_i}\le(\sum_i u_i^2)^{1/2}(\sum_i q_i^{-1})^{1/2}<\infty$.
+
+For pairs with $q_i q_j>r$, use only the induced norm bound of two. Their contribution is at most
+\[
+ 2\sum_{i,j} u_i u_j K_{ij},\qquad
+ K_{ij}=\frac{\mathbf 1_{\{q_i q_j>r\}}}{\sqrt{q_i q_j}} .
+\]
+For each fixed $i$ the nonzero entries in this row form a geometric sequence of ratio $2^{-1/2}$ whose first term is at most $1/\sqrt r$. By symmetry and $2u_i u_j\le u_i^2+u_j^2$, the displayed expression is bounded by $C(1+2E)/\sqrt r$.
+
+For the retained pairs, expand in individual matrix units. Each reference block
+$(\langle\mathbf m|\otimes I)\omega(|\mathbf k\rangle\otimes I)$ has trace norm at most one by the same factorization. All retained indices have total occupancy at most $r$, so there are at most $(r+1)^{2d}$ ordered pairs. Using \eqref{eq:units} and multiplicativity of trace norm, their total contribution is at most
+\[
+                (r+1)^{2d}\big(2C_d n^{-6p}+e^{-H/2}\big)
+                    =O_d(n^{-1/2})
+\]
+since $p=2d+2$ and $H\ge n$. Combining the two estimates proves \eqref{eq:imp} for some $C_0(d,E,\delta)$, with the cardinality in \eqref{eq:count}. No dimension or energy bound on the reference is needed.
+
+\section{A matching obstruction from disjoint pairs of shells}
+Fix $C_*>0$, and let $Q=2^k$ be the largest power of two not exceeding $c n$, where for this proof
+\[
+                    c=\min(1,E^2/(4 C_*^2)).
+\]
+For large $n$ we have $Q>cn/2$. Fix $i_0\ge1$ so $q_{i_0}\ge2E$. Pair shell $i$ with shell $k-i$ for
+\[
+                       i_0\le i<k/2 .
+\]
+These pairs are disjoint and exclude the vacuum. Write $D_i$ for the dimension of shell $i$ on $A$. For $i\ge1$,
+\[
+      D_i=\sum_{h=q_i/2+1}^{q_i}\binom{h+d-1}{d-1}
+           \ge\frac{(q_i/2)^d}{(d-1)!}.
+\]
+Consider the real vector space of Hermitian operators on $A$ supported only on the off-diagonal blocks of the indicated shell pairs. A complex matrix in one direction of each pair is arbitrary and the reverse block is its adjoint. Thus the real dimension of this space is
+\[
+          2\sum_{i_0\le i<k/2}D_iD_{k-i}
+                 \ge c_{d,E,C_*} n^d\log n .
+\]
+Here $q_i q_{k-i}=Q$ for every pair and the number of pairs is of order $\log n$.
+
+Each tested state imposes one real linear equation $\tr(W C(z))=0$ on this space. If the number of tests is below its dimension, choose a nonzero solution $W$ and normalize its operator norm to one. By disjointness of the shell pairs, some block from shell $j=k-i$ to shell $i$ has largest singular value one. There are unit vectors $v_i,v_j$ in the two shells with $\langle v_i|W|v_j\rangle=1$. The diagonal blocks and all entries incident to the vacuum vanish.
+
+Use the two channels that record a classical bit with probabilities of one given by the respective effects $(I+W)/2$ and $(I-W)/2$. These effects are valid because $W$ is a Hermitian contraction. The channels agree at every tested amplitude. Put
+\[
+      a=\frac{E}{2q_i},\qquad b=\frac{E}{2q_j},\qquad
+      |\phi\rangle=\sqrt{1-a-b}\,|\mathbf 0\rangle
+                           +\sqrt a\,|v_i\rangle+\sqrt b\,|v_j\rangle .
+\]
+Both $a,b\le1/4$. The mean photon number is at most $a q_i+b q_j=E$, since $N$ preserves the shells. The output trace-norm separation on this pure input is
+\[
+           2|\langle\phi|W|\phi\rangle|
+           =4\sqrt{ab}=\frac{2E}{\sqrt Q}
+           \ge\frac{4C_*}{\sqrt n}.
+\]
+This violates \eqref{eq:imp}, proving the lower bound. The argument uses only linear testing conditions and works at any cap, including infinite cap. It even applies to any prescribed finite collection of input density operators tested without a retained reference, in place of the coherent probes.
+
+\clearpage
+\section{Scope and comparison}
+At fixed finite positive $L$, the conclusion gives both the optimal order of the setting count and the same order of distance as testing the full coherent ball by \cite{Diamond}. The logarithm in the count comes from distinct occupation scales. The matching lower bound uses a direct sum over those scales and a single input chosen after the probes have been prescribed.
+
+The present upper bound requires enough accuracy to use very small radii when extracting highly unequal matrix indices. For $L=\infty$ one has $n=H$, and the estimate \eqref{eq:cap} with a constant independent of $n$ fails. The optimal fixed-energy setting count in that regime is left open. The lower bound of Theorem~\ref{th:main} still applies. We do not address adaptive sampling with noisy tests or settings specified only to finite precision. This manuscript is a paper pending independent review. \par For unrestricted probe locations at fixed positive energy, see the scattered-point theorem in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R080/papers/0010/main.pdf}{R080, paper 0010}. The uncapped bound there is \(\Theta(H^d\log H)\).\par
+
+\begin{thebibliography}{9}
+\bibitem{PZB}
+J.~L.~Pereira, Q.~Zhuang and L.~Banchi,
+\emph{Out-of-Distribution Generalization for Learning Quantum Channels with Low-Energy Coherent States},
+PRX Quantum \textbf{6}, 040306 (2025). \hx{2502.04454v2}.
+\bibitem{RK}
+S.~Rahimi-Keshari, A.~Scherer, A.~Mann, A.~T.~Rezakhani, A.~I.~Lvovsky and B.~C.~Sanders,
+\emph{Quantum process tomography with coherent states},
+New J.\ Phys.\ \textbf{13}, 013006 (2011). \hx{1009.3307}.
+\bibitem{Diamond}
+companion paper \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R077}{R077}, \emph{Sharp energy-constrained diamond bounds from coherent probes}.
+\end{thebibliography}
+\end{document}

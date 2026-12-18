@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R106. Finite witnesses for maximal three-error correction},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.15pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R106}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-1.8ex plus -.4ex minus -.2ex}{.7ex plus .14ex}%
+ {\normalfont\large\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+ {1.5ex plus .2ex minus .1ex}{-.9em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlist[enumerate]{itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Covering and coding \hfill Specific matrices\par}
+\vspace{5pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Finite witnesses for maximal three-error correction\par}
+\vspace{5pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+The specified binary [45,26,7] and quantum [[28,4,7]] examples have syndrome covering radius six. Radius five misses targets.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} covering and coding, syndrome dimensions.}\par
+\section{Hypotheses and scope}
+Use the explicit column order in the local construction data. For Pauli syndrome evaluation exchange the \(X\) and \(Z\) halves in the symplectic pairing. The finite evidence supports these matrices without a global parameter claim.
+\section{Mathematical argument}
+At binary rank 19 the radius-five ball covers 497,501 of 524,288 syndromes. It misses 26,787, the first being 47. The 28-site Pauli construction has rank 24, with 91,939 images through weight three. At weight at most five it misses 3,486,999 syndromes, the first being 238. Both cover at radius six. The minima of the self-convolutions of the radius-three ball indicators are 100 and 20, respectively.\par Count nonzero convolution positions for coverage. Convolution values themselves count ordered decompositions.
+\paragraph{Syndrome dimensions.} A full-rank binary parity check for a [45,26] code has 19 independent rows and \(2^{19}\) syndromes. A full stabilizer check for 28 physical and four logical qubits has 24 independent generators. The syndrome counts to be covered are therefore different. In either case a single target missing at radius five proves the lower bound six.\par The self-convolution uses the indicator of the entire radius-three syndrome ball. For length 45 its minimum is \(100\), whereas the weight-three shell gives \(60\). Both minima are \(20\) for the 28-site example.
+\section{Evidence and reproducibility}
+The \nolinkurl{witness_three.json} columns are pairs \((X\) syndrome, \(Z\) syndrome) in low-bit-first check order. The \(Y\) syndrome is their XOR. To reconstruct a check row use the \(Z\) syndrome column for its \(X\) half and the \(X\) syndrome column for its \(Z\) half. The 28-qubit zero-syndrome logical witness is X0 Z1 X2 X11 Z13 X25 Y27.
+\par\noindent The full proofs appear in \texttt{R106.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+\item Isaac Barouch Essayag, Aryeh Lev Zabokritskiy (Yohananov). \emph{The Exact Second Generalized Covering Radius of Binary Primitive Triple-Error-Correcting BCH Codes}. \href{https://arxiv.org/abs/2608.07215}{arXiv:2608.07215}.
+\item Alexander A. Davydov, Stefano Marcugini, Fernanda Pambianco, Stephen Wu. \emph{Further results on binary linear covering codes and saturating sets in projective spaces}. \href{https://arxiv.org/abs/2609.16078}{arXiv:2609.16078}.
+\end{enumerate}\endgroup
+
+\end{document}

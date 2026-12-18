@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Computing the mixed Hermite threshold}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Computing the mixed Hermite threshold}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Computing the mixed Hermite threshold}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+
+\newcommand{\He}{\mathrm{He}}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}
+\begin{abstract}
+The second-order expression for testing unknown single-mode channels in the companion work \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R082}{R082} involves a supremum over an unrestricted number of different photon bands. We prove that this mixed constant is a computable real. The upper approximation uses a finite interval of thresholds, vector coefficients with bounded column norms and finitely many support tests with rigorous tails. The approximation does not assume any a priori bound on the number of bands required at a given precision.
+\end{abstract}
+
+\section{Definition and effective tails}
+Use standard Gaussian measure $\mu$, the normalized probabilists' Hermite polynomials $h_n=\He_n/\sqrt{n!}$ and real coefficients $f_n=\int f h_n\,d\mu$. For any finite list of real numbers $r_i$, positive probabilities $p_i$ summing to one, and real $f_i\in L^2(\mu)$ impose
+\begin{equation}\label{eq:conditions}
+ \supp f_i\subset[r_i,\infty),\qquad f_{i,0}=1,\qquad
+               \sup_{n\ge1}\sum_i p_i f_{i,n}^2<1.
+\end{equation}
+Write $\mix$ for the supremum of $\sum_i p_i r_i$ over all such lists, with no prescribed length. These are precisely the constraints used in \cite{Transfer}.
+
+\begin{theorem}
+The number $\mix$ is computable. In particular $1.24<\mix\le 119/48$.
+\end{theorem}
+
+Taking a single component gives $\mix\ge r_*>1.24$ by \cite[Section 5]{Threshold}. To see the upper bound consider a feasible list and take $g(x)=(1-x^2/R^2)_+^2$ for $R\ge2$. Its mean is at least $1-2/R^2\ge1/2$. The Gaussian number operator $N=-\partial^2+x\partial$ with $Nh_n=n h_n$ satisfies
+\[
+                 \|Ng\|_2\le(8+4\sqrt3)/R^2<16/R^2 .
+\]
+Indeed the absolute second derivative is bounded by $8/R^2$, with no singular term since the first derivative is continuous. Also $|xg'|\le4x^2/R^2$. By integration by parts and Cauchy--Schwarz, $\sum_{n\ge1}|g_n|\le2\|Ng\|_2$. For every $i$ with $r_i\ge R$, $\sum_n f_{i,n}g_n=0$. Multiply by $\sqrt{p_i}$ and take the Euclidean norm over these indices. Each positive-degree column has norm at most one, so
+\[
+ \Pr(r_i\ge R)\le \left(\frac{\sum_{n\ge1}|g_n|}{g_0}\right)^2
+                     \le4096 R^{-4}.
+\]
+Here $i$ is drawn with probabilities $p_i$. Integrating the minimum of this bound and one, splitting at $8$, gives $\E (r_i)_+\le 8+4096/(3\cdot8^3)=32/3$. Thus for a nonnegative objective, which suffices, $\E |r_i|\le64/3$. In particular for every integer $L\ge32$,
+\begin{equation}\label{eq:tails}
+  \Pr(|r_i|> L)\le22/L,\qquad
+  \E [r_i\mathbf 1_{\{r_i>L\}}]\le 5500/L^3.
+\end{equation}
+The second bound includes the boundary term $L\Pr(r_i>L)$.
+
+\section{Finite upper tests}
+Partition $[-L,L]$ into disjoint bins of width $h=1/L$, assigning the last endpoint to the last bin, and write $s_j$ for their left endpoints. Ignore components outside this interval. For each bin let $p'_j$ be its mass and set
+\[
+ x_{jn}=\frac{1}{\sqrt{p'_j}}\sum_{i\text{ in bin }j}p_i f_{i,n}
+\]
+with zero rows for empty bins. Put $x_n=(x_{jn})_j$. By Cauchy--Schwarz and \eqref{eq:tails},
+\begin{equation}\label{eq:bounds}
+ x_{j0}\ge0,\quad 1-22/L\le\|x_0\|^2\le1,\quad
+ \|x_n\|^2\le1\ (n\ge1),\qquad
+ \sum_i p_i r_i\le\sum_j s_j x_{j0}^2+h+5500/L^3 .
+\end{equation}
+For each bin enumerate the functions
+\[
+ g(x)=\mathbf 1_{[a,b]}(x)(x-a)^2(b-x)^2P(x),
+       \quad a,b\in\mathbb Q,\quad a<b<s_j,\quad P\in\mathbb Q[x].
+\]
+Then $\sum_n x_{jn}g_n=0$. Both $g_n$ and $\|Ng\|_2$ are computable by polynomial Gaussian integration on compact intervals. For any $m\ge1$ impose
+\begin{equation}\label{eq:constraint}
+           \left|\sum_{n=0}^{m}x_{jn}g_n\right|
+                        \le\|Ng\|_2/\sqrt m .
+\end{equation}
+This follows since $\sum_{n>m}|g_n|\le \|Ng\|_2/\sqrt m$ and $|x_{jn}|\le1$.
+
+At stage $m$ retain the first $m+1$ columns, the norm and sign conditions of \eqref{eq:bounds} and \eqref{eq:constraint} for the first $m$ functions of each bin. Make these inequalities rational by using coefficients to absolute error $(m+1)^{-3}$, rounding the right side upward within $1/m$, and adding $(m+1)^{-2}$ to it. This gives a relaxation since each coefficient of the vector is in $[-1,1]$. Compute a rational upper bound $U_{L,m}$, to within $1/m$, on the maximum of the right side in \eqref{eq:bounds}. The polynomial inequalities define a compact nonempty rational semialgebraic set. For instance, rational bisection and quantifier elimination over real closed fields suffice. Feasibility of each original list of nonnegative value yields
+\[
+                           \mix\le U_{L,m}.
+\]
+Although these finite problems need not be nested, for fixed $L$ every subsequential limit along $m\to\infty$ of near-maximizing arrays, taken coordinatewise, satisfies
+\begin{equation}\label{eq:weak}
+ \sum_{n\ge0} x_{jn}\psi_n=0
+      \qquad(\psi\in C_c^\infty((-\infty,s_j))).
+\end{equation}
+Indeed, by absolute summability of $g_n$, the relation follows first for each enumerated function. These functions approximate any such $\psi$ in the graph norm $\|g\|_2+\|Ng\|_2$. Choose an interval containing its support in the interior, divide by the boundary factors, approximate the second derivative uniformly by rational polynomials and integrate twice with rational approximations of the integration constants. Convergence in the graph norm implies convergence of Hermite coefficients in $\ell^1$, proving \eqref{eq:weak}.
+
+\section{Closing the interval}
+Fix $\delta>0$. We use the wave multiplier of \cite[Section 2]{Threshold}, as in \cite[Lemma 2.1]{Transfer}. Take an even smooth nonnegative probability density supported in $(-\delta,\delta)$ and let $d_n$ be its cosine transform at $\sqrt n$. Then $d_0=1$, $\beta=\sup_{n\ge1}|d_n|<1$ and $|d_n|$ decays faster than any inverse polynomial. For every limiting array in \eqref{eq:weak} the functions
+\[
+                     v_j=\sum_n d_n x_{jn}h_n
+\]
+belong to $L^2(\mu)$ and are supported in $[s_j-\delta,\infty)$. In fact pairing $v_j$ with a compact smooth test below $s_j-\delta$ amounts to pairing the corresponding row in \eqref{eq:weak} with its wave-smoothed test. This latter test is smooth by rapid spectral decay and still compactly supported below $s_j$ by finite propagation.
+
+Choose $L$ so large that $P=\|x_0\|^2\ge1-22/L>\beta^2$ for all limiting arrays. Discard zero-mean rows and use
+\[
+             p_j=x_{j0}^2/P,\qquad f_j=v_j/x_{j0},
+                        \qquad r_j=s_j-\delta .
+\]
+The column sums in \eqref{eq:conditions} are at most $\beta^2/P<1$. Hence $\sum_j s_j x_{j0}^2\le P(\mix+\delta)\le\mix+\delta$. By a diagonal subsequence of optimizers along a limsup, compactness of every coordinate interval now shows
+\[
+    \limsup_{m\to\infty} U_{L,m}
+                  \le\mix+\delta+L^{-1}+5500/L^3 .
+\]
+Taking the infimum over all $L,m$ therefore gives exactly $\mix$.
+
+For lower approximations enumerate all finite lists of rational probabilities and thresholds and the same rational polynomial test family on intervals strictly above each chosen threshold. Normalize each profile by its positive mean, dovetailing over strict positivity tests. Verify the strict constraints for degrees $1,\ldots,m$ by increasing precision. For every degree above $m$ it suffices that $\sum_i p_i\|Nf_i\|_2^2/(m+1)^2<1$. This procedure reaches arbitrarily close to $\mix$. Indeed any strictly feasible finite list can first be approximated in $L^2$ using smooth compact profiles in the open half-lines, and next by the indicated polynomial family. The single strictly positive margin is stable under small changes in the profiles and probabilities, since the error of every coefficient is bounded by its $L^2$ error. Rational thresholds can be chosen slightly below the original ones. For each of these polynomial lists the final tail test succeeds for sufficiently large $m$.
+
+Run the upper and lower searches in parallel until their certified endpoints are within the requested tolerance. The preceding limits guarantee termination. This proves computability. It gives no practical bound on the size of the finite optimization problems, and leaves open whether a mixture improves the optimum over one band.
+
+
+\section{A common quadratic bound for all bands}
+We improve the tail-integral estimate $32/3$ to $\mix\le119/48$. Set $w_1=3/4$, $w_2=1/6$ and $w_n=1/(8n(n-1))$ for $n\ge3$. For every normalized profile supported on $[r,\infty)$ we claim
+\begin{equation}\label{eq:price}
+             r\le 3/2+\sum_{n\ge1} w_n |f_n|^2 .
+\end{equation}
+Indeed averaging this inequality and applying \eqref{eq:conditions} gives $3/2+3/4+1/6+1/16=119/48$.
+
+Suppose $r>3/2$ and put $g(x)=(r-x)_+^2$, $P=\mu((-\infty,r])$, $d=\varphi(r)/P$ for the standard Gaussian density $\varphi$. Gaussian integration by parts gives
+\[
+ g_0=P(r^2+1+rd),\quad g_1=-2P(r+d),\quad g_2=\sqrt2 P,\quad
+ \sum_{n\ge3}n(n-1)g_n^2=4P(1-P).
+\]
+For the last identity apply Parseval to the weak second derivative $2\mathbf 1_{x<r}$ and remove the square of its mean. Since $\langle g,f\rangle=0$ and $f_0=1$, Cauchy--Schwarz gives
+\[
+ g_0^2\le
+ \left(\sum_{n\ge1}w_n f_n^2\right)
+ P^2\left(\frac{16}3(r+d)^2+12+32\frac{1-P}{P}\right).
+\]
+We have $\varphi(r)\le\varphi(3/2)<13/100$ (use $\pi>3.14$ and the degree-six Taylor lower bound for $e^{9/8}$). Integrating $x\varphi(x)/r$ on the right tail gives $1-P\le\varphi(r)/r$. Thus $d<3/20$ and $(1-P)/P<1/10$. Also
+\[
+               \frac{r+d}{r^2+1+rd}
+              =\frac{r+d/(r^2+1+rd)}{r^2+1}
+              \le\frac{r+1/20}{r^2+1}.
+\]
+
+Therefore \eqref{eq:price} follows from the polynomial inequality
+\[
+ (r^2+1)^2-(r-3/2)\left(\tfrac{16}3(r+1/20)^2+\tfrac{76}5\right)>0 .
+\]
+Writing $t=r-11/4$, the left side equals
+\[
+ (t^2+17t/6)^2+\frac{1013}{360}t^2-\frac{191}{1200}t
+                         +\frac{39355}{19200}.
+\]
+The remaining quadratic has negative discriminant and positive leading coefficient. For $r\le3/2$ the claim is automatic. This upper bound concerns mixtures of arbitrarily many components. The tighter one-component comparison in the companion spline certificate does not by itself bound this larger supremum.
+
+\begin{thebibliography}{9}
+\bibitem{Threshold} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R083}{R083}. \emph{A Hermite threshold for hiding photon exchange}.
+\bibitem{Transfer} Yang-Guang Yang. \emph{A second term for testing unknown channels}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R083/papers/0007/main.pdf}{R083, paper~0007}.
+\end{thebibliography}
+\end{document}

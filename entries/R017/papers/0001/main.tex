@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,fancyhdr,xcolor,microtype}
+\usepackage[margin=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{RGB}{18,45,68}
+\definecolor{teal}{RGB}{0,99,96}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={Yang-Guang Yang}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Computation and Complexity\quad / \quad First edition}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\fancyfoot[R]{\small\thepage}
+\raggedbottom\setlength\parindent{0em}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\quad}
+\newcommand{\arxiv}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\heading}[1]{{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}{\small Yang-Guang Yang\quad $\cdot$\quad First edition\quad $\cdot$\quad CC BY 4.0\par}\medskip}
+\newcommand{\record}{\href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R017}{R017}}
+\hypersetup{pdftitle={Perturbations in a lifted cone}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\heading{Perturbations in a lifted cone}
+\section{\href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R017}{R017}. Perturbation in a lifted cone}
+The correct reference is \href{https://arxiv.org/pdf/2501.07413v3\#page=11}{Au and Tuncel, arXiv:2501.07413v3, Lemma 13}, with Proposition 20 and Theorem 21 for the application. We separate a sign in the displayed proof from the status of the paper's theorems. The lower-bound framework belongs to the cited work.
+
+Let $P\subseteq[0,1]^N$ be nonempty, closed, convex and downward closed. Let $P_I$ be its full-dimensional integer hull, and $c^\top x\le c_0$ a facet. Write $d=\chi_D$, $0<s=c^\top d<c_0$, $c'=(-c_0,c)$. Let $T$ be the tight integral points. Define $u=\sum_{z\in T}(1,z)$ and $u_{i=b}$ by restricting to $z_i=b$. In $K_r=\operatorname{cone}(\mathrm{LS}_+^r(P))$ assume $u_{i=1}-\eta(1,d)$ feasible for $i\in D$, and $u_{i=0}-\eta(1,d)$ feasible for $i\notin D$, for some positive $\eta$ per hypothesis. Convexity allows a common sufficiently small value.
+
+Put $Y_0=\sum_{z\in T}(1,z)(1,z)^\top$ (column-vector convention) and
+\[
+ Y=Y_0+\varepsilon
+ \begin{pmatrix}-s/c_0&-d^\top\\-d&-dd^\top\end{pmatrix}
+ -\varepsilon^2(s/c_0)e_0e_0^\top.
+\]
+The top-left perturbation uses $1+\varepsilon$. The printed $1-\varepsilon$ gives $c'^\top Ye_0=-\varepsilon^2s<0$, still inside the valid half-space. With the indicated change $c'^\top Ye_0=\varepsilon^2s>0$.
+
+\lead{Positive definiteness}Symmetry and $\operatorname{diag}(Y)=Ye_0$ are immediate. The facet condition gives $\ker Y_0=\spn(c')$. Direct substitution yields $c'^\top Yc'=\varepsilon s((1-\varepsilon)c_0-s)$. In the orthogonal splitting at that kernel the complementary block stays positive definite with bounded inverse, the cross block is $O(\varepsilon)$, and the kernel block has strictly positive linear coefficient. The Schur complement thus has a positive linear term and $O(\varepsilon^2)$ remainder.
+
+\lead{All cone columns}Let $\eta_0=\varepsilon[1-(1+\varepsilon)s/c_0]\ge0$. For $i\in D$, $Ye_i=u_{i=1}-\varepsilon(1,d)$ and $Y(e_0-e_i)=u_{i=0}+\eta_0e_0$. For $i\notin D$, $Ye_i=u_{i=1}$ and $Y(e_0-e_i)=u_{i=0}-\varepsilon(1,d)+\eta_0e_0$. The assumptions and $0\in P_I$ put every column in $K_r$. Hence $Ye_0\in K_{r+1}$ violates the facet.
+
+The normalized $u$ lies in the relative interior of the integer facet. If on the boundary of the next relaxation, its supporting hyperplane must also support the full-dimensional integer hull there and have outward normal a positive multiple of $c$. The outside point just obtained excludes this. Thus $u$ is interior to the homogenized cone, so $u-\eta(1,d)$ remains feasible for small positive $\eta$ and violates by $\eta(c_0-s)$.
+
+\lead{Six-vertex check}At $\varepsilon=1/10$ the printed and corrected signs yield respectively $2780/1391<2$ and $2780/1389>2$. The archived integer matrix test checks seven leading principal minors and twelve cone columns. This local argument leaves the surrounding family assumptions and any upper-bound induction to be assessed separately.
+
+\end{document}

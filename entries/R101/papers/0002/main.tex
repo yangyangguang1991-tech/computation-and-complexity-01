@@ -1,0 +1,83 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec,adjustbox}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{RGB}{20,48,68}
+\definecolor{sea}{RGB}{5,100,98}
+\definecolor{slate}{RGB}{67,83,94}
+\hypersetup{pdftitle={Mathematical overview},pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0},colorlinks=true,linkcolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\footnotesize Computation and Complexity}
+\fancyhead[R]{\footnotesize First edition v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}
+\newcommand{\lead}[1]{\par{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\titleline}[1]{\par\noindent{\LARGE\bfseries\color{ink}#1\par}\nobreak\vspace{.5em}\nobreak}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\loc}{P_{\overline{\rm LOCC}}}
+\newcommand{\sep}{P_{\rm SEP}}
+\newcommand{\one}{P_{\to}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\begin{document}
+\titleline{Every dimension from 512 to 2,048 is attainable}
+
+\lead{The exact answer on 15 qubits}
+For 15 physical qubits subject to at most one bit flip at an unknown position, the maximum code dimension is $2{,}048$. A code one dimension smaller can already be maximal. Two constructions demonstrate this obstruction. For the class described below by binary affine partitions, the table specifies the entire dimension spectrum.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{rrrl}
+\toprule
+Qubits & Minimum maximal dimension & Maximum dimension & Intermediate dimensions\\
+\midrule
+15 & 512 & 2,048 & All 1,537 integers can be reached\\
+31 & 8,388,608 & 67,108,864 & All 58,720,257 integers can be reached\\
+$2^t-1$ & $4N/n^2$ & $N/n$ & Every integer can be represented\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{center}
+Here $t\ge4$, $n=2^t$ and $N=2^{n-1}$. The dimension counts orthogonal logical states. A code is maximal when no strictly larger subspace containing it corrects the same errors.
+
+\lead{What kind of codes are restricted by the table?}
+Simultaneously diagonalize the bit flips in the Fourier basis. Partition \emph{all} binary basis labels into disjoint affine subspaces over the binary field. On each part choose a normalized, equal-modulus superposition with arbitrary phases. These vectors span the code. To test maximality we allow arbitrary complex extensions, including vectors supported on several parts.
+
+Every dimension in the table admits a logical basis of stabilizer states. The dimension need not be a power of two. The code may contain no computational basis vector.
+
+\lead{Limits of the lower bound}
+Removing the partition hypothesis preserves attainability but invalidates the lower bound. A joint eigenvector alone can be maximal, since the prescribed flip eigenvalues determine its line. The error model consists of the identity and the single-site $X$ operators and their linear span. It excludes arbitrary phase errors.
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8\baselineskip\newpage\else\medskip\fi
+\titleline{Filling both gaps}
+
+\lead{A classic test that is both necessary and sufficient}
+Express the identity and the flips as sign characters in the free variables of each part. Error correction requires their $n$ linear coefficients to be pairwise distinct. Maximality requires every coefficient to be a sum of two of them. A missing character multiplies the original superposition into a new admissible direction. If every sum occurs, orthogonality excludes every new direction.
+
+This is the syndrome criterion for a linear code of covering radius at most two. At most $1+\binom n2$ distinct sums are available. Each part has size a power of two and hence at most $n^2/4$. Covering $N$ labels thus requires at least $4N/n^2$ parts.
+
+\lead{Move from the lower bound to the upper bound}
+Each level uses two adjacent part sizes. Independent decompositions into eight, six, five or four parts realize all counts at that level except the count one below its upper endpoint. At length 15 these two exceptions are $1{,}023$ and $2{,}047$. The table gives the part counts for their constructions.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{rrrrr}
+\toprule
+Codeword dimension & Groups of 16 & Groups of 32 & Groups of 64 & Total coverage\\
+\midrule
+1,023 & 2 & 1,019 & 2 & 32,768\\
+2,047 & 2,046 & 1 & 0 & 32,768\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{center}
+
+The construction of dimension 1,023 acts at two disjoint locations, adding one group in one place and removing two in the other. The construction of dimension 2,047 repartitions into seven groups a space originally divisible into eight. Starting at page 9, the original paper also gives another triangle counterexample, a general extension criterion and a positive result for paired coordinates. The supplement supersedes the original provisional range in the lower half of the interval.
+\end{document}

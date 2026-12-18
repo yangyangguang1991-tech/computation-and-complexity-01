@@ -1,0 +1,603 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Distributed inner product estimation with classical and quantum messages}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Distributed inner product estimation}
+\fancyhead[R]{\small\color{ink}CC-01 \quad v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dt}{d_{\rm tr}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\newcommand{\HS}{\mathrm F}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\I}{I}
+\newcommand{\Prob}{\mathbb P}
+\linespread{0.98}
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\emergencystretch=2em
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity \quad / \quad Vol. 1}}\\[1.3em]
+{\LARGE\bfseries\color{ink}Distributed inner product estimation with\\[.15em] classical and quantum messages}\\[.9em]
+{\small Yang-Guang Yang \qquad CC-01 \quad v1.0.0}
+\end{center}
+
+\begin{abstract}
+How many senders must each sacrifice one quantum system to estimate the inner product of two states? We determine the minimax order for simultaneous communication with public randomness, including independent entanglement between each sender and the referee. The proof combines the variance of a block swap statistic with two different priors for the converse. For limited public randomness we obtain a further lower bound by a constrained matrix walk and a matching constant-accuracy construction in part of the parameter space. In particular the deterministic-encoder-schedule rate is sharp for effective communication parameter at most the square root of the input dimension. All rates concern copies, without a bound on computational cost.
+\end{abstract}
+
+\section{Question and answer}
+Consider the two-input extension proposed in Section 1.5 of \cite{CDSW}. Each of $T/2$ senders has one fresh copy of $\rho$ on $\mathbb C^D$, and each of the remaining $T/2$ has one copy of $\sigma$. Each sends a classical letter in $[k]$ and a quantum register of dimension $q$. There is no feedback or communication among senders. Encoders may differ across senders. A public random variable independent of the states is known to all parties. Private coins are absorbed into channels. The referee may measure the messages jointly. We require
+\[
+ \Pr\{|\widehat z-\tr(\rho\sigma)|\le\eps\}\ge 2/3
+\]
+for every pair of density matrices, with probability over the whole protocol. For purity all $T$ inputs are copies of the same unknown state. Integer rounding, including an even total in the two-state problem, is immaterial to the bounds.
+
+In the base model there is no entanglement. We also allow the protocol to supply a separate pure bipartite resource of Schmidt rank at most $e$ to each sender and the referee. The dimensions and alphabet sizes are positive integers. Resources are independent of the input and are a product across edges given the seed. The choices are part of the protocol, known to the parties. No two senders share a state. Local ancillas are free. Classical mixtures of such resources do not improve the public-coin rate. For the short-seed converse we require product resources conditional on that seed, allowing independent local mixtures by giving the referee the separate preparation flags in the information bound. We take $D\ge2$, $kq\ge2$, $e\ge1$ and set
+\[
+ K_e=\min\{D^2,kq^2,Dqe\},\qquad K=K_1 .
+\]
+A constant message ($kq=1$) leaves even an entangled referee with no information by no signalling.
+
+\begin{theorem}\label{th:main56}
+For $0<\eps\le1/1024$ the optimal total number of senders with unrestricted public randomness for both inner product and purity estimation is
+\[
+ \boxed{\displaystyle \Theta\left(\max\left\{\frac1{\eps^2},
+       \frac{D}{K_e\eps^2},\frac{D}{\sqrt{K_e}\,\eps}\right\}\right).}
+\]
+The constants are universal. A finite seed of unspecified size suffices.
+\end{theorem}
+One classical bit gives order $D/\eps^2$. With a full basis outcome and no quantum register one recovers $\max\{\eps^{-2},\sqrt D/\eps\}$. Sending the full state gives $\eps^{-2}$. As another example, $q=1$, $k=D^2$ and $e=D$ also attain the last rate.
+
+The two-laboratory LOCC problem of Anshu, Landau and Liu \cite{ALL} already gives the full classical basis endpoint. A total budget of communication between laboratories \cite{AS}, bounded measurement memory \cite{GHYZ} and two-copy reset memory \cite{LLTQL} are different restrictions. Here the cap is per sender, the entire input at that sender is one copy, and collective processing at the referee is unrestricted. We use the small-error convention stated in the theorem. No priority claim is made concerning overlapping special cases.
+
+For seed support at most $R$ we prove an additional lower bound in Theorem~\ref{th:seedwalk56}. The proof also holds with $K_e$ in place of $K$. Theorem~\ref{th:shortupper56} gives a complementary construction. For example, at fixed small accuracy, $K\le\sqrt D$ and $e=1$, the optimal rate is
+\[
+ \Theta_\eps\left(\frac D{\sqrt K}\max\left\{1,\sqrt{\frac D{KR}}\right\}\right).
+\]
+A fixed schedule is $R=1$. This statement does not require a uniform prior on the seed for the lower bound.
+
+\section{A pair of channel inequalities}\label{sec:channel56}
+Let $H_0=I,H_1,\ldots,H_{D^2-1}$ be a basis of the real vector space of Hermitian matrices, orthonormal under $\tr(AB)/D$, and $H(x)=\sum_{a>0}x_aH_a$. For the effective channel $\Lambda$ to the referee (including its half of the resource) write $\omega=\Lambda(I/D)$ and $B_a=\Lambda(H_a/D)$. Define the real positive semidefinite Gram matrix
+\[
+ F_{ab}=\tr(\omega^{-1/2}B_a\omega^{-1/2}B_b),\qquad a,b>0,
+\]
+with inverses on the support. All outputs are supported there by domination at the input. Including the index zero gives $\widetilde F=1\oplus F$.
+
+\begin{lemma}\label{lem:budget56}
+$0\preceq F\preceq I$ and $\tr\widetilde F\le K_e$. Moreover for any two channels $i,j$ with largest output block of channel $j$ of size $s_j$,
+\[
+ 1+\tr(F_iF_j)\ \le\ s_j\,\rank(\omega_i).
+\]
+The last inequality needs no hypothesis on the origin of the channels.
+\end{lemma}
+\begin{proof}
+Write $B=\Lambda(H(x)/D)$. In an eigenbasis of $\omega$, the arithmetic-geometric mean inequality bounds the quadratic form by $\tr(B\omega^{-1}B)$. This is at most $\tr\Lambda(H(x)^2/D)=\|x\|^2$ by the Schur complement of the positive two-by-two block matrix obtained from the input column $(I,H(x))^\top$ times its adjoint divided by $D$.
+
+For the pair inequality let $\Phi$ be the normalized maximally entangled projector and let $J=(\Lambda_i\otimes\overline{\Lambda_j})(\Phi)$, where the conjugate channel conjugates the Kraus matrices. The expansion $\Phi=D^{-2}\sum_{a\ge0} H_a\otimes\bar H_a$ gives
+\[
+ 1+\tr(F_iF_j)=\|W^{-1/4}JW^{-1/4}\|_{\rm F}^2,\quad
+ W=\omega_i\otimes\bar\omega_j .
+\]
+Diagonalize the second marginal by blocks. Write $J_{bc}$ for the resulting operator entries on the first output and $t_b=\tr J_{bb}>0$ for the retained eigenvalues. Set $A_{bc}=\omega_i^{-1/4}J_{bc}\omega_i^{-1/4}$. Positivity factors $A_{bc}=A_{bb}^{1/2}L A_{cc}^{1/2}$ with $\|L\|_{\rm op}\le1$, by the Schur complement and a limit. Schatten H\"older gives $\|A_{bc}\|_{\rm F}^2\le\|A_{bb}\|_{\rm F}\|A_{cc}\|_{\rm F}$. Sum within each classical block, using Cauchy--Schwarz on at most $s_j$ entries, to bound the displayed norm squared by
+\[
+ s_j\sum_b\frac{\|A_{bb}\|_{\rm F}^2}{t_b}
+ \le s_j\sum_b\tr(\omega_i^{-1}J_{bb})=s_j\rank\omega_i .
+\]
+Here $\|A_{bb}\|_{\rm F}^2\le\tr(\omega_i^{-1}J_{bb}^2)$ by the same arithmetic-geometric mean bound and $J_{bb}^2\preceq t_b J_{bb}$. For a pure resource, defer the referee's local processing until all messages arrive and compress its half to the Schmidt support. Thus each block has size at most $qe$. Taking $i$ the identity channel gives the bound $Dqe$ on the full trace. The bound $D^2$ follows from contraction.
+
+For the remaining bound, let $C_c$ be the unnormalized Choi matrix of output letter $c$, with input reference $A$, transmitted register $Q$ and receiver's share $E$. Write $\tau$ for the initial marginal on $E$. No signalling and trace preservation give
+\[
+ \tr_A C_c=D\omega_c,\qquad \sum_c\tr_Q C_c=I_A\otimes\tau .
+\]
+Pinching in $Q$ dominates a positive matrix up to the factor $q$ (apply Cauchy--Schwarz to the $q$ components of a vector). Consequently $C_c\preceq q I_A\otimes I_Q\otimes\tau$ with the tensor factors in their indicated positions. Expanding $C_c=\sum_a H_a^\top\otimes B_{a,c}$ and replacing one positive factor in a trace gives
+\[
+ \tr\widetilde F=\frac1D\sum_c\tr\big[C_c(I\otimes\omega_c^{-1/2})
+ C_c(I\otimes\omega_c^{-1/2})\big]
+ \le q\sum_c\tr[(I_Q\otimes\tau)\Pi_{\omega_c}]\le kq^2 ,
+\]
+where $\Pi$ denotes support projection. For a flagged mixture apply the bounds before averaging, since the flags can increase the dimension. The full Gram is the probability-weighted average of the individual Grams. This also follows for general mixtures by finite-dimensional convex decomposition of a state of bounded Schmidt number, or by conditioning on the independent flags before the joint measurement.
+\end{proof}
+
+
+
+\section{Three obstructions to estimation}
+It suffices to lower bound purity, using identical inputs on both sides. Work conditionally on the public seed $s$. Let $F_s=T^{-1}\sum_i F_{si}$ be the mean Gram. The trace distance used for indistinguishability is $\|\cdot\|_1/2$. Distance below $1/3$ contradicts the test obtained from an estimator on two hypotheses separated in purity by more than $2\eps$.
+
+\paragraph{Sampling error.}
+Use two commuting states with binary probabilities $3/4$ and $3/4+4\eps$ for the first outcome. Purities differ by at least $4\eps$, and the classical relative entropy per observation is $O(\eps^2)$ by the chi-square bound. The protocol could be simulated given the classical samples. Pinsker's inequality gives $T=\Omega(\eps^{-2})$.
+
+\paragraph{A local perturbation.}
+Draw a Haar unit vector $v$ independently of the protocol and set $H(x)=Dvv^*-I$, $\rho_p=(I+pH(x))/D$. By the symmetric two-copy moment,
+\[
+ \E xx^\top=I/(D+1),\qquad
+ \tr(\rho_p^2)=1/D+(1-1/D)p^2.
+\]
+Compare $p_0=1/2$ and $p_1=1/2+4\eps$, even revealing $v$ to the referee after encoding. The gap is strictly greater than $2\eps$. The null one-message output $\omega_0$ dominates $\omega/2$. For the difference $B$ of the two outputs,
+\[
+ \tr(\omega_0^{-1/2}B\omega_0^{-1/2}B)
+ \le 2(4\eps)^2 x^\top F_{si}x .
+\]
+Indeed $\omega_0^{-1/2}\preceq\sqrt2\,\omega^{-1/2}$ and the vectorized quadratic form uses the tensor product with the transpose, preserving the order on both factors. For arbitrary states $Z,W$ on the null support with $W$ the null, Schatten H\"older gives
+\[
+ \|Z-W\|_1^2\le
+ \|W^{-1/4}(Z-W)W^{-1/4}\|_{\rm F}^2
+ =\tr(W^{-1/2}Z W^{-1/2}Z)-1 .
+\]
+On products the trace factorizes. Thus the squared trace norm is at most $\exp(32T\eps^2 x^\top F_sx)-1$. The mean of $x^\top F_sx$ over $v$ is at most $K_e/(D+1)$. Use Markov at $100$ times this bound, and the trivial distance one on the exceptional set. If $T<cD/(K_e\eps^2)$ for sufficiently small absolute $c$, the average distance is below $1/3$.
+
+\paragraph{An unknown direction.}
+Compare $I/D$ to the mixture of $\rho_p^{\otimes T}$ for the same prior with $p^2=8\eps$. This time $v$ is hidden. At a fixed seed, restrict the prior for the distance calculation only to the event
+\[
+ G_s=\{\|F_sx\|\le100\sqrt{K_e/D}\}.
+\]
+Its probability is at least $1-10^{-4}$ since $\tr F_s^2\le K_e$. This costs at most $10^{-4}$ in distance at that seed. The actual prior is independent of the seed. For two independent good draws the product sandwich trace has factors $1+p^2x^\top F_{si}x'$, all nonnegative since the inputs are states. Bound the product by the exponential of the sum of the increments. By bilinearity, the sandwich trace for the conditioned mixture against the null is at most
+\[
+ \Pr(G_s)^{-2}\E_{x,x'}\id_{G_s}(x)\exp(Tp^2 x^\top F_sx')
+\]
+where the second indicator has been dropped. For a good $x$, $A=H(F_sx)$ has trace zero and $\|A\|_{\rm F}\le100\sqrt{K_e}$, and $x^\top F_sx'=v'^* A v'$. For real $t$ with $|t|\|A\|_{\rm op}\le D/2$,
+\[
+ \E_{v'} e^{t v'^*A v'}\le \det(I-tA/D)^{-1}
+ \le\exp(2t^2\|A\|_{\rm F}^2/D^2).
+\]
+For the first inequality insert an independent squared standard complex Gaussian radius divided by $D$ (mean one) using Jensen and integrate in the eigenbasis. The second follows by expanding the logarithm. Take $t=Tp^2$ and $T\le cD/(\sqrt{K_e}\eps)$ for small enough absolute $c$. The resulting distance is below $1/3$, while the purity gap is at least $4\eps$. This completes all three lower bounds.
+
+\section{Random compression and a collective swap statistic}
+We first use no entanglement. Put
+\[
+ u=\min\{q,D\},\quad b=\min\{k,\lfloor D/u\rfloor\},\quad
+ h=\lceil D/(bu)\rceil,\quad N=buh,\qquad L=bu^2 .
+\]
+Then $2\le bu\le D$, $D\le N<2D$, and $K/2\le L\le K$. Extend states by zeros to dimension $N$. Identify this space with $b$ orthogonal copies of $\mathbb C^u\otimes\mathbb C^h$. The channel $\mathcal L$ keeps the block label, discards cross-block coherences and traces out the $h$-factor. Thus $\mathcal L(I)=hI$ and $\mathcal L\mathcal L^*=h\,{\rm id}$ on the output algebra. Use a common Haar unitary $U$ and write $A=\mathcal L(U\rho U^*)$, $B=\mathcal L(U\sigma U^*)$. Set
+\[
+ p=\tr(AB),\quad a=\frac{uN-h}{N^2-1}=\frac{h(L-1)}{N^2-1}\asymp\frac uN,\quad
+ c=\frac{hN-u}{N^2-1}.
+\]
+We establish the following estimates with absolute constants. Here $p_j(A)$ is the trace of label block $j$.
+\begin{lemma}\label{lem:compress56}
+For all inputs, with $\delta=h/N$,
+\begin{align*}
+ \E p&=a\tr(\rho\sigma)+c,& \Var p&\lesssim 1/(bN^2),\\
+ \E\sum_j p_j(A)^2&\le 2/b,&
+ \E\tr A(B-\delta I)^2&\lesssim (u^2+uh)/N^2 .
+\end{align*}
+\end{lemma}
+\begin{proof}
+First take two pure inputs. Let $x,y$ be the rotated vectors, $P=\tr A^2$, $M=\mathcal L^*(A)$ and $Z=\tr A^3$. The pure moments are
+\[
+ \E P=\frac{u+h}{N+1},\qquad
+ \E Z=\frac{u^2+3uh+h^2+1}{(N+1)(N+2)},\qquad
+ \E\sum_j p_j(A)^2=\frac{uh+1}{N+1}.
+\]
+Indeed, in each block reshape a standard complex Gaussian as $G$ of size $u\times h$. In $\tr(GG^*)^s$ each Wick permutation $\pi$ contributes $h^{\#\pi}u^{\#(\gamma_s\pi)}$ where $\#$ counts cycles and $\gamma_s$ is a full cycle. Sum over the $b$ blocks and divide by the radius moment $N(N+1)\cdots(N+s-1)$. For label traces, use the squared moment of a gamma variable of shape $uh$.
+
+Since $x^*Mx=P$, $x^*M^2x=Z$, the squared length of the real spherical gradient of $P$ is $16(Z-P^2)$ by differentiation. Apply Gaussian Poincar\'e to the degree-zero radial extension in $2N$ real standard normal coordinates. The expected squared inverse radius is $1/(2N-2)$ by gamma integration. A smooth cutoff at radius $\eta$ has additional squared gradient integral $O(\eta^{2N-2})$, so the origin causes no boundary term. Hence
+\[
+ \Var P\le\frac{16}{2N-2}\big(\E Z-(\E P)^2\big)
+ \le\frac{16}{2N-2}\frac{uh+1}{N^2}\lesssim\frac1{bN^2}.
+\]
+Let $\alpha=\tr(\rho\sigma)$. After an irrelevant phase, conditional on $x$ we have $y=\sqrt\alpha\,x+\sqrt{1-\alpha}\,z$, with $z$ uniform on the sphere of $x^\perp$ (use an auxiliary $z$ at $\alpha=1$). Since $\tr M=h$, $p=y^*My$ has conditional mean
+$\alpha P+(1-\alpha)(h-P)/(N-1)$, giving the asserted mean and a conditional-mean variance at most $\Var P$. For the remaining variance use the two-copy moment on $x^\perp$ on the quadratic term, subtracting $\delta I$, and the one-copy moment on the cross term. This gives
+\[
+ \Var(p\mid x)\le
+ \frac{2\|M-\delta I\|_{\rm F}^2}{(N-1)N}
+ +\frac{8(Z-P^2)}{N-1}.
+\]
+The expectation of the first numerator without the factor two is $h(\E P-\delta)\le hu/N$. This proves the variance bound.
+
+Finally $\E[A\mid y]=\alpha B+(1-\alpha)(hI-B)/(N-1)$. With $B$ distributed as $A$, the required expectation is bounded by
+\[
+ \E Z-2\delta\E P+\delta^2+\frac{h}{N-1}(\E P-\delta).
+\]
+The first three terms equal $\E Z-(\E P)^2+(\E P-\delta)^2$ and $0\le\E P-\delta\le u/N$. For mixed states use linearity for the mean, convexity of variance as squared norm of a centered random variable, and separate convexity for both other estimates. For example the last integrand is $\|(B-\delta I)\sqrt A\|_{\rm F}^2$ and is linear in $A$.
+\end{proof}
+
+In one setting use $t$ messages from each source. Let $W_{ij}$ swap the two $u$-registers when labels agree and act as the zero operator otherwise. Measure the single Hermitian observable $t^{-2}\sum_{i,j}W_{ij}$, with outcome $Y$. Separate measurement of noncommuting terms is not needed. The conditional expectation is $p$. Disjoint pairs have zero covariance. Coincident pairs contribute at most $\sum_j p_j(A)p_j(B)$ each. For two pairs sharing just the first site, contracting over the other sites gives $\tr AB^2-p^2\le\tr A(B-\delta I)^2$. The same argument applies with the states exchanged. Counting at most $2t^3$ one-site overlaps and $t^2$ coincident pairs gives
+\[
+ \E\frac{Y-c}a=\tr(\rho\sigma),\qquad
+ \Var\left(\frac{Y-c}a\right)\lesssim
+ \frac1K+\frac{1+D/K}{t}+\frac{D^2}{Kt^2}.
+\]
+Average over independent settings, choosing
+\[
+ J=\left\lceil\frac{C_0}{K\eps^2}\right\rceil,\qquad
+ t=\left\lceil C_1\max\left\{1,\frac{1+D/K}{J\eps^2},
+                         \frac D{\sqrt{JK}\,\eps}\right\}\right\rceil .
+\]
+Chebyshev gives the required success for sufficiently large constants. The count $2Jt$ is of the claimed order since $\sqrt J\lesssim 1+1/(\sqrt K\eps)$. The proof uses polynomials of degree at most four each in $U,\bar U$. Carath\'eodory's theorem applied to the real and imaginary parts of their moments on the compact unitary group gives a finite weighted design. Its product over settings suffices.
+
+\paragraph{Independent entanglement links.}
+If $q\ge D$ transmit the state directly. Otherwise set $f=\min(e,\lfloor\sqrt k\rfloor,\lfloor D/q\rfloor)$, $k'=\lfloor k/f^2\rfloor$ and $q'=qf$. Simulate a channel with $(k',q')$ by sending its $q$-factor and teleporting the $f$-factor using a maximally entangled state of rank $f$. The $f^2$ corrections fit alongside the label. Indeed a maximally entangled basis indexed by cyclic shifts and phases gives $f^2$ equiprobable outcomes and a known unitary correction, also for inputs entangled with a reference. No seed is spent. We have $k'q'^2\ge kq^2/2$ and
+\[
+ Dq'\ge \tfrac12\min\{Dqe,Dq\sqrt k,D^2\}\ge K_e/2
+\]
+since $Dq\sqrt k\ge\min(kq^2,D^2)$. Thus $K_1(k',q')\asymp K_e$ and the unassisted scheme applies. This proves Theorem~\ref{th:main56}. For short seeds one may use the same reduction and truncate the resulting dimensions to $(b,u)$ above before applying Theorem~\ref{th:shortupper56}.
+
+
+
+\section{A finite-seed converse from an orthogonal Gaussian walk}
+\label{sec:walk56}
+A lower bound against public randomness can underestimate the cost of a short seed. We prove a separate obstruction by constructing physical perturbations orthogonal to any prescribed list of order $D\min(D,1/\eps)$ observables. The list depends on the protocol but is chosen before the seed is drawn. The key device is a low-rank positive matrix minus its realized quadratic variation.
+
+\begin{theorem}\label{th:seedwalk56}
+In the simultaneous message model with at most $R$ public seed values, estimating either $\tr(\rho\sigma)$ on two unknown states or $\tr(\rho^2)$ on one unknown state with additive error $\eps$ and success $2/3$ requires
+\[
+ T=\Omega\left(\frac{D\sqrt{D\min(D,1/\eps)}}{K\sqrt R\,\eps}\right),
+ \qquad 0<\eps\le 1/1024 .
+\]
+Here $T$ counts all senders. In particular for constant small accuracy the extra bound is $\Omega(D^{3/2}/(K\sqrt R))$, and for $\eps\le 1/D$ it is $\Omega(D^2/(K\sqrt R\,\eps))$. This is a lower bound, without an assertion of sharpness in every parameter range.
+\end{theorem}
+
+It suffices to restrict to equal states on all senders, since then the two-state inner product is the purity. Write $H(x)$ for a traceless Hermitian matrix with coordinates $x$ in a basis orthonormal under $\tr(AB)/D$. Use ordinary unnormalized Frobenius norm $\|\cdot\|_{\rm F}$ on matrices. Given a seed $s$, let $F_s$ be the mean of the senders' positive sandwich Gram matrices at the maximally mixed state, with the refinement permitted in the communication bound. We use $\tr F_s\le K$ and the following product identity. For two physical inputs $(I+pH(x))/D,(I+pH(x'))/D$ the two-draw sandwich moment is a product of $T$ nonnegative factors
+\[
+ 1+p^2 x^\top F_{si}x',\qquad \frac1T\sum_i F_{si}=F_s .
+\]
+Indeed each sender contributes its own Gram term, with both linear terms zero by trace preservation. In particular, for a prior on $x$, if $\Psi_s$ is the output mixture and $\Omega_s$ the null output, Schatten H\"older gives
+\[
+ 1+\|\Psi_s-\Omega_s\|_1^2\le
+ \tr(\Omega_s^{-1/2}\Psi_s\Omega_s^{-1/2}\Psi_s)
+ \le \mathbb E_{x,x'}\exp(Tp^2 x^\top F_s x'),
+\]
+using two independent draws and inverses on the null support.
+
+\begin{lemma}\label{lem:walk56}
+Let $D\ge16$, $1\le r\le D/16$, and let $B_1,\ldots,B_h$ be any traceless Hermitian matrices with $h\le Dr/4$. There is a centered random traceless Hermitian $X$ with $\tr(B_i X)=0$ surely and, with probability at least $0.999$,
+\begin{equation}\label{eq:physical56}
+ X\succeq-4I,\qquad \tr(X^2)\ge D^2/(16r).
+\end{equation}
+For every fixed Hermitian $A$ its unconditioned law satisfies
+\begin{align}
+ \mathbb E(\tr AX)^2&\le 2\|A\|_{\rm F}^2/r,\label{eq:var56}\\
+ \mathbb E\exp(t\tr AX)&\le\exp(4t^2\|A\|_{\rm F}^2/r)
+    \quad\text{if } |t|\|A\|_{\rm op}\le r/4 .\label{eq:mgf56}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Start $G_0=0$ in $\mathbb C^{D\times r}$ with its complex Frobenius inner product. Put $N=4096D$. At step $l=0,\ldots,N-1$ let $Q_l$ be the orthogonal projection onto the complement of the complex span of
+\[
+ G_l,\quad B_1 G_l,\ \ldots,\ B_h G_l .
+\]
+Conditionally on the past take $Z_l$ with independent standard circular complex Gaussian entries (variance one) and set
+\[
+ U_l=Q_l Z_l/\sqrt{Nr},\qquad G_{l+1}=G_l+U_l,\qquad
+ C=\sum_{l=0}^{N-1} U_l U_l^* .
+\]
+Here the formula for $C$ refers to the whole walk. By telescoping,
+\[
+ X=G_NG_N^*-C=\sum_{l=0}^{N-1}(G_l U_l^*+U_lG_l^*).
+\]
+The sum proves centering and all orthogonality constraints, including the trace condition. The subtraction of $C$ is indispensable, and we bound its norm next.
+
+Conditionally on the past $Nr\|U_l\|_{\rm F}^2$ is the sum of $\operatorname{rank}(Q_l)\ge 2Dr/3$ independent mean-one exponentials, where $\operatorname{rank}(Q_l)$ denotes the complex dimension of the range. Since $\|G_N\|_{\rm F}^2=\sum_l\|U_l\|_{\rm F}^2$, iterating the conditional Laplace bound at $1/4$ yields
+\[
+ \Pr\{\|G_N\|_{\rm F}^2<D/2\}
+ \le \exp\{NDr(1/8-(2/3)\log(5/4))\}.
+\]
+For fixed unit $v\in\mathbb C^D$, conditionally on the past $Nr\|U_l^*v\|_2^2$ is stochastically bounded above by the sum of $r$ mean-one exponentials. Indeed the map $U\mapsto v^*U$ is a contraction and $Q_l$ is a projection. Its exponential moment at $1/2$ is at most $2^r$. A $1/4$-net of size at most $9^{2D}$ and the quadratic-form approximation for positive matrices therefore give
+\[
+ \Pr\{\|C\|_{\rm op}>4\}
+ \le 9^{2D}\exp[-Nr(1-\log 2)] .
+\]
+The sum of these probabilities is below $0.001$. On their complement project onto the range of $G_N$ with $\Pi$. Then $X\succeq-4I$ and
+$\sqrt r\,\|X\|_{\rm F}\ge\tr(\Pi X)\ge D/2-4r\ge D/4$.
+This proves \eqref{eq:physical56}.
+
+For any fixed matrix $L$ the linear martingale with terminal value
+$2\operatorname{Re}\tr(L^*G_l)$ is subgaussian, since every step of the walk has conditional covariance at most $I/(Nr)$. Specifically
+\[
+ \mathbb E\exp(2\operatorname{Re}\tr(L^*G_l))
+ \le\exp(\|L\|_{\rm F}^2/r).
+\]
+Also $\mathbb E\|AG_l\|_{\rm F}^2\le \|A\|_{\rm F}^2$ by summing the covariances in vectorized coordinates. For $Y=\tr AX$ the increments are centered conditionally real Gaussian with sum of conditional variances
+\[
+ V=\frac{2}{Nr}\sum_l\|Q_l(AG_l)\|_{\rm F}^2
+ \le\frac{2}{Nr}\sum_l\|AG_l\|_{\rm F}^2.
+\]
+This proves \eqref{eq:var56}. The exponential martingale identity
+$\mathbb E\exp(2tY-2t^2V)=1$, Cauchy--Schwarz and convexity give
+\[
+ (\mathbb E e^{tY})^2
+ \le \mathbb E e^{2t^2 V}
+ \le N^{-1}\sum_l\mathbb E\exp\big((4t^2/r)\|AG_l\|_{\rm F}^2\big).
+\]
+For $\lambda\ge0$ linearize each quadratic exponential by an independent standard complex Gaussian matrix $Z$ of size $D$ by $r$.
+Use $L=\sqrt\lambda\, A Z$ in the linear bound. When $\lambda\|A\|_{\rm op}^2<r$, this gives
+\[
+ \mathbb E e^{\lambda\|AG_l\|_{\rm F}^2}
+ \le\mathbb E_Z e^{(\lambda/r)\|A Z\|_{\rm F}^2}
+ =\det(I-(\lambda/r)A^2)^{-r}.
+\]
+For $\lambda=4t^2/r$ in the stated range each eigenvalue of $(\lambda/r)A^2$ is at most $1/4$. The logarithm on the right is at most $2\lambda \|A\|_{\rm F}^2$. Taking square roots yields \eqref{eq:mgf56}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:seedwalk56}]
+Assume first $D\ge16$. Take
+\[
+ r=\left\lfloor\min\{D/16,1/(1024\eps)\}\right\rfloor,\qquad
+ h=\lfloor Dr/4\rfloor,\qquad p=8\sqrt{r\eps}\le1/4.
+\]
+Write $\pi_s$ for the seed probabilities, $F=\sum_s\pi_s F_s$, and $P$ for the projection off the top $h$ eigenvectors of $F$. Use their associated Hermitian matrices as the $B_i$ of Lemma~\ref{lem:walk56}, and write $X=H(x)$. Then $Px=x$ and $\mathbb E xx^\top\preceq 2I/(Dr)$ by \eqref{eq:var56}. Condition this prior on \eqref{eq:physical56}, independently of the actual seed. The states $\rho=(I+pX)/D$ are physical with
+\[
+ \tr(\rho^2)-1/D=p^2\tr(X^2)/D^2\ge4\eps .
+\]
+Thus an accurate estimator distinguishes this alternative from $I/D$.
+
+Let $A_s=P F_s P$ and $\beta_s=\|A_s\|_{\rm F}$. Positive cross traces and the definition of $P$ give
+\[
+ \sum_s\pi_s^2\beta_s^2\le\|P F P\|_{\rm F}^2
+ \le K^2/(h+1),\qquad
+ \mathbb E_s\beta_s\le K\sqrt{R/(h+1)} .
+\]
+For a given seed only for purposes of upper bounding distance, additionally restrict to
+\[
+ \|A_s x\|_2\le100\beta_s/\sqrt{Dr}.
+\]
+Under the unconditioned prior the removed probability is at most $0.0002$ by the covariance bound and Markov's inequality, including the case $\beta_s=0$ where no removal is needed. Hence the joint good event has mass at least $0.998$, and the extra restriction changes the output mixture by at most $0.001$ in half trace distance.
+
+For each good first draw set $A=H(A_s x)$. Then $\|A\|_{\rm F}\le100\beta_s/\sqrt r$ and
+$Tp^2 x^\top F_s x'=(Tp^2/D)\tr(AX')$ for an independent draw $X'=H(x')$. Drop the second good-event indicator in the exponential moment bound before applying \eqref{eq:mgf56}. With $t=Tp^2/D$ we have
+\[
+ t\|A\|_{\rm F}/\sqrt r\le6400\,T\eps\beta_s/D .
+\]
+If $T\eps\beta_s/D\le10^{-6}$, the moment condition holds and the normalized mixture second moment is at most $0.998^{-2}\exp(4\cdot0.0064^2)$. This accounts conservatively for both conditioning factors. The half trace distance to the null is then below $0.05$, including the cost of extra restriction.
+
+When $T$ is below a sufficiently small absolute multiple of $D\sqrt{h+1}/(K\sqrt R\,\eps)$, the seed mean bound and Markov show that the previous condition fails on seed mass at most $0.05$. Use the trivial distance bound one on those seeds. The resulting joint half trace distance is less than $1/3$, a contradiction. Since $r$ has order $\min(D,1/\eps)$, this proves the claim. For $2\le D<16$ it follows from the elementary $\Omega(\eps^{-2})$ two-point bound on a two-dimensional diagonal subspace, for instance from probabilities $3/4$ and $3/4+4\eps$ on the first basis state.
+\end{proof}
+
+\section{Short seeds at constant accuracy}
+\label{sec:shortseed56}
+We give an upper bound based on a table chosen by the probabilistic method. All statements in this section are for fixed small additive accuracy. In particular the implied constants need not be uniform as $\eps\to0$.
+
+\begin{theorem}\label{th:shortupper56}
+Suppose $2\le kq\le D$, $K=kq^2$. For fixed $0<\eps\le 1/1024$, estimating the inner product of two states, or purity, with probability of success at least $2/3$ is possible with
+\[
+ O_\eps\left(\frac{D}{\sqrt K}
+ \max\left\{1,\sqrt{\frac{D}{KR}},\frac{\min\{\sqrt K,\sqrt{D/q}\}}R\right\}\right)
+\]
+senders. If $R\ge \min\{K^2/D,\sqrt K,\sqrt{D/q}\}$ the optimum is
+\[
+ \Theta_\eps\left(\frac{D}{\sqrt K}
+               \max\left\{1,\sqrt{\frac{D}{KR}}\right\}\right).
+\]
+In particular this holds for every $R$ when $K\le\sqrt D$, including a deterministic schedule of encoders when $R=1$.
+\end{theorem}
+
+The lower bound follows from Theorem~\ref{th:seedwalk56} and the public-coin lower bound. We prove the upper bound. We first use a deterministic table of Gaussian instruments and show that, upon removing a sparse set of their labels, the remaining linear sketches can be used even on states that depend adversarially on the entire table. The selection of which labels to discard uses independent messages at the referee.
+
+\subsection{Parameters and channels}
+If $k\ge2$ take $b=\lfloor k/2\rfloor$, $u=q$. If $k=1$ use $b=1$ and $u=\lfloor q/2\rfloor$. There are $b$ active labels each carrying a $u$-dimensional quantum register and one failure symbol. In the second case encode the active and failure symbols on orthogonal subspaces. Set
+\begin{align*}
+ L&=bu^2\asymp K,\qquad r=\left\lfloor\frac D{bu}\right\rfloor,\qquad
+ R_0=\min\{R,D\},\\
+ m&=\left\lceil C_0\max\left\{1,\frac D{R_0 L},
+                  \frac{\min(L,D/u)}{R_0^2}\right\}\right\rceil,\qquad M=mb .
+\end{align*}
+Here $C_0\ge1$ is a sufficiently large constant depending only on the desired accuracy. We use a uniform seed from $[R_0]$ and $m$ settings for each seed. A source of fair bits may be rounded down to the nearest power of two in seed count, changing only constants. To control atypical rows, define
+\[
+ \alpha=\max\left\{1,\min\left(\frac{\sqrt M u^2}r,
+                           \frac{\sqrt M u}{\sqrt r}\right)\right\},
+ \qquad w=\max\{r,u,1+\log\alpha\}.
+\]
+Two useful inequalities are
+\begin{equation}\label{eq:budget56}
+ R_0 M u^2/\alpha\ \ge\ \sqrt{C_0}D/2,\qquad
+ R_0 M u^2 r/w\ \ge\ \sqrt{C_0}D/2 .
+\end{equation}
+Indeed $R_0 M u^2\ge C_0D$. For $r\ge u^2$ we have $L\le D/u$ and $R_0\sqrt M r\ge\sqrt{C_0}bu r\ge\sqrt{C_0}D/2$. For $r<u^2$ we have $L>D/u$ and $R_0\sqrt M u\sqrt r\ge\sqrt{C_0 D b u r}$. This proves the first bound. The second follows since $R_0 M u r\ge C_0D/2$ and $1+\log\alpha\le\alpha$.
+
+For a row $\ell=(s,i,j)$, with $s$ the seed, $i$ a setting and $j$ an active label, take $r$ independent $u$ by $D$ matrices $G_{\ell a}$ of independent standard circular complex Gaussian entries. All rows are independent. Write
+\[
+ Y_\ell(\rho)=\sum_{a=1}^r G_{\ell a}\rho G_{\ell a}^*,
+ \qquad X_\ell(\rho)=Y_\ell(\rho)-r I_u .
+\]
+Use the unnormalized output block $Y_\ell(\rho)/C$ for the active label and send failure with the remaining probability. A single $C=C_1D$ will work for all settings of our table. Indeed, for a fixed unit input vector, the quadratic form of the sum of the $G_{\ell a}^*G_{\ell a}$ at one setting has distribution a sum of $bru\le D$ mean-one exponentials. Its exponential moment at $1/2$ is at most $2^D$. A $1/4$-net of the complex unit sphere of size at most $9^{2D}$ and a union bound over $\le (C_0+1)D$ settings give simultaneous validity with probability at least $0.99$ for $C_1$ sufficiently large after $C_0$. This construction uses no target information at the senders.
+
+\subsection{A table uniform over all states}
+Let $H$ be a sufficiently large real constant, to be chosen first, before $C_0,C_1$. Constants in $O(\cdot)$ estimates in this subsection can be taken absolute. We use a fixed Euclidean $1/4$-net $\mathcal N$ of the unit sphere of $\mathbb C^D$ of size at most $9^{2D}$. For a net point $v$, abbreviate $Y_\ell(v)=Y_\ell(vv^*)$ and similarly for $X$. Define $B_\ell(v)$ by first clipping the eigenvalues of $Y_\ell(v)$ from above at $Hw$ and then subtracting $r I_u$. The positive tail is $E_\ell(v)=X_\ell(v)-B_\ell(v)$.
+
+Every state $\rho$ admits a representation
+\[
+ \rho=\sum_{v\in\mathcal N} a_v vv^*,\qquad
+ \sum_v a_v=1,\qquad \sum_v|a_v|\le2
+\]
+with real coefficients. To see this, replace the eigenvectors in a spectral expansion by nearby net points. The residual has trace norm at most half the original trace norm by $\|vv^*-ww^*\|_1\le2\|v-w\|_2$. Iterate with signed spectral decompositions of residuals, then sum the convergent series. Fix any such representation for each state and extend $B,E$ by these coefficients. Thus $X=B+E$ exactly, even though $B,E$ individually may depend on the representation.
+
+\begin{lemma}\label{lem:table56}
+There exists a valid table with the following properties. For every fixed pair $\rho,\sigma$, for at least $0.93$ of the seeds, all the following statements hold on the $M$ active rows of the seed. Write $S_0=Mru^2$ and suppress the seed from the summation signs.
+\begin{align}
+ \left|\sum_\ell\tr B_\ell(\rho)B_\ell(\sigma)
+          - S_0\tr(\rho\sigma)\right|&\le c H^{-2}S_0 ,\label{eq:tablea56}\\
+ \sum_v|a_v|\sum_\ell\|B_\ell(v)\|_{\rm F}^2&\le 3 S_0 ,\label{eq:tableb56}\\
+ \max_{|J|\le H^{-6}M}\sum_{\ell\in J}\|B_\ell(\rho)\|_{\rm F}^2
+             &\le c H^{-2} S_0 ,\label{eq:tablec56}\\
+ \sum_\ell\|E_\ell(\rho)\|_1&\le c H^{-24} M u^2/\alpha .\label{eq:tabled56}
+\end{align}
+Here $c$ is absolute. The last three properties also hold for $\sigma$ with its own coefficients. In particular \eqref{eq:tableb56} implies $\sum_\ell\|B_\ell(\rho)\|_{\rm F}^2\le6S_0$ by Cauchy--Schwarz.
+\end{lemma}
+
+\begin{proof}
+Take any set of $a\ge \eta R_0$ seeds, where $\eta=1/200$. It comprises $N=aM$ rows and $Nu^2/\alpha,Nu^2r/w\ge\eta\sqrt{C_0}D/2$ by \eqref{eq:budget56}. All probability estimates below are for the independent Gaussian table, before fixing it. For a fixed $v$, let $Z_\ell(v)$ be the $u$ by $r$ matrix of columns $G_{\ell a}v$. It is standard complex Gaussian, and $Y_\ell(v)=Z_\ell(v)Z_\ell(v)^*$. For unit vectors $v,v'$, Wick's rule gives
+\begin{equation}\label{eq:wish56}
+ \mathbb E\tr X_\ell(v)X_\ell(v')=r u^2|v^*v'|^2 .
+\end{equation}
+Indeed distinct columns give zero after centering. For one column the two cross contractions of the centered entries give $|v^*v'|^2$ for each ordered pair of matrix indices. In particular $\mathbb E\|X_\ell(v)\|_{\rm F}^2=r u^2$.
+
+For clarity we give the concentration details, including the treatment of large rows. For $x\ge H/2$ a unit-sphere $1/4$-net in $\mathbb C^u$ gives
+\[
+ \Pr\{\|Y_\ell(v)\|_{\rm op}>xw\}
+ \le 9^{2u}2^r\exp(-xw/4)\le \exp(-xw/8),
+\]
+using $w\ge\max\{r,u\}$ and sufficiently large $H$. Integrating this tail gives
+$\mathbb E\|E_\ell(v)\|_{\rm F}^2\le H^{-40}ru^2$ and
+$\mathbb E\tr(Y_\ell(v)\mathbf 1_{Y_\ell(v)>HwI/2})\le H^{-40}u^2/\alpha$.
+For example, bound the two quantities by the expectations of $u\|Y\|_{\rm op}^j\mathbf 1_{\|Y\|_{\rm op}>Hw/2}$ for $j=2,1$ respectively, and integrate the exponential bound, using $\alpha\le\exp(w-1)$. Consequently replacing $X$ by $B$ in \eqref{eq:wish56} changes the mean by $O(H^{-20}ru^2)$ by Cauchy--Schwarz. Clipping decreases the distance to $rI$.
+
+We use ordinary Lipschitz Gaussian concentration in real and imaginary coordinates. A function of Lipschitz constant $A$ has tails about its mean bounded by $2\exp(-c_0 t^2/A^2)$ at deviation $t$ and variance at most $C_2 A^2$, for absolute constants. The map $Z\mapsto B$ is $2\sqrt{Hw}$-Lipschitz in Frobenius norm. In fact, clip the singular values of $Z$ at $\sqrt{Hw}$ by metric projection onto an operator norm ball. That projection is nonexpansive. On the ball $Z\mapsto ZZ^*$ has Lipschitz constant $2\sqrt{Hw}$. The assertion about the metric projection follows by aligning singular vectors in the Frobenius distance formula.
+
+For each net pair apply concentration to
+\[
+ f_\pm=\left(\sum_\ell\|B_\ell(v)\pm B_\ell(v')\|_{\rm F}^2\right)^{1/2}.
+\]
+The Lipschitz constant is at most $4\sqrt{Hw}$, since $G\mapsto Gv$ has norm one, and $\mathbb E f_\pm^2\le4Nru^2$. At deviation $H^{-2}\sqrt{Nru^2}$ the failure bound is $2\exp(-c_3 H^{-5}Nu^2r/w)$. On success the squares differ from their expectations by at most $O(H^{-2}Nru^2)$, using the variance bound to replace the squared mean by the second moment and taking $C_0$ large. Polarization gives the first estimate over these $N$ rows with $N$ replacing $M$. It also gives the self estimates by taking $v'=v$.
+
+For sparse deletions apply the same concentration bound to
+\[
+ f=\max_{|J|\le H^{-6}N}\left(\sum_{\ell\in J}\|B_\ell(v)\|_{\rm F}^2\right)^{1/2}.
+\]
+The maximum preserves the Lipschitz constant $2\sqrt{Hw}$. Each entry of $X_\ell(v)$ is a sum of $r$ independent centered complex variables with bounded fourth moment, so its fourth moment is $O(r^2)$ by expansion. Hence $\mathbb E\|B_\ell(v)\|_{\rm F}^4\le\mathbb E\|X_\ell(v)\|_{\rm F}^4=O(r^2u^4)$ by Cauchy--Schwarz over entries. Applying Cauchy--Schwarz also over rows gives
+\[
+ \mathbb E f^2\le (H^{-6}N)^{1/2}
+   \left(\sum_\ell\mathbb E\|B_\ell(v)\|_{\rm F}^4\right)^{1/2}
+       =O(H^{-3}Nru^2).
+\]
+The preceding deviation thus suffices without a union bound over sets of deleted rows.
+
+For the trace-norm tail, take the Euclidean distance of the tuple of $N$ matrices $Z_\ell(v)$ to the product of the operator norm balls of radius $\sqrt{Hw/2}$. Its Lipschitz constant is at most one and its expected square is at most $H^{-40} Nu^2/\alpha$ by the tail estimate. For a singular value $z\ge\sqrt{Hw}$ one has $z^2\le12(z-\sqrt{Hw/2})^2$. Thus the sum of the traces of the $E_\ell(v)$ is at most twelve times the squared distance. At deviation $H^{-12}\sqrt{Nu^2/\alpha}$ the failure probability is at most $2\exp(-c_4 H^{-24} Nu^2/\alpha)$. This proves the tail estimate over the $N$ rows.
+
+Union bound over net points, net pairs and all $\le 2^{R_0}$ seed subsets. The cost is $\exp(O(D))$, so choosing $C_0$ large enough after $H$ makes the total failure probability less than $0.01$. Intersect with channel validity. For the resulting fixed table, all estimates for seed subsets extend to all states by the signed representation, using bilinearity for Gram entries, the weighted sum of net self estimates for \eqref{eq:tableb56}, the triangle inequality in the space of tuples for sparse deletions, and the trace-norm triangle inequality for tails.
+
+For a fixed pair of states, if a one-sided Gram deviation exceeded the subset bound on at least $\eta R_0$ seeds, summing over those seeds would contradict the corresponding bound. Apply this to both signs for the cross term and to the two weighted self estimates in \eqref{eq:tableb56}. A violation of the sparse estimate on that many seeds also contradicts the subset estimate by taking the union of their violating sets of rows. The tail estimate works identically. The total excluded fraction is at most $8\eta<0.07$, proving the claim.
+\end{proof}
+
+\subsection{An independent test for large rows}
+Condition on a seed with all the properties of Lemma~\ref{lem:table56} and fix the two inputs. For each setting and each input send two disjoint batches of
+\[
+ t=2+\left\lceil\frac{AD}{u\sqrt M}\right\rceil
+\]
+copies, the first for selecting rows and the second for estimation. We choose $A$ sufficiently large after $H,C_0,C_1$. Put $\lambda=\alpha r$. We will use
+\begin{equation}\label{eq:samplefloor56}
+ C/t\le \lambda/u\qquad\text{if }r\ge u^2.
+\end{equation}
+Indeed $C/t\le(C_1/A)u\sqrt M$ and in this regime $\lambda=\max\{r,\sqrt M u^2\}$.
+
+For a fixed setting let $P_j$ denote its active block projectors. Write $W_j$ for the swap on the $j$th block of both registers, extended by zero elsewhere. Let
+\[
+ h_j=C^2 W_j-Cr(P_j\otimes I+I\otimes P_j)+u r^2 I .
+\]
+On two independent messages of inputs $\rho,\sigma$, this has expectation
+$\tr X_\ell(\rho)X_\ell(\sigma)$ for row $\ell$ at label $j$, by the swap identity. If $r<u^2$, keep all rows and omit the first batches. In this case $\alpha=\sqrt M u/\sqrt r$ and \eqref{eq:tabled56} gives $\sum_\ell\|E_\ell(\rho)\|_1\le c H^{-24}\sqrt{S_0}$. This already implies the required bound on the retained sum of squared tail norms.
+
+Suppose for now $r\ge u^2$. On the first batch of one input $\rho$, measure the Hermitian observable
+\[
+ \widehat e_\ell=\binom{t}{2}^{-1}\sum_{a<a'} h_j^{(a,a')}
+\]
+for each label at this setting, with superscripts marking the two message positions. Here and below we also use the observable symbol for its real outcome. These observables commute for distinct labels. In each fixed string of labels their nonconstant terms act on disjoint sets of positions. The individual swaps within a sum need not commute. No measurement of incompatible pair observables is required.
+
+Abbreviate $Y=Y_\ell(\rho)$, $X=X_\ell(\rho)$, $e=\|X\|_{\rm F}^2$ and $V=\tr Y$. Then $\mathbb E\widehat e_\ell=e$, $V\le ur+\sqrt{ue}$, and
+\begin{equation}\label{eq:pilotvar56}
+ \operatorname{Var}(\widehat e_\ell)
+ \le c\left(\frac Ct (r+\sqrt e)e+
+            \frac{C^2}{t^2}(ur+\sqrt{ue})^2\right)
+\end{equation}
+for an absolute $c$. To verify this, expand the square in the product state. Disjoint pairs have zero covariance. For pairs sharing one position the covariance is the variance of the one-position observable obtained by tracing its partner against the message. This is $C X$ on block $j$, zero on other blocks, plus a scalar multiple of $I$. Its variance is at most $C\tr(Y X^2)\le C(r+\sqrt e)e$. For coincident pairs, use $W_j^2=P_j\otimes P_j$ and the operator inequality $(\sum_{i=1}^4 A_i)^2\le 4\sum_i A_i^2$ for Hermitian $A_i$. The second moment is at most
+$4(C^2 V^2+2Cr^2 V+u^2r^4)$, bounded by a constant times $C^2(ur+\sqrt{ue})^2$ since $C\ge r$. The fractions of ordered pairs of pairs sharing one and two positions are $O(t^{-1})$ and $O(t^{-2})$, proving \eqref{eq:pilotvar56}.
+
+Discard a row if either first-batch estimate exceeds $H^{16}\lambda^2$, and write $T$ for the retained rows. We claim that with probability at least $0.95$ the following hold, for both inputs:
+\begin{equation}\label{eq:kept56}
+ |T^c|\le H^{-6}M,\qquad
+ \sum_{\ell\in T}\|E_\ell(\rho)\|_{\rm F}^2\le H^{-8}S_0 .
+\end{equation}
+In fact, \eqref{eq:samplefloor56} and \eqref{eq:pilotvar56} give
+$\operatorname{Var}(\widehat e_\ell)/\lambda^4\le c(1+x+x^{3/2})$ where $x=e/\lambda^2$.
+If $x\le H^{16}/2$, the chance of exceeding the threshold is $O(H^{-8})$ by Chebyshev's inequality. The number of rows with $x>H^{16}/2$ is $O(H^{-16}M)$ since one of $\|B_\ell(\rho)\|_{\rm F}$ and $\|E_\ell(\rho)\|_1$ must exceed $H^8\lambda/4$, so use \eqref{eq:tableb56}, \eqref{eq:tabled56} and $u^2\le r\le\lambda$. The expected number of deletions, counting both tests, is $O(H^{-8}M)$.
+
+By construction $\|B_\ell(\rho)\|_{\rm op}\le 2Hw\le2H\lambda$ since $1+\log\alpha\le\alpha$ and $r\ge u^2$. Thus
+\[
+ \|E_\ell(\rho)\|_{\rm F}^2
+ \le \|E_\ell(\rho)\|_{\rm op}\|E_\ell(\rho)\|_1
+ \le (\sqrt e+2H\lambda)\|E_\ell(\rho)\|_1 .
+\]
+When $x\le 2H^{16}$ this is at most $O(H^8 \lambda)\|E_\ell(\rho)\|_1$.
+When $x> 2H^{16}$, the probability of retention is at most $O(1/\sqrt x)$ by Chebyshev's inequality for this input alone. In both cases the expected retained squared norm is at most $O(H^8\lambda)\|E_\ell(\rho)\|_1$. Summing and using \eqref{eq:tabled56} gives $O(H^{-16}S_0)$. Markov's inequality for these three nonnegative totals proves \eqref{eq:kept56} for large $H$. Independence between tests for different labels is unnecessary.
+
+In the case $r<u^2$, \eqref{eq:kept56} holds deterministically with $T$ equal to the full set, by the trace-norm bound above. Condition henceforth on successful selection in either case. Cauchy--Schwarz for tuples and \eqref{eq:tablec56} bound the deleted Gram sum for the $B$ terms by $O(H^{-2}S_0)$. On the retained rows, expanding $X=B+E$ and applying \eqref{eq:tableb56} and \eqref{eq:kept56} bounds the sum of the terms containing $E$ by $O(H^{-4}S_0)$. Therefore
+\begin{align}
+ \left|\sum_{\ell\in T}\tr X_\ell(\rho)X_\ell(\sigma)-S_0\tr(\rho\sigma)\right|
+    &\le O(H^{-2})S_0 ,\label{eq:retgram56}\\
+ \mathcal E=\sum_{\ell\in T}
+  \left(\|X_\ell(\rho)\|_{\rm F}^2+\|X_\ell(\sigma)\|_{\rm F}^2\right)&\le c S_0 .\label{eq:retmass56}
+\end{align}
+
+\subsection{Final measurement on fresh messages}
+We also need a trace estimate, especially when $u>r$. Write $d_*=\min(u,r)$. On a net input $v$, the clipped positive matrix $B_\ell(v)+rI$ has rank at most $d_*$. For the state $\rho$ use the signed representation of $B_\ell(\rho)+rI$, Cauchy--Schwarz in the coefficients, and \eqref{eq:tableb56} to get
+\begin{align*}
+ \sum_\ell\big(\tr(B_\ell(\rho)+rI)\big)^2
+ &\le 2d_*\sum_v |a_v|\sum_\ell\|B_\ell(v)+rI\|_{\rm F}^2\\
+ &\le O\big(d_*(S_0+Mur^2)\big)= O(Mu^2r^2).
+\end{align*}
+If $r<u^2$, the sum of squared traces of the $E_\ell(\rho)$ is at most $O(S_0)$ by \eqref{eq:tabled56}. For $r\ge u^2$, the corresponding sum over retained rows is at most $u H^{-8}S_0$ by \eqref{eq:kept56}, also $O(Mu^2r^2)$. These estimates for both inputs imply
+\begin{equation}\label{eq:trace56}
+ \sum_{\ell\in T}\tr Y_\ell(\rho)\tr Y_\ell(\sigma)=O(Mu^2r^2).
+\end{equation}
+
+At each setting use the second batches to measure the single Hermitian observable
+\[
+ \frac{1}{t^2}\sum_{a,a'=1}^t
+       \sum_{j:\,\ell\in T} h_j^{(a,a')},
+\]
+where now the two positions are from different inputs. Sum its outcomes across settings and divide by $S_0$. Its conditional mean differs from $\tr(\rho\sigma)$ by at most $\eps/2$ by \eqref{eq:retgram56}, provided $H$ is sufficiently large.
+
+Here is a variance calculation before dividing by $S_0$. Different settings are independent conditional on the seed and first batches. For pairs sharing a position on the $\rho$ side, tracing out the $\sigma$ partner gives, up to a scalar, the direct sum of the $C X_\ell(\sigma)$ over retained blocks, extended by zero. The covariance is thus at most
+$C\sum_{j:\,\ell\in T}(r+\|X_\ell(\rho)\|_{\rm F})\|X_\ell(\sigma)\|_{\rm F}^2$.
+Interchange inputs for the other side. For coincident pairs group the kernel into the sum of swaps, the two sums of projectors, and the scalar. Orthogonality of different blocks and the four-term operator inequality bound its second moment by
+\[
+ 4\left(C^2\sum_{j:\,\ell\in T}
+       \tr Y_\ell(\rho)\tr Y_\ell(\sigma)
+       +2 C^2 r^2 + b^2u^2 r^4\right).
+\]
+Using $bur\le C$ and \eqref{eq:trace56}, and counting shared positions as before, bounds the total variance by
+\[
+ c\left[\frac Ct(r\mathcal E+\mathcal E^{3/2})
+       +\frac{C^2}{t^2}Mu^2r^2\right].
+\]
+After dividing by $S_0^2$ and using \eqref{eq:retmass56}, $S_0=Mru^2$ and $C/t\le (C_1/A)u\sqrt M$, this is at most
+\[
+ c'\left[\frac{C_1}A\left(\frac1{u\sqrt M}+\frac1{\sqrt r}\right)
+       +\frac{C_1^2}{A^2}\right].
+\]
+Choose $A$ large enough that Chebyshev's inequality bounds the chance of an additional $\eps/2$ error by $0.05$. Including the seed and selection failures gives total error probability at most $0.17$. For purity, simply use independent copies of the same input for the two groups. Finally the sender count is at most
+\[
+ 4mt=O_\eps(D\sqrt{m/L})
+   =O_\eps\left(\frac D{\sqrt K}\max\left\{1,\sqrt{\frac D{KR}},\frac{\min\{\sqrt K,\sqrt{D/q}\}}R\right\}\right)
+\]
+by the definitions and $mL=O_\eps(D^2)$, using $L\le Du$. If $R$ is at least one of $\sqrt K$ or $\sqrt{D/q}$, the last term in the maximum is at most one. If $R\ge K^2/D$, then $\sqrt K/R\le\sqrt{D/(KR)}$. This completes the proof of Theorem~\ref{th:shortupper56}.
+
+
+\paragraph{Scope and verification.}
+The probability bounds are worst-case in the input, with no claim about a polynomial-time implementation, sharp constants, arbitrary entangled networks or a general short-seed formula. The constructions and proofs in this AI-assisted manuscript have not undergone external peer review or proof-assistant verification. The companion script \texttt{verify\_catalog\_quantum.py} tests finite identities and parameter choices. Such checks cannot establish the uniform bounds.
+
+\begin{thebibliography}{9}
+\bibitem{CDSW} K.~Chen, M.~Doosti, R.~Sweke and C.~Wadhwa. \emph{Distributed quantum property testing with quantum carrier pigeons}. \hx{2609.08864}, Section 1.5.
+\bibitem{ALL} A.~Anshu, Z.~Landau and Y.~Liu. \emph{Distributed quantum inner product estimation}. \hx{2111.03273}.
+\bibitem{AS} S.~Arunachalam and L.~Schatzki. \emph{Distributed inner product estimation with limited quantum communication}. \hx{2410.12684}.
+\bibitem{GHYZ} W.~Gong, J.~Haferkamp, Q.~Ye and Z.~Zhang. \emph{On the sample complexity of purity and inner product estimation}. \hx{2410.12712}.
+\bibitem{LLTQL} Z.~Li, M.~Liu, C.~Tian, S.~Qin and J.~C.~S.~Lui. \emph{Optimal sample complexity of purity estimation and purest state identification with limited quantum memory}. \hx{2611.36429}.
+\end{thebibliography}
+\end{document}

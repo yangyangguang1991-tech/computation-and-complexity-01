@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R096. Backward moments and high-order signs},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R096}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Quantum queries \hfill Partial sign criterion\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Backward moments and high-order signs\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+A random-subset moment representation supports strict negative definiteness on modes of order at least \(d-1\). The extension of an earlier linear-mode sign changes at \(N=7\).
+\end{abstract}
+\noindent{\small\textbf{Keywords.} quantum queries, a parameter bound.}\par
+\section{Hypotheses and scope}
+Separating low and high orders repairs the use of the sign. The remaining low-order inequalities for \(d\ge 6\) are unresolved here. No all-length classification follows.
+\section{Mathematical argument}
+Use \(N\) for the dimension parameter. Set \(\rho=(2N-1)/N^2\) and \(R_N=(N-1)^2\,2^{N-2}(N-2)!/[N^2(2N-3)!!]\). The linear eigenvalue \(((2N-1)R_N^2-1+\rho^2)/(2(N-1))\) is \(-31595/10287648\) at \(N=6\) and \(99490/42706587\) at \(N=7\). This sign change leaves the general low-order inequality unresolved.
+\paragraph{A parameter bound.} For \(N > 1\) the parameter \(\rho = (2N-1)/\allowbreak N^{2}\) satisfies \(1-\rho = (N-1)^{2}/\allowbreak N^{2}.\) In particular \(0 < \rho < 1\). Bounds obtained by dividing by \(1-\rho\) therefore preserve signs on this domain. At \(N = 1\) such a division is invalid. The five-offset calculation does not establish an arbitrary-offset construction. For \(d\ge 6\) the lower-order terms still require estimates. Classification at arbitrary lengths and the general promise problem remain outside this conclusion. \par The low-order inequalities for \(d\ge6\) are not settled by these cases.\par
+\section{Evidence and reproducibility}
+Substitute \(N=6\) and \(N=7\) using exact fractions. Check positivity of the denominators before comparing the signs of the two numerators.
+\par\noindent The full proofs appear in \texttt{R096.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Zekun Ye, Yunqi Huang, Lvzhou Li, Shenggen Zheng. \emph{A tight lower bound on exact quantum query complexity for symmetric Boolean functions}. \href{https://arxiv.org/abs/2612.12924}{arXiv:2612.12924}.
+\item Guoliang Xu, Songyao Xue, Haoran Zhang, Mengfan Wu. \emph{Estimating Exact Quantum Query Complexity: Bounds and NP-Hardness}. \href{https://arxiv.org/abs/2612.09507}{arXiv:2612.09507}.
+\item Daowen Qiu and Shenggen Zheng. \emph{Characterizations of symmetrically partial Boolean functions with exact quantum query complexity}. \href{https://arxiv.org/abs/1603.06505}{arXiv:1603.06505}. The generalized Deutsch--Jozsa family provides an exact promise-problem benchmark.
+\end{enumerate}\endgroup
+
+\end{document}

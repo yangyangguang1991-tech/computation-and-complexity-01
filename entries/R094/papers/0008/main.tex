@@ -1,0 +1,168 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{RGB}{20,48,68}
+\definecolor{sea}{RGB}{5,100,98}
+\definecolor{slate}{RGB}{67,81,94}
+\hypersetup{pdftitle={Two finite-exception theorems for exact quantum queries},colorlinks=true}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\footnotesize\color{ink}Computation and Complexity\quad / \quad First edition}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}
+\newcommand{\lead}[1]{\par{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{ink}#1}\par\vspace{.5em}}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\loc}{P_{\overline{\rm LOCC}}}
+\newcommand{\sep}{P_{\rm SEP}}
+\newcommand{\one}{P_{\to}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\titleline{Two finite-exception theorems for exact quantum queries}
+
+\lead{Question}
+Given a $n$-bit string, only count how many 1s are present. Each allowed weight is marked as true or false, and the entire input must yield the correct answer without any errors. For random functions, if only $T$ quantum queries are allowed, up to $2T+1$ such weights can be specified simultaneously. [1]'s Section 5 queries determine which functions can achieve equality.
+
+\lead{Fix the number of queries, and allow the input length to vary arbitrarily}
+A finite algorithm takes $T$ as its sole input. Excluding the generalized Deutsch--Jozsa family at even lengths and its output complements, the total number of exceptions over all lengths is at most $T^{O(T)}$ for $T\ge2$. There are no exceptions at $T=1$. The argument uses weighted minimax approximation, lattice constraints on derivative roots and real algebraic sampling. Explicit lists cover $T\le4$, and the two-accepting-layer case admits a separate treatment for arbitrary $T$.
+
+\lead{Fix the weight of fewer tags, so the number of queries increases with the input length}
+Suppose all $2N+1$ weights are labeled. Relabel the less frequent value as acceptance and let $m+1$ be the number of accepted weights. Apart from the centered alternating pattern, each fixed relative pattern can be computed in $N$ queries for at most $2m$ values of $N$. For $m\le12$, exact computation and strict concavity exclude all such exceptions.
+
+\lead{Which arrangements can indeed be achieved by quantum algorithms?}
+For $0\le m\le4$ and $N>m$, the constructions for small minority classes prove that exact query complexity equals $N$ if and only if the accepted weights are
+\[
+                    N-m,\ N-m+2,\ \ldots,\ N+m .
+\]
+The classification for one to five accepted weights is complete. For the constructions with six to thirteen accepted weights, see \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R095}{R095}.
+
+\lead{Reading path}
+
+{\small [1] \href{https://arxiv.org/pdf/2612.12924\#page=7}{Ye, Huang, Li, Zheng, preprint Section 5 }. See also\href{https://arxiv.org/pdf/2612.09507\#page=23}{ Xu, Xue, Zhang, Wu; Section 3.4.2}. }
+\newpage
+\titleline{Nonalternating patterns can be optimal at only finitely many lengths}
+
+\lead{Proposition}
+
+Let \(m\ge1\) be fixed, \(N\ge m+1\). For a \(2N\)-qubit quantum value-symmetric function, the side with fewer labels is considered accepted, and there are \(m+1\) acceptances. Let the central coordinate be \(t=|x|-N\). If the exact quantum query count is \(N\), then except for the central layer arrangement
+\[
+                     A_*=\{-m,-m+2,\ldots,m\}
+\]
+In addition, each fixed set of offsets \(A\) can at most reach a lower bound at a length \(2N\) of \(2m\). The total number of all non-alternating exceptions \((N,A)\) is at most \(2m(\binom{2m-1}{m-1}-1)\). Simply entering \(m\) allows for the generation of a complete list of non-alternating exceptions. No assumption or claim is made regarding whether \(A_*\) can be achieved for any \(m\).
+
+\lead{Proof}
+
+Apply the decomposition of \href{https://arxiv.org/pdf/2612.12924\#page=5}{Ye et al., Lemmas 2.3 and 3.1} and the truncation argument of Lemma~3 in the finite generation theorem. Put \(d=N-m\). All weights with \(|t|>m\) are rejected. The remaining rejected set \(C\) has size \(m\) and lies strictly between the extreme acceptance points. Thus \(\pm m\in A\), and all other elements of \(A\) belong to \((-m,m)\). Define
+\[
+ W(t)=\prod_{j=m+1}^{N}(1-t^2/j^2),\qquad F_N(t)=1/W(t).
+\]
+Let \(P,R\) denote the acceptance and rejection probability polynomials. Let \(G\) be the truncation of the rejection decomposition to indices strictly below \(d\). It equals one at the outer \(2d\) points and has a double zero at each element of \(A\). Hence \(H=(1-G)/W\) is a polynomial of degree at most \(2m\) satisfying the following conditions on \(A\).
+\[
+                         H=F_N,\qquad H'=F'_N.
+\]
+
+\lead{Family of functions for fixed nodes}
+
+Consider the following \(2m+1\) functions in the rational function domain of \(N\)
+\[
+                    1,\quad F_N(a),F_N'(a)\quad(1\le a\le m).
+\]
+Here, the apostrophe refers to the derivative of \(t\). It arises from cancellation and partial fraction decomposition,
+\[
+ F_N(a)=\prod_{i=0}^{a-1}
+  \frac{(N-i)(m+i+1)}{(m-i)(N+i+1)},\qquad
+ F'_N(a)=F_N(a)\sum_{i=1-a}^{a}
+  \left(\frac1{m+i}-\frac1{N+i}\right).
+\]
+Use even and odd derivatives for the negative points. The above equation initially holds only for integer \(N\ge m+1\), and the right-hand side is extended rationally. After multiplying by \(D(N)=\prod_{i=1}^m(N+i)^2\), they are all polynomials of degree at most \(2m\), since the denominator of \(i\le0\) is eliminated by the numerator of \(F_N(a)\), and each term is bounded at infinity. They are linearly independent under constant coefficients. If there exists a non-zero relation, take the largest index \(a\). First, set the derivative coefficients to zero at the second-order poles of \(N=-a\), and then set the function values coefficients to zero at the first-order poles. As the indices decrease, the remaining values must also be zero. Therefore, any non-trivial constant-coefficient relation holds for at most \(2m\) positive integer-length parameters.
+
+\newpage
+\lead{Asymmetric arrangement}
+
+Interpolate the values and derivatives of \(F_N\) at each node \(A\) using Hermite. Typically, there exists a unique interpolating polynomial with degree at most \(2m+1\). The highest-order coefficient must be zero. Write it as \(L_a(t)=\prod_{b\in A\setminus\{a\}}(t-b)/(a-b)\). The basis function of the derivative data \(F_N'(a)\) is \((t-a)L_a(t)^2\), and the highest-order coefficient is strictly positive. If \(A\) is asymmetric, there must be unpaired non-zero nodes \(a\). After reflecting the negative data, the coefficient of \(F_N'(|a|)\) in the required relationship is non-zero. The previous section presents the conclusion.
+
+\lead{Symmetric arrangement}
+
+If \(A\) is symmetric, the required Hermite interpolation is automatically an even polynomial, and the degree is at most \(2m\). For data at different radii, the values at the positive radius and the derivative, as well as the center, take only certain values; there are a total of \(m+1\) terms and they are linearly independent. All these data can be independently specified, because the dimension of the even polynomial space with degree at most \(2m\) is \(m+1\), and zero data will yield at least \(2m+2\) roots (the derivative of the center is automatically zero)). Therefore, the values of \(H\) on any set of at most \(m+1\) distinct non-negative radii are also linearly independent as rational functions of \(N\). Indeed, the values of \(s=t^2\) at these points are independent linear functionals. Additionally, the values of \(F_N\) on any distinct non-negative integer radii \(0,\ldots,m\) are also independent of each other.
+
+Record \(a_i=m-i\) and \(0\le i\le m\) from the outside in. Assume that the first violation of the alternation occurs at \(i\ge1\). Write the two upper indices parts as
+\[
+ \frac P W=\sum_{j=0}^m D_j I_j,\qquad
+ \frac{R-G}W=\sum_{j=0}^m D_j J_j,\qquad
+ D_j(t)=\prod_{h=0}^{j-1}((m-h)^2-t^2).
+\]
+Here, \(I_j,J_j\) is the sum of squares of polynomials that are multiplied at most \(m-j\) times, and the constant scaling has been accounted for. Each polynomial in a square has \(C\) or \(A\) as a necessary zero in \(|t|\le a_j\). For \(0\le j\le i\), the strictly outer \(j\) alternates among the node labels. There are \(2\lfloor j/2\rfloor\) rejected points and \(2\lceil j/2\rceil\) accepted points. After removing the outer parts, if \(j\) is even, \(I_j\) can only be
+\[
+        \lambda_j \prod_{\substack{c\in C\\ |c|\le a_j}}(t-c)^2 ,
+        \qquad J_j=0 .
+\]
+If \(j\) is odd, \(I_j=0\), and \(J_j\) can only be
+\[
+        \mu_j \prod_{\substack{a\in A\\ |a|\le a_j}}(t-a)^2 .
+\]
+The empty product is 1. All terms involving \(j>h\) disappear upon the occurrence of \(a_h\). For all previous even values of \(h<i\), since \(a_h\) is accepted, the first and this value are \(F_N(a_h)\). The diagonal elements of the triangular system are strictly positive; therefore, the earlier \(\lambda_h\) is entirely given by these \(F_N\) values as a linear combination independent of \(N\). Similarly, for the previous odd value \(h<i\), the second and the value at the rejection point \(a_h\) are exactly \(H(a_h)\). Thus, the earlier \(\mu_h\) is also a linear combination of the corresponding \(H\) values with constant coefficients.
+
+If \(i\) is odd but accepted, the value \(F_N(a_i)\) at \(a_i\) is linearly determined by the value \(F_N\) at the earlier even position, because \(I_i=0\). If \(i\) is even but rejected, the value \(H(a_i)\) at \(a_i\) is linearly determined by the value \(H\) at the earlier odd position, because \(J_i=0\). Both represent non-trivial relationships between different radii; multiplying by \(D(N)\) yields a polynomial with non-zero integer or rational coefficients and a degree at most \(2m\). There are at most \(2m\) roots; the proof is complete.
+
+\lead{Validity}
+
+Enumerate all subsets of size \(m+1\) containing both endpoints, apart from \(A_*\). For each, construct the nonzero polynomial above and enumerate its integer roots \(N\ge m+1\). Apply the exact decision criterion in Section~6 of the finite generation argument to each candidate. The lower bound follows from \href{https://arxiv.org/pdf/2612.12924\#page=3}{Ye et al., Theorem 1.1}. This finite algorithm does not assume that passing the polynomial test suffices for realizability.
+
+\newpage
+\lead{Exclude certificates and recalculation ranges $1\le m\le12$}
+
+Apply the endpoint product identity. At \(\pm m\), only \(I_0\) contributes, so
+\[
+               \prod_{a\in A\setminus\{-m,m\}}(m+a)
+               =\prod_{a\in A\setminus\{-m,m\}}(m-a).
+\]
+Starting from the equality of \(I_0\) at the endpoints, an expression for \(C\) is obtained. Using the product symmetry of all interior lattice points, the above formula is derived. By enumerating the sets where the endpoints are equal and excluding alternating cases, and then searching for integer roots using polynomials in this paper, the counting is as follows.
+
+\begin{center}\small\begin{tabular}{crr}\toprule
+\(m\) & The non-alternating shape under endpoint conditions & The number of \((N,A)\)s corresponding to integer roots \\\midrule
+1, 2 & 0 & 0 \\
+3 & 1 & 0 \\
+4 & 2 & 0 \\
+5 & 5 & 0 \\
+6 & 9 & 0 \\
+7 & 23 & 1 \\
+8 & 40 & 1 \\
+9 & 81 & 2 \\
+10 & 125 & 0 \\
+11 & 491 & 1 \\
+12 & 811 & 1 \\
+
+\bottomrule\end{tabular}\end{center}
+All six remaining patterns contain \(\pm m,\pm(m-1),\pm(m-2)\). Thus \(I_1=I_2=0\), since all \(m\) elements of \(C\) are roots of the polynomials in those two terms. At \(t=m,m-1,m-2\) the factors \(D_j(t)\) vanish for indices at least three. Consider the remaining positive function
+\[
+                   \lambda_0 W(t)\prod_{c\in C}(t-c)^2
+\]
+Its value is one at each of these three points. On \([m-2,m]\), every linear factor has nonzero absolute value, and the logarithm of that absolute value has strictly negative second derivative. Strict concavity contradicts equality of the three log values. Thus for \(m\le12\) the centered alternating pattern is necessary. The constructions considered here establish sufficiency through \(m=4\).
+
+\lead{Recomputation}
+
+Use the Python standard library and enable assertions, then execute the following commands in order.
+
+\begin{verbatim}
+python -I -B patterns_test.py 12
+python -I -B patterns_verify.py
+\end{verbatim}
+
+The first program generates a polynomial with degree not exceeding \(2m\) using value interpolation for \(X=N-m-1\). The derivative data is obtained according to \(t\). After shifting so that all power coefficients have the same sign, the positive half-axis is excluded. Within the interval, recursive segmentation reflection and coefficient sign detection are used to find all integer roots. Specifically, the sign check on the open interval \((0,b)\) uses \((1+z)^d p(b/(1+z))\) for the coefficients of \(z>0\).
+
+The second procedure uses the product of positive and negative half-sides to reenumerate the set in pairs, reuses the linear relationships generated by the first procedure based on shape, and directly expands the basis after explicitly multiplying out denominators. Each monic polynomial is shifted so that all power coefficients are non-negative or non-positive; all previous integers are calculated point by point, including the shifted points. The two search methods precisely yield the same six candidate sets, with the maximum translation distance being 4096. This value is obtained through calculation; the program does not pre-assume an upper limit for \(N\). The second program additionally verifies that each of these six sets satisfies the strict concavity condition. Both programs implement a linear relationship, thus they do not constitute independent programming verification for this step.
+\end{document}

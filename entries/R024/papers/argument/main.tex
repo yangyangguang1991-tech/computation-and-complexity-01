@@ -1,0 +1,177 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R024. When an extra matching slot helps},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R024}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Readout and schedules\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R024}{R024}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}When an extra matching slot helps\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+The relevant quantity is the running maximum of \(b\) minus the lower-shadow size of the first \(b\) sets in colex order. Only a new record increases capacity.
+\end{abstract}
+\noindent\textbf{Keywords.} readout and schedules, mass of a surviving prefix.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Maximum qubit count for a given number of matching edges}
+The colexicographic capacity formula gives the maximum number of sites on which all of list A can be measured for any hardware graph, setting count and pairing budget. With eight settings, single-qubit readout covers 56 sites. Reaching 57 requires at least 15 disjoint edges, reaching 63 requires 26 and reaching 70 requires 35. Each bound is attained by a physical scheme using that many edges.\par
+List A contains \(X\) and \(Z\) at each site and XX, XZ and ZX on every pair. Coverage means direct readout of each term in at least one setting. Joint two-qubit readouts must use disjoint hardware edges within a setting. One can measure XZ and ZX jointly on those edges. Since joint readouts can be concentrated in a single setting, only the maximum matching number \(\nu (H)\) affects the capacity. We determine the optimum for each matching budget.\par\par We use the concentration theorem and the middle-layer reduction in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R023}{R023} as inputs. The optimization here starts from their finite capacity formula.
+\subsection*{\raggedright\color{ink}Capacity for every number of settings and every matching budget}
+Write \(M_{k}(\mu )\) for the maximum number of sites with at most \(k\) settings and a matching budget \(\mu .\) On n-site hardware \(H\) the necessary and sufficient condition is \(n\le M_{k}(\nu (H)).\) For \(k=0,\allowbreak 1\) the capacity is zero and for \(k=2\) it is one. For odd \(k\ge 3\) product settings alone attain \(C(k,\allowbreak \lfloor k/\allowbreak 2\rfloor ).\) Now take \(k=2r+2\ge 4\) and set \(U=[2r+1],\allowbreak N=C(2r+1,\allowbreak r)\) and \(I=C(2r+2,\allowbreak r+2).\) We write \(C(n,\allowbreak d)\) for a binomial coefficient.\par
+Order the r-subsets of \(U\) by increasing integer bit mask, equivalently in colexicographic order. The lower shadow of the first \(t\) sets consists of the \((r-1)-\)sets obtained by deleting one element. Its size is \(\sigma _{r}(t),\allowbreak\) with \(\sigma _{r}(0)=0.\)\par
+\par\smallskip{\centering\noindent \(M_{k}(\mu ) =\) I \(+\allowbreak \max _{0\le t\le \min (\mu ,\allowbreak N)}\allowbreak [t-\sigma _{r}(t)].\)\par}\smallskip
+Choose a maximizing \(t\). For each of the first \(t\) sets \(g\) of size \(r,\allowbreak\) assign two qubits with ordinary \(X\) rows \(U\setminus g\) and joint readout in row \(k\). For the remaining sites use as ordinary \(X\) labels all \((r+2)-\)subsets of \([k]\) containing none of the low \(X\) labels. Among the forbidden high labels, \(t\) contain row \(k\) and \(\sigma _{r}(t)\) omit it. This gives \(2t+I-t-\sigma _{r}(t)\) sites. Any two low columns share an \(X\) row. Labels in different groups are incomparable, so both mixed directions are covered. Deleting columns realizes smaller sizes.\par
+\subsection*{\raggedright\color{ink}An upper bound allowing both types of labels}
+\subsection*{\raggedright\color{ink}Simultaneous compression of two layers}
+By the middle-layer reduction of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R023}{R023} it suffices to consider \(J\subseteq C(U,\allowbreak r+1)\) and \(G\subseteq C(U,\allowbreak r)\) with each member of \(J\) meeting every member of \(G\). Here \(C(U,\allowbreak s)\) is the family of s-subsets of \(U\). With \(\partial\) denoting the lower shadow, the number of sites above the baseline I is at most\par
+\par\smallskip{\centering\noindent \(|J|+|G|-|\partial G|-|\partial J\cup G|+\min (\mu ,\allowbreak |G\setminus \partial J|) = |J|+|G|-|\partial G|-\max (|\partial J|,\allowbreak |\partial J\cup G|-\mu ).\)\par}\smallskip
+Put \(j=|J|\) and \(g=|G|\). Since the two ranks sum to \(|U|,\allowbreak\) disjointness is equivalent to complementation and \(j+g\le N.\) Replace \(J\) and \(G\) by initial colexicographic segments of the same respective sizes in their layers. Complementation reverses the order, so the new segments still contain no complementary pair across the two families. By Kruskal–Katona both lower shadows are initial segments of minimum size. Now \(\partial J\) and \(G\) are initial segments in the same layer, so their union has its minimum size \(\max (\sigma _{r+1}(j),\allowbreak g).\) Consequently the replacement cannot lower the objective.\par
+\subsection*{\raggedright\color{ink}Adding a vertex to an existing family}
+Write \(b=\sigma _{r+1}(j).\) If \(g<b,\allowbreak\) the new \(G\) lies in \(\partial J,\allowbreak\) so no pairing can be marked. This is a product scheme with at most I sites. Alternatively, the corresponding intersecting family of \((r+1)-\)sets has \(f=j+g\le N\) members. By Kruskal–Katona its shadow has size at least that of the first \(f\) such sets on \([2r+1]\). These two middle layers have equal size and the inclusion graph is \((r+1)-\)regular on both sides. Double counting gives a shadow of size at least \(f\).\par
+If \(g\ge b\) then \(p=g-b\) low groups can be marked. It remains to prove\par
+\phantomsection\label{sec:argument-2}
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.94\linewidth,height=.55\textheight,keepaspectratio]{figure-01.png}}\par\medskip
+\par\smallskip{\centering\noindent \(\sigma _{r}(g)-\sigma _{r}(p)\ge j,\allowbreak j+g\le N,\allowbreak g=p+\sigma _{r+1}(j).\)\par}\smallskip
+Put \(Q=C(2r+1,\allowbreak r-1).\) Call an \((r+2)-\)set complete if all its \((r+1)-\)faces lie in the family. For a family of size a the maximum possible number \(K(a)\) of complete sets is attained by an initial segment in colexicographic order.\par
+Indeed, \(v\) complete sets require at least \(\sigma _{r+2}(v)\) faces by Kruskal–Katona, and initial segments attain the bound. For \(0\le x\le N,\allowbreak\) take the first \(x\) sets of size \(r\). Complementation sends each \((r-1)-\)set outside their shadow to a complete set for the complementary family of the remaining r-sets. This family comprises the first \(N-x\) sets of size \(r+1\). Hence \(\sigma _{r}(x)=Q-K(N-x).\)\par
+Set \(a=N-g\ge j.\) The first a sets of size \(r+1\) give \(K(a)\) complete sets. Choose the first \(j\) members among these a sets. With a new vertex \(v\) add \(\{v\}\cup u\) for each distinct r-face \(u\) of the \(j\) members. There are \(b\) additions. Every old complete set survives and each selected \(B\) gives a new one, \(\{v\}\cup B.\) Thus \(K(a+b)\ge K(a)+j.\) By Kruskal–Katona the unrestricted maximum depends only on family size. Since \(a+b=N-p\le N,\allowbreak\) the maximum is also attained on the original ground set. Substitution in the complement identity proves the required inequality.\par
+\subsection*{\raggedright\color{ink}Restoring the matching budget}
+The compressed scheme uses \(m=\min (\mu ,\allowbreak p)\) pairs and has capacity \(I+m+j-\sigma _{r}(g).\) The shadow inequality bounds this by \(I+m-\sigma _{r}(p)\le I+m-\sigma _{r}(m).\) Since \(m\le \mu ,\allowbreak\) the explicit construction proves the claimed optimum.\par
+\subsection*{\raggedright\color{ink}A positive path for each additional site}
+Read the \(2r+1\) bits of the mask of an r-set from most to least significant. Starting at height two, move up for one and down for zero. The final height is one. Adding this label to the available matching budget increases capacity by one exactly when the path stays strictly positive. There are \(C(2r+2,\allowbreak r+1)/\allowbreak (r+2)\) such labels, a Catalan number. Binomial counts locate the budget for the \(s-th\) increase without enumerating all previous graphs or labels.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lrrrr@{}}\toprule
+Settings & Product capacity & First gain at & Cumulative gain & Final capacity\\
+4 & 4 & 2 & 2 & 6\\
+6 & 15 & 5 & 5 & 20\\
+8 & 56 & 15 & 14 & 70\\
+10 & 210 & 50 & 42 & 252\\
+12 & 792 & 176 & 132 & 924\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The first-gain column gives the smallest edge budget increasing capacity. The cumulative gain is final capacity minus product capacity.\par As the even number of settings grows, the first gain occurs at a fraction tending to 1/3 of the saturation budget \(N\). Using half of \(N\) gives about one quarter of the possible gain. The limiting curve is continuous, has nontrivial plateaus and has derivative zero almost everywhere.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Saving matching edges just below capacity}
+Fix an even number \(k=2d\ge4\) of settings and let \(N=\binom{2d-1}{d-1}\). Saturation occurs at \(2N\) sites. For \(n=2N-t\) sites with \(0\le t\le2d-2\), the minimum required matching size is \(N-t\) if \(t<d\) and \(N-t-1\) if \(t\ge d\). Thus the first extra saving occurs at deficit \(d\). Compare this requirement with \(\nu(H)\) on any hardware graph \(H\).\par
+\paragraph{Finite optimization for every edge budget.}
+Write \(U=[2d-1]\) and denote the common joint row by \(\star\). Put \(\Omega=\binom{U}{d-1}\), \(Q=\binom{2d-1}{d-2}\), and \(I=\binom{2d}{d+1}=N+Q\). The lower shadow \(\partial\mathcal F\) consists of all sets obtained by deleting one element from a member of \(\mathcal F\). Maximize over families \(J\subseteq\binom Ud\) and \(G\subseteq\Omega\) with \(j\cap g\ne\varnothing\) for every \(j\in J,g\in G\). Equivalently, \(G\) omits the complement in \(U\) of every member of \(J\). With a budget of at most \(\mu\) matching edges, the capacity is
+\[\begin{aligned}M(\mu)= I+\max_{J,G}\bigl(&|J|+|G|-|\partial G|-|\partial J\cup G|\\
+&+\min\{\mu,|G\setminus\partial J|\}\bigr).\end{aligned}\]
+
+
+
+\par\medskip\noindent\textbf{Proof.}\enspace Apply the concentration theorem of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R023}{R023}. The reduction leaves ordinary ranks \(d,d+1\) and paired chains \(d\to d+1\). It can split pairs but does not create additional ones. Complementing the lower columns gives an intersecting family \(\mathcal B\) of \(d\)-sets. Splitting according to membership of \(\star\) gives the unique form \(\mathcal B=J\cup\{\{\star\}\cup g:g\in G\}\). Two members of \(J\) intersect by cardinality. Two containing \(\star\) intersect there. The remaining intersections are exactly the cross conditions. The shadow of \(\mathcal B\) contains \(|\partial G|\) faces through \(\star\) and \(|\partial J\cup G|\) other faces. Deleting \(\star\) gives a private face precisely for \(g\in G\setminus\partial J\). Each marked private face adds one site. All admissible ordinary upper columns can be used together, so the bound is attained. Deleting sites realizes every smaller size.\par
+\paragraph{Two contributions to the deficit.}
+Let \(D=\Omega\setminus G\), \(a=|D|\), \(Y=\{U\setminus j:j\in J\}\) and \(y=|Y|\). Then \(Y\subseteq D\). Write \(\Gamma(Y)\) for the members of \(\Omega\) disjoint from at least one member of \(Y\). Thus \(\Gamma(Y)=\partial J\). Put \(c=|\Gamma(Y)\cap D|\). Let \(F\) consist of the \((d-2)\)-sets outside \(\partial G\) and put \(h=|F|\). Every immediate upper neighbor of a face in \(F\) belongs to \(D\). For a construction with \(m\) marks, the formula gives
+\[n\le N+m+y+h-c,\qquad m\le N-a-|\Gamma(Y)|+c,\]
+so \(t=2N-n\ge (a-h)+(|\Gamma(Y)|-y)\).\par
+The disjointness graph on \(\Omega\) is \(d\)-regular. Counting incidences between \(Y\) and its neighborhood gives \(|\Gamma(Y)|\ge y\), with equality only if all neighbors of \(\Gamma(Y)\) lie in \(Y\). Two sets differing by one exchange have a common disjoint neighbor, the complement of their union. Since exchanges connect \(\Omega\), equality forces \(Y=\varnothing\) or \(Y=\Omega\).\par
+If \(h>0\), reserve the \(d+1\) upper neighbors of one face. Each other face shares at most one of these and has at least \(d\) additional upper neighbors. Each upper neighbor contains only \(d-1\) faces. The remaining \(h-1\) faces therefore require at least \(\lceil d(h-1)/(d-1)\rceil\) additional neighbors. It follows that \(a-h\ge d\) if \(h=1\), and \(a-h\ge d+1\) if \(h>1\). For \(h=0\) this contribution is simply \(a\).\par
+
+
+
+
+
+
+\paragraph{Deficits below and at the first extra saving.}
+If \(t<d\), the preceding bound forces \(h=0\). If \(Y\ne\varnothing\), then \(a\ge y\) gives \(t\ge|\Gamma(Y)|\ge d\), a contradiction. Thus \(y=0\) and \(m\ge N-t\). To attain equality, remove one endpoint from each of \(t\) distinct pairs in a saturated construction.\par
+For \(t=d\) we show \(y+h-c\le1\). If \(h>0\), the incidence bounds force \(h=1\), \(a-h=d\) and \(|\Gamma(Y)|=y\). The two equality cases above both give \(y=c\). If \(h=0\), then \(|\Gamma(Y)|\le d\). Two different sets share at most one disjoint neighbor, so their combined neighborhoods would have size at least \(2d-1>d\). Hence \(y\le1\). This proves \(m\ge N-d-1\).\par
+
+
+\phantomsection\label{sec:argument-4}
+To attain the bound, take \(J=\varnothing\), choose a \((d-2)\)-set \(f\), remove its \(d+1\) upper neighbors from \(\Omega\) and mark every member of the remaining family \(G\). Only \(f\) loses all its upper neighbors. Thus \(m=N-d-1\) and \(h=1\). Including every admissible upper column gives \(n=N+m+1=2N-d\). For \(d=2\) the face is empty and \(G=\varnothing\), giving four product sites.\par
+\paragraph{Deficits up to \(2d-2\).}
+Assume \(d\ge3\). If \(h\ge2\), two missing faces have at least \(2d+1\) upper neighbors together. Each further face has at least \(d-1\) neighbors outside that union, since it shares at most one with each selected face. Each neighbor contains at most \(d-1\) faces. Hence \(a\ge2d+1+h-2\), contradicting \(t\le2d-2\). Thus \(h\le1\).\par
+For \(h=0\) and \(y\ge2\) we have \(t\ge|\Gamma(Y)|\ge2d-1\). If \(h=y=1\), then \(t\ge a-1+d-1\ge2d-1\). For \(h=1\) and \(y\ge2\), the bound \(t\ge a-y+|\Gamma(Y)|-1\ge2d-2\) forces \(a=y\) and \(|\Gamma(Y)|=2d-1\). But \(y=a\ge d+1\), so three members of \(Y\) give at least \(3d-3>2d-1\) disjoint neighbors in total by pairwise inclusion and exclusion. In every admissible case \(y+h\le1\), so \(m\ge N-t-1\). Remove one endpoint from each of \(t-d\) further pairs in the construction at deficit \(d\) to attain equality.\par
+
+
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Settings \(k\) & Site counts from saturation & Minimum matching sizes\\
+\(4\) & \(6,\allowbreak 5,\allowbreak 4\) & \(3,\allowbreak 2,\allowbreak 0\)\\
+\(6\) & \(20,\allowbreak 19,\allowbreak 18,\allowbreak 17\) & \(10,\allowbreak 9,\allowbreak 8,\allowbreak 6\)\\
+\(8\) & \(70,\allowbreak 69,\allowbreak 68,\allowbreak 67,\allowbreak 66,\allowbreak 65,\allowbreak 64\) & \(35,\allowbreak 34,\allowbreak 33,\allowbreak 32,\allowbreak 30,\allowbreak 29,\allowbreak 28\)\\
+\(10\) & \(252,251,250,249,248,247,246,245,244\) & \(126,125,124,123,122,120,119,118,117\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+For four and six settings the finite check enumerates every admissible \((J,G)\) and maximizes the capacity for each budget. For eight and more settings the verifier constructs the physical schedule obtained by deleting all upper neighbors of one face. The incidence argument proves necessity at every order.\par
+\paragraph{Intermediate budgets.}
+
+
+The intermediate budgets are covered by the shadow argument above. In colexicographic order on \(\Omega\), the resulting formula is \(I+\max_{0\le t\le\min(\mu,N)}(t-s(t))\).\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}When does a new matching edge increase capacity?}
+For \(k=2r+2\), write \(I\) for the product capacity and \(N=\binom{2r+1}{r}\) for the matching budget at saturation. Let \(\sigma_\ell(b)\) denote the size of the lower shadow of the first \(b\) sets of size \(\ell\) in colexicographic order, with \(\sigma_0(b)=0\). Set \(E_\ell(t)=\max_{0\le b\le t}\{b-\sigma_\ell(b)\}\). The capacity with budget \(t\le N\) is \(I+E_r(t)\). We locate the individual increases of \(E_r\) and analyze their limiting distribution.\par
+\paragraph{A finite test for a capacity increase.}
+List the binary strings of length \(q\) and weight \(\ell\) in increasing numerical order. Read from the most significant bit. Start at height \(h=q+1-2\ell\), adding one at a one and subtracting one at a zero. The final height is one. For \(h>0\), the number of paths staying strictly positive is \(D(q,\ell)=\binom q\ell-\binom q{\ell-1}\), with \(\binom q{-1}=0\). Reflect the path up to its first visit to zero. The resulting path runs from \(-h\) to one and has \(\ell+h\) upward steps. Reflection is reversible, so exactly \(\binom q{\ell+h}=\binom q{\ell-1}\) paths are excluded. For \(h\le0\) no path is strictly positive throughout.\par
+For \(h\ge0\) the number of positive paths among the first \(t\) strings is \(E_\ell(t)\). To prove this, identify a string with the positions of its ones, numbering positions from the least significant end. This identifies numerical order with colexicographic order. An \(\ell\)-uniform family of size \(b\) has at least \(b\ell/(q-\ell+1)\) lower faces by incidence counting. Thus \(b-\sigma_\ell(b)\le b h/(q-\ell+1)\). For \(h\ge0\) the full family attains the largest possible value, \(D(q,\ell)\). When \(h=0\), every running maximum is zero. When \(\ell=0\), the sole all-zero string stays positive and gives a gain of one.\par
+If \(h>0\) and \(\ell\ge1\), split at the first bit. The zero block has \(\binom{q-1}{\ell}\) strings and initial height \(h-1\) after this bit. Its full shadow contains every \((\ell-1)\)-set omitting the first position, and its final gain is \(D(q-1,\ell)\). Among the first \(b\) strings of the one block, deleting the first position gives only old faces. The new faces contain the first position and number exactly \(\sigma_{\ell-1}(b)\). The running maximum in that block is consequently \(D(q-1,\ell)+E_{\ell-1}(b)\). This agrees with the count of positive paths, since the one block starts at height \(h+1\). Induction on \(q\) proves the assertion.\par
+The total gain is \(D(2r+1,r)=\binom{2r+2}{r+1}/(r+2)\). Reverse a positive path from height two to one, lower the resulting heights by one, then append a down step. This gives a nonnegative path from zero to zero. The operation is invertible, so the Catalan number counts precisely the matching budgets that add one site.\par
+To locate the \(s\)th gain, start with \(q=2r+1\), \(\ell=r\). If \(s\le D(q-1,\ell)\), take the zero block. Otherwise subtract that count from \(s\), add \(\binom{q-1}{\ell}\) to the number of skipped strings and take the one block. Continue on the suffix, stopping at weight zero. The minimum budget is one plus the number of skipped strings. The procedure uses at most \(2r+1\) choices with exact integer binomial coefficients. The first positive path is \((01)^r0\). Its ones occupy positions \(1,3,\ldots,2r-1\) numbered from zero at the least significant end. The usual colexicographic rank formula gives\par
+\par\smallskip{\centering\noindent \(T_{r} = 1 +\allowbreak \sum_{i=1}^{r}\binom{2i-1}{i}.\)\par}\smallskip
+The same binomial coefficient appears in Shen’s lower shadow bound for squarefree monomial ideals. In the measurement problem, the threshold counts the minimum number of matching edges needed to exceed product readout capacity. See Shen, When will the Stanley depth increase.\par
+The limit of normalization by hardware scale\par
+For \(x \in\) [0,1] put \(P_{r}(x) = E_{r}(\lfloor xN\rfloor )/\allowbreak D(2r+1,\allowbreak r).\) This is the fraction of the possible gain in sites obtained by using a fraction \(x\) of the saturation matching budget. Let \(T(x) = \sum _{j\ge 0}\allowbreak 2^{-j}\allowbreak \operatorname{dist}(2^{j}x,\allowbreak \mathbb{Z})\) be the Takagi function. Then\par
+\par\smallskip{\centering\noindent \(P_{r}(x)\) converges uniformly to \(P(x)=\max _{0\le u\le x}(u-T(u)/\allowbreak 2)\) on \([0,\allowbreak 1].\)\par}\smallskip
+Fix a prefix of length \(L\), let \(a\) be its number of ones, and set \(h=2+2a-L\). Assume that all intermediate heights are strictly positive. In a finite system, the number of positive paths starting with this prefix is \(D(2r+1-L,\allowbreak r-a).\) Dividing by \(D(2r+1,\allowbreak r),\allowbreak\) the proportion of ordinary string prefixes \(C(2r+1-L,\allowbreak r-a)/\allowbreak C(2r+1,\allowbreak r)\) is obtained, multiplied by\par \par For the finite formula restrict to prefixes admitting a completion with the prescribed final counts and height constraints. Infeasible prefixes have mass zero.\par
+\phantomsection\label{sec:argument-6}
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.94\linewidth,height=.55\textheight,keepaspectratio]{figure-02.png}}\par\medskip
+\(\frac{h(r+2)}{2(r+2-L+a)}.\) Indeed, dividing the two ballot counts cancels the binomial ratio and leaves this height factor. For \(r=3\) and prefix \(0\), the factor is \(5/8\), giving total mass \((4/7)(5/8)=5/14\). As \(r\) increases, the former approaches \(2^{-L},\allowbreak\) and the latter approaches \(h/\allowbreak 2.\) If it ever reaches 0, the increment of this prefix is always 0. Therefore, the mass of the limiting probability over this binary interval is\par
+\(w(b_{1}\ldots b_{L}) = 2^{-L-1}h,\allowbreak\) if all intermediate heights are positive; otherwise, it is 0.\par
+The mass of the parent interval is equal to the sum of the masses of the two child intervals, and the mass of the root interval is 1. The mass of each L-length interval is at most \((L+2)/\allowbreak 2^{L+1},\allowbreak\) hence its cumulative distribution is continuous. The prefix ratios for ordinary labels tend to equal the binary interval ratios, and the heights at the boundaries of the prefixes for the finite capacity curve also tend to match the cumulative mass. Given a specified precision, first choose a fixed binary grid with small mass and width per cell, and then increase \(r\). Since both the finite curve and the limit distribution are monotonic and converge between adjacent grid points, a uniform convergence over the entire interval is achieved.\par
+Write \(H(x)=x-T(x)/2\) and \(D(x)=\max_{0\le y\le x} H(y)\). On a dyadic interval of level \(L\) the first \(L\) Takagi terms have slope \(L-2a\). The tail vanishes at both endpoints and is nonnegative. Thus \(H\) lies below its endpoint chord, and the signed endpoint increment is \(2^{-L-1}h\). Starting at a record endpoint, a positive height gives a new record at the right endpoint. At the first zero height the endpoint values coincide and there is no new record anywhere inside. Subdividing recursively, the interval weight is \(w=D(x_{\rm right})-D(x_{\rm left})\). Continuity extends the identity from dyadic endpoints. In particular the right half has mass \(1-1/4=3/4\).\par
+For uniform \(x\) in \([0,1]\), the binary digits generate a simple symmetric random walk starting at height two. For each integer \(M>2\), the probability of reaching \(M\) before zero is \(2/M\) by gambler's ruin. The walk exits the finite interval almost surely. Letting \(M\) tend to infinity shows that the walk hits zero almost surely. Apart from dyadic endpoints, almost every \(x\) therefore lies inside an interval on which \(P\) is constant. Thus \(P'=0\) almost everywhere. Continuity and the values \(P(0)=0\), \(P(1)=1\) imply that the distribution is singular continuous. Lagarias and Maddock study a related singular measure in their work on local level sets of the Takagi function.\par
+\clearpage\paragraph{Three limiting ratios.}
+The lexicographically smallest infinite path that stays strictly positive is \(0101\ldots\), whose binary value is \(1/3\). Every smaller point lies outside the support, and every right neighborhood of \(1/3\) contains a cylinder of positive mass. Hence \(P\) vanishes on \([0,1/3]\) and \(P(x)>0\) for \(x>1/3\). The first finite path is \((01)^r0\). To obtain the same limit for its normalized rank, fix a prefix of length \(L\) and first let \(r\) tend to infinity. The normalized width of the corresponding rank interval tends to \(2^{-L}\). Now let \(L\) tend to infinity. The cylinders \(0\) and \(10\) each have mass \(1/4\), so
+\[
+ P(1/2)=1/4,\qquad P(3/4)=1/2.
+\]
+The finite check compares the ballot-prefix masses with increments of the running maximum of \(H\) on all \(2^1+\cdots+2^{12}=8{,}190\) dyadic intervals at depths one through twelve. Integer arithmetic suffices after clearing the dyadic denominators. The argument above establishes the limit independently of these finite checks.\par
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kiara Hansenne, Rui Qu, Lisa T. Weinbrenner, Carlos de Gois, Haifei Wang, Yang Ming, Zhengning Yang, Paweł Horodecki, Weibo Gao, Otfried Gühne. \emph{Optimal Overlapping Tomography}. \href{https://arxiv.org/abs/2408.05730}{arXiv:2408.05730}.
+\item Yi-Huang Shen. \emph{When will the Stanley depth increase}. \href{https://arxiv.org/abs/1110.3182}{arXiv:1110.3182}.
+\item Jeffrey C. Lagarias, Zachary Maddock. \emph{Level Sets of the Takagi Function: Local Level Sets}. \href{https://arxiv.org/abs/1009.0855}{arXiv:1009.0855}. \item Oriol Serra and Lluís Vena. \emph{Extremal families for the Kruskal--Katona theorem}. \href{https://arxiv.org/abs/2304.05145}{arXiv:2304.05145}.
+\end{enumerate}\endgroup
+\end{document}

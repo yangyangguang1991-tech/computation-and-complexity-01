@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Odd sets for bipartite two-forms}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Odd sets for bipartite two-forms}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\alt}{\operatorname{Alt}}
+\newcommand{\CB}{\mathrm{CB}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\av}[1]{\left\langle #1\right\rangle_{\!R}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\newcommand{\dd}{\,d\mu}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\w}{\omega}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\tv}{t_{\mathrm c}}
+\newcommand{\al}{a_{\mathrm L}}
+\newcommand{\az}{a_{\mathrm 0}}
+\newcommand{\Ms}{M_*}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}An odd-set inequality for bipartite two-forms\\[.25em]
+and Pauli-separated pairs}\\[.85em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+We prove an odd-set inequality for a positive operator on a bipartite tensor product with identity marginals and positive partial transpose, embedded as mixed two-forms on the orthogonal direct sum. In the genuine Pauli pair problem this gives the desired estimate whenever a Pauli operator separates the distinguished vectors into its two eigenspaces. The vectors within the two eigenspaces and the remaining subspace are arbitrary.
+\end{abstract}
+
+\section{An odd-set inequality}
+Let $U,V$ be orthogonal complex spaces of the same finite dimension. Identify $U\otimes V$ isometrically with the subspace $U\wedge V$ of $\Lambda^2(U\oplus V)$ by $u\otimes v\mapsto u\wedge v$, using orthonormal exterior bases. Extend operators on this subspace by zero on the other two sectors.
+\begin{theorem}\label{th:ppt}
+Suppose $\rho\succeq0$ on $U\otimes V$, its partial transpose is positive, and its two partial traces are identity operators. Then every subspace $S\subset U\oplus V$ of odd dimension $s$ satisfies
+\[
+                   \tr(\rho\,\Lambda^2 P_S)\le(s-1)/2,
+\]
+where $P_S$ is the orthogonal projection onto $S$.
+\end{theorem}
+\begin{proof}
+The case $s=1$ is immediate. If necessary enlarge both spaces by the same number of dimensions so that each has dimension at least $s$. Add one rank-one projector on a matched product of new basis vectors for each added dimension. The hypotheses are preserved and the trace on $S$ is unchanged.
+
+Diagonalize the compression of $P_U$ to $S$. This gives an orthonormal basis
+\[
+        z_i=\sqrt{p_i}\,a_i+\sqrt{1-p_i}\,b_i,\qquad 1\le i\le s,
+\]
+with orthonormal systems $a_i$ in $U$ and $b_i$ in $V$. Zero components can be filled out arbitrarily. Write $|ij\rangle=a_i\otimes b_j$ and put
+\[
+ B_{ij}=\langle ij|\rho|ij\rangle,\qquad
+ C_{ij}=\langle ij|\rho|ji\rangle.
+\]
+Then $B$ is nonnegative with row and column sums at most one by the marginal identities. The matrix $C$ is positive semidefinite, since it is the principal submatrix on $|ii\rangle$ of the partial transpose in the displayed bases. Also $C_{ii}=B_{ii}$. Put $x_i=2p_i-1$ and $r_i=2\sqrt{p_i(1-p_i)}=\sqrt{1-x_i^2}$. Expanding the mixed component of $z_i\wedge z_j$ gives
+\[
+ 4\tr(\rho\,\Lambda^2 P_S)
+    =4\sum_{ij}p_i(1-p_j)B_{ij}-r^T C r.
+\]
+The diagonal terms cancel exactly.
+
+Complete $B$ to a doubly stochastic matrix by adding a nonnegative matrix $D$, for example the outer product of the two deficit vectors divided by their common sum when it is positive. Increase $C$ by the diagonal matrix with entries $D_{ii}$. The displayed right side cannot decrease, since the diagonal increments cancel. Continue to call the resulting matrix $C$. Symmetrizing the completed matrix by averaging it with its transpose leaves the first sum unchanged since both marginals are one. Denote the resulting symmetric doubly stochastic matrix by $W$. We have
+\begin{equation}\label{eq:master}
+ 4\tr(\rho\,\Lambda^2 P_S)\le s-x^T W x-r^T C r,\qquad
+       C\succeq0,\quad C_{ii}=W_{ii}.
+\end{equation}
+
+\paragraph{The median and the rearrangement deficit.}
+Sort $x_1\le\cdots\le x_s$. Write $s=2h+1$, $m=h+1$, $c=x_m$, and $R=1-c^2$. The minimum of $x^TWx$ over doubly stochastic matrices is the reverse pairing by Birkhoff's theorem and rearrangement. Put
+\[
+ \varepsilon=\sum_{i=1}^{h}(1+x_i x_{s+1-i}),\qquad
+ L=\sum_{i=1}^s x_i x_{s+1-i}=-(s-1)+c^2+2\varepsilon .
+\]
+If $2\varepsilon\ge R$ then $L\ge 2-s$ and \eqref{eq:master} proves the result. Assume $2\varepsilon<R$. Each summand defining $\varepsilon$ is nonnegative and at most $\varepsilon<1/2$, so all left entries are negative and all right entries positive, with absolute values at least $1-\varepsilon$. Write $I=\{1,\ldots,h\}$, $J=\{h+2,\ldots,s\}$ and
+\[
+ a=c-x_h,\quad b=x_{h+2}-c,\quad
+ U_0=\sum_{i,j\in I}W_{ij},\quad V_0=\sum_{i,j\in J}W_{ij},\quad
+ v=W_{mm}.
+\]
+In particular $a,b\ge1-\varepsilon-|c|>0$, using $R/2\le1-|c|$. Also $a+b\ge 2(1-\varepsilon)$.
+
+We claim
+\begin{equation}\label{eq:gap}
+ x^T W x-L\ge ab(1-v)+(a+b)(aU_0+bV_0).
+\end{equation}
+Subtract $c$ from every entry of $x$ without changing this difference. The two same-side contributions are at least $a^2 U_0$ and $b^2 V_0$. The $I$-by-$J$ block of $W$ can be completed to an $h$-by-$h$ doubly stochastic matrix. Every unit of added mass increases the sum of products of absolute values by at least $ab$, and the maximum completed sum pairs the largest magnitudes on each side, as in $L$ after centering. The mass added to this block and its transpose together is $U_0+V_0+1-v$ by the row sums. This proves \eqref{eq:gap}.
+
+\paragraph{The central contribution.}
+Put $D_0=R-2\varepsilon>0$. We need
+\begin{equation}\label{eq:constants}
+      ab\ge D_0,\qquad (a+b)\min(a,b)\ge D_0 .
+\end{equation}
+For the first inequality use
+$ab\ge(1-\varepsilon+c)(1-\varepsilon-c)=D_0+\varepsilon^2$.
+For the second, put $y=1-|c|$. Then
+\[
+ (a+b)\min(a,b)-D_0
+ \ge 2(1-\varepsilon)(y-\varepsilon)-(2y-y^2-2\varepsilon)
+ = (y-\varepsilon)^2+\varepsilon^2\ge0 .
+\]
+
+Represent $C$ as a Gram matrix of vectors $g_i$ with $\|g_i\|^2=W_{ii}$. Set $D_1=(a+b)(aU_0+bV_0)$. Since $x_i^2+x_{s+1-i}^2\ge-2x_i x_{s+1-i}$,
+\[
+ \sum_{i\ne m}r_i^2\le2\varepsilon,\qquad
+ \sum_{i\ne m}\|g_i\|^2\le U_0+V_0\le D_1/D_0 .
+\]
+The triangle inequality and two applications of Cauchy--Schwarz yield
+\[
+ \sqrt{R v}=r_m\|g_m\|
+ \le \sqrt{r^T C r}+\sqrt{2\varepsilon D_1/D_0}
+ \le\sqrt{(1+2\varepsilon/D_0)(r^T C r+D_1)} .
+\]
+As $D_0+2\varepsilon=R$, this gives $r^T C r+D_1\ge vD_0$. Combining with \eqref{eq:gap} and \eqref{eq:constants} yields
+\[
+ x^T W x+r^T C r\ge L+(1-v)D_0+vD_0=L+D_0=2-s .
+\]
+Equation~\eqref{eq:master} proves the theorem.
+\end{proof}
+
+\section{A genuine Pauli consequence}
+In the notation of the companion paper \cite{R}, let $H=\C^d$ with $d=2^n\ge8$ and
+\[
+ A_d=\frac1{4d}\sum_{P\in\{I,X,Y,Z\}^{\otimes n}}P^{\otimes4}\big|_{\Lambda^4H},
+ \qquad M_d(E,S)=\tr\!\left(A_d\,\operatorname{proj}_{\Lambda^2 E\wedge\Lambda^2S}\right)
+\]
+for a two-plane $E$ and $S\perp E$. This sum occurs in the rank-eight comparison for the nonlocal stabilizer entropy problem of \cite{S}.
+
+\begin{theorem}\label{th:pauli}
+Suppose a Hermitian Pauli operator leaves $E$ invariant and acts there with eigenvalues $+1,-1$. Then for every $S\perp E$ of odd dimension $s$,
+\[
+                         M_d(E,S)\le(s-1)/2.
+\]
+\end{theorem}
+\begin{proof}
+A common Clifford change of coordinates sends the Pauli, up to sign, to $Z$ on the first qubit and preserves $A_d$. One may use single-qubit Cliffords to send each nontrivial factor to $Z$, then binary linear coordinate changes. Let $H_0,H_1$ be the two eigenspaces, each identified with $\C^N$, $N=d/2$. Choose unit vectors $x\in E\cap H_0$ and $y\in E\cap H_1$. Set $U=H_0\ominus\C x$ and $V=H_1\ominus\C y$.
+
+The pair operator on $\Lambda^2 E^\perp$ is given by the form
+\[
+ B(b)=\langle x\wedge y\wedge b,A_d(x\wedge y\wedge b)\rangle .
+\]
+Only the component of $b$ in $U\wedge V$ contributes. Indeed $A_d$ kills any tensor with an odd number of factors in $H_1$, by averaging the first-qubit $Z$ sign. On $U\otimes V$ the corresponding positive operator is
+\begin{equation}\label{eq:sep}
+ \rho=\frac2N\sum_{\substack{R\in\{I,X,Z,XZ\}^{\otimes(n-1)}\\R^T=-R}}
+       |R\bar x\otimes R\bar y\rangle\langle R\bar x\otimes R\bar y|.
+\end{equation}
+To verify this, for $u\in U,v\in V$ the joined wedge is
+$x\wedge y\wedge u\wedge v=-(x\wedge u)\wedge(y\wedge v)$. On the sector with two factors from each eigenspace, the two-syndrome calculation of \cite[Section~2]{R} gives
+\[
+ \langle a\wedge b,A_d(a\wedge b)\rangle
+  =\frac2N\sum_{R^T=-R}|\langle\omega_R,a\rangle|^2
+                       |\langle\omega_R,b\rangle|^2,\qquad
+ \omega_R=\sum_{i<j}R_{ij}e_i\wedge e_j .
+\]
+Both high-bit translations return the syndrome multiset, and the pair exchange has positive sign. The two inner products for $a=x\wedge u$, $b=y\wedge v$ are $x^T R u$ and $y^T R v$. Thus \eqref{eq:sep} gives the right quadratic form on products. Product projectors span the space of Hermitian operators over the reals, by polarization on each factor, proving the operator identity.
+
+Each $R\bar x$ is a unit vector in $U$ by skew unitarity, and similarly for $R\bar y$. For every $u\in U$ the skew Parseval identity gives
+\[
+ \frac2N\sum_{R^T=-R}|\langle R\bar x,u\rangle|^2
+     =\|x\wedge u\|^2=\|u\|^2 .
+\]
+This follows since $\sqrt{2/N}\,\omega_R$ form an orthonormal basis of $\Lambda^2\C^N$. Hence $\rho$ has identity marginals. Its partial transpose is positive by the displayed product decomposition. Now $M_d(E,S)=\tr(\rho\,\Lambda^2P_S)$, and Theorem~\ref{th:ppt} applies.
+\end{proof}
+
+\clearpage
+\paragraph{Scope.}
+The two eigenvectors within the two syndrome spaces may be arbitrary. No stabilizer vector or small supporting code is required. In particular, for the rank-eight comparison of \cite[Sections~4 and~6]{H}, the pairs $01,02,12$ may be separated by different Pauli operators. This criterion covers a family of competitors. A general pair need not be invariant under any nonidentity Pauli operator, and the unrestricted problem remains open.
+
+\begin{thebibliography}{9}
+\bibitem{S} P.~Sierant. \emph{Spectral geometry of nonlocal stabilizer entropy}. \hx{2609.13106v2} (2026).
+\bibitem{H} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R059}{R059}. \emph{Rank-eight and rank-nine nonlocal stabilizer entropy}.
+\bibitem{R} Yang-Guang Yang. \emph{Pair sums in the alternating Pauli sector}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R073/papers/0002/main.pdf}{R073, paper~0002}. Section~3.
+\end{thebibliography}
+\end{document}

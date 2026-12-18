@@ -1,0 +1,369 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Coherent probe counts for small photon-number moments}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Small photon-number moments}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Coherent probe counts for\\[.22em]small photon-number moments}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+
+
+
+
+
+
+\begin{abstract}
+Let $s>0$ be fixed. We determine the number of prescribed coherent amplitudes needed to control a channel difference on arbitrary reference-assisted inputs whose $s$th moment of total photon number is at most $E_s\in(0,1]$. Write $H=\log(1/\eta)$ for the comparison tolerance, $n=H/\log(e+H/L)$ for probe intensity cap $L$, $N=\min\{n,(E_s/\eta^2)^{1/s}\}$ and $R=E_s^{1/s}N$. For fixed mode count $d$, the optimal number at target distance of order $\eta+\sqrt{E_s/n^s}$ is
+\[
+             1+N^d+R^d\log(2+R)+N^{d+1}\log(2+N)/H
+\]
+up to constants. The statement is uniform in $E_s$ and $L$ as $n$ grows. We give a finite-dimensional proof of the last term. A Schur complement controls the visibility of every vacuum coherence, and a determinant comparison iterated over a finite list of photon levels converts visibility into a setting count.
+\end{abstract}
+
+\section{Setting count under a moment constraint}
+Let $d\ge1$ be the number of bosonic input modes. Write $|\mathbf k\rangle$ for the Fock vectors, $\mathbf k\in\mathbb N_0^d$, and use $|\mathbf k|=\sum_i k_i$, $\mathbf k!=\prod_i k_i!$ and $z^{\mathbf k}=\prod_i z_i^{k_i}$. The total photon-number operator is $\mathcal N|\mathbf k\rangle=|\mathbf k|\,|\mathbf k\rangle$. For $z\in\mathbb C^d$ put
+\[
+ |\psi_z\rangle=e^{-\|z\|_2^2/2}
+       \sum_{\mathbf k}\frac{z^{\mathbf k}}{\sqrt{\mathbf k!}}|\mathbf k\rangle,
+ \qquad C(z)=|\psi_z\rangle\langle\psi_z| .
+\]
+Here $\|z\|_2^2$ is the total mean photon number of the coherent probe.
+
+Let $\Delta$ be the difference of any two channels from the input $A$ to a common output system, possibly infinite dimensional. For a real $s>0$ put
+\[
+ \|\Delta\|_{\diamond,s,E_s}
+     =\sup_{\mathcal R,\omega_{A\mathcal R}:\ \tr(\mathcal N^s\omega_A)\le E_s}
+        \|(\Delta\otimes{\rm id}_{\mathcal R})(\omega_{A\mathcal R})\|_1 .
+\]
+The supremum allows arbitrary reference systems and joint states subject only to the displayed input moment constraint. We use unhalved trace norms. On all trace-class operators the induced norm of a channel difference, also with the reference present, is at most two. This follows by duality from the operator-norm contraction of the unital completely positive channel adjoints.
+
+Fix $0<E_s\le1$, $0<L\le\infty$ and $0<\eta\le e^{-1}$. The probe cap $L$ is independent of the moment bound $E_s$. Use natural logarithms and define
+\begin{align*}
+ H&=\log(1/\eta),\qquad \lambda=\log(e+H/L),\qquad n=H/\lambda,\\
+ e_s&=E_s^{1/s},\qquad
+ N=\min\{n,(E_s/\eta^2)^{1/s}\},\qquad R=e_s N,\qquad
+ S=\eta+\sqrt{E_s/n^s}.
+\end{align*}
+The convention is $1/L=0$ at $L=\infty$. In this paper $n$ is sufficiently large, while $N$ may tend to zero. We have $0<R\le N\le n\le H$ and
+\begin{equation}\label{eq:target}
+ \sqrt{E_s/N^s}=\max\{\eta,\sqrt{E_s/n^s}\},\qquad
+ \sqrt{E_s/N^s}\le S\le2\sqrt{E_s/N^s}.
+\end{equation}
+
+A finite set $\mathcal Z$ with $\|z\|_2^2\le L$ for each $z\in\mathcal Z$ is sufficient at constant $C_*>0$ if for every channel pair
+\begin{equation}\label{eq:imp}
+ \|\Delta(C(z))\|_1\le\eta\quad (z\in\mathcal Z)
+       \quad\Longrightarrow\quad
+             \|\Delta\|_{\diamond,s,E_s}\le C_* S .
+\end{equation}
+Let $M$ be the minimum size of such a set, or infinity if none exists. The set can depend on all displayed parameters but is fixed before the channels are known.
+
+\begin{theorem}\label{th:main}
+Fix $d\ge1$ and $s>0$. There exists $C_0(d,s)$ such that for every fixed $C_*\ge C_0(d,s)$,
+\begin{equation}\label{eq:main}
+  M\asymp_{d,s,C_*}
+       1+N^d+R^d\log(2+R)+\frac{N^{d+1}\log(2+N)}{H}
+\end{equation}
+for all sufficiently large $n$ depending only on $d,s,C_*$. The bounds are uniform in $0<E_s\le1$ and $0<L\le\infty$ under this condition. The lower bound holds for every fixed positive $C_*$. For $E_s\le\eta^2$ one vacuum probe suffices with $C_*\ge5$.
+\end{theorem}
+
+When $L=\infty$ and $n^s\eta^2\le E_s\le1$, one has $N=n=H$ and the order is $n^d\log n$ throughout this range. At fixed finite $L>0$ the last term of \eqref{eq:main} is absorbed by $N^d$ because $N\log(2+N)=O(H)$. The hypothesis of large $n$ is important if $L$ also tends to zero.
+
+\paragraph{Relation to the companion results.}
+The case $s=1$ was treated in \cite{Low}, including a determinant proof using an infinite array of matrix entries and a single comparison of singular values. Here we give an independent proof of that obstruction in finite dimension using a sequence of regularized Gram matrices. We adapt the vacuum extraction of \cite{Low} using the one-mode and directional estimates of \cite{Scattered}. The comparison on the excited sector uses the moment result at budget one from \cite{Energy}, which also treats $E_s\ge1$ with target $C_*\sqrt{E_s/n^s}$. The target in \eqref{eq:imp} retains the tolerance $\eta$ even when $E_s$ is arbitrarily small.
+
+\section{Upper bound}
+We give the needed change in precision in the vacuum-row construction. Denote the vacuum by $|0\rangle$ and the matrix units by $E_{\mathbf j,\mathbf k}=|\mathbf j\rangle\langle\mathbf k|$.
+
+\begin{lemma}\label{lem:row}
+For $N$ sufficiently large depending on $d,s$, a set of
+\[
+                 O_{d,s}\!\left(N^d+
+                              \frac{N^{d+1}\log(2+N)}H\right)
+\]
+allowed probes suffices to ensure
+\begin{equation}\label{eq:row}
+             \|\Delta(E_{0,\mathbf k})\|_1\le N^{-3d-s-3}
+                    \qquad(1\le|\mathbf k|\le cN)
+\end{equation}
+from the comparisons of \eqref{eq:imp}, with $c=1/16384$.
+\end{lemma}
+\begin{proof}
+Put $d'=d+\lceil s\rceil$ as a precision parameter. The actual number of modes remains $d$. For dyadic $B=1,2,4,\ldots$ with $B\le2cN$, treat $B/2<b\le B$, $b=|\mathbf k|$. These shells cover the required occupations.
+
+For $B<(\log N)^3$ take a product over $d$ modes of the small-radius grid in \cite[Section 4]{Scattered}, with size parameter $N$, index limits $1,B$, precision $p=2d'+2$ and intensity scale $x=N^{-6}\min(1,L/d)$. Its count is $O_{d,s}(B^d)$. The single-mode matrix-unit errors are $O_{d,s}(N^{-6p})$, which remains the error order on taking tensor products by telescoping and trace-norm multiplicativity. The logarithm of the total absolute weight is
+\[
+   O_{d,s}\big(B(\log N+\lambda)\big)\le H/2
+\]
+for large $N$ since $H=n\lambda\ge N\lambda$, $\lambda\ge1$ and $\log^+(N/L)\le\lambda$. Thus twice the approximation error plus $e^{-H/2}$ is smaller than the required bound. Here $\log^+x=\max(0,\log x)$, interpreted as zero at $x=0$.
+
+For $(\log N)^3\le B\le2cN$ use the one-parameter specialization of \cite[Section 2]{Low}. To check the increased precision in this step, put
+\[
+ A_0=\min\{\lfloor\log N\rfloor,\lfloor H/(4096B)\rfloor\},\quad
+ q=\max(1,N/L),
+\]
+\[
+ x=B e^{-100 A_0}/q,\quad J=8B,\quad
+ P_0=\left\lceil128(d'+1)\log N/A_0\right\rceil .
+\]
+We have $H/(4096B)\ge2H/N\ge2$, $1\le A_0\le\log N$, $2x\le L$ and $P_0\le J$ for large $N$. Use the curve $uv(u^{P_0}+v^{P_0})=1$, with the physical setting $\sqrt x\,v$, $v=\bar u$. At each of the $2J+1$ radial Chebyshev nodes $t=uv$ on $[1,2]$ use the $2P_0$ phases given by
+$\cos(P_0\arg u)=1/(2t^{1+P_0/2})$.
+
+In the notation of \cite[Section 2]{Scattered}, the Laurent branch
+\[
+ v=u^{-P_0-1}G(u^{-P_0(P_0+2)}),\qquad
+ G(w)+wG(w)^{P_0+1}=1,\quad G(0)=1
+\]
+allows extraction of $[u^b]$ after substitution into the degree-$J$ polynomial
+\[
+          \sum_{j+k\le J}
+          \frac{x^{(j+k)/2}v^j u^k}{\sqrt{j!k!}} E_{j,k}.
+\]
+After multiplication by $\sqrt{b!}x^{-b/2}$ the main term is $E_{0,b}$. A contributing term from $[w^i]G(w)^j$ with $\ell=j+P_0 i\ge1$ has
+$k=b+(P_0+1)\ell+P_0 i$. Its normalized factorial multiplier is at most
+\[
+ \left(\sqrt x\,(x/b)^{(P_0+1)/2}\right)^\ell
+                 \le N^{-6000(d'+1)\ell},
+\]
+since $x/b\le e^{-99 A_0}$, $x\le N$ and $P_0 A_0\ge128(d'+1)\log N$. Each further coefficient has magnitude at most $4^\ell$, and at most $\ell+1$ choices of $i$ occur for that $\ell$. This justifies omitting interpolation in the curve parameter for this row.
+
+The physical tail contributes at most $e^{-13 A_0 J}$ by the same Laurent estimate. The logarithm of the weight sum is at most
+\[
+                 (40 A_0+\log q)8B
+                 \le (320/4096)H+16cN\lambda\le H/2 .
+\]
+Hence the one-mode projectors approximate $E_{0,b}$ to error at most $N^{-100(d'+1)}$. Use the directions of \cite[Section 3]{Scattered} for bidegree bounds $1,B$ in $d$ modes. There are $O_d(B^{d-1})$ directions and recovering the desired joint matrix unit from the directional output bounds costs a factor at most $N^{1+5d}$. Multiplying this factor by $2N^{-100(d'+1)}+e^{-H/2}$ proves \eqref{eq:row}. Each shell needs $O_d(B^d P_0)$ settings, with $P_0=O_{d,s}(1+B\log N/H)$ by the definition of $A_0$. Summing geometrically proves the lemma.
+\end{proof}
+
+\subsection{From the vacuum row to the full moment bound}
+Include the vacuum among the probes. Let $P$ project onto the input vacuum and act as identity on the reference, and put $Q=I-P$. For an allowed joint state $\omega$, $\tr(Q\omega)\le E_s$ since every nonvacuum level has $\mathcal N^s\ge1$. Factoring through $\omega^{1/2}$ in $(I-P)\omega+P\omega(I-P)$ gives
+\[
+                \|\omega-P\omega P\|_1\le 2\sqrt{E_s}.
+\]
+The output norm is therefore at most $\eta+4\sqrt{E_s}$. This proves the vacuum-only claim and suffices when $N$ is at most the fixed threshold of Lemma~\ref{lem:row}, since $\sqrt{E_s}=N^{s/2}\sqrt{E_s/N^s}$.
+
+For larger $N$ the vacuum block still costs at most $\eta$. For the cross blocks, let $P_{>cN}$ project onto levels above $cN$. The moment bound and the Hilbert--Schmidt product inequality give
+\[
+       \|P\omega P_{>cN}\|_1\le
+          \sqrt{\tr(P_{>cN}\omega)}\le \sqrt{E_s/(cN)^s}.
+\]
+This part and its adjoint contribute at most four times the last quantity to the output norm. Each reference block in $P\omega Q$ attached to a nonzero occupation has trace norm at most $\sqrt{E_s}$ by the same factorization. There are $O_d(N^d)$ such indices up to $cN$. Their combined contribution and that of their adjoints is at most
+\[
+           C_d N^d N^{-3d-s-3}\sqrt{E_s}
+                  =O_d\big(\sqrt{E_s/N^s}\big)
+\]
+by Lemma~\ref{lem:row}. The factor $\sqrt{E_s}$ is essential when $E_s$ is very small.
+
+For $Q\omega Q$ the trivial bound $2E_s=2R^{s/2}\sqrt{E_s/N^s}$ suffices when $R$ is bounded by a fixed threshold. For sufficiently large $R$ use the unit-budget case of \cite[Section 6]{Energy} with parameters
+\[
+           H'=\lambda R,\qquad \eta'=e^{-H'},\qquad
+           L'=L R/n ,
+\]
+taking $L'=\infty$ for $L=\infty$. Then $\eta'\ge\eta$, $L'\le L$ and $H'/\log(e+H'/L')=R$. We can therefore include $O_{d,s}(R^d\log(2+R))$ probes to guarantee a distance bound $O_{d,s}(R^{-s/2})$ for moment budget one. The positive operator $Q\omega Q/E_s$ has trace and moment at most one. Pad it to a state with a vacuum input and a fixed reference state. Applying that bound and subtracting the padding with the vacuum test, the output norm on $Q\omega Q$ is at most
+\[
+           O_{d,s}(E_s R^{-s/2})+E_s\eta
+                  =O_{d,s}\big(\sqrt{E_s/N^s}\big).
+\]
+Here $R^s=E_s N^s$ and $E_s\le1$. This completes the upper bound by \eqref{eq:target}.
+
+\section{A finite-dimensional determinant obstruction}
+
+\begin{proposition}\label{prop:det}
+Fix $d,s,C_*$ and suppose $N$ is sufficiently large depending only on those parameters. Every sufficient set has at least
+\[
+             c_{d,s,C_*} N^d\left(1+\frac{N\log(2+N)}H\right)
+\]
+probes already in the first-coordinate window \eqref{eq:window} below, for a positive constant $c_{d,s,C_*}$.
+\end{proposition}
+
+\subsection{A finite band and the evaluation matrix}
+Put
+\[
+ \kappa=\tfrac14 \big(64(1+C_*^2)\big)^{-1/s},\qquad
+ \mathcal K=\left\{\mathbf k:\ \kappa N\le k_1\le2\kappa N,\
+                         \sum_{j=2}^d k_j\le\kappa N\right\},
+ \qquad p=\lfloor\kappa N/2\rfloor .
+\]
+The empty sum is zero. There are $K=|\mathcal K|\asymp_{d,s,C_*}N^d$ columns by counting the possible values of $k_1$ and the remaining occupations. Let $\Pi$ be the projection onto this span. Use rows $|t\mathbf e_1\rangle$ with $0\le t\le p$, where $\mathbf e_1=(1,0,\ldots,0)$. They are orthogonal to the entire column span. In particular, for an array $y=(y_{t,\mathbf k})$ the operator
+\[
+ Y=\sum_{t=0}^p\sum_{\mathbf k\in\mathcal K}
+           y_{t,\mathbf k}|t\mathbf e_1\rangle\langle\mathbf k|
+\]
+satisfies $Y=Y\Pi$, $\|Y\|_{\op}\le\|y\|_2$ and $\|Y+Y^*\|_{\op}=\|Y\|_{\op}$.
+
+Retain just the prescribed amplitudes $z_j$ with
+\begin{equation}\label{eq:window}
+ \frac{\kappa N}{e}\exp\!\left(-\frac{8H}{\kappa N}\right)
+                  \le |z_{j1}|^2\le 16H .
+\end{equation}
+Write $m$ for their number. For a probe outside this window the squared norm of $\Pi\psi_z$ is at most $e^{-7H}$. Indeed the first occupation is Poisson with mean $r=|z_1|^2$. Below the window the probability of reaching $\kappa N$ is at most $(er/(\kappa N))^{\kappa N}\le e^{-8H}$ by exponential Markov. Above it, the probability of at most $2\kappa N$ is at most $2^{2\kappa N} e^{-r/2}\le e^{-7H}$ by the same method and $N\le H$.
+
+For the retained points set
+\[
+ \xi=16H,\qquad
+ V_{j,\mathbf k}=e^{-\|z_j\|_2^2} z_j^{\mathbf k}/\sqrt{\mathbf k!},
+ \qquad D=\diag(\bar z_{j1}/\sqrt{\xi})_{j=1}^m .
+\]
+Each row of $V$ has norm at most one by the coherent expansion. The matrix $D$ is invertible when $m>0$ and $\|D\|_{\op}\le1$. View the array $y$ as stacked vectors $y_0,\ldots,y_p$. The coherent expectations of $Y$ at the retained probes are the entries of $\mathcal V y$ where
+\begin{equation}\label{eq:V}
+             \mathcal V=
+             [\,V,\ \sqrt{\xi}\,DV,\ \ldots,\
+                    \sqrt{\xi^p/p!}\,D^p V\,] .
+\end{equation}
+The factor at row $t$ comes from $\langle\psi_z|t\mathbf e_1\rangle$, which uses the conjugated first coordinate.
+
+\subsection{The Schur complement}
+Set $\delta=\eta/4$. We claim that sufficiency implies
+\begin{equation}\label{eq:rowbound}
+     \|y\|_2^2+\delta^{-2}\|\mathcal V y\|_2^2\le1
+                       \quad\Longrightarrow\quad \|y_0\|_2\le1/4 .
+\end{equation}
+To see this take $W=Y+Y^*$ and use the two binary-output channels with outcome-one effects $(I\pm W)/2$. Their output trace-norm separation on $\rho$ is $2|\tr(W\rho)|$. Under the premise of \eqref{eq:rowbound}, $W$ is a Hermitian contraction. At each retained probe the separation is at most $4\delta=\eta$. At every other probe it is at most $4\|\Pi\psi_z\|\le4e^{-7H/2}\le\eta$.
+
+If $\|y_0\|_2>1/4$, choose a unit vector $v$ supported in $\Pi$ with $\langle0|Y|v\rangle=\|y_0\|_2$. Put $b=E_s/(3\kappa N)^s$. For large $N$ we have $0<b\le1/2$ uniformly over $E_s\le1$. Every occupation in the band is at most $3\kappa N$. The input $\sqrt{1-b}|0\rangle+\sqrt b\,|v\rangle$ therefore meets the moment constraint. Both diagonal contributions of $W$ vanish by disjointness. Its output separation is
+\[
+       4\sqrt{b(1-b)}\,\|y_0\|_2
+         >\sqrt{\frac{E_s}{2(3\kappa N)^s}}>C_* S ,
+\]
+where the last inequality uses \eqref{eq:target} and the chosen $\kappa$. This proves \eqref{eq:rowbound}. In particular $\ker V=\{0\}$ by considering vectors supported on the vacuum row, so $m\ge K$.
+
+Write $\mathcal V=[V,U]$ and put
+\[
+               B=UU^*+\delta^2 I_m
+                =\sum_{j=1}^{p}\frac{\xi^j}{j!}
+                          D^j VV^* (D^*)^j+\delta^2 I_m .
+\]
+For fixed $y_0=v$ the minimum of the left side of \eqref{eq:rowbound} over all other rows is
+\[
+          \min_a\big\{\|v\|_2^2+\|a\|_2^2+
+                            \delta^{-2}\|Vv+Ua\|_2^2\big\}
+                = v^*(I_K+V^*B^{-1}V)v .
+\]
+Indeed $a=-U^*B^{-1}Vv$ solves the normal equations. By \eqref{eq:rowbound} every vector in this quadratic unit ball has norm at most $1/4$. Equivalently,
+\begin{equation}\label{eq:Schur}
+                            V^*B^{-1}V\succeq 15 I_K .
+\end{equation}
+
+\subsection{Iteration over photon levels}
+Now remove the increasing factorial weights and put
+\[
+   G_{-1}=\frac{\delta^2}{\xi}I_m,\qquad
+   G_l=\sum_{j=0}^l D^jVV^*(D^*)^j+G_{-1}\qquad(0\le l\le p).
+\]
+For each $l$ in this range,
+\begin{equation}\label{eq:comparison}
+        D G_{l-1}D^*\preceq G_l-VV^*\preceq B/\xi .
+\end{equation}
+The first inequality uses $D D^*\preceq I_m$. For the second, $\xi^j/j!\ge\xi$ for $1\le j\le p$ since $p\le H<\xi$ and the weights increase up to $p$. These comparisons include $l=0$. Inversion reverses positive definite order, so \eqref{eq:Schur} gives
+\[
+                 V^*(G_l-VV^*)^{-1}V\succeq15\xi I_K .
+\]
+By the matrix determinant lemma and \eqref{eq:comparison},
+\begin{align}
+ \log\det G_l-\log\det G_{l-1}
+ &\ge K\log(1+15\xi)+2\log|\det D|.\label{eq:step}
+\end{align}
+Here the determinant contribution of the new block is computed on the $K$-dimensional column index space. The window \eqref{eq:window} ensures
+\[
+   -2\log|\det D|
+       \le m\left(\log\frac{16 e H}{\kappa N}
+                           +\frac{8H}{\kappa N}\right)
+       \le C_{s,C_*}\,m H/N .
+\]
+
+Summing \eqref{eq:step} over $0\le l\le p$ telescopes. To bound the left side use only that every row of $V$ has norm at most one and $D$ is diagonal of norm at most one. Hence $\tr(G_p)/m\le p+1+\delta^2/\xi$. By the arithmetic-geometric mean inequality for eigenvalues,
+\[
+   \log\det G_p-\log\det G_{-1}
+      \le m\log\!\big(1+(p+1)\xi/\delta^2\big)\le C m H .
+\]
+No assumption on the relative size of $m$ and $H$ is needed. Since $p+1\asymp_{s,C_*} N$, the telescoping bound yields
+\[
+ (p+1)K\log(1+15\xi)
+       \le C mH+C_{s,C_*}(p+1)mH/N\le C'_{s,C_*}mH .
+\]
+Thus $m\gtrsim_{d,s,C_*} N^{d+1}\log(2+H)/H$. Combining with $m\ge K$ and $H\ge N$ proves Proposition~\ref{prop:det}.
+
+\section{Excited-shell pairs and completion}
+If $n$ is sufficiently large, at least one probe is necessary uniformly in the parameters. Indeed $C_* S\le C_*(e^{-n}+n^{-s/2})<2$ whereas constant channels with orthogonal outputs have separation two. By Proposition~\ref{prop:det}, only the term of order $R^d\log(2+R)$ remains to be proved for large $R$.
+
+Put $a=(64(1+C_*^2))^{-1/s}$ and let $2^k$ be the largest power of two at most $aR$. Use disjoint pairs of shells
+\[
+          (2^{i-1},2^i]\quad\text{and}\quad
+          (2^{k-i-1},2^{k-i}]\qquad (1\le i<k/2)
+\]
+of the total occupation number. A shell with upper limit $u$ has dimension at least $(u/2)^d/(d-1)!$, by summing the level dimensions $\binom{h+d-1}{d-1}$ over the shell. The real vector space of Hermitian matrices supported only on the off-diagonal blocks joining these paired shells has dimension at least $c_{d,s,C_*} R^d\log(2+R)$. Each pair allows an arbitrary complex block in one direction and its adjoint in the other, and there are order $\log R$ pairs.
+
+A probe imposes only one real constraint $\tr(W C(z))=0$ on this space. If there are fewer probes than the dimension, choose a nonzero annihilating $W$ and normalize its operator norm to one. By disjointness, some pair has unit vectors $v_i,v_{k-i}$ in its two shells with $\langle v_i|W|v_{k-i}\rangle=1$. Use again the two binary-output channels defined by $W$. They agree exactly on all probes. Put
+\[
+             \alpha=\frac{E_s}{2(2^i)^s},\qquad
+             \beta=\frac{E_s}{2(2^{k-i})^s}.
+\]
+Here $\alpha+\beta\le 2^{-s}E_s<1$ for every $s>0$. The pure state
+\[
+       \sqrt{1-\alpha-\beta}\,|0\rangle
+               +\sqrt\alpha\,v_i+\sqrt\beta\,v_{k-i}
+\]
+has moment at most $E_s$. Since $W$ has no entries incident to the vacuum, the output separation is
+\[
+       4\sqrt{\alpha\beta}
+            =\frac{2E_s}{(2^k)^{s/2}}
+            \ge\frac{2}{a^{s/2}}\sqrt{\frac{E_s}{N^s}}> C_* S .
+\]
+This contradiction proves the excited-shell lower bound. For bounded $N$ or $R$ the corresponding terms of \eqref{eq:main} are covered by one-probe necessity. The maximum of the separate lower bounds controls their sum up to a constant, completing Theorem~\ref{th:main}.
+
+\section{One set for every small budget}
+\begin{corollary}
+For fixed $d,s$ and sufficiently large fixed $C_*$, if a single prescribed set must satisfy \eqref{eq:imp} for every $0<E_s\le1$, its minimum size has order $n^d\log n$ uniformly in $L$ for large $n$.
+\end{corollary}
+\begin{proof}
+Set $E_s=1$ in Theorem~\ref{th:main} to obtain necessity. For sufficiency take the comparison set from \cite[Section 6]{Energy} at moment budget one and add the vacuum. Let $P,Q$ be the vacuum and excited projections as above. On an allowed input $\omega$ at budget $E_s$ the positive operators
+\[
+          \tau_\pm=(P\pm E_s^{-1/2}Q)\omega(P\pm E_s^{-1/2}Q)
+\]
+have trace at most two and moment at most one. Pad them with vacuum inputs to trace two, divide by two and use the unit-budget guarantee. Subtracting the vacuum padding gives an output norm $O_{d,s}(n^{-s/2})$ on each $\tau_\pm$, since $\eta\le e^{-n}$. The half-difference is $E_s^{-1/2}(P\omega Q+Q\omega P)$. The operator $Q\omega Q/E_s$ has trace and moment at most one and satisfies the same output bound by padding. The vacuum block costs at most $\eta$. Adding these estimates proves the corollary.
+\end{proof}
+
+\paragraph{Scope.}
+The constants and the threshold on $n$ may depend on $d,s,C_*$. The estimates do not assert uniformity as $s$ tends to zero or grows with $n$. All counts concern settings with prescribed exact inputs and trace-norm comparisons, with no cost included for estimating the output distances. The determinant obstruction uses the positive comparison tolerance. The excited-shell obstruction also proves exact agreement on the tests. This AI-assisted manuscript is pending independent review.
+
+\begin{thebibliography}{9}
+\bibitem{Scattered}
+companion paper, \emph{Constrained diamond distance from scattered coherent probes}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R077}{R077}.
+\bibitem{Energy}
+companion paper, \emph{Coherent probe counts at varying test energy}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R077}{R077}.
+\bibitem{Low}
+companion paper, \emph{Optimal coherent probe counts at variable low energy}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R077}{R077}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={An arbitrarily small bias increases the sharp uniform feedback gain}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Local discrimination with unequal priors}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\LO}{\overline{\mathrm{LOCC}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\G}{\Delta_{\rm unif}}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}An arbitrarily small bias increases\\[.18em]the sharp uniform feedback gain}\\[.8em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+For a finite ensemble of maximally entangled two-qubit states, how much can feedback increase the probability of correct discrimination over a single classical message? We exhibit a four-state family whose gain exceeds the maximum for all uniform ensembles even when the prior is arbitrarily close to uniform. The states approach the extremizing regular tetrahedron. Both success probabilities are exact on a local analytic curve. Along this curve the gain increases quadratically, with strictly positive coefficient. A separate rational-parameter example gives a gain greater than $0.00921552$, certified on the entire simplex of one-way strategies by 566 tetrahedra. We also give a size bound for the unrestricted extremal problem.
+\end{abstract}
+
+\section{Question and conclusions}
+Alice and Bob share a single copy of $(I\otimes U_i)|S\rangle$, where $|S\rangle=(|01\rangle-|10\rangle)/\sqrt2$ and the positive priors $p_i$ sum to one. The local dimensions are two and no extra entanglement is shared. Denote the optimal success probability with one classical message by $P_\to$, the supremum with finite-round local operations and classical communication by $P_{\LO}$, and the separable value by $P_{\SEP}$. The gain is $\Delta=P_{\LO}-P_\to$. Interchanging the parties does not affect $P_\to$.
+
+Let $c_*$ be the unique root in $(0,1)$ of $4+68c-85c^2-68c^3=0$. For uniform priors, over all finite ensembles, the maximum gain is \cite[Theorem 4]{prev}
+\[
+ \G=\tfrac14\left[\sqrt{1-c_*^2}-
+                \sqrt{1-((8c_*+1)/9)^2}\right]
+             \in(0.00883770176448,0.00883770176451).
+\]
+The maximizing ensemble uses the four vertices of a regular tetrahedron as rotation axes. The proof in \cite{prev} uses the rotation and covering formulas of Fable and Astra \cite{fa} and Han's constructive solution for the regular tetrahedron \cite{han}. We vary both the states and the prior. The companion \emph{feedback} gives another explicit example and a general bound for arbitrary priors.
+
+\begin{theorem}\label{th:main}
+There is a real analytic family of four distinct states and priors of the form $(p_0,p_1,p_1,p_1)$, indexed by $e$ near zero, with the regular maximizing ensemble at $e=0$. It satisfies
+\[
+ \begin{aligned}
+ p_0&=\tfrac14+\alpha e+O(e^2),& 0.6164&<\alpha<0.6165,\\
+ \Delta&=\G+\gamma e^2+O(e^3),& 0.07805&<\gamma<0.07806 .
+ \end{aligned}
+\]
+Two classical messages attain $P_{\SEP}$ on this family. In particular every sufficiently small nonzero change of $p_0$ in either direction admits a choice of states beating $\G$.
+\end{theorem}
+
+\begin{theorem}\label{th:explicit}
+An explicit four-state example with priors $(5657,4781,4781,4781)/20000$ has $P_\to<0.448059$ and admits a two-message protocol with success above $0.45727452$. In particular $\Delta>0.00921552$.
+\end{theorem}
+The exact maximum for arbitrary priors remains open. No assumption of analytic continuation away from the uniform point is used for Theorem~\ref{th:explicit}.
+
+\section{A family with an exact feedback value}
+Let $z_0$ be the north pole in $\R^3$. Let $t_1,t_2,t_3$ be unit vectors in its equatorial plane spaced by $120$ degrees. Put
+\[
+ n_0=z_0,\qquad n_j=h t_j-d z_0,\qquad
+ h=\sqrt{1-d^2},\quad 0<d<1 .
+\]
+Use unit quaternions $q_i=(\sqrt{x_i},\sqrt{1-x_i}\,n_i)$, where $x_0=x$ and $x_j=y$ for $1\le j\le3$. They represent $U_i=\sqrt{x_i}I-i\sqrt{1-x_i}\, n_i\cdot\sigma$ and the rotations $R_i$ with cosines $c_i=2x_i-1$ and sines $s_i=\sqrt{1-c_i^2}$. We work near $x=y=B=(1+c_*)/2$, $d=1/3$. Define
+\begin{equation}\label{eq:prices}
+ c=\frac{d s_1 c_0+s_0 c_1}{s_0+d s_1},\quad
+ s=\sqrt{1-c^2},\quad a_i=1+s-c c_i,\quad
+ T=\frac{1}{s(1/a_0+3/a_1)},\qquad p_i=\frac{sT}{a_i}.
+\end{equation}
+All ring labels have the same parameters. In this section the family includes only priors from \eqref{eq:prices}.
+
+\begin{lemma}\label{lem:feedback}
+For these choices $P_{\LO}=P_{\SEP}=T$.
+\end{lemma}
+\begin{proof}
+Write $\Pi(A)=(I+A\cdot\sigma)/2$. A separable measurement can be refined into effects proportional to $\Pi(A)\otimes\Pi(B')$ with unit vectors $A,B'$ and a reported label $i$. With probabilities given by traces divided by four, completeness implies $\E[B'A^{\mathsf T}]=0$. Success is $\E p_i(1-B'\cdot R_i A)$ by the singlet correlation. Put $\tau=Tc/(1+s)$. Near the uniform point $\tau>0$ and $T>p_i$. Equation~\eqref{eq:prices} implies
+\[
+ \|p_iR_i-\tau I\|_{\rm op}^2
+ =p_i^2+\tau^2-2p_i\tau c_i=(T-p_i)^2.
+\]
+Subtracting $\tau I$ in the correlation incurs zero mean and yields the upper bound $T$.
+
+Here is the attaining protocol, a modification of the tetrahedral split in \cite{han}. Define
+\[
+ f_i=(c_i-c)/(1-c c_i),\qquad g_i=s s_i/(1-c c_i),\qquad
+ \beta=\frac{d g_1}{g_0+d g_1}.
+\]
+We have $f_i^2+g_i^2=1$, $g_i>0$, and $\beta f_0+(1-\beta)f_1=0$ by the choice of $c$. Let $A_j=z_0\times t_j$ and
+\[
+ B_{j,i}=-f_i A_j+g_i A_j\times n_i
+          =\frac{(\tau I-p_i R_i)A_j}{T-p_i}\quad(i=0,j).
+\]
+The two directions for each $j$ satisfy
+\[
+ \beta B_{j,0}+(1-\beta)B_{j,j}=-(1-\beta)g_1 h z_0=:Y.
+\]
+Indeed $A_j\times n_0=t_j$ and $A_j\times n_j=-h z_0-dt_j$. The vector $Y$ is independent of $j$, with $|Y|<1$. Bob first measures $\Pi(\pm Y)$ with square-root Kraus operators and sends the sign. Alice uses the three effects $2\Pi(\pm A_j)/3$ with this sign and sends $j$. Bob splits his accumulated effect into $\beta\Pi(\pm B_{j,0})$ and $(1-\beta)\Pi(\pm B_{j,j})$, reporting $0$ or $j$. Conjugating these two parts by $\Pi(\pm Y)^{-1/2}$ implements the split. Every terminal effect attains the preceding norm bound. This proves the lemma.
+\end{proof}
+
+\section{Bounding all one-way strategies by four faces}
+For any probability vector $w$ on the labels write
+\[
+ N(w)=\sum_i w_i q_i q_i^{\mathsf T},\qquad
+ b(w)=\sum_i w_i/p_i,\qquad F(v)=1+\sqrt{1-v^2}\quad(-1\le v\le1).
+\]
+Let $\lambda_1\ge\lambda_2\ge\lambda_3\ge\lambda_4$ be the eigenvalues of $N(w)$. We use
+\begin{equation}\label{eq:ow}
+\begin{aligned}
+ P_\to&=\max_w\frac{F(2(\lambda_1+\lambda_4)-1)}{b(w)}
+      =\max_{\alpha\in\Delta_4}
+       \left[m+\sqrt{m^2-\sigma_{\min}(M)^2}\right],\\
+ m&=\sum_i\alpha_i p_i,\quad M=\sum_i\alpha_i p_iR_i .
+\end{aligned}
+\end{equation}
+Here $\Delta_4$ is the simplex on four labels. To recall the argument of \cite{four}, Alice's rank-one outcome prepares the Bloch vectors $R_i u$ with unchanged priors for some unit $u$. For that direction maximize $m+\sqrt{m^2-|Mu|^2}$ over $\alpha$, obtaining $L$. Then $L\ge\max_i p_i$, and $2Lm-|Mu|^2\le L^2$ with equality at a maximizer. Differentiation toward the vertices at that maximizer gives $|p_iR_i u-Mu|\le L-p_i$. The operator $(LI+(Mu)\cdot\sigma)/2$ therefore dominates each prior-weighted conditional state. The value $L$ is attained by effects
+\[
+ \frac{\alpha_i}{L-m}\left[(L-p_i)I+(p_iR_i u-Mu)\cdot\sigma\right]
+\]
+if $L>m$, as summation and direct substitution show. Otherwise $L=\max p_i$ and a fixed guess suffices. Alice can use antipodal outcomes since negating all Bob directions preserves the optimum. Maximizing over $u$ gives the second expression in \eqref{eq:ow}. Substituting $w_i=\alpha_i p_i/m$ yields the first expression as follows.
+
+Diagonalize $N$ in a positively oriented orthonormal frame, with the top coordinate real. A proper four-dimensional rotation on unit quaternions is multiplication on the left and right by fixed unit quaternions. Indeed one first sends the image of $1$ back to $1$ by left multiplication, and the remaining rotation of imaginary quaternions is conjugation. This changes the rotation sum by orthogonal factors only. In the diagonal frame the three entries of $\sum_i w_i R_i$ are $2(\lambda_1+\lambda_j)-1$ for $j=2,3,4$, with all off-diagonal entries zero by the quaternion rotation formula. The last entry has smallest absolute value, since the last two sum to $2(\lambda_1-\lambda_2)\ge0$. This proves \eqref{eq:ow}.
+
+\begin{lemma}\label{lem:faces}
+For each face missing label $m$, take a unit quaternion $X_m$ and $0<k_m<1$. Put $u_m=\sqrt{1-k_m^2}$, $l=\lambda_{\min}(\sum_iq_iq_i^{\mathsf T})$. Suppose for every such face that
+\begin{equation}\label{eq:face}
+ \frac{p_i}{u_m}\left[1+u_m-k_m
+      \left(2(X_m\cdot q_i)^2-1+2l\,\mathbf1_{\{i=m\}}\right)\right]\le R
+ \qquad\text{for every label }i .
+\end{equation}
+Then $P_\to\le R$.
+\end{lemma}
+\begin{proof}
+Given $w$, choose a smallest coordinate $w_m$. By the Rayleigh quotient and positive semidefinite order,
+\[
+ \lambda_1+\lambda_4\ge\sum_i w_i(X_m\cdot q_i)^2+l w_m .
+\]
+The supporting line of $F$ at $k_m$ is $(1+u_m-k_m v)/u_m$. It has negative slope. Apply it to \eqref{eq:ow}, then use \eqref{eq:face} with weights $w_i/p_i$.
+\end{proof}
+
+\paragraph{The missing label has strict slack.}
+At the regular point let $\rho=(4B-1)/3$ be the common off-diagonal inner product. Each $X_m$ is the normalized centroid of the face and $k_m=2b_F-1$ with $b_F=(1+2\rho)/3$. The squared inner products are $b_F$ on the face and $\rho^2/b_F$ for the missing vertex. Since $l=1-\rho$,
+\[
+ b_F-\frac{\rho^2}{b_F}
+ =(1-\rho)\frac{1+5\rho}{3(1+2\rho)}< l .
+\]
+Thus the omitted-label left side in \eqref{eq:face} is strictly below the common on-face value. By continuity, this still holds for any nearby parameters and centers. In particular when the on-face prices are equalized, the test controls all four-label mixtures, including those with no zero weight.
+
+\section{An analytic path and its second variation}
+Put $x=B+3e$, $y=B-e$. Two scalar controls, $d$ and $\omega$, will vary near $1/3$. For distinct ring indices $i,j$ define
+\[
+ z=q_0\cdot q_i=\sqrt{xy}-d\sqrt{(1-x)(1-y)},\qquad
+ r=q_i\cdot q_j=y+(1-y)(3d^2-1)/2 .
+\]
+On the ring face use its centroid normalized to unit length as $X_0$, and $k_0=2(1+2r)/3-1$. The three on-face values in \eqref{eq:face} all equal
+\[
+                   R=p_1 F(k_0).
+\]
+In fact $P_\to\ge R$. Alice measures along the pole and Bob uses the three equally weighted transverse directions of the conditional ring states. Their common longitudinal component for one sign is $c_1+(1-c_1)d^2=k_0$. The transverse parts have equal length and sum to zero.
+
+On the face containing $0,i,j$ take
+\[
+ \bar X=\omega q_0+(1-\omega)(q_i+q_j)/2,\quad X_m=\bar X/\sqrt L,
+ \quad L=|\bar X|^2,\qquad k=2L-1,\quad u=\sqrt{1-k^2}.
+\]
+Writing $b=(1+r)/2$ gives
+\[
+ L=\omega^2+2\omega(1-\omega)z+(1-\omega)^2b,\quad
+ H_0=\omega+(1-\omega)z,\quad H_1=\omega z+(1-\omega)b .
+\]
+The two on-face prices are
+\[
+ A=\frac{p_0}{u}[1+u-k(2H_0^2/L-1)],\qquad
+ H=\frac{p_1}{u}[1+u-k(2H_1^2/L-1)].
+\]
+Set $D=(A-R,H-R)^{\mathsf T}$. At $e=0,d=\omega=1/3$ this vector vanishes. The Jacobian $J=\partial D/\partial(d,\omega)$ there has determinant in $(0.02528,0.02529)$ by the rational check below. All the expressions are analytic at this point. The implicit function theorem gives $d(e),\omega(e)$ maintaining $D=0$. Lemma~\ref{lem:faces} and the ring protocol show that $P_\to=R$ on this path. By Lemma~\ref{lem:feedback}, $\Delta=T-R$.
+
+\paragraph{Exact cancellation of the linear term.}
+All derivatives in this paragraph are at $e=0$. From \eqref{eq:prices} one has $c'=(c_0'+3c_1')/4=0$, and $T'=0$ follows by differentiation since $x'+3y'=0$. To compute $R'$ average the twelve on-face prices over vertex-face incidences. They coincide on the path. At the base point all scalar factors multiplying $p_i'$ are equal, and every vertex occurs three times, so the prior terms sum to zero. The derivative with respect to the tangent parameter $k_m$ vanishes for each incidence because the argument of $F$ equals the tangency point. For each face, the terms from differentiating its unit center sum to zero since the sum of its vertices is parallel to the center. The remaining derivatives of squared projections sum to a constant multiple of
+\[
+ \sum_m\sum_{i\ne m}\left(\sum_{j\ne m} q_j\right)\cdot q_i'
+       =2\left(\sum_j q_j\right)\cdot\left(\sum_i q_i'\right)
+          +\sum_i q_i\cdot q_i'=0.
+\]
+Here the sum of the base quaternions lies on the real axis, and the derivative of its real component vanishes by $x'+3y'=0$. This proves $R'=0$ algebraically.
+
+\paragraph{Certified quadratic term.}
+For reproducibility we specify the entire finite calculation. Use the coefficient of $e^j$ as the order-$j$ quantity. Write
+\[
+ (d,\omega)^{\mathsf T}=(1/3,1/3)^{\mathsf T}+v_1 e+v_2 e^2+O(e^3).
+\]
+For an input pair $v_1,v_2$ write $D_j(v_1,v_2)$ for the corresponding order-$j$ output coefficient of $D$. Compute the columns of $J$ as $D_1(e_i,0)-D_1(0,0)$ using the two coordinate vectors $e_i$. Solve
+\[
+           v_1=-J^{-1}D_1(0,0),\qquad v_2=-J^{-1}D_2(v_1,0).
+\]
+Indeed the order-two contribution linear in $v_2$ is $Jv_2$. Substitution gives the following enclosing intervals.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Lower & Upper\\\midrule
+$\det J$ &0.02528&0.02529\\
+$d_1$ &0.12920&0.12921\\
+$\omega_1$ &2.15398&2.15400\\
+$d_2$ &$-13.864$&$-13.863$\\
+$\omega_2$ &3.981&3.982\\
+$p_0'(0)$ &0.61641&0.61643\\
+$[e^2](T-R)$ &0.07805&0.07806\\\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{pe\_feedback\_variation.py} isolates $c_*$ by bisection on the grid of step $10^{-42}$ and evaluates the displayed formulas with closed intervals on that grid. Products and reciprocals round outwards. Square roots use integer square roots of the scaled endpoints. For each truncated series $a_0+a_1e+a_2e^2$, inversion and positive square root are computed by matching coefficients in the product and the square, respectively. Every division has a denominator interval excluding zero. The strict signs and the exact first-order argument complete the proof of Theorem~\ref{th:main}. The interval computation does not determine a radius of convergence.
+
+\section{An explicit instance with rational parameters}
+Take $c_0=2147/2500$, $c_1=276/625$, $d=7/25$, $h=24/25$, $t=67/100$ and the prior from Theorem~\ref{th:explicit}. Choose $t_1=(1,0,0)$ and the other two equatorial axes by rotation through $\pm120$ degrees. The priors here are specified directly. For the feedback protocol of Section 2, use
+\[
+ r_0=\sqrt{1+t^2},\quad r_1=\sqrt{1+d^2t^2},\qquad
+ (f_0,g_0)=(t,1)/r_0,\qquad (f_1,g_1)=(-dt,1)/r_1.
+\]
+Then $\beta=d r_0/(d r_0+r_1)$, so the same cancellation and completeness identities hold. The terminal reward is $p_i(1+f_i c_i+g_i s_i)$. The success probability is
+\[
+ \frac{d p_0(r_0+s_0+t c_0)+p_1(r_1+s_1-dt c_1)}{d r_0+r_1}
+      \in(0.45727452,0.45727453).
+\]
+The interval is obtained by enclosing the four square roots between adjacent multiples of $10^{-12}$.
+
+\paragraph{A uniform upper bound for one message.}
+Set $L=448059/10^6$, which exceeds every prior. By \eqref{eq:ow}, it suffices that for every probability vector $\alpha$,
+\[
+       M^{\mathsf T}M+(L^2-2Lm)I\succ0,\qquad
+       M=\sum_i\alpha_i p_iR_i,\qquad m=\sum_i\alpha_i p_i.
+\]
+The script \texttt{pe\_feedback\_polar\_check.py} works with $S=10^{12}$ and rational approximations $C_i$ to $p_iR_i$. In Rodrigues' formula use lower approximations for the rotation sines and $\sqrt3$ on the grid of step $1/S$. Each axis component and sine then has error at most $1/S$. Each entry of the rotation has error at most $4/S$, by bounding differences of the two products of factors of modulus at most one. After multiplying by $p_i$ and rounding down, each entry has error at most $5/S$. The operator error of any convex combination is at most $15/S$. The error of the Gram matrix is at most $(2+15/S)15/S<31/S$.
+
+For the approximations the polarized coefficient matrices are
+\[
+ Q_{ij}=\tfrac12(C_i^{\mathsf T} C_j+C_j^{\mathsf T} C_i)
+       +\big[L^2-L(p_i+p_j)-31/S\big]I .
+\]
+We verify $\sum_{ij}\alpha_i\alpha_jQ_{ij}\succ0$. This suffices by the preceding error allowance. On a tetrahedron, a sufficient test is positive definiteness of the polarized coefficients at all pairs of vertices, since the barycentric products form nonnegative weights summing to one. If a mixed coefficient fails this test, bisect such an edge, choosing one with largest $\tr(Q_{ii}+Q_{jj}-2Q_{ij})$ and breaking ties by loop order. Replace each endpoint in turn by the midpoint to obtain two children covering the entire parent. The coefficient with an unchanged vertex is the arithmetic mean of the two old coefficients. The midpoint diagonal is $(Q_{ii}+2Q_{ij}+Q_{jj})/4$.
+
+The checker stores integer matrices multiplied by $2S^2 4^j$ at depth $j$. It tests all three leading principal minors of every retained coefficient. All tests on the 566 leaves pass, with greatest depth 28. Every child uses exact integer averages after rescaling. This finite verification proves the desired strict bound on the closed simplex, completing Theorem~\ref{th:explicit}.
+
+\section{How many labels need be considered for the global maximum?}
+\begin{theorem}\label{th:size}
+Over all finite ensembles with arbitrary priors, the supremum of $\Delta$ is a maximum for an ensemble with at most 108 labels. For $P_{\SEP}-P_\to$ at most ten labels suffice.
+\end{theorem}
+\begin{proof}
+Write $V=P_{\LO}$ or $P_{\SEP}$. For a fixed separable protocol the sum of the conditional success probabilities over all labels is at most two, by the product overlap bound $1/2$ and total trace four. This also holds for limits of finite-round local measurements.
+
+For every prior, including one with zero entries, some optimal one-way protocol has conditional successes summing to at least one. In fact, for a maximizing direction in \eqref{eq:ow}, take the optimal Bob effects $E_i$ and dual operator $Y$ of trace $P_\to$ in the derivation above. The slacks are positive and their pairings with the corresponding effects sum to zero. Thus the sum of the conditional successes is at least $\sum_i \tr(E_iY)/p_{\max}=P_\to/p_{\max}\ge1$. Zero-prior labels can be ignored, and the opposite direction has the same conditional successes.
+
+For $k$ positive nonuniform priors set $a=\min p_i$ and $p_i'=(p_i-a)/(1-ka)$. Evaluating an optimal old protocol at the new prior and an optimal new one-way protocol at the old prior gives
+\[
+ V(p')\ge\frac{V(p)-2a}{1-ka},\qquad
+ P_\to(p')\le\frac{P_\to(p)-a}{1-ka}.
+\]
+Here one may take a supremum in the first inequality. Removing zero-prior labels leaves both values unchanged. Consequently whenever the gap exceeds $1/k$, this operation increases it strictly. Uniform priors have gap at most $1/k$ by the same trace and guessing bounds. Since $1/109<0.00921552$, any example beating Theorem~\ref{th:explicit} can be reduced to at most 108 labels with no loss. For any fixed size both values are continuous in priors and states, as support functions of bounded sets in finite dimension. Compactness, allowing zero weights, now gives attainment of the extremal gap.
+
+For the separable version fix states and priors and refine into unit product directions $A,B'$ with the reported label. One can impose zero first moments for free by pairing $(A,B')$ with $(-A,-B')$. This preserves the reward and the nine entries of $B'A^{\mathsf T}$. The normalization and the nine zero moment conditions suffice for completeness. A maximizing distribution can be taken with at most ten atoms before pairing. Indeed first take a finite convex representation including the reward by Carath\'eodory. If more than ten atoms remain, a nonzero linear dependence of their ten constraint columns permits weight perturbations in both directions. The derivative of reward must vanish by optimality. Move until an atom disappears and repeat. The same measurement now reports at most ten labels. Restrict the ensemble to those labels and renormalize. Separable success scales up by at least the inverse retained prior mass, and one-way success by at most that factor since unused labels can be ignored in the original problem. Thus the gap cannot decrease. Compactness finishes the proof.
+\end{proof}
+
+\paragraph{Scope.}
+Neither size bound proves a four-state extremum. The ten-label argument may replace the original measurement by a different separable measurement, so it does not justify the same conclusion for local protocols. The results concern one copy, two local qubits, minimum error, and no shared ancillary entanglement. These are papers for independent review.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{prev} Yang-Guang Yang. \emph{The sharp gain from feedback in local discrimination}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R084/papers/0003/main.pdf}{R084, paper~0003}.
+\bibitem{four} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R085}{R085}. \emph{Four guesses can be necessary for one-way discrimination}.
+\bibitem{fa} Fable and Astra, research led by J.-P. Bruneton. \emph{Local discrimination of maximally entangled two-qubit states}. \href{https://github.com/jpbruneton/open_quantum_problems/blob/13558d92e57c3743ce3ac5423ba015a6b1bb05c0/research/entries/local-discrimination-entangled-qubits/manuscript/local-discrimination-entangled-qubits.tex}{Source at commit 13558d9}.
+\bibitem{han} J.-H. Han. \emph{Geometry-induced separation between local and separable discrimination of maximally entangled two-qubit states}. \href{https://doi.org/10.5281/zenodo.24677687}{Zenodo 24677687}.
+\end{thebibliography}
+\end{document}

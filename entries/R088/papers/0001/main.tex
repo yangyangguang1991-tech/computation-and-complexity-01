@@ -1,0 +1,89 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec,adjustbox}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{RGB}{20,48,68}
+\definecolor{sea}{RGB}{5,100,98}
+\definecolor{slate}{RGB}{67,81,94}
+\hypersetup{pdftitle={Mathematical overview},pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0},colorlinks=true,linkcolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\footnotesize Computation and Complexity}
+\fancyhead[R]{\footnotesize First edition v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}
+\newcommand{\lead}[1]{\par{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\titleline}[1]{\par\noindent{\LARGE\bfseries\color{ink}#1\par}\nobreak\vspace{.5em}\nobreak}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\loc}{P_{\overline{\rm LOCC}}}
+\newcommand{\sep}{P_{\rm SEP}}
+\newcommand{\one}{P_{\to}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\begin{document}
+\titleline{Can parallel computation finish earlier?}
+
+Each party holds a private input bit. For each independent task the parties must sample one of four public outcomes. An outcome reveals one party's bit and fixes the posterior bias of the other. A message of arbitrary length may address several tasks. We require the exact output law on every input, privacy of the public transcript conditional on the output, and almost sure termination.
+
+\lead{Simultaneous deadlines}
+Take independent signs taking values $+1$ and $-1$ with equal probability as inputs. For $0<a<1$ the four outputs, represented by posterior means, are $(1,a),(-a,1),(-1,-a),(a,-1)$. Conditional on input $(c,d)$, the probability of output $(x,y)$ is $(1+cx)(1+dy)/4$. Let $L_i$ be the first message index at which the public transcript determines output $i$. Write
+\[
+  q=\frac{1-a}{1+a},\qquad
+  D(m)=\begin{cases}
+    0 & m<2,\\
+    1-q^{m-2}/(1+a)& m\ge2.
+  \end{cases}
+\]
+For every positive integer $k$ and integer deadlines $m_1,\ldots,m_k$, the optimal success probability is
+\[
+  \boxed{\displaystyle
+  \max\Pr\{L_i\le m_i\ \text{for every }i\}
+       =\prod_{i=1}^k D(m_i).}
+\]
+Running independent coordinate protocols in parallel attains the bound for all choices of deadlines. The upper bound permits arbitrary dependence within each party's posterior. Since one message can transmit several coordinates, this formula concerns the number of messages irrespective of their lengths.
+
+\lead{Two tasks with unequal deadlines}
+Take $a=1/3$. The optimal probability for a single task to be completed in two messages is $1/4$, and in three messages, it is $5/8$. If the first task must be completed in two messages and the second in three messages, the highest possible probability for both to be satisfied is $5/32$. If only one task needs to be completed on time, the highest probability is $23/32$.
+
+\lead{The expected cost of a large number of tasks}
+The minimum expected number of messages until every task has finished is
+\[
+  2+\sum_{j=0}^\infty\left[1-\left(1-\frac{q^j}{1+a}\right)^k\right]
+      =\frac{\log k}{\log((1+a)/(1-a))}+O_a(1).
+\]
+For one copy this expression reduces to $2+1/(2a)$. The proof also gives the exact number of messages needed to meet a specified timeout probability.
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8\baselineskip\newpage\else\medskip\fi
+\titleline{Joint sampling with asymmetric biases}
+
+\lead{Four biases per task}
+Each coordinate may have its own pair of interior points $x_-<0<x_+$ and $y_-<0<y_+$ in $(-1,1)$. The four posterior means are $(1,y_+),(-1,y_-),(x_+,-1),(x_-,1)$. Each initial mean lies strictly between the corresponding interior points. For a fixed starting party the optimal probability of meeting every deadline is the product of the coordinate optima. If either party may start, compare the two products. A public message has one sender, so that choice is common to all coordinates.
+
+\lead{Meeting at least one deadline}
+For a fixed first speaker the independent protocol also minimizes the probability of missing every deadline. The minimum factors into the individual miss probabilities, so the maximum probability of meeting at least one deadline is $1-\prod_i(1-D_i(m_i))$. This holds even for two interior points on the same side of zero. Conditional on a particular input, use the corresponding conditional failure probabilities.
+
+\lead{Rigidity at the average optimum}
+Fix the first speaker and the event that all deadlines are met. Every protocol attaining the optimal average success probability has the same success probability as the independent protocol on each input. Perturb the input priors in a neighborhood of their given values and interpolate the resulting multiaffine difference. This restricts average optimizers. The corresponding pointwise optimization over all protocols remains open in general for three or more copies.
+
+\lead{Two copies and bounded rewards}
+For two copies and a fixed first speaker, the independent protocol maximizes every bounded nonnegative reward that is nonincreasing in each completion time, conditional on any input or on any output of positive probability. In particular it maximizes $\Pr\{L_1+L_2\le M\}$. Adding a constant extends the assertion to bounded signed rewards. For general $k$, the symmetric condition $a\ge 1-2/k$ suffices for rewards nondecreasing in the set of tasks meeting their deadlines. The argument does not cover all other parameters.
+
+\lead{Correlations within each party's inputs}
+Conditional on a transcript the two parties remain independent, although one party's coordinates may be correlated. A direct expansion can have negative coefficients. The terminal constraints yield a basis with a nonnegative expansion. A message changes only the sender's basis. Bound each new factor in absolute value at every vertex of the old basis. With unequal biases, take the minimum at each vertex before interpolation. Interchanging minimization and averaging here would invalidate the bound.
+
+\lead{Finite checks}
+The rational calculation covers 84 rectangles and 86,016 vertex comparisons. Two correlated posterior examples test initialization. In one example minimizing at each vertex before averaging gives $701/10080$. Reversing the order gives $2731/18000$. The strict difference shows why the order matters. Two deliberately altered formulas fail the tests. Further checks concern unequal deadlines, tilted priors, interpolation matrices and monotone Boolean rewards. The all-parameter claims rest on the analytic proof.
+
+\lead{Comparison with other models}
+\href{https://math.huji.ac.il/hart/papers/bi-co.pdf}{Aumann and Hart, Example 2.5} give a special case of the one-copy four-point cycle. \href{https://arxiv.org/abs/2307.08827}{Bayesian Conversations} treats posterior dialogue and alternating concavification. \href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN23.pdf}{Basu and coauthors} consider perfect realization in bounded rounds. \href{https://cdn.openai.com/pdf/ten-proofs-oai.pdf}{OpenAI, Chapter 6} treats one-round games with entanglement. \href{https://arxiv.org/abs/2611.01339}{Suruga} studies a total communication-rate threshold. Our cost counts public messages.
+
+\lead{Relation to discrimination}
+At the maximally mixed state a scalar cycle occurs in the \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R086}{four-state discrimination protocol}. The \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R087}{single-copy sampling model} yields an improved initialization, saving half a local turn in expectation. Parallel classical deadlines do not determine the exponent for general joint quantum measurements.
+\end{document}

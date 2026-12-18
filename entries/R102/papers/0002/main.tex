@@ -1,0 +1,532 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={The complete dimension spectrum of maximal bit-flip codes}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Maximal bit-flip codes}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\B}{\mathbf b}
+\newcommand{\ep}{\boldsymbol\epsilon}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Span}{\operatorname{span}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\Dg}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cut}{\mathcal T}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\hc}{\mathcal H}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\wal}{\mathcal W}
+\newcommand{\sfile}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\raggedbottom
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\noindent{\small\color{teal}\textbf{QUANTUM ERROR CORRECTION}\hfill }\par
+\vspace{5mm}
+{\noindent\color{ink}\LARGE\bfseries The complete dimension spectrum of maximal\\[2pt]
+bit-flip codes at binary Hamming lengths\par}
+\vspace{5mm}
+\noindent\textbf{Abstract.}
+On $p=2^t-1$ qubits with $t\ge4$, every positive integer up to
+$2^p/(p+1)$ occurs as the dimension of an inclusion-maximal complex code
+correcting an unknown single bit flip. This also gives a contiguous range
+at all lengths $p\ge10$. We combine a reduction to shorter registers
+with four finite lists of binary linear forms, partitions of the Fourier
+basis, and small certificates. The small-dimensional cases make use of
+degenerate codes on the target register. The proof checks maximality against
+arbitrary coherent extensions.
+
+\section{Question and result}
+On $p$ qubits take $E_0=I$ and $E_i=X_i$ for $1\le i\le p$.
+A code is a nonzero complex subspace correcting the linear span of these
+errors. Its dimension counts orthogonal logical states and can be any
+positive integer. Call it \emph{maximal} if no strictly larger correcting
+subspace contains it on the same register. Let $\mathcal M(p)$ be the set
+of these dimensions. We impose no condition on the form of the code
+or its extensions. In particular the error images need not be mutually
+orthogonal. General single-qubit noise is outside this model.
+
+\medskip
+\noindent\textbf{Conjecture.}
+At each binary Hamming length $2^t-1$ with $t\ge4$, $\mathcal M(p)$
+contains every positive integer through the maximum possible dimension.
+
+\begin{theorem}\label{th:main}
+For every $p\ge10$,
+\[
+ \{1,\ldots,2^{p-\lceil\log_2(p+1)\rceil}\}
+ \ \subseteq\ \mathcal M(p)\ \subseteq\
+ \{1,\ldots,\lfloor 2^p/(p+1)\rfloor\}.
+\]
+Consequently, for $p=2^t-1$, $t\ge4$, both inclusions are equalities.
+\end{theorem}
+
+\noindent In particular all dimensions from 1 to 2,048 occur on 15 qubits,
+and all from 1 to 67,108,864 occur on 31 qubits. The analogous equality
+at other lengths is not asserted. The companion paper \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R101}{R101} determined the
+spectrum under a full affine partition assumption. Its lower endpoint
+was 512 on 15 qubits. The present question permits arbitrary subspaces.
+All finite certificates needed below are printed in this paper.
+
+\clearpage
+\section{The upper bound and a reduction in length}
+If $V$ is an encoding isometry of rank $K$, the Knill--Laflamme
+criterion \cite{KL} reads
+\begin{equation}\label{eq:kl}
+ V^*E_i E_jV=\Lambda_{ij}I_K,\qquad 0\le i,j\le p .
+\end{equation}
+Since these errors commute and are Hermitian, $\Lambda$ is real symmetric
+with diagonal one. It is positive semidefinite because the horizontal
+concatenation $M=[E_0V\ \cdots\ E_pV]$ satisfies
+$M^*M=\Lambda\otimes I_K$. The scalar matrix of any extension must agree
+with the old one by restriction.
+
+\begin{lemma}\label{lem:dimension}
+If $d=\rank\Lambda$, then $dK\le 2^{d-1}$.
+In particular $K\le 2^p/(p+1)$ even when the error images overlap.
+\end{lemma}
+\begin{proof}
+Use the joint $X$ eigenbasis with labels $s\in\F_2^p$, called the Fourier
+basis. The eigenvalues at $s$ form the column
+$a_s=(1,(-1)^{s_1},\ldots,(-1)^{s_p})^T$.
+For real $c\in\ker\Lambda$ the matrix $\sum_i c_i E_i V$ has zero squared
+norm. Thus for every nonzero row of $V$, $a_s$ lies in the fixed
+$d$-dimensional real space $(\ker\Lambda)^\perp$.
+Choose $d$ independent coordinate functionals on this space starting
+with the first one, which is nonzero. The first value is fixed and the
+remaining $d-1$ signs determine the vector. At most $2^{d-1}$ rows of
+$V$, hence of $M$, are nonzero. This proves the first claim by
+$\rank M=dK$. The ratio $2^{d-1}/d$ is nondecreasing for integers $d\ge1$,
+and $d\le p+1$.
+\end{proof}
+
+\begin{lemma}\label{lem:freeze}
+If $Q$ is maximal on $q$ qubits, then
+$Q\otimes\ket{+}^{\otimes(p-q)}$ is maximal on every $p\ge q$.
+\end{lemma}
+\begin{proof}
+Each extra flip acts as the identity on the tensor product, so the original
+correction conditions suffice. In any extension the compression of each
+extra $X_i$ must still be the identity by \eqref{eq:kl}. For every vector
+$z$ in the extension,
+\[
+ \|(I-X_i)z\|^2=2\langle z,(I-X_i)z\rangle=0 .
+\]
+Thus the entire extension lies in the joint $+1$ eigenspace of the extra
+flips. Removing the fixed factors gives an extension of $Q$ on $q$ qubits,
+which must be $Q$ itself.
+\end{proof}
+
+In particular a joint eigenline is maximal. We will work on $q$ active
+qubits and append fixed factors only at the end. For $K\ge2$ all our
+active codes have $\Lambda=I_{q+1}$.
+
+\clearpage
+\section{Three certificates on an active register}\label{sec:cert}
+It suffices for maximality that
+\begin{equation}\label{eq:span}
+ \Span\{E_i E_j Q:0\le i,j\le q\}=\mathbb C^{2^q}.
+\end{equation}
+Indeed an additional direction perpendicular to $Q$ in an extension
+must be perpendicular to this entire span by \eqref{eq:kl}.
+
+\subsection{Classical words}
+Take computational basis states labeled by a binary code $C$.
+If distinct words have distance at least three, the sets of words at
+distance at most one from each are disjoint. This gives \eqref{eq:kl}
+with $\Lambda=I$. If every word of the entire cube lies within distance
+two of $C$, every basis vector occurs in \eqref{eq:span}.
+This is the usual packing and covering criterion for a maximal classical
+distance-three code \cite{coverclass}, here ruling out any complex extension.
+
+\subsection{Fourier blocks}
+Partition $\F_2^q$ into blocks $L$. Take one normalized column per block,
+\[
+ u_L=|L|^{-1/2}\sum_{s\in L}\ket{s}_X.
+\]
+Let $a_s$ denote the $q+1$ signs defined in the proof of
+Lemma~\ref{lem:dimension} with $q$ in place of $p$.
+Disjoint supports and the equations
+\begin{equation}\label{eq:oa}
+ \sum_{s\in L}a_sa_s^T=|L| I_{q+1}
+\end{equation}
+give correction. These are binary orthogonal arrays of strength two after
+deleting the constant coordinate. To get \eqref{eq:span}, it suffices that
+the matrices $a_s a_s^T$ in each block be linearly independent.
+Indeed the equations for a vector $z$ orthogonal to the span read
+$\sum_{s\in L} z_s a_sa_s^T=0$ separately on each block.
+A convenient test is nonsingularity of their Gram matrix
+$((a_s^T a_v)^2)_{s,v\in L}$.
+
+\subsection{Affine Fourier blocks}
+For a flat $L=b+D$ restrict the $q+1$ forms $0,s_1,\ldots,s_q$
+to its direction $D$. Let their list be $C_D$. The following conditions
+guarantee both tests.
+\begin{equation}\label{eq:dual}
+ |{\rm set}(C_D)|=q+1,\qquad C_D+C_D=D^* .
+\end{equation}
+The first gives \eqref{eq:oa} by orthogonality of distinct characters.
+The products of coordinate signs are the characters of $C_D+C_D$ up
+to constant signs. Thus the second gives all functions on the block,
+as required in \eqref{eq:span}. This is a parity-check description
+of covering radius at most two \cite{cover}. All sums are binary, including
+the sum of a form with itself.
+
+\clearpage
+\section{Four finite lists of binary forms}\label{sec:seeds}
+Write integers as binary vectors, with $1,2,4,\ldots$ the ordered basis.
+An integer used as a form evaluates by the parity of the bitwise intersection.
+In all formulas for masks, $+$ denotes XOR and a product such as $4B$
+denotes an ordinary integer multiple.
+
+For $k=4,5$ put $B=2^k$ and $G=\F_2^{k+3}$, of size $8B$.
+We give two lists, A and B, for each $k$. The left part of each row is
+the short list of length $l=11$ or $16$ respectively. The full list has
+length $B$. All entries are decimal. In the last two rows the right part
+continues on the next line.
+\begin{small}
+\begin{verbatim}
+4 A   0 104 1 25 2 58 3 4 124 7 127  |  91 5 125 6 126
+4 B   0 112 3 4 8 121 74 45 94 127 115  |  37 70 103 59 12
+5 A   0 112 1 209 2 210 3 211 4 180 5 245 8 56 12 60  |
+      6 214 7 215 9 217 10 218 11 219 13 221 14 222 15 223
+5 B   0 3 227 134 8 233 12 77 174 239 16 146 89 219 224 4  |
+      69 199 138 107 81 211 20 85 150 215 24 154 28 93 158 223
+\end{verbatim}
+\end{small}
+Using any prefix of length $d$, $l\le d\le B$, evaluate the forms on $G$.
+Drop the first, constantly zero, output bit. The resulting map is into
+$\F_2^{d-1}$.
+
+\subsection{Partitions for list A}
+Write the points of $G$ as $x+(B/2)y$ for $0\le x<B/2$ and $0\le y<16$.
+In every part take all $x$. The following are four partitions on the
+$y$ coordinate. Adjacent pairs mean $\{0,1\},\{2,3\},\ldots,\{14,15\}$.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{cl}
+\toprule
+Count & Sets of $y$ values\\
+\midrule
+8 & all adjacent pairs\\
+6 & $\{0,2,4,6\},\{1,3,5,7\}$ and the last four adjacent pairs\\
+5 & $\{0,2,4,6\},\{1,3,9,11\},\{5,7,8,10\},\{12,13\},\{14,15\}$\\
+4 & $\{0,2,4,6\},\{1,3,5,7\},\{8,10,12,14\},\{9,11,13,15\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Partitions for list B}
+Let $K$ be the low $k$ bits, $T=K+\langle B\rangle$ and
+$(w_1,w_2,w_3)=(2B,4B,7B)$. Put $(h_1,h_2,h_3)=(1,2,1)$.
+In $K$ set the bit $h_i$ to zero to get $H_i$. Write
+$U_i=H_i+\langle w_i\rangle$. One partition consists of the eight
+cosets of $U_1$. The other consists of $T$ and six flats
+\[
+ w_{i+1}+U_i,\qquad w_{i+1}+h_i+U_i,\qquad 1\le i\le3,
+ \qquad w_4=w_1 .
+\]
+Indeed $w_1+w_2+w_3=B$. The two flats for $i$ cover the low half
+$w_{i+1}+K$ and the high half $w_{i+2}+B+K$ of two different outer
+$T$-cosets, indices read cyclically. All three outer cosets are exhausted.
+
+\clearpage
+\section{Verification and growth of the lists}\label{sec:lift}
+\begin{lemma}\label{lem:seed}
+For each list in Section~\ref{sec:seeds} the short list spans $G^*$.
+On every direction of the corresponding partitions, the full list
+restricts to distinct forms and the pair sums of the short list exhaust
+the dual of the direction. This holds for every intermediate prefix as well.
+\end{lemma}
+\begin{proof}
+Here is a finite check, including explicit bounds on the enumeration.
+A restricted form can be encoded as the tuple of its values on a basis of
+the direction. For list A use the low $k-1$ bits and append $B/2$ times
+one of the tuples $(1),(2,4),(2,8),(2,13)$. For list B use the standard
+basis of $T$, or the generators of $U_1,U_2,U_3$ in that order. The
+following table gives the count of distinct full-list restrictions on
+each of these four directions and the four counts of distinct short-list
+pair sums.
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{ccrll}
+\toprule
+$k$ & List & Short rank & Restrictions & Pair sums\\
+\midrule
+4 & A & 7 & $16,16,16,16$ & $16,32,32,32$\\
+4 & B & 7 & $16,16,16,16$ & $32,16,16,16$\\
+5 & A & 8 & $32,32,32,32$ & $32,64,64,64$\\
+5 & B & 8 & $32,32,32,32$ & $64,32,32,32$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For clarity, these counts are obtained by the following pseudocode.
+Here $C$ is one full list, $C_0$ its short part, and $D$ each indicated
+tuple of generators. The largest sum set calculation uses 256 ordered pairs.
+\begin{small}
+\begin{verbatim}
+S = {0}
+for c in C0:
+    S = S union {x XOR c for x in S}
+short_rank = log2(size(S))
+R(c) = tuple(popcount(c AND v) mod 2 for v in D)
+restrictions = size({R(c) for c in C})
+pair_sums = size({R(c XOR b) for c in C0 for b in C0})
+\end{verbatim}
+\end{small}
+Distinctness persists after deleting forms, and spanning and coverage
+persist after adding forms. This proves the prefix assertion.
+\end{proof}
+
+\subsection{All larger scales}
+For $k>5$, let $F=\F_2^{k-5}$. Use a list at $k=5$ and replace its
+parameter space by $G_5\times F$, every part by its product with $F$,
+and the short and full lists by $C_0\times F^*$ and $C\times F^*$.
+The three properties in Lemma~\ref{lem:seed} hold by taking products.
+For spanning, zero belongs to each factor. For coverage the sums in
+the two factors can be chosen independently. Start with the entire short
+product and add any subset of the remaining full product. This permits
+every $d$ from $2^{k-1}$ through $2^k$.
+
+\clearpage
+\section{Assembling every dimension}\label{sec:assembly}
+Choose the number of forms $d$ and the scale $k$ in the ranges
+\[
+ k=4,\quad 11\le d\le16
+ \qquad\text{or}\qquad
+ k\ge5,\quad 2^{k-1}+2\le d\le2^k .
+\]
+Work on $q=d-1$ active qubits. For either list the evaluation map is
+injective by spanning. Its image is a subspace of the Fourier labels of
+size $8B$, $B=2^k$. On each of its $M=2^{d-k-4}$ cosets, translate a
+partition for that list. Lemma~\ref{lem:seed} and its product version give
+\eqref{eq:dual} on every resulting flat. Each flat contributes one logical
+state, and every resulting code is maximal on the active register.
+
+\begin{lemma}\label{lem:band}
+Every integer in $[4M,8M]$ occurs.
+\end{lemma}
+\begin{proof}
+For list A the loss from the dimension $8M$ is a sum of $M$ values
+chosen from $0,2,3,4$. Every loss except 1 is possible. Write it as
+$4a+b$, $0\le b<4$. For $b=0,2,3$ use $a$ fours and the possible
+nonzero remainder. For $b=1$ and $a>0$ use $a-1$ fours together with
+$2,3$. The number of terms is at most $M$, and zeros fill the unused
+positions. For loss 1 use list B throughout, choosing seven parts on
+one coset and eight on every other coset. The two lists are never required
+to have the same image.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For $q=d-1$ the band just proved is
+\[
+ [2^{q-k-1},2^{q-k}]_{\mathbb Z}.
+\]
+It starts at 32 for $q=10$, $k=4$. At fixed $k$ the upper endpoint of
+each band is the next lower endpoint. At a change from $k$ to $k+1$
+the last active length $2^k-1$ is followed by $2^k+1$. The two bands
+meet at $2^{2^k-1-k}$. The skipped length $p=2^k$ has the same desired
+upper endpoint as $p=2^k-1$.
+For a target $p\ge10$ take all bands with $q\le p$. They therefore cover
+32 through $2^{p-\lceil\log_2(p+1)\rceil}$. Sections~\ref{sec:words}
+and~\ref{sec:odd} below supply all smaller dimensions on at most nine
+qubits. Apply Lemma~\ref{lem:freeze} to every shorter code.
+Lemma~\ref{lem:dimension} supplies the upper bound.
+\end{proof}
+
+As an example, $K=511$ uses $q=13$, $k=4$ and $M=64$. The list B
+construction gives $7+63\cdot8$ states. On 15 qubits the two extra
+flips act trivially on the entire code and on any possible extension.
+
+\clearpage
+\section{Small certificates in the computational basis}\label{sec:words}
+The following rows supply every dimension below 32 except $1,3,5,7$.
+The first two fields give $K$ and the active length $q$ in decimal.
+In the remaining field remove spaces and separate every \emph{three}
+hexadecimal digits to get one word per triple. Thus the first row is
+the binary repetition code $\{000,111\}$. All rows include the zero word.
+\par\medskip
+{\fontsize{7.7pt}{12.5pt}\selectfont
+\begin{verbatim}
+ 2 3  000007
+ 4 5  00000F01301C
+ 6 6  00000E01302D034 03A
+ 8 6  00000701B01C02A 02D031036
+ 9 7  00000D01301E02A 04B067074079
+10 7  00000E01903703C 04505206606807B
+11 7  00001301D02702A 04504E058069074 07F
+12 7  00001701C02602B 03104304D05A068 07407F
+13 7  00000B01C025032 03F04604D05105A 063068074
+14 8  00001903405E061 06A0770860930AF 0BA0CD0D80E4
+15 8  00000E023039045 04B05807E08909F 0BC0D60E20ED0F1
+16 7  00000F016019025 02A03303C04304C 05505A066069070 07F
+17 8  00001D02302C036 05E06F075078086 0930A50AA0B00BF 0CB0D4
+18 8  00000E01503F05B 06507008D093098 0A60AB0C10CA0D4 0EC0F70F9
+19 8  000016019033043 04D05A06E074087 08A0A90B50BE0C4 0D10DF0E20F8
+20 8  00000F01602502A 03904C05B063070 07E0830980AC0B2 0BF0CA0D40E60E9
+21 9  00001F03A055070 08D0A80C70E20FF 11912714314E164 16919319E1A11B4 1D8
+22 9  00002E03504B058 07609B0AD0B20C4 0FF11C12713914D 1521831961CA1D5 1E11EC
+23 9  00000F03D051064 06909709C0AB0B0 0CA0FF128132154 15A16318D1911AE 1C61E51F9
+24 9  00002D03403B049 0560920AE0B70C3 0F10FC107118132 15316516E179189 1951C41DF1E2
+25 9  00003305105E062 06D08A0A90B40BF 0C70FA10D12B136 14A167178183199 1AE1CC1D21D51E1
+26 9  00001A03103C04B 06D08308E0940A9 0B70DD0E60FA11F 12B132148156167 1991A41BE1C21C5 1F1
+27 9  00002D03103A05B 0640770870990B4 0CC0D60EA0FD10B 11511812714116E 17918E1921A91DF 1E31F0
+28 9  00002D038052055 06107F08909F0B3 0CE0EB0F6105119 13614B14C16717A 18319C1AE1B51D0 1D71E41F9
+29 9  00000B01503605C 06F07308709A0A4 0B10CD0D00E80FE 10D113130148156 16417A18118E194 1A21B71DB1FD
+30 9  00001B02504A051 06F0740AC0B70BA 0C30D60DD0E9103 11812A13D149152 16C17718D1911B4 1C01CE1DB1E51F8
+31 9  00000701B02904E 05506407308D096 0AE0B00C30D80FD 10C12213513E149 15216F17818A191 1A71BB1C41DF1E1 1F6
+\end{verbatim}
+}
+\noindent For each row, the minimum distance is 3. The covering radius
+is 1 for $K=2,16$ and 2 otherwise. Here is the entire check on the
+decoded set $C$ of each row, with $H$ the masks of weight at most one.
+\begin{small}
+\begin{verbatim}
+H = {0} union {2^i for 0 <= i < q}
+assert size(C) == K and C is a subset of [0, 2^q)
+S = {c XOR h for c in C for h in H}
+assert size(S) == K*(q+1)
+assert size({s XOR h for s in S for h in H}) == 2^q
+\end{verbatim}
+\end{small}
+The two cardinality tests give precisely the distance and coverage
+inequalities needed in Section~\ref{sec:cert}. At most 512 words
+of the ambient cube occur in any one check. A single joint eigenline,
+handled in Section 2, covers $K=1$.
+
+\clearpage
+\section{The three remaining dimensions}\label{sec:odd}
+Use the Fourier blocks below on $q=5$ for $K=3$ and $q=6$ for $K=5,7$.
+Every line within a group is one block. All labels are decimal, with no
+constant coordinate included.
+\begin{small}
+\begin{verbatim}
+3   0 21 6 19 24 13 30 11
+    3 4 7 9 10 12 16 17 22 26 29 31
+    1 2 5 8 14 15 18 20 23 25 27 28
+
+5   0 21 38 51 56 45 30 11
+    3 4 39 41 10 44 16 49 54 58 29 31
+    33 2 5 40 14 47 50 20 55 25 27 60
+    32 35 37 6 9 42 12 15 17 18 52 23 24 59 61 62
+    1 34 36 7 8 43 13 46 48 19 53 22 57 26 28 63
+
+7   33 2 5 40 14 47 50 20 55 25 27 60
+    0 11 21 30 38 45 51 56
+    4 9 23 26 35 46 48 61
+    1 15 22 24 34 44 53 59
+    7 8 18 29 36 43 49 62
+    3 12 16 31 37 42 54 57
+    6 10 13 17 19 28 32 39 41 52 58 63
+\end{verbatim}
+\end{small}
+\noindent The groups cover their respective cubes exactly once.
+The off-diagonal moments in \eqref{eq:oa} vanish on every block.
+In order, the ranks of the outer-product Gram matrices modulo 103 are
+\[
+ (8,12,12),\quad(8,12,12,16,16),\quad(12,8,8,8,8,8,12).
+\]
+Each equals the corresponding block size. A nonzero determinant modulo
+103 is a nonzero integer determinant, giving independence over $\mathbb C$.
+The following pseudocode reproduces the checks. Rank uses ordinary
+Gaussian elimination in the indicated prime field.
+\begin{small}
+\begin{verbatim}
+assert sorted(concatenation(blocks)) == [0,1,...,2^q-1]
+H = {0} union {2^i for 0 <= i < q}
+for L in blocks:
+    for distinct i,j in H:
+        assert sum((-1)^popcount(s AND (i XOR j)) for s in L) == 0
+    G[s,v] = (q+1 - 2*popcount(s XOR v))^2   for s,v in L
+    assert rank_mod_103(G) == size(L)
+\end{verbatim}
+\end{small}
+These examples use blocks of size 12. A binary affine flat has size
+a power of two, so these particular partitions lie outside the class
+of the companion paper \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R101}{R101}. Uniform amplitudes on each block suffice.
+
+\clearpage
+\section{Verification, literature and scope}
+\paragraph{Reproduction.}
+The companion file \sfile{bitflip_inputs.json} contains the printed lists,
+arrays and classical codes in decimal. The following three programs use
+the Python standard library with assertions enabled.
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \sfile{bitflip_seeds.py} checks classical distances and radii, ranks of
+moment columns modulo 101, the character tests of Section~\ref{sec:lift}
+and sample products through $k=9$.
+\item \sfile{bitflip_audit.py} reads the finite inputs separately. It
+constructs actual sign arrays, checks integer moments and verifies the
+outer-product Gram determinants modulo 103. It also counts attainable
+dimensions on 15 qubits by repeated set addition.
+\item \sfile{bitflip_construct.py} implements the proof as a constructor.
+With no arguments it tests every dimension for 15 qubits and selected
+ranks at other lengths. With arguments $p,K,i$ it outputs the active
+basis, the support of logical column $i$ (zero based) and the number
+of fixed plus factors. The listed entries of the active column have
+equal positive amplitudes. For example, use
+\sfile{python -I bitflip_construct.py 15 511 510}.
+\end{itemize}
+
+\paragraph{Relation to earlier work.}
+We use the scalar compression criterion \cite{KL}, the classical covering
+condition \cite{coverclass}, and the connection with orthogonal partitions
+\cite{oa}. The character condition is related to radius-two covering
+codes \cite{cover}. Nonadditive quantum codes have been studied in
+other general frameworks, including codeword-stabilized codes \cite{CWS}.
+The question here concerns inclusion for a specified commuting error set.
+The companion paper \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R101}{R101} supplied the capacity argument and affine
+partition patterns. This paper uses shortened lists that keep all tests
+valid, a product construction for arbitrary larger scales, and the
+small certificates to remove the partition hypothesis on the requested
+spectrum. We make no claim of priority,
+independent peer review or machine-checked formal proof.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{KL} E. Knill and R. Laflamme.
+\paper{quant-ph/9604034}{A theory of quantum error-correcting codes}.
+Theorem 3.2 (1996 preprint).
+\bibitem{coverclass} G. D. Cohen, M. G. Karpovsky, H. F. Mattson Jr. and
+J. R. Schatz.
+\href{https://sites.bu.edu/mark/files/2018/02/78-covering-radius.pdf}{Covering radius---survey and recent results}.
+IEEE Transactions on Information Theory 31 (1985).
+\bibitem{oa} R. Yan, S. Pang, M. Chen and F. Yang.
+\href{https://doi.org/10.3390/e25040680}{Quantum error-correcting codes based on
+orthogonal arrays}. Entropy 25, 680 (2023).
+\bibitem{cover} A. A. Davydov, S. Marcugini, F. Pambianco and S. Wu.
+\paper{2609.16078v2}{Further results on binary linear covering codes and saturating sets in
+projective spaces} (2026).
+\bibitem{CWS} A. Cross, G. Smith, J. A. Smolin and B. Zeng.
+\paper{0708.1021}{Codeword stabilized quantum codes} (2007 preprint).
+\end{thebibliography}
+\endgroup
+\end{document}

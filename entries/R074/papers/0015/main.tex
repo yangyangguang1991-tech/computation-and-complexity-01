@@ -1,0 +1,542 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Confidence bounds for Keyl's original state estimator}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Keyl's estimator and Bures loss}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\swap}{\mathsf{S}}
+\newcommand{\Khat}{\widehat\rho_{\mathrm K}}
+\newcommand{\Dhat}{\widehat\rho_{\mathrm D}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Confidence bounds for Keyl's\\[.22em]original state estimator}\\[.8em]
+{\large Haar integration by parts, moments and Bures loss}\\[.7em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+Keyl's covariant measurement reports a partition $\lambda$ and a unitary $U$.
+We prove that the unmodified estimate $U\diag(\lambda/t)U^*$ on $t$ copies of a rank-$r$ state in dimension $d$ has squared Bures error
+$O((rd+\log(1/\delta))/t)$ with probability at least $1-\delta$.
+Neither the measurement nor its output uses $r$ or $\delta$.
+The sample rate was already achieved by a purification-based procedure.
+Our proof for Keyl's estimator starts with a Haar integration by parts identity on each Schur block. It recovers the first and second moments of the debiased estimator of Pelecanos, Spilecki and Wright, including the projection remainder. It also yields a state-dependent exponential moment inequality. A single constant-resolution net and a fidelity-attaining measurement convert scalar concentration into a bound on Bures loss. Separately, for adaptive single-copy measurements with at most $k$ outcomes, we obtain the sharp trace-distance sample complexity $\Theta(d^2(d^2+\log(1/\delta))/(\min(k,d)\eps^2))$ at small error and extend the rate to simultaneous quantum messages. Deterministic schedules suffice for both upper bounds.
+\end{abstract}
+
+\section{Result and scope}
+For density matrices $\rho,\sigma$ on $\mathbb C^d$, write
+\[
+ F(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1,\qquad
+ D_{\rm B}(\rho,\sigma)^2=2(1-F(\rho,\sigma)),\qquad
+ D_{\rm tr}(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1.
+\]
+Here $F$ denotes root fidelity. We use $D_{\rm tr}\le D_{\rm B}$, which follows by taking purifications of overlap $F$ and using trace-distance contraction. All logarithms are natural.
+
+\begin{theorem}\label{th:main}
+For every $d,t\ge1$, every state $\rho$ of rank at most $r\le d$, and every $0<\delta<1$, the original Keyl estimator $\Khat$ from $\rho^{\otimes t}$ satisfies
+\[
+ \Pr\left\{D_{\rm B}(\Khat,\rho)^2>
+     \frac{256}{t}\big(32dr+\log(2/\delta)\big)\right\}\le\delta .
+\]
+The same bound holds for squared trace distance.
+\end{theorem}
+
+The constants serve to make the uniformity explicit. The proof allows zero eigenvalues and repeated eigenvalues. The conclusion concerns the ideal collective measurement, with no runtime bound.
+
+\paragraph{Attribution.}
+Keyl introduced this covariant estimator \cite{K}. O'Donnell and Wright established optimal trace-distance tomography at constant confidence \cite{OW}. Pelecanos, Spilecki and Wright (PSW) introduced the correction used below and computed its first and second moments \cite[Theorems 1.3 and 1.4]{PSW}. Their Section~1.8, questions 1 and 6, asks about high confidence and simpler proofs. The unrestricted high-confidence rate was subsequently achieved by Pelecanos, Spilecki, Tang and Wright \cite[Theorem 1.3]{PSTW} through random purification followed by pure-state tomography. Their squared-fidelity loss $1-F^2$ is within a factor of two of $D_{\rm B}^2$. The same authors obtained a related observable concentration inequality for a purification-based estimator \cite[Proposition 4.7]{PSTW2}. Li's analysis of trace-distance confidence radii also uses purification \cite{Li}.
+
+Here we analyze Keyl's original output directly. We give a short proof of the PSW moment identities and prove a matrix exponential bound on the irreducible blocks of their corrected estimator. This approach is complementary to work on large-deviation rate functions \cite{GMPW} and on efficient approximation of the measurement \cite[Theorem 3]{WVGL}. We make no priority claim about the unrestricted sample rate. Theorems~\ref{th:main} and \ref{th:single} treat different measurement models.
+
+\section{The measurement and an integration identity}
+Write the Schur--Weyl decomposition
+\[
+ (\mathbb C^d)^{\otimes t}=\bigoplus_{\lambda} V_\lambda\otimes W_\lambda,\qquad
+ U^{\otimes t}=\bigoplus_\lambda \nu_\lambda(U)\otimes I_{W_\lambda}.
+\]
+Here $\lambda=(\lambda_1\ge\cdots\ge\lambda_d\ge0)$ is an integer partition of $t$, padded with zeros, and $V_\lambda$ carries the unitary irreducible representation with highest weight $\lambda$. Set $\ell=\ell(\lambda)=\#\{i:\lambda_i>0\}$.
+After measuring $\lambda$, discard the multiplicity space $W_\lambda$. In $V_\lambda$ let $P=|v\rangle\langle v|$ for a unit highest weight vector. Suppressing $\lambda$ in the notation, put
+\[
+ \Pi(U)=\nu(U)P\nu(U)^*,\qquad Q(h)=\dim(V_\lambda)\int h(U)\Pi(U)\,dU .
+\]
+Haar measure has total mass one. Schur's lemma gives $Q(1)=I$. The positive operator-valued measure with this density reports $U$ and integrates a scalar test function $h$ to $Q(h)$. Thus an unconditional scalar expectation is the trace against $\rho^{\otimes t}$ of the direct sum of the $Q(h)$ tensored with multiplicity identities. Only blocks with $\ell\le r$ have positive probability. Indeed the input is supported on $(\operatorname{supp}\rho)^{\otimes t}$, whose Schur--Weyl decomposition contains only symmetric-group types with at most $r$ rows.
+
+For $i=1,\ldots,d$ set $f_i=\lambda_i+d+1-2i$. Let $a_i$ be the average of $f_j$ over the indices $j$ with $\lambda_j=\lambda_i$. On a maximal interval $[b,c]$ of equal rows,
+\[
+ a_i=\lambda_i+d+1-b-c .
+\]
+These are the staircase and block-averaged corrections of \cite[Section 3]{PSW}. The two estimators used here are
+\[
+ \Khat=t^{-1}U\diag(\lambda)U^*,\qquad
+ \Dhat=t^{-1}U\diag(a)U^*.
+\]
+The former is a state. The latter is Hermitian of trace one and can have negative eigenvalues. The sequence $a$ is nonincreasing and $a_i\ge-\ell$, with equality on the zero rows. Each nonzero row changes by at most $d-1$, so
+\begin{equation}\label{eq:change}
+ \|\Dhat-\Khat\|_{\op}\le (d-1)/t,\qquad
+ \|\Dhat-\Khat\|_1\le 2d\ell/t .
+\end{equation}
+
+Write $D_A=d\nu(A)$ for the complex-linear extension of the Lie algebra representation and $B_A=U^* A U$. Define
+\[
+ g_A=\sum_i a_i (B_A)_{ii},\quad
+ g_A^{\rm st}=\sum_i f_i(B_A)_{ii},\qquad
+ \mathcal R(C,A)=\sum_{i>j}(a_j-a_i)(B_C)_{ij}(B_A)_{ji}.
+\]
+Let $R_X$ denote differentiation along $U\exp(sX)$ at $s=0$ for skew-Hermitian $X$, extended complex-linearly to all matrices. This convention gives $R_X B_A=[B_A,X]$. We write $E_{ij}$ for matrix units.
+
+\begin{lemma}[Haar integration by parts]\label{lem:ibp}
+For smooth scalar $h$ on $U(d)$,
+\begin{equation}\label{eq:ibp}
+ D_C Q(h)=Q\left(g_C^{\rm st}h-\sum_{i>j}(B_C)_{ij}R_{E_{ij}}h\right).
+\end{equation}
+If $h$ is invariant under right multiplication by unitaries acting within the blocks of equal rows of $\lambda$, one may replace $g_C^{\rm st}$ by $g_C$ in this formula. In particular for Hermitian $A$ and smooth $\phi$ on the real line,
+\begin{equation}\label{eq:ibp2}
+ D_C Q(\phi(g_A))=Q\big(g_C\phi(g_A)-\mathcal R(C,A)\phi'(g_A)\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The highest weight relations are $D_{E_{ii}}v=\lambda_i v$ and $D_{E_{ij}}v=0$ when $i<j$. Since $D_{E_{ij}}^*=D_{E_{ji}}$, we have $P D_{E_{ij}}=0$ when $i>j$. Differentiating the orbit gives
+$R_X\Pi(U)=\nu(U)[D_X,P]\nu(U)^*$.
+Expanding $D_C\Pi(U)=\nu(U)D_{B_C}P\nu(U)^*$ now yields
+\[
+ D_C\Pi(U)=\sum_i\lambda_i (B_C)_{ii}\Pi(U)
+              +\sum_{i>j}(B_C)_{ij}R_{E_{ij}}\Pi(U).
+\]
+Every $R_X$ integrates to zero by Haar invariance and complex linearity. Apply this to each product $h(B_C)_{ij}\Pi$. The derivative on $(B_C)_{ij}$ contributes
+$-(B_C)_{ii}+(B_C)_{jj}$ inside the integral since $[B_C,E_{ij}]_{ij}=(B_C)_{ii}-(B_C)_{jj}$. The sum of these contributions adds $d+1-2i$ to the coefficient of $(B_C)_{ii}$, giving \eqref{eq:ibp}.
+
+If $i>j$ and $\lambda_i=\lambda_j$, the commutator of $D_{E_{ji}}$ and $D_{E_{ij}}$ gives $\|D_{E_{ij}}v\|^2=\lambda_j-\lambda_i=0$. Therefore all within-block Lie algebra elements preserve the line of $v$, and so do the corresponding connected unitary groups. Thus $\Pi$ is invariant under these right multiplications. When $h$ is also invariant, averaging $g_C^{\rm st}$ over them replaces $f_i$ by $a_i$.
+Finally $g_A$ is invariant and $R_{E_{ij}}g_A=(a_j-a_i)(B_A)_{ji}$. This proves \eqref{eq:ibp2}.
+\end{proof}
+
+\section{Recovering the PSW moments}
+Let $\swap$ denote the swap on $\mathbb C^d\otimes\mathbb C^d$.
+Define $h_i=a_i+\ell$ for $1\le i\le d$, $h_{d+1}=0$ and
+$P_k=U\diag(\mathbf 1_{i\le k})U^*$.
+
+\begin{proposition}[PSW moments with a projection formula]\label{prop:mom}
+The corrected estimator has $\E\Dhat=\rho$, and
+\begin{align}
+ \E[\Dhat\otimes\Dhat]
+ &=\frac{t-1}{t}\rho\otimes\rho+
+ \frac{(\rho\otimes I+I\otimes\rho)\swap}{t}
+ +\frac{\E\ell}{t^2}\swap-\mathcal L_\rho, \label{eq:mom}\\
+ \mathcal L_\rho
+ &=\frac1{t^2}\E\sum_{k=1}^d (h_k-h_{k+1})(P_k\otimes P_k)\swap .\label{eq:rem}
+\end{align}
+All coefficients in the remainder are nonnegative.
+Consequently $\|\E\Khat-\rho\|_{\op}\le(d-1)/t$.
+\end{proposition}
+
+\begin{proof}
+Equation~\eqref{eq:ibp2} with $\phi=1$ gives $Q(g_A)=D_A$. The direct sum of these generators, including the multiplicity identities, equals $L_A=\sum_{m=1}^t A^{(m)}$ by differentiation of $U^{\otimes t}$. Since $g_A=t\tr(A\Dhat)$, taking the input expectation proves unbiasedness. This is a joint expectation over the partition and unitary. The bias bound follows from \eqref{eq:change}.
+
+For Hermitian $A$, apply \eqref{eq:ibp2} with $C=A$ and $\phi(x)=x$ to obtain
+\[
+ Q(g_A^2)=D_A^2+Q(\mathcal R(A,A)).
+\]
+Writing $B=B_A$, the exact pointwise identity for the correction is
+\begin{align*}
+ g_{A^2}+\ell\tr A^2-\mathcal R(A,A)
+ &=\sum_i h_i(B^2)_{ii}
+       -\sum_{i>j}(h_j-h_i)|B_{ij}|^2\\
+ &=\sum_{i,j}\min(h_i,h_j)|B_{ij}|^2\\
+ &=\sum_{k=1}^d(h_k-h_{k+1})\tr(P_k A P_k A).
+\end{align*}
+The last equality telescopes, since $h_i$ is nonincreasing.
+The input expectation of $L_A^2$ is
+$t(t-1)(\tr\rho A)^2+t\tr(\rho A^2)$, and $\E g_{A^2}=t\tr(\rho A^2)$. Thus
+\begin{equation}\label{eq:scalar}
+ \E g_A^2=t(t-1)(\tr\rho A)^2+2t\tr(\rho A^2)
+          +(\E\ell)\tr A^2-t^2\tr((A\otimes A)\mathcal L_\rho).
+\end{equation}
+Here we used $\tr((X\otimes Y)\swap)=\tr(XY)$. Both sides of \eqref{eq:mom} are symmetric under exchange of the two tensor factors. Polarizing \eqref{eq:scalar} over Hermitian test matrices therefore proves \eqref{eq:mom}.
+\end{proof}
+
+The sign assertion concerns the coefficients of the swapped tensors. In particular the remainder paired with $A\otimes A$ is nonnegative for Hermitian $A$. This gives the variance bound
+\[
+ \Var\tr(A\Dhat)
+ \le \frac{2\tr(\rho A^2)-(\tr\rho A)^2}{t}
+      +\frac{\E\ell}{t^2}\tr A^2 .
+\]
+
+\section{From the block identity to concentration}
+
+\begin{theorem}\label{th:exp}
+Fix a Hermitian matrix $A$. For any real $\theta$ with $|\theta|\|A\|_{\op}\le 1/2$, on every Schur block,
+\begin{equation}\label{eq:opmgf}
+ Q(e^{\theta g_A})\preceq
+ \exp\!\left(\theta D_A+\theta^2 D_{A^2}+
+                   \theta^2\ell(\tr A^2) I\right).
+\end{equation}
+For any input of rank at most $r$ this implies
+\begin{equation}\label{eq:mgf}
+ \E\exp\!\big(\theta t\tr(A(\Dhat-\rho))\big)
+ \le\exp\!\left(\theta^2\big[4t\tr(\rho A^2)+r\tr A^2\big]\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+It suffices to treat nonnegative $\theta$ by replacing $A$ with $-A$. Set $b=\|A\|_{\op}$ and $S_A=g_{A^2}+\ell\tr A^2$. We have
+\[
+ 0\le\mathcal R(A,A)\le S_A,\qquad
+ |\mathcal R(A^2,A)|\le
+ \sqrt{\mathcal R(A^2,A^2)\mathcal R(A,A)}\le b S_A .
+\]
+The first inequality follows from the proof of Proposition~\ref{prop:mom} and monotonicity of $a_i$. The second uses Cauchy--Schwarz with the nonnegative weights $a_j-a_i$ for $i>j$, and $S_{A^2}\le b^2 S_A$ since $A^4\preceq b^2 A^2$ and $S_A=\sum_i h_i(U^*A^2 U)_{ii}$.
+
+Write $Q_\theta=Q(e^{\theta g_A})$. Left multiplication of $U$ by any unitary commuting with $A$ leaves $g_A$ unchanged. The orbit formula therefore shows that $Q_\theta$ commutes with $D_A$ and $D_{A^2}$ by taking the two one-parameter groups generated by $iA$ and $iA^2$. The generators commute with each other as well.
+Apply \eqref{eq:ibp2} with $C=A^2$ and $\phi(x)=e^{\theta x}$, and put $T_\theta=Q(S_A e^{\theta g_A})$. Taking Hermitian parts gives
+\[
+ T_\theta=(D_{A^2}+\ell(\tr A^2)I)Q_\theta+
+     \theta Q\big(\operatorname{Re}\mathcal R(A^2,A)e^{\theta g_A}\big).
+\]
+Because $Q$ is positive, the last term is at most $\theta bT_\theta\preceq T_\theta/2$. Applying \eqref{eq:ibp2} again with $C=A$ gives
+\begin{align*}
+ Q_\theta'&=D_AQ_\theta+
+       \theta Q(\mathcal R(A,A)e^{\theta g_A})\\
+ &\preceq D_AQ_\theta+\theta T_\theta\\
+ &\preceq\big[D_A+2\theta(D_{A^2}+\ell(\tr A^2)I)\big]Q_\theta .
+\end{align*}
+In a simultaneous eigenspace of the two fixed generators the bracket is scalar. Integrate there by a scalar integrating factor and use $Q_0=I$ to obtain \eqref{eq:opmgf}. No commutation between $Q_\theta$ and $Q_{\theta'}$ is needed.
+
+Sum the blocks against the input state, using $\ell\le r$ on its support. The sum exponentiates the one-body operators $\theta A+\theta^2 A^2$ on distinct tensor positions, giving
+\[
+ \E e^{\theta g_A}\le e^{\theta^2 r\tr A^2}
+        \big(\tr(\rho e^{\theta A+\theta^2 A^2})\big)^t .
+\]
+For $|z|\le1/2$, Taylor's formula gives $e^{z+z^2}\le1+z+4z^2$ since
+$|z+z^2|\le3|z|/2$. Functional calculus and $1+x\le e^x$ prove \eqref{eq:mgf} after centering.
+\end{proof}
+
+For $V_A=4t\tr(\rho A^2)+r\tr A^2$ and $x>0$, we obtain
+\begin{equation}\label{eq:bern}
+ \Pr\left\{\left|t\tr(A(\Dhat-\rho))\right|>
+           2\sqrt{xV_A}+2x\|A\|_{\op}\right\}\le 2e^{-x}.
+\end{equation}
+Indeed use $\theta=\min\{\sqrt{x/V_A},1/(2\|A\|_{\op})\}$ for both signs of a nonzero test matrix. The zero test is immediate.
+
+\section{Uniform control and the fidelity witness}
+We need observables chosen after seeing the output. Our net is used only for analysis, so it may depend on the unknown $\rho$.
+
+\begin{lemma}\label{lem:net}
+Let $x=32dr+\log(2/\delta)$ and $s=\sqrt{x/t}$. With probability at least $1-\delta$, simultaneously for all Hermitian $A$ of rank at most $2r$,
+\begin{equation}\label{eq:unif}
+ |\tr(A(\Khat-\rho))|\le
+ 16s^2\,\max\left\{\|A\|_{\op},\,\frac{\sqrt{\tr(\rho A^2)}}{s}\right\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $k=\min(2r,d)$. Denote the maximum in \eqref{eq:unif} by $N(A)$, a norm since $\sqrt{\tr(\rho A^2)}=\|\sqrt\rho A\|_{\HS}$.
+Let $\mathcal A$ consist of Hermitian matrices of rank at most $k$ with $N(A)\le1$.
+
+There is a $1/4$-net of $\mathcal A$ in $N$, with centers in $\mathcal A$ and size at most $e^{32dr}$. Here are the details. Write $A=V\diag(z)V^*$ with $V$ a $d$ by $k$ isometry and $z\in[-1,1]^k$. A $1/32$-net of isometries in operator norm and one of the cube in supremum norm have joint size at most $65^{2dk+k}$ by disjoint-ball volume comparison in the respective normed spaces. Their products approximate $A$ in operator norm to $3/32$ by telescoping. Separately, the matrices $\sqrt\rho A$ lie in a Frobenius ball of radius $s$ in a real space of dimension at most $2dr$ since their ranges lie in $\operatorname{supp}\rho$. An $s/8$-net of this ball has size at most $17^{2dr}$. Record both approximations for each $A$ and choose one actual member of $\mathcal A$ for every occupied pair of cells. The diameter in $N$ of each cell is at most $1/4$. The logarithm of the product of the two counts is at most $32dr$.
+
+On any such center, $V_A\le4ts^2+rk\le5x$. Thus \eqref{eq:bern} and the union bound show that, except with probability $\delta$, the absolute linear functional
+$|\tr(A(\Dhat-\rho))|$ is at most $7s^2$ on every center.
+Write $Z$ for its supremum on $\mathcal A$. The difference of $A$ and its center has rank at most $2k$ and $N$-norm at most $1/4$. Split its spectral decomposition into two disjoint groups of at most $k$ terms. Neither the operator norm nor the weighted Frobenius norm increases on either group, since the two squares are positive and add to the original square. Thus $Z\le7s^2+Z/2$. Finally \eqref{eq:change} changes the functional by at most $2dr/t\le2s^2$ on $\mathcal A$. Scaling proves \eqref{eq:unif}.
+\end{proof}
+
+\begin{lemma}[A bounded test for Bures loss]\label{lem:fc}
+For states $\rho,\sigma$ of rank at most $r$, there exists a Hermitian contraction $A$ of rank at most $2r$ such that, writing $J=\tr(A(\sigma-\rho))$,
+\[
+ D_{\rm B}(\rho,\sigma)^2\le J,\qquad \tr(\rho A^2)\le J .
+\]
+\end{lemma}
+
+\begin{proof}
+Work on the sum of the two supports. The fidelity-attaining basis of Fuchs and Caves \cite{FC} gives diagonal entries $p_i,q_i$ of $\rho,\sigma$ with
+$\sum_i\sqrt{p_iq_i}=F(\rho,\sigma)$. For completeness, when $\rho$ is invertible there, diagonalize
+\[
+ M=\rho^{-1/2}(\sqrt\rho\,\sigma\sqrt\rho)^{1/2}\rho^{-1/2}.
+\]
+Then $M\rho M=\sigma$, so $q_i=M_{ii}^2p_i$ and the sum is $\tr(\rho M)=F(\rho,\sigma)$. For singular $\rho$, first mix it with a positive multiple of the normalized identity on this subspace and pass to a convergent subsequence of bases as the mixing weight tends to zero. Continuity gives the equality.
+
+In the resulting basis use diagonal entries $(q_i-p_i)/(p_i+q_i)$ for $A$, setting $0/0$ to zero, and extend by zero off the subspace. Then
+\[
+ J=\sum_i\frac{(q_i-p_i)^2}{p_i+q_i}
+ \ge\sum_i(\sqrt{q_i}-\sqrt{p_i})^2=D_{\rm B}(\rho,\sigma)^2 .
+\]
+Also $\tr(\rho A^2)\le\sum_i(p_i+q_i)A_{ii}^2=J$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The state $\Khat$ has rank $\ell\le r$ almost surely. Use Lemma~\ref{lem:fc} with $\sigma=\Khat$. On the event of Lemma~\ref{lem:net}, its test satisfies
+\[
+ J\le16s^2\max\{1,\sqrt J/s\}.
+\]
+Either branch implies $J\le256s^2$. This proves the claimed estimate. The test in Lemma~\ref{lem:fc} is a proof device and requires no further copies.
+\end{proof}
+
+\paragraph{Comparison with lower bounds.}
+For $d\ge2$, $1\le r\le d$, sufficiently small $\eps>0$ and $0<\delta\le1/3$, the worst-case copy complexity over states of rank at most $r$ for either distance is therefore
+\[
+ \Theta\!\left(\frac{dr+\log(1/\delta)}{\eps^2}\right).
+\]
+The constant-confidence lower bound for trace distance is \cite[Theorem 1.1]{SSW}. For the confidence term take two pure states at trace distance $3\eps$. A successful estimator distinguishes them because their trace-distance balls of radius $\eps$ are disjoint. Their squared overlap is $1-9\eps^2$, so the optimal equal-prior testing error with $t$ copies is
+\[
+ \tfrac12\left(1-\sqrt{1-(1-9\eps^2)^t}\right)
+ \ge \tfrac14(1-9\eps^2)^t .
+\]
+This follows by diagonalizing the difference of the two pure tensor powers on their span. It gives the logarithmic term for $\delta\le1/16$, and for larger $\delta$ the constant-confidence bound suffices. The same converse applies to Bures loss.
+
+\section{Confidence with single-copy measurements}
+We now consider the separate question about independent measurements at the end of \cite[Section 1.8, question 1]{PSW}. Each step measures one fresh copy. A protocol may choose the measurement using all earlier classical outcomes and an independent random seed. It retains no quantum memory. An outcome budget of $k$ allows at most $k$ results for each fixed choice of the measurement. The random seed is available for reconstruction. Write $k=\infty$ for unrestricted outcomes.
+
+\begin{theorem}\label{th:single}
+For $d\ge2$, $2\le k\le\infty$, $0<\delta\le1/3$ and $0<\eps\le1/2000$, put $b=\min(k,d)$. The worst-case number of copies for trace-distance tomography of arbitrary $d$-dimensional states is
+\[
+ \Theta\left(\frac{d^2}{b\eps^2}\big(d^2+\log(1/\delta)\big)\right).
+\]
+The upper bound uses a fixed schedule of independent measurements. The lower bound allows classical adaptivity. In particular for unrestricted outcomes the two contributions scale as $d^3/\eps^2$ and $d\log(1/\delta)/\eps^2$.
+\end{theorem}
+
+The constant-confidence converse comes from earlier work \cite{CHLLS,ADLY}. We give the confidence converse here. The deterministic construction in Section~\ref{sec:messages} supplies the upper bound, with its purely classical case requiring only scalar measurements. The proof concerns trace distance. A Bures upper bound in the single-copy model does not follow from this argument.
+
+\subsection{Adaptive confidence converse}
+The lower bound $\Omega(d^4/(b\eps^2))$ at constant confidence is \cite[Corollaries 2.7 and 2.8]{ADLY}, including \cite{CHLLS} for unrestricted outcomes. For clarity about conventions, repeat a success-$2/3$ procedure a constant number of times and choose an estimate with a majority of neighbors within trace distance $2\eps$. With probability at least $0.99$ the good runs form a majority, and the chosen estimate is within trace distance $3\eps$, or trace norm $6\eps\le 1/200$. If needed, restrict to a subspace of dimension the largest power of two at most $d$, and map estimates back by a trace-preserving channel fixing states in this subspace. This changes the rate by an absolute factor.
+
+For the additional term put $\tau=I/d$. Choose a diagonal traceless $H$ with equal multiplicities of $1,-1$ and, for odd $d$, one zero. Write $H_U=UHU^*$ for Haar $U$, $\xi=8\eps$, and $\rho_U=(I+\xi H_U)/d$. Then $D_{\rm tr}(\rho_U,\tau)\ge \xi/3>2\eps$.
+For any fixed single-copy POVM with effects $M_y$, the null probabilities are $p_y=\tr M_y/d$ and the alternative probabilities are $p_y(1+\xi z_y)$, with
+$z_y=\tr(H_U M_y)/\tr M_y$. Discard zero effects. Since $|z_y|\le1$ and $\sum_y p_y z_y=0$, the relative entropy from null to alternative is at most
+$2\xi^2\sum_y p_y z_y^2$, using $-\log(1+x)\le-x+2x^2$ on $[-1/2,1/2]$.
+
+For any Hermitian $M$,
+\begin{equation}\label{eq:twirl}
+ \E_U(\tr H_U M)^2=
+ \frac{\tr H^2}{d^2-1}
+ \left(\tr M^2-\frac{(\tr M)^2}d\right).
+\end{equation}
+Again this follows by taking the two traces of the invariant second tensor moment. Consequently the relative entropy averaged over $U$ is at most
+\[
+ \frac{2\xi^2\tr H^2}{d(d^2-1)}
+ \sum_y\frac{\tr M_y^2}{\tr M_y}
+ \le O(\xi^2 b/d^2),
+\]
+since each summand is at most both $1$ and $\tr M_y$. For general outcome spaces use the null law as reference measure and positive effect densities of trace $d$ almost everywhere. The trace bound on the integral still gives $d$.
+
+In the relative entropy chain rule from the null transcript law to the alternative transcript law, histories are averaged under the null. These histories, including random choices, are independent of $U$. Thus the expected transcript divergence is $O(t\xi^2 b/d^2)$ even with adaptivity. For every $U$, the event that the estimate lies within $\eps$ of $\tau$ has probability at least $1-\delta$ under the null and at most $\delta$ under the alternative. The binary relative entropy lower bound is
+$(1-2\delta)\log((1-\delta)/\delta)=\Omega(\log(1/\delta))$.
+This proves the lower bound of Theorem~\ref{th:single}.
+
+
+\section{Separate quantum messages and deterministic schedules}
+\label{sec:messages}
+In the simultaneous model of \cite{CDSW}, each sender encodes one fresh copy separately into a classical label and one quantum register. Encoders may share a classical seed. There is no initial shared entanglement or feedback. A referee may perform an arbitrary joint measurement. The companion paper \cite{R55} obtains the constant-confidence tomography rate with a different construction. We give a direct proof here including the confidence term.
+
+\begin{theorem}\label{th:cq}
+For $d\ge2$, positive integers $k,q$ with $kq\ge2$, $0<\eps\le1/2000$ and $0<\delta\le1/3$, set $K=\min(kq^2,dq,d^2)$. With at most $k$ labels and a register of dimension at most $q$ per sender, the optimal number of senders for tomography in trace distance is
+\[
+ \Theta\left(\frac{d^2}{K\eps^2}\big(d^2+\log(1/\delta)\big)\right).
+\]
+A deterministic schedule suffices, even if the encoders have no shared random seed.
+\end{theorem}
+
+\subsection{A converse allowing heterogeneous budgets}
+\begin{proposition}\label{prop:cq}
+For $d,\eps,\delta$ as in Theorem~\ref{th:single}, suppose sender $i$ can send one of $k_i$ labels and a register of dimension $q_i$. Put $K_i=\min(k_i q_i^2,d q_i,d^2)$. Uniform trace-distance tomography requires
+\[
+ \sum_i K_i =\Omega\left(\frac{d^2(d^2+\log(1/\delta))}{\eps^2}\right).
+\]
+\end{proposition}
+
+\begin{proof}
+Fix the seed and one encoder $\Lambda$, with bounds $k,q$. Write $\omega=\Lambda(I/d)$, $X=\Lambda(H_U/d)$ and $\sigma=\omega+\xi X$. We have $-\omega\preceq X\preceq\omega$. All inverses are on the support of $\omega$. The classical relative entropy of any measurement on two states $\omega,\sigma$ with common support is at most $\log\tr(\omega\sigma^{-1}\omega)$. Indeed for its outcome laws $p$ and $q'$, Jensen gives $D(p\Vert q')\le\log\sum_y p_y^2/q'_y$. Cauchy--Schwarz gives $p_y^2\le q'_y\tr(M_y\omega\sigma^{-1}\omega)$ for effect $M_y$. This proof also works with densities. The trace expression multiplies over tensor products, so a joint measurement incurs at most the sum of the individual logarithms. Each is bounded by
+\[
+ \log\tr(\omega\sigma^{-1}\omega)
+ =\log(1+\xi^2\tr X\sigma^{-1}X)\le 2\xi^2\tr X\omega^{-1}X .
+\]
+
+Let $H_0=I,H_1,\ldots,H_{d^2-1}$ be a Hermitian basis orthonormal for $\tr(AB)/d$ and put $X_a=\Lambda(H_a/d)$. The needed information bound is
+\begin{equation}\label{eq:ch}
+ \sum_a\tr(X_a\omega^{-1}X_a)\le\min(kq^2,dq,d^2).
+\end{equation}
+For the $d^2$ bound, apply complete positivity to the two-by-two block matrix with blocks $I,H_a,H_a,H_a^2$ divided by $d$. The Schur complement gives $X_a\omega^{-1}X_a\preceq\Lambda(H_a^2/d)$, of trace one.
+
+For the other two bounds write $J=(\Lambda\otimes{\rm id})(|\Phi\rangle\langle\Phi|)$ with $|\Phi\rangle=d^{-1/2}\sum_{j=1}^d|jj\rangle$, and write $J_c,\omega_c$ for the classical blocks. The expansion $J=d^{-1}\sum_a X_a\otimes\overline{H_a}$ gives
+\[
+ \sum_a\tr(X_a\omega^{-1}X_a)=
+ d\sum_c\tr\big((\omega_c^{-1}\otimes I)J_c^2\big)
+ \le d\sum_c\rank(\omega_c)\|J_c\|_{\op}.
+\]
+Each rank is at most $q$ and $\sum_c\|J_c\|_{\op}\le\sum_c\tr J_c=1$, giving $dq$. Also each diagonal block of $J_c$ in a quantum output basis is bounded by $I/d$, since the total input marginal is $I/d$. Positivity gives $\|J_c\|_{\op}\le q/d$ by Cauchy--Schwarz on the $q$ blocks of a vector. This gives $kq^2$.
+
+By \eqref{eq:twirl} and polarization, the coordinates of $H_U$ in the traceless part of the basis have covariance $\tr H^2/[d(d^2-1)]$ times the identity. Thus \eqref{eq:ch} bounds $\E_U\tr X\omega^{-1}X$ by $O(\min(kq^2,dq,d^2)/d^2)$. Average the transcript divergence over the seed and $U$, then use the same binary event as in Theorem~\ref{th:single}. This proves the term with $\log(1/\delta)$.
+
+For the dimension term use the opposite orientation of relative entropy. Write $n=d^2-1$, and draw
+$G=\sum_{a=1}^n g_a H_a$ with independent real $g_a\sim N(0,1/n)$, conditioned on $\|G\|_{\op}\le12$. This event has mass at least $1/2$ before conditioning. For a unit vector $v$, the variance of $v^*Gv$ is at most $d/n$ by the basis normalization. A $1/4$-net of size at most $9^{2d}$ on the unit sphere gives failure probability at most $2\cdot9^{2d}e^{-18n/d}<1/2$. Put $\zeta=160\eps$ and $\rho_G=(I+\zeta G)/d$. These are states since $12\zeta<1$.
+
+Consider the joint law of $G$ and the complete classical transcript, including the seed and output. Compare this law with one drawing the same $G$ but generating the transcript from $\tau$ independently. The relative entropy is at most $O(\zeta^2\sum_i K_i/d^2)$ by the same product argument. Indeed for each encoder the logarithm is now bounded by
+$\zeta^2\tr(\Lambda(G/d)\omega^{-1}\Lambda(G/d))$, whose expectation is at most $2\zeta^2 K_i/n$ by \eqref{eq:ch} and conditioning.
+
+Under the joint law, the event of error at most $\eps$ has probability at least $2/3$. Under the comparison law any fixed estimate can succeed only on a set of prior mass at most $2\exp(-cn)$, with $c>0$ absolute. To see this, fix any $G'$ in the success set if nonempty. Every $G$ in it satisfies
+\[
+ \frac1d\|G-G'\|_{\HS}^2
+ \le\frac{24}d\|G-G'\|_1\le96\eps/\zeta=3/5 .
+\]
+Thus the coefficients lie in a ball of squared radius $3/5$. For an unconditioned draw and any center $g'$, Markov's inequality applied to $e^{-n\|g-g'\|^2/2}$ bounds this probability by
+$e^{3n/10}2^{-n/2}$, by completing the square. Conditioning costs a factor at most two. Binary data processing now gives a lower bound of order $n$ on the joint divergence for sufficiently large $d$, since a binary event of probabilities $p,q$ implies divergence at least $p\log(1/q)-\log2$. The already proved confidence bound covers the finitely many smaller dimensions. Combining the two terms proves the proposition.
+\end{proof}
+
+\subsection{A schedule that preserves trace separation}
+We construct $M=O(d^2/K)$ encoders $\Lambda_i$, to be used repeatedly. The output of encoder $i$ has classical blocks of dimensions $u_{ic}$, including a possible one-dimensional failure block. We ensure
+\begin{equation}\label{eq:schedule}
+ \sum_{i,c}u_{ic}^2=O(d^2),\qquad
+ \|\rho-\sigma\|_1^2\le 8\sum_{i=1}^M
+   D_{\rm B}(\Lambda_i\rho,\Lambda_i\sigma)^2
+\end{equation}
+for all input states. Here a classical label means a block-diagonal register, with a zero block allowed. To certify separation, let $S$ be any Hermitian contraction. We shall provide output observables $T_i$ with
+\begin{equation}\label{eq:lift}
+ \sum_i\Lambda_i^*(T_i)=S,\qquad \sum_i\Lambda_i^*(T_i^2)\preceq 2I .
+\end{equation}
+Take $S=\operatorname{sign}(\rho-\sigma)$ and apply Cauchy--Schwarz, using for any two states $X,Y$ and any Hermitian $T$ the inequality
+\[
+ |\tr(T(X-Y))|\le D_{\rm B}(X,Y)\sqrt{2\tr(T^2(X+Y))}.
+\]
+Indeed choose purifications of $X,Y$ at Euclidean distance $D_{\rm B}(X,Y)$, write the difference of their two expectation values as a sum with one difference vector in each term, and apply Cauchy--Schwarz. Summing the inequality and using \eqref{eq:lift} gives \eqref{eq:schedule}.
+
+\paragraph{Quantum blocks.}
+Write $q_0=\min(q,d)$. When $k\ge2$ and $q_0\ge2$ set $u=\lfloor q_0/2\rfloor$. When $k=1$ and $q_0\ge3$ set $u=\lfloor(q_0-1)/2\rfloor$. Decompose the input as $L=\lceil d/u\rceil$ orthogonal subspaces of dimension at most $u$. Each unordered pair of distinct subspaces is assigned to exactly one setting. A setting contains a matching of at most $b$ pairs, where $b=\min(k-1,L)$ for $k\ge2$ and $b=1$ for $k=1$. Greedily edge-color the complete graph into at most $2L$ matchings, then split each color class into groups of size at most $b$. This uses
+$M\le2L+\binom L2/b=O(L^2/b)$ settings.
+Here $L\ge2$, $u\asymp q_0$, and $bu^2\asymp K$.
+
+For each pair the sender projects onto the direct sum of its two subspaces and sends the resulting quantum block intact with its label. All unmatched mass goes to failure. Equivalently, the active output for a pair is the entire corresponding principal submatrix of the input state. If $k=1$, the pair and failure are embedded into orthogonal parts of the single register, of total dimension at most $2u+1$. Thus the block cost in \eqref{eq:schedule} is at most $4u^2\binom L2+M=O(d^2)$.
+
+In block form write $S=(S_{ab})$. On the pair $\{a,b'\}$ put the two off-diagonal blocks of $S$ in their original positions. Put each diagonal block $S_{aa}$ on exactly one incident pair, setting all other diagonal positions to zero. These observables, with zero on failure, have the first property in \eqref{eq:lift}. For the second, bound the square on each pair by twice the sum of squares of its diagonal and off-diagonal parts. The resulting total on subspace $a$ is $2\sum_j S_{aj}S_{ja}\preceq2I$.
+
+\paragraph{Scalar outputs.}
+When $q=1$, let $b=\min(k-1,d)$. This includes unrestricted outcomes with $b=d$. For $k=1,q_0=2$ use two orthogonal symbols in the register and $b=1$. In either case $b\asymp K$. For each pair of computational basis vectors $e_a,e_j$ with $a<j$, take the four rank-one projectors onto
+\[
+ (e_a\pm e_j)/\sqrt2,\qquad (e_a\pm \mathrm i e_j)/\sqrt2 .
+\]
+Use the preceding matching schedule on $d$ vertices, separately for each of the four choices. Also schedule each computational basis projector once in groups of at most $b$. Each setting is a list of at most $b$ orthogonal rank-one effects and a failure effect for the rest. This uses $O(d^2/b)$ settings of total block cost $O(d^2)$. No random seed is used.
+
+Assign coefficients $+\operatorname{Re}S_{aj},-\operatorname{Re}S_{aj}$ to the first two projectors, and $-\operatorname{Im}S_{aj},+\operatorname{Im}S_{aj}$ to the other two, in the order displayed. Give the computational projectors coefficients $S_{aa}$ and failures coefficient zero. These scalar observables reconstruct $S$. The sum of effects weighted by squared coefficients has diagonal entries $\sum_j|S_{aj}|^2\le1$ and zero off-diagonal entries. This proves \eqref{eq:lift} also in the scalar case.
+
+\subsection{Estimating all output blocks}
+Use $n$ independent senders per setting. For one setting write the output as $\omega=\bigoplus_c p_c\omega_c$ with normalized conditional states $\omega_c$, defined arbitrarily at mass zero. Read all labels and denote the counts by $N_c$. Estimate each nonempty block by applying the original Keyl procedure to its $N_c$ systems of dimension $u_c$. On a scalar block use the unique state. Put
+\[
+ \widehat\omega=\bigoplus_c (N_c/n)\widehat\omega_c,\qquad
+ Z=\sum_c(\sqrt{N_c}-\sqrt{np_c})^2,\qquad
+ W=\sum_c N_cD_{\rm B}(\widehat\omega_c,\omega_c)^2 .
+\]
+An empty block contributes zero to $W$. Insert the intermediate state with the empirical weights and the true conditional states. The direct-sum fidelity formula and the triangle inequality give
+\begin{equation}\label{eq:blocks}
+ nD_{\rm B}(\widehat\omega,\omega)^2\le2Z+2W.
+\end{equation}
+
+We give a short bound without a logarithmic cost per label. For a count $N$ of mean $\mu$ let $Z^\pm=(\sqrt N-\sqrt\mu)_\pm^2$, where the two parts are nonnegative. Each satisfies $\Pr(Z^\pm>x)\le e^{-x}$ for $x>0$. Indeed the binomial Chernoff bound follows using $\E e^{sN}\le\exp(\mu(e^s-1))$ and has exponent $y\log(y/\mu)-y+\mu$ at threshold $y$ on the corresponding side. This exponent is at least $(\sqrt y-\sqrt\mu)^2$. A count of mean zero is deterministic.
+
+For a multinomial vector and nonnegative functions $f_c$ all nondecreasing, or all nonincreasing, $\E\prod_c f_c(N_c)\le\prod_c\E f_c(N_c)$. To see this, condition on one count. The remaining counts are multinomial on a decreasing number of trials, so the conditional expected product of the remaining factors has the opposite monotonicity in that count. Their covariance with the first factor is nonpositive. Iterate on the remaining marginal, treating unused outcomes as one extra category. This proves the claim, with deterministic counts omitted. For $a$ labels, Cauchy--Schwarz between the two signs and $\E e^{Z^\pm/2}\le2$ now imply
+\[
+ \E e^{Z/4}\le
+ \left(\E e^{\sum_c Z_c^+/2}\E e^{\sum_c Z_c^-/2}\right)^{1/2}\le2^a .
+\]
+Given the label string the conditional tomography experiments are independent. By Theorem~\ref{th:main}, the conditional exponential moment of each term of $W$ at $1/512$ is at most $3e^{16u_c^2}$. Indeed after subtracting $256\cdot32u_c^2$ its upper tail at $256x$, $x>0$, is at most $2e^{-x}$. Integrating gives this bound.
+
+Use \eqref{eq:blocks}, condition first on the labels, then use independence across settings. The result for the estimates $\widehat\omega_i$ of $\omega_i=\Lambda_i\rho$ is
+\[
+ \E\exp\left(\frac n{1024}\sum_i D_{\rm B}(\widehat\omega_i,\omega_i)^2\right)
+ \le \exp\left(C\sum_{i,c}u_{ic}^2\right)\le\exp(C'd^2).
+\]
+Minimize $\sum_iD_{\rm B}(\widehat\omega_i,\Lambda_i\sigma)^2$ over input density matrices $\sigma$ and output a minimizer. By the triangle inequality and optimality its total squared output discrepancy from the truth is at most four times the sum inside the exponential. Therefore \eqref{eq:schedule} and Markov's inequality give trace-distance error at most $\eps$ except with probability $\delta$ for $n=\lceil C''(d^2+\log(1/\delta))/\eps^2\rceil$ with sufficiently large $C''$. The sender count $Mn$ proves the upper bound in Theorem~\ref{th:cq}. The scalar case proves the nonadaptive upper bound in Theorem~\ref{th:single}.
+\begin{thebibliography}{10}
+\small
+\bibitem{FC}
+C.~A. Fuchs and C.~M. Caves.
+\emph{Mathematical techniques for quantum communication theory}.
+\hx{quant-ph/9604001}.
+
+\bibitem{K}
+M.~Keyl.
+\emph{Quantum state estimation and large deviations}.
+\hx{quant-ph/0412053}.
+
+\bibitem{OW}
+R.~O'Donnell and J.~Wright.
+\emph{Efficient quantum tomography}.
+\hx{1508.01907}.
+
+\bibitem{PSW}
+A.~Pelecanos, J.~Spilecki and J.~Wright.
+\emph{The debiased Keyl's algorithm: a new unbiased estimator for full state tomography}.
+\hx{2510.07788}. Theorem and section numbers refer to the full preprint.
+
+\bibitem{SSW}
+T.~Scharnhorst, J.~Spilecki and J.~Wright.
+\emph{Optimal lower bounds for quantum state tomography}.
+\hx{2510.07699}.
+
+\bibitem{PSTW}
+A.~Pelecanos, J.~Spilecki, E.~Tang and J.~Wright.
+\emph{Mixed state tomography reduces to pure state tomography}.
+\hx{2511.15806}.
+
+\bibitem{PSTW2}
+A.~Pelecanos, J.~Spilecki, E.~Tang and J.~Wright.
+\emph{The Keyl--Werner algorithm is not optimal for spectrum estimation}.
+\hx{2607.27117}.
+
+\bibitem{GMPW}
+A.~Grootveld, A.~Maloney, J.~Pollack and P.~Wu.
+\emph{Refined sample complexities from the tomographic rate function}.
+\hx{2609.40271}.
+
+\bibitem{Li}
+Y.~Li.
+\emph{Minimax quantum state tomography in a known trace-distance ball}.
+\hx{2610.05374}.
+
+\bibitem{WVGL}
+M.~West, V.~Visnevskyi, D.~Grinko and M.~Larocca.
+\emph{Efficient pretty good measurements}.
+\hx{2612.07952}.
+\bibitem{CHLLS}
+S.~Chen, B.~Huang, J.~Li, A.~Liu and M.~Sellke.
+\emph{When does adaptivity help for quantum state learning?}
+\hx{2206.05265}.
+
+\bibitem{ADLY}
+J.~Acharya, A.~Dharmavarapu, Y.~Liu and N.~Yu.
+\emph{Pauli measurements are not optimal for single-copy tomography}.
+\hx{2502.18170}.
+
+\bibitem{CDSW}
+K.~Chen, M.~Doosti, R.~Sweke and C.~Wadhwa.
+\emph{Distributed quantum property testing with quantum carrier pigeons}.
+\hx{2609.08864}.
+
+\bibitem{R55}
+\emph{Distributed quantum certification, closeness testing and tomography}.
+Companion result \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R069}{R069} on distributed quantum certification.
+\end{thebibliography}
+\end{document}

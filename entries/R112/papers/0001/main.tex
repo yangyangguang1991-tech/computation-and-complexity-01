@@ -1,0 +1,582 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Small maximal codes correcting two errors}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Small maximal codes correcting two errors}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\B}{\mathbf b}
+\newcommand{\ep}{\boldsymbol\epsilon}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Span}{\operatorname{span}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\Dg}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cut}{\mathcal T}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\hc}{\mathcal H}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\wal}{\mathcal W}
+\newcommand{\sfile}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\raggedbottom
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\fn}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\cstar}{2\sqrt{3}-3}
+\newcommand{\ddp}{\mathcal{P}}
+\newcommand{\syn}{\operatorname{syn}}
+\newcommand{\absTr}{\operatorname{Tr}_{F/2}}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\vp}{\mathbf v}
+\newcommand{\lb}{\mathbf l}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\noindent{\small\color{teal}\textbf{QUANTUM AND CLASSICAL CODING}\hfill }\par
+\vspace{4mm}
+{\noindent\color{ink}\LARGE\bfseries Small maximal codes correcting two errors\par}
+\vspace{2mm}
+{\noindent\large From the cubic graph to a distance-five stabilizer with covering radius four\par}
+\vspace{5mm}
+\noindent\textbf{Abstract.}
+We prove that the minimum dimension of an inclusion-maximal pure
+two-error-correcting code on $p$ qubits is $\Theta(2^p/p^4)$, both for
+bit flips and for arbitrary errors on at most two qubits. We construct
+binary linear codes and commuting Pauli checks at every sufficiently
+large length. A four-dimensional binary incidence lemma makes all
+syndromes in a large subspace reachable. Quotienting by missing syndromes
+preserves the distance condition and completes the covering. We also give
+concrete examples on 224 and 320 sites with independently checkable
+syndrome tables.
+
+\section{Question and answer}
+Fix $p$ qubits and $N=2^p$. For $\nu=1$ the list consists of the identity
+and the products of $X$ on one or two distinct sites. For $\nu=3$ it
+consists of all phase-free Pauli strings of weight at most two.
+Correction of a list includes correction of its linear span
+\cite{KL}. In particular, the second model includes coherent errors
+on any two qubits, without knowing the affected positions.
+
+A nonzero complex subspace $Q$ is \emph{pure for the list} if its
+images under distinct listed errors are pairwise orthogonal. It is
+\emph{maximal} if no strictly larger complex subspace containing it
+on the same register corrects the list. Let $m_\nu(p)$ be the least
+dimension of such a maximal pure code when one exists.
+We ask whether the two-error lower order from the companion paper \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R104}{R104} is
+attainable at every sufficiently large length.
+
+\begin{theorem}\label{th:main}
+In both models,
+\[
+ m_\nu(p)=\Theta(2^p/p^4)\qquad(p\longrightarrow\infty).
+\]
+More precisely, for $D_\nu=\sum_{j=0}^4\nu^j\binom pj$,
+\[
+ \liminf_{p\to\infty}D_\nu m_\nu(p)/2^p\ge(2\sqrt3-3)/3^8.
+\]
+For $p\ge229$ and $p\ge345$, respectively, we have
+\[
+ m_1(p)<\frac{56^4\,2^p}{(p-5)^4},\qquad
+ m_3(p)<\frac{20^4\,2^p}{(p-25)^4}.
+\]
+\end{theorem}
+
+The constants in the upper bounds are conservative. We determine
+the order, leaving the optimal constants and exact finite minima open.
+The first construction also gives classical binary linear codes of
+minimum distance five, redundancy $4\log_2 p+O(1)$ and covering
+radius four at all sufficiently large lengths.
+
+\clearpage
+\section{Why every sufficiently small pure code extends}\label{sec:lower}
+We give the extension argument for pure codes in full. Write $D=D_\nu$ and list the $d=D-1$ distinct
+
+nonidentity products of two listed errors, removing scalar phases,
+as Hermitian Paulis $T_i$. These are precisely the allowed strings of
+weights one through four, since a support of size at most four splits
+into two parts of size at most two. Purity is equivalent to zero
+compression of each $T_i$. By the Knill--Laflamme criterion \cite{KL},
+any correcting extension has scalar compressions, which restriction to
+the given code forces to be zero.
+
+\begin{lemma}\label{lem:lower}
+Let $h=\lceil(2\sqrt3-3)N/3^8\rceil$. If $Q$ is pure of dimension $K$
+and $DK+\lfloor(d-1)/2\rfloor<h$, it has a pure extension of dimension
+$K+1$.
+\end{lemma}
+\begin{proof}
+Every nonzero real combination $H$ of the $T_i$ is traceless and of
+Pauli degree at most four. With $\tau=\Tr/N$, hypercontractivity
+\cite[Corollary 51]{MO} gives $\tau(H^4)\le3^8\tau(H^2)^2$.
+To use the sign bound of Veraar \cite[Proposition 2.3]{Veraar},
+let $Z$ be a uniformly sampled eigenvalue including multiplicities,
+scaled to have variance one. Put $u=\E Z_-^2$ and
+$a=\E Z_-=\E Z_+>0$ for the negative and positive parts. By H\"older
+and Cauchy--Schwarz,
+\[
+ 3^8\ge\E Z^4\ge\frac{u^3+(1-u)^3}{a^2},\qquad
+ a^2\le u\,\Pr(Z<0).
+\]
+Since $3u-3+1/u\ge2\sqrt3-3$, $H$ has at least $h$ strictly negative
+eigenvalues.
+
+Set $\sg=(Q+\sum_iT_iQ)^\perp$. Its complex codimension is at most $DK$.
+Minimize $F(z)=\sum_i\ip{z}{T_i z}^2$ on its nonempty unit sphere.
+At a positive minimum $\lambda$, write $\mu_i=\ip{z}{T_i z}$ and
+$H=\sum_i\mu_iT_i$, so $\ip{z}{Hz}=\lambda$. Stationarity along
+$z\cos t+v\sin t$ for every unit $v\in\sg\cap z^\perp$, and also $iv$,
+makes $z$ an eigenvector of the compression of $H$ to $\sg$.
+
+The negative spectral subspace $W$ of this compression has complex
+dimension at least $h-DK$ by intersection and the min--max principle.
+It lies in $z^\perp$. On $W$ the $d$ real linear forms
+$v\mapsto\Re\ip{v}{T_i z}$ have a dependence with coefficients $\mu_i$.
+Since $2\dim_{\C}W>d-1$, there is a unit common zero $v$ in $W$.
+The second derivative of $F$ along the same curve is then
+$4(\ip{v}{Hv}-\lambda)<0$, a contradiction. A zero minimum supplies
+the new vector, with cross terms already zero by the choice of $\sg$.
+\end{proof}
+This proves the lower assertion since $D^2/N\to0$. The variational
+idea was motivated by Liu's rank-two compression argument \cite{Liu}.
+
+\clearpage
+\section{How to complete a partial covering}\label{sec:quot}
+For bit flips, use a binary parity check with a column $a_i$ for
+each site. Its syndrome map $\syn$ sends a set of flips to the sum of
+the corresponding columns. Take as $Q$ the span of computational basis
+states in the kernel. For the Pauli model, use commuting binary checks
+with syndrome labels $a_i,b_i,a_i+b_i$ for $X_i,Z_i,Y_i$, respectively.
+The commutation condition is
+\begin{equation}\label{eq:comm}
+ \sum_i(a_i b_i^T+b_i a_i^T)=0 .
+\end{equation}
+Indeed, the row indexed by $j$ has binary $X$ and $Z$ components
+$(b_{ij})_i$ and $(a_{ij})_i$, respectively. Pairing with an error by
+the binary symplectic form gives precisely its syndrome. Throughout,
+syndromes add and phases are immaterial.
+
+Take the syndrome space $G$ to be the image of the map. After choosing
+independent rows and Hermitian phases, $r=\dim_{\F_2}G$ checks define
+a joint $+1$ eigenspace of dimension $2^{p-r}$ \cite{Gott}. For any
+choice of signs the trace of the product of the $r$ projectors
+$(I\pm g_j)/2$ equals $2^{p-r}$, since every nonempty product is traceless.
+An error maps the code onto the entire sign space with its syndrome.
+The binary construction has the same property by partition into cosets.
+
+Let $B$ be the syndromes of all allowed errors of weight at most four,
+including zero. No nonidentity error of this weight having zero syndrome
+is equivalent to distinct syndromes up to weight two, hence to purity.
+If $B=G$, the spaces $Q$ and $T_iQ$ together span the whole register.
+Thus the code is maximal even against arbitrary complex extensions.
+
+\begin{lemma}[Quotient step]\label{lem:quot}
+Assume the no-zero condition above and $U\subseteq B$ for a binary
+subspace $U\le G$. One can obtain pure checks with $B_{\rm final}=G_{\rm final}$
+and rank at least $\dim U$.
+\end{lemma}
+\begin{proof}
+If $w\in G\setminus B$, compose the syndrome map with the quotient by
+$\{0,w\}$. No forbidden error becomes undetected. The quotient is injective
+on $U$ since $w\notin U$, and its image of $U$ remains covered. The new
+checks are linear combinations of the old, preserving \eqref{eq:comm}.
+Repeat until there is no missing syndrome. The dimension drops by one
+at each step.
+\end{proof}
+
+This is an effective algorithm. In image coordinates form the set of at
+most $D$ syndromes, then find a gap in their sorted integer labels.
+At most $p$ quotients are needed. Each step can use a fresh basis.
+The essential task is to cover a subspace of dimension $4\log_2 p-O(1)$
+while retaining the no-zero condition.
+
+\clearpage
+\section{A binary incidence lemma with a sharp threshold}\label{sec:flags}
+In a four-dimensional binary space $W$, assign to each $x$ in a subset
+$S\subseteq W\setminus\{0\}$ a linear form $\ell_x$ vanishing at $x$.
+We seek distinct $x,y\in S$ such that
+\begin{equation}\label{eq:pair}
+ \ell_x(y)=\ell_y(x)=0 .
+\end{equation}
+The zero form is permitted. To avoid a pair one can always replace a
+zero form by any nonzero form vanishing at the same point, since this
+only removes zeros. Thus we may search among seven choices per point.
+
+\begin{lemma}\label{lem:flags}
+If $|S|\ge11$, a pair as in \eqref{eq:pair} always exists. The threshold
+cannot be reduced to 10.
+\end{lemma}
+\begin{proof}
+It suffices to treat 11 points. Label binary vectors by integers $1$ to
+$15$ with the least significant bit first. The four omitted points
+have rank four or three. In the latter case their unique dependence
+has size three or four. Hence, up to invertible changes of coordinates,
+the omitted set $H$ is one of the three rows below. Linear forms change
+by the inverse transpose.
+
+For completeness we give a full finite enumeration. Write the points
+outside $H$ in increasing order $x_1,\ldots,x_{11}$. Start with the empty
+tuple. At step $j$ keep precisely the concatenations $(a_1,\ldots,a_{j-1},a)$
+of a previously kept tuple with $1\le a\le15$ satisfying
+\[
+ a\cdot x_j=0,\qquad
+ \max\{a_i\cdot x_j,a\cdot x_i\}=1 \quad\text{for every }i<j ,
+\]
+where the second test requires at least one bit to be one. By induction
+this lists exactly all avoiding assignments to the prefix.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+$H$ & $j=4$ &5&6&7&8&9&10&11\\
+\midrule
+$1,2,4,8$&704&1780&3184&3444&2736&984&64&0\\
+$1,2,4,7$&704&1780&3184&3624&2736&984&192&0\\
+$1,2,3,4$&621&1408&2040&1544&2072&800&96&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $x=1,\ldots,10$, choose in order the forms with dot-product labels
+\[
+ (2,12,3,1,13,7,14,5,9,15).
+\]
+They vanish at their own points and satisfy all 45 pair exclusions.
+This proves sharpness.
+\end{proof}
+The threshold concerns arbitrary assignments. The particular forms
+below may satisfy further restrictions. The numerical constants in
+Theorem~\ref{th:main} use this finite lemma. Section~\ref{sec:analytic}
+also proves the asymptotic orders without any enumeration.
+
+\clearpage
+\section{A covered subspace from the cubic graph}\label{sec:curves}
+Take $F=\F_{2^m}$ with $m\ge4$ even, $q=2^m$, and let $\absTr$ denote
+absolute trace. Write
+\[
+ U=F^2\oplus F^2,\quad \vp_a=(a,a^2)^T,\quad
+ P_a(x)=(x\vp_a,x^3\vp_a),\qquad a\in F^\times,\quad x\in F .
+\]
+Different nonzero $a$ give different $F$-lines since the slope is $a$.
+The map $a\mapsto\vp_a$ is binary linear. We also use the swapped
+curve $P'_a(x)=(x^3\vp_a,x\vp_a)$. Both curves for a fixed $a$ lie in
+the plane $L_a=F\vp_a\oplus F\vp_a$ and $L_a\cap L_b=0$ for $a\ne b$.
+
+\paragraph{The available pairs.}
+For $x\ne y$, the possible values of $(x+y,x^3+y^3)=(s,t)$ are exactly
+\begin{equation}\label{eq:trace}
+ s\ne0,\qquad \absTr(t/s^3)=0 .
+\end{equation}
+Indeed $t/s^3=1+z+z^2$ with $z=x/s$. The binary linear map
+$z\mapsto z+z^2$ has kernel $\{0,1\}$ and image the trace-zero
+hyperplane. Even $m$ gives $\absTr(1)=0$. The two solutions interchange
+$x$ and $y$, so each attainable pair determines a unique unordered pair
+of arguments. This is the familiar Sidon property of the cubic graph
+(see \cite{CP} for the general graph characterization).
+
+\begin{lemma}\label{lem:U}
+Choose a four-dimensional binary subspace $W\le F$, and use ordinary
+curves in any twelve distinct nonzero directions $a\in W$. Also use
+swapped curves in two further distinct nonzero directions.
+Every vector in $U$ is a sum of at most two same-curve pairs, using
+different directions when there are two pairs.
+\end{lemma}
+\begin{proof}
+Write the target as $(S,T)$. If $S=0$, expand $T$ along the two swapped
+directions. Each nonzero coefficient $s$ is available by
+\eqref{eq:trace} with $t=0$, and a zero coefficient can be omitted.
+
+Suppose $S\ne0$. Discard the at most one ordinary direction $b$ with
+$\det(S,\vp_b)=0$. For each remaining $b$ define a binary linear form on $W$,
+\[
+ \ell_b(a)=\absTr\!\left(
+ \frac{\det(T,\vp_b)}{\det(S,\vp_b)^3}\det(\vp_a,\vp_b)^2\right).
+\]
+Linearity follows from additivity of squaring and $\ell_b(b)=0$.
+Choose $a,b$ by Lemma~\ref{lem:flags}. The coefficients of $S,T$
+along $\vp_a$ in the basis $(\vp_a,\vp_b)$ are
+$s=\det(S,\vp_b)/\det(\vp_a,\vp_b)$ and
+$t=\det(T,\vp_b)/\det(\vp_a,\vp_b)$.
+Thus $s\ne0$ and $\absTr(t/s^3)=\ell_b(a)=0$.
+The other coefficient pair works by $\ell_a(b)=0$.
+\end{proof}
+
+\clearpage
+\section{Implementing the curves with physical errors}\label{sec:labels}
+Choose binary coordinates in $W$. The following five triples partition
+its nonzero points. Each triple has the form $(a,b,a+b)$.
+\[
+ (1,2,3),\ (4,8,12),\ (5,10,15),\ (6,11,13),\ (7,9,14).
+\]
+Use ordinary curves on the first four triples and swapped curves on
+the last. Call the appropriate curve $R_a$. A label consists of its
+value in $U$ and an eight-bit tag. The tags distinguish small error
+patterns, while pairs on the same curve have tag sum zero.
+
+\subsection{Binary checks on \texorpdfstring{$14q$}{14q} sites}
+Use the twelve ordinary curves and the first two swapped curves. For
+each direction use $q$ sites, indexed by $x\in F$. Give each site the
+column $(R_a(x),c_a)$ with $c_a$ constant along that curve.
+As tags take fourteen distinct vectors $(z,z^3)$ for different nonzero
+$z\in\F_{16}$. No sum of one through four distinct tags vanishes.
+For three tags use the unused point $(0,0)$ and the same pair uniqueness
+as for four, proved in Section~\ref{sec:curves}.
+
+A zero-tag pattern on at most four sites therefore uses every direction
+an even number of times. Two distinct sites on a curve have nonzero sum.
+Four distinct sites on one curve cannot sum to zero by pair uniqueness.
+Pairs from different directions have nonzero sums in disjoint planes.
+This proves the no-zero condition. Lemma~\ref{lem:U} covers $U$ with
+zero tag, so Lemma~\ref{lem:quot} preserves at least $4m$ check bits.
+
+\subsection{Pauli checks on \texorpdfstring{$5q$}{5q} sites}
+For each triple use a single block of $q$ sites indexed by $x\in F$.
+Assign the three syndrome values $R_a(x),R_b(x),R_{a+b}(x)$ to
+$X,Z,Y$, respectively. The third is the sum of the first two.
+
+Use two tag bits per block and quotient the ten-bit space by the
+two-dimensional subspace $(h,h,h,h,h)$, $h\in\F_2^2$. An error with
+local bits $(u,v)$ puts those bits in its own block before quotienting.
+Equivalently, add the fifth pair to each of the first four and keep
+those four pairs. At most four errors miss at least one block. Hence
+zero tag requires the local bits in \emph{each} block to sum to zero.
+Within one block the counts of $X,Z,Y$ then have identical parities.
+This permits pairs of equal type, a triple with one of each type,
+or four errors splitting into two equal-type pairs.
+
+\clearpage
+\section{Commutation and distance}\label{sec:quantum}
+For a triple of different types in a block, a zero sum in $U$ would imply
+\[
+ R_a(x)+R_b(y)+R_{a+b}(z)
+ = R_a(x)+R_a(z)+R_b(y)+R_b(z)=0 .
+\]
+The directness of $L_a+L_b$ and injectivity force $x=y=z$, excluded
+for three distinct sites. All even-count patterns reduce to the same
+pair checks as for binary columns. Thus no nonidentity Pauli of weight
+at most four has zero syndrome.
+
+To check \eqref{eq:comm}, take $m\ge6$ even. Each binary coordinate of
+each single-site syndrome is a polynomial of degree at most two in
+the $m$ bits of $x$, since $x^3=x\cdot x^2$ with squaring binary linear.
+The tags are constant. Products of two entries have degree at most four.
+Every monomial uses fewer than $m$ variables, so summing over the
+whole block gives zero in $\F_2$. This proves commutation.
+
+Lemma~\ref{lem:U} still covers $U$ with zero tag. If two directions
+use the same physical block, the selected pairs can share sites.
+Combining their Pauli labels on those sites never increases the weight
+and preserves the syndrome. Lemma~\ref{lem:quot} therefore gives a
+maximal pure stabilizer code with at least $4m$ independent checks.
+
+\subsection{An enumeration-free proof of the order}\label{sec:analytic}
+We give a separate argument with slightly larger blocks. Use all 15
+ordinary directions of $W$. For $S\ne0$ at least 14 remain after
+discarding a possible exceptional direction. Restrict to a set $A$
+of 14 and denote the missing nonzero point of $W$ by $u$.
+
+Suppose \eqref{eq:pair} never holds. If $x,y,z=x+y$ all lie in $A$,
+their three forms share a nonzero kernel vector $w$ by dimension.
+It cannot be one of $x,y,z$, since that would already give a pair.
+If $w\in A$, then $\ell_w(x)=\ell_w(y)=\ell_w(z)=1$, impossible by
+linearity. Thus $w=u$. Every $x\in A$ belongs to such a triple
+by choosing $y\notin\{0,u,x,x+u\}$. It follows that all forms vanish
+on $u$. Now $x,x+u$ are a mutual zero pair, a contradiction.
+
+For even $m\ge6$ choose two additional elements independent modulo
+$W$ and their sum as a swapped triple. This gives six Pauli blocks,
+or seventeen binary blocks using just two swapped directions.
+All other arguments apply unchanged. For the binary tags one can
+use independent unit vectors instead of eight-bit tags.
+
+\clearpage
+\section{All sufficiently large lengths}\label{sec:pad}
+We add a disjoint tail of length $n$ before applying the quotient step.
+The syndrome space is the direct sum of the two images. The no-zero
+condition on each part suffices for the whole register. The core still
+covers $U$ with every other coordinate zero.
+
+\paragraph{Binary tail.}
+For $n\ge5$ take a parity check whose kernel is spanned by the word
+with its first five bits one and all others zero. For example, take
+four unit columns, their sum, and fresh unit columns on any further
+sites. This distance-five word survives the quotient.
+
+\paragraph{Pauli tail.}
+For $n\ge25$ label sites by $\Z/n\Z$ and join vertices at differences
+$\pm2,\pm3$. At each vertex $i$ use the stabilizer generator $X_i$
+times $Z$ on its four neighbors. These independent generators commute
+by symmetry of adjacency. If a Pauli with $X$-support $A$ (including
+$Y$ sites) has zero syndrome, its $Z$-support is the set of vertices
+having an odd number of neighbors in $A$. Thus it is the product of
+the generators indexed by $A$, up to phase. We show every nonempty
+such product has weight at least five.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item One generator has weight five. Two adjacent vertices have no
+common neighbor. Two nonadjacent vertices have at most two, by the
+differences of $\{-3,-2,2,3\}$. In either case their product has weight
+at least five.
+\item For $3\le|A|\le4$ some cyclic gap between consecutive vertices of
+$A$ is at least seven. Inside this gap the vertices three steps from
+the two ends are distinct, and each sees just the nearer endpoint
+in $A$. These contribute two further sites beyond $A$.
+\item At least five generators already give at least five sites in
+the $X$-support.
+\end{itemize}
+The final stabilizer has quantum distance exactly five. If it contained
+all $n$ tail generators as binary labels, every combination of their
+syndrome bits would be realized by some error of weight at most four,
+by full coverage and independence. Only the tail contributes to those
+bits. Yet $\sum_{j=0}^4 3^j\binom nj<2^n$ for $n\ge25$, by checking 25
+and observing that each term grows by a factor at most
+$(n+1)/(n-3)<2$. A weight-five tail generator consequently commutes
+with every retained check but lies outside their span. Its traceless
+compression on the code follows by expanding the stabilizer projector,
+so its action is nonscalar.
+
+\clearpage
+\section{Bounds and explicit examples}\label{sec:examples}
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+Take $(b,c)=(14,5)$ in the binary model and $(5,25)$ in the Pauli
+model. Choose the largest even $m$ with $b2^m+c\le p$. The length
+assumptions give $m\ge4$ or $m\ge6$, respectively. With $q=2^m$ the
+tail has $n=p-bq\ge c$ and $p-c<4bq$. By
+Lemma~\ref{lem:quot} the final rank $r$ satisfies
+\[
+ q^4=2^{4m}\le 2^r\le D_\nu .
+\]
+Thus $m_\nu(p)\le 2^{p-r}\le2^p/q^4<(4b)^4\,2^p/(p-c)^4$.
+Together with Lemma~\ref{lem:lower} this proves the theorem. Eventually
+$q^4>\sum_{j=0}^3\nu^j\binom pj$, so the least weight sufficient to
+cover all syndromes is exactly four. In the binary case this is the
+ordinary covering radius of the classical kernel. The kernel is maximal
+among all binary codes of minimum distance at least five.
+\end{proof}
+
+\paragraph{Two cores without tails.}
+Use the polynomial basis in increasing degree with moduli
+$z^4+z+1$ and $z^6+z+1$ for $m=4,6$, respectively. The subspace $W$
+uses the first four bits. Use the site order of Section~\ref{sec:labels}
+and increasing $x$ in each block, starting at zero. In the binary example
+tag the fourteen curves by $z=1,\ldots,14$ in order, with field elements
+here labeled by their binary integers. Use the first component in low
+bits throughout. In the Pauli example pack the four pairs of tag bits
+in block order, $X$ before $Z$. Write a syndrome as a tag $t$ above
+a $4m$-bit integer $u$ for $U$.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{llrrr}
+\toprule
+Model & Sites & Rank & Reachable at weight $\le4$ & Missing $(t,u)$ chosen\\
+\midrule
+Bit flips &224&24&16,545,161&$(1,13568)$\\
+          &&23&8,385,182&$(16,1301)$\\
+          &&22&4,194,304&none\\
+\midrule
+All Paulis &320&32&4,290,762,851&$(1,283202)$\\
+           &&31&2,147,481,032&$(6,14835693)$\\
+           &&30&1,073,741,824&none\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each chosen missing vector, add it to every label with a one at
+the least significant set bit of its tag. Keep the resulting zero bit
+in place until both steps finish. Removing those two bit positions gives
+the columns supplied in \sfile{distance_audit.json}.
+
+\clearpage
+\section{Verification and attribution}\label{sec:audit}
+The binary example gives a $[224,202,5]$ linear code of covering radius
+four. The Pauli example gives a pure $[[320,290,5]]$ stabilizer code.
+These are examples of inclusion-maximality. We make no assertion of
+largest dimension. A binary kernel word has support
+$\{1,4,5,160,162\}$. A Pauli commuting with the checks and outside their
+span is $X_3 Z_5 Y_6 X_{307}X_{316}$. Both examples use zero-based indices.
+
+\paragraph{Independent coverage checks.}
+The direct enumerator groups single-error labels by tag and marks sums of
+at most four of them. Repeated sites across types cause no overcount in
+the set, since they reduce to a single Pauli or identity. Separately,
+let $f$ be the indicator of the final syndromes of weight at most two,
+of mass $M$. After checking distinctness, compute the binary convolution
+$f*f$ by a Walsh transform, squaring and inverse transform modulo
+$2^{19}-1$. This odd modulus exceeds both values of $M$, and
+$0\le(f*f)(v)\le M$, so the residues determine exact counts.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{rrrrr}
+\toprule
+Sites & $M$ & Entries checked & Minimum & Sum of entries\\
+\midrule
+224&25,201&4,194,304&18&635,090,401\\
+320&460,321&1,073,741,824&12&211,895,423,041\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both minima are positive and both sums are $M^2$. Weight three is
+insufficient by counting. The companion programs include a second
+search for Lemma~\ref{lem:flags}, checking all 1,365 eleven-point sets
+and all 3,003 ten-point sets. The larger-block proof of the asymptotic
+orders uses no numerical example.
+
+\paragraph{Scope.}
+The lower bound follows from the extension argument
+proved above. Binary covering length and generalized BCH covering
+radii are studied in \cite{coverage,BCH}. Our upper argument requires
+both exclusion of short zero sums and coverage, together with
+commutation for the Pauli model. We do not settle the corresponding
+orders for three or more errors. Priority and external peer review
+remain unverified. This paper has no proof-assistant certification.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{KL} E. Knill and R. Laflamme.
+\paper{quant-ph/9604034}{A theory of quantum error-correcting codes}, Theorem 3.2.
+\bibitem{MO} A. Montanaro and T. J. Osborne.
+\paper{0810.2435}{Quantum Boolean functions}, Corollary 51.
+\bibitem{Veraar} M. Veraar.
+\paper{0803.0727}{A note on optimal probability lower bounds for centered random variables}.
+\bibitem{Liu} B. Liu.
+\paper{2612.14414}{Rank-two scalar compressions and the dimension threshold for a correctable qubit}.
+\bibitem{Gott} D. Gottesman.
+\paper{quant-ph/9705052}{Stabilizer codes and quantum error correction}.
+\bibitem{CP} I. Czerwinski and A. Pott.
+\paper{2411.12911}{On large Sidon sets}.
+\bibitem{coverage} A. A. Davydov, S. Marcugini and F. Pambianco.
+\paper{2511.02542}{New upper bounds for binary linear covering codes}.
+\bibitem{BCH} M. Xiong, C. H. Yip and F. Zullo.
+\paper{2608.30961}{Asymptotic bounds on generalized covering radii of binary primitive BCH codes}.
+\end{thebibliography}
+\endgroup
+\end{document}

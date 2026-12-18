@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R114. Random Pauli shadows and a three-qubit counterexample},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R114}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Measurements and circuits \hfill Explicit counterexample\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Random Pauli shadows and a three-qubit counterexample\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For a universal all-state unbiased matrix report from a separable one-copy measurement, random Pauli sampling minimizes the worst variance over norm-one Hermitian tests. The value equals \(3^{k}\) through \(k=2\) and exceeds it for \(k\ge 3.\)
+\end{abstract}
+\noindent{\small\textbf{Keywords.} measurements and circuits, the single-site estimator.}\par
+\section{Hypotheses and scope}
+Fix the report before the observable, and choose the observable independently of records. Input separability and measurement separability are different. The counterexample addresses the extension to general observables. Single-Pauli formulas remain intact.
+\section{Mathematical argument}
+For the equal classical mixture of 000 and 111 take \(u=3/\allowbreak 40\) in the witness. The mean vanishes and \(27+18u-120u^{2}=1107/\allowbreak 40.\) The separate pure product example has a nonzero mean. The general second-moment estimate is \((13/\allowbreak 4)^{k}.\)
+\paragraph{The single-site estimator.} Choose one of \(X,\allowbreak Y,\allowbreak Z\) uniformly and observe its sign \(b\). For a qubit with Bloch vector \(r\) the report \((I+3bP)/\allowbreak 2\) has expectation \((I+\sum\allowbreak r_{P}\) \(P)/\allowbreak 2.\) This equals the state for every \(r\). Tensoring the local measurement and reconstruction maps preserves the identity map on a Pauli basis and therefore on every input matrix.\par Each input class exceeds the common benchmark from three qubits onward. For fixed reporting rule and test, linearity equates the second-moment suprema on pure products and on their convex hull.
+\clearpage
+\section{Evidence and reproducibility}
+Compute the mean separately for the mixture and the pure product state. Substitute \(u=3/\allowbreak 40\) and subtract the square of the mean when converting the second moment to variance.
+\par\noindent The full proofs appear in \texttt{R114.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Hsin-Yuan Huang, Richard Kueng, John Preskill. \emph{Predicting Many Properties of a Quantum System from Very Few Measurements}. \href{https://arxiv.org/pdf/2002.08953\#page=26}{p.~26}.
+\item Luca Innocenti, Salvatore Lorenzo, Ivan Palmisano, Francesco Albarelli, Alessandro Ferraro, Mauro Paternostro, G. Massimo Palma. \emph{Shadow tomography on general measurement frames}. \href{https://arxiv.org/abs/2301.13229}{arXiv:2301.13229}.
+\item Andrea Caprotti, Joshua Morris, Borivoje Dakić. \emph{Post-processing optimization and optimal bounds for non-adaptive shadow tomography}. \href{https://arxiv.org/abs/2601.16266}{arXiv:2601.16266}.
+\item Zhen-Peng Xu, Qi Ye, Jie Wang, Gereon Koßmann, Andreas Winter, René Schwonnek. \emph{Optimal strategies for shadow tomography with limited resources}. \href{https://arxiv.org/abs/2608.08429}{arXiv:2608.08429}.
+\end{enumerate}\endgroup
+
+\end{document}

@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Exact dimensions for affine partitions and bit flips}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Affine partitions and bit flips}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\B}{\mathbf b}
+\newcommand{\ep}{\boldsymbol\epsilon}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Span}{\operatorname{span}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\Dg}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cut}{\mathcal T}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\hc}{\mathcal H}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\wal}{\mathcal W}
+\newcommand{\sfile}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\raggedbottom
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\noindent{\small\color{teal}\textbf{QUANTUM ERROR CORRECTION}\hfill }\par
+\vspace{5mm}
+{\noindent\color{ink}\LARGE\bfseries Exact dimensions of maximal bit-flip codes\\[2pt]
+from affine partitions\par}
+\vspace{5mm}
+\noindent\textbf{Abstract.}
+We determine the dimension spectrum for codes obtained by partitioning the
+entire Fourier basis into affine flats and placing a single flat-amplitude
+vector on each part. Maximality is tested against all complex extensions.
+For $n=2^t\ge16$ and $N=2^{n-1}$ the spectrum consists of every integer
+from $4N/n^2$ through $N/n$. Each dimension can be realized by a basis of
+stabilizer states. A local criterion in terms of binary covering codes
+gives both endpoints. To fill the interval we combine partitions at adjacent
+scales and give a seven-part construction for the last missing dimension.
+
+\section{The class and the claim}
+Let $\mathcal V=\F_2^{n-1}$ index the common eigenbasis of the $n$ errors
+$E_0=I$, $E_i=X_i$ for $1\le i<n$. We require correction of their
+linear span on $n-1$ qubits. At $s\in\mathcal V$ their eigenvalues form
+the sign vector $a_s=(1,(-1)^{s_1},\ldots,(-1)^{s_{n-1}})^T$.
+Take a partition of $\mathcal V$ into affine flats $B$ of possibly different
+sizes and directions. The code $Q$ has one orthonormal basis column per flat,
+\begin{equation}\label{eq:state}
+ q_B=|B|^{-1/2}\sum_{s\in B}\eta_s\ket{s}_X,\qquad |\eta_s|=1.
+\end{equation}
+A code is maximal if no strictly larger complex subspace of the same
+register corrects the same errors. An extension may mix different flats
+and need not admit a basis of the form \eqref{eq:state}.
+
+\begin{theorem}\label{th:main}
+For $n=2^t$ with $t\ge4$, the dimensions of maximal correcting codes
+of the form \eqref{eq:state} are exactly
+\[
+ \left[\,4N/n^2,\, N/n\,\right]\cap\mathbb Z .
+\]
+Every dimension can be realized with all phases equal to one.
+Alternatively one can have a basis of stabilizer states and no
+computational basis vector in $Q$ simultaneously.
+\end{theorem}
+
+\noindent This includes all 1,537 integers from 512 to 2,048 on 15 qubits.
+It strengthens the upper-half construction in the accompanying paper \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R101/papers/0003/main.pdf}{R101, paper 3, Sections 4--7}
+\emph{One dimension short of perfect packing}. The lower endpoint is
+specific to the stated class. In the unrestricted problem even a joint
+error eigenline is maximal, since the individual signs fix that line.
+
+\clearpage
+\section{A local test that is necessary and sufficient}\label{sec:local}
+Write a flat as $s_0+L$, where $L$ has binary dimension $\ell$. Restrict
+the $n$ coordinate forms $0,s_1,\ldots,s_{n-1}$ to $L$ and call the list
+$C_B$. A translate changes only fixed signs. We use addition of forms
+over $\F_2$ and allow a form to be added to itself.
+
+\begin{lemma}\label{lem:criterion}
+The code corrects the errors if and only if $C_B$ has $n$ distinct
+entries on every flat. For a correcting code, maximality is equivalent to
+\begin{equation}\label{eq:sum}
+ C_B+C_B=L^*\qquad\text{for every flat }s_0+L .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The Knill--Laflamme conditions \cite{KL} require the compression of each
+$E_iE_j$ to be scalar. The off-diagonal entries vanish by disjoint supports.
+The diagonal entries are the block averages of $a_s(i)a_s(j)$. If they
+are constant across blocks, weighting by $|B|/N$ gives the global average
+$\delta_{ij}$, using the full partition. On each flat the product is a signed
+character. Its mean is zero exactly when the two forms are distinct.
+
+For maximality, on a flat the vectors $E_iE_j q_B$ are $q_B$ multiplied by
+the characters of $C_B+C_B$, up to signs. If \eqref{eq:sum} holds, these
+span the full coordinate space of each flat. An extra direction perpendicular
+to $Q$ in any extension must be orthogonal to every such vector, which is
+impossible. If some form $f\in L^*$ is missing, multiply $q_B$ on this flat
+by $(-1)^{f(s-s_0)}$. The resulting unit vector is orthogonal to every
+$E_iE_j q_{B'}$ by character orthogonality or disjointness. Its own diagonal
+moments are unchanged. It gives a one-dimensional extension.
+\end{proof}
+
+\subsection{The endpoints and a classical interpretation}
+Distinctness and \eqref{eq:sum} give
+\[
+ n\le |B|\le 1+\binom n2<n^2/2 .
+\]
+Since $|B|$ is a power of two, $|B|\le n^2/4$. Summing over the partition
+gives both necessary bounds in Theorem~\ref{th:main}.
+Viewing the $n-1$ nonzero forms as parity-check columns, every syndrome
+is a sum of at most two columns. This is the familiar radius-two covering
+condition \cite{cover}. Conversely, to build one admissible direction,
+take $n$ distinct linear forms including zero on a parameter space and
+check \eqref{eq:sum}. Evaluation on them is injective because they span the
+dual. Ordering zero first makes the resulting masks elements of $\mathcal V$.
+This convention is used throughout.
+
+\clearpage
+\section{Partitions at every scale}\label{sec:scale}
+For each $0\le j\le t-3$ put $B_j=n2^j$ and $K_j=N/B_j$.
+We will partition a subgroup $\Omega_j$ of size $8B_j$ in four different ways
+using admissible flats of sizes $B_j$ and $2B_j$. All coordinates below are
+binary. Let
+\[
+ X=\F_2^{t-2},\qquad Y=\F_2^{j+1},\qquad U=X\times Y,\qquad
+ Z=\F_2^4=\langle e,u,v,w\rangle .
+\]
+Thus $|U|=B_j/2$. In either axis, $1$ denotes the first unit vector.
+Choose $n/2$ distinct points $a\in U$ including both axes and $(1,1)$.
+This is possible since $|X|+|Y|\le n/2\le |U|$. Give them the following
+forms on $Z$, with bits in the displayed basis order.
+\[
+\begin{array}{c|ccccc}
+ a &(x,0),~x\ne0 &(0,0)&(0,1)&(0,y),~y\notin\{0,1\}&(1,1)\\ \hline
+ d_a&1011&1110&1101&1100&1111
+\end{array}
+\]
+Give unused additional points $1011$. Label coordinates by $(a,b)$ for
+$b\in\F_2$, all $b=0$ first and $(0,0)$ first within that half. On $U\times Z$
+use the $n$ forms
+\[
+ (s,z)\longmapsto a\cdot s + b\, d_a(z).
+\]
+The axes recover $s$ and the four forms $1011,1110,1101,1111$ span $Z^*$.
+Thus the image $\Omega_j$ has size $8B_j$. It contains the same nonzero
+mask $(0^{n/2},1^{n/2})$ for every $j$, by taking $s=0$, $z=e$.
+
+\subsection{Lines and planes}
+Keep all of $U$ and restrict $Z$ to translates of any of
+\[
+ D=\langle e\rangle,\quad P_1=\langle u,v\rangle,\quad
+ P_2=\langle u,w\rangle,\quad P_3=\langle u,e+v+w\rangle .
+\]
+On $D$ each $d_a$ is nonzero. To obtain any first component $h\in U$
+as a sum use the two axes, then vary one $b$ for the second component.
+On each plane the forms $1011$ and $1111$ restrict to $(0,1)$ and $(1,1)$.
+The others restrict to $(1,*)$. Thus all coordinate forms remain distinct.
+For first component zero, using the same $a$ twice gives zero and all
+three nonzero restrictions, including $(1,0)$ at some axis point.
+
+For first component $(x,y)$ with $x\ne0$, use $(x,0)$ and $(0,y)$.
+Their restrictions are independent, so varying the two $b$ bits supplies
+all four second components. For $(0,y)$ with $y\ne0$, the second bits
+of the restrictions along the vertical axis on $P_1,P_2,P_3$ respectively are
+\[
+ \mathbf1_{\{0\}},\qquad \mathbf1_{\{1\}},\qquad
+ \mathbf1_{Y\setminus\{0,1\}}.
+\]
+The first two have no nonzero period. The third has only the nonzero
+period $1$. A nonperiod gives a pair with different restrictions, and
+for that one exception use $(1,0),(1,1)$. This proves \eqref{eq:sum}.
+
+\clearpage
+\section{Joining consecutive intervals}\label{sec:join}
+Translate any of the following partitions of $Z$ into each coset of
+$\Omega_j$, keeping every $s\in U$. For the table only, denote $e,u,v,w$
+by $1,2,4,8$ and use bitwise addition.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{cll}
+\toprule
+Count & Planes & Lines\\
+\midrule
+8 & none & all translates of $D$\\
+6 & $P_1,\ 1+P_1$ & $a+D$ for $a=8,10,12,14$\\
+5 & $P_1,\ 1+P_2,\ 5+P_3$ & $12+D,\ 14+D$\\
+4 & all translates of $P_1$ & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the five-part row the plane point sets are $\{0,2,4,6\}$,
+$\{1,3,9,11\}$ and $\{5,7,8,10\}$. This verifies disjointness and
+coverage directly. The table also appears in the companion paper \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R101/papers/0003/main.pdf}{R101, paper 3, Section 7, partition table} at
+the first scale, with a different assignment of forms.
+
+\subsection{The ordinary counts}
+Write $M=N/(8B_j)$. Across the $M$ cosets the loss from the largest
+count $8M$ is a sum of $M$ elements of $\{0,2,3,4\}$. All losses from
+$0$ to $4M$ except $1$ occur. To see this, divide the loss by four.
+A remainder 2 or 3 needs one extra slot, and for remainder 1 with positive
+quotient replace one 4 and the remainder by $2+3$. The slot count is at
+most $M$ in each case. Thus the whole interval
+\[
+ [K_j/2,K_j]_{\mathbb Z}\setminus\{K_j-1\}
+\]
+is attained. Its lower endpoint at $j=t-3$ is $4N/n^2$.
+
+\subsection{The missing counts below the top scale}
+For $j\ge1$ put $W=\Omega_{j-1}+\Omega_j$. There are at least two
+$W$-cosets. Indeed the shared mask gives
+\[
+ \dim W\le(t+j+2)+(t+j+3)-1\le4t-2<2^t-1 .
+\]
+The last strict inequality holds already for $t=4$ and persists by induction.
+In each $W$-coset a partition into flats of size $B_j$ can be made either
+by using the four-part row at scale $j-1$ everywhere, or the eight-part
+row at scale $j$ everywhere. Both choices give the same baseline count.
+
+On one $W$-coset use the first choice, replacing exactly one four-part
+row by five parts. This adds one. On a second $W$-coset use the second
+choice, replacing exactly one eight-part row by six parts. This loses two.
+Use the baseline elsewhere. The net count is $K_j-1$, as required. Only
+the value $K_0-1=N/n-1$ remains.
+
+\clearpage
+\section{Seven affine flats in place of eight}\label{sec:top}
+We give a separate all-affine construction for $K_0-1$.
+The earlier five-coset switch for the unrestricted question is not needed.
+Put $X=\F_2^{t-2}$ and index $n$ coordinates by a set of forms
+$C\subset X\times\F_2^2\times\F_2$, writing $(x,i,k,h)$ for a form.
+Use the ordinary binary labeling of $X$, which has at least four elements.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item At $x=0$ take all four choices $i=k$ with $h$ arbitrary.
+\item At each $x\ne0$ take all four $(i,k)$ and set
+$h=\alpha_x i+\beta_x k$, where $\alpha_x=\mathbf1_{x=2}$ and
+$\beta_x=\mathbf1_{x=3}$.
+\end{itemize}
+Order zero first. For a nonzero first component $x$, adding a form
+at zero to one at $x$ realizes all three remaining bits. For first
+component zero and $(i,k)$ difference $00$ or $11$ the zero group suffices.
+For differences $10,01$ use two forms with the same nonzero $x$ and
+vary $x$ to get both last bits. Hence $C+C$ is the full dual.
+
+Let $T$ be the evaluation image, the span of the coordinate functions
+of $(x,i,k,h)$ viewed as masks of length $n$. Then $|T|=2n$ and $T$ is
+admissible. Let $K$ be spanned by the bits of $x$ together with $i,k$,
+and $r$ be the mask $h$, so $T=K\oplus\langle r\rangle$.
+Define three more masks $w_1,w_2,w_3$ by
+\[
+ (w_1,w_2,w_3)=
+ \begin{cases}
+ (h,h,h)& x=0,\\
+ (i,\ \alpha_x i+k,\ i+(1+\beta_x)k)& x\ne0 .
+ \end{cases}
+\]
+Their sum is $r$. None is in $T$. Indeed membership would force coefficient
+one on $h$ by $x=0$. But after adding $h$ the coefficients on $(i,k)$
+would have to be independent of $x\ne0$. They are respectively
+$(1+\alpha_x,\beta_x)$, $(0,1+\beta_x)$ and $(1+\alpha_x,1)$,
+each varying. Thus their classes modulo $T$ are the three nonzero points
+of a two-dimensional space. Set $\Omega=T+\langle w_1,w_2\rangle$.
+
+Let $H_1=H_3$ be $K$ with generator $i$ omitted, and $H_2$ be $K$ with
+generator $k$ omitted. Each $U_a=H_a+\langle w_a\rangle$ is an admissible
+$n$-point direction. Indeed the retained coordinate bits together with
+$w_a$ distinguish all $n$ forms, recovering the omitted bit for $x\ne0$
+and recovering $h$ for $x=0$. All characters occur.
+
+Keep $T$. For each cyclic order $(a,b,c)$ of $(1,2,3)$, partition $w_b+K$
+into its two $H_a$-cosets. Extend each by adding $w_a$ to obtain two
+$U_a$-flats. The second halves together equal $w_c+r+K$ because
+$w_a+w_b=w_c+r$. Each outer $T$-coset is covered once on each half.
+This gives seven flats in $\Omega$. Partition every other $\Omega$-coset
+by translates of $U_1$. The total is $K_0-1$.
+
+\clearpage
+\section{Logical states and exact checks}\label{sec:checks}
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+The necessary bounds follow from Lemma~\ref{lem:criterion}. The partitions
+in Sections~\ref{sec:scale}--\ref{sec:top} attain every integer between
+them. The local test is independent of the phases in \eqref{eq:state}.
+
+An equal positive superposition on a binary affine flat in the Fourier basis
+is a stabilizer state. Explicitly, start with a uniform superposition on
+$\ell$ free bits and zeros elsewhere, apply an invertible binary linear
+map and a translation onto the flat, then switch to the $X$ basis.
+These are Clifford operations \cite{clifford}. On just one block one may
+apply a controlled sign $(-1)^{z_1z_2}$ on two free bits before the affine
+map. There are at least two free bits by the lower bound on the flat size.
+The modified state is still a stabilizer state. A computational basis
+vector restricts in Fourier coordinates to a nonzero multiple of a linear
+character on that flat, whereas the modified column does not, by its
+nonzero second binary difference. The restriction of the code there is
+one-dimensional, excluding every computational basis vector.
+\end{proof}
+
+This statement concerns individual orthogonal logical states. Their span
+can have non-power-of-two dimension and need not be a stabilizer code.
+The partition problem imposes additional character requirements on the
+affine partitions studied in \cite{partition}. The proofs are self-contained
+apart from the usual error correction and stabilizer facts.
+
+\paragraph{Finite evidence.}
+\sfile{rigidity_affine.py} checks every scale and the seven-part construction
+for $4\le t\le9$. It exports explicit 15-qubit masks.
+\sfile{rigidity_audit.py} reads only those masks, checks affine closure and
+orthogonality, and verifies the full ranks of the moment matrices modulo 3.
+It tests all 1,537 counts by exact translated partitions, expanding both
+exceptional counts in full. The following table gives their block counts.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Dimension & 16 points & 32 points & 64 points\\
+\midrule
+2,047 & 2,046 & 1 & 0\\
+1,023 & 2 & 1,019 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+These tests supplement the proof. There has been no external peer
+review, formal proof check or determination of priority.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{KL} E. Knill and R. Laflamme.
+\paper{quant-ph/9604034}{A theory of quantum error-correcting codes}.
+Theorem 3.2 (1996 preprint).
+\bibitem{cover} A. A. Davydov, S. Marcugini, F. Pambianco and S. Wu.
+\paper{2609.16078v2}{Further results on binary linear covering codes and saturating sets
+in projective spaces} (2026).
+\bibitem{clifford} J. Dehaene and B. De Moor.
+\paper{quant-ph/0304125}{The Clifford group, stabilizer states, and linear and quadratic
+operations over GF(2)} (2003).
+\bibitem{partition} J. Bamberg, Y. Filmus, F. Ihringer and S. Kurz.
+\paper{2211.16561}{Affine vector space partitions} (2022 preprint).
+\end{thebibliography}
+\endgroup
+\end{document}

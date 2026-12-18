@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R009. Local stability of a Clifford shadow optimum},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R009}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Measurements and circuits\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R009}{R009}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Local stability of a Clifford shadow optimum\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For \(n=1\) the score is constant. For \(n=3\) or \(n\ge 5\) the extremum is strict modulo local orbits. At \(n=2\) and 4 extra flat axes coexist with non-strict optimality.
+\end{abstract}
+\noindent\textbf{Keywords.} measurements and circuits, tangent directions.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Local stability and all Hessian zero modes of optimal shadow circuits at arbitrary size}
+For \(n=3\) or \(n\ge 5\) the null space of the Hessian at \(U_{\star}\) equals the tangent space to the orbit under single-qubit unitaries acting on the left and right. The Hessian is strictly negative in every transverse direction, so the orbit is a strict local maximum set. For \(n=2\) and \(n=4\) additional zero modes give continuous curves of equal score. This is a local statement. Global optimality among arbitrary unitaries is a separate question.\par
+\subsection*{\raggedright\color{ink}Exact Model and Proven Proposition}
+\par\smallskip{\centering\noindent \(S_{n}(U)=\sum_{P\in \{X,\allowbreak Y,\allowbreak Z\}^{n}}\allowbreak \sum_{Q}\allowbreak 3^{n-wt(Q)}\allowbreak [\operatorname{Tr}(\mathrm{QUPU}^{\dagger} )/\allowbreak 2^{n}]^{2},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(U_{\star}=\exp (i\pi X^{\otimes n}/\allowbreak 4)\allowbreak \exp (i\pi Z^{\otimes n}/\allowbreak 4),\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(s_{n}=S_{n}(U_{\star}).\)\par}\smallskip
+\par\smallskip{\centering\noindent \(s_{n}=(3\cdot 5^{n}+3^{n}-6)/\allowbreak 4\allowbreak (n\) is odd);\par}\smallskip
+\((3\cdot 5^{n}-3^{n}+2)/\allowbreak 4\allowbreak (n\) is even).\par
+The architecture, the distinguished \(U_\star\) and Clifford optimality are due to Nie et al. Their proof for arbitrary unitaries covers \(n\le7\). At seven qubits the two-copy linear relaxation has value \(s_7+432/31\), and they pass to three copies. See \href{https://arxiv.org/pdf/2610.04621\#page=9}{Appendix E, p.~9}. This gap belongs to the relaxation. We examine the local geometry of \(U_\star\) in the continuous unitary group.\par
+Ignoring the overall phase with no physical effect, let \(G\) be the product of all local single-qubit unitaries, \(O=G\allowbreak U_{\star}\allowbreak G\). The fraction remains constant on \(O:\allowbreak\) the input's full support Pauli subspace and each output support subspace remain intact under local unitary operations, and \(R\) performs orthogonal transformations only within these equal-weight subspaces.\par
+\par\medskip\noindent\textbf{Theorem.}\enspace When \(n=3\) or \(n\ge 5,\allowbreak O\) has dimension 6n, and Hessian is zero in the tangent space and negative definite in its orthogonal complement. There exists a neighborhood of \(O\) such that \(S_{n}(U)\le s_{n},\allowbreak\) equality holds exactly as \(U\in O.\) The Hessian zero-dimensional number of \(n=2\) is 14, and the dimension of the orbit tangent space is 10;\par
+\(n=4\) corresponds to 42 and 24. \(n=1\) fraction remains constant for all unitary operations.\par
+General exact formula for 2. Hessian\par
+For any Clifford \(C,\allowbreak\) let traceless Hermitian represent the perturbation \(H=\sum_{A\ne I}h_{A}\) A, and \(h_{A}\) be a real number. Denote Pauli by \(C(P)\) with phase neglect, \(g(Q)=3^{n-wt(Q)},\allowbreak\) and define\par
+\[D_C(A)=\sum_{\substack{P\ \mathrm{full}\\B(A,C(P))=1}}\bigl[g(C(P)+A)-g(C(P))\bigr].\]
+\[S_n(e^{itH}C)=S_n(C)+4t^2\sum_A h_A^2D_C(A)+O(t^3).\tag{1}\]
+\par\medskip\noindent\textbf{Proof.}\enspace For each \(Q=C(P),\allowbreak\) the first-order new amplitude is \(i[H,\allowbreak Q].\) Different A produce different labels \(A+Q,\allowbreak\) so there is no cross term in the square of the first-order amplitude. The second-order self-amplitude of the original \(Q\) also allows only two identical A returns to \(Q\). The anticommute new amplitude has a magnitude of 2t \(h_{A},\allowbreak\) and the square of the original amplitude decreases by \(4t^{2}h_{A}^{2}\) accordingly. Multiplying by \(g\) and summing yields (1). Therefore, Hessian is diagonal in the Pauli basis, and its eigenvalue is \(8D_{C}(A).\)\par
+In particular, there exists an exact identity for all angles with respect to a single axis:\par
+\[S_n(e^{itA}C)=S_n(C)+\sin^2(2t)D_C(A).\tag{2}\]
+The \(D_{C}(A)\le 0\) corresponding to the global maximum of Clifford can also be obtained via \(t=\pi /\allowbreak 4,\allowbreak\) since the rotation remains Clifford. However, mere semi-negative definiteness does not prove local maximum; all zero directions must be considered. This is precisely what will be addressed later.\par
+\phantomsection\label{sec:argument-2}
+Four letter counting formulas for 3. \(U_{\star}\)\par
+Each bit label is \(F_{2}^{2},\allowbreak 0=I,\allowbreak 1=X,\allowbreak 2=Z,\allowbreak 3=Y,\allowbreak B((x,\allowbreak z),\allowbreak (u,\allowbreak v))=xv+zu.\) Let the number of letter \(j\) in A be \(n_{j},\allowbreak n=\Sigma n_{j},\allowbreak \eta =n\) mod 2, \(w=\oplus _{j}(n_{j}\) mod \(2)j.\) All additions in the following formula are XOR operations. Define\par
+{\small\noindent\hspace*{1em}\(c_{\eta}(x,\allowbreak z)=(z+\eta x,\allowbreak x),\allowbreak d_{\eta}(x,\allowbreak z)=(z,\allowbreak x+\eta z),\allowbreak d=d_{\eta}(w),\allowbreak\)\par}
+{\small\noindent\hspace*{1em}\(\chi _{t}(v)=(-1)^{B(t,\allowbreak v)},\allowbreak\)\par}
+{\small\noindent\hspace*{1em}\(F_{t}(h)=\sum_{p\ne 0}\allowbreak \chi _{t}(p)\allowbreak g_{1}(p+h),\allowbreak g_{1}(0)=3,\allowbreak g_{1}(p\ne 0)=1.\)\par}
+The value of \(F\) can only be \(-3,\allowbreak -1,\allowbreak\) 1, 3, or 5: when \(h=0,\allowbreak\) it is 3 \((t=0)\) or \(-1;\allowbreak\) when \(h\ne 0,\allowbreak\) it is 5 \((t=0),\allowbreak\) otherwise it is \(-1+2\chi _{t}(h).\allowbreak U_{\star}\) will support entirely and map input \(p_{i}\) to \(p_{i}+c_{\eta}(v),\allowbreak v=\Sigma p_{i};\allowbreak\) its inverse mapping will map \(A_{i}\) to \(A_{i}+d\). A four-element projection Fourier is applied to the sum constraint, and then a projection \((1-\chi )/\allowbreak 2\) is applied to the anticommute part, resulting in\par
+{\small\noindent\hspace*{1em}\(8D(n_{0},\allowbreak n_{1},\allowbreak n_{2},\allowbreak n_{3})=\sum_{v,\allowbreak t\in F_{2}^{2}}\allowbreak \chi _{t}(v)\allowbreak \cdot\) \{\par}
+{\small\noindent\hspace*{1em}\(\prod _{j=0}^{3}\allowbreak F_{t}(c_{\eta}(v)+j)^{n_{j}}\)\par}
+{\small\noindent\hspace*{1em}\(-\allowbreak \prod _{j=0}^{3}\allowbreak F_{t+j+d}(c_{\eta}(v)+j)^{n_{j}}\)\par}
+{\small\noindent\hspace*{1em}\(-\allowbreak \prod _{j=0}^{3}\allowbreak F_{t}(c_{\eta}(v))^{n_{j}}\)\par}
+{\small\noindent\hspace*{1em}\(+\allowbreak \prod _{j=0}^{3}\allowbreak F_{t+j+d}(c_{\eta}(v))^{n_{j}}\) \}. \((3)\)\par}
+This is a fixed-length formula applicable to all scales. It does not enumerate \(4^{n}\) disturbance directions, and it does not extrapolate limited \(n\) experiments to infinity\par
+\par\smallskip{\centering\noindent \(n\).\par}\smallskip
+Why a finite integer certificate covers every size\par
+The fixed-count even and odd vectors \(p\in \{0,\allowbreak 1\}^{4},\allowbreak n_{j}=p_{j}+2m_{j},\allowbreak m_{j}\ge 0\) are defined as \(L_{p}(m)=-8D(p+2m).\allowbreak \eta ,\allowbreak w,\allowbreak d\) is fixed at this point. After incorporating the negative sign of (3) into the coefficients, \(L_{p}\) is the sum of several terms \(A_{b}\prod _{j}(b_{j}^{2})^{m_{j}},\allowbreak\) where \(b_{j}\in \{1,\allowbreak 3,\allowbreak 5\}\) and \(A_{b}\) are integers.\par
+Its Newton forward difference coefficient is\par
+\par\smallskip{\centering\noindent \(\Delta ^{\alpha}\allowbreak L_{p}(0)=\sum_{b}\allowbreak A_{b}\allowbreak \prod _{j}(b_{j}^{2}-1)^{\alpha _{j}}.\)\par}\smallskip
+\par\smallskip{\centering\noindent \(J=\operatorname{supp}(\alpha )\) at that time:\par}\smallskip
+\par\smallskip{\centering\noindent \(\Delta ^{\alpha}\allowbreak L_{p}(0)=8^{|\alpha |}\allowbreak P_{p,\allowbreak J}(\allowbreak (3^{\alpha _{j}})_{j\in J}\) ),\par}\smallskip
+\(P_{p,\allowbreak J}\) is multiaffine, with degree at most one in each variable. The reason is that \(\alpha _{j}\) cancels out \(b_{j}=1;\allowbreak\allowbreak b_{j}=3\) gives \(8^{\alpha _{j}},\allowbreak\) and \(b_{j}=5\) gives \(8^{\alpha _{j}}3^{\alpha _{j}}.\) After substituting each variable with \(z_{j}=3+w_{j},\allowbreak\) check all the coefficients of \(P_{p,\allowbreak J}.\) There are 16 types of \(p,\allowbreak\) and a total of \(16\cdot \sum_{J}\allowbreak 2^{|J|}=1296\) integer coefficients for all \(J\subseteq \{0,\allowbreak 1,\allowbreak 2,\allowbreak 3\}.\)\par
+The exact certificate lists 1,296 nonnegative coefficients. Of these, 1,251 are positive and 45 vanish. Since \(\alpha _{j}\ge 1\) implies \(w_{j}=3^{\alpha _{j}}-3\ge 0,\allowbreak\) each forward difference is non-negative. The finite Newton identity\par
+\par\smallskip{\centering\noindent \(\displaystyle L_p(m)=\sum_{0\le\alpha\le m}\Bigl[\prod_j\binom{m_j}{\alpha_j}\Bigr]\Delta^\alpha L_p(0).\)\par}\smallskip
+Therefore, for any arbitrarily large integer \(m,\allowbreak L_{p}(m)\ge 0\) holds. This proof is a computational auxiliary proof for finite integers; it does not rely on floating-point symbol judgments.\par
+The zeros can also be characterized completely. For fixed \(J,\allowbreak w_{j}=0\) holds exactly when \(\alpha _{j}=1,\allowbreak\) and \(\alpha _{j}\ge 2\) implies \(w_{j}>0\). Thus strict positivity of the difference depends only on which of the classes 0, 1 and \(\ge 2\) contains each \(\alpha _{j}.\) The table gives the minimal indices of strictly positive differences in the partial order. \(L_{p}(m)=0\) holds exactly when \(m\) does not dominate any listed index coordinatewise.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+\(p_{0}p_{1}p_{2}p_{3}\) & Minimum positive difference \(\alpha\) & Non-zero expansion coefficients\\
+\(0000\) & \((2,\allowbreak 1,\allowbreak 0,\allowbreak 0),\allowbreak (0,\allowbreak 2,\allowbreak 0,\allowbreak 0),\allowbreak (2,\allowbreak 0,\allowbreak 1,\allowbreak 0),\allowbreak (1,\allowbreak 1,\allowbreak 1,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 2,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 0,\allowbreak 1)\) & \(72/\allowbreak 81\)\\
+\(1000\) & \((0,\allowbreak 1,\allowbreak 0,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 1,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 0,\allowbreak 1)\) & \(78/\allowbreak 81\)\\
+\(0100\) & \((0,\allowbreak 1,\allowbreak 0,\allowbreak 0),\allowbreak (1,\allowbreak 0,\allowbreak 1,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 0,\allowbreak 1)\) & \(76/\allowbreak 81\)\\
+\(1100\) & \((0,\allowbreak 1,\allowbreak 0,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 1,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 0,\allowbreak 1)\) & \(78/\allowbreak 81\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+\phantomsection\label{sec:argument-3}
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+\(0010\) & \((0,\allowbreak 1,\allowbreak 0,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 1,\allowbreak 0),\allowbreak (1,\allowbreak 0,\allowbreak 0,\allowbreak 1)\) & \(76/\allowbreak 81\)\\
+\(1010\) & \((0,\allowbreak 1,\allowbreak 0,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 1,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 0,\allowbreak 1)\) & \(78/\allowbreak 81\)\\
+\(0110\) & \((1,\allowbreak 0,\allowbreak 0,\allowbreak 0),\allowbreak (0,\allowbreak 1,\allowbreak 0,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 1,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 0,\allowbreak 1)\) & \(80/\allowbreak 81\)\\
+\(1110\) & \((0,\allowbreak 0,\allowbreak 0,\allowbreak 0)\) & \(81/\allowbreak 81\)\\
+\(0001\) & \((1,\allowbreak 1,\allowbreak 0,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 1,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 0,\allowbreak 1)\) & \(76/\allowbreak 81\)\\
+\(1001\) & \((0,\allowbreak 1,\allowbreak 0,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 1,\allowbreak 0),\allowbreak (1,\allowbreak 0,\allowbreak 0,\allowbreak 1)\) & \(76/\allowbreak 81\)\\
+\(0101\) & \((1,\allowbreak 0,\allowbreak 0,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 1,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 0,\allowbreak 1)\) & \(78/\allowbreak 81\)\\
+\(1101\) & \((0,\allowbreak 0,\allowbreak 0,\allowbreak 0)\) & \(81/\allowbreak 81\)\\
+\(0011\) & \((1,\allowbreak 0,\allowbreak 0,\allowbreak 0),\allowbreak (0,\allowbreak 1,\allowbreak 0,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 0,\allowbreak 1)\) & \(78/\allowbreak 81\)\\
+\(1011\) & \((0,\allowbreak 0,\allowbreak 0,\allowbreak 0)\) & \(81/\allowbreak 81\)\\
+\(0111\) & \((0,\allowbreak 0,\allowbreak 0,\allowbreak 0)\) & \(81/\allowbreak 81\)\\
+\(1111\) & \((0,\allowbreak 0,\allowbreak 0,\allowbreak 0)\) & \(81/\allowbreak 81\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+\paragraph{Zero modes and exceptional dimensions.}
+As can be directly read from the table above, except for the identity A, all counting zeros are:\par
+Output local axis: \(n_{0}=n-1;\allowbreak\) exactly one of the three nonzero letter counts is 1.\par
+Input local axis coordinate \(U_{\star}\) mapping: \(n\) odd: \((0,\allowbreak 0,\allowbreak 1,\allowbreak n-1),\allowbreak (0,\allowbreak n-1,\allowbreak 0,\allowbreak 1),\allowbreak (0,\allowbreak 1,\allowbreak n-1,\allowbreak 0);\allowbreak\)\par
+\(n\) Even: \((0,\allowbreak 0,\allowbreak n-1,\allowbreak 1),\allowbreak (0,\allowbreak n-1,\allowbreak 0,\allowbreak 1),\allowbreak (1,\allowbreak 0,\allowbreak 0,\allowbreak n-1).\)\par
+There are additional ones, and only those:\par
+\par\smallskip{\centering\noindent \(n=2:\allowbreak\allowbreak (0,\allowbreak 2,\allowbreak 0,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 2,\allowbreak 0),\allowbreak (0,\allowbreak 1,\allowbreak 1,\allowbreak 0);\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(n=4:\allowbreak\allowbreak (2,\allowbreak 2,\allowbreak 0,\allowbreak 0),\allowbreak (2,\allowbreak 0,\allowbreak 2,\allowbreak 0),\allowbreak (0,\allowbreak 2,\allowbreak 2,\allowbreak 0).\)\par}\smallskip
+Counted according to alphabetical order, the additional dimension of \(n=2\) is \(1+1+2=4;\allowbreak\allowbreak n=4\) is \(6+6+6=18\). When \(n\ge 3,\allowbreak\) the input and output local axis sets do not intersect, each having 3n Pauli. Therefore, the zero space of \(n=3\) or \(n\ge 5\) is exactly the tangent space of the orbit, with dimension 6n.\par
+For \(n\in\{2,4\}\), there is an additional direction \(A\) with \(D(A)=0\). By (2), the score of \(\exp(itA)U_{\star}\) is constant for all \(t\). The tangent at \(t=0\) lies outside the tangent space to the local orbit. Consequently there are arbitrarily close, locally inequivalent circuits with the same score. This explains the two exceptional dimensions.\par
+\subsection*{\raggedright\color{ink}Moves from Hessian toward the true local optimum}
+When \(n=3\) or \(n\ge 5,\allowbreak\) the fraction remains constant on the compact local orbit \(O,\allowbreak\) and Hessian is negative definite in its normal space. The local group parameters and normal index coordinates can be used to define coordinates near \(U_{\star}:\allowbreak\) the derivative is an isomorphism between the "local normal \(\oplus\) tangential direction" and the entire traceless Hermitian tangent space, and the inverse function theorem provides a neighborhood. The strict quadratic decrease of the normal value, combined with orbit invariance, proves that equality within the neighborhood occurs only at \(O\). This step addresses the risk that Hessian being zero may hide higher-order increases.\par
+For the following normal-direction estimate put \(d=2^n\). Use the operator norm for \(H\) and the norm induced by the Hilbert--Schmidt inner product for the commutator acting on matrices. Let \(r^{2}=\operatorname{Tr}(H^{2})/\allowbreak d\) and \(H\) be perpendicular to the tangent space of the orbit. Since \(D\) is negative and an integer, (1) has a quadratic term \(\le -4r^{2}.\) The generator \(K=i[H,\allowbreak \cdot ]\) of \(R\) satisfies \(||K||\le 2||H||,\allowbreak\) and the absolute value of the third derivative of the fraction is \(\le 64\cdot 9^{n}||H||^{3};\allowbreak\) additionally, \(||H||\le \sqrt{d}\allowbreak r\).\par
+therefore\par
+\(0<r\le 3/\allowbreak [16\cdot 9^{n}\cdot d^{3/\allowbreak 2}]\allowbreak \Rightarrow\allowbreak S_{n}(\exp (iH)U_{\star})\le s_{n}-2r^{2}.\)\par
+This is the sufficient radius on the normal exponent slice; it is very conservative, and no claim is made that it provides the optimal attractor or global distance bound.\par
+\subsection*{\raggedright\color{ink}Independent calculation}
+The first implementation generates integer certificates from equation~(3). The second computes \(D\) at the counting nodes for \(n\le20\) using bitwise dynamic programming. It retains only the cumulative Pauli label and the anticommutation parity. It uses integer finite differences and does not import the Fourier routines of the first implementation.\par
+\phantomsection\label{sec:argument-4}
+Multilinear interpolation recovers all \(1{,}296\) coefficients. The two implementations agree term by term. Comparing all \(44\) zero regions with the affine counting families gives \(32\) local orbits, six identity cases and six finite exceptions at \(n=2\) or \(n=4\).\par
+The supplementary integer calculation covers 400 combinations and uses integers of up to 257 bits. The normal-radius estimate uses nonzero normal axes and applies for \(n=3\) or \(n\ge5\). At exceptional dimensions a zero normal axis precludes that inference.\par
+\phantomsection\label{sec:argument-5}
+\(B\). \(U_{\star}\)’s full-scale local stability\par
+1. first-order term 0; second-order cross term 0 can be uniquely determined by the output Pauli label, and the two-step return of the original label can only be correlated. Hessian eigenvalue 8D, expanded \(t^{2}\) coefficient 4D; no double factor confusion.\par
+The 2. Fourier formula uses the inverse axis displacement \(d_{\eta}(w)\) of \(U_{\star},\allowbreak\) rather than the forward displacement \(c_{\eta}(w).\) The odd number \(n\) is different from both. Independent DP does not use this inverse mapping formula; it relies on full support enumeration from the original input.\par
+3. Once the parities of the four counts are fixed, each squared exponential base belongs to \{1,9,25\}. After factoring out \(8^{|\alpha |},\allowbreak\) the forward difference is multiaffine in \(3^{\alpha _{j}}.\) Substitute \(3+w\) in each variable. Nonnegativity of the 1,296 integer coefficients certifies all admissible values of \(m\).\par
+4. Vanishing depends only on whether each \(\alpha _{j}\) equals zero, equals one or is at least two. The table of minimal positive differences therefore determines every zero region. The affine count families verify each infinite ray in the 44 regions.\par
+5. \(n=2\) additional 4 directions, \(n=4\) additional 18 directions have been retained. The true equal fractional curve is obtained from the uniaxial \(\sin ^{2}\) identity, so these two exceptions do not satisfy strict descent outside the local orbit.\par
+6. \(n=3\) or \(n\ge 5,\allowbreak\) the input and output local sets of Pauli are disjoint, with 3n elements each. The zero space is precisely the tangent space of the orbit; the normal slices of the inverse function theorem and the strict negative quadratic term yield local maxima, avoiding the mistake of "semi-positive and thus local maximum".\par
+7. The explicit normal radius follows from integrality of the negative value \(D,\allowbreak\) the third-derivative bound \(64\cdot 9^{n}\Vert H\Vert ^{3}\) and \(\Vert H\Vert \le \sqrt{d}\allowbreak r\). This is a sufficient local condition. Sharpness and a global distance estimate remain open.\par
+\phantomsection\label{sec:argument-6}
+8. Independent integer dynamic programming recovers the finite differences and interpolates all 1,296 coefficients, of which 1,251 are positive and 45 vanish. The 400 large-count tests use integers of up to 257 bits. The spectra for \(n=1,\allowbreak \ldots ,\allowbreak 10\) check the formulas at finite sizes.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Local stability of the shadow score}
+For \(U_{\star}=\exp (i\pi X^{\otimes n}/\allowbreak 4)\exp (i\pi Z^{\otimes n}/\allowbreak 4),\allowbreak\) the second-order perturbation is diagonal in the Pauli basis. After classifying any perturbation axis into four letters, the positive problem reduces to a total of 1,296 integer coefficients across 16 parity classes. All of them are non-negative, and the zeros can be fully classified:\par\par The count \(1{,}296\) is the total over all sixteen parity classes. Vanishing second variation in the additional directions for two and four qubits does not imply strict local maximality.
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Scale & Hessian zero mode & Local conclusions\\
+\(n=1\) & All \(3\) directions & The fraction is constant for all single-qubit unitary states.\\
+\(n=2\) & \(14\) dimension, local orbit \(10\) dimension & \(4\) additional directions yield locally non-equivalent equal fractional curves.\\
+\(n=3\) or \(n\ge 5\) & These are unitary local orbits on both sides, with dimension \(6n\) & A sufficiently small perturbation outside the orbit strictly reduces the fraction.\\
+\(n=4\) & \(42\) dimension, local orbit \(24\) dimension & \(18\) additional directions yield equal fractional curves.\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Xiaotian Nie, Tao Zhang, Yadong Wu, Linghui Chen. \emph{Exact Clifford Optimality for Two-Sided Locally Randomized Classical Shadows}. \url{https://arxiv.org/abs/2610.04621}
+\item M. Webster and collaborators. \emph{CliffordOpt. Optimisation of Clifford circuits}. \url{https://github.com/m-webster/CliffordOpt}
+\item Xiaotian Nie, Tao Zhang, Yadong Wu, Linghui Chen. \emph{Exact Clifford Optimality for Two-Sided Locally Randomized Classical Shadows}. \url{https://arxiv.org/pdf/2610.04621}
+\item Luyu Lu, Wen-Yuan Liu, Huangjun Zhu. \emph{Joint Optimization of Shallow Clifford Measurements for Molecular Energy Estimation}. \url{https://arxiv.org/abs/2612.17178}
+\end{enumerate}\endgroup
+\end{document}

@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R066. Tomography with a budget of pairs},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R066}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Quantum tomography\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R066}{R066}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Tomography with a budget of pairs\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+On each copy the sender may choose any matching of at most \(m\) disjoint pairs on the complete graph, including all submatchings. The proposed criterion for the order \(8^{n}/\allowbreak \varepsilon ^{2}\) is \(n-2m=O(\sqrt{n}).\) Fixed blocks have a separate product design formula.
+\end{abstract}
+\noindent\textbf{Keywords.} quantum tomography, cost of a fixed matching.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Optimal number of copies for quantum state tomography}
+The tight bound for per-bit measurement and the complete trade-off of single-layer pairing\par
+The unknown n-bit quantum state can only be measured one by one. If each bit can be measured individually, how many copies are needed to reliably reconstruct any input? If some bits are allowed to be measured in pairs, what changes in the answer?\par
+This paper proves that the worst case sample complexity of per-bit measurement is \(\Theta (10^{n}/\allowbreak \varepsilon ^{2}),\allowbreak\) allowing the measurement to be adjusted based on all previous results. Existing upper bounds of Pauli reach this level. The proof also fills the lower bound missing in the tightness conjecture proposed by Acharya et al., within common small error ranges.\par
+When pairing may change each time, one layer of disjoint two-qubit measurements attains the \(\Theta (8^{n}/\allowbreak \varepsilon ^{2})\) scaling of arbitrary single-copy measurements. Constant overhead is possible exactly when the maximum number of qubits that can be paired at once differs from \(n\) by \(O(\sqrt{n}).\) With fixed partners the cost still grows exponentially even if every site has a partner.\par
+\subsection*{\raggedright\color{ink}Changing the matched pairs}
+The measurement budget counts pairs within each copy, so at most 2m sites may participate in joint measurements. The variable \(n-2m\) counts sites left over when the budget is exhausted. A fixed pairing of the same sites on every copy imposes an additional restriction and is outside the changing-matching criterion.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Conjectures, quantifiers, and existing boundaries}
+Let \(D=2^n\). At each step, apply an allowed positive operator-valued measurement to a fresh independent copy of the unknown density operator \(\rho\). Only classical data are retained. The next measurement may depend on the earlier outcomes and a random seed. A single estimation procedure must satisfy the following guarantee for every density operator \(\rho\).\par
+\par\smallskip{\centering\noindent \(\operatorname{Pr}\{\Vert \widehat{\rho }-\rho \Vert _{1}/\allowbreak 2\le \varepsilon \}\ge 2/\allowbreak 3.\)\par}\smallskip
+This paper defines the trace distance using the half trace norm. Fixing any \(\varepsilon _{0}<2/\allowbreak (3\pi ),\allowbreak\) the conclusion holds for \(0<\varepsilon \le \varepsilon _{0}\) uniformly.\par
+For example, take \(\varepsilon _{0}=1/\allowbreak 5.\) If the full trace norm is used, the error range doubles accordingly. The success rate can be 0.9, 0.99, or any fixed number between half and one. The constant for \(\Theta\) can depend on these choices.\par
+Acharya, Dharmavarapu, Liu, and Yu conjecture that the upper bound \(10^{n}/\allowbreak \varepsilon ^{2}\) set by Pauli is compact after Theorem 1.2. The next article proves \(\Omega (10^{n}/\allowbreak (\sqrt{n}\allowbreak \varepsilon ^{2}))\) using bit-by-bit measurements. Here, the \(\sqrt{n}\) loss is omitted.\par
+The small-error result does not extend by this argument to trace distances near one. Averaging over random eigenbases and ranks can yield a different exponent from taking the worst case over all inputs.\par
+Acharya, et al., the compactness conjecture after Theorem 1.2 by co-authors, the bit-by-bit lower bound theorem 1.1\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Pairing Budget Theorem}
+Each copy can have at most \(m\) pairs of pairwise disjoint bits that can be measured separately, \(0\le m\le \lfloor n/\allowbreak 2\rfloor ,\allowbreak\) and the rest measured individually. Let \(s=n-2m\). The pairing can be changed per copy, with no geometric edge constraints. Write\par
+\par\smallskip{\centering\noindent \(F(z)=(1+z)^{s}(1+3z^{2})^{m},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(L(n,\allowbreak m)=\max _{1\le t\le 3}\allowbreak (1+3t)^{2n}/\allowbreak F(t^{2}).\)\par}\smallskip
+The minimum number of copies is \(\Theta (L(n,\allowbreak m)/\allowbreak \varepsilon ^{2}),\allowbreak\) and the constants are consistent for \(n\) and \(m\). The upper bound uses only nonadaptive random pairs, Bell bases after local axis transformations for each pair, and single-qubit Pauli bases. The lower bound allows any normalization effect to be a convex combination of the aforementioned block product states, and even different pairs per item. The subsequent text also presents a broader class of measurements for which the lower bound applies.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Measurement model & Order of magnitude of the copies, omitting \(1/\allowbreak \varepsilon ^{2}\)\\
+Each individual was measured separately & \(10^{n}\)\\
+Fix the perfect matching, \(n\) is even & \(76^{n/\allowbreak 2}\)\\
+At most \(n/\allowbreak 2\) pairs; partners can be replaced & \(8^{n}\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+A fixed perfect match row allows any measurement in each pair. A free pairing row allows using fewer pairs. Coherent quantum joint operations between single copies belong to another model.\par
+Ippoliti, classical shadows of local entanglement Cho and Kim, single tomography under shallow circuits\par
+\phantomsection\label{sec:argument-4}
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.94\linewidth,height=.55\textheight,keepaspectratio]{figure-01.png}}\par\medskip
+\subsection*{\raggedright\color{ink}The benefit of a paired layer}
+Let \(\alpha =s/\allowbreak n;\allowbreak\) the number of bits is increased proportionally. The green curve in the figure represents the \(n\) root of \(L(n,\allowbreak m).\) At the far left, even though each bit can be measured together with another bit, fixing the partners in advance still increases the cost.\par
+Figure 1: The scale of the brown points is \(\sqrt{76}.\) The slope of the green curve at the left end is zero, thus a small amount of bits can be reserved for individual measurements per unit. The specific margin is provided later in the text.\par
+Replot the graph using the one-dimensional extremum formula\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Weight generation of normalization effect}
+Here, \(|P|\) represents the number of non-unit-letter characters in the Pauli string. Include the unit string as well. For any normalization effect \(E,\allowbreak\) define\par
+\par\smallskip{\centering\noindent \(G_{E}(z)=\sum _{P}\allowbreak z^{|P|}\allowbreak \operatorname{Tr}(\mathrm{PE})^{2}.\)\par}\smallskip
+If \(E\) comes from at most \(m\) pairs of models, then for all \(z\ge 1\)\par
+\par\smallskip{\centering\noindent \(G_{E}(z)\le F(z)=(1+z)^{s}(1+3z^{2})^{m}.\)\par}\smallskip
+Due to squaring, it is first divided into the product of blocks of pure states. A single-qubit pure state contributes \(1+z\). The two reduced Bloch vectors of a two-qubit pure state have equal length squared, denoted as \(u\in [0,\allowbreak 1].\) By the purity identity, its factor is \(1+2uz+(3-2u)z^{2}\le 1+3z^{2}.\) If the budget is not fully utilized, only \((1+z)^{2}\le 1+3z^{2}\) needs to be considered.\par
+Take any \(1\le t\le 3,\allowbreak\) and take it in a non-unit direction\par
+\par\smallskip{\centering\noindent \(v_{P}=t^{|P|}/\allowbreak [(1+3t)^{n}-1].\)\par}\smallskip
+Then \(Dv*=O((3/\allowbreak 5)^{n}).\) Each term satisfies the boundary condition, and \(L\) can be taken as \([(1+3t)^{n}-1]^{2}/\allowbreak [F(t^{2})-1].\) Maximizing yields the lower bound of the pairing budget theorem. Especially for \(t=3\) and \(m=0,\allowbreak L=10^{n}-1.\) Below, we present the upper bound for achieving all budgets simultaneously.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}How Bell base reads various weights}
+Let \(s\ge 1\) be first. Arrange \(n\) positions randomly, and pair the first 2m positions in sequence. Each pair uses the Bell basis, while individual positions use the computational basis. Then, perform an independent random Clifford rotation on each bit. The Bell basis reaches the common eigenvalues of II, XX, YY, and ZZ. The third non-unit reading is obtained by multiplying the previous two values by a known negative sign. After local rotation, the corresponding transformed letters and symbols are obtained.\par
+The total number \(A_{w}\) of unique Pauli strings for weight \(w,\allowbreak\) and the number \(B_{w}\) read each time it is set is\par
+\par\smallskip{\centering\noindent \(A_{w}=C(n,\allowbreak w)3^{w},\allowbreak B_{w}=[z^{w}]F(z).\)\par}\smallskip
+Due to the random permutation and independent axial symmetry, each sequence is read with probability \(B_{w}/\allowbreak A_{w}.\) Since there is at least one single point, each \(B_{w}\) is positive. When read, the signed result is divided by this probability; when omitted, it is set to zero. The resulting random variable is unbiased, and its second moment is \(A_{w}/\allowbreak B_{w}.\) Therefore, only proof is required\par
+\par\smallskip{\centering\noindent \(\sum _{w=1}^{n}\allowbreak A_{w}^{2}/\allowbreak B_{w} \le c\allowbreak L(n,\allowbreak m).\)\par}\smallskip
+It is not possible to use the same upper bound for each layer and then add them together, as this would introduce a factor that increases with \(n\). Below, the layers that contribute significantly are summed near the extreme value.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}There is only one peak}
+Write \(\alpha =s/\allowbreak n,\allowbreak\) using natural logarithms. Let\par
+\par\smallskip{\centering\noindent \(g(x)=2\log (1+3x)-\alpha \log (1+x^{2})\)\par}\smallskip
+\par\smallskip{\centering\noindent \(-(1-\alpha )\log (1+3x^{4})/\allowbreak 2.\)\par}\smallskip
+The derivative at the positive half-axis is of the same sign as the following expression\par
+\par\smallskip{\centering\noindent \(\alpha (3-x)/\allowbreak (1+x^{2})+3(1-\alpha )(1-x^{3})/\allowbreak (1+3x^{4}).\)\par}\smallskip
+In the (1,3) interval, the function\par
+\par\smallskip{\centering\noindent \((3-x)(1+3x^{4})/\allowbreak [3(x^{3}-1)(1+x^{2})]\)\par}\smallskip
+The ratio is positive for \(1<x<3\) and equals \(7/15\) at \(x=2\). Its logarithmic derivative is negative. More precisely, it is strictly less than\par\par
+\(-1/\allowbreak (3-x)+4/\allowbreak x-3/\allowbreak x-2x/\allowbreak (1+x^{2})\le -1/\allowbreak (3-x).\) Therefore, \(g\) has a unique maximum point \(x_{0}\in [1,\allowbreak 3],\allowbreak\) and the derivative has simple zeros at this point. This can be directly verified for \(\alpha =0,\allowbreak 1.\)\par
+The maximum point is continuous with respect to \(\alpha .\) Due to compactness and the strictly negative second derivative at the peak, this holds for \(x\in [1/\allowbreak 2,\allowbreak 4]\) as well\par
+\par\smallskip{\centering\noindent \(g(x_{0})-g(x)\ge c_{0}(\log \allowbreak x-\log \allowbreak x_{0})^{2}.\)\par}\smallskip
+Specifically, the difference divided by the square on the right side is positive on the continuous extension along the diagonal, and positive at all other points. Outside the interval, due to monotonicity, the difference has a uniform positive lower bound.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Reassign the weights for each layer}
+For \(0<w<n,\allowbreak\) choose \(x>0\) such that the sum \(W=X+2Y\) of the following independent binomial variables has a mean of \(w\).\par
+\par\smallskip{\centering\noindent \(X\sim\)Bin(s,b), \(b=x^{2}/\allowbreak (1+x^{2}),\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(Y\sim\)Bin(m,d), \(d=3x^{4}/\allowbreak (1+3x^{4}).\)\par}\smallskip
+The mean continuously and strictly increases from zero to \(n,\allowbreak\) so the chosen value \(x\) is unique. Then take \(U\sim\)Bin\((n,\allowbreak 3x/\allowbreak (1+3x)).\) The expansion of the generating function is\par
+\par\smallskip{\centering\noindent \(A_{w}^{2}/\allowbreak B_{w}=\exp (n\allowbreak g(x))\allowbreak \operatorname{Pr}(U=w)^{2}/\allowbreak \operatorname{Pr}(W=w).\)\par}\smallskip
+First, look at \(x\in [1/\allowbreak 2,\allowbreak 4].\) At this point, each two-parameter value is at a fixed distance from zero and one. According to the Stirling formula, \(\operatorname{Pr}(U=w)\le c_{1}/\allowbreak \sqrt{n}.\) On the other hand, for an experiment of \(k\) trials, any integer within the support and not exceeding a fixed multiple \(\sqrt{k}\) of the mean has a point mass of at least \(c_{2}/\allowbreak \sqrt{k}.\) This can be directly derived from the factorial bound and the quadratic upper bound of relative entropy near the mean.\par
+If \(s\ge n/\allowbreak 2,\allowbreak\) then \(Y\) is restricted within a window of distance from its mean \(c_{3}\sqrt{n},\allowbreak\) and \(c_{3}\) is chosen so that the probability of this event has a constant lower bound. In this case, the value of \(X\) must lie within its own central window. Due to independence, \(\operatorname{Pr}(W=w)\ge c_{4}/\allowbreak \sqrt{n}.\)\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}Control the parity and tail bits}
+If \(s<n/\allowbreak 2,\allowbreak\) then \(m>n/\allowbreak 4.\) It is required that \(X\) is at most \(c_{5}\sqrt{s}\) from the mean and has the same parity as \(w\). Due to \(s\ge 1,\allowbreak\) the probability of each parity is at least \(\min (b,\allowbreak 1-b).\) By Chebyshev's inequality, choosing \(c_{5}\) large enough ensures a positive constant probability. The required value of \(Y\) lies within the central window, which also yields \(\operatorname{Pr}(W=w)\ge c_{6}/\allowbreak \sqrt{n}.\) When \(n\) is large, all required integers are within the support, and the finite small value \(n\) is absorbed by compactness.\par
+Let \(w_{0}\) be the mean of \(W\) at \(x_{0}\). The derivative of the mean with respect to log \(x\) is \(2sb(1-b)+8md(1-d)\le n.\) Therefore, the sum of all elements in the central region is at most\par
+\par\smallskip{\centering\noindent \(c_{7}\allowbreak L(n,\allowbreak m)\allowbreak n^{-1/\allowbreak 2}\allowbreak \sum _{w}\allowbreak \exp (-c_{0}(w-w_{0})^{2}/\allowbreak n),\allowbreak\)\par}\smallskip
+This is a constant multiple of \(L(n,\allowbreak m).\)\par
+For the remaining inner layers, since the mean and its difference from \(n\) are both at least one, substituting into the formula gives \(1/\allowbreak (3n)\le x^{2}\le n.\) Therefore, \(b,\allowbreak d\) and its complements are both at least \(c_{8}/\allowbreak n^{2}.\) In the interval\par
+\par\smallskip{\centering\noindent \(\max (0,\allowbreak \lceil (w-s)/\allowbreak 2\rceil )\le j\le \min (m,\allowbreak \lfloor w/\allowbreak 2\rfloor )\)\par}\smallskip
+The unrounded interval contains \(md\). Its admissible integer interval is nonempty for \(s\ge1\). Choose the nearest feasible integer \(j\), so \(|j-md|\le1\). The rounded interval itself need not contain \(md\).\par
+\par\smallskip{\centering\noindent \(|w-2j-sb|\le 2.\)\par}\smallskip
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}Complete criterion for paired budgets}
+The probability of the mode of the binomial distribution is at least \(1/\allowbreak (n+1).\) Moving one step within the support results in a maximum loss of a polynomial multiple, as determined by the ratio of adjacent terms. The values of \(X,\allowbreak Y\) above are no more than three steps away from their respective modes, and zero trials are treated as definite values. Therefore, \(\operatorname{Pr}(W=w)\) is at least on the order of the inverse polynomial of \(n,\allowbreak\) and is absorbed by exponential loss outside the peak. The endpoint \(w=0,\allowbreak n\) is directly taken as \(x\to 0,\allowbreak \infty ,\allowbreak\) and the probability ratios tend toward one.\par
+If \(s=0,\allowbreak\) change the pair into two single points. In the extreme value expression, each term corresponding to \(t\) increases by only \((1+3t^{4})/\allowbreak (1+t^{2})^{2}\le 3\) times. The pairing budget theorem is thus proven.\par
+\par\smallskip{\centering\noindent Let \(h(y)=g(\exp \allowbreak y);\allowbreak\) differentiate directly to get\par}\smallskip
+\par\smallskip{\centering\noindent \(h(0)=\log \allowbreak 8,\allowbreak h' (0)=\alpha /\allowbreak 2,\allowbreak h^{\prime\prime}(0)=-9/\allowbreak 8+\alpha /\allowbreak 2.\)\par}\smallskip
+\par\smallskip{\centering\noindent When \(\alpha \to 0,\allowbreak\) the maximum point is at \(y=4\alpha /\allowbreak 9+O(\alpha ^{2}).\) So\par}\smallskip
+\par\smallskip{\centering\noindent \(\log (L(n,\allowbreak m)/\allowbreak 8^{n})=s^{2}/\allowbreak (9n)+O(s^{3}/\allowbreak n^{2}).\)\par}\smallskip
+When \(\alpha\) is at a fixed distance from zero, due to compactness and the positive first derivative, the maximum value exceeds log 8 by a constant positive amount. Therefore, the overhead relative to \(8^{n}/\allowbreak \varepsilon ^{2}\) is a constant multiple if and only if \(s=O(\sqrt{n}),\allowbreak\) and it is a polynomial multiple of \(n\) if and only if \(s=O(\sqrt{n\log n}).\)\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}The precise design cost of fixed fragments}
+Now, \(n\) bits are fixedly divided into several blocks, with a block dimension of \(q_{i}\). Any measurement within each block is allowed, or more generally, cross-block separable effects are permitted. The optimal design cost for both cases is the same\par
+\par\smallskip{\centering\noindent \(C=\prod _{i}[1+(q_{i}^{2}-1)(q_{i}+1)]-1.\)\par}\smallskip
+On each block, a unitary Haar basis is independently uniformly selected, yielding the design \(\ell _{P}=\prod _{i:\allowbreak P_{i}\ne I}1/\allowbreak (q_{i}+1).\) Since the second-order projection moment of a single Haar unit vector is the projection in a symmetric space divided by its dimension, it can be calculated using unitary invariance and trace identity. This gives the above cost.\par
+Compute \(\sum _{P}\allowbreak \lambda _{P}(M)/\allowbreak \ell _{P}^{2}\) again; temporarily treat the unit term as one. For each pure block product state, obtain \(\prod _{i}[1+(q_{i}-1)(q_{i}+1)^{2}]\) via the expansion of Pauli and purity. The convex combination can only reduce this value. After removing the unit term, the upper bound becomes exactly \(C,\allowbreak\) thus satisfying the first-order sufficient condition for convex optimization.\par
+A one-qubit block contributes a factor of 10, and a two-qubit block a factor of 76. Multiply over blocks and subtract 1 once for the identity. The two homogeneous designs therefore cost \(10^n-1\) and \(76^{n/2}-1\), respectively. If the entire space consists of one block, then \(C=(D^{2}-1)(D+1).\) These conclusions provide exact values for the design quantity, and the sample complexity merely claims to reach a constant factor.\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}Simplification of constraints due to hardware connectivity issues}
+Let the allowed matching set be downward closed, meaning that removing any number of edges from the allowed matches still yields a valid configuration. The set of all matches on a given graph is an example. For match \(J,\allowbreak\) define vector \(p_{J}(P)\) by taking the following factors, one for each block, and then multiplying them together.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Block & No more than unit letters & A non-unit letter & Two non-unit letters\\
+Single point & \(1\) & \(1/\allowbreak 3\) & Not applicable\\
+Pairing & \(1\) & \(0\) & \(1/\allowbreak 3\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Then, the design cost is exactly equal to the value obtained on the probability distribution \(\pi\) of these matches\par
+\par\smallskip{\centering\noindent \(C=\min _{\pi}\allowbreak \sum _{P\ne I}\allowbreak 1/\allowbreak (\sum _{J}\allowbreak \pi _{J}\allowbreak p_{J}(P)).\)\par}\smallskip
+First, average the arbitrary allowed designs using independent local axes substitution; the convex objective does not increase. The normalization effect is broken down into pure block products, and the square mean per coordinate increases without decrease. For a pair, if the length square of the reduced Bloch vector is \(u,\allowbreak\) the average square responses for a single character and a double character are respectively \(u/\allowbreak 3\) and \((3-2u)/\allowbreak 9.\)\par
+This means splitting the pair into independent individual points with probability \(u,\allowbreak\) and using the Bell basis for the remainder. Independent splitting of each block is still allowed for valid matches. Conversely, each \(p_{J}\) can be achieved through actual local rotation and pairing measurements. Therefore, this is a precise simplification.\par
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}Elementary spectral proof for individual bits and paired lower bounds}
+In the pairing budget theorem, the operator norm theorem for general Gaussian matrices can be completely avoided. For now, include the unit string in the prior as well, with \(t^{|P|}/\allowbreak (1+3t)^{n}\) as the weight, and denote the random matrix as \(H' \). The labels of each string are now independent, and the distribution on \(F_{2}^{2}\) is \((1,\allowbreak t,\allowbreak t,\allowbreak t)/\allowbreak (1+3t).\) The sum of the absolute values of the four eigenvalues is\par
+\par\smallskip{\centering\noindent \(1+3(t-1)/\allowbreak (1+3t)\le 8/\allowbreak 5.\)\par}\smallskip
+The rank of the paired crossing graph adjacency matrix in the binary field is denoted as \(r\). This matrix is an alternating matrix, containing an invertible principal block of order \(r\). By selecting the invertible principal block of order two corresponding to each pair of intersecting chords as the leading element, such minors can be systematically computed.\par
+By examining just one bit, fix the labels other than these \(r\) strings. The crossing symbols represent the quadratic phases of the remaining 2r binary variables; their polarization matrix is the tensor product of this principal block and the second-order symplectic matrix, hence it is non-degenerate. The absolute value of each normalized Walsh coefficient is \(2^{-r}\). Squaring the coefficients and summing the non-trivial features corresponding to nonzero differences across the two input sets yields this value.\par
+Therefore, this phase is expanded according to its characteristics and then averaged based on the label distribution; its absolute value is at most \((4/\allowbreak 5)^{r}.\) Each component is independent, and the total contribution is at most \((4/\allowbreak 5)^{nr}.\)\par
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}Delete the two intersecting chords at once}
+For a pair of 2k endpoints, write them in a circular order\par
+\par\smallskip{\centering\noindent \(X\allowbreak A_{1}\allowbreak Y\allowbreak A_{2}\allowbreak X\allowbreak A_{3}\allowbreak Y\allowbreak A_{4},\allowbreak\)\par}\smallskip
+Here, \(X,\allowbreak Y\) represents the two intersecting chords, and \(A_{i}\) represents the intermediate segments. \(X,\allowbreak Y\) is removed, and the segments are arranged in order of \(A_{3}\allowbreak A_{2}\allowbreak A_{1}\allowbreak A_{4},\allowbreak\) with no reverse order within each segment. \(e_{i}\) records the parity of the endpoints of each remaining chord within \(A_{i}\). The adjacency vectors between the removed chords and the remaining chords are \(e_{1}+e_{2}\) and \(e_{2}+e_{3},\allowbreak\) respectively.\par
+The intersection state of the two strings is flipped once for each swap of a pair of adjacent endpoints. Therefore, the rearrangement adds to the adjacency matrix\par
+\par\smallskip{\centering\noindent \(\sum _{1\le i<j\le 3}(e_{i}e_{j}^{T}+e_{j}e_{i}^{T}).\)\par}\smallskip
+This is precisely the correction term in the Schur complement when the second-order pivot is removed, resulting in a rank decrease of two. Each time, a pair of intersecting chords is fixed. By recording the positions of the starting points and the lengths of the first three segments—at most \((2k)^{4}\) pairs—the new pairing can be restored in reverse. When the rank is zero, there is no intersection between the chords, at most \(4^{k}\) pairs. Therefore, for a given rank \(r,\allowbreak\) at most\par
+\(4^{k}\allowbreak (2k)^{2r}\) type.\par
+\phantomsection\label{sec:argument-15}
+\subsection*{\raggedright\color{ink}Allowing the moment order to grow with the dimension}
+Take \(k=n^{2}\). The aforementioned average and count of cross symbols are given\par
+\par\smallskip{\centering\noindent \(E\allowbreak \operatorname{Tr}((H' )^{2k})/\allowbreak D\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\le 4^{k}\allowbreak \sum _{r\ge 0}[(2k)^{2}(4/\allowbreak 5)^{n}]^{r}=4^{k}(1+o(1)).\)\par}\smallskip
+By the Markov inequality, the probability that the norm exceeds \(2+\delta\) is at most \(D(2/\allowbreak (2+\delta ))^{2k}(1+o(1))\) and tends to zero. The unit term is a scalar Gaussian with a variance of only \((1+3t)^{-n}.\) Subtracting it and normalizing the remaining weights does not change the conclusion. The argument for fixed moments is given earlier; the same trace norm limit holds.\par
+Therefore, for the bit-by-bit and pairing theorems, the spectral estimates required to obtain lower bounds are proven in this paper. In particular, the bit-by-bit case serves as a special case of the pairing lower bound in \(t=3\) and an upper bound on nonadaptive Pauli in \(10^{n}/\allowbreak \varepsilon ^{2}.\)\par
+There are \(11{,}464=\sum_{k=1}^6(2k-1)!!\) nonempty matchings on at most twelve ordered endpoints. The verifier checks 55,351 deletions of crossing pairs, including the binary rank change. For at most four chords and \(t=1,2,3\), direct label sums give 372 crossing averages.\par
+The \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R066/tools/independent.py}{independent verification program} enumerates the diagrams, computes the binary Schur complements, reverses the segment permutations and compares direct Pauli summation with binary summation.\par
+
+\phantomsection\label{sec:argument-16}
+\subsection*{\raggedright\color{ink}Finite test of design formulas}
+For \(n=1\) to 5 and each pairing budget, the program generates labeled pairs, six-letter matches for each pair, and all unpaired axes. For each setting, \(2^{n}\) strings of Pauli are enumerated directly. Counted separately according to the budget, the exact reading probabilities for 4,004 strings are verified, including the zero probability for odd weight when all pairs are formed. The design cost 75 can be accurately obtained for two-qubit. The probability of 3/5 is split into two single points, and the remainder is represented by Bell basis.\par
+Fifteen non-unit strings all have a reading rate of 1/5, which reaches the lower bound given by the total constraint.\par
+For all 1,088 budgets of \(1\le n\le 64,\allowbreak\) the program finds the peak point via binary search, and compares the coefficients with the ratio of the generating function at nearby points using rational numbers. On this finite table, after including the unit term, the maximum ratio is near 1.5625. Additionally, the cross terms involving three-step prior measurements, eight recorded likelihoods, and scores were calculated item by item.\par
+These calculations examine normalization, parity, and finite examples, but do not involve proving general asymptotic constants.\par
+Verify pairs with integers and rational numbers, and perform adaptive recording\par
+Budget and reading test results\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Jayadev Acharya, Abhilash Dharmavarapu, Yuhan Liu, Nengkun Yu. \emph{Pauli Measurements Are Near-Optimal for Single-Qubit Tomography}. \url{https://arxiv.org/abs/2507.22001}
+\item Kiara Hansenne, Rui Qu, Lisa T. Weinbrenner, Carlos de Gois, Haifei Wang, Yang Ming, Zhengning Yang, Paweł Horodecki, Weibo Gao, Otfried Gühne. \emph{Optimal Overlapping Tomography}. \url{https://arxiv.org/abs/2408.05730}
+\item Chirag Wadhwa, Sitan Chen. \emph{Optimal Quantum State Testing Even with Limited Entanglement}. \url{https://arxiv.org/abs/2604.07460}
+\end{enumerate}\endgroup
+\end{document}

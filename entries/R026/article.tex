@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R026. Three-axis readout with Bell measurements},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R026}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Readout and schedules \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Three-axis readout with Bell measurements\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+A graph with 45 vertices and 189 edges takes nine direct settings while its coloring template takes eleven. The decision problem is linear-time through eight settings and NP-complete at nine even on complete hardware.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} readout and schedules, checking a column pair.}\par
+\section{Hypotheses and scope}
+The graph is an explicit witness. No smallest order is claimed here. For budgets at least ten the hardness statement allows the hardware to be part of the input. Settings and sampled copies are different resources.
+\section{Mathematical argument}
+Rebuild edges by checking all nine ordered axis pairs on the supplied columns. A five-coloring works and fixing a four-clique starts a four-color exclusion. At nine rows the endpoint count leads to the same homomorphism test with Bell measurements.
+\paragraph{Checking a column pair.} A site label of length nine describes one axis in each of nine settings. Two labels cover all ordered pairs of three axes exactly when the nine ordered pairs are distinct. Indeed the target set has size nine. This test is symmetric under exchange of the two columns, since swapping the coordinates permutes the target set.
+\clearpage
+\section{Evidence and reproducibility}
+The 45-site graph is recovered by retaining compatible pairs of setting columns. The Bell setting verifier separately checks small inputs and the lower certificates. Its finite checks alone do not prove NP-completeness.
+\par\noindent The full proofs appear in \texttt{R026.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kiara Hansenne, Rui Qu, Lisa T. Weinbrenner, Carlos de Gois, Haifei Wang, Yang Ming, Zhengning Yang, Paweł Horodecki, Weibo Gao, Otfried Gühne. \emph{Optimal Overlapping Tomography}. \href{https://arxiv.org/abs/2408.05730}{arXiv:2408.05730}.
+\item Sebastian Raaphorst. \emph{Variable strength covering arrays}. \href{https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/OOU/TC-OOU-23684.pdf\#page=74}{Section 2.2.4, p. 42}. \item Karen Meagher. \emph{Covering arrays on graphs: qualitative independence graphs and extremal set partition theory}. \href{https://arxiv.org/abs/math/0701553}{arXiv:math/0701553}. \item Sebastian Raaphorst. \emph{Variable strength covering arrays}. \href{https://ruor.uottawa.ca/handle/10393/23684}{University of Ottawa record}.
+\item Pavol Hell and Jaroslav Nešetřil. \emph{On the complexity of H-coloring}. \href{https://doi.org/10.1016/0095-8956(90)90132-J}{doi:10.1016/0095-8956(90)90132-J}. \item Karen Meagher. \emph{Covering arrays on graphs: qualitative independence graphs and extremal set partition theory}. \href{https://www.site.uottawa.ca/~lucia/grads/karen/KarenThesis.pdf}{Full text}. \item Karen Meagher and Brett Stevens. \emph{Covering arrays on graphs}. \href{https://doi.org/10.1016/j.jctb.2005.03.005}{doi:10.1016/j.jctb.2005.03.005}. \item C. D. Godsil and M. W. Newman. \emph{Independent sets in association schemes}. \href{https://arxiv.org/abs/math/0311535}{arXiv:math/0311535}. \item C. J. Colbourn, G. Kéri, P. P. Rivas Soriano and J.-C. Schlage-Puchta. \emph{Covering and radius-covering arrays: constructions and classification}. \href{https://old.sztaki.hu/~keri/arrays/Colbourn_Keri_Rivas-Soriano_Schlage-Puchta.pdf}{Full text}.
+\end{enumerate}\endgroup
+
+\end{document}

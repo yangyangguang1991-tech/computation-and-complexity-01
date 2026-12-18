@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R070. Seven and eight inputs and the price of symmetry},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.15pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R070}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-1.8ex plus -.4ex minus -.2ex}{.7ex plus .14ex}%
+ {\normalfont\large\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+ {1.5ex plus .2ex minus .1ex}{-.9em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlist[enumerate]{itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Finite fields and tensors \hfill Bounds and restricted exclusions\par}
+\vspace{5pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Seven and eight inputs and the price of symmetry\par}
+\vspace{5pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+The bounds are \(39\le M_7\le 41\) and \(M_8\le 69\). The latter is an upper bound only. Requiring the specified transposition raises the seven-input minimum to \(42\). Under the prescribed action no \(39\)-term decomposition has the required order-three symmetry.\par
+\end{abstract}
+\noindent{\small\textbf{Keywords.} finite fields and tensors, size of the trace test.}\par
+\section{Hypotheses and scope}
+Trace order exceeds the number of multiplication inputs by one. A restricted symmetry obstruction cannot close the unrestricted interval 39 to 41. The two upper constructions need separate support checks.
+\section{Mathematical argument}
+Seven inputs give eight trace coordinates. The 41-word support has 6,561 nonzero tuples to test. In the eight-input construction two 42-term supports overlap in fifteen terms, giving 69. The direct and swap checks address separate exclusions.
+\paragraph{Size of the trace test.} An extra trace coordinate converts a seven-input multiplication rule over the four-element field into an eight-coordinate form. Each coordinate has three nonzero choices, hence there are \(3^{8} = 6561\) all-nonzero tuples. A tuple containing a zero coordinate gives zero for any multilinear rule. This accounts for the full evaluation domain.\par In the trace pairing the output becomes the eighth coordinate. A single swap of two inputs fixes that coordinate. Permuting all eight coordinates conjugates any single swap to one of this form. Neither restriction on symmetry excludes unrestricted lengths 39 or 40.
+\section{Evidence and reproducibility}
+The direct and order-three computations test distinct enumeration routes. The transposition script uses the supplied rank records. The length-41 witness and the 69-term higher-order construction are separate assertions.
+\par\noindent The full proofs appear in \texttt{R070.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+\item Hugues Randriambololona. \emph{Bilinear complexity of algebras and the Chudnovsky-Chudnovsky interpolation method}. \href{https://arxiv.org/abs/1107.0336}{arXiv:1107.0336}.
+\item Chengu Wang. \emph{Automated Lower Bounds for Bilinear Complexity over Finite Fields}. \href{https://arxiv.org/abs/2603.07280}{arXiv:2603.07280}.
+\item Stéphane Ballet, Robert Rolland. \emph{Chaining Multiplications in Finite Fields with Chudnovsky-type Algorithms and Tensor Rank of the k-multiplication}. \href{https://arxiv.org/abs/2410.12383}{arXiv:2410.12383}.
+\end{enumerate}\endgroup
+
+\end{document}

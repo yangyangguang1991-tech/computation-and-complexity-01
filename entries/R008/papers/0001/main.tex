@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,fancyhdr,xcolor,microtype}
+\usepackage[margin=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{RGB}{18,45,68}
+\definecolor{teal}{RGB}{0,99,96}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={Yang-Guang Yang}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Computation and Complexity\quad / \quad First edition}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\fancyfoot[R]{\small\thepage}
+\raggedbottom\setlength\parindent{0em}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\quad}
+\newcommand{\arxiv}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\heading}[1]{{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}{\small Yang-Guang Yang\quad $\cdot$\quad First edition\quad $\cdot$\quad CC BY 4.0\par}\medskip}
+\newcommand{\record}{\href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R008}{R008}}
+\hypersetup{pdftitle={The rank across a tree cut}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\heading{The rank across a tree cut}
+\section{\href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R008}{R008}. The direction of a cut matters}
+A CNOT from $a$ to $b$ acts on binary symplectic coordinates by $x_b\leftarrow x_b+x_a$ and $z_a\leftarrow z_a+z_b$. Hence $\rank(S-I)=2$. The lower bound uses a different matrix.
+
+Fix a tree edge and write the components of its deletion as $A,B$, with root in $A$. The block of the cumulative transformation with input columns in $A$ and output rows in $B$ starts at zero. At the end the two root columns restrict to independent global $X$ and $Z$ labels on $B$. Internal gates preserve block rank by invertible operations. A crossing CNOT changes just one row on side $B$, regardless of its orientation, so the rank in this direction increases by at most one. Every edge must be used twice. Each allowed CNOT crosses exactly one of these fundamental cuts, giving $2(n-1)$.
+
+For odd $n$, prune two sibling leaves or a terminal two-edge path. A deepest parent either has two leaves or is itself the penultimate vertex of such a path. The root stays. Reverse the pruning with a four-gate extension at each step, freely normalizing each local anticommuting pair to $X,Z$. The finite checker below searches both three-vertex geometries in exact binary coordinates and prints the gates, including free local operations. This proves the upper bound since old sites other than the attachment remain unchanged. Even $n$ is excluded by the symplectic product. No other generator images are prescribed.
+
+\end{document}

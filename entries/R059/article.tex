@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R059. Rank-eight and rank-nine Schmidt spectra},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R059}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Nonlocal stabilizer entropy \hfill Restricted spectrum claim\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Rank-eight and rank-nine Schmidt spectra\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+The proposed sorted-pairing optimum covers ranks eight and nine with at most four qubits per side. Rank nine therefore needs four qubits on both sides. For arbitrary registers the rank-eight statement covers specified spectral families.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} nonlocal stabilizer entropy, a dimension restriction.}\par
+\section{Hypotheses and scope}
+Xiao's rank-seven project and the E27 record cover rank seven on general registers and all spectra through three qubits per side. Those regimes carry no new claim here. No unrestricted arbitrary-register rank-eight or rank-nine claim is made.
+\paragraph{Prior work and scope.} The rank-seven result of Xiao and the previously treated small-register cases are background. All statements below are subject to the stated rank and dimension restrictions.
+\paragraph{Known exact cases.} The \href{https://open-quantum-problems.vercel.app/p/E27}{E27 catalogue} attributes the result for all spectra on two registers of at most three qubits each to DaegeonKang. The \href{https://github.com/shunyaekam/oo-research/blob/cd5bb4358a701eebdc31cc91c9b916bfb16f232b/papers/schmidt-rank-seven.tex}{oo research note directed by Aryan Singh} also treats rank seven on two three-qubit registers. Its result on two exceptional amplitudes assumes equal local dimensions \(d=2^n\) and at least \(d-2\) identical entries among all \(d\) amplitudes, including zeros. For instance, six equal positive amplitudes at rank eight meet this hypothesis in dimension eight. Padding to dimension sixteen need not preserve it.\par
+\section{Mathematical argument}
+One family has largest amplitude at most twice the smallest positive amplitude, equivalently reduced eigenvalue ratio at most four. Zero padding and rotations into the null space must be allowed by each compression argument. Integer marginal comparisons are separate from exterior-overlap bounds.
+\paragraph{A dimension restriction.} The Schmidt rank of a vector in dimensions \(d_{A}\) and \(d_{B}\) is the matrix rank of its coefficient array. It cannot exceed either local dimension. Rank nine therefore needs at least four qubits per register. At the upper limit of four qubits per side the only possible local dimensions for rank nine are 16 and 16.
+\clearpage
+\section{Evidence and reproducibility}
+Rank nine in the specified local range means four qubits on each side. Track rotations into zero eigenspaces after padding. The unrestricted rank-seven literature is a comparison baseline.
+\par\noindent The full proofs appear in \texttt{R059.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Heming Xiao. \emph{Rank-seven stabilizer entropy. Companion repository}. \href{https://github.com/heming-xiao/rank-seven-stabilizer-entropy}{Repository}.
+\item Open Quantum Problems. \emph{E27 · Computational-basis optimality of nonlocal stabilizer entropy}. \href{https://openquantumproblems.com/p/E27}{Online text}.
+\item Piotr Sierant. \emph{Spectral geometry of nonlocal stabilizer entropy}. \href{https://arxiv.org/abs/2609.13106}{arXiv:2609.13106}.
+\end{enumerate}\endgroup
+
+\end{document}

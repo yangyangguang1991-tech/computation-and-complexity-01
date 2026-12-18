@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Exact quantum algorithms for symmetric profiles}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Exact quantum algorithms for symmetric profiles}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\calT}{\mathcal T}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\un}{\mathrm{Unif}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\bz}{\boldsymbol z}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\sffamily COMPUTATION AND COMPLEXITY}\\[10pt]
+{\LARGE\bfseries\color{ink} Exact quantum algorithms for\\[3pt] symmetric acceptance profiles}\\[7pt]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+We construct algorithms realizing continuous weighted maxima. More generally, for profiles invariant under complementing every input bit and vanishing on the first and last $T-1$ layers, realizability in $T$ queries is equivalent to a polynomial interpolation and interval bound. Section 5 states and proves this criterion. The two-contact application gives an independent construction for the six-bit promise of the main manuscript.
+\end{abstract}
+\section{Two accepting layers at the extremal bound}
+We use Theorem 1.1 and Lemmas 2.3 and 3.1 of \href{https://arxiv.org/pdf/2612.12924}{Ye, Huang, Li and Zheng} with the bit-oracle convention of their Section 2. The main manuscript, Section 7, excludes all strict-interior integer solutions of (1) below.
+
+
+Let \(T\ge2\), let \(S\subseteq\{0,\ldots,n\}\) have exactly \(2T+1\) elements, and let a symmetric Boolean function on the layers in \(S\) accept exactly two of them. Put \(d=T-1\) and \(E_d=\{0,\ldots,d-1\}\cup\{n-d+1,\ldots,n\}\). Then its exact quantum query complexity is \(T\) if and only if all the following conditions hold.
+
+\begin{itemize}
+\item The input length is even, \(n=2N\). Write \(r=N-d\).
+\item The rejecting weights are \(E_d\cup\{N\}\), and the two accepting weights are \(N-\delta,N+\delta\) for an integer \(1\le\delta\le r\).
+\item The continuous function
+\[
+                  G(t)=t^2\prod_{\ell=r+1}^{N}(\ell^2-t^2)
+\]
+attains its maximum on \([0,r]\) at \(\delta\).
+\end{itemize}
+
+This last condition involves only finite rational arithmetic. Equivalently,
+\[
+ \delta^2\sum_{\ell=r+1}^{N}\frac1{\ell^2-\delta^2}
+ \begin{cases}
+ =1,&\delta<r,\\
+ \le1,&\delta=r .
+ \end{cases}                                                         \tag{1}
+\]
+Indeed \(tG'(t)/(2G(t))=1-t^2\sum_{\ell=r+1}^{N}1/(\ell^2-t^2)\) is strictly decreasing for \(0<t\le r\). The characterization does not require solving any further Diophantine equation to decide a specified promise.
+
+For \(\delta=r\), the inequality in (1) holds precisely for \(r=1\) or for \((r,N)=(2,3)\). When \(r=1\) the infinite sum from \(\ell=2\) is \(3/4\) by telescoping. For \(r=2\) the first term is \(4/5\) and the first two terms sum to \(4/5+4/12>1\). For \(r\ge3\) the first term \(r^2/(2r+1)\) already exceeds one. In the \(r=1\) total-function case, equality of complexity to \(T\) also follows from the distance-two result of \href{https://arxiv.org/pdf/1608.02374#page=1}{Ambainis, Iraids and Nagaj}. The exceptional boundary case is the six-bit promise accepting \(1,5\) and rejecting \(0,3,6\). A concrete two-query construction is given at the end.
+
+\section{Necessity from the two sum-of-squares representations}
+
+Suppose there is a \(T\)-query exact algorithm. By the two cited lemmas of Ye et al. there exist polynomials \(P,R\) of degree at most \(2T\), with \(P+R\equiv1\), having the required values on the promise and representations
+\[
+ P(z)=\sum_{j=0}^T w_j(z)A_j(z),\qquad
+ R(z)=\sum_{j=0}^T w_j(z)B_j(z),\qquad
+ w_j(z)=\prod_{i=0}^{j-1}(z-i)(n-z-i),
+\]
+where \(A_j,B_j\) are sums of squares of polynomials of degree at most \(T-j\). The sets of integer zeros and ones have sizes \(2T-1\) and \(2\), respectively, since together they cannot exceed \(2T+1\). The zeros include \(E_d\), and \(A_j=0\) for \(j<d\) by the zero count in Lemma 3.1. Denote the additional zero by \(b\), and the ones by \(a_1<a_2\).
+
+First, \(b\) lies strictly between \(d\) and \(n-d\). Both ones lie in \([d,n-d]\), so \(B_d\equiv0\) since each degree-at-most-one summand vanishes at both. Let \(F=\sum_{j<d}w_jB_j\). It equals one on \(E_d\) and has double zeros at the two ones. If \(b=d\), then \(F(d)=1\), because \(B_d=0\) and \(w_T(d)=0\). The derivative \(F'\) already has at least \(2(d-1)\) roots in the outer unit intervals between consecutive points of \(E_d\) on the two sides, two roots at the ones, and a root between them. There is now an additional root in \((d-1,d)\). These \(2d+2=2T\) roots are distinct, impossible since \(F'\ne0\) has degree at most \(2T-1\). Reflection handles \(b=n-d\).
+
+Thus \(w_T(b)>0\), forcing \(A_T=0\), and each linear summand of \(A_d\) vanishes at \(b\). Consequently
+\[
+                         P(z)=c\,w_d(z)(z-b)^2,\qquad c>0 .            \tag{2}
+\]
+On the real interval \([d,n-d]\) all \(w_j\) for \(j\le T\) are nonnegative, so \(0\le P\le1\) there. On either side of \(b\) the logarithm of (2) is strictly concave. Thus there is at most one point of value one on each side. In particular \(a_1<b<a_2\). If \(b>n/2\), the reflected point \(n-a_2\) has larger distance from \(b\) than \(a_2\), with the same \(w_d\), contradicting \(P\le1\). If \(b<n/2\), reflect \(a_1\) instead. Hence \(b=n/2=N\) is integral. Symmetry and strict concavity force the two ones to be \(N\pm\delta\). Formula (2) yields \(P(N+t)=G(t)/G(\delta)\) and proves the maximum condition on the whole interval.
+
+\section{A query construction for the continuous maximum}
+
+We prove more than integer attainability. For every \(n=2N\), \(2\le T\le N\), let \(t\) be the maximizer of \(G\) on \([0,r]\), possibly nonintegral. There is a \(T\)-query algorithm with acceptance probability
+\[
+                     \frac{G(|x|-N)}{G(t)}
+             \quad\text{for every }x\in\{0,1\}^{2N}.                 \tag{3}
+\]
+The equality uses the even extension of \(G\). For integer \(t=\delta\), the probability equals one at both accepting weights and zero at every rejecting weight. Theorem 1.1 of Ye et al. supplies the reverse query bound. The construction uses only phase queries to honest bit indices. Each such query is one call to the bit oracle with answer qubit \((|0\rangle-|1\rangle)/\sqrt2\).
+
+\subsection{Subset spaces}
+
+For \(0\le j\le N\) let \(M_j\) be the real Euclidean space with orthonormal basis indexed by \(j\)-subsets of \([n]\). The operator \(U:M_j\to M_{j+1}\) sends a subset to the sum of its one-element extensions. Let \(D=U^*\) in the reverse direction and \(\mathcal H_j=\ker(D:M_j\to M_{j-1})\), with \(\mathcal H_0=M_0\). These are spaces of coefficients. Define \(M_{-1}=\{0\}\).
+
+Counting one-element changes gives \(DU-UD=(n-2j)I\) on \(M_j\). In particular \(U\) is injective below the middle level. For \(h\in\mathcal H_l\), induction gives
+\[
+              DU^a h=a(n-2l-a+1)U^{a-1}h .
+\]
+It follows by taking adjoints and counting dimensions that
+\[
+              M_j=\bigoplus_{l=0}^j U^{j-l}\mathcal H_l                 \tag{4}
+\]
+orthogonally, with every summand nonzero. A permutation-invariant matrix on \(M_j\) has entries depending only on the intersection size of its two indices. Its space therefore has dimension \(j+1\). The \(j+1\) orthogonal projections in (4) are independent members of this space, so each invariant matrix is a scalar on each summand. No representation-theoretic branching formula will be assumed.
+
+\subsection{The two masses tracked by an algorithm}
+
+Write \(y_i=(-1)^{x_i}\) and \(\chi_S(y)=\prod_{i\in S}y_i\). With \(j\) phase queries and no dummy index the algorithm state has a Fourier expansion \(\sum_{|S|\le j}\chi_S(y)v_S\), where \(v_S=0\) unless \(|S|\equiv j\pmod2\). Input-independent isometries preserve the Gram matrix of the coefficient vectors. The degree-\(j\) Gram matrix is \(C_j^*C_j\), where \(C_j:M_j\to\mathcal W\) sends \(e_S\) to \(v_S\) in the workspace \(\mathcal W\). Its traces on \(U\mathcal H_{j-1}\) and \(\mathcal H_j\) will be called \(X_j,Y_j\). We keep the top Gram matrix invariant under permutations.
+
+The first query on an equal superposition of all indices gives \(C_1^*C_1=I/n\), with
+\[
+                      X_1=1/n,\qquad Y_1=(n-1)/n .                      \tag{5}
+\]
+For any subsequent step \(j\in\{2,\ldots,T\}\), put \(k=j-1,\ R=N-j+1\), and \(L=n-2k+2=2R+2\). If the old masses are \(X=X_{j-1}\), \(Y=Y_{j-1}\), we can achieve simultaneously, for any \(0\le z\le Y\),
+\[
+ \begin{aligned}
+ X_j&=\frac{L-2}{L^2}\left(\sqrt{(L-1)X}+\sqrt z\right)^2
+                           +\frac{Y-z}{L-2},\\
+ Y_j&=\frac{L-3}{L-2}(Y-z).
+ \end{aligned}                                                         \tag{6}
+\]
+These formulas describe one achievable family. A separate upper bound on all algorithms' Fourier masses is unnecessary for the classification.
+
+\subsection{Implementing (6)}
+
+To make a query, it suffices to decompose the old top Gram matrix as \(\sum_i G_i\) with each \(G_i\) positive semidefinite. Choose vectors with Gram \(G_i\) in workspaces tagged by query index \(i\). The direct sums of these vectors have exactly the old Gram matrix, so an input-independent isometry maps every old top coefficient to its designated vector. This follows by preservation of norms of all linear combinations. Extend the isometry arbitrarily from their span to the rest of the workspace, enlarging the workspace as necessary, using only genuine indices. After the phase query, degree \(j\) receives from index \(i\) exactly the old degree-\(k\) coefficients on sets excluding \(i\), with \(i\) adjoined. All lower-degree coefficients have degree at most \(k-2\) before the query, so they do not change this computation. Finite isometries can be implemented by unitaries after adjoining ancillas.
+
+Fix index \(i\), and let \(\mathcal H_l^{(i)},U_i,D_i\) be the analogous spaces and operators on \([n]\setminus\{i\}\). Identify vectors on subsets excluding \(i\) with their zero extensions. Write \(i*h\) for the vector obtained by adjoining \(i\) to all subsets indexing \(h\). For unit \(h\in\mathcal H_{k-1}^{(i)}\) let
+\[
+ o=\frac{U_i h}{\sqrt{L-1}},\qquad b=i*h,\qquad
+ e=\frac{\sqrt{L-1}\,o+b}{\sqrt L},\qquad
+ f=\frac{o-\sqrt{L-1}\,b}{\sqrt L}.
+\]
+Then \(o,b\) are orthonormal, \(e=Uh/\sqrt L\in U\mathcal H_{k-1}\), and \(f\in\mathcal H_k\) since \(Do=\sqrt{L-1}\,h\), \(Db=h\).
+
+For this query index use the average outer product of
+\(\sqrt X\,e+\sqrt z\,f\)
+over an orthonormal basis \(h\) of \(\mathcal H_{k-1}^{(i)}\). Add \(Y-z\) times the normalized projection onto \(\mathcal H_k^{(i)}\) on sets excluding \(i\). Divide the result by \(n\) to obtain the part of \(G_i\) handling the two tracked summands. Here a normalized projection is divided by its rank. Both spaces are nonzero since \(k\le N-1\). Summing over \(i\) gives a permutation-invariant matrix supported on the two tracked summands, with exactly traces \(X,Y\) there. By (4) it coincides with the old top Gram on these summands. Distribute the remaining invariant positive matrix equally among the \(G_i\).
+
+For clarity about the remaining matrix, its support lies in \(U^2 M_{k-2}\) when \(k\ge2\), and it is absent at \(k=1\). Restricting to sets excluding \(i\) sends \(U^2 v\) to \(U_i^2 v_{\rm out}\), where \(v_{\rm out}\) is the restriction of \(v\) to such sets. After adjoining \(i\) the result is \(U^2(i*v_{\rm out})\), orthogonal to both tracked summands on \(M_j\). Thus this matrix contributes to neither desired mass.
+
+For the first part of \(G_i\), restricting to sets excluding \(i\) leaves \(o\) times \((\sqrt{(L-1)X}+\sqrt z)/\sqrt L\). The unit vector \(i*o=U(i*h)/\sqrt{L-1}\) has no component in \(\mathcal H_j\). Its squared projection norm in \(U\mathcal H_k\) is \((L-2)/L\). Indeed \(D(i*o)=o+\sqrt{L-1}\,b\), whose \(\mathcal H_k\) component is \(-(L-2)f/\sqrt L\). On \(\mathcal H_k\) the operator \(U\) scales norms by \(\sqrt{L-2}\).
+
+For the second part, a unit \(h'\in\mathcal H_k^{(i)}\) gives \(D(i*h')=h'\in\mathcal H_k\). Its squared projection on \(U\mathcal H_k\) is \(1/(L-2)\), and its remaining mass \(1-1/(L-2)\) lies in \(\mathcal H_j\) because its derivative has no lower components. Adding these contributions gives (6). The chosen blocks transform equivariantly under index permutations, so the new top Gram is again invariant.
+
+\subsection{Feasible choices at every step}
+
+Fix \(t\in(0,r]\) maximizing \(G\), and for \(j=1,\ldots,T\) put \(R=N-j+1\) and
+\[
+ \begin{aligned}
+ G_j(t)&=t^2\prod_{\ell=R+1}^N(\ell^2-t^2),&
+ H_j(t)&=\sum_{\ell=R+1}^N\frac1{\ell^2-t^2},\\
+ M_j^{\rm av}&=\mathbb E_{W\sim{\rm Bin}(2N,1/2)}G_j(W-N)
+       =\frac{(2N)!}{4^{j-1}(2R)!}\frac R2,&
+ B_j&=\frac{M_j^{\rm av}}{G_j(t)},\qquad
+ \beta_j=\frac{R^2-t^2}{t^2(2R-1)} .
+ \end{aligned}
+\]
+For the average, use \(G_j(W-N)=(W-N)^2 w_{j-1}(W)\). Multiplying the binomial mass by \(w_{j-1}(W)\) leaves a constant times the shifted \({\rm Bin}(2R,1/2)\) law, whose variance is \(R/2\). By maximality \(t^2 H_T(t)\le1\), so \(t^2 H_j(t)\le1\) for every \(j\).
+
+The masses will obey
+\[
+ X_j+\beta_jY_j=B_j,\qquad
+ Y_j=B_j\,\frac{t^2(2R-1)}{R^2}\bigl(1-t^2 H_j(t)\bigr).              \tag{7}
+\]
+At \(j=1\) these are (5). For \(j\ge2\) set \(A=(R+1)^2-t^2>0\) and take in (6)
+\[
+                       z=\frac{(2R+1)t^4}{A^2}X_{j-1}.                  \tag{8}
+\]
+To verify feasibility using only previously constructed masses, the induction hypothesis gives
+\[
+ X_{j-1}=\frac{B_{j-1}t^2}{(R+1)^2}
+                                      \big(1+A H_{j-1}(t)\big).
+\]
+Substituting into (8) and subtracting from the formula for \(Y_{j-1}\) yields
+\[
+ Y_{j-1}-z=\frac{B_{j-1}(2R+1)t^2}{A}
+                  \bigl(1-t^2 H_j(t)\bigr)\ge0 ,
+\]
+since \(H_j(t)=H_{j-1}(t)+1/A\). This proves \(0\le z\le Y_{j-1}\). As \(B_j/B_{j-1}=R(2R+1)/(2A)\), the second line of (6) gives the second identity in (7).
+
+For the first identity combine both lines of (6) to get
+\[
+ X_j+\beta_jY_j=
+ \frac{R}{2(R+1)^2}\bigl(\sqrt{(2R+1)X_{j-1}}+\sqrt z\bigr)^2
+               +\frac{R}{2t^2}(Y_{j-1}-z).
+\]
+The choice (8) turns this into
+\[
+ \frac{R(2R+1)}{2A}X_{j-1}+\frac{R}{2t^2}Y_{j-1}
+       =\frac{B_j}{B_{j-1}}(X_{j-1}+\beta_{j-1}Y_{j-1})=B_j .
+\]
+Thus the induction closes. If \(t=r\), then \(\beta_T=0\). Otherwise \(t^2 H_T(t)=1\) and \(Y_T=0\). In either case \(X_T=B_T\).
+
+\subsection{The final measurement}
+
+To ensure orthogonality also to lower Fourier levels, coherently average the entire algorithm over all permutations of the input indices, retaining the permutation in a spare orthogonal register. A query in superposition over relabelings costs one query by controlled index permutations before and after the oracle. The new Gram on the top level is the same invariant matrix. Every cross Gram between levels becomes invariant under simultaneous relabeling.
+
+For \(p\le T-2\), an invariant cross matrix from \(M_p\) to \(M_T\) has entries depending only on the intersection size \(b\). Express this function on the finite set of possible sizes as a linear combination of \(\binom b l\) for \(0\le l\le p\). Each such incidence product has image in \(U^{T-l}M_l\), since \(\binom b l\) counts common \(l\)-subsets. The image is thus orthogonal to \(U\mathcal H_{T-1}\). The parity of the phase-query expansion excludes degree \(T-1\) altogether. Project the workspace onto \(C_T(U\mathcal H_{T-1})\) and accept precisely there. The cross-Gram calculation shows that all lower Fourier terms project to zero. The other top summands project to zero by (4).
+
+Let \(\chi_j\) be the vector with entries \(\chi_S(y)\) on \(M_j\). The resulting acceptance probability is
+\[
+           \frac{X_T}{\dim\mathcal H_{T-1}}\,
+                      \|\Pi_{U\mathcal H_{T-1}}\chi_T\|^2 .
+\]
+For \(h\in\mathcal H_d\), direct multiplication of square-free sign monomials shows
+\[
+    \langle Uh,\chi_{d+1}\rangle
+       = \Big(\sum_i y_i\Big)\langle h,\chi_d\rangle ,
+\]
+since the lower-degree terms from repeated indices have coefficients \(Dh=0\). As \(U\) scales norms on \(\mathcal H_d\) by \(\sqrt{n-2d}\), the probability is a constant times \((|x|-N)^2\|\Pi_{\mathcal H_d}\chi_d\|^2\).
+
+The squared norm here is a symmetric function of degree at most \(2d\) and therefore a polynomial of degree at most \(2d\) in the weight. This follows by averaging each multilinear monomial over permutations. At any weight less than \(d\), expansion of \(\prod_{i\in S}(1-2x_i)\) expresses \(\chi_d\) as a linear combination of incidence vectors of fixed proper subsets, each in \(U M_{d-1}\). It is then orthogonal to \(\mathcal H_d\). Negating all signs gives the other \(d\) roots. The squared norm is not identically zero, since its uniform mean is \(\dim\mathcal H_d\) by orthogonality of the characters. It is therefore proportional to \(w_d(|x|)\). The acceptance probability is proportional to \(G(|x|-N)\), and its uniform mean is \(X_T=B_T\) by the displayed measurement formula and character orthogonality. This proves (3) and hence sufficiency.
+
+\section{Explicit two-query check}
+
+Take \(n=6,T=2,N=3,r=t=2\). After the first query \(X_1=1/6,Y_1=5/6\). We have \(R=2,A=5\), so (8) gives \(z=8/15\), leaving \(Y_1-z=3/10\). For each second query index \(i\), the vector \(\sqrt{X_1}e+\sqrt z f\) in the preceding decomposition equals
+\[
+             -\tfrac12 e_i+\tfrac3{10}\sum_{j\ne i} e_j
+\]
+in the usual singleton basis. Add \(3/10\) times the normalized projector onto the zero-sum vectors excluding \(i\), and divide each of the six blocks by six. Their sum is \(I/6\). The second-query standard component has mass
+\[
+                X_2=(4/6)(9/20)+(3/10)/4=3/8 .
+\]
+Projecting onto its image gives probability \(k(6-k)(k-3)^2/20\) at weight \(k\). The values on weights \(0,1,2,3,4,5,6\) are \(0,1,2/5,0,2/5,1,0\). This verifies the exceptional boundary promise directly.
+
+\section{Profiles vanishing on the outer layers}
+
+Let \(n\ge 2T\), \(T\ge1\), and \(d=T-1,\ N=n/2,\ r=N-d\). Here \(N\) may be a half-integer. Let \(p:\{0,\ldots,n\}\to[0,1]\) satisfy \(p(k)=p(n-k)\) and vanish on \(E_d\). The following are equivalent.
+
+\begin{enumerate}
+\item A quantum algorithm with at most \(T\) queries accepts every input of weight \(k\) with probability \(p(k)\).
+\item There is a real polynomial of degree at most \(2T\) agreeing with \(p\) at all integer weights such that its values belong to \([0,1]\) on the entire real interval \([d,n-d]\).
+
+\end{enumerate}
+For necessity, apply Blekherman's decomposition to the acceptance and rejection probabilities. Their sum is identically one by interpolation since \(n\ge2T\), and all weights \(w_j\), \(j\le T\), are nonnegative on this real interval.
+
+For sufficiency, the polynomial is unique by interpolation. It is symmetric about \(N\) and divisible by \(w_d\), so it has the form
+\[
+ p(k)=W(s)\,\ell(s),\qquad s=(k-N)^2,\qquad
+ W(s)=\prod_{i=0}^{d-1}\big((N-i)^2-s\big)
+\]
+with \(\ell\) affine. Thus \(0\le\ell(s)\le g(s)=1/W(s)\) for \(0\le s\le r^2\). The function \(g\) is positive, increasing and convex, with the constant case allowed when \(d=0\).
+
+Choose \(s_0\in[0,r^2]\) minimizing \(g-\ell\). Its tangent
+\[
+                 L(s)=g(s_0)+(s-s_0)g'(s_0)
+\]
+dominates \(\ell\) on the interval. For an interior minimizer the two lines have equal slopes. At the left endpoint \(g'(0)\ge\ell'\), and at the right endpoint \(g'(r^2)\le\ell'\), each sufficient for domination. Hence \(L(0)\ge0\). In particular
+\[
+ 1-s_0\sum_{i=0}^{d-1}\frac1{(N-i)^2-s_0}\ge0 .                       \tag{9}
+\]
+
+Set \(t=\sqrt{s_0}\). The preceding Gram construction up to (7) uses only the inequality \(1-t^2H_T(t)\ge0\), which is exactly (9). None of the subset operations requires \(n\) even. The products and sums indexed by \(\ell=R+1,\ldots,N\) now run in unit steps between the indicated endpoints. The factorials have integer arguments \(2N,2R\). At \(t=0\) take \(z=0\) in (8) at every step and use continuity of (5)–(6) and the simplified formulas below. For \(T=1\) use the first query alone.
+
+Use both orthogonal final workspace summands \(C_T(U\mathcal H_{T-1})\) and \(C_T\mathcal H_T\). The previous lower-level orthogonality applies to both. Their respective projection probabilities are
+\[
+       W(s)s\, X_T/M_X,\qquad W(s)(r^2-s)\,Y_T/M_Y ,
+\]
+where \(M_X=M_T^{\rm av}\) and \(M_Y=(2r-1)M_X\). For the second expression, \(\|\Pi_{\mathcal H_T}\chi_T\|^2\) is proportional to \(w_T\) by the same outer-roots argument. The binomial mean of \(w_T\) is \((2N)!/[4^T(2r-2)!]=(2r-1)M_X\). Formula (7) gives
+\[
+ \frac{X_T}{M_X}=\frac{g(s_0)+(r^2-s_0)g'(s_0)}{r^2}
+                  =\frac{L(r^2)}{r^2},\qquad
+ \frac{Y_T}{M_Y}=\frac{g(s_0)-s_0g'(s_0)}{r^2}
+                  =\frac{L(0)}{r^2}.
+\]
+Thus the sum implements \(W(s)L(s)\). On the two summands independently accept with probabilities \(\ell(r^2)/L(r^2)\) and \(\ell(0)/L(0)\), using zero when both numerator and denominator vanish. Each probability belongs to \([0,1]\). The result equals \(W(s)\ell(s)\) by linear interpolation, including all outer weights where \(W(s)=0\). This proves the equivalence.
+
+The finite regression script \texttt{profile\_general\_check.py} constructs the query-index Gram blocks by exact rational arithmetic and checks their sums, the propagated high-degree Gram traces, and the final probabilities on every weight for the examples listed in \texttt{profile\_general\_check.json}. These checks supplement the general construction.
+
+\end{document}

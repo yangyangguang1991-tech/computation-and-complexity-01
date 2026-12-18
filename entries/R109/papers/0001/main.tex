@@ -1,0 +1,1130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Optimal check deletion and partial syndrome coverage}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Optimal check deletion and partial syndrome coverage}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\B}{\mathbf b}
+\newcommand{\ep}{\boldsymbol\epsilon}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Span}{\operatorname{span}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\Dg}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cut}{\mathcal T}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\hc}{\mathcal H}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\wal}{\mathcal W}
+\newcommand{\sfile}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\raggedbottom
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\fn}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\cstar}{2\sqrt{3}-3}
+\newcommand{\ddp}{\mathcal{P}}
+\newcommand{\syn}{\operatorname{syn}}
+\newcommand{\absTr}{\operatorname{Tr}_{F/2}}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\vp}{\mathbf v}
+\newcommand{\lb}{\mathbf l}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Pois}{\operatorname{Poisson}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\bino}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\Ulaw}{\mathsf U}
+\newcommand{\nt}{\mathcal N}
+\newcommand{\Fq}{\mathbb F_q}
+\newcommand{\half}{\tfrac12}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\noindent{\small\color{teal}\textbf{QUANTUM AND CLASSICAL CODING}\hfill }\par
+\vspace{4mm}
+{\noindent\color{ink}\LARGE\bfseries How far can the best check deletions go?\par}
+\vspace{2mm}
+{\noindent\large Random starting codes and sharp limits on partial syndrome coverage\par}
+\vspace{5mm}
+\noindent\textbf{Abstract.}
+We consider the smallest maximal extension obtainable by deleting
+checks from a random pure code. Even an exhaustive search after seeing
+the entire input typically retains the logarithmic factor in the size
+of the code. We give a two-rank law with a Poisson window for the number
+of optimal choices. The proof needs relative estimates for exceptionally
+rare covering events, jointly over competing subspaces. It applies to
+classical linear codes and finite-field quantum stabilizers.
+
+For deterministic binary checks we ask how many syndromes in a large
+subspace can be reached with only part of the error budget. In the
+three-error problem, single and double errors together reach at most
+half the subspace, counting only nonzero targets. The constant is sharp
+even with commuting Pauli checks. We obtain an exact formula in a range
+of radii, and a different power law beyond it.
+
+\section{Two questions and the scope of the answers}
+Fix an initial code and require that every old state be retained.
+A maximal extension has no further proper correcting extension. We
+want such an endpoint with as few states as possible. More retained
+independent checks mean fewer states. The following are project
+questions, denoted Q94a and Q94b.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item Does optimizing over \emph{all} admissible deletions from a random
+starting code remove the logarithmic loss of a random path? What is
+the distribution of the largest terminal rank?
+\item When no nonzero error of weight at most $s$ has zero syndrome,
+what can errors of weight at most $k$ cover inside a prescribed
+syndrome subspace, for $s\ge3k$?
+\end{enumerate}
+Sections~\ref{sec:model}--\ref{sec:path} address the first question.
+Sections~\ref{sec:slice}--\ref{sec:layers} address the second. The
+answers constrain two methods of construction. They leave open the
+minimum size of a maximal pure code optimized over all initial
+designs for general fixed error counts $t\ge3$.
+
+\clearpage
+\section{Models, extensions and certificates of maximality}\label{sec:model}
+Fix a prime power $q$ and a positive integer $t$. Put $s=2t$ and
+let $n$ grow. At each site there are $\nu$ nonzero labels.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item For shifts, labels belong to $\Fq^n$ and $\nu=q-1$.
+The syndrome map is a full-rank linear map, and the classical
+code is its kernel. For the quantum shift model take the complex
+span of the corresponding computational basis vectors.
+\item For Paulis, labels are $(x,z)\in\Fq^{2n}$ and $\nu=q^2-1$.
+Pair them with a basis of a totally isotropic space for the form
+$[(x,z),(u,v)]=z\cdot u-x\cdot v$. These pairings are the syndrome.
+Fix compatible stabilizer eigenvalues.
+\end{itemize}
+Weight counts nonzero sites. With $r$ independent field checks, the
+cardinality or complex dimension is $q^{n-r}$. The syndrome sectors
+have equal size. For Paulis use all field multiples of each row with
+a nontrivial additive character. This detects each field pairing.
+Averaging the characters of the stabilizer gives projectors of trace
+$q^{n-r}$ since every nonidentity Pauli has zero trace
+\cite{Gott,Ketkar}. An error carries the initial sector onto the
+whole sector indicated by its syndrome.
+
+Call a check space pure if all nonzero labels of weight at most $s$
+have nonzero syndrome. This is equivalent to distinct syndromes through
+weight $t$, by splitting supports. By Knill--Laflamme \cite{KL},
+every nonidentity error up to weight $s$ has zero compression on any
+correcting extension of the pure code. Indeed the scalar is fixed by
+restriction to the original sector. Thus coverage of every syndrome
+through weight $s$ excludes any new orthogonal direction. For classical
+codes this is the usual translate argument.
+
+A missed nonzero point entails a whole missed projective line of
+nonzero multiples. Quotient by that line to get a pure extension.
+This deletes one check after a basis change. More generally every
+pure subspace of the initial checks is reachable by a chain of such
+steps, since each intermediate check space contains the final one.
+The terminal subspaces are precisely the pure, covering ones.
+Maximality is against arbitrary correcting extensions. The optimization
+here ranges over endpoints obtained by field-linear check deletion.
+
+\clearpage
+\section{The optimal rank and the number of choices}\label{sec:law}
+All unmarked logarithms are natural. Set
+\[
+ D=\sum_{i=1}^{s}\binom ni\nu^i,\qquad L=\log D,\qquad
+ j=\left\lfloor\log_q(D/L)+\tfrac12\right\rfloor .
+\]
+Choose a uniformly random pure check space of rank $a$, totally
+isotropic for Paulis, where for fixed $\eps>0$ and $A\ge1$
+\[
+ (1+\eps)\log_q D\le a\le C L^A
+\]
+with $C$ fixed. Let $X_r$ count terminal $r$-subspaces inside it
+and $R_*=\max\{r:X_r>0\}$. Use the following parameters at rank $r$.
+\[
+ N=q^r,\quad M=\frac{N-1}{q-1},\quad \lambda=D/N,\quad
+ \rho=e^{-\lambda},\quad \mu=M\rho,\quad
+ G_r=\prod_{i=0}^{r-1}\frac{q^a-q^i}{q^r-q^i}.
+\]
+Write $g_r=\log G_r$ and
+$\theta_r=G_r\exp[-\lambda/(q-1)-\mu]$.
+Here $G_r$ counts subspaces by counting ordered independent tuples.
+
+\begin{theorem}[Optimal deletion]\label{th:opt}
+With probability tending to one, $R_*\in\{j-1,j\}$. Uniformly along
+the allowed sequences,
+\[
+ \pr(R_*=j)=1-e^{-\theta_j}+o(1),\qquad
+ \pr(R_*=j-1)=e^{-\theta_j}+o(1).
+\]
+If $\theta_j\to\theta<\infty$, then $X_j\Rightarrow\Pois(\theta)$.
+If $\theta_j\to\infty$, then $X_j/\theta_j\to1$ in probability.
+Thus even the smallest terminal code obtainable by these deletions
+has size $\Theta(q^n L/D)$ with high probability.
+\end{theorem}
+
+For $a=\lceil2\log_q D\rceil$, $g_j\sim L^2/\log q$. At the
+nondegenerate window $\mu\sim g_j$, hence
+\[
+ \lambda=L-3\log L+\log\!\left(\frac{\log q}{q-1}\right)+o(1).
+\]
+This last expansion locates the scale. Use the exact $\theta_j$ for
+the transition probability. The uniform random path instead has its
+transition at $\mu$ of constant order, as proved again in
+Section~\ref{sec:path}. The two experiments can differ by one check
+with probability tending to one.
+
+\clearpage
+\section{A relative probability estimate}\label{sec:joint}
+A uniform frame of $a$ rows gives a coefficient space $\Fq^a$.
+Each $r$-dimensional subspace $V$ of coefficients induces a surjection
+$\pi_V:\Fq^a\to\Fq^r$ on syndromes by choosing a basis of $V$.
+Choices of basis have no effect on coverage. Put
+$\delta(V,W)=r-\dim(V\cap W)$.
+
+\begin{lemma}[Joint coverage]\label{lem:rare}
+Work with a full-rank uniform frame, isotropic if appropriate, before
+conditioning it on purity. Let $b\ge1$ and $P\ge2$ be fixed, assume
+$cL\le\lambda\le C' L$ with $c>0$, and set
+$B=(P+8)(b+2)$. Call a pair far if $q^{\delta(V,W)}\ge L^B$.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item For $b$ pairwise far projections, require purity in $b_0$ of them
+and coverage of any specified lists of projective target lines in
+the $b$ projections. Write $m$ for the total number of listed lines,
+counting their projections, with no repetitions within a projection.
+If $m\rho=O(L^P)$, the probability is
+\[
+ (1+o(1))\exp[-b_0\lambda/(q-1)-m\rho].
+\]
+\item If just one pair is not far, the spaces are distinct and
+$\mu=O(L^P)$, the probability of full coverage in all $b$ projections
+is at most $(1+o(1))\exp(-b\mu)$.
+\end{enumerate}
+All errors are uniform in the stated choices.
+\end{lemma}
+The lemma concerns a probability as small as $\exp(-O(L^P))$.
+An additive Poisson approximation for the number of missed lines would
+not give this precision. We use two inclusion-exclusions. The first
+organizes dependencies among sparse input labels. The second cancels
+missed targets. Keeping the first error as a function of the selected
+targets is essential.
+
+We give the proof for independent uniform entries first, postponing
+the change of measure to Section~\ref{sec:frame}. In this model the
+syndromes of independent source vectors are independent uniform vectors.
+This remains true for the unconstrained symplectic pairing.
+
+\clearpage
+\section{First sieve and the cancellation of isolated labels}\label{sec:greedy}
+Let $\cE$ contain one representative of every line of nonzero
+source errors of weight at most $s$. Put $H=|\cE|=D/(q-1)$ and fix
+any total order on $\cE$. For any forbidden set $T\subseteq\Fq^a$
+of relative size $p$, let $F(T)$ be the probability that every
+representative avoids $T$. Our applications use scalar-invariant sets.
+
+For an independent subset $J\subseteq\cE$ let $C(J)$ consist of
+the sources outside $J$ lying in the span of the \emph{earlier}
+members of $J$. Prescribing the syndromes on $J$ determines those
+on $C(J)$. We have exactly
+\begin{equation}\label{eq:sieve}
+ F(T)=\sum_{J\ {\rm independent}}(-1)^{|J|}
+ \pr(J\text{ hits }T\text{ throughout},\ C(J)\text{ avoids }T).
+\end{equation}
+Indeed group ordinary inclusion-exclusion subsets by the basis
+obtained by scanning them greedily in order. Each group is precisely
+$J$ together with any subset of $C(J)$. Summation gives
+\eqref{eq:sieve}, including the empty basis. This is a direct
+finite-field sieve, related to arrangements \cite{BE}.
+
+\paragraph{Removing the main exponential.}
+Introduce a formal variable $z$ multiplying each hit in $J$ in
+\eqref{eq:sieve}, i.e.\ multiply each summand by $z^{|J|}$. Multiply
+this polynomial by $\exp(zHp)$ and call the coefficient of $z^d$
+$A_d(T)$. Thus
+\[
+ F(T)=e^{-Hp}\sum_{d\ge0} A_d(T),\qquad A_0(T)=1.
+\]
+Sample $d$ independent uniform sources $e_i$ with replacement and
+independent uniform vectors $y_i\in\Fq^a$. Then
+\begin{equation}\label{eq:dummy}
+ A_d(T)=\frac{H^d}{d!}\E\left[
+ \prod_{i=1}^d\ind_T(y_i)
+ \sum_{I\subseteq[d]}(-1)^{|I|} B_I(T)\right],
+\end{equation}
+where $B_I$ is zero for dependent selected sources and otherwise
+is the indicator that the values on $C(\{e_i:i\in I\})$ computed
+from those $y_i$ avoid $T$. Independence forbids duplicate selected
+sources. For $|I|=l$ each basis occurs in $l!$ orders and the other
+$d-l$ entries give $p^{d-l}$. This proves the identity.
+
+\clearpage
+\section{How small are the remaining coefficients?}\label{sec:small}
+If some $e_i$ has weight $s$ and its support is disjoint from all
+other sampled supports, toggle $i$ in \eqref{eq:dummy}. Independence
+is unaffected. No new eligible source can involve $e_i$, since a
+combination using it and a nonzero disjoint contribution has weight
+greater than $s$. Alone it gives just its own projective point, which
+is never an earlier consequence. Thus the inner sum vanishes pointwise
+in all $y_i$ and all $T$.
+
+For $d\ge1$ the probability that no such index exists is at most
+\begin{equation}\label{eq:bad}
+ d!\,2^d (C_s d/n)^{d/2},
+\end{equation}
+where constants can depend also on $q$. Indeed, order each connected
+component of the support-intersection graph from a root along a
+spanning tree. Every singleton must be short and every nonroot must
+meet earlier supports. These require at least $d/2$ exceptional
+draws. For each fixed ordering and choice of exceptional positions,
+the conditional probability at each marked draw is $O_s(d/n)$ by
+symmetry and the fraction of short sources. Take a union bound.
+
+\paragraph{Truncations.}
+Index the listed target lines by a set $\cL$ of size $m$.
+For $S\subseteq\cL$ let $T(S)$ be the union of the inverse images
+of the nonzero vectors on the selected lines, together with the
+required inverse images of zero. Write $p(S)$ for its relative size.
+The desired probability is
+\[
+ \sum_{S\subseteq\cL}(-1)^{|S|} F(T(S)).
+\]
+We will use the two consecutive Bonferroni cutoffs $K,K+1$,
+$K=\lceil L^{P+2}\rceil$, interpreting a cutoff past $m$ as $m$.
+Below, $|S|\le K+1$ implies $Hp(S)=O(L^{P+3})$.
+Put $J_0=\lceil L^{P+5}\rceil$. From \eqref{eq:dummy},
+$|A_d|\le(2Hp)^d/d!$, so truncating after $J_0$ costs at most
+$\exp(-\Omega(J_0\log L))$ per $S$. Even after summing over
+$\exp(O(KL))$ choices this is negligible. The estimate
+\eqref{eq:bad} will be used for the retained terms with $d>0$.
+
+\clearpage
+\section{Accounting for overlapping target sets}\label{sec:overlap}
+Write $x_\ell=\ind_{\{\ell\in S\}}$. Each inverse image of a nonzero
+line has relative size $(q-1)/N$ and each zero fiber has size $1/N$
+in relative units. Intersecting fibers from a pair of projections has
+relative size at most $1/(Nq^\delta)$ per pair of output vectors:
+the joint map has rank $r+\delta$. Inclusion-exclusion of this
+\emph{union of fibers} gives
+\[
+ -Hp(S)=-b_0\lambda/(q-1)-\lambda |S|
+                  +\beta e(S)+\Delta(S).
+\]
+For pairwise far spaces $e=0$. In the one-close-pair case we require
+no purity, and omit in each of these two projections every target
+line whose restriction to the common row space is zero. This loses
+at most $2(Q-1)/(q-1)$ lines, with $Q=q^\delta<L^B$, hence changes
+$m\rho$ by $o(1)$ since $\rho\le e^{-cL}$. Discarding requirements
+gives an upper bound.
+
+Each projective point of the common dual space now has $Q$ lifts in
+each list. A pair of lifts has intersecting inverse images exactly
+when the base points agree. There are $q-1$ compatible pairs of
+nonzero vectors in that case, so $\beta=\lambda/Q$ and $e(S)$ is
+the number of induced edges in disjoint complete bipartite graphs
+$K_{Q,Q}$. Here $Q\ge2$.
+
+\paragraph{All other intersections.}
+The remainder $\Delta$ is a multilinear polynomial of degree at most
+$b$ in the membership bits. Every intersection contributing to it
+contains a far pair, and uses at most one test per projection. Its
+absolute coefficient sum evaluated on a set $S$ obeys
+\begin{equation}\label{eq:delta}
+ \Delta^+(S)\le C_b L^{1-B}(1+|S|)^b .
+\end{equation}
+Indeed each nonempty intersection costs at most $C_b\lambda/L^B$
+after multiplication by $H$. This estimate includes constant terms.
+For $|S|\le K+1$ replace $e^\Delta$ by its Taylor polynomial through
+$K$. The absolute error is $\exp(-\Omega(K\log L))$. In using this
+bound the other factors will be summed with their weights, as shown
+in Section~\ref{sec:sign}.
+
+\clearpage
+\section{The contribution of one close pair}\label{sec:close}
+We require coefficient bounds after evaluating the membership bits.
+A monomial requiring a set $U$ of vertices to be selected has weight
+$w^{|U|}$, counting a vertex just once. For $0\le w\le4\rho$,
+expand
+\[
+ e^{\beta e(S)}
+ =\prod_{\{i,j\}\ {\rm edges}}\big[1+(e^\beta-1)x_i x_j\big].
+\]
+Every term is nonnegative. The total of the coefficients of the
+nonempty edge choices, multiplied by the weights of their sets of
+endpoints, is $o(1)$.
+
+Indeed within one bipartite component this total is at most
+\[
+ \sum_{i,j=1}^{Q}\binom Qi\binom Qj w^{i+j}
+                     \exp(\lambda ij/Q).
+\]
+Choose the active vertices and then overcount by allowing all
+subsets of their edges. The $i=j=1$ term is at most
+$(4Q)^2\exp(-3\lambda/2)$, since $Q\ge2$. For $i+j\ge3$ use
+$ij/Q\le(i+j)/2$. The sum is $O((4Q)^3e^{-3\lambda/2})$ by a
+geometric series. There are at most $N$ components and
+$Ne^{-\lambda}=O(L^P)$ in this case, so multiplication over
+components proves the assertion. No independence among the projected
+covering events has been assumed.
+
+From now on retain only terms with at most $K+1$ endpoints. This is
+exact for sets $|S|\le K+1$. For the far case the expansion consists
+only of its constant term. Denote the resulting polynomial by $E(S)$.
+For $w=2\rho$, which is eventually below one,
+\begin{equation}\label{eq:edge}
+ \sum_{S\subseteq\cL}w^{|S|}E(S)
+ \le (1+w)^m(1+o(1)).
+\end{equation}
+To see this, the normalized weights select each vertex independently
+with probability $w/(1+w)\le w$. In particular the Taylor error of
+Section~\ref{sec:overlap}, summed for $|S|\le K+1$ with weights
+$\rho^{|S|} E(S)$, is negligible even compared to $e^{-m\rho}$.
+At these sizes $\sum_{d\le J_0}|A_d|=1+o(1)$ by
+\eqref{eq:bad} and \eqref{eq:dummy}, uniformly.
+
+\clearpage
+\section{A bound for the signed sum}\label{sec:sign}
+Write $P_\Delta=\sum_{i=0}^K \Delta^i/i!$. In the algebra of membership
+bits, a term specifies a set $U$ of required vertices and a set $V$
+of excluded vertices. Delete contradictory terms. Products take unions
+of the respective sets. For each expansion take its absolute mass
+to mean the sum of absolute coefficients weighted by
+$w^{|U|}$, $w=2\rho$. The sets $V$ have no cost for this mass.
+This definition is applied to the indicated expansions, before any
+cancellation. We show
+\begin{equation}\label{eq:mass}
+ E P_\Delta \sum_{d\le J_0} A_d(T(S))=1+\mathcal R(S),
+ \qquad \text{absolute mass of }\mathcal R=o(1).
+\end{equation}
+All excluded sets in this expansion have size bounded by a fixed
+polynomial in $L$.
+
+\paragraph{Adding an overlap term.}
+Given required vertices $U$ already selected, the extra weight for a
+monomial requiring $U'$ is $w^{|U'\setminus U|}$. Equivalently include
+$U$ and sample every other vertex independently with probability $w$.
+For $|U|\le K+1$, the expected absolute majorant of the $i$th power
+of $\Delta$, $1\le i\le K$, is at most
+\[
+ (C_b L^{1-B})^i
+   \E(1+|U|+Z)^{bi}
+ \le \big[C'_b L^{1-B}(1+K+mw+bK)^b\big]^i ,
+\]
+where $Z\sim\operatorname{Bin}(m,w)$. We used
+$\|Z\|_l\le C(mw+l)$ for integers $l\ge1$, from the exponential
+moment at $l/(mw+l)$ and $x^l\le(l/(eu))^l e^{ux}$ for $u>0$.
+The bracket is $o(1)$ by the choice of $B$. Thus the nonconstant
+part of the Taylor expansion in powers of $\Delta$ adds mass $o(1)$,
+also when $\Delta$ contains a constant. Each resulting term requires
+at most $(b+1)(K+1)$ vertices. The edge bound and this calculation
+establish \eqref{eq:mass} for $d=0$.
+
+\clearpage
+\section{Completing the second sieve}\label{sec:sum}
+\paragraph{Adding a coefficient $A_d$.}
+For fixed sampled $y_i$, each hit in \eqref{eq:dummy} is either
+automatic, impossible, or a disjunction of at most $b$ membership
+bits. Expand a disjunction as the disjoint cases of its first selected
+bit, excluding all earlier bits. Every avoidance in $B_I$ only excludes
+vertices or gives a zero term. All relevant source vectors in a span
+are supported on at most $sd$ sites, so at most $O_b((1+sd)^s)$
+extra exclusions arise from this span. This bound counts actual
+weight-limited vectors, independently of the dimension of the span.
+
+Given $U$ required so far, overcount by dropping exclusions for the
+mass bound. For a single hit sum over all possible witnessing tests.
+For $d$ hits use the independent sampling of additional bits just
+described and the independent uniform $y_i$. The resulting expected
+weight is at most
+\[
+ \E\left[\left(\frac{b+(q-1)(|U|+Z)}{N}\right)^d\right].
+\]
+By \eqref{eq:bad}, \eqref{eq:dummy} and the same moment bound,
+the additional mass factor is at most
+\[
+ \left[C''_b\sqrt{d/n}\,\lambda(1+|U|+mw+d)\right]^d .
+\]
+The sum for $1\le d\le J_0$ is $o(1)$. This proves \eqref{eq:mass}.
+
+\paragraph{Signed evaluation.}
+A consistent term sums with weights $(-\rho)^{|S|}$ over all $S$ to
+$(-\rho)^{|U|}(1-\rho)^{m-|U|-|V|}$. Relative to $(1-\rho)^m$
+its absolute value is at most $(1+o(1))w^{|U|}$, since $|V|$ is
+polylogarithmic. Extending either cutoff to all $S$ for the truncated
+expansion costs at most $2^{-K}(1+2\rho)^m(1+o(1))$ in absolute value:
+use twice the weight and \eqref{eq:mass}. This is $o(e^{-m\rho})$.
+Both Bonferroni bounds therefore give
+$e^{-b_0\lambda/(q-1)}(1-\rho)^m(1+o(1))$ in the independent model
+for the tests retained. Finally $m\rho^2=o(1)$. For the close pair this yields the stated upper bound after the omissions.
+
+\clearpage
+\section{Isotropy, full rank and purity of the seed}\label{sec:frame}
+In the Pauli case start with unconstrained entries. The two columns at
+site $i$ are independent uniform $u_i,v_i\in\Fq^a$. Up to a sign,
+isotropy imposes
+\[
+ \sum_i (u_i v_i^T-v_i u_i^T)=0.
+\]
+A nontrivial character on the additive space of alternating matrices
+is specified by a nonzero alternating matrix $C$ using upper-triangular
+coordinates and a fixed nontrivial character of the field. Its mean
+on one summand is $\E\chi(u_i^TCv_i)=q^{-\rank C}$ by averaging over
+$v_i$. Use zero diagonal also in characteristic two. Consequently
+on $n'$ independent sites the ratio of the mass at \emph{any} matrix
+to uniform mass differs from one by at most
+$q^{a(a-1)/2-n'}$. This is $\exp(-\Omega(n))$ when
+$n'\ge n/2$. In particular conditioning on isotropy changes any
+event on at most half the sites by a relative $\exp(-\Omega(n))$.
+
+Apply this observation \emph{before} the two sieves are summed.
+In \eqref{eq:sieve} a basis of size $l$ only inspects $sl$ sites,
+including all its earlier consequences. In the independent model
+the sum of absolute terms for that size is bounded by $(Hp)^l/l!$.
+For $l>n/(2s)$ use the crude conditioning factor
+$O(q^{a(a-1)/2})$. Since $Hp=O(L^{P+3})$, the total change in
+each truncated target test is $\exp(-\Omega(n))$. The number of
+target tests is at most $\exp(O(KL))$. Full-rank failure costs
+at most $q^{a-n}$ before any conditioning by a union bound over
+nonzero row combinations, still negligible after isotropy. This
+proves Lemma~\ref{lem:rare} in both frame models.
+
+For the seed itself the probability of a nonzero short label mapping
+to zero is $O(H q^{-a})=o(1)$ by the local marginal estimate. A pure
+projection implies seed purity. Thus any estimate requiring at least
+one pure projection changes by a relative $1+o(1)$ on conditioning
+the seed to be pure. Upper bounds without that requirement are
+multiplied by at most $1+o(1)$. Full-rank frames induce uniform
+row spaces since each has the same number of ordered bases.
+
+\clearpage
+\section{Counting terminal subspaces}\label{sec:count}
+Suppose $r=j$ or $j-1$ and $\mu\le C_0 g_r$ for a fixed constant
+$C_0$. Here $\lambda=\Theta(L)$, and the product for $G_r$ gives
+\[
+ g_r=r(a-r)\log q+O_q(1)=\Theta(a L)
+\]
+since $\prod_{i\ge1}(1-q^{-i})>0$. Use $P=A+2$. Lemma~\ref{lem:rare}
+implies $\E X_r=(1+o(1))\theta_r$. For the $b$th falling factorial
+moment, almost all ordered tuples of distinct candidates are pairwise
+far, and these contribute $(1+o(1))\theta_r^b$.
+
+Indeed each space has at most $\exp(O_b(a\log L))=G_r^{o(1)}$ close
+neighbors. For $\delta=O_b(\log L)$ choose a codimension-$\delta$
+subspace inside it as the intersection, then $\delta$ additional
+vectors. This proves the count. Join close pairs in a tuple by edges.
+With $l<b$ connected components there are at most
+$G_r^{l+o(1)}$ tuples by choosing roots and using spanning trees.
+Take one edge and one representative from each of the other
+components. These $l+1$ spaces have precisely one close pair.
+Discarding all purity requirements and all other projections, the
+second part of Lemma~\ref{lem:rare} bounds the total contribution by
+\[
+ (1+o(1))\exp\big((l+o(1))g_r-(l+1)\mu\big).
+\]
+If $\theta_r$ has a positive finite limit then
+$\mu=g_r-O(L)$, so these contributions vanish. The factorial
+moments yield the Poisson limit. If $\theta_r\to0$ use the first
+moment. For $\theta_r\to\infty$ take $b=2$. The close contribution
+divided by $\theta_r^2$ is at most
+$\exp(-g_r+o(g_r)+2\lambda/(q-1))=o(1)$, proving concentration.
+
+At $j-1$, $\lambda\ge\sqrt q\,L$ gives $\mu=o(1)$ and
+$\theta_{j-1}\to\infty$. In particular terminal subspaces at this
+rank exist with high probability.
+
+\clearpage
+\section{Excluding all higher terminals}\label{sec:upper}
+No rank with $N>D+1$ can cover. Among the remaining ranks
+$r\ge j$, all have $g_r=\Theta(aL)$ and $\lambda\le\sqrt q\,L$.
+If $\lambda\ge L/(4s)$ and $\mu>3g_r$, test only
+$\lceil 2g_r/\rho\rceil$ lines in each single candidate. Such a
+list exists. Lemma~\ref{lem:rare} and the union bound give probability
+at most $(1+o(1)) e^{-g_r}$ that any candidate covers. For $r>j$
+one has $\lambda\le L/\sqrt q$ and $\mu$ grows exponentially in $L$.
+Thus the test covers the entire higher range with
+$\lambda\ge L/(4s)$, also treating the remaining case at $j$.
+
+\paragraph{Smaller $\lambda$.}
+Work first under independent entries at one projection. A given line
+is missed with probability at least $(1-2p)^H$, where $p=(q-1)/N$.
+To verify this, join source events meeting in a site. The maximum
+neighborhood size is at most $s^2 H/n$. Conditional on avoidance
+of any subset of other events the hit probability is at most $2p$:
+induct on the size of the subset, conditioning first on the nonneighbors
+and then using the union bound and induction to lower-bound the
+remaining denominator by $1-2ps^2H/n$. Nonneighbors jointly use
+disjoint sites from the given event. This also proves positivity.
+
+In fact the proof gives the sharper conditional bound
+$p/(1-2ps^2H/n)$. Multiplying the successive avoidance probabilities
+and using $Hp^2=o(1)$, $\lambda^2/n=o(1)$ gives
+$\E h\ge M\exp(-\lambda-o(1))$ for the number $h$ of missed lines.
+Changing one site changes the count by at most $2sH/n$. Bounded
+differences gives
+\[
+ \pr(h=0)\le \exp[-\Omega(n e^{-2\lambda-o(1)}/\lambda^2)].
+\]
+Indeed the successive conditional expectation increments have
+conditional ranges of length at most $2sH/n$. Applying the exponential
+moment bound for a bounded centered variable to each increment gives
+the stated estimate. The resulting exponent
+in magnitude is at least $\Omega(n^{1/2}/L^2)$ for $\lambda<L/(4s)$,
+since $L=s\log n+O(1)$. Isotropy costs $\exp(O(a^2))$ and the union
+bound costs $\exp(O(aL))$ times $O(L)$ ranks. Both are absorbed.
+Combining with Section~\ref{sec:count} proves Theorem~\ref{th:opt},
+using subsequences if $\theta_j$ oscillates.
+
+\clearpage
+\section{Comparing a uniform path with the optimum}\label{sec:path}
+We spell out the comparison with \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R105}{R105}. For any fixed number $b'$
+of specified missed lines and $j\le r\le a$, a uniform pure frame of
+rank $r$ satisfies
+\begin{equation}\label{eq:few}
+ \pr(\text{all }b'\text{ missed})=\rho^{b'}(1+O(L^3/\sqrt n)).
+\end{equation}
+Indeed use the first sieve with $p=(1+(q-1)b')/N$, then divide by
+the result for zero alone. The isolated-label bound
+\eqref{eq:bad} with $d\le\lceil L^2\rceil$ gives total relative
+error $O(L^2/\sqrt n)$, and the factorial tail and frame estimates
+apply as before. This gives the indicated weaker bound as well.
+
+At each step choose uniformly among the available single deletions.
+For a uniform pure space at rank $r>j$, biasing by $h/\E h$ before
+the step gives the uniform pure law at $r-1$. Each edge then has the
+same mass, and every lower space $V$ has the same number of lifts.
+They correspond to lines modulo $V$ in the ambient space, or in
+$V^\perp$ for isotropic lifts. All lifts preserve purity. Hence
+without bias the one-step total variation error, including premature
+stopping, is at most $\sqrt{\Var h}/(2\E h)$.
+By \eqref{eq:few} its square is $O(1/\mu+L^3/\sqrt n)$.
+Above $j$, $\mu$ is exponentially large in $L$, so these errors sum
+to $o(1)$ over the polylogarithmically many steps. At $j$,
+\eqref{eq:few} gives $\pr(h=0)=e^{-\mu}+o(1)$ by factorial moments
+for bounded $\mu$ and the second moment otherwise. The expected number
+of missed planes is $O(N^2\rho^{q+1})=o(1)$ since
+$(q+1)/\sqrt q>2$. Thus the path stops at $j$ or $j-1$ with high
+probability.
+
+In particular if $\mu_j$ tends to infinity while
+$\mu_j=o(g_j)$, exhaustive choice improves the rank by exactly
+one with high probability. The dimension or cardinality is smaller
+by a factor $q$. This compares outputs from the same random seed,
+by the union bound on the two high-probability conclusions.
+
+\clearpage
+\section{The integer window is attainable}\label{sec:integer}
+For $a=\lceil2\log_q D\rceil$ we justify the scale on
+page~\pageref{sec:law} and the existence of nondegenerate sequences.
+At $\theta_j\to\theta\in(0,\infty)$ one has
+$\mu_j=g_j-\lambda/(q-1)-\log\theta+o(1)\sim L^2/\log q$.
+Use $\log N=L-\log\lambda$ and
+$\log\mu=\log N-\log(q-1)-\lambda+o(1)$, first to get
+$\lambda\sim L$, then to get the displayed expansion in
+Section~\ref{sec:law}.
+
+Conversely choose integers $r$ tending to infinity such that
+$2\log_q(r\log q)$ is bounded away from integers. For example round
+$q^{h+1/4}/\log q$ to the nearest integer as the integer $h$ grows.
+Put $u=r\log q$. Vary the length so that
+\[
+ D/q^r=u-2\log u+v,\qquad v\text{ in a fixed bounded interval}.
+\]
+The attainable mesh in $v$ is $O(u/n)$ by the degree-$s$ volume
+polynomial. Throughout such an interval the ceiling defining $a$ is
+constant for large $r$, and $j=r$. Uniformly on it
+\[
+ \frac{\log\theta_r}{u^2}
+ =\frac1{\log q}-\frac{e^{-v}}{q-1}+o(1).
+\]
+Take endpoints giving opposite signs. Consecutive changes in
+$\log\theta_r$ are $O(u^3/n)=o(1)$, so every fixed real limiting
+logarithm occurs. Choosing instead $\lambda=u-\log u+o(1)$ realizes
+the full one-check advantage in Section~\ref{sec:path}.
+
+\paragraph{Numerical scale.}
+For $q=2$, $s=6$, the data file \sfile{syndrome_windows.json} brackets
+zero in $\log\theta_r$ between lengths $n-1$ and $n$. Two examples
+for the Pauli model are
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$r$&$a$&$n$&$\log\theta_r(n-1)$&$\log\theta_r(n)$\\
+\midrule
+128&269&5,465,314&$-0.07385$&$1.00825$\\
+256&527&16,343,917,511,450&$-2.779\cdot10^{-6}$&$1.533\cdot10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are evaluations of the asymptotic parameter. No accuracy
+bound for the probability at those finite lengths is asserted.
+
+\clearpage
+\section{A deterministic question about partial coverage}\label{sec:slice}
+We now use binary labels with $w=1$ bit per site for shifts or
+$w=2$ bits for all Paulis. Let $s,k$ be arbitrary fixed positive
+integers with $s\ge3k$. The arguments also apply to odd $s$, with
+$s$ simply a forbidden weight cutoff. Let $P$ be a syndrome map
+with no nonzero kernel vector of weight at most $s$, with commuting
+rows required in the Pauli case. For an $m$-dimensional subspace $U$
+of its image, put
+\[
+ B=2^m,\qquad T=\{u\in U\setminus\{0\}:\ u=P(e),\
+                                    1\le\wt(e)\le k\}.
+\]
+Write $F_w(m;s,k)$ for the maximum of $|T|$, allowing any length and
+any ambient syndrome dimension. The length is not prescribed in this
+extremal problem.
+
+\begin{theorem}[Partial coverage]\label{th:slice}
+For all sufficiently large $m$, if $3k\le s<4k$, then with
+$b=\lfloor s/4\rfloor$ and $d=k-b-1$,
+\[
+ \boxed{F_w(m;s,k)=2^{m-1}+2^{wd}-1.}
+\]
+If $s\ge4k$, put $h=\lfloor s/(2k)\rfloor$. Then
+\[
+ F_w(m;s,k)=\Theta_{s,k,w}(2^{m/h}).
+\]
+The constructions can be made at length $O_{s,k,w}(2^m)$.
+\end{theorem}
+
+For $(s,k)=(6,2)$ this gives $B/2$ nonzero targets out of $B-1$.
+The shift from a half-density answer to a smaller power at $s=4k$
+arises because an equality of two sums of $k$-errors on each side
+must then be an equality of the original error labels. The additive
+term in the first range can also be necessary. At $(s,k)=(15,5)$
+the exact excess above $B/2$ is one for shifts and three for Paulis.
+
+This question is motivated by the use of pairs in the two-error
+construction of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R104}{R104}. For three-error correction one might try to
+represent the axes of a direct sum by independent pairs. The theorem
+and Section~\ref{sec:layers} describe an obstruction to this approach.
+
+\clearpage
+\section{Small labels in one coset}\label{sec:energy}
+The following consequence of hypercontractivity will be used at two
+different scales. We include a proof to make the constants and weight
+convention explicit.
+
+\begin{lemma}\label{lem:energy}
+If $2hl\le s$ for an integer $h\ge2$, at most
+$(2h-1)^{wl}B^{1/h}$ labels of weight at most $l$ have syndrome
+in any one coset of $U$.
+\end{lemma}
+\begin{proof}
+Let $A$ be the set of such labels. Count ordered sums of $h$ members,
+allowing repetitions. The syndrome sums lie in one coset. Cauchy--Schwarz
+gives at least $|A|^{2h}/B$ ordered pairs of sums with equal syndrome.
+Their difference has weight at most $2hl\le s$, so they coincide
+as labels. For uniform $x$ on the full binary label space let
+$f(x)=\sum_{v\in A}(-1)^{v\cdot x}$. Orthogonality counts these pairs
+as $\E f^{2h}$, and $\E f^2=|A|$. The ordinary Boolean degree is at
+most $wl$, allowing both bits at a Pauli site.
+
+For real multilinear polynomials of degree at most $D'$ on independent
+uniform signs the usual even-moment bound gives
+$\|f\|_{2h}^2\le(2h-1)^{D'}\|f\|_2^2$. Indeed write
+$f=g+\epsilon u$ in the last sign. Expansion and
+$\binom{2h}{2i}\le\binom hi(2h-1)^i$ give
+$\E_\epsilon f^{2h}\le(g^2+(2h-1)u^2)^h$ pointwise.
+The coefficient inequality follows by taking successive ratios.
+Minkowski gives $\|f\|_{2h}^2\le\|g\|_{2h}^2+
+(2h-1)\|u\|_{2h}^2$. Induct on the number of signs using degrees
+$D'$ and $D'-1$, with constants immediate. Consequently
+\[
+ |A|^{2h}/B\le (2h-1)^{hwl}|A|^h ,
+\]
+as claimed.
+\end{proof}
+
+Taking $l=k$ proves the second upper bound in
+Theorem~\ref{th:slice}. In the first range every $u\in T$ has a
+unique representing label $e(u)$. If $u,v,u+v\in T$ then
+\begin{equation}\label{eq:localadd}
+ e(u+v)=e(u)+e(v)
+\end{equation}
+because the three weights total at most $3k\le s$.
+
+\clearpage
+\section{A dense part lies in a hyperplane coset}\label{sec:dense}
+Assume $3k\le s<4k$. Keep $b=\lfloor s/4\rfloor$, $d=k-b-1$.
+By Lemma~\ref{lem:energy} with $h=2$, only $O(\sqrt B)$ elements of
+$T$ have representing weight at most $b$. Write $A$ for the remaining
+elements. Constants throughout depend only on $s,k,w$.
+
+For any $g\in A$ one has
+\begin{equation}\label{eq:inter}
+ |T\cap(T+g)|=O(\sqrt B).
+\end{equation}
+For $x,x+g\in T$ the two labels agree outside $\supp e(g)$, by
+\eqref{eq:localadd}. On these sites of $e(g)$ at least one label is
+nonzero at each site. The common outside part thus has weight at most
+$k-\lceil(b+1)/2\rceil\le b$, the last inequality following from
+$b\ge\lfloor3k/4\rfloor$. Fixing the part of $e(x)$ on $\supp e(g)$
+leaves the outside syndrome in one coset of $U$. There are at most
+$2^{wk}$ choices for the fixed part, so the lemma proves
+\eqref{eq:inter}.
+
+Suppose $|T|>B/2$. Then $|A|>B/2-O(\sqrt B)$. There are no
+$u,v,u+v\in A$ for large $B$, since otherwise $T,T+u,T+v$ have
+union of size at least $3|T|-O(\sqrt B)>B$. Consequently
+$A+A$ misses $A$. We record the short argument identifying its shape.
+For $z=u+v\in A+A$ the sets $A+u,A+v$ lie inside $A+A$, so
+\[
+ |A\cap(A+z)|\ge 2|A|-|A+A|>|A|/2
+\]
+as $|A|>2B/5$. For two such $z$ the corresponding intersections
+overlap inside $A$. This proves closure of $A+A$ under addition.
+Its size is between $|A|$ and $B-|A|$, so it is an index-two
+subgroup $W$. The other coset $C$ contains $A$ and satisfies
+$|C\setminus A|=O(\sqrt B)$.
+
+\clearpage
+\section{The exact excess over half}\label{sec:excess}
+We show that $|T\cap W|\le 2^{wd}-1$. Otherwise the distinct
+nonzero errors for these points include $p=wd+1$ independent binary
+labels $v_1,\ldots,v_p$. Write $g_i=P(v_i)\in W$ and let $J$ be the
+union of their supports. It has size at most $pk$, independent of $m$.
+
+For all but $O(2^p\sqrt B)$ points $x$ of $C$, every translate
+$x+\sum_{i\in I}g_i$, $I\subseteq[p]$, lies in $A$.
+Along paths adding one generator at a time, \eqref{eq:localadd}
+forces
+\[
+ e\left(x+\sum_{i\in I}g_i\right)=e(x)+\sum_{i\in I}v_i .
+\]
+If different subsets give the same translate, this already contradicts
+independence. Furthermore, only $O(2^{wpk}\sqrt B)$ choices of $x$
+can have $\wt(e(x)|_{J^c})\le b$. Indeed fix its inside part and
+use Lemma~\ref{lem:energy} in the appropriate coset for the outside.
+Hence an $x$ exists with all the translates in $A$ and at least
+$b+1$ occupied sites outside $J$.
+
+On $J$ the above labels form an affine binary space of dimension
+$p$, every member having site weight at most $k-(b+1)=d$.
+Select $p$ pivot bits on which the affine space projects onto all
+binary strings. Giving them all the value one occupies at least
+$\lceil p/w\rceil=d+1$ sites, a contradiction. Together with
+$|T\cap C|\le B/2$ this proves the sharp upper bound.
+
+\paragraph{A length-sensitive consequence for pairs.}
+For $s=6,k=2$, fix a first single-site error. The second must have
+syndrome in its translate of $U$. With $l=1,h=3$ the lemma bounds
+the number of choices by $5^w B^{1/3}$. Thus for length $n$
+\[
+ |T|\le 5^w B^{1/3}\big(1+(2^w-1)n/2\big).
+\]
+In particular at length $O(\sqrt B)$ even a positive constant
+fraction is impossible. This bound uses no randomness or symmetry
+of the syndrome map.
+
+\clearpage
+\section{Attaining the bounds with disjoint sets of sites}\label{sec:build}
+First construct binary-linear syndrome maps with $w$ bits per site.
+The Pauli commutation step follows separately.
+
+\paragraph{A way to realize a target $v$.}
+Allocate $l$ private sites. Assign the first bit at each of the first
+$l-1$ sites its own fresh unit vector outside $U$. At the last site
+give the first bit their sum plus $v$. All second bits, when present,
+get distinct fresh unit vectors. Thus a pattern involving these sites
+can have syndrome in $U$ only by taking all first bits or none,
+with all second bits zero. Distinct sets of private sites have disjoint
+auxiliary coordinates. Selecting the entire set costs $l$ and gives
+$v$, also for $l=1$.
+
+\paragraph{First range.}
+Split $U=U_0\oplus U_1$ with $\dim U_0=wd$. Use $d$ sites to give
+the coordinate isomorphism onto $U_0$. In $U_1$ take an affine
+hyperplane $C_1$ missing zero. Realize every $v\in C_1$ by the above
+rule with $l=b+1$. The image contains $U$. Any nonempty collection
+of distinct targets with sum zero uses at least four targets, since
+a linear functional is one on all of them. Its cost is at least
+$4(b+1)>s$. The $U_0$ sites introduce no kernel vectors and cannot
+cancel a nonzero $U_1$ component. At weight at most $k$, we reach
+$C_1+U_0$ and $U_0\setminus\{0\}$, as $(b+1)+d=k$.
+This gives $B/2+2^{wd}-1$ nonzero points.
+
+\paragraph{Second range.}
+Use $l=k$ and $h=\lfloor s/(2k)\rfloor$. In $1+hf$ bits of $U$
+for $f=\lfloor(m-1)/h\rfloor$, realize the $2^f$ distinct targets
+\[
+ (1,x,x^3,\ldots,x^{2h-1}),\qquad x\in\F_{2^f}.
+\]
+No nonempty sum of at most $2h+1$ of them vanishes. Odd sums are
+excluded by the leading bit. For even sums the zero power sums imply
+all moments through $2h-1$ vanish, by squaring, including moment
+zero by parity. The Vandermonde matrix on the distinct arguments is
+invertible, a contradiction. This is the binary BCH argument.
+Complete the target span to $U$ by independent additional targets
+with private sites. Since $\lfloor s/k\rfloor\le2h+1$, purity through
+$s$ follows, and $2^f=\Omega(B^{1/h})$ targets are reached.
+
+\clearpage
+\section{Completing the commutation equations}\label{sec:complete}
+In the two-bit construction take independent image coordinates, say
+$r$ of them. Let the two syndrome columns at site $i$ be $a_i,b_i$.
+The obstruction to commuting rows is the alternating matrix
+\[
+ R=\sum_i(a_i b_i^T+b_i a_i^T).
+\]
+Each of our original sites in a private set has its own second-bit
+coordinate. Thus $r$ grows at least linearly with the number of such
+sites, and the total original length $n_0$ is $O(r)$.
+
+Append $r$ sites. Draw $A$ uniformly from $\GL(r,2)$. Conditional on
+$A$, draw a uniform solution $T$ of
+\[
+ T+T^T=A^{-1}R A^{-T}.
+\]
+A triangular solution exists and the freedom is an arbitrary symmetric
+matrix, diagonal included. Use the columns of $A$ and $AT$ at the
+new sites. They contribute $A(T+T^T)A^T=R$, cancelling the old
+obstruction in characteristic two. Rank stays $r$.
+
+For a fixed nonzero tail error $(x,z)$ the added syndrome is
+$A(x+Tz)$. When $z=0$ it is uniform on nonzero vectors. When
+$z\ne0$ it is uniform on all vectors even conditional on $A$:
+the map $S\mapsto Sz$ on symmetric matrices is onto. For example
+choose a nonzero coordinate of $z$ and use the corresponding row,
+column and diagonal to prescribe the result. Consequently every
+error meeting the tail has probability at most $1/(2^r-1)$ of
+having total syndrome zero, for any fixed old part. The union bound
+through weight $s$ is $O_s((n_0+r)^s/(2^r-1))=o(1)$.
+
+A valid completion therefore exists. All old target representations
+are preserved and the length remains of the stated order. One can
+test a completion by enumerating all errors through weight $s$, so
+rejection sampling has polynomial expected cost for fixed $s$.
+This proves Theorem~\ref{th:slice} in the Pauli case as well.
+The argument only asserts the existence of a long enough realization.
+It places no maximality requirement on the initial realization of $T$.
+
+\clearpage
+\section{How many partial coverings are needed?}\label{sec:layers}
+For each check map identify the designated subspace with the same
+binary space $U$ of dimension $m$ by an $\mathbb F_2$-linear isomorphism.
+The lengths, auxiliary coordinates and linear identifications may differ.
+Write $T_i$ for the image of the targets hit by map $i$. We ask for the
+least number of maps such that $\bigcup_i T_i=U\setminus\{0\}$, counting
+only nonzero targets. Linearity preserves all relations of the form
+$x+y=z$ used below. An arbitrary zero-fixing bijection does not suffice.
+Indeed a set of size $2^{m-1}$ avoiding zero can be moved to the complement
+of a hyperplane. A second copy can be permuted to cover the remaining
+$2^{m-1}-1$ nonzero points together with one point of the first copy.
+
+
+
+\begin{corollary}\label{cor:layers}
+In the range $3k\le s<4k$ the minimum number $c_m$ of such sets
+satisfies
+\[
+ \Omega(m/\log m)\le c_m\le m .
+\]
+For $s\ge4k$ it has order $B^{1-1/h}$ with
+$h=\lfloor s/(2k)\rfloor$.
+\end{corollary}
+\begin{proof}
+In the first range every $T$ contains at most $O(B^{3/2})$ ordered
+triples $(x,y,x+y)$. For $x$ of representing weight greater than
+$b$ use \eqref{eq:inter}. For smaller $x$ use Lemma~\ref{lem:energy}
+and the trivial $B$ bound. These estimates preceded the density
+assumption. For $c\le m$ sets, choose a uniform subspace of dimension
+$u=\lfloor m/5\rfloor$. The two distinct nonzero entries $x,y$ of
+such a triple span a plane. Its probability of inclusion is at most
+$O(2^{2u}/B^2)$ by counting ordered independent pairs. The expected
+number of included triples across all sets is $O(mB^{-1/10})=o(1)$.
+Hence on some such subspace no set contains a triple.
+
+If they cover, color the edges between its $2^u$ vertices by a set
+containing the difference. No monochromatic triangle is possible.
+The maximum number $f(c)$ of vertices in such a coloring satisfies
+$f(1)=2$ and $f(c)\le 1+c f(c-1)$ by considering the color classes
+of edges incident to one vertex. Thus $2^u\le 3c!$, giving the lower
+bound. For the upper bound realize each coordinate-one hyperplane
+using Section~\ref{sec:build} with private sets of length $k$,
+since $4k>s$.
+
+In the second range the lower bound follows by counting. Partition
+nonzero vectors by their first one. In a suffix of total length $j$
+including this bit, the BCH graph of Section~\ref{sec:build} has
+$f=\lfloor(j-1)/h\rfloor$ freely specified bits in $x$. Translate the
+remaining $j-1-f$ coordinates in all ways. The leading one preserves
+the odd-sum test and even sums are unaffected. Complete spans as
+before. The total is $\sum_{j=1}^m2^{j-1-f}=O(B^{1-1/h})$, using
+a singleton when $f=0$.
+\end{proof}
+
+\clearpage
+\section{Complete finite deletion trees}\label{sec:verify}
+We revisit the two binary three-error examples of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R106}{R106}, one
+step \emph{before} their recorded final deletion. These are selected
+inputs. The aim is to test the exact criterion with distinct stopping
+paths, without sampling the paths.
+
+Let $H_0$ be the nonzero syndromes missed by all errors of weight at
+most six in the penultimate frame. Every first step is a member of
+$H_0$. A plane of holes is precisely a triple $u,v,u+v\in H_0$ with
+$u\ne v$. A first step is terminal exactly when it belongs to no
+such plane. Each plane through that step gives a distinct second
+choice by passage to the quotient. A three-dimensional space of holes
+would put each of its seven points on at least three planes. Here the
+maximum incidence is two.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model&$n$&Seed rank&$|H_0|$&Terminal first steps&Planes&Two-step paths\\
+\midrule
+Shift&45&20&35&35&0&0\\
+Pauli&28&25&3,046&2,802&85&255\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Pauli incidence counts at degrees $0,1,2$ are respectively
+$2802,233,11$. The optimal terminal rank is 24. A uniform first step
+attains it with probability $2802/3046=1401/1523$. Otherwise the
+rank is 23, doubling the final dimension from 16 to 32. All classical
+choices stop at rank 19. Distinct paths to a plane have the same
+endpoint. The initial frames in this table differ from the random
+ensemble in Theorem~\ref{th:opt}.
+
+\paragraph{Independent calculations.}
+The Python program \sfile{syndrome_kernels.py} replays the saved reductions
+and forms the indicator of syndromes through weight three. It squares
+the integer Walsh transform and inverts it. The zero entries give
+$H_0$, since every error of weight at most six splits into two errors
+of weight at most three. In \sfile{syndrome_direct.ps1}, a separate traversal
+visits every allowed physical label including zero, namely
+$9{,}531{,}040$ shifts and $300{,}275{,}914$ Paulis. It checks all the
+missed labels, every quotient neighbor and the absence of a third
+step by direct coset tests.
+
+\clearpage
+\section{Finite checks of the construction and the sieves}\label{sec:tests}
+\paragraph{A five-bit section of a Pauli code.}
+For $k=2,s=6$, take $U$ in the lowest five bits. For
+$0\le i<16$ let $p_i=2^{5+3i}$ and use two old sites with
+$(X,Z)$ columns
+\[
+ (p_i,2p_i),\qquad (p_i\mathbin{\mathrm{xor}}(16+i),4p_i).
+\]
+This realizes the upper half of the five-bit range by pairs. The
+construction in Section~\ref{sec:complete} appends 53 sites. The file
+\sfile{syndrome_face.json} contains all columns, using $Y=X+Z$ at the
+syndrome level. The two verifiers find
+\begin{center}
+\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{lr}
+\toprule
+Physical sites / independent rows / logical qubits&85 / 53 / 32\\
+Commuting unordered pairs of rows&1,378\\
+Distinct syndromes through weight three, including zero&2,699,176\\
+Nonzero points of $U$ reached through weight two&16 through 31\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Python calculation updates lists in descending weight. The
+independent C\# calculation in \sfile{syndrome_face_audit.ps1} enumerates
+ordered site choices with increasing sites and all local letters.
+Their sorted syndrome arrays agree by SHA-256, using eight bytes
+per integer in little-endian order. This illustrates the half-size
+construction. The sufficiently-large-$m$ upper bound is not invoked
+at $m=5$.
+
+\paragraph{Exact algebra tests.}
+The file \sfile{syndrome_sieve.py} enumerates seven small linear-map
+experiments over $\F_2$ and $\F_3$, with 286,652 maps in total. It
+compares direct avoidance to \eqref{eq:sieve}. It checks
+\eqref{eq:dummy} through degree four, including repeated source entries,
+and tests all 1,870 ordered tuples with an isolated full-weight entry
+among 186,830 ordered tuples counting multiplicities. The isolated
+contributions all vanish. For the two projections
+$(x,y,z)\mapsto(x,y),(x,z)$ it checks the overlap formula on
+all subsets of the lifts of the nonzero first coordinate, and
+compares the signed sum with the sum over edge choices at the
+rational test weight $-1/11$ and edge factor two.
+These computational tests address finite identities. The asymptotic
+claims rest on the estimates in the proofs.
+
+\clearpage
+\section{Relation to previous work and limits}\label{sec:context}
+The classical minimum-cardinality problem for prescribed minimum
+distance and covering radius is treated by Quistorff \cite{Quist}.
+For background on short covering codes see \cite{Davydov}.
+In our first question the random input restricts the set of accessible
+terminal codes. The result does not lower-bound every construction
+from an adversarially designed seed. Moreover the search in
+Theorem~\ref{th:opt} may enumerate more than polynomially many
+subspaces. It is a statement about the best accessible endpoint.
+It makes no assertion of a fast optimizing algorithm.
+
+The additive-basis threshold literature \cite{Godbole} and recent
+random-code discrepancy estimates \cite{Doron} provide related
+probability questions. The proof here retains relative control after
+testing many competing projections, including their intersections
+and the conditioning on isotropy. Classical moment inequalities and
+their Pauli versions \cite{MO} motivate the argument about local
+syndrome coverage. Generalized covering radii of BCH codes
+\cite{BCH} ask how many common columns suffice to span target
+syndromes. Our second question bounds the number of individual
+targets hit at a given low weight under a separate distance condition.
+The pair method also connects with derivative images of APN functions
+\cite{APN}.
+
+The order in Theorem~\ref{th:slice} for $s\ge4k$ leaves the best
+leading constant open. The bounds for multiple coverings in the
+first range have a logarithmic gap. We have not established priority
+or obtained external refereeing or formal proof certification.
+The project archive includes source, numerical certificates and the
+earlier papers.
+
+\begingroup\footnotesize
+\begin{thebibliography}{10}\setlength{\itemsep}{1pt}
+\bibitem{KL} E. Knill and R. Laflamme. \paper{quant-ph/9604034}{A theory of quantum error-correcting codes}.
+\bibitem{Gott} D. Gottesman. \paper{quant-ph/9705052}{Stabilizer codes and quantum error correction}.
+\bibitem{Ketkar} A. Ketkar et al. \paper{quant-ph/0508070}{Nonbinary stabilizer codes over finite fields}.
+\bibitem{BE} A. Bj\"orner and T. Ekedahl. \paper{math/9612217}{Subspace arrangements over finite fields: cohomological and enumerative properties}.
+\bibitem{Quist} J. Quistorff. \href{https://www.emis.de/journals/BAG/vol.42/no.2/b42h2qui.pdf}{On codes with given minimum distance and covering radius}. Beitr.\ Algebra Geom.\ 42 (2001), 601--611. Corrected replacement for the 2000 version.
+\bibitem{Davydov} A. A. Davydov, S. Marcugini and F. Pambianco. \paper{2511.02542}{New upper bounds for binary linear covering codes}.
+\bibitem{Godbole} A. Godbole et al. \paper{1110.1745}{Sharp threshold asymptotics for the emergence of additive bases}.
+\bibitem{Doron} D. Doron et al. \paper{2606.24471}{Discrepancy for random linear codes}.
+\bibitem{MO} A. Montanaro and T. J. Osborne. \paper{0810.2435}{Quantum Boolean functions}.
+\bibitem{BCH} I. Barouch Essayag and A. L. Zabokritskiy. \paper{2608.07215}{The exact second generalized covering radius of binary primitive triple-error-correcting BCH codes}.
+\bibitem{APN} V. Grauman and I. Sobolev. \paper{2612.18678}{Binary distance-five codes via affine-fiber extensions of quadratic APN graphs}.
+\end{thebibliography}
+\endgroup
+\end{document}

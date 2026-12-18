@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R062. Rigidity of shortest multiplication algorithms},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R062}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Finite fields and tensors\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R062}{R062}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Rigidity of shortest multiplication algorithms\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For \(s,\allowbreak m\ge 2\) the stated multilinear rank of s-input multiplication in the degree-m extension over \(F_{q}\) is at least \(s(m-1)+1.\) The proposed equality criterion is \(q\ge s(m-1).\)
+\end{abstract}
+\noindent\textbf{Keywords.} finite fields and tensors, the interpolation length.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Consequences for multiplication with several inputs over finite fields}
+Let \(R_{s}(q,\allowbreak m)\) be the tensor rank of the s-element multiplication with respect to \(F_{q}\) on \(F_{Q},\allowbreak i.e.,\allowbreak\) the minimum number of terms required in the following formula\par
+\par\smallskip{\centering\noindent \(N\).\par}\smallskip
+\par\smallskip{\centering\noindent \(x_{1}\cdots x_{s}=\sum _{i=1}^{N}\allowbreak w_{i}\allowbreak \prod _{h=1}^{s}\allowbreak f_{ih}(x_{h}).\)\par}\smallskip
+Weight \(w_i\) lies in \(\mathbb F_Q\). Each \(f_{ih}:\mathbb F_Q\to\mathbb F_q\) is an \(\mathbb F_q\)-linear functional and may depend on both indices. For \(s,m\ge2\) we have\par
+\par\smallskip{\centering\noindent Equality in \(R_{s}(q,\allowbreak m)\ge s(m-1)+1,\allowbreak\) holds if and only if \(q\ge s(m-1).\)\par}\smallskip
+Rigidity here concerns equality in the displayed lower bound. Given a rank decomposition, form \(\phi_i(x_1,\ldots,x_s)=(f_{i1}(x_1),\ldots,f_{is}(x_s))\). Apply the respective \(f_{ih}\) to the entries of row \(h\). Expanding each determinant by permutations and using the decomposition on every signed product shows that the extension-field determinant is the weighted sum of the resulting base-field determinants. Thus some map preserves independence for each extension-field basis. For \(m,s\ge2\) the projection theorem of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R061}{R061}, included here, forces at least \(s(m-1)+1\) maps. At equality the common kernel ratios lie in a single two-dimensional base-field space, so its projective line bounds the number by \(q+1\), hence \(q\ge s(m-1)\).\par
+Conversely, represent each input by a polynomial of degree less than \(m\). The product has degree at most \(s(m-1).\) Interpolation at \(s(m-1)+1\) projective points gives the required decomposition. At infinity take the product of the coefficients of \(X^{m-1}\) in the inputs. A factor of lower degree contributes zero.\par
+Multivariable multiplication model and general upper bound, Ballet and Rolland\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}The shortest decomposition necessarily involves interpolation}
+When \(N=s(m-1)+1,\allowbreak\) the above proof also specifies the exact shape of each element. According to the projection classification, there exists an invertible extension matrix \(S\) such that each mapping, after the image basis transformation, first operates via \(S\) and then uses the same evaluation functional \(p_{i}\) component by component.\par
+Only let the hth position be nonzero, and pick a nonzero element \(b_{h}\) in the hth column of \(S\). Read the corresponding output component, and the transformed representation yields \(p_{i}(b_{h}x_{h}).\) The original representation, after image transformation, becomes a multiple of the basis domain of \(f_{ih}(x_{h}).\)\par
+This multiple is nonzero, since \(p_{i}\) is nonzero. Therefore, each input can first be multiplied by a fixed extension field factor, and the nonzero base field multiples of each term are incorporated into \(w_{i};\allowbreak\) the remaining part is then evaluated together.\par
+The output linear combination is also unique. Each coefficient monomial \(X^{a},\allowbreak 0\le a\le s(m-1)\) is written as a product of \(s\) monomials of degree less than \(m\). The homogeneous value vectors of these products span the space over which the output weights act; thus, the linear combination can only be evaluated at \(\theta\) after interpolation, and the scaling factors of each input are then eliminated.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Literature boundary and small parameter enumeration}
+For the bilinear threshold \(2m-1\) when \(q\ge2m-2\), see \href{https://arxiv.org/abs/1906.07456}{Ballet et al., Theorem~2.2}. See also S. Winograd, \emph{Some bilinear forms whose multiplicative complexity depends on the field of constants}, Math. Systems Theory 10, 169--180, and \emph{On multiplication in algebraic extension fields}, Theoret. Comput. Sci. 8, 359--377, for optimal algorithms and interpolation. For higher arity the evaluation at infinity is the leading coefficient functional in \href{https://arxiv.org/abs/1412.5889}{Bshouty, Dense Testers, Lemma~12(3)}. The relation to multilinear testers is \href{https://eccc.weizmann.ac.il/report/2013/011/}{Bshouty, Multilinear Complexity is Equivalent to Optimal Tester Size, Theorem~1}.\par
+Take \(s=m=2,\allowbreak\) and enumerate the two-dimensional kernel in the four-dimensional base domain space. The image of a full rank map belongs to a basis equivalence class determined by the kernel. The extension base in the source space yields a base domain 2-plane that does not belong to the extension line. Independence under a single image exactly requires that it intersects the kernel only at zero. When \(q=2\) and 3, enumerate 6,545 and 357,760 unordered three-core groups respectively. The qualified ones are exactly 10 and 120 groups. For each group, take the set predicted by different scalar multiples of the extended field in the same two-plane.\par
+
+Exhaustive enumeration of programs\par
+Statistical comparison per group\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Hugues Randriambololona. \emph{Bilinear complexity of algebras and the Chudnovsky-Chudnovsky interpolation method}. \url{https://arxiv.org/abs/1107.0336}
+\item Kianoosh Shokri, Lucia Moura, Brett Stevens. \emph{Covering Perfect Hash Families from a Generalization of Bush's Orthogonal Array Construction}. \url{https://arxiv.org/abs/2612.15106}
+\item Stéphane Ballet, Robert Rolland. \emph{Chaining Multiplications in Finite Fields with Chudnovsky-type Algorithms and Tensor Rank of the k-multiplication}. \url{https://arxiv.org/abs/2410.12383}
+\end{enumerate}\endgroup
+\end{document}

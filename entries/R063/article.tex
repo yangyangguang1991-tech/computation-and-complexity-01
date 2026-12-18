@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R063. A counting obstruction for ordinary binary tensor rank},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R063}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Finite fields and tensors \hfill Conditional counting obstruction\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent A counting obstruction for ordinary binary tensor rank\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Under ordinary tensor rank over F2, the even and odd formulas in the publisher abstract undercount the maximum for orders \(n\ge 15.\) At \(n=24\) the proposed 354,294 summands can encode at most 13,817,466 bits.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} finite fields and tensors, counting binary pure terms.}\par
+\section{Hypotheses and scope}
+This statement is conditional on the domain and rank convention of the abstract. Full publisher text was unavailable. Counting proves existence without giving an explicit tensor, a precise maximum or a diagnosis of an error in a particular proof.
+\section{Mathematical argument}
+There are \(3^{n}\) nonzero pure binary terms for format 2 by ... by 2. Allow zero for padding. At order 24 each choice fits in 39 bits, but all tensor entries require \(2^{24}=16,\allowbreak 777,\allowbreak 216\) bits. A sharper sum of binomials treats the first orders.
+\paragraph{Counting binary pure terms.} Over the binary field each two-dimensional factor has three nonzero choices. No nontrivial rescaling identifies their products, hence there are \(3^{n}\) nonzero pure tensors. Including zero for padding gives at most \((3^{n}+1)^{r}\) ordered sums of length \(r\). If this is below \(2^{2^{n}},\allowbreak\) some tensor has rank greater than \(r\).
+\section{Evidence and reproducibility}
+The obstruction uses orders 15 and 16 and a parity-preserving growth step. The comparison is conditional on the tensor-rank interpretation of the published abstract. The full publisher text was not checked.
+\par\noindent The full proofs appear in \texttt{R063.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Stavros Georgios Stavrou and Richard M. Low. \emph{The maximum rank of 2 × ... × 2 tensors over F2}. \href{https://www.tandfonline.com/doi/abs/10.1080/03081087.2020.1758019}{Full text}\enspace \href{https://www.researchgate.net/publication/340793979_The_maximum_rank_of_2_2_tensors_over_2}{Alternate link}.
+\end{enumerate}\endgroup
+
+\end{document}

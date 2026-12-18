@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Local discrimination of maximally entangled states}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\sep}{P_{\mathrm{SEP}}}
+\newcommand{\one}{P_{\to}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\B}{\mathbb B}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}A quantitative gap after arbitrarily\\[.14em]many local measurements}\\[.8em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+We give explicit error propagation for a finite family of conditional Jensen tests. Applied to the two-pair example at rational height, the resulting success gap lies between $10^{-1273}$ and $6.929\cdot10^{-11}$. The lower bound is intentionally conservative. The proof controls the supremum over all finite numbers of rounds. It uses the certificate data from the companion pruning manuscript, with a second checker expanding every symmetry and evaluating a total of 39,904 strict comparisons.
+\end{abstract}
+
+\section{The two heights}
+Use the one-copy, two-qubit minimum-error discrimination task and absence of shared ancillary entanglement in \cite{pair,cycle}. We specify the parameters to distinguish two numerically close ensembles. In both, $x_A=.8477$, $x_B=.7477$, $h_A=23/40$. Put $b_G=\sqrt{1-h_G^2}$,
+\[
+     n_{1,2}=(\pm b_A,0,h_A),\qquad n_{3,4}=(0,\pm b_B,-h_B).
+\]
+For $i=1,2$ use $x_i=x_A$ and for $i=3,4$ use $x_i=x_B$. The states are
+\[
+ (I\otimes U_i)|\Psi^-\rangle,\qquad
+ U_i=\sqrt{x_i}\,I-\mathrm i\sqrt{1-x_i}\,n_i\cdot\sigma
+\]
+with the usual singlet. Let $R_i$ be the induced rotation. Use $c_i=2x_i-1$, $s_i=\sqrt{1-c_i^2}$, $W s_A h_A=(1-W)s_B h_B$, $c=Wc_A+(1-W)c_B$, $s=\sqrt{1-c^2}$. Define
+\[
+  L_i=1+(1-cc_i)/s,\quad S=1/\sum_i L_i^{-1},\quad p_i=S/L_i,
+  \qquad t=Sc/(1+s).
+\]
+Here $p_i$ are the priors and $S$ is the separable optimum \cite{pair,cycle}. Let $P_m$ denote the best success in at most $m$ local turns and $P_{\rm loc}=\sup_m P_m$. Success is continuous in the measurement, so taking the closure leaves this supremum unchanged.
+
+\begin{theorem}
+For $h_B=5797/10000$ one has
+\[
+              10^{-1273}\le S-P_{\rm loc}\le6.929\cdot10^{-11}.
+\]
+For comparison, at $h_B=\sqrt{542/1613}$, using the corresponding updated priors, \cite{cycle} proves $P_{\rm loc}=S$ and $S-P_m$ is bounded above and below by decreasing exponentials in $m$.
+\end{theorem}
+The upper bound at the rational height follows by sending the truncation depth to infinity in the sharper mean transfer estimate of \cite{cycle}. We prove the lower bound. The argument below uses only the rational height.
+
+\section{Terminal localization with explicit constants}
+We use distance $\max(|x-x'|,|y-y'|)$ between pairs in the product of unit balls, with Euclidean norms in each ball. The pair of normalized local effects evolves from $(0,0)$ as a martingale changing at most one coordinate per step under the trace law, as proved in \cite{pair}. Include terminal pure product refinement, keeping the label. Denote the terminal pair by $(U,V)$ and the label by $I$. Conditional on any node with pair $(x,y)$, we have
+\begin{equation}\label{eq:mart}
+ \E U=x,\quad \E V=y,\quad \E UV^{\mathsf T}=xy^{\mathsf T},\quad
+ \E f(U)_+h(V)_+\ge f(x)_+h(y)_+
+\end{equation}
+for affine real $f,h$. The last inequality follows by conditional Jensen at each update, with $a_+=\max(0,a)$.
+
+For a terminal outcome $(u,v,i)$ write
+\[
+ \begin{aligned}
+ D_i(u,v)&=S-p_i(1-v\cdot R_i u)-t\,v\cdot u,\\
+ &=\tfrac12(S-p_i)|v-M_i u|^2+
+        \frac{t p_i(1-c_i)}{S-p_i}(n_i\cdot u)^2,\qquad
+ M_i=(t\mathbf 1-p_iR_i)/(S-p_i).
+ \end{aligned}
+\]
+Here $\mathbf 1$ is the identity matrix. This is the product bound in \cite{cycle}. Write $D=D_I(U,V)$ and $\mathcal D=\E D$. Then $\mathcal D=S-P$ for the protocol's success $P$. The operator norm of $M_i$ is one, and its restriction $O_i$ to $n_i^\perp$ is a rotation. For the two coefficients in the sum of squares the checker gives lower bounds $1/16$ and $1/100$, respectively. Also $|n_i\times n_j|>4/5$ for distinct labels.
+
+Project $u$ to a nearest unit vector $\hat u$ on $n_i^\perp$ and put $\hat v=O_i\hat u$. The distance from the terminal pair to this graph point is at most $20\sqrt{D_i}$. In fact $|u-\hat u|\le\sqrt 2|n_i\cdot u|$ and $|v-\hat v|\le4\sqrt{D_i}+|u-\hat u|$. Call a graph point shared if its first or second coordinate belongs to another transverse circle. For each label pair and each choice of sign on the common unit perpendicular, group the two shared points with this first coordinate into a chord. Do the same with the second coordinate fixed. The resulting union $\mathcal S_0$ consists of 24 chords, including all shared points.
+
+\begin{lemma}\label{lem:init}
+For any $0<e\le1$,
+\[
+        \E\operatorname{dist}((U,V),\mathcal S_0)
+                  \le 2e+4\cdot10^{9}\mathcal D/e^3.
+\]
+\end{lemma}
+\begin{proof}
+On graph $i$ consider centers $(a,b)$ at distance at least $e$ from every shared point on that graph. For each $j\ne i$, both $|a\cdot n_j|$ and $|b\cdot n_j|$ exceed $e/2$. Indeed the distance from $a$ to the nearer common unit perpendicular is at least $e$, since the graph is isometric in the first coordinate. Thus the sine of the smaller angle is at least $e/\sqrt2$. Multiplying by the transverse projection length $|n_i\times n_j|$ proves the claim. The second coordinate works in the same way.
+
+Put $f(u)=1-a\cdot u-e^2/128$ and $h(v)=1-b\cdot v-e^2/128$. Then $J=fh-f_+h_+$ has $\E J\le0$ by \eqref{eq:mart}. Its negative part is at most $400D$ pointwise. On label $i$ the two values coincide on the projected graph, so $|f-h|\le40\sqrt D$ and $J_-\le(f-h)^2/4$. On another label, a negative value requires one coordinate within $e/8$ of its respective center. Its projected coordinate is at distance greater than $e/2$ from the center, so $20\sqrt D\ge3e/8$. Also $J_-\le2e^2/128$, proving the stated bound. Within distance $e/16$ of the center both factors are at most $-3e^2/512$, hence $J_+\ge e^4/32768$.
+
+Partition each of the four circles into $\lceil64\pi/e\rceil$ equal arcs, each of length between $e/64$ and $e/32$. Choose one far center from each arc containing such a point. For any particular pair of terminal vectors, at most 424 tests have a nonzero negative part. Indeed one of the coordinates must be within $e/8$ of the corresponding center coordinate. On any one circle, in either coordinate, all such centers are within chord distance $e/4$ of one of them. This places them in an arc of length at most $\pi e/4$, using the ratio $\pi/2$ of arc length to chord as an upper bound for the shorter arc. At most 53 of the partition arcs meet this arc, so four circles and two coordinates give the stated count. The second coordinate also runs along a partition into equal arcs by the isometry.
+
+Except on an event of probability at most $640^2\mathcal D/e^2$, the terminal pair lies within $e/32$ of its projection. If the projection is a far point, some test then has $J_+\ge e^4/32768$. Otherwise the terminal distance to $\mathcal S_0$ is at most $2e$. By summing the negative parts pointwise and using the expectation inequality for each test, we obtain
+\[
+ \Pr\{\operatorname{dist}((U,V),\mathcal S_0)>2e\}
+ \le 640^2\mathcal D/e^2+32768\cdot424\cdot400\mathcal D/e^4
+ \le 6\cdot10^9\mathcal D/e^4 .
+\]
+Integrate the tail from $2e$ to the diameter bound two, using this estimate at every scale between $e$ and one. The resulting bound is $2e+4\cdot10^9\mathcal D/e^3$, proving the lemma.
+\end{proof}
+
+\section{Linear propagation through one pruning step}
+We give the quantitative argument for the data in \cite{prune}. Write $\mathcal S$ for a union of current closed chords, $\mathcal S'$ for the nonempty retained union of subchords, and $d,d'$ for distances to those two sets. The constants below are common to all 16 steps. Suppose $z_0=(A,B)$ is in a discarded part of $\{A\}\times[Y,Z]$, with $B$ on $[Y,Z]$. Coordinates can be exchanged. The certificates supply
+\[
+ \Phi_B(u,v)=(u-A)^{\mathsf T}M(v-B)
+    +\sum_j c_j\big[f_j(u)h_j(v)-f_j(u)_+h_j(v)_+\big].
+\]
+Here $M$ has nine entries of absolute value at most one, $c_j\ge0$, $\sum c_j\le1$, and all four coefficients of each affine form have absolute value at most one. We use the verified properties
+\begin{enumerate}
+\item $f_j(A),h_j(Y),h_j(Z)>9\cdot10^{-11}$.
+\item At each endpoint of every other current chord, $\Phi_B>10^{-7}$.
+\end{enumerate}
+The same properties apply to the entire certified range for $B$ since the dependence on $B$ is affine. The transformed coordinates used by the checker are orthogonal sign changes and possibly an exchange of parties. They preserve the distance and \eqref{eq:mart}.
+
+\begin{lemma}\label{lem:step}
+Let a finite one-coordinate martingale start at $(0,0)$ with all increments of norm at most $\zeta$. There is a stopped version whose terminal pair $Z'$ satisfies
+\[
+                \E d'(Z')\le4\cdot10^{19}\E d(Z)+10^{11}\zeta ,
+\]
+where $Z$ is the original terminal pair.
+\end{lemma}
+
+\begin{proof}
+Set $\tau=2\cdot10^{-11}$. Stop at the first node with $d\le\tau d'$, or at the original horizon in the absence of a hit. Since the current chords have one unit coordinate, at the origin $d\ge1$ while $d'\le2$. At a hit the distance functions are 1-Lipschitz, hence
+\begin{equation}\label{eq:hit}
+                         \tau d'\le d+2\zeta .
+\end{equation}
+On a hit with $d'>0$ a nearest point $z_0$ of $\mathcal S$ belongs to a discarded part. Write the actual node as $(x,y)$ in the orientation of its certificate. Then $|x-A|,|y-B|\le2\tau$.
+
+Use $\Phi_y$, replacing $B$ by the actual second mean $y$. This change is essential for the expected bilinear term to vanish. Its cost at any endpoint is at most $12\tau$, since $\|M\|_{\rm op}\le3$. All $f_j(x),h_j(y)$ are positive by the verified margins and the slope bound two. Thus by \eqref{eq:mart} the conditional mean of $\Phi_y$ on the original terminal outcomes is nonpositive. On the entire designated chord $\Phi_y=0$. On all other chords it is at least $9.9\cdot10^{-8}$ because the function is concave in each variable separately and the endpoint bounds hold. On the full domain its Lipschitz constant is at most 36. Indeed the bilinear term costs at most 12, the affine functions have norm at most three in supremum and slopes at most two, and taking a positive part preserves these bounds.
+
+Project the original terminal pair to a nearest point of $\mathcal S$, breaking ties by a fixed order. Write $\mu=\E[d(Z)\mid\text{current history}]$. By the Lipschitz bound, the projected point is on a different chord with probability at most $36\mu/(9.9\cdot10^{-8})<3.9\cdot10^8\mu$ when $\mu>0$, and probability zero if $\mu=0$. Convexity of distance to the designated chord, the conditional mean identity and the diameter bound two now give
+\[
+ d(x,y)\le\operatorname{dist}((x,y),\{A\}\times[Y,Z])
+ \le \mu+7.8\cdot10^8\mu\le 8\cdot10^8\mu .
+\]
+Use \eqref{eq:hit}. At hits with $d'=0$ the bound is immediate, and at nonhits $d'<d/\tau$. Averaging gives the lemma.
+\end{proof}
+
+\section{Combining the tests}
+For the proof we can take the mesh $\zeta$ arbitrarily small while approximating the original terminal expectation of $d_0=\operatorname{dist}(\,\cdot\,,\mathcal S_0)$. We recall why, since a particular protocol may have large jumps. At each finite-depth node the vector of the changing party and the conditional expected terminal distance are barycenters of the corresponding child data. They can be realized with finitely many children by finite-dimensional convexity. For nonclosed supports this follows by reducing to a supporting face whenever the mean is on a relative boundary of the closed convex hull. In the relative interior the mean already lies in the convex hull. Apply this step inductively, separating random speaker choices first. Split the finite distributions into binary splits of conditional means. Each can be approximated by a nearest-neighbor martingale walk on the line segment between the two child values, including the start point in the mesh. Choose adjacent probabilities preserving the current mean. The finite walk is absorbed almost surely and has the prescribed endpoint probabilities. Choose the next subtree only at absorption. Truncating all walks sufficiently late makes the error arbitrarily small, since the number of original nodes is finite and the distances are bounded. Zero-length splits require only a private random choice.
+
+The 16 successive operations in \cite{prune} delete two orbits in turn, shorten two remaining orbits simultaneously in each of 13 steps, and finally delete one of the two. The remaining chords satisfy $u_1v_1>.14$ throughout by the endpoint checks and linearity on a chord. Every stopped martingale still has $\E U_1V_1=0$. The product of first coordinates has Lipschitz constant at most two, so expected terminal distance from the final union must be at least $.07$. Lemma~\ref{lem:step} can be applied successively to the same small-mesh martingale, shortening its horizon each time. Only finitely many steps are used, so after letting the mesh and approximation errors tend to zero we obtain
+\[
+    .07\le (4\cdot10^{19})^{16}\E d_0(U,V)
+       \le (4\cdot10^{19})^{16}\big(2e+4\cdot10^{9}\mathcal D/e^3\big).
+\]
+If $\mathcal D\le10^{-1273}$, taking $e=10^{-316}$ makes the right side at most $6\cdot10^{-316}(4\cdot10^{19})^{16}<.026$. This is impossible. Taking the infimum of $\mathcal D$ over all finite depths proves the theorem.
+
+\paragraph{Independent arithmetic checks.}
+The data file is \texttt{pe\_four\_closure\_note.md}. The verifier \texttt{pe\_four\_orbit\_check.py} recomputes the graph maps from the rotation matrices and the product bound, using integer intervals on the grid of denominator $10^{34}$. It enumerates all eight signed transformations, including order reversals, and checks interval coverage on every original chord. The resulting 616 rows use 4,224 tests with 39,904 strict endpoint comparisons. The minimum certified sign exceeds $9\cdot10^{-11}$ and the minimum exclusion margin exceeds $10^{-7}$. The latter refers to the separation test. The probability estimate additionally requires the full propagation argument. No floating-point output of the discovery optimization is needed after the rational certificate has been fixed.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{pair} Yang-Guang Yang. \emph{Two pairs of maximally entangled qubits with unequal priors}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R086/papers/0013/main.pdf}{R086, paper~0013}.
+\bibitem{cycle} Yang-Guang Yang. \emph{Unbounded communication depth for optimal discrimination of four maximally entangled qubit pairs}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R086/papers/0007/main.pdf}{R086, paper~0007}.
+\bibitem{prune} Yang-Guang Yang. \emph{A strict separation from the closure of finite-round local discrimination}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R086/papers/0009/main.pdf}{R086, paper~0009}. See also \texttt{pe\_four\_closure\_note.md} for the rational certificate.
+\bibitem{prior} Yang-Guang Yang. \emph{The sharp gain from feedback in local discrimination}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R084/papers/0003/main.pdf}{R084, paper~0003}. Sections~2--4. See also the shared-direction argument of J.-H. Han, \href{https://doi.org/10.5281/zenodo.24677687}{Zenodo 24677687}.
+\end{thebibliography}
+\end{document}

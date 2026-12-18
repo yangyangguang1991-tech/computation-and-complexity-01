@@ -1,0 +1,359 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Sharp exponents for coherent channel tests}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Sharp exponents for coherent channel tests}
+\fancyhead[R]{\small\color{ink}CC-01 \quad v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\emergencystretch=2em
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity \quad / \quad Vol. 1}}\\[1.3em]
+{\LARGE\bfseries\color{ink}Sharp exponents for coherent channel tests}\\[.75em]
+{\small Yang-Guang Yang \qquad CC-01 \quad v1.0.0}
+\end{center}
+
+
+\begin{abstract}
+We determine the leading logarithm of the cost of testing equality of two unknown channels from fresh coherent probes. For $K=(16E_s/\eps^2)^{1/s}$ and risk $\alpha$, unrestricted brightness gives
+$\log(T/\log(1/\alpha))\sim\max\{K,2\log(1/\eps)\}$.
+The coefficient of $K$ stays one under a fixed positive mean brightness budget. Under an exponential brightness budget with parameter $\lambda$ it becomes $u\coth u$, where $2\cosh u=2+\lambda$. Spectral concentration for a Gaussian average of phase-conjugate coherent pairs yields both a sampling estimator and hard binary channels. The estimates are uniform in the brightness parameter and allow the signal moment budget to vary with the accuracy.
+\end{abstract}
+
+\section{Experiment and results}
+
+Fix integers $d\ge1$, $q\ge2$, and a real $s>0$. Let $\mathcal A$ be the Fock space of $d$ modes, with basis $|\mathbf m\rangle$ indexed by $\mathbb N_0^d$. Put $|\mathbf m|=\sum_i m_i$, $\mathbf m!=\prod_i m_i!$, $z^{\mathbf m}=\prod_i z_i^{m_i}$ and $\mathcal N|\mathbf m\rangle=|\mathbf m|\,|\mathbf m\rangle$. Write $C(z)=|\psi_z\rangle\langle\psi_z|$ for the coherent projector with
+\[
+ |\psi_z\rangle=e^{-\|z\|^2/2}
+        \sum_{\mathbf m}\frac{z^{\mathbf m}}{\sqrt{\mathbf m!}}|\mathbf m\rangle .
+\]
+The intensity $B=\|z\|^2$ is the mean photon number of this probe.
+
+Let $\Phi,\Psi$ be two unknown quantum channels from $\mathcal A$ to $\mathbb C^q$, with independent memoryless uses. For $\Delta=\Phi-\Psi$ define
+\[
+ D_{s,E_s}(\Delta)=
+ \sup_{\omega,\mathcal R:\,\tr(\mathcal N^s\omega_{\mathcal A})\le E_s}
+ \|(\Delta\otimes{\rm id}_{\mathcal R})(\omega)\|_1 .
+\]
+Here $\omega$ is a joint state with an arbitrary reference $\mathcal R$. There is no factor of $1/2$. The test distinguishes
+\[
+              \Phi=\Psi \qquad\text{from}\qquad D_{s,E_s}(\Delta)\ge\eps .
+\]
+Each call makes a classical choice of one box and one amplitude $z$, and sends that fresh coherent state. The choices may be adaptive. The tester can keep quantum memory of outputs, perform arbitrary instruments between calls and use a joint final measurement. Both maximal error probabilities must be at most $\alpha$, where $0<\alpha\le1/4$. We count calls to both devices, including vacuum calls, with a deterministic budget. No coherent control of the choice of device or of its input is allowed.
+
+Fix $M>1$ and consider, for $\lambda\ge0$, the restriction
+\begin{equation}\label{eq:budget}
+          \sum_{i=1}^T \E e^{\lambda B_i}\le MT
+\end{equation}
+under every promised pair of channels. Write $T_\lambda$ for the least deterministic total call budget. At $\lambda=0$ there is no brightness restriction. Set
+\[
+ K=(16E_s/\eps^2)^{1/s},\quad A=\log(1/\alpha),\quad
+ u_\lambda=\operatorname{arcosh}(1+\lambda/2),\quad
+ F(\lambda)=u_\lambda\coth u_\lambda,\quad F(0)=1 .
+\]
+All logarithms are natural. Take $\eps\to0$ and $K\to\infty$. The positive moment budget $E_s$ may tend to zero, stay fixed or grow.
+
+\begin{theorem}\label{th:main}
+For fixed $d,q,s,M$, uniformly over $\lambda\ge0$ and $0<\alpha\le1/4$,
+\begin{equation}\label{eq:result}
+ \log(T_\lambda/A)\sim \max\{F(\lambda)K,\,2\log(1/\eps)\}.
+\end{equation}
+More precisely the absolute difference between the two sides is at most
+\[
+ O_{d,q,s,M}\left(F(\lambda)
+     \left[\eps^2 K+\sqrt{K\big(1+E_s^{1/s}+\log K\big)}\right]\right).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:budgets}
+For each of the following restrictions individually the corresponding minimum $T$ satisfies
+$\log(T/A)\sim\max\{K,2\log(1/\eps)\}$.
+\begin{enumerate}
+\item A hard cap $B_i\le L$ with $L/K\to\infty$.
+\item An expected average brightness at most any fixed $b>0$.
+\item An expected average of $e^{\lambda B^\beta}$ at most $M>1$ for fixed $\lambda>0$ and $0<\beta<1$.
+\end{enumerate}
+In particular at fixed mean signal energy $E>0$, $s=1$ and fixed risk, the unrestricted formula gives $\log T_0\sim16 E/\eps^2$.
+\end{corollary}
+
+\paragraph{Context.}
+Rahimi-Keshari et al.\ \cite{RK} developed the coherent expansion in process tomography. Pereira, Zhuang and Banchi \cite{PZB} considered extrapolation from low-energy coherent probes. He \cite{He} studies certification against the identity. Our lower bounds exploit a null under which both devices emit an unbiased bit. The companion work \cite{Calls} treats hard caps $L=o(K)$. In the unrestricted case it gives the order of the logarithm. The finite polynomial example of \cite{Bright} has lower coefficient $0.913$. The independent Weyl construction of \cite{Weyl} attains coefficient one for a lower bound without a cap.
+
+The operator below is the equal-amplitude case, up to normalization in one mode, of the operator $M$ preceding equation (8) of Namiki \cite{Namiki}. Gaussian diagonalization and squeezing are standard \cite{Weedbrook}. We derive the eigenvectors directly and use their distribution to quantify sampling variance and expected brightness.
+
+\section{Weighted coherent analysis}
+Identify Hilbert--Schmidt operators with the doubled Fock space by
+$|\mathbf m\rangle\langle\mathbf n|\leftrightarrow|\mathbf m,\mathbf n\rangle$.
+Our inner products are linear in the second argument. For an analysis parameter $\nu>0$ put
+\[
+ u=u_\nu,\quad w=e^{-u},\quad c=\sqrt{1-w^2},\quad
+ a=\frac{1+w^2}{1-w^2}=\coth u,\quad
+ \mathcal B X(z)=\tr(C(z)X).
+\]
+With $d\mu(z)=d^{2d}z/\pi^d$, take the range space for $\mathcal B$ to be $L^2(e^{-\nu B}d\mu)$. Then
+\[
+ G_\nu X=\mathcal B^*\mathcal B X
+        =\int e^{-\nu B} C(z)\tr(C(z)X)\,d\mu(z).
+\]
+This is bounded and positive since $\|C(z)\|_{\HS}=1$ and $\nu>0$.
+
+\begin{lemma}\label{lem:gram}
+There exists a unitary $S=S_w$ on the doubled space such that, for $D=\mathcal N\otimes I+I\otimes\mathcal N$,
+\begin{equation}\label{eq:diag}
+                     G_\nu=S w^{D+d} S^* .
+\end{equation}
+In one mode its eigenvectors satisfy
+\begin{equation}\label{eq:point}
+    e^{-\nu |z|^2/2}|\mathcal B(S|m,n\rangle)(z)|
+                       \le c\,w^{(m+n)/2}.
+\end{equation}
+The operator $S$ preserves each number difference. In terms of annihilation operators $a_i,b_i$ in the two copies,
+\begin{equation}\label{eq:conj}
+ S D S^*=aD+d(a-1)-\sqrt{a^2-1}
+       \sum_{i=1}^d(a_i b_i+a_i^\dagger b_i^\dagger).
+\end{equation}
+Inverse conjugation changes the minus sign to plus.
+\end{lemma}
+\begin{proof}
+Tensor products reduce the calculation to one mode. Use the analytic Fock representation in which $|m,n\rangle$ is the monomial $X^mY^n/\sqrt{m!n!}$ with Gaussian inner product of density $e^{-|X|^2-|Y|^2}$ relative to $d\mu(X)d\mu(Y)$. The monomial norms follow by radial integration. Exponential vectors $e(x,y)=e^{xX+yY}$ span a dense subspace by coefficient uniqueness. Define
+\begin{equation}\label{eq:kernel}
+ S_w e(x,y)=c\exp\big(wXY+c(xX+yY)-wxy\big).
+\end{equation}
+These vectors are square integrable since $w<1$. Their inner product for $(x,y)$ and $(x',y')$ is $e^{\bar x x'+\bar y y'}$. Indeed integration in $X$ gives the extra exponential of $(wY+cx')(w\bar Y+c\bar x)$. The remaining integral in $Y$ has quadratic coefficient $-c^2$, and the prefactor $c^2$ cancels. Thus $S_w$ is isometric. Its matrix elements between exponential vectors give $S_w^*=S_{-w}$, also isometric, proving unitarity. Every term in the kernel preserves the difference between the occupation indices.
+
+The coherent functional evaluates an analytic vector at $(\bar z,z)$ and multiplies by $e^{-|z|^2}$. Thus
+\begin{equation}\label{eq:evaluation}
+ \mathcal B(S_we(x,y))(z)
+       =c\exp\big(-(1-w)|z|^2+c(x\bar z+yz)-wxy\big).
+\end{equation}
+The weighted inner product of two such functions equals
+$w\exp(w\bar x x'+w\bar y y')$ by the Gaussian integral with quadratic coefficient
+$-(2-2w+\nu)=-c^2/w$. Comparing coefficients proves \eqref{eq:diag}.
+
+The displacement $D_v$ on one ordinary Fock space acts on $e_t(X)=e^{tX}$ by $D_v e_t=e^{-|v|^2/2-\bar v t}e_{t+v}$. This preserves inner products and has inverse $D_{-v}$. Its matrix elements have generating function
+\[
+ \sum_{m,n\ge0}\langle m|D_v|n\rangle\,\frac{U^m V^n}{\sqrt{m!n!}}
+       =\exp(-|v|^2/2+Uv-\bar v V+UV).
+\]
+Putting $U=\sqrt w\,x$, $V=-\sqrt w\,y$ and $v=c\bar z/\sqrt w$ recovers \eqref{eq:evaluation} multiplied by $e^{-\nu|z|^2/2}/c$. Each matrix element has modulus at most one, proving \eqref{eq:point}.
+
+Finally $(\partial_X-wY)S_we(x,y)=cxS_we(x,y)$. Hence $S_w a_1 S_w^*=(a_1-wb_1^\dagger)/c$ and similarly for $b_1$. Multiplying by the adjoints and summing gives \eqref{eq:conj}. All identities on number vectors used here also follow by differentiating \eqref{eq:kernel}. The image of each number vector is a polynomial times $e^{wXY}$, in the domain of every power of the number operator. This justifies the finite-vector computations below.
+\end{proof}
+
+\section{Concentration and trace-class recovery}
+For a number vector $v=|\mathbf m,\mathbf n\rangle$ put $m=|\mathbf m|$, $n=|\mathbf n|$ and
+\[
+ \theta=m+n+d(1-1/a),\qquad
+ R_p=2p+2\sqrt{(m+p+d)(n+p+d)}\qquad (p\in\mathbb N).
+\]
+All vector norms below are Hilbert space norms, except the trace norm on the corresponding operators.
+
+\begin{lemma}\label{lem:moment}
+For every positive integer $p$,
+\[
+             \|(D/a-\theta)^p S^*v\|_2\le R_p^p .
+\]
+Consequently the part of $S^*v$ on $|D/a-\theta|>2R_p$ has norm at most $2^{-p}$.
+\end{lemma}
+\begin{proof}
+Conjugate back by $S$. In \eqref{eq:conj} divide by $a$ and center by $\theta$. In at most $p$ steps each occupation total changes by at most $p$, and the sum by at most $2p$. Compress to the finite subspace specified by these two individual ranges. The $p$th power on $v$ is unchanged since no path of length at most $p$ leaves it. The absolute diagonal is at most $2p$. The raising and lowering terms each have absolute row sum at most $\sqrt{(m+p+d)(n+p+d)}$, by Cauchy--Schwarz across modes and $\sqrt{a^2-1}/a\le1$. Hermiticity gives the same column bound. The operator norm is at most $R_p$. The last statement follows from the spectral theorem.
+\end{proof}
+
+Fix an integer $r>d$ and put $P_J=\mathbf 1_{\{D\le J\}}$. For an arbitrary doubled vector $y$ for which the right side is finite, its matrix interpretation satisfies
+\begin{equation}\label{eq:trace}
+ \|S y\|_1\le C_{d,r} a^r\|(1+D)^r y\|_2.
+\end{equation}
+Indeed summing the absolute coefficients in the number basis bounds trace norm. Cauchy--Schwarz with weights $(1+D)^r$ is applicable since the level multiplicities grow as $O_d((1+D)^{2d-1})$. It remains to pass $(1+D)^r$ through $S$. Equation~\eqref{eq:conj} with opposite sign shows that $(S^*(1+D)S)^r(1+D)^{-r}$ is bounded by $C_{d,r}a^r$. Starting at total degree $h$, each of the $r$ factors has at most $2d+1$ nonzero entries per row and column and each visited entry is bounded by $C_{d,r}a(1+h)$. Divide the column by $(1+h)^r$ and use the row and column bounds. This proves \eqref{eq:trace} first for finite vectors, then by approximation in the weighted norm.
+
+\begin{lemma}\label{lem:window}
+Let $h=o(K)$ be a nonnegative integer and put
+\[
+  W_K=\sqrt{K(1+h+\log K)},\qquad
+  j=\lfloor K+W_K\rfloor,\qquad l=\lfloor K/16\rfloor .
+\]
+For any fixed $b>0$ there exists $C=C_{d,b}$ such that for every $\nu\ge1/K$ and
+$J=\lceil a(K+C W_K)\rceil$, the approximation $X_v=S P_J S^* v$ obeys
+\begin{equation}\label{eq:window}
+ \|v-X_v\|_1\le K^{-b}
+\end{equation}
+whenever either $m,n\le l$, or $\min(m,n)\le h$ and $\max(m,n)\le j$. This holds for all sufficiently large $K$ along the stated limit.
+\end{lemma}
+
+\begin{proof}
+Take $r=d+1$ and $p=\lceil (b+5r+5)\log_2 K\rceil$. In the first case $\theta+2R_p\le6l+O_d(p+1)<K$. In the second case it is at most $K+C W_K$, using $h=o(K)$. Thus on $D>J$, writing $x=D/a$,
+\[
+ \frac{(1+x)^r}{|x-\theta|^p}\le
+       \frac{(1+\theta+2R_p)^r}{(2R_p)^p}
+\]
+by monotonicity. Lemma~\ref{lem:moment} now gives
+$\|(1+D)^r (I-P_J)S^*v\|_2\le C_{d,b} a^r K^r 2^{-p}$.
+Since $a=(\nu+2)/\sqrt{\nu(\nu+4)}=O(\sqrt K)$ for $\nu\ge1/K$, equation~\eqref{eq:trace} proves \eqref{eq:window}. In particular the estimate is in trace norm even though the spectral projection acts on Hilbert--Schmidt operators.
+\end{proof}
+
+\section{A sufficient family of entry tests}
+Choose
+\[
+ h=\left\lfloor(64\cdot16^s E_s)^{1/s}\right\rfloor,
+ \qquad \delta=W_K/K,\qquad b=2d+\lceil s\rceil+6 .
+\]
+Since $E_s^{1/s}/K=(\eps^2/16)^{1/s}$ tends to zero we have $h=o(K)$, so the preceding lemma applies. Use its $j,l$ and test all specified matrix units other than the vacuum unit, which will be handled separately. We claim that if
+\begin{align}
+ \|\Delta(C(0))\|_1&\le\eps\delta^2,\label{eq:vac}\\
+ \|\Delta(v)\|_1&\le4 K^{-b}\quad\text{for all the other units},\label{eq:unit}
+\end{align}
+then $D_{s,E_s}(\Delta)<\eps$ for large $K$.
+
+
+To prove the claim, partition the input photon numbers into
+\[
+ I_0=[0,h],\qquad I_1=(h,l],\qquad I_2=(l,j],\qquad I_3=(j,\infty).
+\]
+For a state in the constraint let $p_i$ be its mass on $I_i$, and $f_i$ the contribution from that interval to the $s$th moment divided by $E_s$. Thus $\sum f_i\le1$. Each off-diagonal block between two orthogonal subspaces of masses $p,p'$ has trace norm at most $\sqrt{pp'}$, by factoring the state through its square root. Each channel tensored with the reference identity is trace-norm contractive, including on non-Hermitian operators, by duality and unital complete positivity of its adjoint.
+
+First project away $I_3$. The loss in output difference is at most $4\sqrt{p_3}$. Indeed on a purification the difference from its unnormalized projection has trace norm $\sqrt{4p_3-3p_3^2}$, and partial trace contracts. Hence the loss is at most
+\[
+                 \eps(1+\delta)^{-s/2}\sqrt{1-f_1-f_2}.
+\]
+Next discard the diagonal $I_2$ block and both blocks between $I_1$ and $I_2$. Since
+\[
+ p_1\le f_1/(64\cdot16^s),\qquad
+ p_2\le 16^s\eps^2 f_2/16 ,
+\]
+the added cost is at most
+$2p_2+4\sqrt{p_1p_2}\le\eps(f_1+f_2)/8$
+for small $\eps$. With $\sqrt{1-x}\le1-x/2$, both discards together cost at most $\eps(1+\delta)^{-s/2}$ for large $K$.
+
+Every remaining entry is tested. For a nonvacuum matrix unit (at least one positive occupation total), the corresponding reference block has trace norm at most $\sqrt{E_s}$ because a positive number has $s$th power at least one. By \eqref{eq:vac} and \eqref{eq:unit} their joint contribution including vacuum is bounded by
+\[
+     \eps\delta^2+4(j+1)^{2d}K^{-b}\sqrt{E_s}=o(\eps\delta)
+\]
+using $\sqrt{E_s}=\eps K^{s/2}/4$. The uniform gap from $\eps$ in the discard bound is asymptotic to $s\eps\delta/2$, proving the claim also after the supremum.
+
+\section{A finite-variance sampling protocol}
+Take $\nu=\lambda+(1+\lambda)/K$, which is at least $1/K$. Draw amplitudes independently from $\nu^d e^{-\nu B}d\mu$. For each unit in \eqref{eq:unit}, use the finite spectral inverse
+\[
+ Y=S w^{-(D+d)}P_J S^*v,\qquad g_v(z)=\nu^{-d}\mathcal B Y(z).
+\]
+By \eqref{eq:diag},
+\begin{align}
+ \E [g_v(z) C(z)]&=G_\nu Y=X_v,\label{eq:est}\\
+ \E |g_v(z)|^2&=\nu^{-d}\langle Y,G_\nu Y\rangle
+             \le (\nu w)^{-d}e^{uJ}=:V.\label{eq:var}
+\end{align}
+There is no conjugation of $g_v$ in \eqref{eq:est}. The integral converges in trace norm by \eqref{eq:var}. The factor $(\nu w)^{-d}=(1-w)^{-2d}$ is $O_d(K^d)$ uniformly, including at very large $\lambda$.
+
+For clarity, measure separately the Hermitian real and imaginary parts of each output matrix unit on fresh samples of each box. Each outcome is bounded by one in modulus. Weight it by the real or imaginary part of $g_v$ and combine expectations by complex multiplication and subtraction. This estimates every entry of $\Delta(X_v)$ using a constant number of real means of variance at most $V$ per entry. A sample mean on $\lceil C_q V K^{2b}\rceil$ calls is accurate to $c_q K^{-b}$ with probability at least $7/8$ by Chebyshev's inequality. Choose $c_q$ small enough and then $C_q$ large enough that simultaneous success gives trace-norm error at most $K^{-b}/2$, using $\|H\|_1\le\sqrt q\|H\|_{\HS}$. Take the median over $O(\log(C_q(j+1)^{2d}/\alpha))$ independent groups for each real mean. The binomial tail and a union bound give joint failure probability at most $\alpha/2$. Estimate $\Delta(C(0))$ directly with trace-norm error $\eps\delta^2/3$ and failure probability $\alpha/2$ using $O_q((\eps\delta^2)^{-2}\log(C_q/\alpha))$ calls.
+
+Reject if any estimated trace norm exceeds $K^{-b}$, using $\eps\delta^2/3$ for the vacuum. Under the null every exact difference is zero. On simultaneous success, acceptance implies \eqref{eq:vac} and \eqref{eq:unit}, since the two channels together cost at most $2K^{-b}$ in \eqref{eq:window}. This remains valid with up to $K^{-b}/2$ additional bias in each estimated nonvacuum difference.
+
+Each nonvacuum draw costs in expectation $(\nu/(\nu-\lambda))^d\le(K+1)^d$ in \eqref{eq:budget}. Multiply the total call count by $\lceil 1+((K+1)^d-1)/(M-1)\rceil$ using ignored vacuum calls. With at most $(j+1)^{2d}$ tests, this proves
+\[
+  \log(T_\lambda/A)\le\max\{uJ,2\log(1/\eps)\}+O_{d,q,s,M}(\log K).
+\]
+Here $\log(C_q(j+1)^{2d}/\alpha)/A=O_{d,q}(1+\log K)$ uniformly in $\alpha$.
+Now $uJ\le F(\nu)(K+C W_K+1)$ and $F(\nu)-F(\lambda)=O(1/K)$. Indeed
+\[
+ F'(x)=\frac{\sinh u_x\cosh u_x-u_x}{2\sinh^3 u_x}
+       \in [0,1]\qquad(x>0),
+\]
+since the numerator is $2\int_0^{u_x}\sinh^2 t\,dt$. Dropping $-u_x$ gives $F'(x)=O(1/x)$ for $x\ge1$. This proves the upper side of Theorem~\ref{th:main}.
+
+\section{Hard channels and adaptive lower bounds}
+Work first in one mode. Set
+\[
+ p_*=(1-\sqrt{1-\eps^2/4})/2,\qquad
+ k_*=(E_s/p_*)^{1/s}=K(1-p_*)^{1/s},\qquad
+ k=\lfloor k_*\rfloor-1 .
+\]
+Thus $4\sqrt{p_*(1-p_*)}=\eps$ and $k=K-O_s(\eps^2 K+1)$. For $v=|0,k\rangle$ take $p=\lceil 12\log_2 k\rceil$ in Lemma~\ref{lem:moment}, so $R_p=O(\sqrt{k\log k})$.
+
+For $\lambda>0$ use $\nu=\lambda$ with no lower bound on it. Set
+\[
+ t=a(k-2R_p),\qquad V_k=S\mathbf 1_{\{D\ge t\}}S^*v,\qquad
+ H=\frac{V_k+V_k^\dagger}{1+2k^{-12}}
+\]
+where the last expression uses matrix interpretation. The omitted projection has norm at most $k^{-12}$ since $\theta\ge k$. Thus $V_k$ is within $k^{-12}$ of $|0\rangle\langle k|$ in Hilbert--Schmidt norm and hence in operator norm. By conservation of the difference, $V_k$ is supported on $|j\rangle\langle j+k|$ only. Therefore $H$ is a Hermitian contraction, has zero diagonal and satisfies $\Re\langle 0|H|k\rangle\ge1-3k^{-12}$.
+
+By Cauchy--Schwarz in the expansion of $V_k$ and \eqref{eq:point},
+\[
+ e^{-\lambda B}|\tr(C(z)V_k)|^2
+ \le (1-w^2)\sum_{2j+k\ge t,\,j\ge0} w^{2j+k}
+ \le e^{-ut}.
+\]
+The geometric sum cancels the small prefactor even when $\lambda$ tends to zero. Consequently
+\begin{equation}\label{eq:hide}
+ e^{-\lambda B}|\tr(C(z)H)|^2
+       \le4\exp\{-F(\lambda)(k-2R_p)\}.
+\end{equation}
+At fixed $k$ take $\lambda\downarrow0$ and a diagonal subsequence converging in every matrix entry of $H$. The contraction bound extends the resulting form by continuity and yields weak operator convergence on every pair of vectors. This gives \eqref{eq:hide} at zero for all coherent states at once. Tensoring by the identity on the remaining modes preserves the inequality for the total brightness.
+
+Consider channels that measure the binary effects $(I\pm H)/2$ and output the corresponding orthogonal classical labels. The second device interchanges the labels. Compare that pair to a null pair producing independent fair bits. For the alternative, use the witness
+\[
+  \sqrt{1-\rho}\,|0\rangle+\sqrt\rho\,|k\rangle,\qquad
+  \rho=E_s/k^s
+\]
+in mode one with the other modes in vacuum. The moment is $E_s$. Its output distance is at least $4\sqrt{\rho(1-\rho)}(1-3k^{-12})>\eps$. Indeed $\rho=o(1)$ and $\rho/p_*\ge(1+1/k)^s$. The derivative of $\log\sqrt{x(1-x)}$ with respect to $\log x$ is $(1-2x)/(2-2x)$, at least $1/3$ on the relevant small interval. This gives relative slack of order at least $1/k$.
+
+For any adaptive test expose all emitted bits in a mathematical extension of its transcript, without changing its actual observations. Given the bit history and classical records, the tester's conditional memory and control kernels are the same under both hypotheses. This follows by induction since a fresh label specifies the same output vector under either model. Hence the chain rule for relative entropy from alternative to null charges only the generated bits. The divergence of a bit of bias $x$ (probability $(1+x)/2$) from a fair bit is at most $x^2$ by $\log t\le t-1$. By \eqref{eq:hide} and \eqref{eq:budget} the total is at most
+\[
+                  4 M T e^{-F(\lambda)(k-2R_p)} .
+\]
+Data processing to the decision gives a lower bound $(1-2\alpha)\log((1-\alpha)/\alpha)\ge A/4$. Independently the constant observable $H=(\eps/2)I$ gives distance $\eps$ and charges at most $\eps^2/4$ per call, so $T\ge A/\eps^2$. Combining both bounds proves the other side of Theorem~\ref{th:main}. The displayed error there is $o(F(\lambda) K)$ since $E_s^{1/s}=o(K)$.
+
+\section{Further constraints and scope}
+The unrestricted lower bound applies to every case of Corollary~\ref{cor:budgets}. For the mean constraint the sampling protocol at $\nu=1/K$ uses expected intensity $dK$. Thus a factor $\lceil 1+dK/b\rceil$ in ignored vacuum calls suffices.
+
+For a hard cap $L/K\to\infty$ choose $\nu=\max\{1/K,8K/L\}=o(1)$. Replace draws outside the cap by ignored vacuum calls and score zero. By the exponential moment at $\nu/2$,
+\[
+ \Pr(B>L)\le 2^d e^{-\nu L/2}\le 2^d e^{-4K}.
+\]
+By Cauchy--Schwarz the trace-norm bias in each channel's estimate is at most $\sqrt{V\Pr(B>L)}$. Since $\log V\le(1+o(1))K$, the two biases together are less than $K^{-b}/2$ for large $K$, with $b$ here the exponent in the entry tests. This proves the hard-cap assertion. Finally take $L=K^{(1+1/\beta)/2}$ for the sublinear exponent and multiply the call count by $\lceil1+(\exp(\lambda L^\beta)-1)/(M-1)\rceil$ using ignored vacuum calls. The added logarithm is $o(K)$.
+
+The logarithmic result does not specify multiplicative asymptotics for $T$. A hard cap comparable to $K$ is distinct from the exponential average in \eqref{eq:budget}. The sharp leading constant for every fixed ratio $L/K$ and a matching second term for unrestricted brightness are left open here. This AI-assisted manuscript awaits external review.
+
+% Keep each short list of references together.
+\par\noindent\begin{minipage}{\linewidth}
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{RK} S.~Rahimi-Keshari, A.~Scherer, A.~Mann, A.~T.~Rezakhani, A.~I.~Lvovsky and B.~C.~Sanders.
+\emph{Quantum process tomography with coherent states}.
+New J.\ Phys.\ \textbf{13}, 013006 (2011). \hx{1009.3307}.
+\bibitem{PZB} J.~L.~Pereira, Q.~Zhuang and L.~Banchi.
+\emph{Out-of-Distribution Generalization for Learning Quantum Channels with Low-Energy Coherent States}.
+PRX Quantum \textbf{6}, 040306 (2025). \hx{2502.04454v2}.
+\bibitem{He} Z.~He. \emph{Brightness limits in quantum channel certification with coherent light}.
+Zenodo preprint, version 1.0, 25 October 2026.
+\href{https://zenodo.org/records/23644816}{doi:10.5281/zenodo.23644816}.
+\bibitem{Namiki} R.~Namiki. \emph{Simple proof of the quantum benchmark fidelity for continuous-variable quantum devices}. \hx{1104.1017}.
+\bibitem{Weedbrook} C.~Weedbrook et al. \emph{Gaussian quantum information}. \hx{1110.3234}.
+\bibitem{Calls} Y.-G. Yang. \emph{Testing equality with coherent light}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R082/papers/0013/main.pdf}{CC-01, R082, v1.0.0}.
+\bibitem{Bright} Y.-G. Yang. \emph{An exponential lower bound for coherent equality tests}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R082/papers/0014/main.pdf}{CC-01, R082, v1.0.0}.
+\bibitem{Weyl} Y.-G. Yang. \emph{A Weyl cutoff for coherent equality tests}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R082/papers/0006/main.pdf}{CC-01, R082, v1.0.0}.
+\end{thebibliography}
+\end{minipage}\par
+\end{document}

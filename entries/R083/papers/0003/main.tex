@@ -1,0 +1,202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={A Weyl cutoff for coherent equality tests}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A Weyl cutoff for coherent equality tests}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}A Weyl cutoff for coherent equality tests}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+For each sufficiently large integer $k$ we construct a Hermitian contraction interchanging the vacuum and the $k$-photon vector. Its squared expectation on every coherent state is at most $16\exp(-k+4\sqrt k)$. A radial cutoff in the Weyl transform suppresses all coherent expectations. An additional orthogonality condition leaves the two-dimensional witness space invariant. In the binary testing experiment of \cite{Calls}, this yields a leading exponential lower bound with constant one at unrestricted intensity, uniformly over the risk and allowing arbitrarily small positive moment budgets.
+\end{abstract}
+
+\section{A frequency projection}
+Write $|n\rangle$ for the one-mode number vectors and
+\[
+ |z\rangle=e^{-|z|^2/2}\sum_{n\ge0}\frac{z^n}{\sqrt{n!}}|n\rangle,
+ \qquad C(z)=|z\rangle\langle z|,\qquad d\mu(\xi)=d^2\xi/\pi.
+\]
+The notation $|z\rangle$ with a complex variable denotes a coherent vector, while integer indices on kets refer to the number basis. The two conventions agree at zero. Inner products are linear in the second argument.
+
+\begin{theorem}\label{th:cut}
+For every sufficiently large integer $k$ there is a Hermitian contraction $W$ with
+\[
+ W|0\rangle=|k\rangle,\qquad W|k\rangle=|0\rangle,\qquad
+ \sup_{z\in\mathbb C}|\tr(WC(z))|^2\le 16 e^{-k+4\sqrt k}.
+\]
+\end{theorem}
+
+\subsection{The Weyl isometry}
+We give details of the standard orthogonality argument to fix all normalizations. The unnormalized vectors $e_z=e^{|z|^2/2}|z\rangle$ satisfy $\langle e_u,e_v\rangle=e^{\bar u v}$. Their span is dense by uniqueness of power series. Define
+\[
+ D(\xi)e_v=e^{-|\xi|^2/2-\bar\xi v}e_{v+\xi}.
+\]
+This preserves all inner products and has inverse $D(-\xi)$, so extends to a unitary. For a finite-rank operator $X$ let
+\[
+            (\mathcal T X)(\xi)=\tr(D(\xi)^*X).
+\]
+In particular for $X=|e_v\rangle\langle e_u|$ the function equals
+\[
+              \exp(-|\xi|^2/2+\bar u v+\bar\xi v-\bar u\xi).
+\]
+Its $L^2(\mu)$ inner product with the analogous function indexed by $v',u'$ equals
+$\exp(\bar v v'+\bar u' u)$, by
+$\int e^{-|\xi|^2+x\xi+y\bar\xi}\,d\mu=e^{xy}$.
+This agrees with the Hilbert--Schmidt inner product. By density $\mathcal T$ extends to an isometry from Hilbert--Schmidt operators to $L^2(\mu)$. The formula agrees on arbitrary rank-one operators by norm approximation of both vectors and passage to a subsequence converging almost everywhere. Its Hilbert-space adjoint $\mathcal T^*$ has norm one. Surjectivity is unnecessary. We also have
+\begin{equation}\label{eq:coherent}
+            |(\mathcal T C(z))(\xi)|=e^{-|\xi|^2/2}.
+\end{equation}
+
+For fixed $k\ge1$ put
+\[
+     E_n=|n\rangle\langle n+k|,\qquad
+     \phi_n=\mathcal T E_n,\qquad R=|\xi|^2.
+\]
+Then $\{\phi_n\}$ is orthonormal and $\phi_0=e^{-R/2}(-\xi)^k/\sqrt{k!}$. Each $\phi_n$ has angular frequency $k$, by expanding the preceding exponential in $v,\bar u$ or by rotating the number vectors. In general $\mathcal T(|a\rangle\langle b|)$ has angular frequency $b-a$. Consequently, if $g$ has frequency $k$, then
+\begin{equation}\label{eq:shift}
+      \mathcal T^*g=\sum_{n\ge0}\langle\phi_n,g\rangle E_n
+\end{equation}
+with convergence in Hilbert--Schmidt norm.
+
+\subsection{Radial masses}
+Let $h=k-4\sqrt k$ and denote multiplication by $\mathbf 1_{\{R\ge h\}}$ by $P$. We claim for all sufficiently large $k$ that
+\begin{equation}\label{eq:masses}
+       \|(I-P)\phi_0\|_2^2\le e^{-8},
+               \qquad \|P\phi_k\|_2^2\ge1/4 .
+\end{equation}
+Under $|\phi_0|^2d\mu$ the variable $R$ has gamma density $e^{-R}R^k/k!$. With $\delta=4/\sqrt k<1$, apply exponential Markov to $e^{-tR}$ at $t=\delta/(1-\delta)$. Its expectation is $(1+t)^{-k-1}$. Therefore
+\[
+      \Pr(R<h)\le e^{k\delta}(1-\delta)^{k+1}
+                 \le e^{-k\delta^2/2}=e^{-8}.
+\]
+
+Here are elementary moments for the second bound. For $m,n\ge0$ and $t<1$,
+\begin{equation}\label{eq:mgf}
+ \int e^{tR}|\langle m|D(\xi)|n\rangle|^2\,d\mu(\xi)
+   =(1-t)^{-m-n-1}\sum_{j=0}^{\min(m,n)}
+                        \binom mj\binom nj t^{2j}.
+\end{equation}
+Indeed for $0<x<1$ the number operator $\mathcal N$ satisfies
+\[
+        x^{\mathcal N}=x^{-1}\int e^{-(1-x)|z|^2/x}C(z)\,d\mu(z)
+\]
+by its matrix entries. Thus for $0<x,y<1$ the generating function of the squared matrix elements is
+\[
+ \tr(x^{\mathcal N}D(\xi)y^{\mathcal N}D(\xi)^*)
+   =\frac1{1-xy}\exp\!\left(-\frac{(1-x)(1-y)}{1-xy}R\right).
+\]
+This follows by inserting the two integrals and using
+$\tr(C(z)D(\xi)C(w)D(\xi)^*)=\exp(-|z-w-\xi|^2)$, followed by two Gaussian integrations. Multiply by $e^{tR}$ and integrate over $\xi$ for $x,y$ sufficiently close to zero. The denominator of the resulting reciprocal is
+\[
+ (1-x)(1-y)-t(1-xy)
+  =(1-t)\left[\left(1-\frac{x}{1-t}\right)
+               \left(1-\frac{y}{1-t}\right)
+                  -\frac{t^2xy}{(1-t)^2}\right].
+\]
+The geometric series in the last term gives \eqref{eq:mgf} by taking the coefficient of $x^my^n$. Nonnegativity justifies the initial interchange of sum and integral.
+
+For the probability measure $|\phi_k|^2d\mu$, take $m=2k,n=k$ in \eqref{eq:mgf}. It gives $\E R=3k+1$ and $\E R^2=(3k+1)(3k+2)+4k^2$. Cauchy--Schwarz on $R\mathbf1_{R\ge h}$ gives
+\[
+        \Pr(R\ge h)\ge\frac{(\E R-h)^2}{\E R^2}\longrightarrow
+                \frac4{13}>\frac14
+\]
+where the limit refers to the lower estimate. This proves \eqref{eq:masses}.
+
+\subsection{Preserving the vacuum witness}
+Let $u=P\phi_0$, $v=P\phi_k$ and project $u$ orthogonally off $v$,
+\[
+     g_0=u-v\frac{\langle v,u\rangle}{\|v\|_2^2},
+        \qquad g=\frac{g_0}{\|g_0\|_2^2}.
+\]
+Orthogonality of $\phi_k$ to $\phi_0$ implies
+$|\langle v,u\rangle|\le\|(I-P)\phi_0\|_2$. Hence
+\[
+ \|g_0\|_2^2=\langle\phi_0,g_0\rangle
+       \ge 1-5e^{-8}>4/5,\qquad
+ \langle\phi_0,g\rangle=1,\qquad \langle\phi_k,g\rangle=0 .
+\]
+In particular $\|g-\phi_0\|_2^2=\|g_0\|_2^{-2}-1<1/4$. Since $P$ is radial, $g$ still has frequency $k$. By \eqref{eq:shift} the operator $V=\mathcal T^*g$ has unit coefficient at $E_0$, zero at $E_k$, and the squared moduli of all remaining coefficients sum to less than $1/4$.
+
+Set $W=V+V^*$. The plane spanned by $|0\rangle,|k\rangle$ is reducing for $W$ because the only other possible edge incident to this plane is $E_k$ and its adjoint. On the plane $W$ interchanges the basis vectors. On its orthogonal complement it has norm at most $2\|V-E_0\|_{\HS}<1$, where $\|\cdot\|_{\HS}$ is Hilbert--Schmidt norm. Thus $W$ is a Hermitian contraction. For each coherent probe \eqref{eq:coherent} gives
+\[
+    |\tr(VC(z))|=|\langle \mathcal T C(z),g\rangle|
+       \le\|g\|_2\left(\int_{R\ge h} e^{-R}d\mu(\xi)\right)^{1/2}
+       \le 2 e^{-h/2}.
+\]
+Taking twice the real part proves Theorem~\ref{th:cut}.
+
+\section{Lower bound for equality testing}
+We use the experiment of \cite{Calls}. Fix $d\ge1$, a finite output dimension $q\ge2$ and $s>0$. Two unknown memoryless channels on $d$ bosonic modes must be tested for equality against separation at least $\eps$ in the full output trace norm, maximized over all reference-assisted input states with marginal satisfying $\tr(\mathcal N^s\omega_A)\le E_s$. Here $\mathcal N$ is total photon number. Each call makes a classical choice of channel and supplies a fresh coherent state of arbitrary intensity. The tester may adapt the choices, process the outputs with quantum memory and use a joint final measurement. Both maximal errors are at most $0<\alpha\le1/4$. Write $T_\infty$ for the minimum deterministic call budget and define
+\[
+ A=\log(1/\alpha),\quad K=(16E_s/\eps^2)^{1/s},\qquad
+ k_* = K\left(\frac{1+\sqrt{1-\eps^2/4}}{2}\right)^{1/s}.
+\]
+\begin{corollary}\label{cor:test}
+As $\eps\to0$ and $K\to\infty$, with arbitrary $E_s>0$, uniformly over $\alpha$, put $k=\lfloor k_*\rfloor$. Eventually
+\[
+ \log(T_\infty/A)\ge
+       \max\left\{k-4\sqrt k-\log64,\quad 2\log(1/\eps)\right\}.
+\]
+The first term is at least $K-O_s(\eps^2 K+\sqrt K)$. The same lower bound holds under any further brightness restrictions.
+\end{corollary}
+
+\begin{proof}
+Use Theorem~\ref{th:cut} on the first mode and take identity on the others. Under the null, each device outputs a fair bit encoded in two orthogonal states. Under the alternative the outcome-one effects are $(I+W)/2$ and $(I-W)/2$, respectively. Put
+\[
+    p_*=\frac{1-\sqrt{1-\eps^2/4}}2,\qquad
+    p=E_s/k^s.
+\]
+Then $k_*=(E_s/p_*)^{1/s}$, so $p\ge p_*$ and $p/p_*\to1$. In particular $p<1/2$ eventually. The superposition
+$\sqrt{1-p}\,|0\rangle+\sqrt p\,|k\rangle$ with vacuum in the other modes meets the moment bound. Since the witness plane is preserved exactly, its output separation is
+\[
+                   4\sqrt{p(1-p)}\ge4\sqrt{p_*(1-p_*)}=\eps .
+\]
+This comparison does not require any lower bound on $E_s$ apart from the assumed growth of $K$.
+
+The alternative bit probabilities on any coherent probe are $(1\pm x)/2$ with $x=\tr(WC(z))$ for its first coordinate $z$. Relative entropy to the fair bit is at most $x^2$ by the chi-squared bound. As in \cite{Calls}, expose the bit at each call before preparation of the basis state. Conditional on a common history of exposed bits and classical records, the tester's memory and its choice kernels are the same under both hypotheses, by induction over the intervening instruments. Thus the divergence from the alternative to the null after $T$ calls is at most $16T e^{-k+4\sqrt k}$ by the chain rule. Padding ignored calls handles early stopping. Data processing to the decision gives a lower bound of
+\[
+               (1-2\alpha)\log((1-\alpha)/\alpha)\ge A/4 .
+\]
+Combining gives the first estimate. Taking $W=(\eps/2)I$ instead gives constant channels of separation $\eps$ and divergence at most $T\eps^2/4$, yielding the second estimate. Finally $k_*=K(1-O_s(\eps^2))$ by expansion at zero.
+\end{proof}
+
+\paragraph{Scope.}
+The estimate strengthens the coefficient $0.913$ from the finite polynomial construction in \cite{Bright}. We use unrestricted coherent inputs and obtain a lower bound for a null hypothesis allowing identical noisy channels. A claim about the best second-order term would require additional analysis. This AI-assisted paper awaits independent review.
+
+\begin{thebibliography}{9}
+\bibitem{Calls} companion paper, \emph{Testing equality with coherent light}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R082}{R082}.
+\bibitem{Bright} companion paper, \emph{An exponential lower bound for coherent equality tests}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R082}{R082}.
+\end{thebibliography}
+\end{document}

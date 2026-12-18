@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Cross-comparable budgets in distributed quantum testing}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Heterogeneous quantum messages}
+\fancyhead[R]{\small\color{ink}CC-01 \quad v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dt}{d_{\rm tr}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\newcommand{\HS}{\mathrm F}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\I}{I}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\Prob}{\mathbb P}
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\emergencystretch=2em
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity \quad / \quad Vol. 1}}\\[1.2em]
+{\LARGE\bfseries\color{ink}Cross-comparable budgets in\\[.16em]distributed quantum testing}\\[.8em]
+{\small Yang-Guang Yang \qquad CC-01 \quad v1.0.0}
+\end{center}
+\begin{abstract}
+We give a constant-factor criterion at small gaps for comparing two unknown quantum states when the types in each cross-list pair are comparable. The direction can change from pair to pair. Each list may have unbounded width. Two directed minimum cuts determine the criterion. For necessity we group types with the same predecessors and truncate the information matrix of each group at its own threshold. When all messages are classical, the original sender cuts of the cited cut theorem already suffice with arbitrary numbers of communication budgets.
+\end{abstract}
+
+\section{The criterion}
+Each sender on list $A$ receives one fresh copy of $\rho$ and each on list $B$ one of $\sigma$, states on $\mathbb C^D$. Sender $i$ transmits one of $k_i$ labels and a $q_i$-dimensional register. Communication is simultaneous with a public seed independent of the input, independent private randomness and arbitrary joint decoding. There is no feedback, prior entanglement or inter-sender communication. The task distinguishes $\rho=\sigma$ from $\|\rho-\sigma\|_1\ge\eps$ with success at least $2/3$ for every promised input. Take $D\ge2$, $0<\eps\le1/16384$, the full trace norm and $T=D^4/\eps^4$.
+
+For $x\ge1$ write $[x]=2^{\lfloor\log_2 x\rfloor}$. Discard senders with $k_i q_i=1$. Use the rounding in \cite[Section 1]{Ordered},
+\[
+ u_i=[\min(q_i,D)],\qquad v_i=\max\{2,u_i,[\min(k_i q_i,D)]/2\},
+ \qquad p_i=(u_i,v_i).
+\]
+The grid $\mathcal L$ consists of dyadic powers $p=(u_p,v_p)$ with $1\le u_p\le v_p\le[D]$ and $v_p\ge2$. Order points coordinatewise. Every $p\le p_i$ is available to sender $i$ as $v_p/u_p$ labels and a register of dimension $u_p$, by packing extra labels into orthogonal subspaces. Put
+\[
+ K_p=u_p v_p,\quad M_{ab}=K_{a\wedge b},\quad
+ n_a(S)=\#\{i\in S:p_i=a\},\quad m_p(S)=\sum_{a\ge p}n_a(S).
+\]
+The meet $\wedge$ and join $\vee$ take coordinatewise minima and maxima.
+
+For an ordered pair $(A,B)$ write $n_a=n_a(A)$, $m_p=m_p(B)$. For $R\subseteq\mathcal L$ let
+\begin{align}
+ t_a(R)&=\max\big(\{m_p:p\ge a,\ p\notin R\}\cup\{0\}\big),\notag\\
+ \Gamma_{A\to B}
+ &=\min_R\left(\sum_{p\in R}K_p m_p^2+
+             \sum_{a\in\mathcal L}K_a n_a\min(n_a,t_a(R))\right).
+ \label{eq:gamma}
+\end{align}
+Form $\Gamma_{B\to A}$ by reversing the lists and set $\Gamma=\Gamma_{A\to B}+\Gamma_{B\to A}$. The minimizers are independent.
+
+\begin{theorem}\label{th:main}
+There exist absolute positive constants $C,c,c_0$ with the following properties.
+\begin{itemize}
+\item For arbitrary lists, $\Gamma\ge CT$ suffices for success with $O(\log D)$ public random bits.
+\item Suppose that for every $i\in A,j\in B$ either $p_i\le p_j$ or $p_j\le p_i$. Success then implies $\Gamma+D^6\ge cT$. For $\eps\le c_0/\sqrt D$ it implies $\Gamma\ge cT/2$.
+\end{itemize}
+\end{theorem}
+
+For example, $A$ can contain $(1,2)$ and $(4,8)$ while $B$ contains $(1,8)$ and $(2,4)$ for $D\ge16$. The second list contains incomparable points, and no fixed orientation orders the two lists. Every instance with only classical messages satisfies the hypothesis, since then $u_i=1$. The inputs remain quantum states.
+
+The model comes from distributed quantum certification \cite{CDSW,Chen}, where the reference state is known. Relevant classical problems concern a central dataset against distributed samples \cite{CS} and Gaussian mean testing with user-dependent budgets \cite{CN}. The two-list criterion above is a question within this series. Our proof uses the common-background converse of \cite{Cuts} and the spectrum and measurement estimates of \cite{Ordered}. These are companion papers.
+
+\paragraph{Computing the score.}
+A directed cut computes \eqref{eq:gamma}. Give column $p$ a link to the sink of capacity $K_pm_p^2$. For each nonempty row $a$, split the integers $1,\ldots,n_a$ into consecutive intervals by cutting just after each positive $\min(n_a,m_p)$ with $p\ge a$, also ending at $n_a$. For each interval $J$ give a node a link from the source of capacity $|J|K_an_a$ and infinite-capacity links to all columns $p\ge a$ with $m_p\ge\max J$. An infinite capacity can be replaced by one plus the sum of finite capacities.
+
+For fixed columns $R$ on the source side, an interval is forced to the sink side exactly when it has a neighbor outside $R$. The forced intervals in row $a$ cover precisely $1,\ldots,\min(n_a,t_a(R))$. All other intervals can stay with the source. This proves the formula and uses $O(|\mathcal L|^2)$ nodes and $O(|\mathcal L|^3)$ arcs, with $|\mathcal L|=O(\log^2(2D))$. This computational bound concerns the score alone.
+
+\section{Sufficiency without an order restriction}
+Choose the larger orientation, say $\Gamma_{A\to B}\ge CT/2$. As in \cite[Sections 3--6]{Ordered}, fix an absolute repetition count $r$, take $S=LT$ with $L$ large in terms of $r$, and take $C\ge 8L$. Remove rows with $n_a<\sqrt S/(4D)$ and columns with $m_p<\sqrt S/(4D)$, keeping all counts at their original values. Every cut on the retained columns extends to the original problem by putting all omitted columns in $R$. Omitted rows and omitted columns each cost at most $S/4$, since $\sum_p K_p\le4D^2$. Hence every cut on the retained graph costs at least $2S$.
+
+Visit retained columns in decreasing order of $m_p$, breaking ties arbitrarily. At column $p$, while it is open and there is an open row $a\le p$, form a batch with row charge $\ell=\min(n_a,m_p)$ and score $\ell^2 K_a$ at this column. Close a row when its cumulative charge reaches $n_a$ and a column when its cumulative score reaches $m_p^2K_p$. A column left open is skipped as soon as there is no eligible open row. Continue to later columns. Since $a\le p$, both budgets can be exceeded by a factor of at most two.
+
+Let $R$ be all closed columns at termination. Compute $t_a$ using the retained columns outside $R$. If $t_a>0$, row $a$ was closed by the end of the first open-at-termination neighboring column with $m_p=t_a$. Every earlier charge to this row and any charge there earned at least $K_a\min(n_a,t_a)$ per unit. Consequently the total score is at least the row sum of this cut and at least its column sum. It reaches $S$.
+
+Trim weights to sum to $S$, decreasing one last score if necessary. Write $h_{pj}$ for the retained score of batch $j$ in column $p$, of type $a_{pj}$ and charge $\ell_{pj}$. The number of batches is at most $|\mathcal L|(1+2D^2)$, since $\ell=n_a$ closes a row, and each other batch contributes at least $m_p^2$ before trimming. In each repetition assign
+\[
+ d_{pj}=\lfloor\ell_{pj}/(2r)\rfloor,\qquad b_p=\lfloor m_p/(2r)\rfloor
+\]
+senders to each row batch and column, respectively. The row assignments can all be disjoint across batches and repetitions. Split the second list as evenly as possible by exact type over the $r$ repetitions. This gives at least $m_p/r-|\mathcal L|$ eligible senders for each $p$ per repetition. For large enough $L$, the count cutoff ensures that $b_p$ of these exist and $2\le d_{pj}\le b_p$. Use one set of $b_p$ senders for the whole column. Sets for different columns may overlap within a repetition.
+
+For clarity we specify where the construction in \cite[Sections 4--6]{Ordered} applies. It uses only $a_{pj}\le p$ for each batch, domination of $p$ by the selected second-list senders, the disjointness just stated, and
+\[
+ h_{pj}\lesssim r^2d_{pj}^2K_{a_{pj}},\qquad
+ \sum_jh_{pj}\lesssim r^2 b_p^2 K_p,\qquad \sum_{p,j}h_{pj}=S.
+\]
+These inequalities follow from the charge rule and the count cutoff. The second-list senders perform one common randomly rotated prefix compression at their own types. Each row batch independently compresses further from its assigned column to its own type after the common rotation. The conditional comparison observable on the second list depends only on the column after averaging the inner randomness and row batch. The overlapping-register covariance estimate sums over all grid pairs and imposes no relation between different batches' row types.
+
+Thus the same joint observable, averaged over repetitions, has mean $\mu=\tr((\rho-\sigma)^2)$ and variance at most
+\[
+ C_1\left(\mu^2/r+D\mu/\sqrt S+rD^2/S\right).
+\]
+Under equality $\mu=0$, while on the alternative $\mu\ge\eps^2/D$. Choose $r$ and then $L$ large enough for error at most $1/4$ at threshold $\eps^2/(2D)$. The polynomial bound on batch count permits exactly the moment discretization in \cite[Section 6]{Ordered}, with $O(\log D)$ public bits and additive error at most $1/24$. This proves the sufficient direction.
+
+\section{Necessity under cross-list comparability}
+For a fixed public seed write $d=D^2-1$. We use the channel Grams $F_i$ from \cite[Section 2]{Cuts}. In coordinates $L(x)$ on the traceless Hermitian space orthonormal for $\tr(LL')/D$, the encoder $\Lambda_i$ defines $\omega_i=\Lambda_i(I/D)$, $V_i(x)=\Lambda_i(L(x)/D)$ and
+\[
+ x^\top F_i x=\tr(\omega_i^{-1/2}V_i(x)\omega_i^{-1/2}V_i(x)),
+ \qquad G(S)=\sum_{i\in S} F_i ,
+\]
+on the output support. We recall the inputs from the companion proofs. By \cite[Section 2]{Ordered},
+\begin{align}
+ &0\preceq F_i\preceq I,\qquad
+ \tr F_i\le8K_{p_i},\qquad \tr(F_iF_j)\le8M_{p_i p_j},\label{eq:gram}\\
+ &\|(G(S)-2tI)_+\|_{\HS}^2
+ \le16H_S(t),\qquad H_S(t)=\sum_{p:\,m_p(S)>t}K_p m_p(S)^2,\quad t\in\mathbb Z_{\ge0}.
+ \label{eq:tail}
+\end{align}
+Here $(\cdot)_+$ is spectral positive part and $\|\cdot\|_{\HS}$ is Frobenius norm. For \eqref{eq:tail}, apply ordered eigenvalue comparison to Lemma 2.1 there. By \cite[Theorem 2.1 and Lemma 3.1]{Cuts}, success implies
+\begin{equation}\label{eq:common}
+ P=\left((G(A)+dI)^{-1}+(G(B)+dI)^{-1}\right)^{-1},
+ \qquad \E_{\rm seed}\|P\|_{\HS}\gtrsim d/\eps^2 .
+\end{equation}
+Further, whenever $P\preceq X+E,Y+F$ with all four terms positive semidefinite,
+\begin{equation}\label{eq:factor}
+ \|P\|_{\HS}^2\lesssim \tr(XY)+\|E\|_{\HS}^2+\|F\|_{\HS}^2 .
+\end{equation}
+
+\subsection{Deleting types and grouping the rest}
+Choose minimizers $R_B$ for $A\to B$ and $R_A$ for $B\to A$. For $a$ on $A$ let $t_a=t_a(R_B)$ as in \eqref{eq:gamma}. For $b$ on $B$ use $t_b=t_b(R_A)$ in the reverse orientation. Treat equal points on opposite sides as tagged so their thresholds can differ. From here on $n_a$ denotes the original count on the side of its tag. All thresholds remain fixed at the original values.
+
+Delete an $A$-type if $a\in R_A$ or $n_a\le t_a$, and delete a $B$-type if $b\in R_B$ or $n_b\le t_b$. For any sublist $S$ put
+\[
+ W(S,S')=\sum_{i\in S,j\in S'} M_{p_i p_j}.
+\]
+The matrix $M_{ab}/\sqrt{K_aK_b}=2^{-\|\log_2 a-\log_2 b\|_1/2}$ has bounded row sums by geometric summation. Applying it to $n_a(S)\sqrt{K_a}$ gives
+\begin{equation}\label{eq:delete}
+ \|G(S)\|_{\HS}^2\le8W(S,S)\lesssim\sum_a n_a(S)^2K_a .
+\end{equation}
+For the deleted sublist on each side this last sum is $O(\Gamma)$. Indeed $n_a^2\le m_a(A)^2$ for $a\in R_A$, while $n_a^2=n_a\min(n_a,t_a)$ for $n_a\le t_a$. The same argument applies on $B$.
+
+On the remaining occupied types orient every cross pair uniquely. For $a$ on $A$ and $b$ on $B$, write $a\prec b$ when $a\le b$, and $b\prec a$ when $b\le a$ with $b\ne a$. This assigns ties to the forward direction. For each type collect its predecessors on the opposite side. Group types on the same side if they have the same predecessor set, and let $P_C$ be this set for group $C$. We also write $C$ for its full sublist.
+
+Within each side the distinct groups are totally ordered by inclusion of predecessor sets. Indeed, if $z$ precedes $y$ but does not precede $x$ on the same side as $y$, then $x\prec z\prec y$. One inequality must be strict by the tie rule, so $x<y$ in the grid. Every predecessor of $x$ is then a predecessor of $y$. In particular every type of a later group strictly dominates every type of an earlier group on the same side. All cross pairs between two groups point the same way, by the definition on both sides. The successors of any group form a final segment of the opposite list of groups.
+
+\subsection{Truncation within groups}
+Consider a group $C$ on $B$ with $P_C\ne\varnothing$. Put
+\[
+ \tau_C=\min_{a\in P_C} t_a .
+\]
+For each $b\in C$ we have $b\notin R_B$ and $b\ge a$ for every $a\in P_C$. Hence $1\le m_b(B)\le\tau_C$. In particular the total number of senders in all groups later than $C$ on this side is at most $\tau_C$. Define
+\[
+ E_C=(G(C)-3\tau_C I)_+,\qquad X_C=G(C)-E_C .
+\]
+For empty $P_C$ take $X_C=G(C)$ and $E_C=0$. Otherwise $0\preceq X_C\preceq3\tau_C I$ and
+\begin{equation}\label{eq:trace}
+ \|E_C\|_{\HS}^2+\tau_C\tr E_C
+ \le \|(G(C)-2\tau_C I)_+\|_{\HS}^2\le16H_C(\tau_C).
+\end{equation}
+The first inequality follows on each eigenvalue $\lambda>3\tau_C$ from
+$(\lambda-3\tau_C)(\lambda-2\tau_C)\le(\lambda-2\tau_C)^2$.
+
+We claim that
+\begin{equation}\label{eq:charge}
+ \sum_{C\text{ on }B:\,P_C\ne\varnothing}H_C(\tau_C)
+ \le4\sum_{q\in R_B}K_q m_q(B)^2 .
+\end{equation}
+For each summand of $H_C(\tau_C)$ map its grid point $p$ to $q=p\vee\bigvee_{a\in P_C}a$. Every member of $C$ dominates all these predecessors, so
+\[
+ m_q(B)\ge m_q(C)=m_p(C)>\tau_C .
+\]
+Take $a$ attaining the defining minimum of $\tau_C$. If $q\notin R_B$, then $q\ge a$ gives $m_q(B)\le t_a=\tau_C$, a contradiction. The sum of $K_p$ over a fiber is at most $\sum_{p\le q}K_p\le4K_q$. Summing over disjoint groups now uses $\sum_C m_q(C)^2\le m_q(B)^2$. This proves \eqref{eq:charge}.
+
+For every group with nonzero error, $\sum_{C'>C}E_{C'}\preceq\tau_C I$ by the sender count above and \eqref{eq:gram}. In particular,
+\[
+ \left\|\sum_{C\text{ on }B} E_C\right\|_{\HS}^2
+ \le\sum_{C:\,P_C\ne\varnothing}
+       \left(\|E_C\|_{\HS}^2+2\tau_C\tr E_C\right)
+ \lesssim\sum_{q\in R_B}K_qm_q(B)^2 .
+\]
+This controls errors even for arbitrarily many groups. Apply the same proof on $A$, using $R_A$. Strict predecessors in the reverse direction still imply the non-strict domination needed in the map to $q$.
+
+\subsection{The remaining cross term}
+Let $X$ and $Y$ be the sums of the $X_C$ on $A$ and $B$ respectively. Fix an $A$-group $C$ with successors. Let $J$ be the earliest successor group on $B$. All types in $C$ belong to $P_J$. The sum of the $X$-matrices of all successor groups is bounded above by
+\[
+ 3\tau_J I+\tau_J I\preceq 4\left(\min_{a\in C}t_a\right)I .
+\]
+Indeed $J$ itself is truncated, and all later groups together have at most $\tau_J$ senders. Since $\tr X_C\le8\sum_{a\in C} n_a K_a$, this group's outgoing contribution to $\tr(XY)$ is at most $32\sum_{a\in C} n_a K_a t_a$. The bound holds trivially for a group without successors. Retained types satisfy $n_a>t_a$. Adding these bounds and the reverse ones counts each cross pair of groups once, giving $\tr(XY)\lesssim\Gamma$.
+
+Take $E$ in \eqref{eq:factor} to be $dI$ plus the deleted Gram on $A$ and all its group errors, and analogously $F$ on $B$. The domination holds because $P\preceq G(A)+dI,G(B)+dI$. By \eqref{eq:delete}--\eqref{eq:charge} and $\|dI\|_{\HS}^2=d^3$ we get $\|P\|_{\HS}^2\lesssim\Gamma+D^6$ uniformly in the seed. Now \eqref{eq:common} gives $\Gamma+D^6\gtrsim T$. Since $D^6/T=D^2\eps^4$, choosing $c_0$ small enough proves the last assertion of Theorem~\ref{th:main}.
+
+\section{When the original sender cuts suffice}
+Let
+\[
+ \Phi=\min_{A_0\subseteq A,\,B_0\subseteq B}
+ \big(W(A_0,A_0)+W(B_0,B_0)+W(A\setminus A_0,B\setminus B_0)\big).
+\]
+This is the cut minimum in \cite{Cuts} up to fixed factors from rounding. Necessity at small gaps holds for all lists there. Sufficiency fails in general \cite{Anti}.
+
+\begin{corollary}
+Under the cross-list hypothesis of Theorem~\ref{th:main}, suppose the types on each side can be covered by $w\ge1$ chains. Then $\Phi\lesssim w\Gamma$. In particular $\Phi\ge C' wT$ suffices for success for an absolute constant $C'$. For classical messages of arbitrary sizes, $w=1$ and $\Phi$ characterizes success up to constants when $\eps\le c_0/\sqrt D$.
+\end{corollary}
+\begin{proof}
+Use the deleted sublists in Section 3 as $A_0,B_0$. Their self-terms cost $O(\Gamma)$ by \eqref{eq:delete}. For each remaining $a$ on $A$, consider a chain on $B$ with a remaining successor of $a$. The smallest such successor $b$ lies outside $R_B$ and dominates $a$. All successor senders of that chain are counted in $m_b(B)\le t_a$. Each contributes $K_a$ per sender of type $a$. Summing over chains and both orientations bounds the remaining cross term by $w$ times the two row sums in \eqref{eq:gamma}. This proves the claim.
+\end{proof}
+
+\section{Budgets comparable up to a fixed factor}
+Assume that some $\kappa\ge1$ satisfies, for each cross pair $a,b$, either $a\le\kappa b$ or $b\le\kappa a$ coordinatewise. Order the tagged occupied types by nondecreasing $K$, breaking ties consistently. Orient each cross edge from the earlier to the later type. Every directed edge $x\to y$ satisfies $x\le\kappa y$. Indeed, if one coordinate of $x$ exceeded $\kappa$ times the corresponding coordinate of $y$, then $K_x\le K_y$ would force the other coordinate of $y$ to exceed $\kappa$ times that of $x$, violating the assumption.
+
+Let $\widehat x$ be the meet of all points reachable from $x$ along directed paths, including $x$ itself. For each edge $x\to y$ we have $\widehat x\le\widehat y$ by inclusion of the reachable sets. Every reachable opposite-side point $z$ has a direct edge $x\to z$ by the total ordering. For each reachable same-side point $z\ne x$, the last edge $y\to z$ of a path gives $x\to y\to z$. Thus
+\[
+ \kappa^{-2}x\le\widehat x\le x .
+\]
+This map produces physically available cross-comparable types. Compute $\widehat\Gamma$ from them, combining coincident types on each side.
+
+\begin{corollary}
+The condition $\widehat\Gamma\ge CT$ suffices for success. Success implies $\kappa^4\widehat\Gamma+D^6\ge c'T$ for an absolute $c'>0$. In particular each fixed $\kappa$ gives a constant-factor criterion at the small gaps of Theorem~\ref{th:main}.
+\end{corollary}
+\begin{proof}
+The protocol uses the smaller budgets directly. For necessity retain the original encoders. Both $K_x$ and $M_{xy}$ are bounded by $\kappa^4$ times the corresponding quantities on the new grid. Consequently the two trace bounds in \eqref{eq:gram} acquire a factor $\kappa^4$, while $F_i\preceq I$ is unchanged. The interval coloring proof of \eqref{eq:tail} in \cite[Lemma 2.1]{Ordered} uses the pair trace bound once, so the same factor applies to its right side. The deleted and truncated squared errors in Section 3 therefore acquire a factor $\kappa^4$. The successor operator bound is unchanged, while its trace multiplier acquires the same factor. Substitution in \eqref{eq:factor} proves the claim.
+\end{proof}
+
+\paragraph{Limits.}
+The converse for the original $\Gamma$ relies on comparability across lists. For two incomparable homogeneous types, neither directed score sees the pair, even though it can be compared with sufficient copies \cite{Two}. General lists require additional information. No claim of computational efficiency of the quantum decoder or of priority is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CDSW} K.~Chen, M.~Doosti, R.~Sweke and C.~Wadhwa.
+\emph{Distributed quantum property testing with quantum carrier pigeons}. \hx{2609.08864}.
+\bibitem{Chen} K.~Chen. \emph{Distributed property testing with (quantum) carrier pigeons: Tight bounds on state certification}. \hx{2606.31753}.
+\bibitem{CS} C.~L.~Canonne and A.~V.~Singh.
+\href{https://proceedings.mlr.press/v313/canonne26a.html}{Closeness testing from distributed measurements}. ALT 2026.
+\bibitem{CN} C.~L.~Canonne and Nimitt.
+\emph{Distributed Gaussian mean testing under communication constraints: messages, samples, and coins}. \hx{2605.29426}.
+\bibitem{Cuts} Y.-G. Yang. \emph{Resource cuts in heterogeneous quantum closeness testing}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R081/papers/0010/main.pdf}{CC-01, R081, v1.0.0}.
+\bibitem{Anti} Y.-G. Yang. \emph{When all cuts pass and quantum comparison still fails}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R081/papers/0011/main.pdf}{CC-01, R081, v1.0.0}.
+\bibitem{Two} Y.-G. Yang. \emph{Quantum closeness testing with two different message budgets}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R079/papers/0003/main.pdf}{CC-01, R079, v1.0.0}.
+\bibitem{Ordered} Y.-G. Yang. \emph{Comparing quantum states with ordered heterogeneous budgets}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R081/papers/0009/main.pdf}{CC-01, R081, v1.0.0}.
+\end{thebibliography}
+\end{document}

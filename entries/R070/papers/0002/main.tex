@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,hyperref}
+\usepackage[margin=27mm]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\title{The cost of cyclic symmetry for multiplication in $\F_4$}
+\author{Yang-Guang Yang}
+\date{}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the minimum support size of a trace decomposition of
+seven-input multiplication over $\F_2$ when a prescribed cycle on five
+or seven coordinates permutes the summands. The respective minima are
+46 and 43. The computation uses exact arithmetic on small binary
+tensors. In combination with a 41-term unrestricted construction, these
+values exclude the primes 5 and 7 from the stabilizer order of every
+minimum support in the standard word symmetry group. The unrestricted
+rank is still between 39 and 41.
+\end{abstract}
+
+\section{Model and results}
+Write $\F_4=\F_2[\omega]$, where $\omega^2+\omega+1=0$, and let
+$\tr$ denote the field trace to $\F_2$. Put
+\[
+ T_d(x_1,\ldots,x_d)=\tr(x_1\cdots x_d),\qquad
+ f_b(x)=\tr(\omega^{-b}x),\quad b\in\mathbb Z/3\mathbb Z.
+\]
+The three $f_b$ exhaust the nonzero binary linear forms. A word
+$v\in(\mathbb Z/3\mathbb Z)^d$ denotes the pure tensor
+$\prod_i f_{v_i}(x_i)$. A support is a set of words whose binary sum is
+$T_d$. The trace pairing is nondegenerate, so the ordinary rank of $T_d$
+is the multilinear rank of multiplication of $d-1$ elements of $\F_4$
+over $\F_2$. For context on multilinear algorithms see \cite{bshouty,ballet}.
+
+Let $R_p(d)$ denote the least size of a support invariant as a set under
+the cycle $(1,\ldots,p)$. Individual words may move under the cycle.
+\begin{theorem}\label{thm}
+The following are exact minima.
+\[
+\begin{array}{c|rrrr}
+ &d=5&d=6&d=7&d=8\\\midrule
+ R_5(d)&11&17&28&46\\
+ R_7(d)&&&28&43
+\end{array}
+\]
+\end{theorem}
+The proof uses the finite comparisons below. The supplied verifier
+constructs witnesses and checks all six against all $3^d$ nonzero
+input tuples. If any argument is zero both sides vanish.
+
+\begin{corollary}
+For a minimum unrestricted support of $T_8$, the order of its
+stabilizer under coordinate permutations, zero-sum translations and
+simultaneous negation has no prime factors other than 2 and 3.
+\end{corollary}
+\begin{proof}
+The group order is $2\cdot 3^7\cdot 8!$. If $p=5$ or 7 divides the
+stabilizer order, Cauchy's theorem produces an element of order $p$.
+The sign is positive since $p$ is odd. The translation subgroup has
+exponent three, so the permutation is a $p$-cycle with at least one
+fixed coordinate. Taking the $p$th power shows that the translation
+vanishes on fixed coordinates and sums to zero around the cycle.
+Solving successive differences along the cycle removes the
+translation by conjugacy. A fixed coordinate absorbs any discrepancy
+in the sum of the conjugating translation. Thus a support of the
+same size is invariant under the pure cycle, contrary to
+Theorem~\ref{thm} and the unrestricted 41-word certificate
+in \cite{prior}. Only this last comparison requires the companion
+certificate.
+\end{proof}
+
+\section{Binary codes for prefix orbits}
+By multilinearity it suffices to check inputs from $\{1,\omega\}$ in
+each position. On a nonzero input $\omega^a$ the value of $f_b$ is
+$[a\ne b]$. Encode a tensor invariant under the cycle on its first
+$p$ positions by recording one bit per orbit of binary basis inputs
+on those positions, for every suffix input. Order binary prefix orbits
+by size, then by their least lexicographic member, starting at the
+least significant bit. Binary suffix inputs are in lexicographic order.
+Tensor addition is bitwise XOR, denoted $\oplus$.
+
+Since $p$ is prime, the ternary prefix orbits consist of the three
+constant words and $(3^p-3)/p$ long orbits. Each selected orbit must
+include all of its words with the same suffix. For an orbit $U$ of
+prefixes its code at representative input $a$ is
+$\sum_{v\in U}\prod_i[a_i\ne v_i]$ over $\F_2$. The target code
+with suffix exponents summing to $h$ has bit
+$[\sum_i a_i+h\ne0\bmod 3]$.
+
+\section{Seven rotating positions}
+There are 20 binary prefix orbits and 312 long ternary orbits.
+Let $\mathcal P$ be the set of XORs of two distinct long-orbit
+codes. For each of the three target phases, subtract every subset
+of the three constant prefixes. The residual is never zero, a
+single long-orbit code, a member of $\mathcal P$, or a member of
+$\mathcal P$ plus one long-orbit code. Hence each phase needs at least
+four long orbits. At phase zero a sum of two entries of $\mathcal P$
+attains the target, proving $R_7(7)=28$.
+
+If a support at order eight had size at most 42, each of the three
+contractions on the last coordinate would have size at least 28
+before cancellation. The three sizes sum to twice the support size.
+All three must be 28, and each last letter must occur 14 times.
+Only two long orbits can give 14 words for one letter, since at most
+three constant prefixes are available.
+
+Write $A,B,C$ for the prefix sums at last letters $0,1,2$, and
+$U,V$ for the target slices at inputs $1,\omega$. Necessarily
+\[
+                    B\oplus C=U,\qquad A\oplus C=V.
+\]
+The set $\mathcal P$ has 24715 elements. For every $C\in\mathcal P$
+at least one of $U\oplus C,V\oplus C$ is absent from $\mathcal P$.
+Allowing one constant prefix with a specified last letter changes
+the slices by its known contribution. A solution then exists,
+giving $R_7(8)=43$.
+
+\section{Five rotating positions}
+There are eight binary prefix orbits and 48 long ternary orbits.
+For an arbitrary invariant tensor of order $d$, let $c_d(z)$ denote
+the minimum cost of its code $z$ with a five-cycle. Compute $c_5$
+on 256 values by adding each available orbit once with cost one
+or five. Because addition has exponent two and costs are positive,
+repeating an orbit cannot improve the answer.
+Appending an unrotated coordinate gives the exact recursion
+\[
+ c_{d+1}(x,y)=\min_z\{c_d(z)+c_d(x\oplus z)+c_d(y\oplus z)\}.
+\]
+Indeed the two slices determine the prefix sums at last letters
+0 and 1 once the prefix sum $z$ at letter 2 is chosen. The three
+sets of words have distinct last letters. Computing all 65536
+values at order six and the required minimization at order seven
+gives $11,17,28$ for $T_5,T_6,T_7$. All phases at order seven have
+the same cost by translating an unrotated coordinate. Thus
+contraction gives $R_5(8)\ge42$.
+
+\subsection{Removing the constant prefixes}
+For $T_8$, identify a prefix code with a vector in $\F_2^8$. The
+three constant-prefix codes are independent. Take these in order
+$0,1,2$ as the first three basis vectors, then scan the standard
+unit vectors from low to high bit, adjoining each that increases
+the span. In these new coordinates the eight coefficient rows of
+the target, each itself a three-mode tensor encoded by eight bits,
+are the following decimal integers,
+\[
+                    (126,233,151,0,126,126,233,233).
+\]
+The long orbits give 36 distinct column codes. Modulo the first
+three basis vectors these yield 21 distinct five-bit columns.
+None lies in $\{0,6,24,30\}$. All these facts are obtained by the
+bit comparisons above.
+
+For a fixed suffix, two long orbits with identical column codes
+cancel. In a minimum support we therefore need at most one copy of
+each code for that suffix. After choosing long orbits, the first
+three residual rows may be filled independently by constant
+prefixes. A shortest-path computation on 256 values with the 27
+three-letter words as unit-cost steps gives cost at most three for
+each row. Thus six or fewer long orbits would give a decomposition
+of size at most $6\cdot5+3\cdot3=39$, contradicting the contraction
+bound. Ten or more long orbits already cost 50.
+
+\subsection{The remaining enumeration}
+For $r=7,8,9$ enumerate multisets of $r$ suffix words. Let $B$ be
+the $8$-by-$r$ matrix of their binary pure tensor columns, and $C$
+the $5$-by-$r$ matrix of the unknown quotient columns. Write $X,Y$
+for the vectors coded by 126 and 233. We require
+\[
+                 CB^{\mathsf T}=
+                 (0,X,X,Y,Y)^{\mathsf T},
+\]
+where the right side lists the five rows. If some column of $B$ is
+outside the span of the others, a linear functional isolating that
+column forces the corresponding column of $C$ into
+$\{0,6,24,30\}$, which is impossible. Hence every position must
+occur in a dependence, and $X,Y$ must lie in the column space of $B$.
+
+Process columns of $B$ by Gaussian elimination. Each nonbasis
+column gives a dependence involving itself and only basis columns.
+First express $X,Y$ using basis columns, setting all nonbasis
+coefficients to zero. The complete solution set is obtained by
+adding a common five-bit vector to every position of each basic
+dependence. The vector for a given dependence equals the final
+coefficient of its unique nonbasis position, so it has only 21
+choices. Test each basis coefficient once its last possible change
+has occurred. Lift surviving columns in all ways to the 36 full
+codes. For equal suffixes enforce strictly increasing codes to avoid
+repetitions. Finally pay the three exact residual costs.
+\[
+\begin{array}{rrrr}
+\toprule
+ r&\text{multisets}&\text{after span and dependence tests}&
+ \text{minimum size}\\
+\midrule
+7&4272048&0&\text{infeasible}\\
+8&18156204&81&46\\
+9&70607460&6732&50\\
+\bottomrule
+\end{array}
+\]
+This proves $R_5(8)=46$ and completes the proof of the theorem.
+
+\section{Reproduction}
+In a shell with UTF-8 output redirection run
+\begin{verbatim}
+node verify_public_rank.cjs > public_rank.json
+\end{verbatim}
+The script requires only standard Node.js. It rebuilds all orbit
+codes, tests the finite comparisons, reconstructs the six witnesses
+and checks them by direct evaluation. The proof uses exact finite
+computation and has not been formalized in a proof assistant.
+
+\begin{thebibliography}{9}
+\bibitem{bshouty} N.~Bshouty.
+\emph{Multilinear Complexity is Equivalent to Optimal Tester Size}.
+ECCC TR13-011 (2013).
+\url{https://eccc.weizmann.ac.il/report/2013/011/}
+\bibitem{ballet} S.~Ballet and R.~Rolland.
+\emph{Chaining Multiplications in Finite Fields with Chudnovsky-type
+Algorithms and Tensor Rank of the $k$-multiplication}.
+\url{https://arxiv.org/abs/2410.12383}
+\bibitem{prior} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R070}{R070},
+\emph{Seven-input multiplication in $\F_4$ over $\F_2$}.
+The 41-word upper bound can be checked independently by
+\texttt{verify\_catalog\_upper.py}.
+\end{thebibliography}
+\end{document}

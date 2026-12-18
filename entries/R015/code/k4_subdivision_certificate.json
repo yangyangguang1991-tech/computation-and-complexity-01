@@ -1,0 +1,489 @@
+{
+  "schema": "all-k4-subdivisions-hbar-v1",
+  "theorem": "Every subdivision of K4 is hbar-perfect: beta(G,w)=alpha(G,w) for every nonnegative real vertex-weight vector.",
+  "edgeOrder": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "classicalInput": {
+    "source": "https://www.lamsade.dauphine.fr/~mahjoub/Papers/BM94c.pdf",
+    "authors": "Francisco Barahona; Ali Ridha Mahjoub",
+    "title": "Compositions of Graphs and Polyhedra III: Graphs with No W4 Minor",
+    "journal": "SIAM J. Discrete Math. 7(3), 372-389 (1994)",
+    "locations": [
+      "Lemma 2.2",
+      "Theorem 4.2",
+      "Theorem 4.4",
+      "Sections 5 and 6; Figures 5.2 and 6.1-6.4"
+    ],
+    "use": "Established classical facet classification, restated using admissible branch subsets S; not claimed as a new classical classification.",
+    "completeDescription": "Nonnegativity, edge inequalities, induced odd-cycle inequalities, and for each admissible S: sum_all x + sum_branch_i_in_S x_i <= (n-2+|S|)/2.",
+    "admissible": "For each core edge ij, L_ij >= 1+s_i+s_j and L_ij-(1+s_i+s_j) is even."
+  },
+  "quantumConstruction": {
+    "base": "K4 with uniform weights, beta=alpha=1",
+    "star": "For each i in S, apply the degree-three star theorem at old weight 1, making its weight 2; bound increases by 2.",
+    "extension": "Extend each path by length-two increments; each selected edge has an endpoint of weight 1. Apply the compiler weighted odd-edge theorem with t=1.",
+    "result": "Every admissible S inequality holds for squared Pauli expectations; together with the classical complete description this proves all nonnegative weights."
+  },
+  "shortTemplateAudit": {
+    "lengthValues": [
+      1,
+      2,
+      3
+    ],
+    "expectedTemplates": 729,
+    "expectedUnlabeledOrbits": 66,
+    "expectedAdmissibleNormals": 113,
+    "canonicalAllOddFaceTemplates": [
+      {
+        "key": "111111",
+        "lengths": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "vertices": 4,
+        "candidates": [
+          {
+            "mask": 0,
+            "branchSet": [],
+            "rhs": 1,
+            "rootRank": 4,
+            "facet": true
+          }
+        ]
+      },
+      {
+        "key": "111113",
+        "lengths": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        "vertices": 6,
+        "candidates": [
+          {
+            "mask": 0,
+            "branchSet": [],
+            "rhs": 2,
+            "rootRank": 6,
+            "facet": true
+          }
+        ]
+      },
+      {
+        "key": "111133",
+        "lengths": [
+          1,
+          1,
+          1,
+          1,
+          3,
+          3
+        ],
+        "vertices": 8,
+        "candidates": [
+          {
+            "mask": 0,
+            "branchSet": [],
+            "rhs": 3,
+            "rootRank": 8,
+            "facet": true
+          }
+        ]
+      },
+      {
+        "key": "111333",
+        "lengths": [
+          1,
+          1,
+          1,
+          3,
+          3,
+          3
+        ],
+        "vertices": 10,
+        "candidates": [
+          {
+            "mask": 0,
+            "branchSet": [],
+            "rhs": 4,
+            "rootRank": 10,
+            "facet": true
+          }
+        ]
+      },
+      {
+        "key": "112122",
+        "lengths": [
+          1,
+          1,
+          2,
+          1,
+          2,
+          2
+        ],
+        "vertices": 7,
+        "candidates": [
+          {
+            "mask": 8,
+            "branchSet": [
+              3
+            ],
+            "rhs": 3,
+            "rootRank": 7,
+            "facet": true
+          }
+        ]
+      },
+      {
+        "key": "112322",
+        "lengths": [
+          1,
+          1,
+          2,
+          3,
+          2,
+          2
+        ],
+        "vertices": 9,
+        "candidates": [
+          {
+            "mask": 8,
+            "branchSet": [
+              3
+            ],
+            "rhs": 4,
+            "rootRank": 9,
+            "facet": true
+          }
+        ]
+      },
+      {
+        "key": "113133",
+        "lengths": [
+          1,
+          1,
+          3,
+          1,
+          3,
+          3
+        ],
+        "vertices": 10,
+        "candidates": [
+          {
+            "mask": 0,
+            "branchSet": [],
+            "rhs": 4,
+            "rootRank": 10,
+            "facet": true
+          }
+        ]
+      },
+      {
+        "key": "113311",
+        "lengths": [
+          1,
+          1,
+          3,
+          3,
+          1,
+          1
+        ],
+        "vertices": 8,
+        "candidates": [
+          {
+            "mask": 0,
+            "branchSet": [],
+            "rhs": 3,
+            "rootRank": 8,
+            "facet": true
+          }
+        ]
+      },
+      {
+        "key": "113313",
+        "lengths": [
+          1,
+          1,
+          3,
+          3,
+          1,
+          3
+        ],
+        "vertices": 10,
+        "candidates": [
+          {
+            "mask": 0,
+            "branchSet": [],
+            "rhs": 4,
+            "rootRank": 10,
+            "facet": true
+          }
+        ]
+      },
+      {
+        "key": "113333",
+        "lengths": [
+          1,
+          1,
+          3,
+          3,
+          3,
+          3
+        ],
+        "vertices": 12,
+        "candidates": [
+          {
+            "mask": 0,
+            "branchSet": [],
+            "rhs": 5,
+            "rootRank": 12,
+            "facet": true
+          }
+        ]
+      },
+      {
+        "key": "122221",
+        "lengths": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "vertices": 8,
+        "candidates": []
+      },
+      {
+        "key": "122223",
+        "lengths": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          3
+        ],
+        "vertices": 10,
+        "candidates": [
+          {
+            "mask": 12,
+            "branchSet": [
+              2,
+              3
+            ],
+            "rhs": 5,
+            "rootRank": 10,
+            "facet": true
+          }
+        ]
+      },
+      {
+        "key": "123232",
+        "lengths": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          2
+        ],
+        "vertices": 11,
+        "candidates": [
+          {
+            "mask": 4,
+            "branchSet": [
+              2
+            ],
+            "rhs": 5,
+            "rootRank": 11,
+            "facet": true
+          }
+        ]
+      },
+      {
+        "key": "133331",
+        "lengths": [
+          1,
+          3,
+          3,
+          3,
+          3,
+          1
+        ],
+        "vertices": 12,
+        "candidates": [
+          {
+            "mask": 0,
+            "branchSet": [],
+            "rhs": 5,
+            "rootRank": 12,
+            "facet": true
+          }
+        ]
+      },
+      {
+        "key": "133333",
+        "lengths": [
+          1,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "vertices": 14,
+        "candidates": [
+          {
+            "mask": 0,
+            "branchSet": [],
+            "rhs": 6,
+            "rootRank": 14,
+            "facet": true
+          }
+        ]
+      },
+      {
+        "key": "222333",
+        "lengths": [
+          2,
+          2,
+          2,
+          3,
+          3,
+          3
+        ],
+        "vertices": 13,
+        "candidates": [
+          {
+            "mask": 1,
+            "branchSet": [
+              0
+            ],
+            "rhs": 6,
+            "rootRank": 13,
+            "facet": true
+          },
+          {
+            "mask": 14,
+            "branchSet": [
+              1,
+              2,
+              3
+            ],
+            "rhs": 7,
+            "rootRank": 13,
+            "facet": true
+          }
+        ]
+      },
+      {
+        "key": "223322",
+        "lengths": [
+          2,
+          2,
+          3,
+          3,
+          2,
+          2
+        ],
+        "vertices": 12,
+        "candidates": [
+          {
+            "mask": 6,
+            "branchSet": [
+              1,
+              2
+            ],
+            "rhs": 6,
+            "rootRank": 12,
+            "facet": true
+          },
+          {
+            "mask": 9,
+            "branchSet": [
+              0,
+              3
+            ],
+            "rhs": 6,
+            "rootRank": 12,
+            "facet": true
+          }
+        ]
+      },
+      {
+        "key": "333333",
+        "lengths": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "vertices": 16,
+        "candidates": [
+          {
+            "mask": 0,
+            "branchSet": [],
+            "rhs": 7,
+            "rootRank": 16,
+            "facet": true
+          },
+          {
+            "mask": 15,
+            "branchSet": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "rhs": 9,
+            "rootRank": 16,
+            "facet": true
+          }
+        ]
+      }
+    ]
+  },
+  "solver": {
+    "arithmetic": "Nonnegative integer numerators and a positive common integer denominator",
+    "complexity": "16 branch assignments; linear path dynamic programs; O(n) arithmetic operations, with integer bit complexity depending on weight sizes."
+  },
+  "limits": [
+    "Classical completeness is an explicitly cited theorem; the finite checks do not replace it.",
+    "No conclusion for arbitrary K5 subdivisions or all three-colourable graphs.",
+    "No globally certified originality, external human peer review, or Lean formalization."
+  ]
+}

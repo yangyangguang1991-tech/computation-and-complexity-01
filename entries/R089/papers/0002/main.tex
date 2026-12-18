@@ -1,0 +1,144 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Exact public deadlines for a channel without labels}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Exact public deadlines}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\calT}{\mathcal T}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\view}{\mathsf{View}}
+\newcommand{\simu}{\mathsf{Sim}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\NN}{\mathcal N}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Exact public deadlines for a channel\\[.14em] without labels}\\[.7em]
+{\small Supplement to the paper on parallel approximation}
+\end{center}
+This note uses the original non-diagonal operators of \href{https://arxiv.org/abs/1409.4807}{Cohen, Section III, equations (10)--(13)}. The argument extends \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R088}{R088} to a corner of the feasible rectangle. Throughout this note $q$ denotes the parameter called $Q$ in the parallel approximation paper. The local reference observables are $Z_A,-Z_B$.
+\section{Statement}
+
+Consider an almost surely terminating exact local implementation of \(k\) copies with classical communication, independent local memory and shared classical randomness, without auxiliary entanglement. Count each public message once, irrespective of size. The output of the channel carries no classical label. Nevertheless, every full public record identifies a word of Kraus rays uniquely almost surely, as proved below. Write \(L_i\) for the first time that ray \(i\) is determined by the public prefix. In particular the whole protocol cannot have publicly terminated before all those times. We allow arbitrary continuing exact operation after the deadlines.
+
+Fix \(0<q,\epsilon<1\). For each copy use the periodic sequence
+\[
+ c_1=(1+\epsilon)/2,\quad
+ c_2=(1+q)/2,\quad
+ c_3=2\epsilon/(1+\epsilon),\quad
+ c_4=2q/(1+q),\qquad c_{j+4}=c_j .
+\]
+Let \(s(m)=\prod_{j=1}^m c_j\), including \(s(0)=1\). Then on the maximally mixed input, for all integers \(m_i\ge0\),
+\[
+ \begin{aligned}
+ \sup_{\mathrm{Bob\ first}}\Pr\{L_i\le m_i\ \forall i\}
+       &=\prod_i(1-s(m_i)),\\
+ \sup_{\mathrm{Alice\ first}}\Pr\{L_i\le m_i\ \forall i\}
+       &=\prod_i(1-s((m_i-1)_+)).
+ \end{aligned}                                                         \tag{1}
+\]
+The same formulas hold for the best joint probability on any specified subset by omitting the other factors. The Bob-first formula is optimal if the common starter can be chosen freely. Independent parallel runs of Cohen's protocol realize it for \emph{every} deadline vector simultaneously. For prescribed Alice first, prepend a null message. With common deadline \(m\) the formulas also hold for the probability of public termination by \(m\). Each unfinished copy in the parallel construction continues independently.
+
+When every specified deadline is a multiple of four, the free-starter value is also the maximum, over protocols, of the minimum success probability over arbitrary quantum inputs, including entangled inputs. It is then \(\prod_i[1-(q\epsilon)^{m_i/4}]\). Indeed the cumulative operator of a failed four-message cycle is \(\sqrt{q\epsilon}\,I\). Thus each independent single-copy success effect at such a deadline is a scalar identity. The joint success probability is constant over all inputs, while the maximally mixed input supplies the converse. The proof also permits different \(q_i,\epsilon_i\) by using their own \(s_i\) in each factor.
+
+\section{Why the hidden Kraus word is public}
+
+Feed each party a local Bell pair for each input qubit, reserving the reference. Given the full public record, including all shared randomness, the laboratories are independent on this input. Their conditional output-reference state is a product across laboratories. The unconditioned Choi state is supported on \(S^{\otimes k}\), so its conditional state has that support almost surely, by nonnegativity of the mass outside the subspace. The reduced state at any single coordinate is a product \(\sigma_A\otimes\sigma_B\) supported on \(S\).
+
+The six-minor computation in the companion paper \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R089}{R089} at zero error shows that the only pure product rays of \(S\) are \(R_1,\ldots,R_4\). Both local ray lists are pairwise distinct. Diagonalize the two local marginals of a product state supported on \(S\). Every pair of positive-weight local eigenvectors must give one of these four rays. Fixing the first eigenvector leaves at most one second ray, and conversely. Therefore both local states are pure and the joint site is one fixed ray. Since every site marginal is pure, the entire conditional Choi state is the tensor product of its rays, even when the implementation is collective.
+
+The four original vectors are linearly independent, and so are their tensor products. In particular the rank-one projectors onto their normalized products are linearly independent, by testing against dual vectors. Thus the probability of each terminal word is the prescribed weight of its Kraus block on the maximally mixed input. The conditional reference signs are product laws across all coordinates with means exactly those of the chosen rays. Conditional Choi states can be taken as matrix densities of the positive record measure with respect to its trace, so no positive singleton probability is required. Coarse-graining the records with a common word recovers the corresponding CP block.
+
+Reading reference signs in the computational basis can be deferred or moved to the start. Consequently the public prefix has the law of a classical local protocol on independent fair input signs. At any prefix the two posterior string laws \(P,Q\) factor across parties, and an individual message affects only its sender. A word coordinate is determined when one of its signs is certain. Indeed each target has one certain sign, and each possible certain sign singles out exactly one compatible target. Conditional certainty persists at all descendants. This justifies the public definition of \(L_i\). Neither a local unannounced readiness time nor an external observer's private measurement is counted as a public determination.
+
+\section{Boundary check for the posterior bound}
+
+With Alice sign \(Z\) and Bob sign \(-Z\), the inner knots and root are
+\[
+ a=(1-q)/(1+q),\quad b=(1-\epsilon)/(1+\epsilon),\quad (x_0,y_0)=(0,0),
+\]
+\[
+ x_-=-a,\quad x_+=0,\quad y_-=0,\quad y_+=b.
+\]
+The targets are \((e,y_e),(x_e,-e)\), \(e=\pm1\). The four points are \((1,b)\), \((-a,1)\), \((-1,0)\) and \((0,-1)\). Both inner-knot gaps are positive. The following argument checks the two lemmata needed from \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R088}{R088} at the zero knots, independently of its initial two-message argument.
+
+For sign vectors \(s,t\), let \(P_s,Q_t\) be product sign laws with means \(x_{s_i},y_{t_i}\). Expand \(P,Q\) in these respective signed bases with coefficients \(p_s(P),q_t(Q)\). For one sign, the coefficient functions are \((x-x_{-s})/(x_s-x_{-s})\) and their \(Y\)-counterparts. For strings take expectations of their products. The expansions exist uniquely since the gaps are positive.
+
+Let \(\mathcal X(t)\) be the simplex of mixtures of product laws with each mean equal to \(t_i\) or \(x_{-t_i}\), and \(\mathcal Y(s)\) the corresponding simplex with means \(-s_i\) or \(y_{s_i}\). Their inner coefficients are
+\[
+ h^X_t(x)=\frac{1-tx}{1-t x_{-t}},\qquad
+ h^Y_s(y)=\frac{1+sy}{1+s y_s}.
+\]
+At these knots the four denominators are \(1+a,1,1+b,1\) in the respective plus, minus order. Every vertex coefficient is the expectation of the corresponding product of \(h\)'s and \(1-h\)'s. The coefficients are affine in a whole string law.
+
+At each prefix we have
+\[
+ q_t(Q)\ne0\Longrightarrow P\in\mathcal X(t),\qquad
+ p_s(P)\ne0\Longrightarrow Q\in\mathcal Y(s).                           \tag{2}
+\]
+To verify the first, for each vertex coefficient \(d(P)\) of \(\mathcal X(t)\) the nonnegative bounded function \((-d(P))_+|q_t(Q)|\) is separately convex, hence a submartingale. At termination a negative coefficient requires a negative \(1-h^X_{t_i}\) on a terminal mean, since \(h^X\ge0\). The two inner means lie between the two endpoints, so this requires the pure mean \(-t_i\). Bob then has the opposite-index knot \(y_{-t_i}\), forcing \(q_t(Q)=0\). The submartingale vanishes at termination and therefore at every prefix by bounded convergence. Bob's proof exchanges the two roles, using a negative factor only at the pure mean \(s_i\) of Bob. This proves (2). The stronger assertion in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R088}{R088} that all initial inner expansion coefficients on the passive side are positive is unavailable here and unused.
+
+Define the multipliers and alternating products
+\[
+ u(e)=\frac{1-e x_e}{1-e x_{-e}},\quad
+ v(e)=\frac{1-e y_e}{1-e y_{-e}},\quad
+ U_j(e)=\prod_{h=0}^{j-1}u((-1)^h e),\quad
+ V_j(e)=\prod_{h=0}^{j-1}v((-1)^h e).
+\]
+Explicitly \(u(+)=1/(1+a)\), \(u(-)=1-a\), \(v(+)=1-b\), \(v(-)=1/(1+b)\). All lie strictly between zero and one. For \(n\ge1\) put
+\[
+ C_n^A(s,t)=V_{\lceil(n-1)/2\rceil}(s)U_{\lfloor(n-1)/2\rfloor}(-t),
+ \qquad
+ C_n^B(s,t)=U_{\lceil(n-1)/2\rceil}(-t)V_{\lfloor(n-1)/2\rfloor}(s).
+\]
+With \(n_i\) turns remaining to each pending deadline \(i\in I\), the conditional success probability, assuming that earlier deadlines have been met, is bounded by
+\[
+ \mathbb E_{P\otimes Q}\prod_{i\in I}
+ [1-C_{n_i}^D(s_i,t_i)h^X_{t_i}(A_i)h^Y_{s_i}(B_i)] .                 \tag{3}
+\]
+For Alice next require \(q_t(Q)\ne0,\ Q\in\mathcal Y(s)\). For Bob next require \(p_s(P)\ne0,\ P\in\mathcal X(t)\). Both simplex memberships follow from (2). On pairs of old product vertices each affine coefficient evaluated at the corresponding mean is zero or one, so the product in expectation is nonnegative.
+
+Here are the details of the backward comparison. For an Alice step producing \(P'\), keep \(t\) and choose \(s'\) with \(p_{s'}(P')\ne0\). Then \(P'\in\mathcal X(t)\) and \(Q\in\mathcal Y(s')\). On an old vertex of \(\mathcal X(t)\) and one of \(\mathcal Y(s)\), compare the next expression for Bob at \(n-1\) with the old one for Alice at \(n\ge2\). If \(x=t\) both factors are one. At the inner \(x=x_{-t}\) the following cases exhaust \(y\).
+
+* At \(y=-s\) the old factor is one. The new \(h^Y_{s'}(y)\) is zero or \(2/(1+s'y_{s'})\le2\). The comparison of absolute values follows because \(C_{n-1}^B\le1\). Equality at two is possible at a zero knot.
+* At \(y=y_s\), flipping \(s\) gives \(h^Y_{-s}(y_s)=v(s)\) and \(v(s)C_{n-1}^B(-s,t)=C_n^A(s,t)\). Keeping \(s\) gives \(h^Y_s(y_s)=1\) and \(C_{n-1}^B(s,t)\ge C_n^A(s,t)\), from omission of the last \(V\) factor. The new factor lies between zero and the old one.
+
+At a Bob step choose \(t'\) with \(q_{t'}(Q')\ne0\), keeping \(s\). On a pure old \(Y\) vertex both factors are one. On an inner old \(Y\) vertex and a pure old \(X\) vertex the new coefficient is zero or \(2/(1-t'x_{-t'})\le2\). On inner vertices use \(h^X_{-t}(x_{-t})=u(-t)\) and \(u(-t)C_{n-1}^A(s,-t)=C_n^B(s,t)\), or the no-flip inequality from omission of a final \(U\) factor.
+
+At \(n=1\) a missed deadline makes the child contribution zero. Otherwise a pure coordinate is required on one side, and every positive-weight vertex on that side uses that pure value. The old factor is therefore one and can be deleted. Multiplying the absolute-value comparisons on all pending sites and averaging over the old product vertices proves the bound for the child. Affinity in the sender's whole string law then permits averaging over its message. The empty set has value one, proving (3) by induction. In particular the non-strict inequalities at the zero knots suffice for all comparisons.
+
+\section{Evaluation directly at the root}
+
+No averaging over the first two messages is necessary. The initial laws are \(P_{(+,\ldots,+)}\) and \(Q_{(-,\ldots,-)}\). For Bob next take \(s_i=+,t_i=-\), which is admissible since \(x_+=0\) is the inner vertex of \(\mathcal X(-)\). Then
+\[
+ h^X_-(0)=1,\qquad h^Y_+(0)=v(-),\qquad
+ v(-)C_m^B(+,-)=\prod_{j=1}^{m}c_j .
+\]
+In fact the multiplier sequence is \(v(-),u(+),v(+),u(-)\) and repeats. For Alice next take \(s_i=t_i=-\), with \(Q\in\mathcal Y(-)\) at its inner vertex. Both \(h\)'s equal one and \(C_m^A(-,-)=\prod_{j=1}^{m-1}c_j\). Independence at the root in (3) gives (1) for positive deadlines. Any deadline zero gives probability zero since neither sign is initially pure. In particular the first Bob message can complete a site with probability \((1-\epsilon)/2\), whereas the first Alice message cannot.
+
+Cohen's alternating measurements attain the factors directly. The squared norms of the unfinished cumulative operators on the maximally mixed input at steps \(0,1,2,3,4\) are
+\[
+ 1,\quad(1+\epsilon)/2,\quad (1+\epsilon)(1+q)/4,\quad
+ \epsilon(1+q)/2,\quad q\epsilon .
+\]
+Successive ratios are the claimed \(c_j\), and the fourth residual is a scalar identity times \(\sqrt{q\epsilon}\). Each successful measurement fixes one ray immediately, and the infinite continuation terminates almost surely. This proves attainment and the worst-input claim.
+
+\end{document}

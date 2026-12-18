@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R014. Odd subdivisions and a sharp weighted increment},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R014}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Pauli graphs and coloring \hfill Mathematical result\par}
+\vspace{4pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Odd subdivisions and a sharp weighted increment\par}
+\vspace{4pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Replacing an edge by a path of three edges adds one to the unweighted independence number and at most one to the quantum bound. Iteration gives odd path lengths.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} pauli graphs and coloring, subdividing an edge.}\par
+\enlargethispage{0.65\baselineskip}
+\section{Hypotheses and scope}
+The nine-vertex witness gives a lower bound on the quantum value. Minimality and an exhaustive continuous weight diagram remain unproved. Unweighted equality need not propagate to every weighting.
+\section{Mathematical argument}
+With endpoint weights \(p,\allowbreak q\) and inner weights \(a,\allowbreak b\) the sharp universal increment is \(\max (a,\allowbreak b,\allowbreak \min (p,\allowbreak q)).\) Equal inner weights \(T\) at least \(\min (p,\allowbreak q)\) give the exact classical increment \(T\). Endpoint and interior examples certify sharpness in different regimes.
+\paragraph{Subdividing an edge.} Replace uv by the path \(u,\allowbreak x,\allowbreak y,\allowbreak v.\) An independent set of the old graph can take one new vertex, chosen opposite any selected endpoint. In the other direction, if both endpoints occur then neither internal vertex occurs and one endpoint can be discarded. Otherwise at most one internal vertex must be discarded. These two maps prove the classical increment exactly.
+\section{Evidence and reproducibility}
+Test the bound when one interior weight vanishes and when both equal the threshold. In the sharpness argument, track whether the old endpoints can be used together.
+\par\noindent\small For proofs see \texttt{R014.pdf}. \texttt{EVIDENCE.md} lists sources and pages. \texttt{REPRODUCE.md} describes the checks.
+\par\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\normalsize\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item Zhen-Peng Xu, Jie Wang, Qi Ye, Gereon Koßmann, René Schwonnek, Andreas Winter. \emph{Simultaneous variances of Pauli strings, weighted independence numbers, and a new kind of perfection of graphs}. \href{https://arxiv.org/abs/2511.13531}{arXiv:2511.13531}\enspace \href{https://arxiv.org/abs/2511.13531v1}{arXiv:2511.13531v1}.
+\item Lluis Eriksson. \emph{Edmonds-Majorana hbar-Perfection, Symplectic Sym\textsuperscript{2} Conservation Laws, Clifford-Square Self-Duality, and Exact Forbidden-Subgraph Anatomy for Pauli Frustration Graphs}. \href{https://airr.science/papers/ARR-2026-22QX3K79HR8H0V3H/versions/v1/}{Online text}.
+\item \emph{Zenodo record 24731581}. \href{https://doi.org/10.5281/zenodo.24731581}{doi:10.5281/zenodo.24731581}.
+\end{enumerate}\endgroup
+
+\end{document}

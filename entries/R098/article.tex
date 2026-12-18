@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R098. Unique completion at binary Hamming lengths},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R098}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Covering and coding \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Unique completion at binary Hamming lengths\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Put \(n=2^{t},\allowbreak t\ge 3\) and \(A=2^{n-1}/\allowbreak n.\) A binary distance-at-least-three code of length \(n-1\) missing at most \(n/\allowbreak 2-2\) words from A is claimed to have a unique perfect completion.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} covering and coding, deficiency at the first length.}\par
+\section{Hypotheses and scope}
+\(n\) denotes the extended length. The example certifies sharpness at \(n=8\). Completion, uniqueness and classification of boundary failures have separate proofs.
+\section{Mathematical argument}
+At the next deficiency the proposed failure structure deletes \(n/\allowbreak 2\) words and inserts one word with a unique recovery description. Puncturing the three extended codes of length eight leaves 0,3,3 admissible additions at length seven, so the threshold fourteen cannot be lowered there.
+\paragraph{Deficiency at the first length.} For \(n = 8\) the perfect size at physical length seven is \(2^{7}/\allowbreak 8 = 16\). The stated deficiency threshold \(n/\allowbreak 2-2\) equals two, hence the asserted guarantee begins at size fourteen. Deleting four words and inserting one gives size thirteen. This is exactly the first size outside the guarantee.\par At the first larger deficit there exist failures of completion. The construction gives no universal failure assertion at that deficit.
+\section{Evidence and reproducibility}
+Track the words removed, inserted and recovered. After puncturing, enumerate the admissible additions separately for each example.
+\par\noindent The full proofs appear in \texttt{R098.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Valery (Binyamin)Grishin, Aryeh Lev Zabokritskiy (Yohananov). \emph{Quantitative Tiling Stability From Quadratic Discrepancy In Hamming Spaces}. \href{https://arxiv.org/abs/2608.25716}{arXiv:2608.25716}.
+\item Pin-Chieh Tseng, Wei-Hsuan Yu. \emph{Integer projections and capacity: new upper bounds for binary codes}. \href{https://arxiv.org/abs/2612.18146}{arXiv:2612.18146}.
+\end{enumerate}\endgroup
+
+\end{document}

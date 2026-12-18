@@ -1,0 +1,78 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec,adjustbox}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{RGB}{20,48,68}
+\definecolor{sea}{RGB}{5,100,98}
+\definecolor{slate}{RGB}{67,83,94}
+\hypersetup{pdftitle={Mathematical overview},pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0},colorlinks=true,linkcolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\footnotesize Computation and Complexity}
+\fancyhead[R]{\footnotesize First edition v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}
+\newcommand{\lead}[1]{\par{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\titleline}[1]{\par\noindent{\LARGE\bfseries\color{ink}#1\par}\nobreak\vspace{.5em}\nobreak}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\loc}{P_{\overline{\rm LOCC}}}
+\newcommand{\sep}{P_{\rm SEP}}
+\newcommand{\one}{P_{\to}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\begin{document}
+\titleline{How small can a maximal pure code correcting two errors be?}
+
+\lead{An example on 320 qubits}
+Consider a code encoding 290 logical qubits in 320 physical qubits. It corrects arbitrary errors at up to two unknown positions. Can one retain every encoded state and add a new independent direction with the same guarantee?
+
+\textbf{This particular code admits no such extension.} Maximality refers to inclusion. A different code need not contain the given one and could have greater dimension.
+
+\lead{Error sets and asymptotic order}
+Consider two error lists, both containing the identity operator. The first list also includes bit flips at one or two positions. The second list allows Pauli errors at one or two positions, and its linear combinations can describe any double-bit error. It is required that the subspaces obtained by applying the different list items to the code are mutually orthogonal, which is referred to as the pure code for that list.
+
+Let $p$ be the number of physical qubits. Write $m_1(p)$ and $m_3(p)$ for the minimum complex dimensions of maximal pure codes in the two models. The constructions match the order of the lower bound, giving
+\[
+\boxed{m_1(p)=\Theta(2^p/p^4),\qquad m_3(p)=\Theta(2^p/p^4).}
+\]
+The conclusion holds for all sufficiently large integer lengths. Here, the dimension is the number of orthogonal logical states that can be accommodated; for example, when encoding 290 logical qubits, the code space has $2^{290}$ dimensions.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.36}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrr}
+\toprule
+Error model & Physical qubits & Logical qubits & Independent checks\\
+\midrule
+At most two bit flips & 224 & 202 & 22\\
+Arbitrary errors on at most two sites & 320 & 290 & 30\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{center}
+
+\lead{Connection to classical computation}
+The first line directly presents a binary linear code with length 224, dimension 202, and minimum distance 5. Any binary string has a distance to a codeword no greater than 4, so even a non-linear addition of a new codeword cannot maintain a distance of 5. The second line is a quantum stabilizer code with an exact code distance of 5. Neither example claims that its dimension is the minimum for the corresponding length.
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8\baselineskip\newpage\else\medskip\fi
+\titleline{Why error correction can coexist with maximality}
+
+\lead{Distinguishing errors and covering syndromes}
+Each Pauli error changes a prescribed subset of check signs. The corresponding binary vector is its syndrome. The syndrome of a product is the binary sum of the syndromes of its factors.
+
+\textbf{Correction.} In the example on 320 sites the number of errors of weight zero, one or two is
+$1+3\cdot320+9\binom{320}{2}=460{,}321$. They have distinct syndromes and can be distinguished without measuring the logical state.
+
+\textbf{Maximality.} Products of two listed errors have weight at most four. Their syndromes exhaust all $2^{30}=1{,}073{,}741{,}824$ possibilities. Every syndrome sector therefore lies in an error-product image of the code. A new direction would have to be orthogonal to all these sectors.
+
+\lead{How to distinguish and cover simultaneously}
+First, use the curve $(x,x^3)$ on a finite field of characteristic two. The sum of any two points on the curve uniquely determines these distinct points. Place the curves in different directions, and assign short labels to each group to prevent the syndrome from becoming zero due to at most four non-trivial errors.
+
+First obtain coverage of a sufficiently large subspace. If a syndrome is missing, quotient by its binary span. This identifies that syndrome with zero and pairs each other syndrome with its translate. Two distinct errors of weight at most two cannot collide in the quotient. Otherwise their product, of weight at most four, would realize the missing syndrome. Each quotient removes one check. Iterate until coverage is complete. Section~7 gives an asymptotic argument without finite exhaustion. \par\medskip \lead{Finite witnesses} Direct enumeration and a Walsh transform give the following counts. For each syndrome count ordered pairs of syndromes of errors of weight at most two, including the identity, with the prescribed sum. At length 224 all $4{,}194{,}304$ syndromes occur and the minimum count is 18. At length 320 all $1{,}073{,}741{,}824$ occur and the minimum is 12. The asymptotic order does not settle the optimal leading constant, the exact finite-length minimum, or matching bounds for three or more errors.
+\end{document}

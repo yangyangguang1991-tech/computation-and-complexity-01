@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R083. Second order for one mode and two photon bands},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.15pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R083}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-1.8ex plus -.4ex minus -.2ex}{.7ex plus .14ex}%
+ {\normalfont\large\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+ {1.5ex plus .2ex minus .1ex}{-.9em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlist[enumerate]{itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Optical channels \hfill Mathematical result\par}
+\vspace{5pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Second order for one mode and two photon bands\par}
+\vspace{5pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Fix \(E>0\) and a finite output dimension \(q\ge2\). Allow unrestricted probe brightness and risk \(0<\alpha\le1/4\). For \(K=16E/\varepsilon^2\) and \(A=\ln(1/\alpha)\), the proposed expansion is \(\ln(T/A)=K+r_{\mathrm{mix}}\sqrt K+o(\sqrt K)\).
+\end{abstract}
+\noindent{\small\textbf{Keywords.} optical channels, the high-number tail.}\par
+\section{Hypotheses and scope}
+The two-band certificate supplies a lower witness. The asymptotic reduction and the specified exchange transition have separate hypotheses. The best general mixing coefficient is not obtained by rounding the example.
+\section{Mathematical argument}
+The single-band extremum lies between 1.278 and 1.286. A two-band construction exceeds 1.31067875. The integer audit reads \mbox{\texttt{optics\_analytic\_pair.py}} and bounds the truncation error at degree \(238\,000\).
+\paragraph{The high-number tail.} At \(K = 16E/\allowbreak \varepsilon ^{2},\allowbreak\) a state with mean photon number at most \(E\) assigns weight at most \(\varepsilon ^{2}/\allowbreak 16\) to numbers at least \(K\). This follows directly by summing the energy over that event. The full trace distance from the normalized low-number projection is at most \(\varepsilon /\allowbreak 2\) by purification. Two such truncations can therefore consume an error budget \(\varepsilon .\) The single-band problem uses lower and upper certificates. In the two-band construction the integer table permits a separate recomputation. The three-band perturbation and the dual for arbitrary finite mixtures concern different feasible sets.\par For the auxiliary recurrence set \(Q_j=z_j^2+z_{j-1}^2-x z_jz_{j-1}/\sqrt j\). On the two tables \(|x|\le 7.885\). At \(j\ge16\) the eigenvalues \(1\pm |x|/(2\sqrt j)\) lie in \([1/70,2]\). Completing the square gives \(Q_j\ge(1-x^2/(4j))z_j^2\). Substitution of \(\sqrt{j+1}z_{j+1}=xz_j-\sqrt j z_{j-1}\) yields \((j+1)Q_{j+1}=jQ_j+z_j^2\). The growth factor is at most \(1+x^2/((4j-x^2)(j+1))\), below four at 16 and at most \(1+1/(j-16)\) thereafter. Products through degree \(N\) are at most \(4(N+1)\), giving Euclidean transfer norm below \(24\sqrt{N+1}\). At \(N=238000\) the amplified integer error \(24(\lfloor\sqrt{N+1}\rfloor+1)(2\cdot9^{17}+N)201\) is below \(10^{32}\). The primary check starts its separate estimate at degree 144.
+\section{Evidence and reproducibility}
+The replay evaluates 238,000 degrees, with scaled squared-norm ceilings 998886054025 and 999620773315 in units of \(10^{-12}\). The tail norm upper bound is 0.929. The two-band witness gives an attainable improvement.
+\par\noindent The full proofs appear in \texttt{R083.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+\item Jason L. Pereira, Quntao Zhuang, Leonardo Banchi. \emph{Out-of-distribution generalisation for learning quantum channels with low-energy coherent states}. \href{https://arxiv.org/abs/2502.04454}{arXiv:2502.04454}.
+\item Zixuan He. \emph{Brightness limits in quantum channel certification with coherent light}. \href{https://zenodo.org/records/23644816}{Zenodo}.
+\end{enumerate}\endgroup
+
+\end{document}

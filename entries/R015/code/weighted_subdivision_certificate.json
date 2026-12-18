@@ -1,0 +1,339 @@
+{
+  "schema": "weighted-odd-subdivision-v1",
+  "status": "Exact counterexample and sharp universal additive theorem; no global originality claim",
+  "definition": {
+    "beta": "Supremum over all finite-qubit Hermitian Pauli realizations with exactly the graph commutation relations and all states of sum_v w_v <S_v>^2.",
+    "alpha": "Maximum sum of nonnegative vertex weights over independent sets.",
+    "hbarPerfect": "beta(G,w)=alpha(G,w) for every nonnegative weight vector."
+  },
+  "sharpTheorem": {
+    "endpointWeights": [
+      "u",
+      "v"
+    ],
+    "internalWeights": [
+      "a",
+      "b"
+    ],
+    "allWeightsNonnegative": true,
+    "leastUniversalAdditiveConstant": "max(a,b,min(u,v))",
+    "statement": "For every graph G containing the edge uv and every weight vector with these endpoint weights, replace uv by u-A-B-v without other new edges. Then beta(Gprime,wprime) <= beta(G,w)+max(a,b,min(u,v)). The additive constant is best possible uniformly over G and the remaining weights.",
+    "analyticDependency": "the odd-subdivision argument in MANUSCRIPT.pdf; equal internal weights t >= min(u,v)",
+    "necessityExamples": [
+      "K2 when min(u,v) >= max(a,b)",
+      "K3 with third vertex weight M=u+v+a+b+1 when max(a,b) >= min(u,v)"
+    ]
+  },
+  "base": {
+    "vertices": 7,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "cliquePartition": [
+      [
+        0,
+        1,
+        3,
+        5
+      ],
+      [
+        2,
+        4,
+        6
+      ]
+    ],
+    "complementPath": [
+      0,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "expectedUniformAlpha": 2,
+    "perfectProof": "Complement is a path; complements of bipartite graphs are perfect. This implies hbar-perfection by the cited perfect-graph theorem."
+  },
+  "counterexample": {
+    "vertices": 9,
+    "edges": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "subdividedEdge": [
+      0,
+      1
+    ],
+    "path": [
+      0,
+      7,
+      8,
+      1
+    ],
+    "oldInducedGraph": "complement of C7",
+    "weights": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      1,
+      1
+    ],
+    "expectedWeightedAlpha": 41,
+    "maximumIndependentSet": [
+      1,
+      2,
+      7
+    ],
+    "expectedUniformAlpha": 3,
+    "uniformBeta": 3,
+    "uniformBetaDependency": "Base graph beta=alpha=2 and the compiler odd-subdivision theorem.",
+    "paulis": [
+      "XIIZ",
+      "IXII",
+      "ZIII",
+      "ZZII",
+      "YYXI",
+      "YZZI",
+      "XZYI",
+      "IIIX",
+      "ZZXY"
+    ],
+    "integerState": [
+      [
+        41,
+        41
+      ],
+      [
+        0,
+        24
+      ],
+      [
+        -17,
+        -17
+      ],
+      [
+        -24,
+        0
+      ],
+      [
+        57,
+        0
+      ],
+      [
+        17,
+        -17
+      ],
+      [
+        -24,
+        0
+      ],
+      [
+        -17,
+        -17
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "stateConvention": "Coordinates are Gaussian integers normalized by their norm. First Pauli letter is the least significant qubit.",
+    "normSquared": "10073",
+    "expectationNumerators": [
+      "5538",
+      "-5524",
+      "5457",
+      "5457",
+      "5524",
+      "5538",
+      "-5524",
+      "0",
+      "0"
+    ],
+    "quantumValueNumerator": "4248806280",
+    "quantumValueDenominator": "101465329",
+    "gapNumerator": "88727791",
+    "gapDenominator": "101465329"
+  },
+  "positiveWeightFamily": {
+    "oldVertexWeight": "r > 0",
+    "internalVertexWeight": "t > 0",
+    "alpha": "2*r+t",
+    "certificateViolationCondition": "t/r < 9509656/101465329",
+    "equalityRegionFromTheorem": "t >= r implies beta=alpha=2*r+t",
+    "undetermined": "The interval 9509656/101465329 <= t/r < 1 is not settled by this certificate and theorem."
+  },
+  "sharpnessChecks": {
+    "weights": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "graphsUpTo": 4
+  },
+  "scope": [
+    "This refutes the self-posed conjecture that odd edge subdivision preserves hbar-perfection. It is not attributed to an author.",
+    "The graph contains the known anti-C7 obstruction; it is not a new minimal obstruction.",
+    "It is not three-colourable, hence does not refute the source three-colour conjecture.",
+    "The sharp additive theorem is a corollary of the compiler analytic theorem, not an independent priority claim.",
+    "Finite checks supplement the analytic theorem; no external peer review or proof-assistant certification is claimed."
+  ]
+}

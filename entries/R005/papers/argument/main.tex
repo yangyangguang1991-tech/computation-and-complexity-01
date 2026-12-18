@@ -1,0 +1,489 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R005. CNOT costs of score-optimal shadow circuits},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R005}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Measurements and circuits\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R005}{R005}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}CNOT costs of score-optimal shadow circuits\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For three qubits the all-to-all and path minima are 4 and 5. For four they are 6 and 7. The specified two-axis class on a path costs 8.
+\end{abstract}
+\noindent\textbf{Keywords.} measurements and circuits, monotonicity in the hardware graph.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Optimal shadow circuits on three and four qubits}
+With no ancillas and with CNOT and arbitrary one-qubit Clifford gates, the optimal full-support Pauli score on three qubits is 99. It needs at least four CNOTs with complete connectivity or five on a nearest-neighbor chain. On four qubits, the optimum is 449, with respective minimum counts of six and seven. We give circuits, matching lower bounds and a general construction for chains.\par
+Independent uniform single-qubit Clifford layers precede and follow the circuit. We minimize the CNOT count at the optimal score for full-support Pauli inputs. The gate library excludes ancillary qubits and non-Clifford one-qubit gates. No minimum for general \(n\) is asserted.\par
+\paragraph{Relation to the literature.}
+Nie et al., Theorems 2 and 4 of arXiv:2610.04621v2, give the optimal three-qubit score \(99\). Section V asks how many CNOTs are needed to attain this score. The nearest-neighbor construction in Appendix F.4 uses \(4k-6\) gates, hence six when \(k=3\). The five-gate circuit here attains the same score with one fewer gate. The optimality statement concerns three qubits and the specified gate library.\par
+For three qubits the score, measurement weight and squared shadow norm are
+\[
+ S(U)=\sum_{P\in\{X,Y,Z\}^3}3^{3-\mathrm{wt}(UPU^\dagger)},\quad
+ w=\frac{S(U)}{729},\quad C=\frac{729}{S(U)}.
+\]
+Thus the optimal score \(99\) gives \(C=81/11\).\par
+
+\paragraph{Exhaustive lower bound.}
+The enumeration uses exact integer XOR and addition. Retaining multiplicities, there are \(27^d\) words of length \(d\) on the complete graph and \(18^d\) on the chain.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Topology & CNOT count \(d\) & Words examined & Maximum score\\
+Complete graph & \(0\) & \(1\) & \(27\)\\
+Complete graph & \(1\) & \(27\) & \(51\)\\
+Complete graph & \(2\) & \(729\) & \(75\)\\
+Complete graph & \(3\) & \(19683\) & \(91\)\\
+Nearest-neighbor chain & \(0\) & \(1\) & \(27\)\\
+Nearest-neighbor chain & \(1\) & \(18\) & \(51\)\\
+Nearest-neighbor chain & \(2\) & \(324\) & \(75\)\\
+Nearest-neighbor chain & \(3\) & \(5832\) & \(83\)\\
+Nearest-neighbor chain & \(4\) & \(104976\) & \(91\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+With all-to-all connectivity the best score through depth three is strictly below 99. The same holds on the path through depth four. The circuits below attain 99 at depths four and five, respectively.\par
+\paragraph{Completeness of the enumeration.}
+Local Clifford gates at either boundary preserve the score. At the input they permute the full-support Pauli strings up to sign. At the output they preserve each support.\par
+Write \(R(P)=\exp(i\pi P/4)\). On an edge \(ab\),
+\[
+ R(Z_aZ_b)=e^{i\pi/4} S_a^\dagger S_b^\dagger\,\mathrm{CZ}_{ab},
+ \qquad \mathrm{CZ}_{ab}=H_b\,\mathrm{CNOT}_{a\to b}\,H_b .
+\]
+Consequently one CNOT is equivalent, up to local Clifford gates and phase, to one such rotation on the same edge.\par
+Commute a local Clifford \(L\) through the next rotation using \(LR(P)=R(LPL^\dagger)L\). The new axis is \(\pm A\otimes B\) on the same two sites, with \(A,B\in\{X,Y,Z\}\). A minus sign costs only a local Pauli factor because \(R(-P)=-iP R(P)\).\par
+\phantomsection\label{sec:argument-2}
+Induction reduces every circuit with \(d\) CNOTs to a word of \(d\) positive rotations and boundary local Clifford gates. Conversely, each such word has a realization with \(d\) CNOTs.\par
+There are nine axis pairs per edge, hence 27 letters on the complete graph and 18 on the path. Each word acts on all 27 full-support Pauli inputs.\par
+For binary labels \(v=(x,z)\) and \(p=(x_p,z_p)\) in \(\mathbf F_2^6\), conjugation by the rotation with label \(p\) acts modulo phases as
+\[
+ v\longmapsto v+B(v,p)p,\qquad B(v,p)=x\cdot z_p+z\cdot x_p .
+\]
+
+\paragraph{Circuits attaining the bound.}
+Read Pauli strings in qubit order and gate sequences in execution order. Put \(B_X=H\), \(B_Y=SH\), \(B_Z=I\). To implement \(R(A_a B_b)\), apply the adjoints of the two basis changes \(B_A,B_B\) on sites \(a,b\), respectively, then \(H_b\), \(\mathrm{CNOT}_{a\to b}\), \(H_b\), \(S_a^\dagger\), \(S_b^\dagger\). Finally apply the two basis changes themselves. The identity above verifies this sequence up to global phase.\par
+\textit{Complete graph, four CNOTs.}\par
+The successive axes are \(\mathrm{XXI},\mathrm{ZIX},\mathrm{IZZ},\mathrm{XXI}\).\par
+Expanded into CNOT and single-qubit Clifford gates (in time order)\par
+\noindent\texttt{XXI}\quad \(H(1)\allowbreak \to\)\allowbreak \(H(2)\allowbreak \to\)\allowbreak \(H(2)\allowbreak \to\)\allowbreak CNOT(1,2) \(\to\)\allowbreak \(H(2)\allowbreak \to\)\allowbreak Sdg(1) \(\to\)\allowbreak Sdg(2) \(\to\)\allowbreak \(H(1)\allowbreak \to\)\allowbreak \(H(2)\)\par
+\noindent\texttt{ZIX}\quad \(H(3)\allowbreak \to\)\allowbreak \(H(3)\allowbreak \to\)\allowbreak CNOT(1,3) \(\to\)\allowbreak \(H(3)\allowbreak \to\)\allowbreak Sdg(1) \(\to\)\allowbreak Sdg(3) \(\to\)\allowbreak \(H(3)\)\par
+\noindent\texttt{IZZ}\quad \(H(3)\allowbreak \to\)\allowbreak CNOT(2,3) \(\to\)\allowbreak \(H(3)\allowbreak \to\)\allowbreak Sdg(2) \(\to\)\allowbreak Sdg(3)\par
+\noindent\texttt{XXI}\quad \(H(1)\allowbreak \to\)\allowbreak \(H(2)\allowbreak \to\)\allowbreak \(H(2)\allowbreak \to\)\allowbreak CNOT(1,2) \(\to\)\allowbreak \(H(2)\allowbreak \to\)\allowbreak Sdg(1) \(\to\)\allowbreak Sdg(2) \(\to\)\allowbreak \(H(1)\allowbreak \to\)\allowbreak \(H(2)\)\par
+Here \texttt{Sdg} denotes \(S^\dagger\). The expansion retains adjacent one-qubit gates so that each factor can be checked against the same identity. Cancellation does not change the CNOT count.\par
+The following table lists the images of the 27 full-support Pauli inputs. Their contributions sum to 99.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Input $P$ & Output $UPU^\dagger$ up to sign & Weight $w$ & Contribution $3^{3-w}$\\
+XXX & YYZ & \(3\) & \(1\)\\
+ZXX & XII & \(1\) & \(9\)\\
+YXX & ZZY & \(3\) & \(1\)\\
+XZX & XZX & \(3\) & \(1\)\\
+XYX & IIY & \(1\) & \(9\)\\
+ZZX & YXY & \(3\) & \(1\)\\
+YZX & IYI & \(1\) & \(9\)\\
+ZYX & ZYX & \(3\) & \(1\)\\
+YYX & XXZ & \(3\) & \(1\)\\
+XXZ & IZI & \(1\) & \(9\)\\
+XXY & XXY & \(3\) & \(1\)\\
+ZXZ & ZXZ & \(3\) & \(1\)\\
+YXZ & XYX & \(3\) & \(1\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+ZXY & YZX & \(3\) & \(1\)\\
+YXY & IIZ & \(1\) & \(9\)\\
+XZZ & ZYY & \(3\) & \(1\)\\
+XYZ & YXX & \(3\) & \(1\)\\
+XZY & YII & \(1\) & \(9\)\\
+XYY & ZZZ & \(3\) & \(1\)\\
+ZZZ & IIX & \(1\) & \(9\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+\phantomsection\label{sec:argument-3}
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+YZZ & YZZ & \(3\) & \(1\)\\
+ZYZ & XZY & \(3\) & \(1\)\\
+YYZ & ZII & \(1\) & \(9\)\\
+ZZY & XYZ & \(3\) & \(1\)\\
+YZY & ZXX & \(3\) & \(1\)\\
+ZYY & IXI & \(1\) & \(9\)\\
+YYY & YYY & \(3\) & \(1\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+\textit{Path \(1\)--\(2\)--\(3\), five CNOTs.} The successive axes are \(\mathrm{XXI},\mathrm{IZX},\mathrm{ZXI},\mathrm{IYZ},\mathrm{XXI}\).\par
+Expanded into CNOT and single-qubit Clifford gates (in time order)\par
+\noindent\texttt{XXI}\quad \(H(1)\allowbreak \to\)\allowbreak \(H(2)\allowbreak \to\)\allowbreak \(H(2)\allowbreak \to\)\allowbreak CNOT(1,2) \(\to\)\allowbreak \(H(2)\allowbreak \to\)\allowbreak Sdg(1) \(\to\)\allowbreak Sdg(2) \(\to\)\allowbreak \(H(1)\allowbreak \to\)\allowbreak \(H(2)\)\par
+\noindent\texttt{IZX}\quad \(H(3)\allowbreak \to\)\allowbreak \(H(3)\allowbreak \to\)\allowbreak CNOT(2,3) \(\to\)\allowbreak \(H(3)\allowbreak \to\)\allowbreak Sdg(2) \(\to\)\allowbreak Sdg(3) \(\to\)\allowbreak \(H(3)\)\par
+\noindent\texttt{ZXI}\quad \(H(2)\allowbreak \to\)\allowbreak \(H(2)\allowbreak \to\)\allowbreak CNOT(1,2) \(\to\)\allowbreak \(H(2)\allowbreak \to\)\allowbreak Sdg(1) \(\to\)\allowbreak Sdg(2) \(\to\)\allowbreak \(H(2)\)\par
+\noindent\texttt{IYZ}\quad Sdg(2) \(\to\)\allowbreak \(H(2)\allowbreak \to\)\allowbreak \(H(3)\allowbreak \to\)\allowbreak CNOT(2,3) \(\to\)\allowbreak \(H(3)\allowbreak \to\)\allowbreak Sdg(2) \(\to\)\allowbreak Sdg(3) \(\to\)\allowbreak \(H(2)\allowbreak \to\)\allowbreak \(S(2)\)\par
+\noindent\texttt{XXI}\quad \(H(1)\allowbreak \to\)\allowbreak \(H(2)\allowbreak \to\)\allowbreak \(H(2)\allowbreak \to\)\allowbreak CNOT(1,2) \(\to\)\allowbreak \(H(2)\allowbreak \to\)\allowbreak Sdg(1) \(\to\)\allowbreak Sdg(2) \(\to\)\allowbreak \(H(1)\allowbreak \to\)\allowbreak \(H(2)\)\par
+The following table lists the images of the 27 full-support Pauli inputs. Their contributions sum to 99.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+XXX & IZI & \(1\) & \(9\)\\
+ZXX & XXX & \(3\) & \(1\)\\
+YXX & ZYY & \(3\) & \(1\)\\
+XZX & XYZ & \(3\) & \(1\)\\
+XYX & YXY & \(3\) & \(1\)\\
+ZZX & IIY & \(1\) & \(9\)\\
+YZX & YZX & \(3\) & \(1\)\\
+ZYX & ZZZ & \(3\) & \(1\)\\
+YYX & XII & \(1\) & \(9\)\\
+XXZ & ZXZ & \(3\) & \(1\)\\
+XXY & YYX & \(3\) & \(1\)\\
+ZXZ & YZY & \(3\) & \(1\)\\
+YXZ & IIX & \(1\) & \(9\)\\
+ZXY & ZII & \(1\) & \(9\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+YXY & XZZ & \(3\) & \(1\)\\
+XZZ & YII & \(1\) & \(9\)\\
+XYZ & XZX & \(3\) & \(1\)\\
+XZY & ZZY & \(3\) & \(1\)\\
+XYY & IIZ & \(1\) & \(9\)\\
+ZZZ & ZYX & \(3\) & \(1\)\\
+YZZ & XXY & \(3\) & \(1\)\\
+ZYZ & IXI & \(1\) & \(9\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+\phantomsection\label{sec:argument-4}
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+YYZ & YYZ & \(3\) & \(1\)\\
+ZZY & YXZ & \(3\) & \(1\)\\
+YZY & IYI & \(1\) & \(9\)\\
+ZYY & XYY & \(3\) & \(1\)\\
+YYY & ZXX & \(3\) & \(1\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The enumeration tests every shorter word, records the maximum and score distribution at each depth, and compares the \(H,\allowbreak S\) and CNOT implementations with the rotation convention on all 64 Pauli labels for each of the two certificates. This gives 128 gate-level comparisons.\par
+Verification of complete group orbits implemented independently\par
+A second breadth-first search (BFS) represents each state by the set of output Pauli strings. Both topologies reach exactly \(1120\) distinct images of the full-support input set. In increasing order of distance, the complete graph has layer sizes \((1,27,405,675,12)\) and maximum scores \((27,51,75,91,99)\). For the path these lists are \((1,18,135,405,549,12)\) and \((27,51,75,83,91,99)\). This calculation does not enumerate integer words with multiplicity.\par
+\paragraph{Four qubits.} The minimum is six CNOTs for the complete graph and seven for the path. The table records fully examined distance layers in the search over unordered decompositions into nondegenerate symplectic planes. There are \(1{,}523{,}200\) such decompositions. None through depth five on the complete graph or depth six on the path achieves the known optimal score \(449\). The witnesses below attain that score at the next respective depths.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Topology & Distance \(d\) & States examined & Maximum score\\
+Complete graph & \(0\) & \(1\) & \(81\)\\
+Complete graph & \(1\) & \(54\) & \(153\)\\
+Complete graph & \(2\) & \(1863\) & \(289\)\\
+Complete graph & \(3\) & \(38988\) & \(361\)\\
+Complete graph & \(4\) & \(426837\) & \(417\)\\
+Complete graph & \(5\) & \(996705\) & \(441\)\\
+Nearest-neighbor chain & \(0\) & \(1\) & \(81\)\\
+Nearest-neighbor chain & \(1\) & \(27\) & \(153\)\\
+Nearest-neighbor chain & \(2\) & \(351\) & \(289\)\\
+Nearest-neighbor chain & \(3\) & \(2835\) & \(361\)\\
+Nearest-neighbor chain & \(4\) & \(17217\) & \(385\)\\
+Nearest-neighbor chain & \(5\) & \(98952\) & \(417\)\\
+Nearest-neighbor chain & \(6\) & \(356373\) & \(433\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+\textit{Complete graph.} Apply rotations about the axes \(\mathrm{XXII}\), \(\mathrm{ZIXI}\), \(\mathrm{XIIX}\), \(\mathrm{IZIZ}\), \(\mathrm{IXZI}\), \(\mathrm{ZIXI}\), in that order. The score is \(449\) with six CNOTs.\par
+\textit{Path.} The successive axes are \(\mathrm{IXXI}\), \(\mathrm{XZII}\), \(\mathrm{IIZX}\), \(\mathrm{IXXI}\), \(\mathrm{ZYII}\), \(\mathrm{IIYZ}\), \(\mathrm{IXXI}\). This gives the same score with seven CNOTs.\par
+The images of the two generators \(X_i,Z_i\) of input site \(i\) span a symplectic plane. The four planes determine the full-support image set: choose one nonzero vector from each plane and add the four vectors. Their direct sum gives \(3^4=81\) distinct outputs. Each physical gate acts on the planes separately, so the unordered representation defines valid transitions. Forgetting input labels exploits a symmetry of the input set. It grants no physical SWAP operations, and every transition respects the prescribed topology.\par
+\phantomsection\label{sec:argument-5}
+Index the \(5{,}440\) planes from zero. Sorting the four indices and packing them in base \(5{,}440\) gives a value at most \(5{,}440^4-1=875{,}781{,}160{,}959{,}999<2^{53}-1\).\par
+All transition indices and scores are integers. The search records the two topologies separately.\par
+An independent string representation checks \(293{,}760\) gate--plane transitions, \(65{,}536\) commutation relations and \(100{,}000\) comparisons with arbitrary-precision encodings. It evaluates all 81 inputs on \(2{,}000\) reachable decompositions and verifies both witnesses. These checks do not constitute a second exhaustive four-qubit search.\par
+\paragraph{A construction for longer paths.} Consider the binary symplectic action of \(U_n^\star=R(X^{\otimes n})R(Z^{\otimes n})\). We implement it with at most \(4n-7\) CNOTs for odd \(n\ge3\) and \(4n-8\) for even \(n\ge4\). This attains the optimal Clifford score and saves one or two gates over the separate implementation of the two rotations with \(4n-6\) gates. These are upper bounds for \(n\ge5\). The seven-gate four-qubit witness belongs to a different class.\par
+Encode a local frame by its unsigned images of \((X,Z,Y)\), with 0 for the identity, \(1=(X,Y,Z)\), \(2=(Z,X,Y)\), \(3=(Z,Y,X)\) and \(4=(Y,X,Z)\). Apply frames \((1,4,1)\) before the five-CNOT path circuit and \((4,3,1)\) afterwards. This gives the action of \(U_3^\star\) without a wire permutation.\par
+For the even base case the eight axes in time order are \(\mathrm{XYII}\), \(\mathrm{IIXY}\), \(\mathrm{IXYI}\), \(\mathrm{IIZZ}\), \(\mathrm{YYII}\), \(\mathrm{IZXI}\), \(\mathrm{ZXII}\), \(\mathrm{IIZX}\).\par
+Use input frames \((0,3,1,0)\) and output frames \((3,2,4,3)\). The circuit implements the action of \(U_4^\star\) without wire permutations. It is inequivalent to the seven-gate witness even under local Clifford operations and wire permutations.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Base case & Enter the generator (in order) & Corresponding output (symbols ignored))\\
+three-qubit & XII, IXI, IIX & ZYY, YZY, YYZ\\
+three-qubit & ZII, IZI, IIZ & YXX, XYX, XXY\\
+Four bits & XIII, IXII, IIXI, IIIX & YZZZ, ZYZZ, ZZYZ, ZZZY\\
+Four bits & ZIII, IZII, IIZI, IIIZ & YXXX, XYXX, XXYX, XXXY\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Let \(W\) act on one endpoint of the old path followed by the two new adjacent qubits. Apply rotations about \(\mathrm{XXI}\), \(\mathrm{IZX}\), \(\mathrm{ZYI}\), \(\mathrm{IXZ}\) in that order, followed by frames \((3,2,4)\). This maps the endpoint generators to \(\mathrm{XXX}\) and \(\mathrm{ZZZ}\) up to signs. Applying \(W^{-1}\), then \(U_n^\star\) on the original sites, then \(W\) implements the symplectic action of \(U_{n+2}^\star\). Each extension costs eight CNOTs. The resulting count is\par
+\par\smallskip{\centering\noindent \(5+8(n-3)/\allowbreak 2=4n-7.\)\par}\smallskip
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Steps performed by the expander & The current image of the original XII & The current image of the original ZII\\
+Initial & XII & ZII\\
+\(R(\mathrm{XXI})\) & XII & YXI\\
+\(R(\mathrm{IZX})\) & XII & YYX\\
+\(R(\mathrm{ZYI})\) & YYI & XIX\\
+\(R(\mathrm{IXZ})\) & YZZ & XXY\\
+Local codes \((3,\allowbreak 2,\allowbreak 4)\) & XXX & ZZZ\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The three-site table proves the induction step for every path length. The remaining old sites are fixed by \(W\), so conjugation extends \(X^{\otimes n}\) and \(Z^{\otimes n}\) to the corresponding strings of length \(n+2\) without changing the order of the rotations. Starting with five CNOTs gives \(5+8(n-3)/2=4n-7\) in odd length. Starting with eight gives \(8+8(n-4)/2=4n-8\) in even length.\par
+Two Clifford operators with the same symplectic action differ by a Pauli operator and a global phase. Such a Pauli correction is local and affects neither the CNOT count nor the score. The finite certificate covers all \(2n\) Pauli generators for \(3\le n\le15\), and includes the sum over all \(3^n\) full-support inputs for \(n\le9\).\par
+Four-bit optimal circuit: exactly two equivalence classes\par
+Among the \(1{,}523{,}200\) classes modulo input operations, exactly \(4{,}536\) have score \(449\). Acting on this quotient by output local Clifford operations and wire permutations gives two orbits. The dual-axis orbit of \(U^\star\) has \(648\) classes and the other orbit has \(3{,}888\).\par
+\phantomsection\label{sec:argument-6}
+The first orbit has minimum chain cost eight and the second has minimum chain cost seven. The eight-gate construction for \(U_4^\star\) uses no free permutation. Output permutations classify the orbits but are not free moves in the chain search.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Orbit & Input classes & Path distance & Minimum CNOT count\\
+Dual-axis \(U*\) & \(648\) & \(8\) & \(8\)\\
+Second optimum & \(3,\allowbreak 888\) & \(7-8\) & \(7\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Distances in the table are taken modulo local input gates and permutations of input wires. They need not be the synthesis costs for every specified wire order. Enumeration of \(6^{4}\cdot 24=31,\allowbreak 104\) output actions on each representative checks both full orbits, 4,536 scores and 244,944 plane commutation relations.\par
+The sequence \(R(\mathrm{IYYI})\allowbreak \to\allowbreak R(\mathrm{YZII})\allowbreak \to\allowbreak R(\mathrm{IIXY})\allowbreak \to\allowbreak R(\mathrm{IYYI})\allowbreak \to\allowbreak R(\mathrm{ZXII})\allowbreak \to\allowbreak R(\mathrm{IIZZ})\allowbreak \to\allowbreak R(\mathrm{IYYI}),\allowbreak\) in chronological order, also has score 449. It uses three fewer gates than the ten-gate path construction. Neither seven-gate solution is locally equivalent to \(U*\) on four qubits, even if both input and output wires can be permuted.\par
+The circuits are inequivalent. In the two-by-two site blocks of \(U^\star,\allowbreak\) exactly the diagonal blocks have rank one. All others have rank two. For the seven-gate certificate only the antidiagonal blocks have rank one. As \(U*\) commutes with every permutation of wires, independent input and output permutations reduce to a single net permutation. The rank pattern forces this permutation to be reversal. At the fixed middle cut the cross block of the certificate has rank three, whereas \(U*\) with its input reversed has cross-block rank four. Local input and output Cliffords preserve that rank, a contradiction.\par
+Matching the ranks of individual site blocks is therefore insufficient to establish equivalence up to reversal. The optimal score, the seven-gate minimum and the eight-gate recursive construction use separate arguments.\par
+For odd \(n,\allowbreak\) simultaneous conjugation of \(X_{1}\) and \(Z_{1}\) to \(X^{\otimes n}\) and \(Z^{\otimes n}\) on a path costs exactly \(2n-2\) CNOTs. Repeated use of the four-gate extension \(W\) gives the upper bound. For each edge the restrictions of the two columns to the far side of the cut must attain rank two. A crossing CNOT increases this rank by at most one. Thus every edge must be used at least twice. For even \(n\) the target pair commutes, whereas the input pair anticommutes. Optimality of \(W\) does not determine the minimum gate count for a general shadow score.\par
+The count \(4n-6\) is the cost of an explicit synthesis and hence an upper bound. The five- and seven-gate path circuits improve the respective six- and ten-gate implementations. The general construction saves one or two gates. The three- and four-qubit all-to-all costs and both optimal four-qubit classes have precedents in the synthesis database.\par
+In the CliffordOpt database at commit 4663db0d, table \(Sp_{3}\) has eight rows. BId 8 gives score 99 at cost 4. Of the 109 rows in \(Sp_{4},\allowbreak\) BIds 108 and 109 both give score 449 at cost 6, representing classes of sizes 3,888 and 648, respectively. The score comparison includes each matrix, its transpose, its inverse and its inverse transpose.\par
+Bravyi, Latone and Maslov give a database for optimal six-qubit synthesis. Webster, Koutsioumpas and Browne develop algorithms using transvections and equivalence classes. The fixed-path costs and the recursive construction require separate arguments.\par
+Open questions on circuit cost\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Optimality certificates for the four-qubit circuits}
+In the ancilla-free four-qubit model, with free one-qubit Clifford gates, the minimum numbers of CNOT gates for score 449 are 6 on the complete graph and 7 on the fixed path. Direct checks of the witnesses supply the upper bounds. An alternative representation of the states gives identical layers at depths 0, 1, 2 and 3. The lower bounds require the complete layers preceding the first occurrence of 449.\par
+First reaching score 449 excludes a shorter path to that score. It gives no upper bound on the scores of unexplored states. A separate proof or full enumeration is required to establish global optimality over all four-qubit Cliffords.\par \par For independent full-search instructions see \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R005/REPRODUCE.md}{the verification protocol}. The unrestricted and chain counts are recorded separately in \nolinkurl{code/clifford4_bfs_all.json} and \nolinkurl{code/clifford4_bfs_chain.json}.\par
+Every complete layer of smaller depth has maximum score strictly below 449. The restriction therefore leaves the minimum CNOT count for score 449 unchanged.\par
+The conclusion also does not include any non-Clifford single-qubit gate, ancilla qubit, measurement, or post-selection, among other models.\par
+\subsection*{\raggedright\color{ink}The quotient by unordered Pauli planes}
+
+Identify phase-free Pauli labels on four qubits with the binary symplectic space of dimension eight. The \(X\) and \(Z\) labels of each input span a nondegenerate plane. The four planes are mutually orthogonal under the symplectic form and their direct sum is the entire space.\par
+The symplectic action of a Clifford operator maps this decomposition to another orthogonal direct sum of four nondegenerate binary planes.\par
+For a symplectic basis \(a,b\) of a plane its nonzero vectors are \(a,b,a+b\). A change of basis is realized by a one-qubit Clifford at the input. Forgetting the order of the four planes also quotients by permutations of the input factors. The resulting input symmetry group is \(H=\mathrm{Sp}(2,2)^4\rtimes S_4\). Signs do not affect the score.\par
+Each eight-bit label still specifies the four physical output sites. Thus the permitted left actions are exactly the labeled gates on the prescribed physical edges. No output SWAP is free on the path.\par
+Conversely, every labeled path \(g_1,\ldots,g_k\) starting at the coset \(H\) lifts to the circuit \(g_k\cdots g_1\) starting at the identity. Following the labels requires no physical implementation of an input permutation. This proves that the quotient introduces no spurious shorter circuit for the score objective.\par
+The full-support image consists of the sums obtained by choosing one nonzero vector from each plane. The direct sum property gives 81 distinct vectors. Thus\par
+\par\smallskip{\centering\noindent score(M) \(=\allowbreak \sum_{v_{i} \in  M(W_{i}) \backslash  \{0\}}\allowbreak 3^{4 - wt(v_{1}+v_{2}+v_{3}+v_{4})}\)\par}\smallskip
+\phantomsection\label{sec:argument-8}
+{\raggedright\sloppy The internal basis transformation, plane arrangement, and Pauli phase remain unchanged, and it indeed drops to that state quotient.\par\par}
+\subsection*{\raggedright\color{ink}Coverage of CNOT gates and free local Clifford gates}
+
+For each physical edge, enumerate the \(3\cdot3\) weight-two Pauli axes \(P\). A rotation by \(\pi/4\) about \(P\) induces the symplectic transvection \(v\mapsto v+\langle v,P\rangle P\). Local Clifford gates map the two axes to \(Z\). Up to a phase and local phase gates the resulting rotation is a CZ gate, hence is locally equivalent to a CNOT. Reversing the sign of the angle changes only the discarded Pauli phases.\par
+Conversely, replace each CNOT by a locally equivalent Pauli rotation and commute the remaining local Cliffords to the output. Conjugation permutes the Pauli axes and preserves each physical support edge. The final local Clifford preserves the support weight and hence the score. Thus any score attained with \(k\) CNOT gates is attainable with at most \(k\) rotations. Together the two directions identify the shortest rotation length with the CNOT cost. The complete graph gives \(6\cdot9=54\) generators and the four-vertex chain gives \(3\cdot9=27\).\par
+\subsection*{\raggedright\color{ink}Plane enumeration and state encoding}
+
+Choose a nonzero vector \(a\) in \(255\) ways. The nonzero linear functional \(\langle a,\cdot\rangle\) takes value one on exactly \(128\) vectors \(b\). Each nondegenerate plane has six ordered symplectic bases, giving \(255\cdot128/6=5{,}440\) planes. The test \(a<b<(a\mathbin{\mathrm{XOR}}b)\) selects the increasing list of its three nonzero vectors exactly once.\par
+Count unordered orthogonal decompositions by choosing planes successively in the remaining orthogonal complement. There are \(5440\) choices in dimension eight, \(63\cdot32/6=336\) in dimension six and \(15\cdot8/6=20\) in dimension four. The last plane is forced. Dividing by \(4!\) gives\par
+\par\smallskip{\centering\noindent \(5440\times 336\times 20\allowbreak / 24 = 1,\allowbreak 523,\allowbreak 200.\)\par}\smallskip
+This count bounds the queue size. Symplectic transformations preserve pairwise orthogonality and nondegeneracy, so every generated state is valid.\par
+Five compare-and-swap operations sort the four plane indices. All indices are between 0 and 5439, so the base-5440 encoding is injective, with\par
+\[5440^4=875{,}781{,}160{,}960{,}000<9{,}007{,}199{,}254{,}740{,}991=2^{53}-1.\]
+The final bound is \texttt{Number.MAX\_SAFE\_INTEGER}. The code can therefore store the state index exactly.\par
+The partial sums and products also lie within the safe integer range for binary64. The encoding is exactly representable in a \texttt{Float64Array} and as a numeric key of a \texttt{Map}. Decoding subtracts the remainder before each exact division by the base.\par
+The plane index fits in 16 bits. A parent index is below \(2^{32}\), and both the generator label and the distances in the search fit in eight bits.\par
+\subsection*{\raggedright\color{ink}Early termination and the breadth-first search lower bound}
+
+The search inserts each state into a first-in, first-out queue at its first discovery. For each dequeued state it tests every permitted generator. Each edge has unit cost.\par
+\phantomsection\label{sec:argument-9}
+The queue is ordered by nondecreasing distance. By the first dequeue of a target at distance \(d\), all states at smaller distances have been scored and expanded. A search that stops at the first target need not finish its layer. The flag \texttt{complete} marks the layers below \texttt{minimumCnot}.\par
+Layer \(d\) contains precisely the states of minimum distance \(d\). It does not count words of length \(d\) with multiplicity.\par
+All subsequent scores and transitions depend only on the state, so revisiting it by a longer path cannot improve the minimum.\par
+Each row gives the number of states in a breadth-first search layer and the maximum score in that layer.\par
+\par\smallskip{\centering\noindent all: \(d0\allowbreak 1/\allowbreak 81;\allowbreak\allowbreak d1\allowbreak 54/\allowbreak 153;\allowbreak\allowbreak d2\allowbreak 1863/\allowbreak 289;\allowbreak\allowbreak d3\allowbreak 38988/\allowbreak 361;\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(d4\allowbreak 426837/\allowbreak 417;\allowbreak\allowbreak d5\allowbreak 996705/\allowbreak 441.\)\par}\smallskip
+d6 has checked 10099 states and found 449; the target layer is incomplete.\par
+\par\smallskip{\centering\noindent chain: \(d0\allowbreak 1/\allowbreak 81;\allowbreak\allowbreak d1\allowbreak 27/\allowbreak 153;\allowbreak\allowbreak d2\allowbreak 351/\allowbreak 289;\allowbreak\allowbreak d3\allowbreak 2835/\allowbreak 361;\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(d4\allowbreak 17217/\allowbreak 385;\allowbreak\allowbreak d5\allowbreak 98952/\allowbreak 417;\allowbreak\allowbreak d6\allowbreak 356373/\allowbreak 433.\)\par}\smallskip
+d7 has checked 397239 states and found 449; the target layer is incomplete.\par
+Each earlier layer has maximum score below \(449\). This gives the lower bound, and the attaining circuit supplies the matching upper bound.\par
+The search discovers \(1{,}523{,}200\) states but evaluates the score of only \(1{,}474{,}547\). The fields \texttt{discoveredStates} and \texttt{checkedStates} measure different operations. Discovery alone does not certify a global maximum.\par
+
+The string implementation represents each Pauli label by four symbols, with \(0=I\), \(1=X\), \(2=Z\) and \(3=Y\). It sorts the three nonzero vectors within each plane and then sorts the four triples to form the state key.\par
+The implementation conjugates Pauli strings by elementary gates. Local \(H,S\) gates first map each selected axis to \(Z\). Apply \(\mathrm{CZ}\) on the two sites, then \(S\) on both, and undo the axis changes. Modulo phases, \(S\) and \(S^{-1}\) induce the same permutation. This realizes the required rotation without using the transvection formula. String keys remove duplicate states, and counting the nonidentity positions after componentwise XOR gives the weights.\par
+\subsection*{\raggedright\color{ink}Independent calculations}
+\par\smallskip{\centering\noindent all \(d0:\allowbreak\allowbreak 1,\allowbreak 81;\allowbreak\allowbreak d1:\allowbreak\allowbreak 54,\allowbreak 153;\allowbreak\allowbreak d2:\allowbreak\allowbreak 1863,\allowbreak 289;\allowbreak\allowbreak d3:\allowbreak\allowbreak 38988,\allowbreak 361.\)\par}\smallskip
+\par\smallskip{\centering\noindent chain \(d0:\allowbreak\allowbreak 1,\allowbreak 81;\allowbreak\allowbreak d1:\allowbreak\allowbreak 27,\allowbreak 153;\allowbreak\allowbreak d2:\allowbreak\allowbreak 351,\allowbreak 289;\allowbreak\allowbreak d3:\allowbreak\allowbreak 2835,\allowbreak 361.\)\par}\smallskip
+all witnesses \(\mathrm{XXII},\allowbreak \mathrm{ZIXI},\allowbreak \mathrm{XIIX},\allowbreak \mathrm{IZIZ},\allowbreak \mathrm{IXZI},\allowbreak \mathrm{ZIXI}:\allowbreak\) score \(=\) 449.\par
+chain witnesses \(\mathrm{IXXI},\allowbreak \mathrm{XZII},\allowbreak \mathrm{IIZX},\allowbreak \mathrm{IXXI},\allowbreak \mathrm{ZYII},\allowbreak \mathrm{IIYZ},\allowbreak \mathrm{IXXI}:\allowbreak\) score \(=\) 449.\par
+chain verifies that the two non-I positions of each gate are adjacent to each other.\par
+A separate \texttt{BigInt} calculation reproduces \(5440^4\) and the decomposition count.\par
+\phantomsection\label{sec:argument-10}
+The gate library consists of CNOT and arbitrary single-qubit Clifford gates. Ancillas are excluded. The objective is the full-support Pauli score \(S_{n}(U).\) Explicitly, \(S_{n}(U) = \sum _{P\in \{X,\allowbreak Y,\allowbreak Z\}^{n}}\allowbreak 3^{n-wt(\mathrm{UPU}^{\dagger} )}.\) Independent uniform single-qubit Cliffords are applied before and after the intermediate circuit.\par
+- \(n=3,\allowbreak\) optimal score 99: Minimum 4 gates for fully connected connections, minimum 5 gates for nearest neighbor chains.\par
+- \(n=4,\allowbreak\) optimal score 449: Minimum 6 gates for fully connected connections, minimum 7 gates for nearest neighbor chains.\par
+-: all odd numbers; \(n\ge 3:\allowbreak\) the number of links, and at most 4n-7 gates are required for an optimal -score construction.\par
+-: all even numbers; \(n\ge 4:\allowbreak\) the chain contains at most 4n-8 nodes; the optimal -score construction exists.\par
+The last two statements are constructive upper bounds. Minimality for \(n\ge5\) remains open here. The seven-gate four-site witness achieves the optimal score but cannot replace the eight-gate base for the recursive implementation of \(U_4^\star\).\par
+directly presents the cited paper in an open direction\par
+[Nie, Zhang, Wu, Chen, Exact Clifford Optimality for Two-Sided Locally Randomized Classical Shadows,\par
+\par\smallskip{\centering\noindent \((78).\)\par}\smallskip
+\(\text{\S{}}V\) explicitly treats the minimum sequence of CNOT required to reach the optimal value as an open problem, and discusses both fully connected and nearest-neighbor chains separately. For the fully connected implementation of \(F.4,\allowbreak\) the upper bound is even \(n\ge 4\) when 3n-6, and odd \(n\ge 3\) when 3n-5; the 4n-6 of the nearest-neighbor chain arises from the compilation of two global rotations respectively. The chain numbers in the cited paper correspond to the upper bound of, not the lower bound or proven optimal value.\par
+The complete-graph upper bounds for three and four qubits are due to Nie et al. Minimality on the complete graph is also recoverable from the CliffordOpt database. For a fixed path the six- and ten-gate circuits can be shortened to optimal circuits of five and seven gates, respectively. For general odd and even path lengths, the constructions save one and two gates, respectively, relative to the explicit \(4n-6\) construction.\par
+adjacent existing precise comprehensive literature\par
+\subsection*{\raggedright\color{ink}1. [Bravyi, Latone, Maslov, 6-qubit Optimal Clifford Circuits, arXiv:2012.06074v2]}
+See \url{https://arxiv.org/abs/2012.06074} and \url{https://doi.org/10.1038/s41534-022-00583-7} for the optimal Clifford synthesis database up to six qubits. A certificate here may represent a class already in that database. Minimizing the cost of a prescribed unitary and minimizing the cost over all circuits attaining the best shadow score have different feasible sets.\par
+Webster, Koutsioumpas and Browne, Heuristic and Optimal Synthesis of CNOT and Clifford Circuits, arXiv:2503.14660v3. Section 3.2 uses nine weight-two Pauli transvections per pair. Section 3.5 treats optimal synthesis with a database of Clifford equivalence classes. The alphabet, the binary symplectic description and the use of local equivalence classes in breadth-first search are established tools. The database contains the small complete-graph costs and both optimal four-site structures. In the path lower bound physical output wires retain their labels.\par
+\url{https://arxiv.org/html/2503.14660v3}\par
+Wu et al., Contractive Unitary and Classical Shadow Tomography, npj Quantum Information 12, 86 (2026), arXiv:2412.01850.\par
+\url{https://doi.org/10.1038/s41534-026-01227-w}\par
+The measurement architecture in DOI \(10.1038/\allowbreak s41534-026-01227-w\) uses a contractive unitary about a single global axis. Its three-qubit score is 75. The two-axis optimum here is 99.\par
+\phantomsection\label{sec:argument-11}
+That implementation has a different resource model from the ancilla-free CNOT count. The single-axis and two-axis optimality comparison appears in the work of Nie et al.\par
+The following database comparison identifies previously known small circuits. The certificates also specify the costs on a fixed chain and a recursion for arbitrary chain length.\par
+Previously tabulated Clifford costs\par
+In the eight-row three-qubit database, BId 8 has score 99 and all-to-all CNOT cost four.\par
+In the 109-row four-qubit database, BId 108 and BId 109 both have score 449 and all-to-all CNOT cost six. The corresponding classes have sizes 3,888 and 648.\par
+Quotient construction for the four-qubit breadth-first search\par
+Let \(V=F_{2}^{8}\) and take the standard input site planes \(E_{i}=\operatorname{span}(X_{i},\allowbreak Z_{i}).\) The symplectic matrix \(M\) of Clifford corresponds to an unordered decomposition \(D(M)=\{M\allowbreak E_{1},\allowbreak ...,\allowbreak M\allowbreak E_{4}\}\) into four pairwise orthogonal nondegenerate planes of dimension two. The full-support input set consists of the 81 sums obtained by choosing one nonzero vector per plane. Thus \(D\) determines all outputs Pauli and score.\par
+If \(D(M)=D(N),\allowbreak\) then \(N=M\allowbreak H,\allowbreak\) where \(H\) consists of an input single-qubit symplectic transformation and an input line permutation. The reverse also holds. For any allowed physical two-qubit transvection \(T,\allowbreak\) there is \(D(\mathrm{TM})=T\allowbreak D(M),\allowbreak\) which depends solely on \(D(M);\allowbreak\) thus the left-hand gate transfer is well-defined in this quotient space. Any input line permutation here merely ignores the naming of the input set, and does not transform a chain into a fully connected structure, nor insert free SWAP into the circuit. BFS starts from the identity decomposition, and each path itself is a valid physical gate; each original circuit is also projected into a same-length path. Therefore, the shortest target distance of this quotient graph is exactly equal to the minimum CNOT.\par
+There are 5,440 nondegenerate two-dimensional planes. Choose a nonzero first vector in 255 ways and a symplectically nonorthogonal second vector in 128 ways, then divide by the six ordered symplectic bases of a plane.\par
+Pack the four sorted indices as digits in base 5,440. The code is at most \(5440^{4}-1 = 875781160959999 < 2^{53}-1.\) Intermediate multiply-adds obey the same bound, and bit operations act only on eight-bit vectors. The first score of 449 establishes the minimum distance because the queue is first in, first out, and every shorter level has been exhausted. The final level need only be partly visited, which is the meaning of complete\(=\)false in the data.\par
+Using sitewise anticommutation and Pauli multiplication tables gives a separate check on the XOR representation. The finite cases comprise 65,536 Pauli pairs, \(54\cdot 5,\allowbreak 440=293,\allowbreak 760\) gate–plane transitions, 100,000 comparisons of label encodings with integer arithmetic, 2,000 reachable decompositions on all 81 inputs (162,000 images), and the six- and seven-gate certificates.\par
+\phantomsection\label{sec:argument-12}
+The circuit acts on the specified qubits without ancillas. The allowed gates are CNOT and single-qubit Cliffords.\par
+For odd \(n \ge 3\), an optimal circuit on a path uses at most \(4n-7\) CNOT gates.\par
+directly presents the cited paper in an open direction\par
+\par\smallskip{\centering\noindent \((78).\)\par}\smallskip
+adjacent existing precise comprehensive literature\par
+\subsection*{\raggedright\color{ink}1. [Bravyi, Latone, Maslov, 6-qubit Optimal Clifford Circuits, arXiv:2012.06074v2]}
+The single-global-axis construction in DOI \(10.1038/\allowbreak s41534-026-01227-w\) gives a three-qubit score of 75. The two-axis objective permits 99.\par
+\phantomsection\label{sec:argument-13}
+The architecture of Nie et al. has a different resource model. Its comparison of single-axis and two-axis scores is prior work.\par
+The database comparison identifies known small circuits. The chain cost and the recursive constructions have separate certificates.\par
+Previously tabulated Clifford costs\par
+- \(n=3\) database contains 8 rows, with BId8 score 99, and CNOT cost 4 for full connectivity.\par
+four-bit compression; BFS: mathematical argument\par
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}Circuit words and exact score certificates}
+For a Clifford \(U\) on \(k\) qubits let \(S_{k}(U)\) be the sum of \(3^{k-wt(\mathrm{UPU}^{\dagger} )}\) over \(P\in \{X,\allowbreak Y,\allowbreak Z\}^{k}.\) The target is the minimum CNOT count attaining the optimal Clifford score \(s_{k}\) with arbitrary one-qubit Cliffords and no ancillas. Nie et al., arXiv:2610.04621v2, Section \(V,\allowbreak\) pose the minimum-cost question for complete and nearest-neighbor connectivity. Appendix \(F.4,\allowbreak\) equation (78), gives the complete-graph construction for \(U*\).\par
+At \(k=3\) the score 99 gives squared shadow norm \(729/\allowbreak 99=81/\allowbreak 11.\) Four CNOTs suffice with complete connectivity and five on the chain. Both costs are minimal. Compiling the two rotations separately costs \(4k-6\) CNOTs on the chain. At \(k=3\) the five-gate circuit saves one CNOT.\par
+Write \(R(P)=\exp (i\pi P/\allowbreak 4).\) A CNOT is locally Clifford-equivalent to \(R(A\otimes B).\) Move intermediate local Cliffords outwards using \(L\allowbreak R(P)=R(\mathrm{LPL}^{\dagger} )\allowbreak L\). Signs can be absorbed into local Paulis. At either end the local gates preserve the full-support input set or output weights. Hence \(d\) CNOTs reduce to a word of length \(d\) in two-site transvections with nine axis pairs per allowed edge. There are 27 letters for the complete graph and 18 on the chain. Evaluating every word on all 27 full-support inputs is exhaustive.\par
+At depths 0 through 3 the complete graph gives maxima 27, 51, 75, 91 over 1, 27, 729, 19683 words. On the chain, depths 0 through 4 give 27, 51, 75, 83, 91 over 1, 18, 324, 5832, 104976 words. Neither list reaches 99.\par
+Read these attaining words from left to right. On the complete graph use XXI, ZIX, IZZ, XXI.\par
+On the chain use XXI, IZX, ZXI, IYZ, XXI.\par
+Each letter has a one-CNOT realization up to local gates. The independent \(H,\allowbreak S\) and CNOT update rules check both expansions on all 64 labels, giving 128 comparisons.\par
+\phantomsection\label{sec:argument-15}
+An independent breadth-first search on sets of Pauli strings reaches 1,120 full-support image sets in each topology. The layer counts are (1,27,405,675,12) for complete connectivity and (1,18,135,405,549,12) for the chain.\par
+For every odd \(n\ge 3\) an ancilla-free nearest-neighbor chain implements the symplectic action of the optimum \(U*_{n}\) with at most \(4n-7\) CNOTs. The construction alone does not give minimality for \(n\ge 5.\)\par
+\phantomsection\label{sec:argument-16}
+The program \nolinkurl{verify_clifford_chain_family.cjs} and its data file \nolinkurl{clifford_chain_family_certificate.json} specify the recursion. The three-qubit five-gate base differs from \(U*_{3}\) by local frames, without a wire permutation. The input codes are (1,4,1) and the output codes are (4,3,1). In order from 0 to 5, the images of \((X,\allowbreak Z,\allowbreak Y)\) are \((X,\allowbreak Z,\allowbreak Y),\allowbreak (X,\allowbreak Y,\allowbreak Z),\allowbreak (Z,\allowbreak X,\allowbreak Y),\allowbreak (Z,\allowbreak Y,\allowbreak X),\allowbreak (Y,\allowbreak X,\allowbreak Z),\allowbreak (Y,\allowbreak Z,\allowbreak X).\)\par
+On the old endpoint and two new neighbors apply \(R(\mathrm{XXI}),\allowbreak R(\mathrm{IZX}),\allowbreak R(\mathrm{ZYI}),\allowbreak R(\mathrm{IXZ}),\allowbreak\) followed by the frame (3,2,4). The four rotations map \(X\) and \(Z\) at the old endpoint to YZZ and XXY. The final frame gives XXX and ZZZ up to signs. Denote this extension by \(W\). Apply \(W^{-1},\allowbreak\) then \(U*_{n}\) on the original sites with the identity on the two new ones, then \(W\). This gives the symplectic action of \(U*_{n+2}\). The cost increases by eight, so it is \(5+8(n-3)/\allowbreak 2=4n-7.\) Two Cliffords with the same symplectic action differ only by a Pauli up to phase. This local adjustment changes neither the cost nor the score.\par
+For \(n=3,\allowbreak 5,\allowbreak \ldots ,\allowbreak 15\) all 2n generators agree with the analytic formula and every two-site gate is nearest-neighbor. For odd \(n\le 9,\allowbreak\) enumeration of all \(3^{n}\) full-support inputs gives scores 99, 2403, 59139 and 1469763.\par
+On four sites the seven-letter word IYYI, YZII, IIXY, IYYI, ZXII, IIZZ, IYYI attains score 449. The certificate lists the 81 images. Cross-block ranks 3 and 4 distinguish the two local Clifford and wire-permutation orbits. An antidiagonal rank-one pattern alone would not suffice.\par
+For five sites the target score is 2,403. The construction with 13 gates supplies an upper bound. Ruling out circuits with 9 through 12 gates would require a separate lower-bound argument.\par
+On four qubits the complete-graph maxima at depths 0 through 5 are 81, 153, 289, 361, 417, 441. The chain maxima through depth 6 are 81, 153, 289, 361, 385, 417, 433. The first optimal layers occur at 6 and 7, respectively. Both optimal layers attain score 449.\par
+The unordered-plane quotient can be checked independently by string operations on Pauli labels. The finite comparison covers 293,760 gate-plane transitions and the 81-input image sets for 2,000 reachable states.\par
+For even \(n\) start with the four-site word XYII, IIXY, IXYI, IIZZ, YYII, IZXI, ZXII, IIZX. Input frame (0,3,1,0) and output frame (3,2,4,3) give the symplectic action of \(U*_{4}\) without a swap. The same induction using \(W\) and its inverse gives the upper bound \(4n-8\) for even \(n\ge 4.\)\par
+The improved chain construction leaves the general minimum-cost problem open.\par
+\phantomsection\label{sec:argument-17}
+\subsection*{\raggedright\color{ink}Inequivalence of two optimal circuits}
+score449, the minimum number of seven gates, and the recursive basis for eight gates can still be established independently by separate certificates.\par
+Let \(M*\) represent the binary symplectic matrix of \(U*_{4},\allowbreak\) with rows and columns arranged according to \((X,\allowbreak Z)\) at each site. Its \(2\times 2\) diagonal block is \(K=[[1,\allowbreak 1],\allowbreak [1,\allowbreak 1]],\allowbreak\) and the remaining blocks are \(J=[[0,\allowbreak 1],\allowbreak [1,\allowbreak 0]];\allowbreak\) thus, only the diagonal block has rank one, while the others have rank two.\par
+The following two seven-gate sequences are representatives of the same orbit.\par
+1. \(\mathrm{IYYI},\allowbreak \mathrm{YZII},\allowbreak \mathrm{IIXY},\allowbreak \mathrm{IYYI},\allowbreak \mathrm{ZXII},\allowbreak \mathrm{IIZZ},\allowbreak \mathrm{IYYI}.\)\par\par 2. \(\mathrm{IXXI},\allowbreak\mathrm{XZII},\allowbreak\mathrm{IIZX},\allowbreak\mathrm{IXXI},\allowbreak\mathrm{ZYII},\allowbreak\mathrm{IIYZ},\allowbreak\mathrm{IXXI}\). The second sequence has cross-block rows \(1100,0111,0001,0110\), of rank three over \(\mathbb F_2\).\par
+Suppose \(M\) and \(M^\star\) are equivalent under independent local Clifford gates and wire permutations at the input and output. Moving a permutation past a local gate only changes its site. Combining the permutations gives \(M=L_{\mathrm{out}}M^\star\Pi L_{\mathrm{in}}\), where the \(L\)'s are invertible site-block diagonal matrices. Local multiplication preserves the rank of each \(2\times2\) block, so the rank-one positions force \(\Pi\) to reverse the order of the four wires.\par
+Take the \(4\times 4\) cross-block of the output sites 3 and 4, and the input sites 1 and 2. The first certificate cross-block is\par
+\par\smallskip{\centering\noindent \(1001\)\par}\smallskip
+\par\smallskip{\centering\noindent \(0100\)\par}\smallskip
+\par\smallskip{\centering\noindent \(0011\)\par}\smallskip
+\par\smallskip{\centering\noindent \(1101\)\par}\smallskip
+The second certificate cross-block is\par
+\par\smallskip{\centering\noindent \(1100\)\par}\smallskip
+\par\smallskip{\centering\noindent \(0111\)\par}\smallskip
+\par\smallskip{\centering\noindent \(0001\)\par}\smallskip
+\par\smallskip{\centering\noindent \(0110\)\par}\smallskip
+All have rank three over \(\mathbb F_2\). The corresponding cross-block of \(M^\star\Pi_{\mathrm{rev}}\) is\par
+\par\smallskip{\centering\noindent \(0111\)\par}\smallskip
+\par\smallskip{\centering\noindent \(1011\)\par}\smallskip
+\par\smallskip{\centering\noindent \(1101\)\par}\smallskip
+\par\smallskip{\centering\noindent \(1110\)\par}\smallskip
+The rank is four. Local changes of basis multiply the block on each side by invertible block-diagonal matrices and cannot change its rank. This contradiction excludes both seven-gate witnesses from the orbit of the dual-axis circuit under local Cliffords and arbitrary wire permutations.\par
+\subsection*{\raggedright\color{ink}Two types of optimal four-qubit circuits}
+\phantomsection\label{sec:argument-18}
+\((Sp(2,\allowbreak 2))^{4}\) semidirect S4, thus obtaining a complete bilateral local / permutation classification.\par
+The orbit distinct from the dual-axis circuit consists of 3,888 input classes at distance seven or eight. The remaining 648 classes all have distance eight.\par
+Among the \(4{,}536\) optimal classes, \(1{,}296\) first occur at distance seven and \(3{,}240\) at distance eight on the path. Breadth-first search accounts for all classes. The independent program \texttt{four-site.cjs} generates the nondegenerate planes from the binary symplectic pairing, explores both graphs to exhaustion, and partitions the maximizing states into orbits under output local Clifford operations and wire permutations. The path also has a ninth layer of 648 states, whose maximum score is only \(377\).\par
+The quotient forgets the input labels. A minimum over an orbit need not equal the cost of every unitary with fixed wire order. Here the dual-axis orbit has minimum eight, and an explicit eight-gate circuit implements \(U_4^\star\) with the prescribed order. Its fixed-order minimum is therefore also eight. The other orbit has minimum seven. No output permutation is a free step in the search.\par
+\paragraph{Limitations for longer paths.}
+The odd and even constructions cost \(4n-7\) and \(4n-8\) gates, respectively. For the specified \(U_n^\star\), cross-block rank two across each path cut gives the lower bound \(2n-2\). The operator Schmidt rank four across these cuts is also recorded in the cited work. The two optimal four-qubit orbits illustrate why this lower bound for a particular action does not apply automatically to every optimal-score circuit.\par
+Replacing the four-qubit base by the seven-gate witness in the extension using \(W\) gives a six-qubit score of at most \(9977<11537\) over the 36 input and output frame choices at the interface. This excludes those interfaces only. It does not bound general fifteen-gate circuits.\par
+Whether \(2n-1\) gates suffice on a path for all \(n\) is left open. Unsuccessful random searches on five qubits do not give a lower bound. The exact classifications here concern the stated small sizes and the separate propagation tasks.\par
+\phantomsection\label{sec:argument-19}
+\paragraph{Gate counts and mixture support.}
+The circuit problem minimizes the CNOT count for the specified optimal shadow measurement. With free single-qubit Clifford gates and no ancillary qubits, three qubits require four gates on a complete graph and five on a chain. Four qubits require six and seven, respectively. The certificates give achieving circuits and exclude shorter paths. A separate question asks whether one nonnegative mixture of Clifford actions can reproduce all squared Pauli transition probabilities. As proved in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R011}{R011}, at most four \(T\) gates admit a mixture with at most sixteen components. This support bound is attained in the worst case for \(n\ge4\). For each \(n\ge2\) a circuit with five \(T\) gates can violate the criterion. The model concerns probabilities and does not reproduce all channel amplitudes or phases.\par
+\phantomsection\label{sec:argument-20}
+On three qubits the complete graph and path minima are four and five CNOTs, respectively. The optimal score is \(99\), with squared shadow norm \(81/11\). In execution order, the five rotations on the path have axes
+\[
+\mathrm{XXI},\quad \mathrm{IZX},\quad \mathrm{ZXI},\quad \mathrm{IYZ},\quad \mathrm{XXI}.
+\]
+Each \(R(P)=\exp(i\pi P/4)\) uses a single CNOT and local Clifford gates. The circuit saves one CNOT relative to the cited six-gate realization. The lower bound does not allow intermediate non-Clifford one-qubit gates or ancillas.\par
+\phantomsection\label{sec:argument-21}
+\subsection*{\raggedright\color{ink}Exact CNOT minima for three and four qubits}
+The table assumes two-sided local Clifford randomization, free single-qubit Clifford operations and no ancillary qubits.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Qubits & Complete graph & Nearest-neighbor path\\
+\(3\) & \(4\) & \(5\)\\
+\(4\) & \(6\) & \(7\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+For four qubits the optimal score \(449\) yields squared shadow norm \(6561/449\). The axes of the seven rotations on the path are
+\[
+ \mathrm{IXXI},\ \mathrm{XZII},\ \mathrm{IIZX},\ \mathrm{IXXI},\
+ \mathrm{ZYII},\ \mathrm{IIYZ},\ \mathrm{IXXI}.
+\]
+Each rotation uses one nearest-neighbor CNOT and local Clifford gates. To obtain the lower bound we retain the physical output sites and allowed edges, quotienting only by local input frames and input permutations. There are \(255\) choices of a nonzero vector and \(128\) choices of a partner pairing to one. Each nondegenerate plane has six such ordered bases. The number of planes is thus \(255\cdot128/6=5440\).\par
+\phantomsection\label{sec:argument-22}
+The \(1{,}523{,}200\) states are unordered decompositions of the ambient space into four mutually orthogonal nondegenerate planes. This representation determines both the score and the action of each subsequent allowed gate. The fully examined layers preceding the optimum have the following maximum scores, indexed from depth zero.
+\[
+\begin{array}{ll}
+ \text{Path} & 81,\ 153,\ 289,\ 361,\ 385,\ 417,\ 433\\
+ \text{Complete graph} &81,\ 153,\ 289,\ 361,\ 417,\ 441
+\end{array}
+\]
+All are strictly below \(449\). Integer comparisons and the two attaining witnesses establish the minima. Saving three CNOTs relative to a ten-gate path synthesis need not imply improved performance under physical noise. The lower bound concerns the specified gate library.\par
+\paragraph{Path extension.}
+The three-qubit extension maps the old endpoint generators to \(\mathrm{XXX}\) and \(\mathrm{ZZZ}\) up to signs. Conjugation adds two qubits at a cost of eight CNOTs, giving the bounds \(4n-7\) for odd \(n\ge3\) and \(4n-8\) for even \(n\ge4\). The respective savings over \(4n-6\) are one and two. Optimality for \(n\ge5\) is not asserted. The seven-gate score witness does not implement the required dual-axis base case. The eight-gate circuit does. The local identities prove the induction, while the generator tests give finite checks.\par
+\phantomsection\label{sec:argument-23}
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Class & States & Minimum chain CNOTs & All-to-all cost and ID\\
+Second optimal orbit & \(3,\allowbreak 888\) & \(7\) & \(6,\allowbreak\) BId \(108\)\\
+Orbit of the dual-axis circuit & \(648\) & \(8\) & \(6,\allowbreak\) BId \(109\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+\clearpage\phantomsection\label{sec:argument-24}
+\subsection*{\raggedright\color{ink}Comparison with the CliffordOpt tables}
+For three-qubit record BId~8 and four-qubit record BId~109, one can evaluate the score exactly on the matrix, its transpose, its inverse, and its inverse transpose. The tables already give an all-to-all cost of four gates for BId~8 and six gates each for BId~108 and BId~109. These costs belong to the tabulated circuits. The chain costs in the preceding table refer to the restricted connectivity model.\par
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Xiaotian Nie, Tao Zhang, Yadong Wu, Linghui Chen. \emph{Exact Clifford Optimality for Two-Sided Locally Randomized Classical Shadows}. \href{https://arxiv.org/abs/2610.04621}{arXiv:2610.04621}\enspace \href{https://arxiv.org/pdf/2610.04621}{Alternate link}.
+\item M. Webster and collaborators. \emph{CliffordOpt. Optimisation of Clifford circuits}. \href{https://github.com/m-webster/CliffordOpt}{Repository}.
+\item M. Webster and collaborators. \emph{CliffordOpt. Optimization tables at revision 4663db0}. \href{https://github.com/m-webster/CliffordOpt/tree/4663db0d38eb1a8bb40d8e91308a75c5a5a9d40c/cliffordopt/opt}{Repository}.
+\item Jonathan Nemirovsky, Lee Peleg, Amit Ben Kish, Yotam Shapira. \emph{Efficient optimal Clifford synthesis with global interactions}. \href{https://arxiv.org/abs/2612.06108}{arXiv:2612.06108}.
+\end{enumerate}\endgroup
+\end{document}

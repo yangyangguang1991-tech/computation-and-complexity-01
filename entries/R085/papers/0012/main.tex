@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={A determinant correction for five active vertices}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Local discrimination with unequal priors}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\LO}{\overline{\mathrm{LOCC}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\G}{\Delta_{\rm unif}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}A determinant correction for five active vertices}\\[.8em]
+{\small Companion analysis for independent checking}
+\end{center}
+\begin{abstract}
+We quantify the loss from projecting the top eigenvector onto spans of three quaternion representatives. The argument supplies a second general estimate using 250 rational intervals. The Schur complement argument in \cite{global} gives a stronger unconditional bound. The last section of this note gives a separate six-label result when four active vertices suffice.
+\end{abstract}
+\section{Statement and scope}
+
+For a finite ensemble of single-copy maximally entangled two-qubit pure states, with arbitrary priors and no ancillary entanglement, let \(W=P_\to\), let \(V\) be the value for separable measurements or the closure of finite-round LOCC, and write \(T\) for the scalar spectral relaxation. Then
+\[
+                     V-W\le T-W\le 0.01693 .
+\]
+The analytic reduction below uses a rational interval certificate of 250 intervals. The four-vertex case retains the smaller bound \((1-\sqrt{8/9})/4\). In that case we also show that if \(V-W\ge0.00958\) and deleting any one label and renormalizing cannot strictly improve the gain, there are at most six labels. The distinction between the size of a spectral witness and the number of labels in the actual discrimination problem is essential.
+
+\section{Notation from the transformed simplex}
+
+Use the notation of \cite{global}. For unit real quaternions \(q_i\), positive priors \(p_i\) and a probability vector \(\rho\), write \(N=\sum_i\rho_i q_iq_i^{\mathsf T}\), \(D=\sum_i\rho_i/p_i\) and order the eigenvalues of \(N\) decreasingly. The formulas needed are
+\[
+ W=\max_\rho \frac{1+2\sqrt{(\lambda_1+\lambda_4)(1-\lambda_1-\lambda_4)}}D,\qquad
+ T=\max_\rho\frac{1+\sqrt{1-(2\lambda_1-1)_+^2}}D .
+\]
+For a maximizer of \(T\) with \(\lambda_1\le1/2\), the companion proof gives \(T-W\le p_{\max}(1-\sqrt{80/81})<0.00958\). At \(\lambda_1=1\) the gap vanishes. Thus assume \(1/2<\lambda_1<1\). Write
+\[
+ c=2\lambda_1-1,\quad s=\sqrt{1-c^2},\quad r=\frac{c}{1+s},\quad
+ m=\frac{1-r^2}{2},\qquad G=\frac{T-W}{mT}.
+\]
+The top eigenvector defines the real quaternion axis.\par The transformed unit vectors \[v_i=(f_i,\sqrt{1-f_i^2}\,n_i)\in\mathbb R^4,\qquad \|n_i\|=1,\] have a minimal zero combination with positive weights \(\eta_i\) of sum one. We restrict the spectral tests to these \(n\le5\) active vertices. On them
+\[
+ \frac{2p_i}{T}=1+r f_i+\frac{r^2(1-f_i^2)}{1+r f_i},
+ \qquad t=\left|\frac1n\sum_i f_i\right|\le\frac{n-2}n
+\]
+for \(n\ge2\). At \(n\le3\) the gap vanishes. At \(n=4\) we use the companion upper bound. In the rest of the determinant argument \(n=5\). In particular
+\[
+ C=\sum_i\eta_i v_i v_i^{\mathsf T}>0,\qquad
+ Z=\operatorname{tr} C^{-1}\ge16,\qquad q=C_{00}>0.
+\]
+The supporting-plane estimate (3) and the next display on the facet normals in the companion note \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R086}{R086} give
+\[
+ [9(2G-G^2)-(1+G^2r^2)]Z\le8(1+G^2r^2),
+ \qquad H:=\sum_i1/\eta_i\le Z+9 . \tag{5}
+\]
+Indeed \(\sum_i\eta_i\|C^{-1}v_i\|^2=Z\). The companion bound (4) gives \(G<1/10\).
+
+\section{Correcting the triangle test}
+
+Put
+\[
+ b_i=\sqrt{1-f_i}\,n_i,\qquad
+ \sigma=\sqrt{\frac{1-c}{1+c}}=\frac{1-r}{1+r},\qquad
+ a_i=(\sqrt{1+f_i},\sigma b_i).
+\]
+The inverse change of variables gives \(q_i\) parallel to \(a_i\). At \(f_i=-1\) take \(n_i\) along the actual imaginary quaternion axis. For any three-element set \(S\) let
+\[
+ o_S=\det[b_i:i\in S]^2,\qquad
+ z_S=\operatorname{dist}(e_0,\operatorname{span}\{q_i:i\in S\})^2 .
+\]
+When \(o_S>0\), the Gram determinant identity gives
+\[
+ z_S=\frac{\sigma^6o_S}{\det(a_i\cdot a_j)_{i,j\in S}}
+             \ge \frac{\sigma^2 o_S}{8} . \tag{6}
+\]
+Every three-row minor has at least two spatial rows. Cauchy--Binet therefore bounds the denominator by \(\sigma^4\) times the Gram determinant at \(\sigma=1\), at most \(8\) before this factor by the column norms \(\sqrt2\). The inequality is automatic if \(o_S=0\).
+
+Take any probability vector \(\beta\) supported on \(S\) and set \(w=(f,y)=\sum_i\beta_i v_i\), \(B=1+c f\), \(\rho'_i=\beta_i(1+c f_i)/B\), \(N'=N(\rho')\). Define
+\[
+ K=\frac{4B^2}{s^2}N'(I-N').
+\]
+Its largest eigenvalue is \(4B^2\lambda_1(N')(1-\lambda_1(N'))/s^2\), since the sum of the top eigenvalue of \(N'\) and any other is at most one. Rank at most three gives \(\lambda_4(N')=0\). Thus the one-way test and \(D(\rho')=(B+s)/(BT)\) give
+\[
+ W/T\ge\frac{B+s\sqrt{\lambda_{\max}(K)}}{B+s},\qquad
+ \sqrt{\lambda_{\max}(K)}\le 1-G(1+r f).
+\]
+The first column of \(B(2N'-I)\) is \((c+f,s y)\), so \(K_{00}=1-\|w\|^2\). The range of \(K\) lies in the span used in (6). Projecting \(e_0\) to this span gives
+\[
+          1-\|w\|^2\le(1-z_S)(1-G(1+r f))^2. \tag{7}
+\]
+
+\section{Deleting twice and averaging volumes}
+
+Starting from \(\eta\), delete one vertex at each of two steps. At a step with \(k\) positive weights \(d_i\) choose \(j\) with probability \(1/(d_j\sum_i1/d_i)\), drop its weight and add \(d_j/(k-1)\) to every remaining weight. Let \(w\) be the resulting random mean on a triple \(S\). The expectation of the weights is preserved. Equation (2) of the companion note \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R086}{R086} applied in each direction bounds the conditional variance increase of the mean by \(1/(k-1)^2\) times the current weighted variance. In matrix form,
+\[
+ \mathbb E w=0,\quad
+ \mathbb E ww^{\mathsf T}\preceq
+ \left[1-(1-1/16)(1-1/9)\right] C=C/6 .
+\]
+Indeed the expected raw second moment of the weighted vertices stays \(C\) at each step.
+
+Suppose \(Z\le19\), so \(H\le28\) by (5). We claim
+\[
+                  \Pr(S)\ge10\prod_{i\in S}\eta_i . \tag{8}
+\]
+For the excluded pair \(j,k\) put \(x=\eta_j/\eta_k\). Cauchy--Schwarz after grouping the pair gives \(H\ge(3+\sqrt x+1/\sqrt x)^2\), hence \(1/3\le x\le3\). After deleting \(j\), the sum of reciprocals is bounded by
+\[
+ H_j=\sum_{i\ne j}\frac1{\eta_i+\eta_j/4}
+   \le\frac{H-1/\eta_j}{1+\eta_j(H-1/\eta_j)/16}\le\frac{16H}{25}.
+\]
+The first bound uses concavity of \(u/(1+\eta_j u/4)\), the second follows from \((H\eta_j-5)^2\ge0\). Pairwise averaging at fixed sum shows that the fourth elementary symmetric function \(H\prod_i\eta_i\) is at most \(1/125\). The two possible orders give
+\[
+ \frac{\Pr(S)}{\prod_{i\in S}\eta_i}
+ =\frac1{H\prod_i\eta_i}
+    \left(\frac1{H_j(1+x/4)}+\frac1{H_k(1+1/(4x))}\right)
+ \ge\frac{125\cdot25}{16\cdot28}\left(\frac47+\frac{12}{13}\right)>10,
+\]
+where the symmetric sum of the two reciprocal factors is minimized at an endpoint of \([1/3,3]\).
+
+Write \(M=\sum_i\eta_i b_i b_i^{\mathsf T}\), with trace one. Cauchy--Binet gives \(\det M=\sum_{|S|=3}o_S\prod_{i\in S}\eta_i\). Averaging (7), using (6), (8), \(\mathbb E\|w\|^2\le1/6\) and \(\mathbb E f^2\le q/6\), gives the improved necessary condition for \(Z\le19\),
+\[
+ 2G-G^2\le \frac{1+G^2 r^2 q}{6}
+   -\frac{10}{8}(1-G(1+r))^2
+        \left(\frac{1-r}{1+r}\right)^2\det M . \tag{9}
+\]
+
+\section{Bounding the determinant and the priors}
+
+For any upper bound \(\widehat Z\ge Z\), diagonal inverse inequalities and the trace of \(C\) give
+\[
+ \frac1q+\frac9{1-q}\le Z,\qquad
+ q\le Q=\frac{\widehat Z-8+\sqrt{(\widehat Z-8)^2-4\widehat Z}}{2\widehat Z}.
+\]
+Diagonalize \(M\) on the spatial coordinates, with eigenvalues \(z_j\). Write \(d_j\) for the corresponding diagonal entries of \(C\) and \(a_j'=\sum_i\eta_i(n_i)_j^2\). Then \(d_j>0\), \(z_j>0\), \(\sum a_j'=1\). By Cauchy--Schwarz,
+\[
+ 2z_j-d_j=\sum_i\eta_i(1-f_i)^2(n_i)_j^2\ge z_j^2/a_j',
+ \qquad
+ \frac1{d_j}\ge\frac1{2z_j}+\frac1{2(2a_j'-z_j)}.
+\]
+Since \(\sum(2a_j'-z_j)=1\) and \(\sum 1/d_j\le Z-1/q\),
+\[
+                 \sum_j1/z_j\le H_b=2(\widehat Z-1/Q)-9 .
+\]
+For the largest eigenvalue \(z\) we have \(1/3\le z\le1-4/H_b\), by applying the harmonic mean bound to the remaining pair. Their product is at least \((1-z)/(H_b-1)\). By concavity of \(z(1-z)\),
+\[
+            \det M\ge\frac{\min\{2/9,(1-4/H_b)4/H_b\}}{H_b-1}. \tag{10}
+\]
+The same deductions hold for any larger \(Q<1\).
+
+Since \(\sum_i(1/5-\eta_i)^2/\eta_i=H/25-1\le(\widehat Z-16)/25\), Cauchy--Schwarz applied to \(f_i\) and then to \(f_i^2-q\) gives
+\[
+ t\le t_*=\min\left\{\frac35,\sqrt{\frac{(\widehat Z-16)Q}{25}}\right\},\qquad
+ 1-\frac15\sum_i f_i^2\ge L_*=\max\left\{0,1-Q-\sqrt{\frac{\widehat Z-16}{100}}\right\}.
+\]
+Here the variance of \(f_i^2\) under \(\eta\) is at most \(1/4\). Summing the active priors now yields
+\[
+          5(T-W)\le\frac{G(1-r^2)}{1-r t_*+r^2 L_* /(1+r)}. \tag{11}
+\]
+
+\section{Rational certificate}
+
+Set \(Y=0.08465\). Suppose \(5(T-W)>Y\). For \(G\le0.075\), (11) already contradicts this because \((1-r^2)/(1-3r/5)\le10/9\). For \(g\le G\le u\) in the remaining range and \(r\le R\) initially with \(R=1\), (5) gives
+\[
+       Z\le\frac{8(1+g^2R^2)}{9(2g-g^2)-(1+g^2R^2)}.
+\]
+The denominator is positive in this range and \((2g-g^2)/(1+g^2R^2)\) increases with \(g\). If the resulting \(\widehat Z\) is at least 16, use it to calculate \(Q,t_*,L_*\). Equation (11) requires
+\[
+        (u+Y L_* /(1+R))r^2-Y t_*r+Y-u<0.
+\]
+Use the upper root to improve \(R\), or exclude the interval when the discriminant is nonpositive. After eleven iterations for any surviving interval, (9) and (10) give a contradiction. The supplied Python 3 file \texttt{pe\_four\_strength\_check.py} uses only integers and rational numbers. All rounded upper bounds and square roots are taken upwards, and the subtraction defining the lower bound \(L_*\) preserves the indicated direction. The final \(Z,Q\) are allowed to use the preceding larger value of \(R\).
+
+
+
+The output is \texttt{250 rational intervals excluded}. This proves \(T-W\le Y/5\).
+
+\section{A label bound in the four-vertex case}
+
+Let \(k\) count all positive-prior labels. Assume \(\Delta=V-W\ge d_0=0.00958\) and no single deletion followed by renormalization strictly increases the gain. Every conditional success is at least \(\Delta\) in an optimal measurement for \(V\). The dual correction in \cite{size} gives
+\[
+ k+\frac{r}{1-r}\sum_{i=1}^n(1+f_i)
+                 \le\frac{2(T-W)}{\Delta T(1-r)}=\frac{(1+r)G}{\Delta}.
+\]
+Here \(r\) denotes the parameter called \(\eta\) in that manuscript. For \(n=4\), equation (4) and the denominator estimate of the transformed simplex note give
+\[
+ G\le\frac{(1-\sqrt{8/9})(1+r^2/16)}{1+16t^2/9},\qquad 0\le t\le1/2.
+\]
+For \(t\in[j/10,(j+1)/10]\), \(0\le j\le4\), set
+\[
+ A=\frac{0.057191\cdot17}{16d_0(1+16(j/10)^2/9)},\qquad
+ B=4(1-(j+1)/10).
+\]
+Then \(k\le A(1+r)-Br/(1-r)\le2A+B-2\sqrt{AB}\). For the five intervals the latter is bounded above respectively by \(6.74,6.74,6.51,6.10,5.60\), as verified by squaring. Thus \(k\le6\). This conclusion applies whenever one may choose a four-vertex active simplex. The general eight-label upper bound including the five-vertex case is proved in \cite{global}.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{global} Yang-Guang Yang. \emph{Eight labels suffice for the largest feedback gain}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R086/papers/0008/main.pdf}{R086, paper~0008}.
+\bibitem{size} Yang-Guang Yang. \emph{Nine labels suffice for maximizing feedback gains}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R086/papers/0011/main.pdf}{R086, paper~0011}.
+\end{thebibliography}
+\end{document}

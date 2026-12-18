@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R013. The quantum graph speed and three colors},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R013}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Pauli graphs and coloring \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent The quantum graph speed and three colors\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+The normalized exponent for quantum h-bar-perfect graphs is either 1/2 or 2/3. The latter is equivalent to including every three-colorable graph, equivalently every member \(F_{N}\) of the three-basis family for all \(N\).
+\end{abstract}
+\noindent{\small\textbf{Keywords.} pauli graphs and coloring, realizing a coloring.}\par
+\section{Hypotheses and scope}
+The quantifier over \(N\) is essential. Three bases do not amount to three finite examples. Floating searches at \(N=5\) and 6 settle neither closure nor the exponent.
+\section{Mathematical argument}
+\(H(r,\allowbreak s)\) partitions vertices into \(s\) cliques and \(r-s\) stable sets. A weighted eight-vertex witness reaches 1327/441 \(>\) 3 and rules out the three types with a clique. For the remaining type, give each edge a coordinate and each vertex a private coordinate. Assign \(X,\allowbreak Y\) or \(Z\) according to its color to embed the graph.
+\paragraph{Realizing a coloring.} Use one coordinate for each edge and an additional private coordinate for each vertex. Give a vertex its color Pauli on incident edge coordinates, identity elsewhere on the edge set, and the same color Pauli on its private coordinate. Two adjacent vertices have a single common nonidentity position and distinct axes there. Nonadjacent vertices commute, and the private coordinates prevent any coincidence of labels.
+\clearpage
+\section{Evidence and reproducibility}
+Check the eight-vertex witness against its weights and each of the three partitions containing a clique. The remaining class of three-colorable graphs requires a separate argument.
+\par\noindent The full proofs appear in \texttt{R013.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Zhen-Peng Xu, Jie Wang, Qi Ye, Gereon Koßmann, René Schwonnek, Andreas Winter. \emph{Simultaneous variances of Pauli strings, weighted independence numbers, and a new kind of perfection of graphs}. \href{https://arxiv.org/abs/2511.13531}{arXiv:2511.13531}\enspace \href{https://arxiv.org/pdf/2511.13531v1}{arXiv:2511.13531v1}.
+\item Lluis Eriksson. \emph{Edmonds-Majorana hbar-Perfection, Symplectic Sym\textsuperscript{2} Conservation Laws, Clifford-Square Self-Duality, and Exact Forbidden-Subgraph Anatomy for Pauli Frustration Graphs}. \href{https://airr.science/papers/ARR-2026-22QX3K79HR8H0V3H/versions/v1/}{Online text}.
+\item \emph{Zenodo record 24731581}. \href{https://doi.org/10.5281/zenodo.24731581}{doi:10.5281/zenodo.24731581}.
+\end{enumerate}\endgroup
+
+\end{document}

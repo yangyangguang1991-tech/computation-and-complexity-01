@@ -1,0 +1,19 @@
+# Programs and data for R115
+
+The verification commands in the [test instructions](../REPRODUCE.md) use independent temporary directories. Additional programs are supplied for inspection and may require NumPy, Node.js or PowerShell. Use a temporary copy for programs that write to their working directory. Only commands listed in the test instructions are covered by the executable checks.
+
+- [shadows_exact.json](shadows_exact.json) — Data or expected output
+- [shadows_exact.py](shadows_exact.py) — Python
+- [shadows_matrices.json](shadows_matrices.json) — Data or expected output
+- [shadows_matrices.py](shadows_matrices.py) — Python
+
+## Further programs and inputs
+
+- [pairing_direct.json](pairing_direct.json)
+- [pairing_direct.py](pairing_direct.py)
+- [pairing_exact.json](pairing_exact.json)
+- [pairing_exact.py](pairing_exact.py)
+- [pairing_w3.json](pairing_w3.json)
+- [pairing_w4.json](pairing_w4.json)
+- [pairing_w5.json](pairing_w5.json)
+- [pairing_w6.json](pairing_w6.json)

@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,fancyhdr,xcolor,microtype}
+\usepackage[margin=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{RGB}{18,45,68}
+\definecolor{teal}{RGB}{0,99,96}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={Yang-Guang Yang}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Computation and Complexity\quad / \quad First edition}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\fancyfoot[R]{\small\thepage}
+\raggedbottom\setlength\parindent{0em}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\quad}
+\newcommand{\arxiv}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\heading}[1]{{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}{\small Yang-Guang Yang\quad $\cdot$\quad First edition\quad $\cdot$\quad CC BY 4.0\par}\medskip}
+\newcommand{\record}{\href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R063}{R063}}
+\hypersetup{pdftitle={A counting obstruction}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\heading{A counting obstruction}
+\section{\href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R063}{R063}. An abstract-level counting obstruction}
+Assume ordinary tensor rank over $\F_2$ for format $2\times\cdots\times2$ as interpreted from the \href{https://www.tandfonline.com/doi/abs/10.1080/03081087.2020.1758019}{publisher abstract}. There are $N=3^n$ distinct nonzero pure terms. Terms repeated twice cancel. At rank at most $r$ there are at most $\sum_{i=0}^r\binom Ni\le(eN/r)^r$ sums, by evaluating the binomial expansion at $r/N$. Take $r=3^{\lfloor n/2\rfloor}$ at odd orders and $r=2\cdot3^{n/2-1}$ at even orders. At $n=15,16$, $(11N/(4r))^4<2^{59}$ and $59r/4<2^n$. Since $e<11/4$, this bounds the encoding length strictly below $2^n$ bits. In steps of two the rank triples and $N/r$ triples. The successive upper bounds on bits grow by at most $3\cdot67/59<4$, using the linear bound $59/4+2j$ on the per-term logarithm after $j$ steps. The deficit persists. At order 24 even padded ordered sums require at most $354294\cdot39=13817466$ bits against $16777216$ entries.
+
+This is conditional on the abstract's interpretation. It does not identify a specific inaccessible proof step, exhibit a high-rank tensor or determine the true maximum.
+\end{document}

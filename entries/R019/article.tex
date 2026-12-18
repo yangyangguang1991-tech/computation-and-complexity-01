@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R019. Fractional coloring for powers of a four-qubit state},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R019}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Pauli graphs and coloring \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Fractional coloring for powers of a four-qubit state\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For tensor powers of the fixed encoded state \(V\lvert+\rangle\), at absolute expectation threshold \(t,\allowbreak\) the supremum over copy counts is the maximum of \((36/\allowbreak 7)^{h}\) \(9^{l}\) over nonnegative integers with \((\sqrt{2}/\allowbreak 3)^{h}\) \((1/\allowbreak 3)^{l} \ge t.\) The exponent is \(\log (36/\allowbreak 7)/\allowbreak \log (3/\allowbreak \sqrt{2}).\)
+\end{abstract}
+\noindent{\small\textbf{Keywords.} pauli graphs and coloring, eliminating five low factors.}\par
+\section{Hypotheses and scope}
+The exponent is optimal for a uniform upper bound over the specified stabilizer inputs. Individual inputs need not attain the curve. For \(V\lvert0\rangle\) at \(t=2/5\), only tensors of the identity and flag \(Z\) remain. They commute and have fractional chromatic number one.
+\section{Mathematical argument}
+The 256 Pauli labels split into identity, 36 high, 63 low and 156 zero. There are 72 maximum commuting high sets of size seven. Their spans cover each high label fourteen times and each low label eight times, giving a local sampling kernel.
+\paragraph{Eliminating five low factors.} Replacing \((h,\allowbreak l)\) by \((h+7,\allowbreak l-5)\) multiplies the absolute expectation by \(2^{7/\allowbreak 2}/\allowbreak 9,\allowbreak\) greater than one because 128 \(>\) 81. It also multiplies the objective by \((36/\allowbreak 7)^{7}/\allowbreak 9^{5},\allowbreak\) greater than one since \(36^{7} > 7^{7}\cdot 9^{5}.\) Every feasible pair with \(l \ge 5\) is strictly dominated. At a positive threshold only finitely many pairs remain.
+\clearpage
+\section{Evidence and reproducibility}
+Verify that each high label is covered with probability 14/72 and each low label with probability 8/72. Check the tensor-product upper bound against the prefix construction for the lower bound.
+\par\noindent The full proofs appear in \texttt{R019.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Jędrzej Stempin, Santiago Llorens, Felix Huber. \emph{Counterexamples to the fractional coloring conjecture for triply efficient shadow tomography}. \href{https://arxiv.org/abs/2608.20113}{arXiv:2608.20113}\enspace \href{https://arxiv.org/pdf/2608.20113v1}{arXiv:2608.20113v1}.
+\item Anna Szymusiak and Wojciech Słomczyński. \emph{Informational power of the Hoggar symmetric informationally complete positive operator-valued measure}. \href{https://doi.org/10.1103/PhysRevA.94.012122}{doi:10.1103/PhysRevA.94.012122}.
+\item Blake C. Stacey. \emph{Sporadic SICs and Exceptional Lie Algebras}. \href{https://arxiv.org/abs/1911.05809}{arXiv:1911.05809}.
+\item Sebastian Senge. \emph{LAIF: Autoresearch for the Rest of Us. A Framework for Open Computational Problems, with its Results of October and November 2026}. \href{https://arxiv.org/pdf/2612.01141v1}{arXiv:2612.01141v1}.
+\item Robbie King, David Gosset, Robin Kothari and Ryan Babbush. \emph{Triply efficient shadow tomography}. \href{https://arxiv.org/abs/2404.19211}{arXiv:2404.19211}. For the algorithmic role of fractional colorings, compare the shadow tomography problem studied there.
+\end{enumerate}\endgroup
+
+\end{document}

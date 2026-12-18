@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R036. Trajectory matching and a common refresh clock},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R036}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Readout and schedules \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Trajectory matching and a common refresh clock\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Positive stationary site kernels with a common lower bound admit a trajectory-based threshold under matching of full trajectories on unions of two supports. A shared refresh process separates update counts from physical time.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} readout and schedules, closing a trajectory.}\par
+\section{Hypotheses and scope}
+The special central limit argument assumes independent targets, \(k/\allowbreak \ln \) \(m\) tending to a strictly positive finite limit and a finite second moment. Positive clock variance requires nonconstant durations. Infinite support carries no input-bit polynomial guarantee.
+\section{Mathematical argument}
+Count open trajectories for the window program. The closing transition in a cyclic count costs a factor controlled by \(\eta .\) In the refresh model the clock converts completed segments into elapsed rows. For a million independent targets the reported refresh quantiles at lengths one or three are 210,241,289.
+\paragraph{Closing a trajectory.} For a positive stationary kernel with entries at least \(\eta ,\allowbreak\) every stationary mass is at least \(\eta\) by stationarity. Replacing the initial stationary weight by a closing transition changes a path weight by a factor between \(\eta\) and \(1/\allowbreak \eta .\) For a fixed number of independent sites this factor remains bounded independently of trajectory length.
+\clearpage
+\section{Evidence and reproducibility}
+Compare open and cyclic trajectory counts including the closing transition. For the shared clock, count completed segments and then convert that count to elapsed rows.
+\par\noindent The full proofs appear in \texttt{R036.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \href{https://arxiv.org/abs/2611.23827}{arXiv:2611.23827}.
+\item Victor Falgas-Ravry, Joel Larsson, Klas Markström. \emph{Speed and concentration of the covering time for structured coupon collectors}. \href{https://arxiv.org/pdf/1601.04455}{arXiv:1601.04455}.
+\item B. T. Swapna, Atilla Eryilmaz, Ness B. Shroff. \emph{Throughput-Delay Analysis of Random Linear Network Coding for Wireless Broadcasting}. \href{https://arxiv.org/pdf/1101.3724}{arXiv:1101.3724}.
+\item Tomasz J. Kozubowski and Krzysztof Podgórski. \emph{A generalized Sibuya distribution}. \href{https://doi.org/10.1007/s10463-017-0611-3}{doi:10.1007/s10463-017-0611-3}.
+\end{enumerate}\endgroup
+
+\end{document}

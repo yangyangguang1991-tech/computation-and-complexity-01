@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R004. The five-vertex path revisited},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R004}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Classical graph algorithms \hfill Reproduction of prior work\par}
+\vspace{4pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent The five-vertex path revisited\par}
+\vspace{4pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+We reproduce Fairfax-Ball’s result for the five-vertex path. Uniform output is in the closure, and no finite strictly positive rate vector attains it. The classification through order four is also prior work.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} classical graph algorithms, an endpoint event.}\par
+\enlargethispage{0.65\baselineskip}
+\section{Hypotheses and scope}
+The positive-rate family and the exact variation distance appear in Fairfax-Ball’s proof. An induced five-vertex path alone need not obstruct uniformity on a larger graph.
+\paragraph{Prior work and scope.} This is a reproduction of the five-vertex construction and total variation calculation of Fairfax-Ball. No priority claim is made for this result.
+\section{Mathematical argument}
+For rates \((a,\allowbreak b,\allowbreak c,\allowbreak d,\allowbreak e),\allowbreak\) uniformity forces \(a>b\) and \(e>d\). The output \{2,4\} requires two independent races and has probability at most \(bd/\allowbreak ((a+b)(d+e))<1/4\). With \((1,\allowbreak 1,\allowbreak t,\allowbreak 1,\allowbreak 1)\) the variation distance is \(t(3t+10)/\allowbreak (4(t+2)(t+4)).\) At \(t=1/\allowbreak 10\) it is 103/3444.
+\paragraph{An endpoint event.} The event that both endpoint clocks beat their respective neighbors has probability \(ae/\allowbreak [(a+b)(d+e)].\) It forces the output containing both endpoints. Conversely each selected endpoint must beat its neighbor or have that neighbor blocked. The upper bound for the output \{2,4\} needs only necessity. An earlier endpoint would enter immediately, so the probability is at most \(bd/\allowbreak [(a+b)(d+e)].\) Under a \(>\) \(b\) and \(e > d\) both factors are strictly below 1/2.
+\section{Evidence and reproducibility}
+Derive the two endpoint inequalities under exact uniformity. Evaluate the variation distance along the positive-rate family before taking its limit at zero.
+\par\noindent\small For proofs see \texttt{R004.pdf}. \texttt{EVIDENCE.md} lists sources and pages. \texttt{REPRODUCE.md} describes the checks.
+\par\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\normalsize\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item John Fairfax-Ball. \emph{Approximate uniformity on the five-vertex path}. \href{https://github.com/jfairfaxball-348/Inverse-Greedy/blob/9d9287177e4c9fd96099d9d429c698c4537142f8/proof/P5_APPROXIMATE_UNIFORMITY.md}{Repository}.
+\item John Fairfax-Ball. \emph{Uniformising random greedy maximal independent sets on graphs with at most five vertices}. \href{https://arxiv.org/abs/2611.26675}{arXiv:2611.26675}\enspace \href{https://arxiv.org/pdf/2611.26675}{Alternate link}.
+\end{enumerate}\endgroup
+
+\end{document}

@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R026. Three-axis readout with Bell measurements},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R026}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Readout and schedules\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R026}{R026}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Three-axis readout with Bell measurements\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+A graph with 45 vertices and 189 edges takes nine direct settings while its coloring template takes eleven. The decision problem is linear-time through eight settings and NP-complete at nine even on complete hardware.
+\end{abstract}
+\noindent\textbf{Keywords.} readout and schedules, checking a column pair.\par\medskip
+\phantomsection\label{sec:argument-1}
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.94\linewidth,height=.55\textheight,keepaspectratio]{figure-01.png}}\par\medskip
+\subsection*{\raggedright\color{ink}Nine settings for direct measurement versus eleven from coloring}
+Hansenne et al. ask, after Eq.~(3) of the supplement to \emph{Optimal Overlapping Tomography}, whether assigning a measurement column to each color of a demand graph can cost more settings than a direct construction. Consider a graph \(G\) on \(45\) qubits with \(189\) edges. We give a certificate for \(\chi(G)=5\) and \(\varphi_2(G)=9\), whereas the coloring construction uses \(\varphi_2(K_5)=11\) settings.\par
+In each setting we choose one of \(X,Y,Z\) at every site. If the axes at the endpoints of a demand edge are \(a,b\), the joint outcomes supply an estimate of the expectation of \(a\otimes b\). We require all nine ordered pairs on each edge and all three axes at each site. The number \(\varphi_2(G)\) counts distinct global settings. A proper coloring pulls back the columns of a complete-graph schedule along the color map. The comparison below concerns this particular construction.\par
+Number the sites from \(1\) to \(45\). The column at each site lists its axes in the nine settings. Join two sites precisely when their columns realize all nine ordered pairs. The table and this rule specify the entire graph. The certificate also gives an explicit five-coloring.\par
+\subsection*{\raggedright\color{ink}An existence proof without enumeration}
+The qualitative independence graph \(Q\) has \(9!/((3!)^3 3!)=280\) vertices, one for each partition of the nine rows into three unlabeled triples. Two partitions are adjacent if and only if each block of one intersects each block of the other in exactly one row. Labeling the blocks \(X,Y,Z\) gives a nine-row schedule. A single edge requires at least nine product settings, so \(\varphi_2(Q)=9\). This is the covering-array correspondence of Meagher and Stevens. Identify the rows with \(\mathbb F_3^2\). The level sets of \(x,y,x+y,x+2y\) give four pairwise adjacent partitions. Each partition uses nine unordered pairs within blocks. Adjacent partitions share no such pair, so a clique contains at most \(\binom 92/9=4\) partitions. Any nine-row schedule for \(K_5\) would have balanced columns and thus yield a five-clique, which is impossible.\par
+Godsil and Newman proved that \(Q\) is a core, so every endomorphism is an automorphism. A four-coloring of \(Q\) would map the four colors into the 4-clique above, yielding an endomorphism of \(Q\) with image of size four, a contradiction. Hence \(\chi (Q)\ge 5\) and \(\varphi _{2}(Q)=9<\varphi _{2}(K_{\chi (Q)}).\) This already settles existence. The core property of \(Q\) and the covering-array correspondence are due to the original authors.\par
+
+\paragraph{A verifiable 45-site example.}
+An induced subgraph of \(Q\) is specified by the displayed 45 columns. Digits \(0,1,2\) encode \(X,Y,Z\). Reconstruct the edges by testing whether the columns realize all nine ordered pairs. The \(189\) edges give \(1{,}701\) Pauli pairs. The supplied coloring gives different colors at the two ends of every edge.\par
+\phantomsection\label{sec:argument-2}
+To exclude four colors, assign distinct colors to a four-clique, which is valid up to color permutation. Branch on a vertex with the fewest available colors, trying each such color and backtracking when none is available. The exhaustive search visits 905 nodes without finding a coloring.\par
+Deleting any one of the 45 vertices leaves a four-colorable graph on 44 vertices. The example is thus minimal for induced-subgraph containment. This property does not minimize the order among all examples. In the product Pauli comparison the minimum is eleven vertices, as shown by the critical-graph enumeration and the witness in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R029}{R029}.\par
+\paragraph{Optimality of eleven rows for the five-color template.}
+In ten rows for \(K_5\), the first two columns contain every ordered pair and exactly one repeat. Normalize the repeated pair to \(00\) and order the rows lexicographically, putting the extra \(00\) last. Enumerate ternary columns of length ten, renaming symbols in order of first appearance. Keep columns compatible with both fixed columns. The resulting compatibility graph has twelve vertices, seventeen edges and no triangle, whereas three further columns require a triangle. Duplicating rows would extend any shorter solution to ten rows, so these are excluded as well.\par
+For the upper bound use these five eleven-digit columns, written in order of the rows.\[\mathtt{00011122201},\quad\mathtt{01201201201},\quad\mathtt{00111001222},\quad\mathtt{01012220120},\quad\mathtt{01120212021}.\]
+Each of the ten column pairs contains every ordered symbol pair. This recovers the known value \(\varphi_2(K_5)=11\). For the 45-site graph, direct readout uses nine settings, saving two relative to the optimal five-color template.\par
+\paragraph{Bell measurements on hardware edges.}
+When every demanded edge is available for a Bell measurement, a nonempty matching needs five settings. At maximum degree two the optimum is seven for paths and even cycles, eight if there is an odd cycle but no triangle, and nine if a triangle occurs. For arbitrary demand and hardware graphs, feasibility with at most nine settings is equivalent to a homomorphism to \(Q\), including for graphs that admit shorter Bell schedules.\par
+\paragraph{A nine-setting product realization.}
+Fix four row indices. Every partition has a block containing at least two of them. Assign the partition any such pair as its color. Adjacent partitions cannot receive the same pair, so \(5\le\chi(Q)\le6\). Meagher's Conjecture~9.2.2 predicts six in this case. See also her Theorem~5.4.2. Raaphorst, \emph{Variable Strength Covering Arrays}, Section~2.2.4, p.~42, reports \(\chi(Q)=6\) and a twelve-row requirement for the six-column ternary template. We use neither the exclusion of five colors nor the exact value for that template. The two-setting gap for the induced graph on \(45\) vertices has a separate certificate.\par
+\subsection*{\raggedright\color{ink}A restriction on possible five-colorings}
+For distinct row indices \(a,b\), let \(S_{ab}\) consist of the \(70\) partitions putting them in the same block. Delete \(S_{ab}\) and any two of the remaining \(210\) vertices. The certificate excludes a four-coloring of the resulting graph. Permutations preserving \(\{a,b\}\) act transitively on the first deleted vertex outside \(S_{ab}\). For a pair of additional deletions, record the block labels of the two partitions at each position, separately as multisets on \(\{a,b\}\) and its complement. Compare these multisets up to independent block relabeling and exchange of the partitions. Equal data give a bijection by matching positions with the same labels in each part. This yields \(13\) orbits. An exhaustive search visits \(64{,}113\) nodes across the \(13\) cases. Consequently each class of a five-coloring must contain at least three vertices outside every \(S_{ab}\). Otherwise deleting \(S_{ab}\) and at most two further vertices would leave a four-colorable graph.\par
+For the separate extremal problem of uniform families with a specified number of disjoint pairs, see \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R025}{R025}. The distinction between an exact count and a budget is relevant to that problem.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Thresholds of five, seven, eight and nine settings for three-axis Pauli readout}
+Let \(G,H\) be finite simple graphs on a common set of sites. The demand graph \(G\) specifies which two-body reduced states are needed. The hardware graph \(H\) lists allowed joint readouts. Every single-site Pauli and all nine Pauli products on each demand edge must be measurable directly in some setting. A setting consists of single-qubit Pauli bases and Bell stabilizer bases on a matching in \(H\). We allow local Clifford rotations and count distinct settings.\par
+On a Bell block \(uv\), the three nonidentity observables have the form \(a\otimes\pi(a)\) for \(a\in\{X,Y,Z\}\), up to known signs. Local Clifford operations realize any permutation \(\pi\) of the axes. There is no single-site observable in this subgroup. Conversely, any maximal two-qubit commuting Pauli subgroup containing a local Pauli determines a product basis. Otherwise its three nonidentity elements have the Bell form above. Since the measurement blocks are disjoint, a qubit paired with a third site cannot contribute to a direct two-body readout on \(uv\). See \href{https://arxiv.org/abs/1909.09119}{Hamamura and Imamichi} on entangled measurement groups.\par
+\paragraph{The classification through nine settings.}
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\begin{tabular}{@{}p{.70\linewidth}p{.24\linewidth}@{}}\toprule
+Condition & Settings\\\midrule
+Empty vertex set, or a nonempty set without demand edges & \(0\) or \(3\), respectively\\
+\(G\subseteq H\), with at least one edge and maximum degree one & \(5\)\\
+\(G\subseteq H\), maximum degree two and no odd cycle & \(7\)\\
+\(G\subseteq H\), maximum degree two, odd cycle but no triangle & \(8\)\\
+All other cases with \(G\to Q\) & \(9\)\\
+All other cases with \(G\not\to Q\) & At least \(10\)\\
+\bottomrule\end{tabular}\par
+\endgroup\smallskip
+A homomorphism sends demand edges to adjacent vertices of the 280-vertex partition graph \(Q\). Nonadjacent vertices may coincide. In a nine-row product realization, each axis at a nonisolated vertex occurs three times. For any edge, each block at one end meets each block at the other in exactly one row. Conversely label the blocks of each image partition by the three axes and assign any balanced column to isolated sites.\par
+\paragraph{Lower bounds and rigidity.}
+In \(k\) settings let \(b_u\) count rows in which \(u\) is paired, and \(b_{uv}\) those in which \(u\) and \(v\) are paired together. At most \(k-b_u\) ordinary rows can contribute to \(uv\), and a Bell readout on that edge covers at most three terms. Thus for each demand edge\par
+\par\smallskip{\centering\noindent \(9 \le k-b_{u}+3b_{uv},\allowbreak \sum _{v\in N(u)}b_{uv} \le b_{u},\allowbreak b_{u} \le k-3.\)\par}\smallskip
+The last inequality reserves three ordinary rows for the axes at \(u\). For \(k<9\), each demand edge must be measured jointly at least once, so \(G\subseteq H\). Summing over \(t\) neighbors yields \(t(9-k)\le(3-t)b_u\). Hence the degree is at most two. Combining this inequality with \(b_u\le k-3\) gives \(k\ge5\) at degree one and \(k\ge7\) at degree two. A triangle has 27 required products. A product row contributes at most three in total. A Bell row on a triangle edge contributes at most three on that edge and none on the other two. External pairings do not improve the bound. Therefore \(k\ge9\) for triangles.\par
+At \(k=7\) and degree two, equality forces four paired rows at \(u\), two with each neighbor. Both neighbors must be unpaired in the other three rows to attain all nine products on their respective edges. On a cycle these ordinary rows therefore coincide at every vertex. Each remaining row would have to be a perfect matching, which excludes odd cycles.\par
+\phantomsection\label{sec:argument-4}
+If \(k=9\) and \(b_u>0\), every neighbor satisfies \(b_{uv}\ge b_u/3>0\). Pairing therefore propagates through the demand component, and summing over the neighbors bounds its maximum degree by three. Greedily four-color such a component and assign the columns \(x,y,x+y,x+2y\) over \(\mathbb F_3^2\) to its colors. These form a nine-row product realization. Keep the original columns on components without pairings. All components can use the same nine row indices. Any shorter nonempty schedule can first be padded by repetition. This proves the last two rows of the table.\par
+\paragraph{Decision complexity at nine settings.}
+For fixed \(k\le8\), scan the demand edges, degrees and component types. With common vertex numbering, radix sorting the adjacency lists gives linear time. For \(k=9\) the fixed target \(Q\) is loopless and contains a four-clique. The Hell--Nešetřil homomorphism dichotomy thus gives NP-completeness even with complete hardware.\par
+
+For each fixed \(k\ge10\) and arbitrary input hardware, the problem is NP-complete as well. Restrict to \(H\) empty. Use ternary columns of length \(k\) as vertices of a fixed target, with adjacency defined by coverage of all nine ordered pairs. The target is loopless and contains a triangle by extending three orthogonal nine-row columns. On a nonisolated vertex the edge constraints ensure all axes occur. Isolated vertices may be assigned any column using every axis. The same dichotomy gives hardness, and a schedule can be checked in polynomial time.\par
+\paragraph{Explicit schedules on paths and cycles.}
+Use three global product settings, measuring \(X\), then \(Y\), then \(Z\) everywhere. These give \(XX,YY,ZZ\) on every edge. Assign two additional slots to each demanded edge for Bell readouts, using the two cyclic permutations of the axes to cover the other six products. Adjacent edges must receive disjoint slot pairs.\par
+A matching uses two common slots. Alternately color the edges of paths and even cycles with two colors, each with its own slot pair. This costs four additional slots. On a pentagon assign slots \(\{j,j+2\}\) modulo five to edge \(j\). For every larger odd length, insert two-step backtracks into the closed walk around the pentagon. Consecutive edge labels are still adjacent on the pentagon and thus receive disjoint pairs. The same five slots work on all components, giving eight settings in total. Triangles and other graphs of maximum degree at most three admit the nine-setting product construction.\par
+\paragraph{Construction and verification.}
+The constructor takes zero-based sites, demand edges and optional hardware edges. By default all demanded edges are available. It first tests the explicit short schedules, then the four-color product construction, then performs a complete homomorphism search into \(Q\). A lower bound of ten excludes every schedule of at most nine settings. The output specifies the local axes and Bell pairs in each row.\par
+The independent checker generates each stabilizer subspace in the binary symplectic representation and tests each required Pauli. The 1,785 labeled inputs through five sites distinguish absent demands, demands without hardware and demands with hardware through four sites. At five sites the check uses every demand graph with all its edges available. A further 117 cases cover paths, cycles and unavailable hardware. On a single edge, stars with two and three leaves, and a triangle, exhaustive single-row enumeration checks the lower bounds five, seven, nine and nine.\par
+For a star with \(t\in\{1,2,3\}\) leaves give each central single-site term weight \(3-t\) and each required product weight one. A row contributes at most three, while total weight is \(6t+9\). For a triangle, weight all 27 products equally. These bounds concern direct readout and count settings independently of sample accuracy. The exact cost for general instances requiring at least ten settings remains a separate optimization problem.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}A separate application to three Pauli bases}
+For this application the graph has a vertex for each observable and edges for anticommuting pairs. A graph is \(\hbar\)-perfect when the weighted maximum of squared expectations agrees with the weighted independence number for every nonnegative weight vector. See \href{https://arxiv.org/abs/2511.13531v1}{Xu et al.} and the explicit implementation in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R013/code/verify_three_basis_reduction.cjs}{the embedding verifier in R013}.\par Reduction theorem. For \(N\ge 1\) let \(F_{N}\) have all nonidentity \(X^{s},\allowbreak Z^{s}\) and \(Y^{s}\) as vertices, where \(s\in \mathbb{F}_{2}^{N}\setminus \{0\}.\) Every three-colorable graph is \(\hbar\)-perfect if and only if each \(F_{N}\) is \(\hbar\)-perfect.\par
+The equivalence leaves the conjecture open. It reduces the universal statement to a specific family of graphs with explicit Pauli realizations.\par
+\paragraph{Induced embedding.}
+Operators of the same class commute with each other; two labels \(s,\allowbreak t\) of different classes anticommute if and only if \(s\cdot t=1\) (modulo 2). Given a three-colored graph \(G,\allowbreak\) each edge is assigned a coordinate, such that both endpoints have the label 1 at that coordinate, and the other labels are 0. Each vertex is also assigned a private coordinate 1. This ensures that each label is nonzero and distinct from the others.\par
+The labels of vertices of different colors can only coincide at the coordinates of their common edges, hence the dot product serves as an adjacency indicator; vertices of the same color have no edges, and also correspond to the same commutation class. Thus, an induced embedding from \(G\) to \(F_{|E|+|V|}\) is obtained. The empty graph is treated separately and trivially. By the known invariance under realization and inheritance by induced subgraphs, one implication follows from this embedding. The other follows immediately from the three color classes of \(F_{N}\) itself. This proves the assertion. The underlying properties are due to Xu and coauthors (2025), Sections III and \(X\).\par
+\paragraph{Maximal independent sets.}
+Let \(A,B,C\) be the three label sets of an independent set, with the color retained as part of each vertex. Labels of different colors are mutually orthogonal. Passing from each set to the nonzero elements of its linear span preserves this condition. A maximal independent set therefore corresponds to a triple of subspaces \(U,V,W\) satisfying
+\[ U=(V+W)^\perp,\qquad V=(U+W)^\perp,\qquad W=(U+V)^\perp. \]
+Indeed, if any one subspace were properly contained in the indicated orthogonal complement, we could add a label of that color. Conversely, the three equalities prevent every such addition. Enumerate \(U\), then \(V\le U^\perp\), set \(W=(U+V)^\perp\), and check the remaining two equalities. For nonnegative weights a maximum-weight independent set extends to a maximal one of the same weight. The enumeration thus gives an exact algorithm, but its cost grows rapidly with \(N\).\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcccc@{}}\toprule
+\(N\) & Vertices & Subspaces & Ordered orthogonal pairs & Maximal independent sets\\\midrule
+\(1\) & \(3\) & \(2\) & \(3\) & \(3\)\\
+\(2\) & \(9\) & \(5\) & \(12\) & \(10\)\\
+\(3\) & \(21\) & \(16\) & \(66\) & \(42\)\\
+\(4\) & \(45\) & \(67\) & \(513\) & \(267\)\\
+\(5\) & \(93\) & \(374\) & \(5769\) & \(2439\)\\
+\(6\) & \(189\) & \(2825\) & \(95706\) & \(34620\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The embedding test in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R013}{R013} checks 807,081 label pairs in 23,064 three-color graph instances. For \(N\le4\) an independent graph search checks the subspace enumeration. At \(N=5,6\) the finite tests check independence and maximality. Completeness uses the classification.\par
+\paragraph{Scope of the enumeration.}
+For the separate floating-point searches and parameter choices, see \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R013/REPRODUCE.md}{the numerical protocol in R013}. These searches supply lower bounds on \(\beta/\alpha\) only. Neither they nor the graph embedding test enter the nine-setting argument.\par
+\phantomsection\label{sec:argument-6}
+\paragraph{Measurement models.}
+One global product setting can contribute to many two-qubit marginals. The connected demand graph below admits nine such settings. Reusing complete-graph columns according to its five colors requires eleven. This gives an explicit instance of the question in the supplement to Hansenne et al. The underlying qualitative independence construction is classical.\par
+Allowing Bell bases on disjoint hardware edges leads to a second problem. We classify feasibility through nine settings and establish the change in decision complexity between eight and nine. Two related applications concern uniform set families with prescribed numbers of disjoint pairs and the cost of exchanging amplitudes under linear partitions for transverse-field Ising rotations. They are treated separately in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R025}{R025} and \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R027}{R027}.\par
+\par\medskip\noindent\textbf{Three optimization problems.}\par\nobreak
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\begin{tabular}{@{}p{.22\linewidth}p{.33\linewidth}p{.38\linewidth}@{}}\toprule
+Problem & Data & Conclusion\\\midrule
+Tomography & \(45\) qubits and \(189\) specified edges & Direct readout uses nine settings. A five-color template uses eleven.\\
+Set families & A family of \(d\)-subsets of an \(n\)-set with exactly \(m\) disjoint pairs & The extremal size and a family attaining it for each feasible choice.\\
+Ising gates & Ising gate weights and \(B\) binary label bits & A bound combining cut weights and minimum one-site gate weights.\\
+\bottomrule\end{tabular}\par
+\endgroup\smallskip
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Graph models for two-body tomography}
+Place the qubits of an arbitrary state at the vertices of a simple graph \(G\). For every edge \(uv\) we seek its two-qubit reduced state. In one product setting each vertex measures one of \(X,Y,Z\) simultaneously. For the chosen axes \(P,Q\), the correlation \(\langle P_uQ_v\rangle\) is the expectation of the product of the two outcomes from the \emph{same} repetition. It is generally not the product of their means. For example, the Bell state \(\Phi^+\) and \(I/4\) have identical one-qubit marginals but \(XX\) expectations one and zero. The nine correlations and six single-qubit expectations determine the reduced state by Pauli expansion. We count the minimum \(\varphi_2(G)\) of distinct settings covering all nine axis pairs on each edge, separately from the number of repetitions.\par
+Write the schedule as a ternary matrix with settings as rows and sites as columns. A demand edge is covered if and only if its two columns realize all nine ordered axis pairs. If \(G\) has at least one edge, \(\varphi_2(G)\ge9\). Giving all vertices of each color the same column of an optimal complete-graph schedule yields \(\varphi_2(G)\le\varphi_2(K_{\chi(G)})\). Hansenne and coauthors asked whether this bound could be strict and reported no example among graphs on at most eight vertices [1].\par
+\par\medskip\noindent\textbf{The coloring bound can be strict.}\enspace
+Use the graph \(Q\) of the \(280\) partitions of nine row indices into triples. For adjacent partitions every block of either partition meets every block of the other in exactly one row. Labeling the blocks by the three Pauli axes shows again that \(\varphi_2(Q)=9\).\par
+Label the nine rows by points \((x,\allowbreak y)\) over the ternary field. The level sets of the functions \(x,\allowbreak y,\allowbreak x+y\) and \(x+2y\) give a 4-clique. Each partition uses nine within-block pairs of row labels, and two partitions in a clique cannot reuse a pair. There are only 36 pairs, so the largest clique in \(Q\) has size at most four. Covering five columns in nine rows would force each column to have three blocks of size three and all pairs of columns to be orthogonal, yielding a 5-clique in \(Q\). Hence \(\varphi _{2}(K_{5})>9.\)\par
+By the core theorem of Godsil and Newman, every endomorphism of \(Q\) is an automorphism. A four-coloring followed by the inclusion of a four-clique would have image size at most four, a contradiction. Therefore \(\chi(Q)\ge5\) and \(\varphi_2(Q)<\varphi_2(K_{\chi(Q)})\). This argument is independent of the finite searches below.\par
+Raaphorst discusses the strictness of this bound in Section~2.2.4 of his thesis. The exact value he reports for \(\chi(Q)\) is unnecessary both for the existence argument and for the smaller example.\par
+\phantomsection\label{sec:argument-8}
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.94\linewidth,height=.55\textheight,keepaspectratio]{figure-02.png}}\par\medskip
+\subsection*{\raggedright\color{ink}A complete certificate for 45 sites}
+Take the \(45\) columns of Figure~1 as vertices of \(Q\), with adjacency defined by the nine ordered pairs. There are \(189\) edges and hence \(1{,}701\) two-site Pauli observables. Reading the table by rows covers all of them and supplies all three axes at each site. In the product model a single edge requires nine rows. In the Bell model fewer than nine rows would force maximum degree at most two, contrary to the mean degree \(378/45>2\).\par
+{\small\noindent\textbf{Figure 1.} The columns index sites and the rows index settings. The letters specify measurement axes. The certificate gives the columns and the vertex colors.}\par
+\subsection*{\raggedright\color{ink}Chromatic number and the eleven-row lower bound}
+The certificate supplies a five-coloring. To exclude four colors, fix distinct colors on a four-clique, which eliminates only permutations of the color names. Next choose an uncolored vertex with the fewest available colors and branch over every such color. A vertex with no available color closes the branch. The verifier exhausts the search in \(905\) recursive calls. Thus \(\chi(G)=5\). All \(45\) single-vertex deletions admit four-colorings, so \(G\) is vertex-critical. This statement concerns deletions from \(G\). The minimum order over all demand graphs is treated in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R029}{R029}.\par
+A ten-row schedule for \(K_5\) repeats exactly one ordered pair in the first two columns. Permute rows and independently relabel the two columns so that their pairs are \(00,01,02,10,11,12,20,21,22,00\). Normalize each other column by naming its symbols in order of first appearance. Exactly twelve columns are compatible with the fixed pair. Their compatibility graph has seventeen edges and no triangle, so one cannot choose three further columns. Any shorter schedule could have been padded by repeating rows. Conversely the five columns below realize every ordered pair in eleven rows.\par
+{\small\noindent\hspace*{1em}\(000111222\allowbreak 01\allowbreak 012012012\allowbreak 01\allowbreak 001110012\allowbreak 22\allowbreak 010122201\allowbreak 20\allowbreak 011202120\allowbreak 21\)\par}
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}A criterion for nine settings when Bell measurements are allowed}
+Let \(H\) be the hardware graph. A row may use Bell stabilizer bases with local axis permutations on any matching of \(H\) and single-site measurements elsewhere. Each Bell pair supplies three ordered axis pairs and neither endpoint supplies a single-site axis. The requests are \(X,\allowbreak Y\) and \(Z\) at each vertex and all nine pairs on each edge of a demand graph \(G\). A request spanning different blocks must use two single-site measurements.\par
+\subsection*{\raggedright\color{ink}A homomorphism criterion for nine settings}
+For any demand graph \(G\) and hardware graph \(H\), a schedule with at most nine settings exists if and only if \(G\to Q\). Given a homomorphism, pull back the product schedule of \(Q\). Conversely, let \(k\) count settings, \(b_u\) count rows in which \(u\) participates in a Bell pair, and \(b_{uv}\) count rows in which \(u,v\) form such a pair. Single-site coverage gives \(b_u\le k-3\). A row with \(u\) in a different Bell pair cannot cover any requested pair on \(uv\). Thus for every demand edge \(uv\),\par
+\[9\le k-b_u+3b_{uv},\qquad \sum_{v\in N_G(u)} b_{uv}\le b_u.\]
+Pad the schedule to nine rows. If \(b_u>0\), then every neighbor \(v\) satisfies \(3b_{uv}\ge b_u>0\), which also gives \(b_v>0\). This propagates through the component. Summing at each vertex gives \(\deg_G(u)b_u\le 3b_u\). A greedy four-coloring maps the component into a four-clique of \(Q\). Every remaining component has a product schedule. Its nonisolated vertices have balanced columns, hence give a homomorphism into \(Q\). Isolated vertices can be sent to any partition.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Demand graph & Minimum number of settings\\
+No vertices, or vertices without edges & \(0\) or \(3\), respectively\\
+A nonempty matching, possibly with isolated vertices & \(5\)\\
+Maximum degree two, with no odd cycle & \(7\)\\
+Maximum degree two, with odd cycles but no triangle & \(8\)\\
+All other cases with \(G\to Q\) & \(9\)\\
+All other cases with \(G\not\to Q\) & At least \(10\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par\endgroup\smallskip
+The low-degree rows assume that every demand edge is available in \(H\). Schedules on different components run in parallel after padding to the largest component cost. A demand edge outside \(H\) already requires nine rows. For each fixed \(k\le8\), scanning degrees, hardware availability and cycle parity decides feasibility in linear time with constant-time edge membership. At \(k=9\) the problem is the fixed-target homomorphism problem for \(Q\). This graph has no loops and contains \(K_4\), so it is nonbipartite. The Hell--Nešetřil dichotomy gives NP-completeness even for complete \(H\). The low-degree certificates include the schedules for the five-cycle and longer odd cycles.\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}Appendix A. Measurement and coloring certificates}
+The three groups of columns list the site, the nine successive settings as a ternary word, and the color. Digits \(0,1,2\) represent the three Pauli axes. The orthogonality test is imposed on every demand edge.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcccccccc@{}}\toprule
+sites & Nine rows & Color & sites & Nine rows & Color & sites & Nine rows & Color\\
+\(1\) & \(001011222\) & \(1\) & \(16\) & \(010221102\) & \(5\) & \(31\) & \(011001222\) & \(2\)\\
+\(2\) & \(011100222\) & \(1\) & \(17\) & \(001112022\) & \(5\) & \(32\) & \(012112002\) & \(2\)\\
+\(3\) & \(012002211\) & \(4\) & \(18\) & \(010121220\) & \(1\) & \(33\) & \(012100212\) & \(1\)\\
+\(4\) & \(012202011\) & \(3\) & \(19\) & \(012011220\) & \(1\) & \(34\) & \(001201122\) & \(5\)\\
+\(5\) & \(001212012\) & \(3\) & \(20\) & \(010121202\) & \(2\) & \(35\) & \(010022121\) & \(1\)\\
+\(6\) & \(010122120\) & \(1\) & \(21\) & \(012210201\) & \(5\) & \(36\) & \(012221001\) & \(4\)\\
+\(7\) & \(010221210\) & \(2\) & \(22\) & \(011200122\) & \(3\) & \(37\) & \(012001122\) & \(1\)\\
+\(8\) & \(010120212\) & \(2\) & \(23\) & \(012210021\) & \(3\) & \(38\) & \(011022120\) & \(1\)\\
+\(9\) & \(012211002\) & \(1\) & \(24\) & \(001012212\) & \(4\) & \(39\) & \(011120220\) & \(2\)\\
+\(10\) & \(012012021\) & \(4\) & \(25\) & \(001122120\) & \(4\) & \(40\) & \(001212201\) & \(4\)\\
+\(11\) & \(011020212\) & \(3\) & \(26\) & \(011212002\) & \(3\) & \(41\) & \(001211202\) & \(4\)\\
+\(12\) & \(010221120\) & \(2\) & \(27\) & \(001221201\) & \(2\) & \(42\) & \(010210122\) & \(1\)\\
+\(13\) & \(001212102\) & \(5\) & \(28\) & \(001212210\) & \(4\) & \(43\) & \(001221120\) & \(4\)\\
+
+
+\(14\) & \(012012201\) & \(4\) & \(29\) & \(000121221\) & \(2\) & \(44\) & \(001112202\) & \(2\)\\
+\(15\) & \(011002122\) & \(5\) & \(30\) & \(011202120\) & \(3\) & \(45\) & \(010212021\) & \(3\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The table determines adjacency, coverage of all nine ordered pairs per edge and the five-coloring. Excluding four colors requires the separate exhaustive test.\par
+The core argument concerns the full graph on \(280\) vertices. The accompanying verifier checks the four-color search on the displayed induced graph and all single-vertex deletions.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kiara Hansenne, Rui Qu, Lisa T. Weinbrenner, Carlos de Gois, Haifei Wang, Yang Ming, Zhengning Yang, Paweł Horodecki, Weibo Gao, Otfried Gühne. \emph{Optimal Overlapping Tomography}. \url{https://arxiv.org/abs/2408.05730}
+\item Sebastian Raaphorst. \emph{Variable strength covering arrays}. \href{https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/OOU/TC-OOU-23684.pdf\#page=74}{Section 2.2.4, p. 42}.
+\item Karen Meagher. \emph{Covering arrays on graphs: qualitative independence graphs and extremal set partition theory}. \href{https://arxiv.org/abs/math/0701553}{arXiv:math/0701553}.
+\item Sebastian Raaphorst. \emph{Variable strength covering arrays}. \href{https://ruor.uottawa.ca/handle/10393/23684}{University of Ottawa record}.
+\item Pavol Hell and Jaroslav Nešetřil. \emph{On the complexity of \(H\)-coloring}. \href{https://doi.org/10.1016/0095-8956(90)90132-J}{doi:10.1016/0095-8956(90)90132-J}. \item Karen Meagher. \emph{Covering arrays on graphs: qualitative independence graphs and extremal set partition theory}. \href{https://www.site.uottawa.ca/~lucia/grads/karen/KarenThesis.pdf}{Full text}. \item Karen Meagher and Brett Stevens. \emph{Covering arrays on graphs}. \href{https://doi.org/10.1016/j.jctb.2005.03.005}{doi:10.1016/j.jctb.2005.03.005}. \item C. D. Godsil and M. W. Newman. \emph{Independent sets in association schemes}. \href{https://arxiv.org/abs/math/0311535}{arXiv:math/0311535}. \item C. J. Colbourn, G. Kéri, P. P. Rivas Soriano and J.-C. Schlage-Puchta. \emph{Covering and radius-covering arrays: constructions and classification}. \href{https://old.sztaki.hu/~keri/arrays/Colbourn_Keri_Rivas-Soriano_Schlage-Puchta.pdf}{Full text}.
+\end{enumerate}\endgroup
+\end{document}

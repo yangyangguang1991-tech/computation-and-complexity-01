@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Pair sums in the alternating Pauli sector}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Pair sums in the alternating Pauli sector}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\alt}{\operatorname{Alt}}
+\newcommand{\CB}{\mathrm{CB}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\av}[1]{\left\langle #1\right\rangle_{\!R}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Pair sums in the alternating Pauli sector}\\[.85em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\paragraph{Scope.}
+We give three sufficient conditions for a pair-occupation inequality. In dimension sixteen the frame is arbitrary. In any qubit dimension we allow pairs whose span contains a stabilizer vector. The latter result tests a restricted class of competitors and leaves the unrestricted optimization in larger dimensions open.
+
+\section{The pair sum}
+Fix $d=2^n\ge8$, write $\PP_n=\{I,X,Y,Z\}^{\otimes n}$ and let
+\[
+ \Pi=d^{-2}\sum_{P\in\PP_n}P^{\otimes4}\alt_4,\qquad A=(d/4)\Pi ,
+\]
+where $\alt_4$ is the orthogonal antisymmetrizer. Wedges of distinct orthonormal vectors have norm one. For a unitary frame with columns $u_i$ and a four-set $a$, write $u_a$ for the exterior product in increasing index order and $m_a=\langle u_a,A u_a\rangle$. For a pair $E$ and a disjoint set $S$ of $s$ indices, define
+\[
+ M(E,S)=\sum_{\substack{a\subseteq E\cup S,\ |a|=4\\E\subseteq a}}m_a .
+\]
+In computational coordinates $A$ has entry one between parallel affine planes of $\mathbb F_2^n$, including a plane paired with itself, and zero otherwise \cite[Eq.~(39) and Appendix C]{S}. A four-set is a plane exactly when its labels have XOR zero. Each triple has total occupation one by \cite[Eq.~(C40)]{S}. Summing the triple constraints through $E$ gives $M(E,S)\le s/2$. We seek the improvement to $\lfloor s/2\rfloor$ when $s$ is odd.
+
+\section{An exact identity in dimension sixteen}
+Take the eight-form $\Theta=\sum_{\Delta}e_\Delta$ of \cite[Eq.~(C6)]{S}, where $\Delta$ runs over the thirty affine hyperplanes of $\mathbb F_2^4$ and the computational wedges have increasing order. Its $r$-body marginal $\tau_r$ is normalized by
+\[
+ \langle u_J,\tau_r u_J\rangle
+   =\sum_{\substack{|T|=8\\T\supseteq J}}|\langle u_T,\Theta\rangle|^2,\qquad |J|=r .
+\]
+Equivalently, sum the rank-one operators of the contractions of $\Theta$ against an orthonormal basis of $\Lambda^{8-r}\C^{16}$. This is basis independent. Then
+\[
+ \tau_1=15I,\qquad \tau_2=7I,\qquad \tau_3=3I,\qquad \tau_4=I+2A .
+\]
+Indeed distinct hyperplanes intersect in at most four points, giving diagonal marginals up through order three. An affine $j$-flat belongs to $2^{4-j}-1$ hyperplanes. The fourth diagonal is therefore three on planes and one elsewhere. At order four different four-sets have a common completion only for two parallel planes. The two possible completions are the remaining cosets in that direction, and both give positive signs. To see the signs, identify the eight ordered points of a hyperplane by their three pivot bits in a row-echelon basis of its direction, scanning from the most significant bit. The order is preserved because the leading nonzero bit of each difference is a pivot. The four positions of a plane have even sum by XOR zero. Moving them to the front takes that sum minus six transpositions.
+
+Let $w_k$ be the sum of $|\langle u_T,\Theta\rangle|^2$ over all eight-sets meeting $E$ exactly once and $S$ exactly $k$ times. Expand the first indicator as $|T\cap E|-2\mathbf 1_{\{E\subseteq T\}}$. The marginals give
+\[
+ \sum_k w_k=16,\qquad \sum_k k w_k=8s,\qquad
+ \sum_k\binom k2 w_k=4\binom s2-4M(E,S).
+\]
+In the last identity every pair of $S$ contributes two three-body marginals minus twice the four-body marginal obtained by adding $E$. For odd $s$ we conclude
+\begin{equation}\label{eq:identity}
+ 4(s-1)-8M(E,S)
+ =\sum_k\left(k-\frac{s-1}2\right)\left(k-\frac{s+1}2\right)w_k\ge0
+\end{equation}
+because the two roots are consecutive integers. This proves the claim in dimension sixteen for all complex frames.
+
+\section{Stabilizer directions in arbitrary dimension}
+
+\begin{proposition}\label{prop:stabpair}
+Suppose that the span of the two vectors indexed by $E$ contains a stabilizer vector, meaning that some Clifford unitary maps that vector to a computational basis vector up to phase. For any disjoint subframe $S$,
+\[
+ M(E,S)\le\lfloor s/2\rfloor .
+\]
+\end{proposition}
+\begin{proof}
+A rotation within the two-dimensional span changes each wedge containing both vectors by a common phase. A Clifford applied to the whole frame preserves $A$ by the Pauli average. We may therefore take the two vectors to be $x=e_0$ and a unit vector $y\perp e_0$. Write $S$ also for the span of its selected vectors, and put $T=S\oplus\C y$. On wedges of the form $e_0\wedge v$, the quadratic form of $A$ reduces to the coordinate projection onto triples of distinct nonzero binary labels with XOR zero. Indeed two distinct coordinate planes through zero cannot be parallel.
+
+For $H=S$ or $T$, let $P_H$ be its orthogonal projection, $\Omega_H$ a unit volume form and $p_H(B)=|\langle e_B,\Omega_H\rangle|^2$ on sets of size $\dim H$ in the nonzero labels. For a fixed triple $J$ the sum of $p_H(B)$ over $B\supseteq J$ is $\langle e_J,(\Lambda^3 P_H)e_J\rangle$. To see this, contract $\Omega_H$ by $e_J$ and compute its squared norm first in the coordinate basis and then in a basis adapted to $H$. In the latter basis contraction keeps only the projection of $e_J$ onto $\Lambda^3H$, and is isometric there. If $\dim H<3$, both sides vanish.
+
+Let $f(B)$ count the XOR-zero triples in $B$. Summing the last identity over those triples and using
+$\Lambda^3 T=\Lambda^3 S\oplus(y\wedge\Lambda^2 S)$ gives
+\[
+ M(E,S)=\mathbb E_{p_T}f-\mathbb E_{p_S}f .
+\]
+For $B$ of size $s+1$ and any $s$-set $C\subset B$ one has $f(B)\le f(C)+h$ where $h=\lfloor s/2\rfloor$. Each new triple uses a disjoint pair in $C$, since the added label and one other label determine the third.
+
+Take $\Omega_T=y\wedge\Omega_S$. Let $P^{(r)}_{\ge j}$ project onto the coordinate wedges of size $r$ having $f\ge j$, with the identity understood for $j\le0$. The preceding bound implies
+\[
+ P^{(s+1)}_{\ge j}\Omega_T=
+ P^{(s+1)}_{\ge j}\big(y\wedge P^{(s)}_{\ge j-h}\Omega_S\big).
+\]
+Taking squared norms and using that exterior multiplication by a unit vector is a contraction gives
+$\Pr_{p_T}(f\ge j)\le\Pr_{p_S}(f\ge j-h)$. Summing for integers $j\ge1$ proves the result. This is a direct argument for the needed comparison of projection determinantal processes.
+\end{proof}
+
+\paragraph{Application and limitation.}
+In the rank-eight comparison of the companion paper \cite{comp}, the only remaining five coefficient rows require the estimate for pairs $01,02,12$ and $s=5$. Consequently a paired competitor for which each of these three spans contains a stabilizer vector cannot outperform the ordered computational representative at any rank-eight spectrum. This includes the case in which the first two columns are stabilizer vectors. The rotations used in the proof can differ from one pair to the next, since only a single pair sum is being estimated. No equality of Schmidt amplitudes is needed. For a two-sided competitor the same comparison follows if the condition holds on each side, by the paired reduction of \cite{S}. This result does not establish a bound for arbitrary competing unitaries in dimension greater than sixteen.
+
+
+\section{A condition on the other subspace}
+
+A related comparison works for arbitrary $E$ if the span of $S$ contains all but one of its directions in a common stabilizer basis. Here a common basis means the image of the computational basis under a single Clifford.
+
+\begin{proposition}\label{prop:stabs}
+Let $s$ be odd. Suppose the span of $S$ contains $s-1$ distinct vectors of a common stabilizer basis. Then $M(E,S)\le(s-1)/2$ for every orthogonal pair $E$ perpendicular to $S$.
+\end{proposition}
+\begin{proof}
+The pair sum is the trace of $A$ on the subspace $(\Lambda^2 E)\wedge(\Lambda^2 S)$ and is invariant under all basis changes within $S$. After a common Clifford, take its first $s-1$ vectors to be coordinate vectors indexed by $K$, and call the remaining unit vector $v$. Write $h=(s-1)/2$. Use the coordinate distributions of the preceding proof on the two-dimensional span $E$ and on $T=E\oplus\C v$. Both are supported outside $K$.
+
+For a two-set $C=\{i,j\}$ outside $K$, let $f(C)$ be the number of pairs of $K$ with XOR $i\oplus j$. For a three-set $B$ outside $K$, let $g(B)$ be the indicator that its XOR belongs to $K$. Each wedge in the pair sum contains a fixed coordinate vector of $K$. On wedges containing any one fixed coordinate vector the computational matrix of $A$ is diagonal. Expanding the other coordinates gives
+\[
+ M(E,S)=\mathbb E_{p_E} f+\mathbb E_{p_T}g .
+\]
+Here pairs drawn from $K$ give the first sum, and pairs containing $v$ give the second.
+
+One has $f(C)\le h$ because translation by $i\oplus j$ pairs the labels. If $f(C)=h$, this translation preserves $K$ and its complement, so $g(B)=0$ for every $B\supset C$ outside $K$. In the expansion of $v\wedge\Omega_E$, the component supported on $g=1$ therefore uses only coordinates of $\Omega_E$ supported on $f\le h-1$. The contraction bound for exterior multiplication yields
+\[
+ \mathbb E_{p_T}g\le \Pr_{p_E}(f\le h-1)\le h-\mathbb E_{p_E}f.
+\]
+This proves the claim, also for $s=1$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{S}
+P.~Sierant. \emph{Spectral geometry of nonlocal stabilizer entropy}.
+\hx{2609.13106v2} (2026).
+\bibitem{comp}
+Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R059}{R059}. \emph{Rank-eight and rank-nine nonlocal stabilizer entropy}. Sections~4 and 6.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R090. A Chernoff exponent for public transcript simulation},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R090}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Classical protocols \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent A Chernoff exponent for public transcript simulation\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Fix the first speaker and message count \(m\) before taking \(k\) to infinity. With the observer seeing both inputs and every message, the optimized interior Chernoff coefficients multiply.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} classical protocols, multiplication before optimization.}\par
+\section{Hypotheses and scope}
+For independent uniform signs \(s,t\), \(0<a<1\), the four labels are \(z=(x,y)\in\{(1,a),(-a,1),(-1,-a),(a,-1)\}\). On every input the prescribed output law is \(K(z\mid s,t)=(1+sx)(1+ty)/4\). The real law records the inputs and the full transcript with its label. The simulated law samples the prescribed label and then the rest of the record conditionally on that label alone. For fixed \(m\) first maximize the overlap coefficient over feasible laws at a fixed order, then take its infimum over orders in \((0,1)\). The joint optimization prefactor for \(m\ge2\) is left open.\par For \(H_\alpha(P,Q)=\sum p^\alpha q^{1-\alpha}\), the zero-message optimum is the limit \(\alpha\uparrow1\) when \(0<a\le\sqrt3/2\). For \(\sqrt3/2<a<1\) it is attained in the interior. The polynomial factor for \(m\ge2\) remains undetermined.
+\section{Mathematical argument}
+The common mass lies between a positive constant times \(k^{-1/\allowbreak 2}\) \(C_{m}^{k}\) and \(C_{m}^{k}\). Taking the logarithm per copy removes the term \(\ln (k)/\allowbreak (2k)\) and identifies the exponent.\par At zero messages \(F(0+)=1\) and \(F(1-)=1/2\). The right-end logarithmic derivative is \(-\ln2-\tfrac12\ln(1-a^2)\). Log-convexity places the infimum at the right endpoint if this derivative is nonpositive. Otherwise the lower value at \(1-\) than at \(0+\) and the positive terminal derivative force an interior minimum.
+\clearpage\paragraph{Multiplication before optimization.} For fixed distributions \(P,\allowbreak Q\) on a finite alphabet and \(0 < s < 1\), the sum of \(P^{s}\) \(Q^{1-s}\) for independent products factors into the product of the component sums by distributivity. The parameter \(s\) is common to every component. Optimizing a joint interactive strategy requires a further argument beyond this factorization.\par The first speaker and message budget are fixed while the copy count grows. Endpoint minimizers are allowed for zero messages. The one-message polynomial prefactor is specific to that case.
+\section{Evidence and reproducibility}
+Take the negative logarithm of the two bounds and divide by the number of copies. Confirm that the polynomial prefactor makes no contribution to the limiting rate.
+\par\noindent The full proofs appear in \texttt{R090.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Saugata Basu, Hamidreza Amini Khorasgani, Hemanta K. Maji, Hai H. Nguyen. \emph{Randomized Functions with High Round Complexity}. \href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN23.pdf\#page=5}{p.~5}.
+\end{enumerate}\endgroup
+
+\end{document}

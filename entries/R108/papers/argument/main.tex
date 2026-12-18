@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R108. Density transitions for syndrome subspaces},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R108}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Covering and coding\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R108}{R108}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Density transitions for syndrome subspaces\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+Let $B=2^m$, with $m$ sufficiently large, and allow arbitrary length. Require detection through weight $s$ and representatives of weight at most $k$ for the prescribed targets. For fixed $3k\le s<4k$ the claimed maximum is $B/2+2^{w(k-\lfloor s/4\rfloor-1)}-1$, where $w$ is the model parameter.
+\end{abstract}
+\noindent\textbf{Keywords.} covering and coding, free length and fixed detection order.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}How much can we save by trying every deletion pattern?}
+Given a random initial code, find the smallest maximal extension that preserves every original state and the original error-correcting ability.\par
+The optimal choice sometimes allows for an extra check\par
+Deleting an independent check doubles the size of a binary code. At each step one may change the check basis and then delete a row if the larger code still corrects the specified errors. A terminal code is maximal under inclusion. No correcting extension of \emph{that endpoint} has larger dimension. Another path from the same seed may end at a larger maximal code. The optimization over deletion paths compares only the reachable endpoints.\par
+In the specified random ensemble the optimization minimizes terminal code size, equivalently maximizing the number of independent checks retained at an inclusion-maximal endpoint. The optimal stopping rank lies on two adjacent integers with probability tending to one. Along some sequences the optimizing path retains one more check than a uniformly random admissible path with probability tending to one.\par
+The additional logarithmic factor below arises from the random starting ensemble.\par
+In the binary model correcting a fixed number \(t\) of errors, the typical minimum size of a reachable maximal endpoint is of order \(2^n\ln(n)/n^{2t}\).\par
+The conclusion depends on the initial rank and the sampling law. It does not give a lower bound for arbitrary deterministic starting codes.\par
+A 28-bit quantum code has all possible choices\par
+The rank-25 starting point is one deletion before the archived rank-24 endpoint. Across all branches at most two more deletions are possible. Of \(3{,}046\) first choices, \(2{,}802\) stop immediately and \(244\) permit a second deletion. Enumerate all admissible first deletions, then determine whether a second deletion is possible in each branch. Group the counts by the number of first choices.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+\(2,\allowbreak 802\) type / \(92.0\%\) & \(244\) type / \(8.0\%\)\\
+Keep \(24\) checks, dimension \(16\) & Keep \(23\) checks, dimension \(32\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Among the 244 branches permitting a second deletion, 233 have one subsequent option, and 11 have two. A total of 255 two-step paths correspond to 85 different endpoints. No branch can reach the third step.\par
+For the length-45 classical code, all 35 admissible first deletions stop immediately at rank 19.\par
+These two examples are selected finite samples. The ratios here are obtained through enumeration and cannot be regarded as the limit probability of a general random code.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}What is the maximum coverage possible with single errors and double errors?}
+In binary codes, if all nonzero errors with weight not exceeding six can be detected, the following upper bound can be achieved.\par
+In a sufficiently large subspace, at most half of the points are hit\par
+Each error has a check result, known as a syndrome. Select a subspace containing \(B\) points, and count only the nonzero points that can be hit by a single or double error. For all sufficiently large dimensions of binary subspaces, the exact maximum value is \(B\) / 2.\par
+Here, the code length and auxiliary check can be freely chosen. This conclusion also applies to classical binary shift and quantum Pauli errors.\par
+A specific construction of a five-dimensional subspace\par
+Identify the 32 syndromes of the selected subspace with the integers from 0 to 31. The 85-qubit stabilizer code has 53 independent checks and encodes 32 logical qubits. Its \(2\,699\,176\) labels of weight at most three have distinct syndromes.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Syndrome & Representation through weight two\\\midrule
+\(0\) & Identity\\
+\(1,\ldots,15\) & No representative\\
+\(16,\ldots,31\) & Weight two\\\bottomrule
+\end{tabular}
+\end{center}
+For detection through weight six, a fixed number of check maps using one- and two-error hits cannot cover every nonzero target as the subspace dimension grows. Here the identifications of the target space must be \(\mathbb F_2\)-linear. In the accompanying paper, the section on partial coverings proves \(\Omega(m/\log m)\le c_m\le m\) in this regime, where \(m\) is the dimension and \(c_m\) is the minimum number of maps. Arbitrary zero-preserving permutations do not satisfy the claim. Two copies of a half-size set avoiding zero can then cover all nonzero points by arranging an overlap of one point.\par
+This example does not determine the optimum in dimension five.\par
+\textbf{Three-error constructions.} For detection through weight six, \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R112/R112.pdf}{R112} proves that the minimum maximal size has order \(2^n/n^6\) at every sufficiently large length in the specified binary and full-Pauli models. Finite examples alone cannot establish this asymptotic result.\par
+
+
+
+
+
+
+
+
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Alexander A. Davydov, Stefano Marcugini, Fernanda Pambianco, Stephen Wu. \emph{Further results on binary linear covering codes and saturating sets in projective spaces}. \url{https://arxiv.org/abs/2609.16078}
+\item Isaac Barouch Essayag, Aryeh Lev Zabokritskiy (Yohananov). \emph{The Exact Second Generalized Covering Radius of Binary Primitive Triple-Error-Correcting BCH Codes}. \url{https://arxiv.org/abs/2608.07215}
+\end{enumerate}\endgroup
+\end{document}

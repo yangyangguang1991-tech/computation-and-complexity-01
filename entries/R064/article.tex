@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R064. Five- and six-input products over F4},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.15pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R064}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-1.8ex plus -.4ex minus -.2ex}{.7ex plus .14ex}%
+ {\normalfont\large\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+ {1.5ex plus .2ex minus .1ex}{-.9em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlist[enumerate]{itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Finite fields and tensors \hfill Mathematical result\par}
+\vspace{5pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Five- and six-input products over F4\par}
+\vspace{5pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+The proposed nonsymmetric ranks over F2 are 15 and 24, respectively. These count pure terms of a multilinear map.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} finite fields and tensors, adding the trace coordinate.}\par
+\section{Hypotheses and scope}
+Feasible supports give upper bounds. Ruling out 14 and 23 requires the lower argument and complete orbit coverage, including the 14,580-support step. This cost does not count arithmetic gates with shared subexpressions.
+\section{Mathematical argument}
+The trace pairing adds one coordinate. For the upper bounds test the parity of coordinatewise avoidance on all 729 and 2,187 nonzero tuples of lengths six and seven. Zero inputs vanish separately. The rank verifier records the contraction, support and orbit calculations.
+\paragraph{Adding the trace coordinate.} The trace pairing of a finite field extension is nondegenerate. Sending an output \(c\) to the functional \(z\) \(\mapsto\) Tr(cz) is therefore an invertible linear map into the dual. Applying it to a decomposition and applying its inverse in the opposite direction preserve the number of simple terms. No symmetry of the factors is needed.\par The phase reconstruction includes simultaneous negation. The contraction lengths \(15,15,16\) would sum to \(46\), whereas the minimum symmetric difference in the indicated orbit search is \(18>16\). These counts concern ordinary tensor rank.
+\section{Evidence and reproducibility}
+Check the two tuple counts as powers of three. Verify the parity test after adjoining the trace coordinate and account for the tuples containing zero separately.
+\par\noindent The full proofs appear in \texttt{R064.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+\item Hugues Randriambololona. \emph{Bilinear complexity of algebras and the Chudnovsky-Chudnovsky interpolation method}. \href{https://arxiv.org/abs/1107.0336}{arXiv:1107.0336}.
+\item Chengu Wang. \emph{Automated Lower Bounds for Bilinear Complexity over Finite Fields}. \href{https://arxiv.org/abs/2603.07280}{arXiv:2603.07280}.
+\item Stéphane Ballet, Robert Rolland. \emph{Chaining Multiplications in Finite Fields with Chudnovsky-type Algorithms and Tensor Rank of the k-multiplication}. \href{https://arxiv.org/abs/2410.12383}{arXiv:2410.12383}.
+\end{enumerate}\endgroup
+
+\end{document}

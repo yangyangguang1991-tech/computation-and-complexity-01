@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R000. Distinguishing arc colorings of complete symmetric digraphs},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R000}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Classical graph algorithms \hfill Counterexample\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Distinguishing arc colorings of complete symmetric digraphs\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Conjecture 11 fails at eight vertices under its unrestricted reading. Under the special orders of Proposition 10 the stated equality holds.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} classical graph algorithms, chain intersections.}\par
+\section{Hypotheses and scope}
+The forbidden path uses three distinct vertices. The distinguishing counts at orders 1 through 4 are 0, 2, 3, 4. At order 8 the answer is 5 while \(c(4)+1 = 4\). At order \(\binom{2\ell+1}{\ell}+1\) with \(\ell\ge 2\), we have \(c(\lceil n/2\rceil)=2\ell\), so both sides of the conjectured equality equal \(2\ell+1\).
+\section{Mathematical argument}
+Write \(B(j)\) for the middle binomial coefficient. Weight a vertex hit by a random maximal chain by \(1/\allowbreak (r+1)\) when it has \(r\) reciprocal colors. Simultaneous hits require distinct reciprocal matches. Taking expectations bounds the capacity by max \((r+1)B(k-r) = 2B(k-1)\) for \(k\) at least 3. Paired middle labels attain it.
+\paragraph{Chain intersections.} If a chain hits \(h\) labels and every two hits require a different reciprocal match at each endpoint, each hit has at least \(h-1\) reciprocal colors. For \(h > 0\) the total charged to the chain is therefore at most \(h/\allowbreak h = 1\). A fixed j-set in a uniform chain on \(m\) coordinates has probability \(j!(m-j)!/\allowbreak m! = 1/\allowbreak C(m,\allowbreak j).\) This calculation requires the reciprocal-match condition on the labels.
+\section{Evidence and reproducibility}
+The unrestricted interpretation and the special sequence must remain side by side. No author correspondence or official erratum is claimed.
+\par\noindent The full proofs appear in \texttt{R000.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Rafał Kalinowski, Monika Pilśniak, Magdalena Prorok. \emph{Distinguishing symmetric digraphs by proper arc-colourings of type I}. \href{https://home.agh.edu.pl/~pilsniak/56.pdf\#page=8}{p.~8}\enspace \href{https://arxiv.org/abs/2506.13979}{arXiv:2506.13979}.
+\end{enumerate}\endgroup
+
+\end{document}

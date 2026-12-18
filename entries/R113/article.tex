@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R113. Completing approximate covers with disjoint representations},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R113}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}
+  {-1.65ex \@plus -.25ex \@minus -.2ex}
+  {.8ex \@plus .15ex}
+  {\normalfont\Large\bfseries}}
+\makeatother
+\setlength{\parskip}{1pt}
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Covering and coding \hfill Conditional construction\par}
+\vspace{4pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Completing approximate covers with disjoint representations\par}
+\vspace{4pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Fix \(s,\allowbreak J.\) Assume constructible seeds at every large \(m\) with no short kernel, range \(\Theta (m^{s})\) and \(O(m^{s-1})\) missed points. The proposed completion keeps the order and supplies \(J\) disjoint weight-s representations of each nonzero target.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} covering and coding, residual expectation.}\par
+\enlargethispage{0.65\baselineskip}
+\section{Hypotheses and scope}
+Completion presupposes effective seeds. It does not construct them for arbitrary \(s\).
+\section{Mathematical argument}
+Fix \(s,J\) and assume constructible seeds at all sufficiently large lengths, with the stated rank reserve for commuting completion. Reveal blocks successively. Conditional on all earlier choices, each remaining target fails in the next block with probability at most \(C_s/n\). Iterated conditional expectation bounds the mean residual after \(s+1\) blocks by \(O(n^s)(C_s/n)^{s+1}=O(1/n)\). Conditional averaging selects a successful batch. Repeat with fresh disjoint supports \(J\) times, retaining the rank reserve. No independence of the selected batches is needed.\par For this completion argument, a sufficient hypothesis on the prior checks is logarithmically many rows and full tail rank after deleting any set of at most \(s\) columns. The construction assumes a seed at every sufficiently large length. \par The completion argument uses Lemmas~4 and 5 of paper 0003. Its implicit constants may depend on the fixed number \(J\) of disjoint batches.\par
+\paragraph{Residual expectation.} If a block has at most \(C\) \(m^{s-1}\) missed targets out of at least \(c\) \(m^{s}\) equally likely targets, its miss probability is at most \(C/\allowbreak (cm).\) Iterating this conditional bound over \(s+1\) blocks gives miss probability \(O(m^{-s-1})\). Multiplying by \(O(m^{s})\) targets gives expected residual \(O(1/\allowbreak m).\) Independence across targets is unnecessary.
+\section{Evidence and reproducibility}
+For the stated completion method, after removal of at most \(s\) columns the old \(X\) part must still have full row rank in the prescribed tail. The batches must have disjoint supports.
+\par\noindent\small For proofs see \texttt{R113.pdf}. \texttt{EVIDENCE.md} lists sources and pages. \texttt{REPRODUCE.md} describes the checks.
+\par\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\normalsize\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item Alexander A. Davydov, Stefano Marcugini, Fernanda Pambianco, Stephen Wu. \emph{Further results on binary linear covering codes and saturating sets in projective spaces}. \href{https://arxiv.org/abs/2609.16078}{arXiv:2609.16078}.
+\item Maosheng Xiong, Chi Hoi Yip, Ferdinando Zullo. \emph{Asymptotic Bounds on Generalized Covering Radii of Binary Primitive BCH Codes}. \href{https://arxiv.org/abs/2608.30961}{arXiv:2608.30961}.
+\item Isaac Barouch Essayag, Aryeh Lev Zabokritskiy (Yohananov). \emph{Auxiliary Codes and the Generalized Packing-Covering Conjecture}. \href{https://arxiv.org/abs/2609.19098}{arXiv:2609.19098}.
+\end{enumerate}\endgroup
+
+\end{document}

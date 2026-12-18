@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={An exponential lower bound for coherent equality tests}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Unrestricted coherent probes}
+\fancyhead[R]{\small\color{ink}CC-01 \quad v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\emergencystretch=2em
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity \quad / \quad Vol. 1}}\\[1.3em]
+{\LARGE\bfseries\color{ink}An exponential lower bound for\\[.22em]coherent equality tests}\\[.75em]
+{\small Yang-Guang Yang \qquad CC-01 \quad v1.0.0}
+\end{center}
+
+\begin{abstract}
+We construct a Hermitian contraction whose matrix element between the vacuum and the $k$-photon state is one, while its expectation on every coherent state has squared magnitude at most $4\exp(-0.913 k)$. A polynomial in the squared intensity cancels the response of this matrix element by using disjoint pairs of higher occupations. In the experiment of \cite{Calls} the resulting lower bound for the logarithm of the call count improves the coefficient $\log 2$ to $0.913$ even with unrestricted brightness. The numerical inequalities in the proof admit a short certificate in rational arithmetic.
+\end{abstract}
+
+\section{A contraction with uniformly small coherent expectations}
+
+Fix an integer $d\ge1$. For the $d$-mode coherent state with amplitude $z\in\mathbb C^d$ write $C(z)=|\psi_z\rangle\langle\psi_z|$. We use only the Fock vectors $|h\rangle$ having $h$ photons in the first mode and vacuum in all other modes. Thus
+\[
+   \langle h|\psi_z\rangle=e^{-\|z\|^2/2}z_1^h/\sqrt{h!}.
+\]
+All decimal constants below denote exact rational numbers. All logarithms are natural.
+
+\begin{lemma}\label{lem:main}
+For every multiple $k$ of $500$ with $k\ge1000$ there exists a finite-rank Hermitian contraction $W$ satisfying
+\[
+ W|0\rangle=|k\rangle,\qquad W|k\rangle=|0\rangle,\qquad
+          \sup_{z\in\mathbb C^d}|\tr(WC(z))|^2\le4e^{-0.913 k}.
+\]
+\end{lemma}
+\begin{proof}
+Set $p=0.042$, $r=0.14$, $a=6$, $b=1.76$ and $m=(p+r)k$. Let $\mathbf a$ consist of $pk$ copies of $a$ and $rk$ copies of $b$. Both multiplicities are integers. Write $e_j(\mathbf a)$ for its elementary symmetric sums, including $e_0=1$. The polynomial
+\[
+ Q(u)=(1-au^2)^{pk}(1-bu^2)^{rk}
+     =\sum_{j=0}^m(-1)^j e_j(\mathbf a)u^{2j}
+\]
+will multiply the coherent expectation of the vacuum coherence. Define
+\begin{align*}
+ c_j&=(-1)^j k^{-2j} e_j(\mathbf a)
+             \sqrt{(k+2j)!(2j)!/k!},\\
+ W&=\sum_{j=0}^m c_j
+    \big(|2j\rangle\langle k+2j|+|k+2j\rangle\langle 2j|\big).
+\end{align*}
+As $2m=0.364 k<k$, the summands act on pairwise orthogonal two-dimensional spaces. The first coefficient is one. To establish the operator-norm bound we verify $|c_j|\le1$ for all $j$.
+
+Let $S=\sum_i a_i=(pa+rb)k=0.4984 k$. Maclaurin's inequality gives
+\[
+                e_j(\mathbf a)\le\binom mj(S/m)^j.
+\]
+Indeed, replacing two entries by their mean preserves their sum and increases their product. This cannot decrease the symmetric sum since all other entries are nonnegative. Iterating with a largest and smallest entry makes the variance tend to zero, as the sum of squared deviations decreases by half the square of their difference at each step. Continuity gives the inequality.
+
+For $j\ge1$ expand the factorials in pairs, using $\sqrt{(2i+1)(2i+2)}\le 2(i+1)$ and $\sqrt{(k+2i+1)(k+2i+2)}\le k+2i+2$. It follows that
+\begin{align*}
+ |c_j|&\le \prod_{i=0}^{j-1}
+   \left[\frac{m-i}{i+1}\frac{S}{m}\frac{2(i+1)(k+2i+2)}{k^2}\right]\\
+ &=\prod_{i=0}^{j-1}
+   \left[0.9968(1-i/m)\left(1+\frac{2i+2}{k}\right)\right]
+ \le \big[0.9968(1+2/k)\big]^j\le1 .
+\end{align*}
+For the penultimate inequality use $(1-i/m)(1+2i/(k+2))\le1$, since $2m<k$. The last base is at most $312123/312500$ by $k\ge1000$. Thus $\|W\|_{\op}=1$.
+
+Put $B=\|z\|^2$ and $u=|z_1|^2/k$. The factorial factors in $c_j$ give the exact identity
+\[
+        \tr(WC(z))=\frac{2e^{-B}}{\sqrt{k!}}\,
+                    \operatorname{Re}(z_1^k)\,Q(u).
+\]
+This vanishes if $u=0$ or $u$ equals one of $a^{-1/2},b^{-1/2}$. Otherwise $B\ge ku$ and $k!\ge(k/e)^k$ give
+\begin{align}
+       |\tr(WC(z))|^2&\le4\exp\!\big(k f(u)\big),\label{eq:response}\\
+ f(u)&=1-2u+\log u+2p\log|1-au^2|+2r\log|1-bu^2| .\nonumber
+\end{align}
+The following paragraph verifies $f(u)<-0.913$ throughout its positive domain, proving the claim.
+
+\paragraph{Three tangent bounds.}
+The roots $a^{-1/2}<b^{-1/2}<4/5$ split the positive axis into three open intervals. On each, $f$ is strictly concave because the second derivative of $\log|1-cu^2|$ equals $-2c(1+cu^2)/(1-cu^2)^2$ for $c>0$ away from the root. We use one point $t$ per interval in order. The following are strict rational bounds.
+\[
+\begin{array}{c|c|c|c}
+ t& f(t)\ \text{below} & f'(t)\ \text{in} &
+     \text{upper bound for the tangent}\\ \hline
+ 0.3156&-0.91490&(0,0.00080)&-0.914512480\\
+ 0.5071&-0.91326&(0,0.00052)&-0.913107692\\
+ 1.1138&-0.91618&(-0.00028,0)&-0.915868136
+\end{array}
+\]
+Indeed $f(u)\le f(t)+f'(t)(u-t)$. In the first two intervals the tangent is increasing and we bound it by its value at $4/5$. In the third interval it is decreasing and we bound it by its value at zero. These extrapolations use only the affine function. In particular the last bound covers arbitrarily large $u$.
+
+For reproducibility the derivative used here is
+\[
+       f'(t)=1/t-2-\frac{4pat}{1-at^2}-\frac{4rbt}{1-bt^2}.
+\]
+To verify the middle columns by rational operations, apply the next bound to $x=t,|1-at^2|,|1-bt^2|$, with $v=(x-1)/(x+1)$,
+\[
+ \left|\log x-2\sum_{\ell=0}^{59}\frac{v^{2\ell+1}}{2\ell+1}\right|
+       \le\frac{2|v|^{121}}{121(1-v^2)} .
+\]
+It follows by summing the absolute tail of the series for $2\operatorname{arctanh}v$. The accompanying script \texttt{optics\_bright.py} performs these rational comparisons, checks the tangent bounds and writes a JSON certificate to standard output. The Python standard library suffices.
+\end{proof}
+
+\section{Consequence for equality testing}
+Use the experiment of \cite{Calls}. Two memoryless channels have $d$ bosonic input modes and common output dimension $q\ge2$. Each call chooses a box classically and sends a fresh coherent state of arbitrary intensity. A tester may adapt these choices, keep quantum memory and make a joint final measurement. Write $T_\infty$ for the smallest deterministic call budget for testing equality against separation at least $\eps$ in unhalved trace norm, maximized over reference-assisted inputs with $\tr(\mathcal N^s\omega_A)\le E_s$. Here $\mathcal N$ is total photon number. Both maximal error probabilities must be at most $\alpha$.
+
+\begin{corollary}
+Fix $s>0$ and let $\eps\to0$ and $K=(16 E_s/\eps^2)^{1/s}\to\infty$ with arbitrary $E_s>0$. Uniformly in $0<\alpha\le1/4$, for $A=\log(1/\alpha)$,
+\[
+      \log(T_\infty/A)\ge
+        \max\{(0.913-o(1))K,\ 2\log(1/\eps)\}.
+\]
+The same lower bound applies to any further restrictions on the allowed coherent probes.
+\end{corollary}
+\begin{proof}
+Put $\rho=\max(\eps^{1/2},K^{-1/3})$ and $k=500\lfloor (1-\rho)K/500\rfloor$. Eventually $k\ge1000$ and $k/K\to1$. Take $W$ from Lemma~\ref{lem:main}. Under the null both boxes output an unbiased bit in orthogonal basis states. Under the alternative they return the bit obtained from outcome-one effects $(I+W)/2$ and $(I-W)/2$, respectively. For $w=E_s/k^s=(\eps^2/16)(K/k)^s$, the unit vector
+\[
+             \sqrt{1-w}\,|0\rangle+\sqrt{w}\,|k\rangle
+\]
+has the prescribed moment and gives output separation
+\[
+             4\sqrt{w(1-w)}=\eps(K/k)^{s/2}\sqrt{1-w}\ge\eps .
+\]
+Indeed $w=O_s(\eps^2)=o(\rho)$, whereas $1-(1-\rho)^s\sim s\rho$ for each fixed $s>0$. Thus eventually $0<w<1$ and $1-w\ge(k/K)^s$, including when $E_s$ tends to zero.
+
+For a chosen amplitude the alternative bit probability is $(1\pm x)/2$ with $x=\tr(WC(z))$. Its relative entropy to the fair bit is at most $x^2$ by the chi-squared bound. Expose each bit before its basis state is prepared and include the tester's classical records. On a common history its conditional memory and choice kernels agree under both hypotheses, since state preparation and all tester instruments are then identical. The chain rule therefore bounds the divergence from the alternative to the null after $T$ calls by $4T e^{-0.913k}$. Early stopping can be padded by ignored calls. Processing to the decision gives a lower bound of
+\[
+        (1-2\alpha)\log((1-\alpha)/\alpha)\ge A/4 .
+\]
+Consequently $\log(T/A)\ge0.913k-\log16$. Repeating the bit argument with $W=(\eps/2)I$ gives separation $\eps$ on every state and divergence at most $T\eps^2/4$, proving the second bound.
+\end{proof}
+
+\paragraph{Scope.}
+The exponent $0.913$ improves the coefficient $\log 2$ obtained from a single vacuum coherence in \cite{Calls}. We make no optimality claim for this coefficient. The construction exploits a null containing noisy channels. This AI-assisted research note awaits independent review.
+
+\begin{thebibliography}{9}
+\bibitem{Calls} Y.-G. Yang. \emph{Testing equality with coherent light}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R082/papers/0013/main.pdf}{CC-01, R082, v1.0.0}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R044. Digit decoding for a fixed period},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R044}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Clocks and combinatorics \hfill Prior classification and reduction\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Digit decoding for a fixed period\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Every exact cover at period \(N\) permits complete local digit decoding precisely when the sum over primes of \(\min (2,\allowbreak v_{p}(N))\) is at most five. The first period admitting failure is 900.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} clocks and combinatorics, the first numerical obstruction.}\par
+\section{Hypotheses and scope}
+The multi-site unique-intersection reduction and the description of maximal decoding paths require separate proof. Existence of failure at 900 allows other successful schedules there. No error in the earlier classification is asserted.
+\section{Mathematical argument}
+For \(900=2^{2}\) times \(3^{2}\) times \(5^{2}\) the sum is six. The critical comparison is Szabo's Completing codes and the Redei property of groups, Theorem 4 and Table 1. Its cyclic group classification is prior work.
+\paragraph{The first numerical obstruction.} To reach a truncated valuation sum of six, at least three distinct primes are needed. Among products of six prime factors with at most two copies of each, the smallest is \(2^{2}\cdot 3^{2}\cdot 5^{2} = 900\). Additional powers do not lower the product. Thus all smaller positive integers have truncated sum at most five.
+\section{Evidence and reproducibility}
+The earlier SIAM locator concerned a different factorization paper. The corrected TCS reference is the primary comparison. The older proof was not independently checked in full.
+\par\noindent The full proofs appear in \texttt{R044.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Sándor Szabó. \emph{Completing codes and the Rédei property of groups}. \href{https://doi.org/10.1016/j.tcs.2006.02.002}{doi:10.1016/j.tcs.2006.02.002}.
+\end{enumerate}\endgroup
+
+\end{document}

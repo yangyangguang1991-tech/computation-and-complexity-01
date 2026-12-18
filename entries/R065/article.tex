@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R065. Adaptive single-qubit tomography in the worst case},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R065}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Quantum tomography \hfill Proposed sharp lower bound\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Adaptive single-qubit tomography in the worst case\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For every \(n\)-qubit state, require success probability at least a fixed \(1/2<s<1\) at trace distance \(0<\varepsilon\le\varepsilon_0<2/(3\pi)\). Each normalized measurement effect on one copy must be separable across its qubits. The measurement may depend on the classical history. Under these hypotheses the proposed copy complexity is \(\Theta(10^n/\varepsilon^2)\).
+\end{abstract}
+\noindent{\small\textbf{Keywords.} quantum tomography, summing the pauli costs.}\par
+\section{Hypotheses and scope}
+The proposed improvement removes the \(\sqrt{n}\) loss in the adaptive lower bound. It needs spectral control, integrability at the cutoff, conditional cancellation of scores and uniform estimates as \(\varepsilon\) tends to zero. Numerical tests of a finite ensemble do not establish these uniform estimates.
+\paragraph{Prior work and scope.} The earlier single-qubit tomography lower bound in arXiv:2507.22001 includes a square-root loss in the number of qubits. The treatment here concerns the remaining factor in the specified model.
+\section{Mathematical argument}
+Uniform Pauli design costs \(10^{n}-1\). The lower argument uses a weighted Gaussian prior, physical truncation, likelihood scores and a covariance bound. The standalone manuscript spells out these steps. The earlier adaptive lower bound already allows feedback and loses a factor \(\sqrt{n}.\)
+\paragraph{Summing the Pauli costs.} There are \(C(n,\allowbreak j)3^{j}\) phase-free words of support size \(j\). A uniform product setting matches such a word with probability \(3^{-j}\). Summing the reciprocal probabilities over nonidentity words gives \(\sum _{j\ge 1}\allowbreak C(n,\allowbreak j)9^{j} = 10^{n}-1.\) Any minimax lower bound additionally requires a statistical argument.
+\clearpage
+\section{Evidence and reproducibility}
+The dedicated paper includes spectral moments, covariance interpolation, the physical cutoff, the common likelihood reference law, conditional score cancellation and the uniform small-error argument. These analytical claims are presented for independent review.
+\par\noindent The full proofs appear in \texttt{R065.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Jayadev Acharya, Abhilash Dharmavarapu, Yuhan Liu, Nengkun Yu. \emph{Pauli measurements are not optimal for single-copy tomography}. \href{https://arxiv.org/pdf/2502.18170\#page=2}{p.~2}\enspace \href{https://arxiv.org/abs/2502.18170}{arXiv:2502.18170}.
+\item Jayadev Acharya, Abhilash Dharmavarapu, Yuhan Liu, Nengkun Yu. \emph{Pauli Measurements Are Near-Optimal for Single-Qubit Tomography}. \href{https://arxiv.org/pdf/2507.22001\#page=2}{p.~2}\enspace \href{https://arxiv.org/abs/2507.22001}{arXiv:2507.22001}.
+\item Afonso S. Bandeira, March T. Boedihardjo, Ramon van Handel. \emph{Matrix Concentration Inequalities and Free Probability}. \href{https://arxiv.org/pdf/2108.06312\#page=10}{p.~10}\enspace \href{https://arxiv.org/abs/2108.06312}{arXiv:2108.06312}.
+\end{enumerate}\endgroup
+
+\end{document}

@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={The exact price of one-way communication with an orthogonal outlier}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Local discrimination with unequal priors}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\LO}{\overline{\mathrm{LOCC}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\G}{\Delta_{\rm unif}}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\ow}{P_{\to}}
+\newcommand{\lo}{P_{\LO}}
+\newcommand{\se}{P_{\SEP}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}The exact price of one-way communication\\[.18em]with an orthogonal outlier}\\[.8em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+Suppose one maximally entangled two-qubit state is orthogonal to every other candidate, and those other candidates are equiprobable. We determine the largest additive advantage of feedback, optimizing the number and geometry of the candidates and the distinguished prior. The same maximum holds for the advantage of separable measurements. It is $0.00959450751\ldots$ and is attained by four states with two classical messages. The proof reduces arbitrary configurations to three coplanar axes spaced by $120^\circ$. We give a short radical example with gain $(35-4\sqrt{69})/185$. No assumption of orthogonality between the ordinary candidates is imposed.
+\end{abstract}
+
+\section{Model and answer}
+Identify a maximally entangled pure state with $(I\otimes U)|S\rangle$ where $|S\rangle$ is the two-qubit singlet and $U=aI-i b\cdot\sigma$ for a real unit quaternion $Q=(a,b)$. Absolute inner products of states equal absolute inner products of their representatives. The associated rotation is $R$. The parties receive one copy without additional shared entanglement. Write $\ow,\lo,\se$ for the optimal minimum-error success probability with one classical message, the supremum over finite-round local protocols, and the separable optimum, respectively.
+
+Consider $m\ge1$ ordinary labels with prior $q$ each and one distinguished label with prior $p$, where $p+mq=1$ and $p,q>0$. Its representative $Q_0$ is orthogonal to all ordinary $Q_i$. No other restrictions are imposed. Put $r=p/q$.
+
+\begin{theorem}\label{th:opt}
+For either $\lo-\ow$ or $\se-\ow$, the largest value in this model is
+\[
+ \boxed{\displaystyle f(h_*)=\frac{2h_*^2(1-h_*)(3+h_*)}
+                 {3(36-h_*^2+8h_*^4+4h_*^5+h_*^6)}} ,
+ \qquad 0.00959450750<f(h_*)<0.00959450752,
+\]
+where $h_*$ is the unique root in $(0,1)$ of
+\[
+ H(h)=108-108h-72h^2+h^3-23h^4-10h^5+2h^6+5h^7+h^8 .
+\]
+Take $m=3$ and set
+\[
+ k=\frac{3-2h_*-h_*^2}{3+h_*^2},\qquad z=\frac{2h_*}{3+h_*^2},
+ \qquad x=\frac1{1+k^2},\qquad r=\frac{k(1+k+z)}{1+k^2}.
+\]
+Use the north pole $e_3$, three equatorial unit vectors $n_j$ spaced by $120^\circ$, and
+\[
+ Q_0=(0,e_3),\qquad Q_j=(\sqrt{x},\sqrt{1-x}\,n_j)\quad(1\le j\le3).
+\]
+Two messages attain the separable optimum. No other cardinality attains the displayed maximum.
+\end{theorem}
+
+We use the one-way formula from the companion manuscripts \cite{four,variation}. For weights $w_i\ge0$ of sum one, let $a\ge b\ge c'\ge d$ be the eigenvalues of $\sum_i w_i Q_iQ_i^{\mathsf T}$. With $p_0=p$, $p_i=q$ otherwise and $g(v)=1+2\sqrt{v(1-v)}$, it reads
+\begin{equation}\label{eq:one}
+              \ow=\max_w \frac{g(a+d)}{\sum_i w_i/p_i}.
+\end{equation}
+This follows by optimizing the qubit discrimination dual after the first measurement and using the least singular value of the weighted rotation sum.
+
+A rank-one product refinement of a separable measurement has a probability distribution on pairs of unit Bloch vectors $(A,B)$ with label $i$, using the trace of each effect divided by four as mass. Completeness gives $\E BA^{\mathsf T}=0$. Its success is $\E[p_i(1-B\cdot R_i A)]$. For every real matrix $C$,
+\begin{equation}\label{eq:sep}
+     \se\le\max_{i,\,|A|=1}\big\{p_i+|(C-p_iR_i)A|\big\},
+\end{equation}
+by adding $B\cdot CA$ before the pointwise bound.
+
+\section{Reducing arbitrary ordinary states to a circle}
+When $p\ge q$, take $C=(p-q)R_0$. The two types of upper bound in \eqref{eq:sep} are both at most $p+q$. One-way discrimination of label 0 and any single ordinary label is perfect on that pair. Indeed the corresponding relative rotation has angle $\pi$, so a perpendicular input yields opposite outputs. Thus the gain vanishes. Assume $r<1$.
+
+For probability weights $v$ on the ordinary labels alone put
+\[
+       x=\min_v \lambda_{\max}\left(\sum_{i=1}^m v_i Q_iQ_i^{\mathsf T}\right),
+       \qquad s=1-x .
+\]
+All these matrices have a common null direction. If $x\le1/2$, a segment from a minimizer to one vertex gives largest eigenvalue exactly $1/2$. Then $\ow=2q$ by \eqref{eq:one} and \eqref{eq:sep} with $C=0$. If $x=1$, all ordinary states coincide up to sign, so the two-label value $p+q$ is exact even for unrestricted measurements. Assume $1/2<x<1$.
+
+At a minimizing mixture the leading eigenvalue is simple. Write $V$ for a unit eigenvector. Directional differentiation toward each vertex gives $|V\cdot Q_i|^2\ge x$, with equality for each positively weighted vertex. The vector $V$ belongs to $Q_0^\perp$. Rotate it to the scalar coordinate by a common left multiplication, choose representatives with positive scalar coordinate, and choose spatial coordinates with $Q_0=(0,e_3)$. The active ordinary representatives have the form
+\[
+      Q_j=(\sqrt{x},\sqrt{s}\,n_j),\qquad
+      n_j\perp e_3,\quad |n_j|=1,\quad \sum_j v_j n_j=0 .
+\]
+The last identity is the eigenvector equation. The origin lies either on a diameter of the active set or inside a triangle of active points, by planar Carath\'eodory. In the latter case the three circular gaps are at most $\pi$ and one is at least $2\pi/3$. Hence two active axes satisfy $n_i\cdot n_j\le-1/2$.
+
+Set $c=2x-1$, $b_0=2\sqrt{xs}$, and $r_0=s+\sqrt{xs}$. Every ordinary rotation has $A\cdot R_iA\ge c$ for unit $A$. Substituting $C=q\tau I$ with $\tau\ge0$ gives
+\[
+   \se/q\le\max\{2r+\tau,\;1+\sqrt{1+\tau^2-2c\tau}\}.
+\]
+For $r\le r_0$, choose $\tau=c$. This gives $g(x)$, already attained in \eqref{eq:one} by the minimizing ordinary mixture. For $r_0<r<1$, the two entries coincide at
+\begin{equation}\label{eq:T}
+   \tau=\frac{r(1-r)}{r-s},\qquad
+   \se/q\le U=2r+\tau=r+\frac{rx}{r-s}.
+\end{equation}
+Indeed at $\tau=0$ the second entry is larger and at $\tau=c$ the first is larger, giving a unique crossing between them.
+
+In fact we have equality in \eqref{eq:T} for \emph{every} such ensemble, using only the active axes and label 0. Let $\Pi(A)=(I+A\cdot\sigma)/2$, $A_j=n_j\times e_3$ and
+\[
+  \ell=\frac{\tau-c}{U-1},\quad b=\frac{b_0}{U-1},\qquad
+  B_j=\ell A_j+b e_3,\qquad
+  \beta=\frac{-\ell}{1-\ell},\qquad K=\frac{b}{1-\ell}.
+\]
+Then $\ell<0$, $\ell^2+b^2=1$, $0<K<1$ and $\beta A_j+(1-\beta)B_j=K e_3$. Bob measures $\Pi(\pm K e_3)$ and sends the sign. Alice uses the effects $2v_j\Pi(\pm A_j)$ with this sign and returns $j$, valid by the axis balance. Bob splits his accumulated effect into $\beta\Pi(\pm A_j)$ and $(1-\beta)\Pi(\pm B_j)$, guessing $0$ and $j$ respectively. This split is implemented by conjugating the subeffects by the inverse square root of the accumulated effect after a square-root first measurement. For $A=A_j$ the rotations satisfy $R_0 A=-A$ and $R_j A=cA-b_0 e_3$. Thus both terminal directions align with $(C-p_iR_i)A$ and attain the bound, also after simultaneous negation. Hence $\lo=\se=qU$.
+
+\section{A sharp lower bound for the one-way value}
+Continue with $r_0<r<1$. With $y=1-3s/4$ define
+\[
+ J(Y)=r+\frac{rY}{r+Y-1},\qquad D(u)=u/r+1-u .
+\]
+We claim that
+\begin{equation}\label{eq:ring}
+         \ow/q\ \ge\ \max\{g(x),J(y)\}
+\end{equation}
+and equality holds for the regular triple in Theorem~\ref{th:opt}. The first bound uses the minimizing ordinary mixture. For the second, use the two active axes separated by at least $120^\circ$ in the smaller angle. Their equal mixture has top eigenvalue $y'=(1+|x+s\, n_i\cdot n_j|)/2\in[x,y]$. Add weight $u$ on label 0 and scale the mixture by $1-u$. The bottom eigenvalue is zero and the top is $\max(u,(1-u)y')$.
+
+For any $Y\in[x,y]$ put $v=(1-u)Y$. We have
+\[
+ D(u)=A v+B(1-v),\qquad A=\frac{r+Y-1}{rY},\quad B=\frac1r,
+ \qquad \frac{g(v)}{D(u)}\le\frac1A+\frac1B=J(Y)
+\]
+by Cauchy--Schwarz. Equality occurs at $v=B^2/(A^2+B^2)$. This lies in $[1/2,Y]$, since $r\le1$ and $r\ge1-Y+\sqrt{Y(1-Y)}$ by $Y\ge x>1/2$. At this point $u\le1-v\le v$. Taking $Y=y'$ proves the second bound since $J$ decreases in $Y$. If $m=2$, the active axes must be antipodal, giving $y'=x$ and $J(x)=U$, so there is no gain.
+
+For the regular triple the value of $x$ in its construction is indeed the minimizing eigenvalue, by the scalar Rayleigh quotient and equality for uniform ordinary weights. Take arbitrary weights with pole weight $u<1$ and normalize the others to a probability distribution. Let $\alpha\ge\beta'\ge\gamma$ denote the three ordinary eigenvalues in $Q_0^\perp$. Then $\alpha\ge x$ and
+\[
+       \beta'\le3s/4.
+\]
+To see the latter, write the second moment as the outer product of the mean plus the covariance. The covariance is zero in the scalar coordinate and each unit projection of the planar random vector has range at most $\sqrt{3s}$, the triangle diameter. Its variance is at most $3s/4$ by centering at the midpoint of its range. The min--max principle on the subspace perpendicular to the mean proves the claim.
+
+The full spectrum consists of $u$ and the three eigenvalues scaled by $1-u$. If the least eigenvalue is $u$, then $a+d\ge u+(1-u)x\ge x$, giving a quotient in \eqref{eq:one} at most $qg(x)$. Otherwise
+\[
+             a+d\ge(1-u)(\alpha+\gamma)\ge(1-u)y .
+\]
+When $(1-u)y\ge1/2$, monotonicity of $g$ on $[1/2,1]$ and the Cauchy--Schwarz bound give a quotient at most $qJ(y)$. For $(1-u)y<1/2$, use $g\le2$ and $D(u)\ge D(1-1/(2y))$, so the same bound follows at $v=1/2$. This also handles $u=1$. Thus the bound controls all four weights at once.
+
+\section{Optimizing the two parameters}
+For $m\ge3$ the gain is at most
+\[
+ \frac{\min\{U-g(x),U-J(y)\}}{m+r}
+ \le\frac{\min\{U-g(x),U-J(y)\}}{3+r}.
+\]
+Both bounds are sharp together for the regular triple. Indeed
+\[
+ U-g(x)=\frac{(r-r_0)^2}{r-s},\qquad
+ U-J(y)=\frac{r(1-r)s}{4(r-s)(r-3s/4)} .
+\]
+After division by $3+r$, the first expression increases strictly on $(r_0,1)$ and the second decreases strictly. For the first, each of $(r-r_0)/(r-s)$ and $(r-r_0)/(r+3)$ increases. For the second, $r/(r-s)$, $(1-r)/(r+3)$ and $1/(r-3s/4)$ all decrease. Thus the unique optimum is where $J(y)=g(x)$.
+
+Write $k=\sqrt{s/x}\in(0,1)$ and $R=r(1+k^2)$. The equation becomes
+\[
+  R^2-(2k+3k^2/2)R+\tfrac34 k^2(1+k)^2=0 .
+\]
+The larger root is $R=k(1+k+z)$ with $z=(\sqrt{4-3k^2}-k)/4>0$.
+The smaller root is below $k+k^2$, which is $r_0(1+k^2)$. Substitution gives the maximum at fixed $k$ as
+\[
+      \frac{kz^2}{(1+z)(3+4k^2+k+kz)},\qquad k^2+2kz+4z^2=1 .
+\]
+The parametrization by $h$ in Theorem~\ref{th:opt} satisfies this conic and its $k$ decreases continuously from 1 to 0 as $h$ increases from 0 to 1. This yields exactly $f(h)$ in the statement. With $B=6(36-h^2+8h^4+4h^5+h^6)$ one gets $B^2 f'(h)=48h H(h)$. In increasing powers of $t$, the coefficients of $(1+t)^8 H(t/(1+t))$ are
+\[
+          108,\ 756,\ 2196,\ 3349,\ 2682,\ 736,\ -480,\ -432,\ -96 .
+\]
+Descartes' rule and the endpoint signs prove uniqueness of the root and maximality there. Cardinalities below four give zero, and for $m>3$ the denominator strictly decreases the attainable positive bound. Rational bisection and evaluation in \texttt{pe\_feedback\_orthogonal.py} certify the stated enclosure. This proves Theorem~\ref{th:opt}.
+
+\clearpage
+\section{A short example with radicals only}
+Take the regular triple with $x=23/26$ and use $(p,q,q,q)=(29,52,52,52)/185$. Thus $c=10/13$, $b_0=\sqrt{69}/13$, $r=29/52$, and $r>r_0$. The feedback protocol has
+\[
+ \tau=r,\qquad \ell=-11/35,\qquad b=4\sqrt{69}/35,\qquad
+ \beta=11/46,\qquad K=2\sqrt{69}/23 .
+\]
+Here $y=95/104$, $qJ(y)=4176/(49\cdot185)$ and $qg(x)=(52+4\sqrt{69})/185$. The latter is larger because $69\cdot49^2-407^2=20$. Consequently
+\[
+     \lo=\se=\frac{87}{185},\qquad
+     \ow=\frac{52+4\sqrt{69}}{185},\qquad
+     \lo-\ow=\frac{35-4\sqrt{69}}{185}>0.00958651 .
+\]
+This exceeds the uniform maximum of \cite{prev}. Theorem~\ref{th:opt} gives a lower bound for unrestricted priors and states. Its upper bound uses both orthogonality to the distinguished state and a common prior for all the others.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{prev} Yang-Guang Yang. \emph{The sharp gain from feedback in local discrimination}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R084/papers/0003/main.pdf}{R084, paper~0003}.
+\bibitem{four} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R085}{R085}. \emph{Four guesses can be necessary for one-way discrimination}.
+\bibitem{variation} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R085}{R085}. \emph{An arbitrarily small bias increases the sharp uniform feedback gain}, Section 3 and references therein.
+\end{thebibliography}
+\end{document}

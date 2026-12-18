@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R031. Balanced stabilizer-basis coverings},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{7em}
+\tolerance=2400\relax \hfuzz=0pt
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R031}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Readout and schedules \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Balanced stabilizer-basis coverings\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+If every commuting subgroup of rank \(n-1\) occurs equally often, the proposed least positive multiplicities for \(n=2,\allowbreak 3,\allowbreak 4\) and \(n\ge 5\) are 1,2,2,3. There are 378 labelled optimal schedules on three qubits.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} readout and schedules, counting extensions.}\par
+\section{Hypotheses and scope}
+The known exclusion at multiplicity one and the additional obstruction at two use different arguments. Quotienting by an isotropic subspace reduces higher dimensions. The objective counts multiplicity, with repeated bases allowed.
+\section{Mathematical argument}
+Every such subspace has three Lagrangian extensions. Double counting gives \(\lambda\) times the product of \((2^{i}+1)\) for \(i=1\) through \(n,\allowbreak\) divided by three. In the four-qubit witness the 2,295 weights occur 850, 1,360 and 85 times at values 0, 1 and 2.
+\paragraph{Counting extensions.} An isotropic subspace \(U\) of dimension \(n-1\) in a symplectic space of dimension 2n has quotient U-perp/U of dimension two. Its three binary lines give exactly three maximal isotropic extensions. Each maximal isotropic space contains \(2^{n}-1\) hyperplanes. Counting incidences from the two sides gives the required divisibility condition on schedule size.
+\clearpage
+\section{Evidence and reproducibility}
+Count incidences in both directions and check divisibility of the resulting total. For the four-qubit construction, verify the coverage of each subspace individually.
+\par\noindent The full proofs appear in \texttt{R031.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kiara Hansenne, Rui Qu, Lisa T. Weinbrenner, Carlos de Gois, Haifei Wang, Yang Ming, Zhengning Yang, Paweł Horodecki, Weibo Gao, Otfried Gühne. \emph{Optimal Overlapping Tomography}. \href{https://arxiv.org/abs/2408.05730}{arXiv:2408.05730}.
+\item Kai-Uwe Schmidt, Charlene Weiß. \emph{Packings and Steiner systems in polar spaces}. \href{https://arxiv.org/pdf/2203.06709}{arXiv:2203.06709}.
+\item Lei Xu, Tao Feng, Shikang Yu. \emph{On the nonexistence of Steiner systems in finite classical polar spaces}. \href{https://arxiv.org/pdf/2612.10412}{arXiv:2612.10412}.
+\item Michael Kiermaier, Kai-Uwe Schmidt and Alfred Wassermann. \emph{Designs in finite classical polar spaces}. \href{https://doi.org/10.1007/s10623-024-01491-x}{doi:10.1007/s10623-024-01491-x}.
+\end{enumerate}\endgroup
+
+\end{document}

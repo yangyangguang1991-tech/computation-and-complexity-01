@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R074. One full-sample side and private randomness},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.15pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R074}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-1.8ex plus -.4ex minus -.2ex}{.7ex plus .14ex}%
+ {\normalfont\large\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+ {1.5ex plus .2ex minus .1ex}{-.9em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlist[enumerate]{itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Distributed computation \hfill Mathematical result\par}
+\vspace{5pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent One full-sample side and private randomness\par}
+\vspace{5pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+With \(n\) homogeneous compressed copies on one side and \(m\) full samples on the other, unknown-state equality additionally needs nm of order at least \(D^{4}/\allowbreak (K\) \(\varepsilon ^{4}).\) Each one-sided threshold still applies.\par Assume independent entangled links to the referee, \(kq\ge2\), and full trace norm accuracy \(0<\varepsilon\le1/16384\).
+\end{abstract}
+\noindent{\small\textbf{Keywords.} distributed computation, the full-access limit.}\par
+\section{Hypotheses and scope}
+Fixed bounded error, simultaneous one-way messages and no feedback. Independent links are allowed only in the corresponding assisted model. Correlations for the necessity argument need separate verification.
+\section{Mathematical argument}
+At \(K=D^{2}\) the individual \(D/\allowbreak \varepsilon ^{2}\) thresholds imply the product condition. At \(K=D\) and \(m\) of order \(D/\allowbreak \varepsilon ^{2}\) it forces \(n\) of order \(D^{2}/\allowbreak \varepsilon ^{2}.\) Under private randomness the proposed threshold instead uses the smaller effective budget sum, of order \(D^{3}/\allowbreak \varepsilon ^{2}.\)
+\paragraph{The full-access limit.} Set \(K = D^{2}\) in \(D^{4}/\allowbreak (K\varepsilon ^{4}).\) The product threshold becomes \(D^{2}/\allowbreak \varepsilon ^{4}.\) If each side separately has at least a constant times \(D/\allowbreak \varepsilon ^{2}\) samples, multiplication already gives this bound. The product condition can impose a further constraint away from this endpoint.
+\section{Evidence and reproducibility}
+Substitute both endpoint values of \(K\) into the product condition. Identify which random choices are shared before using either private-randomness bound.
+\par\noindent The full proofs appear in \texttt{R074.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+\item Kenny Chen, Mina Doosti, Ryan Sweke, Chirag Wadhwa. \emph{Distributed Quantum Property Testing with Quantum Carrier Pigeons}. \href{https://arxiv.org/abs/2609.08864}{arXiv:2609.08864}.
+\item Mina Doosti, Ryan Sweke, Chirag Wadhwa. \emph{Distributed Quantum Property Testing with Communication Constraints}. \href{https://arxiv.org/abs/2604.05962}{arXiv:2604.05962}.
+\item Srinivasan Arunachalam, Louis Schatzki. \emph{Distributed inner product estimation with limited quantum communication}. \href{https://arxiv.org/abs/2410.12684}{arXiv:2410.12684}.
+\end{enumerate}\endgroup
+
+\end{document}

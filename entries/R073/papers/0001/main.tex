@@ -1,0 +1,451 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Rank-eight and rank-nine nonlocal stabilizer entropy}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Rank-eight and rank-nine stabilizer entropy}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\alt}{\operatorname{Alt}}
+\newcommand{\CB}{\mathrm{CB}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\av}[1]{\left\langle #1\right\rangle_{\!R}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Rank-eight and rank-nine\\[.23em]nonlocal stabilizer entropy}\\[.85em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+For an arbitrary embedding of eight Schmidt modes into a qubit register we prove a sharp compression inequality for the alternating Pauli sector. The correction to the rank-seven bound is fourteen times the product of the eight Schmidt amplitudes in our normalization. The argument decomposes a fourfold exterior product into three complementary pairs of coordinates and uses convexity on eight possible selections. For ordered Schmidt probabilities $t_0\ge\cdots\ge t_7>0$ we then prove computational-basis optimality of the second stabilizer R\'enyi entropy whenever $1/t_7\le 1/t_5+1/t_6$. The two registers may have arbitrary sizes. A separate comparison gives additional spectral families. This second step uses 276 finite certificates verifiable by integer arithmetic. In dimension sixteen, the four-body marginal of a sum of affine hyperplane wedges gives an odd-set inequality. It proves optimality for every rank-eight and every rank-nine spectrum on two four-qubit registers.
+\end{abstract}
+
+\section{The orbit problem}
+
+Let $\PP_n=\{I,X,Y,Z\}^{\otimes n}$. For a unit vector $\psi$ on $n_A+n_B$ qubits put
+\[
+ F(\psi)=2^{-(n_A+n_B)}\sum_{P\in\PP_{n_A},\,Q\in\PP_{n_B}}
+        \langle\psi|P\otimes Q|\psi\rangle^4,\qquad
+ \mathcal M_2(\psi)=-\log_2 F(\psi).
+\]
+We use the convention of \cite{LOH}. Suppose $\psi$ has Schmidt rank eight and squared Schmidt amplitudes $t_0\ge\cdots\ge t_7>0$. Write $\mu_i=\sqrt{t_i}$. Its ordered computational representative is $\psi_{\CB}=\sum_{i=0}^7\mu_i |i\rangle|i\rangle$, with leading zero bits as needed. Set $z_i=t_i-t_{i+1}$ for $0\le i<7$ and $z_7=t_7$.
+
+\begin{theorem}\label{th:main}
+On an arbitrary qubit bipartition supporting the eight Schmidt vectors on each side, the identity
+\begin{equation}\label{eq:main}
+ \min_{U,V}\mathcal M_2((U\otimes V)\psi)=\mathcal M_2(\psi_{\CB})
+\end{equation}
+holds if
+\begin{equation}\label{eq:tail}
+ \frac1{t_7}\le\frac1{t_5}+\frac1{t_6}.
+\end{equation}
+The minimum is over all complex local unitaries on the given registers. The same identity holds under either of the following conditions.
+\begin{align}
+ &z_7\ge z_6,\qquad
+ z_0z_2z_5z_6\le z_0z_2(z_7^2-z_6^2)+z_0z_5^2 z_6,\label{eq:larger}\\
+ &z_1=0,\qquad z_0 z_2=0.\label{eq:ties}
+\end{align}
+\end{theorem}
+The first five probabilities can be arbitrary subject to ordering and normalization in \eqref{eq:tail}. The condition includes all spectra with $t_6=t_7$ and an open region with all eight probabilities distinct. For example, take probabilities proportional to $(18,16,14,12,10,8,6,4)$. Condition \eqref{eq:larger} also includes $z_7\ge z_6$ with $z_2\le z_5$. Condition \eqref{eq:ties} includes $t_0=t_1=t_2$ or $t_1=t_2=t_3$ irrespective of the tail.
+
+\paragraph{Relation to earlier work.}
+This is a partial result on Conjecture~1 of Sierant \cite{S} and problem E27 in \cite{E27}. Sierant proves the conjecture for dyadic staircases and ranks at most six on arbitrary registers. Xiao \cite{Xiao} gives a computer-assisted proof at rank seven on arbitrary registers. Kang \cite{Kang} treats the full case of two three-qubit registers, using a determinant correction, Hodge duality and a finite comparison for the alternating overlap. We obtain the same correction in all ambient dimensions at rank eight. The proof uses the Pauli frame and rank-seven compression theorem of \cite{S} and a random choice of coordinates in an exterior square. Our overlap comparison uses Sierant's occupation inequalities and works with all eight modes at once. We do not assume the conclusions of \cite{Xiao,Kang}. Sections~\ref{sec:sixteen} and~\ref{sec:nine} prove computational-basis optimality without spectral conditions at ranks eight and nine on two four-qubit registers. They use the eight-form from Appendix~C of \cite{S}. The unrestricted rank-eight case in larger registers remains open.
+
+\section{The alternating Pauli sector}
+
+Padding the shorter register by leading $|0\rangle$ states preserves $F$, since each added qubit contributes the factor $(1^4+1^4)/2=1$. Every unitary on the original register extends by the identity, and padding preserves the sorted labels. It therefore suffices to consider equal registers of dimension $d=2^n\ge8$.
+
+Write $D=\operatorname{diag}(\mu_0,\ldots,\mu_7,0,\ldots,0)$, $N=UDU^\dagger$ and
+\[
+ W=d^{-2}\sum_{P\in\PP_n}P^{\otimes4},\qquad
+ \Pi=W\alt_4,\qquad A=(d/4)\Pi,\qquad M=\Lambda^4 N .
+\]
+Here $\alt_4$ is the orthogonal antisymmetrizer. We use the standard normalization in which increasing wedges of distinct basis vectors are orthonormal. The fourth powers remove all Pauli phases, so $W$ is an orthogonal projection. It commutes with $\alt_4$ and $\Pi$ is also an orthogonal projection. We work with $A$ on $\Lambda^4\C^d$ and use
+\[
+ L=\tr(AM^2),\qquad B=\tr(AMAM),\qquad p=\prod_{i=0}^7\mu_i.
+\]
+These quantities depend on $U$. In the notation of Sierant, $c_F(N^2)=4L/d$ and $Q_{(1^4)}(N)=16B/d^2$.
+
+By the paired reduction of \cite[Lemma 1 and Corollary 1]{S}, it suffices to bound
+$G_\mu(U)=F((U\otimes\overline U)\psi_{\CB})$ by $G_\mu(I)$. Indeed, for $U_4=U^{\otimes4}$ and $X_U=(D^{1/2})^{\otimes4}U_4^\dagger W U_4(D^{1/2})^{\otimes4}$, taking fourth powers of the Pauli expectations gives
+\[
+ F((U\otimes\overline V)\psi_{\CB})=d^2\tr(X_U X_V)
+ \le\sqrt{G_\mu(U)G_\mu(V)}
+\]
+by Hilbert--Schmidt Cauchy--Schwarz. Transposing a Pauli on the second register changes at most its sign. A principal external input is \cite[Proposition 2]{S}, which gives
+\begin{equation}\label{eq:red}
+ G_\mu(U)\le 7\Big(\sum_i t_i^2\Big)^2-6\sum_i t_i^4+72L+96B,
+\end{equation}
+with equality at $U=I$.
+
+For an increasing four-set $a\subseteq\{0,\ldots,7\}$ let $u_a$ denote the exterior product of the indicated columns of $U$ and let $m_a=\langle u_a,A u_a\rangle$. Then
+\begin{equation}\label{eq:overlap}
+ L=\sum_a m_a\prod_{i\in a}t_i.
+\end{equation}
+In computational coordinates $m_a=m^0_a$, the indicator of XOR zero, by \cite[Eq.~(39)]{S}. We call those sets planes. Diagonal Pauli signs remove every nonplane wedge. On a plane, the Pauli average gives equal magnitudes on its $d/4$ translates, since translations stabilizing the plane act by even permutations. Two planes have overlapping images precisely when parallel. Among the first eight labels the fourteen planes are paired into seven parallel complementary pairs, so
+\begin{equation}\label{eq:cb}
+ L_{\CB}=\sum_{a:\,m_a^0=1}\prod_{i\in a}t_i,\qquad B_{\CB}=L_{\CB}+14p.
+\end{equation}
+Indeed each diagonal plane entry of $A$ is one, and each parallel pair has off-diagonal entries of modulus one.
+
+\begin{theorem}[Rank-eight compression]\label{th:comp}
+For every positive semidefinite $N$ of rank at most eight in dimension $d=2^n\ge8$, with eigenvalues $\mu_0,\ldots,\mu_7$ padded by zeros, one has
+\[
+ B\le L+14p.
+\]
+The constant is sharp in every such dimension.
+\end{theorem}
+For $d=8$ this is $Q_{(1^4)}(N)\le c_F(N^2)/2+(7/2)\det N$ as in \cite{Kang}. Theorem~\ref{th:comp} imposes no tail condition.
+
+\section{Proof of the compression inequality}
+
+We first state two consequences of the occupation theory of \cite{S}. If $x$ is a unit vector and $n_x$ is the orthogonal projection onto $x\wedge\Lambda^3 x^\perp$, then
+$\Pi n_x\Pi=(4/d)\Pi$ by \cite[Theorem 17]{S}. Since $\|\Pi n_x\|^2=\|\Pi n_x\Pi\|$, one obtains
+\begin{equation}\label{eq:star}
+ \langle w,Aw\rangle\le\|w\|^2
+ \qquad\big(w\in x\wedge\Lambda^3 x^\perp\big).
+\end{equation}
+By \cite[Theorem 22, Eq.~(C43)]{S}, one also has
+\begin{equation}\label{eq:triangle}
+ \langle w,Aw\rangle\le\|w\|^2
+ \qquad\big(w\in\Lambda^4 T,\ \dim T\le7\big).
+\end{equation}
+
+\begin{lemma}\label{lem:choose}
+Let $\omega$ be any complex two-form supported on at most eight modes. Write
+$\Psi=\omega\wedge\omega/2$ and $\gamma=\|\omega^{\wedge4}/24\|$. Then
+\[
+ \langle\Psi,A\Psi\rangle\le\|\Psi\|^2+6\gamma.
+\]
+\end{lemma}
+\begin{proof}
+Unitary congruence puts the skew coefficient matrix into two-dimensional blocks. Thus in some orthonormal basis we can write $\omega=\sum_{i=1}^4 s_i f_i$, where $f_i=e_{2i-1}\wedge e_{2i}$ and $s_i\ge0$. Zero blocks are allowed. One way to see the normal form is to use the antilinear map $v\mapsto H\bar v$ of a skew matrix $H$. Its square is $-HH^\dagger$. On each positive eigenspace of $HH^\dagger$ it is a scaled antiunitary, taking a unit vector to an orthogonal vector by skew symmetry. Removing such orthogonal pairs gives the stated blocks.
+
+The six coordinates of $\Psi$ on the orthonormal wedges $f_i\wedge f_j$ for $i<j$ are $c_{ij}=s_i s_j$. Index them by the edges of the complete graph on four vertices. The three pairs of opposite edges are
+\[
+ (12,34),\qquad (13,24),\qquad (14,23).
+\]
+In each pair $(e,e')$, independently put the full coefficient $c_e+c_{e'}$ on edge $e$ with probability $c_e/(c_e+c_{e'})$, and otherwise put it on $e'$. Set the unused coordinate to zero. For a zero sum choose either edge and put zero there. The resulting random four-form $Z$ has expectation $\Psi$.
+
+Each choice of three edges has no disjoint pair. It is either a star or a triangle. For a star the selected wedges all contain a common basis vector, so \eqref{eq:star} applies. For a triangle they are supported on six basis vectors, so \eqref{eq:triangle} applies. Using $A\succeq0$ and convexity,
+\[
+ \langle\Psi,A\Psi\rangle\le\mathbb E\langle Z,AZ\rangle
+ \le\mathbb E\|Z\|^2
+ =\sum_{(e,e')}(c_e+c_{e'})^2
+ =\|\Psi\|^2+6s_1s_2s_3s_4.
+\]
+The last product is $\gamma$ by exterior expansion.
+\end{proof}
+
+\subsection{The Pauli frame}
+
+We spell out the normalization of the exterior-square frame of \cite[Appendix B.3]{S}. Let $\RR$ be the real Pauli strings from $\{I,X,Z,XZ\}^{\otimes n}$ with $R^T=-R$. Use
+\[
+ \av{g}=\frac2d\sum_{R\in\RR}g(R),\qquad
+ \omega_R=\sum_{i<j}R_{ij}e_i\wedge e_j,\qquad
+ \Omega_R=\omega_R\wedge\omega_R/2
+\]
+in the computational basis. The total weight of this sum is $d-1$.
+
+\begin{lemma}\label{lem:frame}
+One has $A=\tfrac13\av{|\Omega_R\rangle\langle\Omega_R|}$. If $V$ is any $d$ by eight isometry and $r=V^\dagger R\overline V$, then
+$\av{|r_{ij}|^2}=1$ for each $i<j$.
+\end{lemma}
+\begin{proof}
+For all real Pauli strings, including the symmetric ones, the normalized vectors
+$\phi_R=d^{-1/2}\sum_{ij}R_{ij}|i\rangle|j\rangle$ form an orthonormal basis. They are simultaneous eigenvectors of the $P\otimes P$ for $P\in\PP_n$ with pairwise distinct sign patterns, since the commutation characters of distinct strings differ. Therefore the range of $W$ is spanned by the orthonormal $\phi_R\otimes\phi_R$. After alternating, only skew strings survive. The alternating projection of $\phi_R\otimes\phi_R$ is $8\Omega_R/(\sqrt{24}\,d)$, as each of the three pairings of a four-set occurs eight times with its Pfaffian sign. Multiplying the resulting sum of rank-one operators by $d/4$ proves the frame identity. Finally the skew $\phi_R$ alone form an orthonormal basis on $\Lambda^2\C^d$. The squared coefficient of the wedge of columns $i,j$ of $V$ against $\phi_R$ is $2|r_{ij}|^2/d$. Parseval gives the stated sum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:comp}]
+Let $V$ be an isometry giving $N=V\operatorname{diag}(\mu_0,\ldots,\mu_7)V^\dagger$. Define
+\[
+ \omega'_R=(\Lambda^2N)\omega_R,\qquad
+ \Psi_R=M\Omega_R=\omega'_R\wedge\omega'_R/2.
+\]
+The form $\omega'_R$ is supported on the range of $V$. In that basis its skew matrix is
+$\operatorname{diag}(\mu)\,r\,\operatorname{diag}(\mu)$, with $r=V^\dagger R\overline V$. Consequently
+$\|(\omega'_R)^{\wedge4}/24\|=p\,|\Pf r|$. This follows directly by expanding the top exterior power on the eight modes, also when some $\mu_i$ vanish. The frame identity and Lemma~\ref{lem:choose} imply
+\begin{align}
+ B-L
+ &=\tr\big(AM(A-I)M\big)
+   =\tfrac13\av{\langle\Psi_R,(A-I)\Psi_R\rangle}\notag\\
+ &\le 2p\,\av{|\Pf r|}.\label{eq:pf}
+\end{align}
+The skew compression $r$ has four singular values $\sigma_i\in[0,1]$ counted once from each repeated pair. Thus
+\[
+ |\Pf r|=\prod_{i=1}^4\sigma_i
+ \le\left(\frac{\sum_i\sigma_i^2}{4}\right)^2
+ \le\frac14\sum_{i<j}|r_{ij}|^2.
+\]
+We used $\sum_i\sigma_i^2=\sum_{i<j}|r_{ij}|^2\le4$. Taking the weighted sum in Lemma~\ref{lem:frame} bounds $\av{|\Pf r|}$ by $\binom82/4=7$. This proves the inequality. Equation~\eqref{eq:cb} attains it at positive $p$.
+\end{proof}
+
+\section{Eight-mode overlap comparison}
+
+Fix the eight columns of the isometry, with label set $I=\{0,\ldots,7\}$. The following inequalities on $m_a\ge0$ are independent of the ambient dimension.
+\begin{align}
+ \sum_{a\supseteq J}m_a&\le1
+      &&(|J|=3),\label{eq:triples}\\
+ \sum_{a\subseteq H}m_a&\le1
+      &&(|H|=5),\label{eq:five}\\
+ \sum_{\substack{a\subseteq H\\i\in a}}m_a&\le2
+      &&(|H|=6,\ i\in H).\label{eq:six}
+\end{align}
+All lower-case $a$ in these sums range over four-sets of $I$. Equation~\eqref{eq:triples} follows from the exact three-body marginal of \cite[Eq.~(C40)]{S} after dropping completions outside the given frame. Equations~\eqref{eq:five} and \eqref{eq:six} are the degree and five-vertex matching rows of \cite[Proposition 10, Eq.~(C39)]{S}, applied to each six-subframe. The factor $4/d$ there is absorbed in our definition of $m_a$. Write the resulting 280 inequalities as $C m\le b$.
+
+For a nondecreasing four-tuple $q=(q_0,q_1,q_2,q_3)$ of labels, abbreviate it by its four digits, let $\nu_j(q)$ count the occurrences of $j$, and put
+\[
+ v_q(a)=\prod_{k=0}^3\max\{0,|a\cap\{0,\ldots,q_k\}|-k\},
+ \qquad d_q=v_q\cdot(m-m^0).
+\]
+Expansion of \eqref{eq:overlap} gives
+\begin{equation}\label{eq:expansion}
+ L-L_{\CB}=\sum_q d_q\frac{\prod_{k=0}^3 z_{q_k}}
+                                      {\prod_{j=0}^7\nu_j(q)!}.
+\end{equation}
+Indeed $t_i=\sum_{j=i}^7 z_j$. In assigning the four labeled occurrences of $q_k$ to distinct factors $t_i$, the earlier choices all lie in the current prefix. The number of available factors at step $k$ is therefore $|a\cap\{0,\ldots,q_k\}|-k$ provided the assignment has not failed. The factorials remove labels of repeated variables.
+
+\begin{lemma}[Finite comparison]\label{lem:finite}
+For any $m\ge0$ satisfying \eqref{eq:triples}--\eqref{eq:six}, all $d_q$ are nonpositive except possibly for
+\[
+ 0166,\quad 0266,\quad 1166,\quad 1266,\quad 0256.
+\]
+The remaining rows obey
+\begin{align}
+ d_{ij66}+d_{ij77}&\le0 &&(ij=01,02,11,12),\label{eq:pair}\\
+ 2d_{0256}+d_{0277}&\le0,\qquad
+ 2d_{0256}+d_{0556}\le0.\label{eq:mixed}
+\end{align}
+\end{lemma}
+\begin{proof}
+The verification uses nonnegative integer combinations of the 280 inequalities. For each target $v$, either an individual row $v_q$ or a linear combination in \eqref{eq:pair}--\eqref{eq:mixed}, the certificate supplies integers $\ell>0$ and $w\ge0$ satisfying
+\begin{equation}\label{eq:dual}
+ w^\mathsf T C\ge\ell v,\qquad w^\mathsf T b=\ell(v\cdot m^0).
+\end{equation}
+Since $m\ge0$, these imply $\ell v\cdot m\le w^\mathsf T C m\le w^\mathsf T b$. The supplied verifier checks \eqref{eq:dual} by integer arithmetic, with the complete target list reconstructed from the definition. Section~\ref{sec:check} specifies the data and the checks.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Under \eqref{eq:ties} each potentially positive term in \eqref{eq:expansion} has a zero factor, proving $L\le L_{\CB}$. Otherwise suppose \eqref{eq:larger} holds. For each prefix $ij$ in \eqref{eq:pair}, use the part with factor $z_6^2$ of the $ij77$ term to offset the $ij66$ term. The factorials in \eqref{eq:expansion} agree within each pair. This leaves the nonnegative factor $z_7^2-z_6^2$ on the four nonpositive rows $d_{ij77}$.
+
+The only remaining contribution that might be positive is from $0256$. Combine it with the unused part of $0277$ and with $0556$. The resulting sum is
+\[
+ z_0z_2z_5z_6\,d_{0256}
+ +\frac{z_0z_2(z_7^2-z_6^2)}2\,d_{0277}
+ +\frac{z_0z_5^2 z_6}2\,d_{0556}.
+\]
+If $d_{0256}\le0$ all terms are nonpositive. Otherwise \eqref{eq:mixed} and \eqref{eq:larger} show that the sum is nonpositive. This proves $L\le L_{\CB}$ in the second case too. Finally \eqref{eq:tail} implies \eqref{eq:larger} since
+\[
+ t_7(t_5+t_6)\ge t_5t_6
+ \quad\Longleftrightarrow\quad z_7^2\ge z_6(z_5+z_6).
+\]
+No division by a possibly vanishing gap is used.
+
+Theorem~\ref{th:comp} now gives $B\le L+14p\le B_{\CB}$. Equations~\eqref{eq:red} and \eqref{eq:cb}, the paired reduction and the padding argument complete the proof. In particular the optimal purity in the stated families is
+\[
+ 7\Big(\sum_i t_i^2\Big)^2-6\sum_i t_i^4
+ +168\sum_{a:\,m_a^0=1}\prod_{i\in a}t_i+1344\,p .
+\]
+\end{proof}
+
+\section{Verification and scope}\label{sec:check}
+
+Each subset is indexed by its eight-bit mask with bit $i$ corresponding to label $i$. Use increasing mask order for the 70 columns of $C$. For the rows visit all masks in increasing order. Emit \eqref{eq:triples} on a three-set, \eqref{eq:five} on a five-set, and \eqref{eq:six} on a six-set in increasing order of $i\in H$. This gives $56+56+168=280$ rows. The computational vector $m^0$ is reconstructed by XOR.
+
+There are $\binom{11}4=330$ possible tuples and 275 nonzero coefficient rows. We check 270 of these individually and six combined comparisons for the remaining five. In \texttt{spectrum\_e27\_dual.json} each key is the four-digit tuple or the exact linear combination to be checked. Its value consists of $\ell$ followed by alternating zero-based indices and positive integer multipliers for the nonzero entries of $w$. The largest $\ell$ is $5{,}239$ and the largest multiplier is $59{,}800$. All $276\cdot71=19{,}596$ comparisons in \eqref{eq:dual} pass. The search used linear programming. Verification requires only the Python standard library and the integer data.
+
+Place the verifier beside the JSON file and run Python 3.10 or later with assertions enabled.
+\begin{center}
+ \texttt{python verify\_spectrum\_e27.py}
+\end{center}
+
+The compression proof applies to every spectrum of rank at most eight, including zero amplitudes and arbitrary extra modes. The overlap proof gives sufficient conditions for the rank-eight orbit problem. A positive coefficient allowed by the linear relaxation does not imply a physical counterexample. This AI-assisted paper has not undergone external peer review.
+
+\clearpage
+\section{A pair bound in dimension sixteen}\label{sec:sixteen}
+
+We now assume $d=16$ and derive an additional occupation inequality. It will settle the five remaining coefficients from Lemma~\ref{lem:finite} on these registers. Sierant's eight-form in \cite[Appendix C, Eq.~(C6)]{S} is particularly useful in this dimension. We compute its first four marginals directly.
+
+Complete the eigenvectors of $N$ to an arbitrary orthonormal frame $u_0,\ldots,u_{15}$, and extend $m_a=\langle u_a,A u_a\rangle$ to all four-sets. For an index set $H$ and a prescribed subset $J\subseteq H$, write
+\[
+ m_J(H)=\sum_{\substack{a\subseteq H,\ |a|=4\\J\subseteq a}}m_a,\qquad
+ m(H)=m_{\varnothing}(H).
+\]
+
+\begin{lemma}[Odd sets for a fixed pair]\label{lem:odd}
+Take any pair $E$ and any set $S$ disjoint from $E$ of odd size $s$. Then
+\begin{equation}\label{eq:odd}
+ m_E(E\cup S)\le (s-1)/2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the standard basis indexed by the binary labels in $\mathbb F_2^4$. Define
+\[
+ \Theta=\sum_{\Delta}e_\Delta\in\Lambda^8\C^{16},
+\]
+where the sum is over the thirty affine hyperplanes and every wedge is written in increasing order. For the $r$-body marginal $\tau_r$ we use the normalization
+\[
+ \langle u_J,\tau_r u_J\rangle
+ =\sum_{\substack{|T|=8\\T\supseteq J}}
+                    |\langle u_T,\Theta\rangle|^2
+ \quad (|J|=r).
+\]
+It can be defined by summing the rank-one forms on the contractions of $\Theta$ by an orthonormal basis of $\Lambda^{8-r}\C^{16}$. This sum is basis independent by unitarity on the contracted factor. In the computational basis the entry indexed by $J,K$ is the signed sum over all common completions $B$ of size $8-r$ disjoint from both, with sign the product of the sorting signs of $(J,B)$ and $(K,B)$.
+
+The first four marginals satisfy
+\begin{equation}\label{eq:theta}
+ \tau_1=15 I,\qquad\tau_2=7I,\qquad\tau_3=3I,\qquad
+ \tau_4=I+2A .
+\end{equation}
+Indeed, two distinct affine hyperplanes intersect in at most four points, so the first three marginals are diagonal. A point, pair or triple spans affine dimension $0$, $1$ or $2$, respectively. An affine subspace of dimension $j$ lies in $2^{4-j}-1$ hyperplanes by counting nonzero linear functionals annihilating its direction. The fourth diagonal is three on planes and one on other four-sets.
+
+For an off-diagonal entry at $r=4$, common completion by $B$ forces the two hyperplanes to intersect exactly in the plane $B$. The two remaining four-sets must therefore be distinct translates of $B$. Conversely, for two distinct parallel planes exactly the other two cosets of their common direction are possible completions. Each sorting sign for joining parallel planes is positive. In the increasing order on their union, identify the eight positions with binary labels $0,\ldots,7$ by projecting the three-dimensional affine space to its three pivot bits in descending significance. Row reduction of a direction basis from most significant bit to least gives these bits and preserves lexicographic order, since the highest differing bit of two points must be a pivot. The four positions of either plane then have XOR zero and even sum. Moving them to the front uses that sum minus $0+1+2+3$ transpositions. This proves the sign assertion. As the computational matrix of $A$ has entry one on parallel planes, including equality, and zero otherwise, \eqref{eq:theta} follows.
+
+Put $M_E=m_E(E\cup S)$. For $0\le k\le s$ define the nonnegative weights
+\[
+ w_k=\sum_{\substack{|T|=8,\ |T\cap E|=1\\|T\cap S|=k}}
+                       |\langle u_T,\Theta\rangle|^2.
+\]
+The indicator of exactly one hit in $E$ equals
+$|T\cap E|-2\mathbf 1_{\{E\subseteq T\}}$. Using \eqref{eq:theta} gives
+\begin{align*}
+ \sum_k w_k &= 2\cdot15-2\cdot7=16,\\
+ \sum_k k w_k &= s(2\cdot7-2\cdot3)=8s,\\
+ \sum_k\binom k2 w_k
+ &=2\cdot3\binom s2-2\left(\binom s2+2M_E\right)
+ =4\binom s2-4M_E .
+\end{align*}
+In the last equality every pair of $S$ gives one four-body marginal with $E$. For odd $s$, the consecutive integers $(s-1)/2$ and $(s+1)/2$ bracket no integer strictly between them. Hence
+\[
+ 0\le\sum_k\left(k-\frac{s-1}2\right)\left(k-\frac{s+1}2\right) w_k
+ =4(s-1)-8M_E .
+\]
+This proves \eqref{eq:odd} for every complex frame.
+\end{proof}
+
+\begin{theorem}\label{th:eightfull}
+For every rank-eight spectrum on two registers of at most four qubits each, the ordered computational representative minimizes $\mathcal M_2$ over all local unitaries.
+\end{theorem}
+\begin{proof}
+It suffices to work in dimension sixteen by padding. Use Lemma~\ref{lem:finite} for the 270 individual coefficient rows. We prove the five others individually. For $H_j=\{0,\ldots,j-1\}$ one has
+\[
+ v_{ij66}\cdot m=
+ 2\sum_{\substack{0\le k\le i,\ 0\le l\le j\\ k\ne l}} m_{\{k,l\}}(H_7),
+ \qquad ij=01,02,11,12.
+\]
+In fact the first two factors in $v_{ij66}$ choose the ordered pair, and the last two count the two orders of the remaining labels. Every term $m_{\{k,l\}}(H_7)$ is at most two by Lemma~\ref{lem:odd} with $s=5$. In the first eight computational labels a pair lies in three planes and exactly one contains the omitted label seven, giving equality on $H_7$.
+
+For the last row,
+\[
+ v_{0256}\cdot m=\sum_{l=1}^2\big(m_{\{0,l\}}(H_7)+m_{\{0,l\}}(H_6)\big).
+\]
+Indeed after choosing $0,l$ there are two orders for the remaining indices if both belong to $H_6$, and one if label six is present. The $H_7$ terms sum to at most four. The $H_6$ terms sum to at most
+\[
+ m_{\{0\}}(H_6)+m_{\{0,1,2\}}(H_6)\le2+1=3
+\]
+by \eqref{eq:six} and \eqref{eq:triples}. The computational planes in $H_6$ are $0123$, $0145$, and $2345$, so the bound is attained. Thus every coefficient in \eqref{eq:expansion} is nonpositive. The compression inequality of Theorem~\ref{th:comp} and the reduction \eqref{eq:red} give the conclusion.
+\end{proof}
+
+\section{All rank-nine spectra in dimension sixteen}\label{sec:nine}
+
+Assume $d=16$. Write $t_0\ge\cdots\ge t_8>0$ for the nine Schmidt probabilities and $\mu_i=\sqrt{t_i}$. We keep the definitions of $A,M,L,B$ from Section~2 with nine nonzero eigenvalues in $N$. Put $p_8=\prod_{i=0}^7\mu_i$.
+
+\begin{theorem}\label{th:nine}
+In dimension sixteen every positive semidefinite $N$ of rank nine satisfies
+\begin{equation}\label{eq:ninecomp}
+ B\le L+14p_8.
+\end{equation}
+On two four-qubit registers the ordered computational representative minimizes $\mathcal M_2$ for every rank-nine spectrum.
+\end{theorem}
+
+\subsection{Occupations of a nine-dimensional subspace}
+
+Let $P=H_9=\{0,\ldots,8\}$ and $Q$ the complementary seven indices. In the full frame, the sum over four-sets containing a fixed triple is one by \cite[Eq.~(C40)]{S}. Summing over triples gives the totals for a prescribed pair, a single index, and the empty set as $7$, $35$, and $140$, respectively. For example the pair total is $(16-2)/2=7$ since each completion contributes twice.
+
+Inclusion and exclusion on $Q$ gives, for $i\in P$,
+\begin{align}
+ m(P)&=140-7\cdot35+\binom72\,7-\binom73+m(Q)=7+m(Q)\le14,\label{eq:totalnine}\\
+ m_{\{i\}}(P)&=35-7\cdot7+\binom72-\sum_{\substack{J\subset Q\\|J|=3}}m_{J\cup\{i\}}\le7 .
+ \label{eq:singlenine}
+\end{align}
+For $m(Q)\le7$ use the five-set bound \eqref{eq:five} on all $\binom75$ five-sets and count each four-set three times. The totals $14$ and $7$ are attained by the first nine computational labels and any $i<8$, since a plane cannot contain label eight and three labels below it.
+\begin{proof}[Proof of \eqref{eq:ninecomp}]
+Let $V$ now have nine columns and put $r=V^\dagger R\overline V$ as before. A skew matrix of order nine has rank at most eight. Consequently Lemma~\ref{lem:choose} applies to $\omega'_R=(\Lambda^2N)\omega_R$ even though the ambient subspace has nine dimensions. Write $\omega_r$ for the two-form with skew matrix $r$. Its fourth exterior power divided by $24$ has coordinates $\Pf r_J$ over the nine eight-sets $J\subset P$. Scaling the modes by $\mu_i$ multiplies each such coordinate by at most $p_8$, so
+\[
+ \|(\omega'_R)^{\wedge4}/24\|\le p_8\,\|\omega_r^{\wedge4}/24\|.
+\]
+Let the four singular values of $r$ counted once per pair be $s_1,\ldots,s_4$, adding zeros as needed. In a congruence basis the arithmetic--geometric mean inequality gives
+\[
+ \|\omega_r^{\wedge4}/24\|=\prod_{j=1}^4 s_j
+ \le\frac16\sum_{j<k}s_j^2s_k^2
+ =\frac16\|\omega_r\wedge\omega_r/2\|^2 .
+\]
+The last squared norm is $\sum_{a\subset P,\,|a|=4}|\Pf r_a|^2$. Each term is a squared coefficient of $\Omega_R$ on $u_a$, and has weighted sum $3m_a$ by Lemma~\ref{lem:frame}. Thus $\av{\|\omega_r^{\wedge4}/24\|}\le m(P)/2\le7$. The trace identity in \eqref{eq:pf} and Lemma~\ref{lem:choose} give \eqref{eq:ninecomp}. The first nine computational labels attain equality.
+\end{proof}
+
+
+\subsection{The weighted comparison}
+
+\begin{proof}[Proof of the orbit assertion in Theorem~\ref{th:nine}]
+Put $t=t_8$, $s_i=t_i-t\ge0$ for $0\le i<8$, and $s_J=\prod_{i\in J}s_i$ with empty product one. The four-set expansion on $P$ gives
+\begin{equation}\label{eq:shift9}
+ L=\sum_{j=0}^3 t^{4-j}\sum_{\substack{J\subseteq H_8\\|J|=j}}s_J m_J(P)
+ +\sum_{\substack{a\subseteq H_8\\|a|=4}}s_a m_a.
+\end{equation}
+The four upper bounds on $m_J(P)$ for $j=0,1,2,3$ are $14,7,3,1$. The first two are \eqref{eq:totalnine} and \eqref{eq:singlenine}. The pair bound follows from Lemma~\ref{lem:odd} with $s=7$ and the triple bound follows from the full-frame marginal by retaining only completions in $P$. For every $J$ used here the computational value attains the corresponding bound. Indeed all the completing planes lie in $H_8$ and are exactly the planes through the indicated subset in the affine three-space. The last sum in \eqref{eq:shift9} is at most the computational value by the coefficient comparison proved in Theorem~\ref{th:eightfull}, applied to $s_0\ge\cdots\ge s_7\ge0$. No normalization of this shifted vector is needed and zeros are allowed by the polynomial proof.
+
+This gives $L\le L_{\CB}$ without any tail assumption. The computational value of $B$ is $L_{\CB}+14p_8$, since no plane uses the ninth label. Equation~\eqref{eq:ninecomp} and the paired reduction with \eqref{eq:red} now give the result. The optimal purity is
+\[
+ 7\Big(\sum_{i=0}^8 t_i^2\Big)^2-6\sum_{i=0}^8 t_i^4
+ +168\sum_{a\subseteq H_8:\,m_a^0=1}\prod_{i\in a} t_i +1344p_8
+\]
+where the sum runs over the fourteen four-element planes.
+\end{proof}
+
+The dimension-sixteen conclusions use the first 270 individual comparisons of Lemma~\ref{lem:finite} and the odd-set proof above. The six combined comparisons are needed only for our wider ambient-dimension result. The first four marginals in \eqref{eq:theta} are specific to dimension sixteen. We do not obtain the unrestricted rank-eight theorem in larger dimensions, or the unrestricted orbit theorem at ranks ten and above.
+\paragraph{Additional verification.}
+The independent script \texttt{verify\_spectrum\_theta.py} builds all thirty affine hyperplanes. It forms each marginal as a sparse integer matrix including the wedge signs and checks \eqref{eq:theta} on $3{,}640{,}656$ entries, including implicit zeros. It also checks the five new coefficient identities on all seventy columns and the 93 computational occupation counts needed in \eqref{eq:shift9}. These checks supplement the proofs.
+\begin{thebibliography}{9}
+\bibitem{LOH}
+L.~Leone, S.~F.~E.~Oliviero and A.~Hamma.
+\emph{Stabilizer R\'enyi entropy}.
+Phys.\ Rev.\ Lett.\ \textbf{128}, 050402 (2022). \hx{2106.12587}.
+\bibitem{S}
+P.~Sierant.
+\emph{Spectral geometry of nonlocal stabilizer entropy}.
+\hx{2609.13106v2} (2026).
+\bibitem{Xiao}
+H.~Xiao.
+\href{https://github.com/heming-xiao/rank-seven-stabilizer-entropy}{\emph{Exact nonlocal stabilizer R\'enyi entropy at Schmidt rank seven}}.
+
+\bibitem{Kang}
+D.~Kang.
+\href{https://github.com/d3741141-arch/e27-stabilizer-entropy/tree/ff624a7b6064d9c28dafb3b33159e1b925f694f1}{\emph{Computational-basis optimality of nonlocal stabilizer entropy for two three-qubit registers}}.
+Research manuscript, version 0.3.
+\bibitem{E27}
+Open Problems in Quantum Mechanics for AI Agents.
+\href{https://open-quantum-problems.vercel.app/p/E27}{E27, Computational-basis optimality of nonlocal stabilizer entropy}.
+Problem statement and progress catalogue.
+\end{thebibliography}
+\end{document}

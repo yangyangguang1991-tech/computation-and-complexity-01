@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R038. A shared one-step transition kernel},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R038}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Readout and schedules \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent A shared one-step transition kernel\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For the common doubly stochastic three-axis kernel the optimum avoidance radius is bracketed by 0.87753559 and 0.87753560. Approximate stay, forward and reverse probabilities are 0.188702, 0.641346 and 0.169952.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} readout and schedules, a principal-minor identity.}\par
+\section{Hypotheses and scope}
+The displayed kernel is rounded. The finer isolation claim and uniqueness up to reversal require the local curvature and root certificates. The objective is word avoidance. It differs from fastest mixing.
+\section{Mathematical argument}
+Remove a target from the joint chain. The sum of the principal cofactors is the characteristic derivative. A transitive cyclic kernel attains the comparison. Rational Bernstein subdivision excludes the lower endpoint and a rational trial point supplies the upper endpoint.
+\paragraph{A principal-minor identity.} For a square transition matrix \(P,\allowbreak\) differentiate \(\operatorname{det}(xI-P)\) by multilinearity in the rows. Differentiating row \(i\) replaces it by the ith unit row, leaving its principal cofactor. The derivative is the sum of the characteristic polynomials of the matrices obtained by deleting a common row and column. This identity does not require diagonalizability.
+\clearpage
+\section{Evidence and reproducibility}
+The independent bound uses a 40-leaf rational Bernstein exclusion near 0.87753559. The rounded candidate gives about 0.877535592342322. Higher precision requires its own root enclosure.
+\par\noindent The full proofs appear in \texttt{R038.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \href{https://arxiv.org/abs/2611.23827}{arXiv:2611.23827}.
+\item Stephen Boyd, Persi Diaconis and Lin Xiao. \emph{Fastest Mixing Markov Chain on a Graph}. \href{https://doi.org/10.1137/s0036144503423264}{doi:10.1137/s0036144503423264}.
+\item Mishel George, Rushabh Patel, Francesco Bullo. \emph{The Meeting Time of Multiple Random Walks}. \href{https://arxiv.org/abs/1806.08843}{arXiv:1806.08843}.
+\item Brecht Verbeken, Vincent Ginis. \emph{The eigenvalue region of doubly stochastic matrices near roots of unity}. \href{https://arxiv.org/abs/2611.35235}{arXiv:2611.35235}.
+\end{enumerate}\endgroup
+
+\end{document}

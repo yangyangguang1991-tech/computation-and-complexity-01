@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,fancyhdr,xcolor,microtype}
+\usepackage[margin=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{RGB}{18,45,68}
+\definecolor{teal}{RGB}{0,99,96}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={Yang-Guang Yang}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Computation and Complexity\quad / \quad First edition}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\fancyfoot[R]{\small\thepage}
+\raggedbottom\setlength\parindent{0em}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\quad}
+\newcommand{\arxiv}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\heading}[1]{{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}{\small Yang-Guang Yang\quad $\cdot$\quad First edition\quad $\cdot$\quad CC BY 4.0\par}\medskip}
+\newcommand{\record}{\href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R002}{R002}, \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R004}{R004}, \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R006}{R006}}
+\hypersetup{pdftitle={Positive clocks and greedy sampling}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\heading{Positive clocks and greedy sampling}
+\section{Positive clocks and public precedents}
+An independent exponential clock at each vertex supplies the processing order for a greedy maximal independent set. At a disjoint union, the choices are independent. At a join, the child with the minimum clock wins and blocks every other child. Its probability is its total rate divided by the global rate. Within that child the minimum time is independent of the order, by the exponential race law and memorylessness. A common rescaling preserves its internal law.
+
+\lead{\href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R002}{R002}}Fairfax-Ball's \href{https://github.com/jfairfaxball-348/Inverse-Greedy/blob/147660f8b53ffdd412417ba9282a605c4c31b507/proof/JOIN_COGRAPHS.md}{cograph construction at commit 147660f} already handles uniform output. For a target proportional to products of positive vertex activities, partition functions multiply at unions and add at joins. Rescale child totals to their partition functions at each join. This proves the weighted construction by induction. With equal rates, uniformity at a join requires uniform children and equal ratios of vertex count to number of maximal sets. At a union the law must factor. The separate $P_4$ simplex statement concerns arbitrary strictly positive laws.
+
+\lead{\href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R004}{R004}}The \href{https://github.com/jfairfaxball-348/Inverse-Greedy/blob/9d9287177e4c9fd96099d9d429c698c4537142f8/proof/P5_APPROXIMATE_UNIFORMITY.md}{five-vertex calculation at 9d92871} is reproduced, including the rate family. For positive path rates $a,b,c,d,e$, equality of the masses of $\{1,4\}$ and $\{2,4\}$ forces $a>b$. Indeed splitting by the first vertex gives their difference times the sum of rates as
+\[
+              \frac{ad}{c+d+e}-\frac{bd}{d+e}+
+                \frac{d(a-b)}{a+b}.
+\]
+It is negative if $a\le b$. Reflection gives $e>d$. But output $\{2,4\}$ requires the independent races $T_2<T_1$ and $T_4<T_5$, of joint probability below $1/4$. Uniformity is impossible. At $(1,1,t,1,1)$ the variation distance is $t(3t+10)/(4(t+2)(t+4))$, tending to zero. We assign no novelty to this fact or the minimal obstruction.
+
+\lead{\href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R006}{R006}}In $C_{3k}$ the three periodic perfect dominating sets have success probabilities whose product is at most $3^{-3k}$. For each set success is equivalent to each center winning its disjoint three-vertex neighborhood. Multiplying the three products gives the product over all vertices of the center rate divided by the sum on its neighborhood. Apply arithmetic-geometric mean to each denominator. One probability is at most $3^{-k}$. The count $m_n$ satisfies $m_n=m_{n-2}+m_{n-3}$ with $m_3,m_4,m_5=3,2,5$ by counting cyclic gaps of two or three (equivalently the trace of the companion matrix). At $n=6,7,8$ one has $m_n<3^{n/3}$, and $3^{-2/3}+3^{-1}<1$ propagates the bound for larger $n$. Thus total variation is at least $1/m_{3k}-3^{-k}$ for $k\ge2$. The \href{https://github.com/jfairfaxball-348/Inverse-Greedy/blob/9d9287177e4c9fd96099d9d429c698c4537142f8/proof/C6_TV_GAP.md}{same $4/45$ bound on $C_6$}, a \href{https://github.com/jfairfaxball-348/Inverse-Greedy/blob/127fad9f64c93879e43524d52b23d24a020cece1/proof/P6_TV_SHARPENING.md}{stronger path bound} and \href{https://github.com/jfairfaxball-348/Inverse-Greedy/blob/b8788ce4ef563602285b0aee8acf3750360f7946/proof/S042_FAST_PAIR_AND_ORBITS.md}{star coronas} are credited to Fairfax-Ball. No general priority conclusion follows from these commit dates.
+
+\end{document}

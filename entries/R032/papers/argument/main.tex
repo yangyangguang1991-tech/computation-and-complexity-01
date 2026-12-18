@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R032. Sharp endpoints for random coverage},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R032}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Readout and schedules\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R032}{R032}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Sharp endpoints for random coverage\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+Take \(m\) distinct r-site supports with independent uniform q-ary settings across sites and trials. For fixed \(q,\allowbreak r\) and \(m\) tending to infinity, the endpoint constants multiplying ln \(m\) are \(q^{r-1}/\allowbreak (-\ln (1-1/\allowbreak q))\) and \(1/\allowbreak (-\ln (1-q^{-r})).\)
+\end{abstract}
+\noindent\textbf{Keywords.} readout and schedules, the disjoint-support endpoint.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}How many settings do random local measurements require?}
+The sharp threshold of arbitrary interaction topology, finite sample risk, and periodic chains\par
+Abstract\par
+Given \(m\) distinct \(r\) sites for support, each site and each group is randomly selected from \(q\) operations uniformly. It is desired that all \(q^{r}\) operation combinations across each support appear at least once. In the experiment, \(q=3\) corresponds to \(X,\allowbreak Y,\allowbreak\) and \(Z,\allowbreak\) which are three local Pauli axes; in classic combination tests, \(q\) is the number of values for each parameter. We study the case where overlaps between supports are allowed for full coverage.\par
+\par\smallskip{\centering\noindent \(A=q^{r-1}\allowbreak / \ln (q/\allowbreak (q-1)),\allowbreak B=1\allowbreak / [-\ln (1-q^{-r})].\)\par}\smallskip
+Fix any integers \(q\ge 2\) and \(r\ge 1.\) Along the support family sequence for each \(m\to \infty ,\allowbreak\) for any fixed \(\varepsilon >0,\allowbreak\) if \(N\le (A-\varepsilon )\) ln \(m,\allowbreak\) the coverage probability approaches 0. If \(N\ge (B+\varepsilon )\) ln \(m,\allowbreak\) the coverage probability approaches 1. Both constant endpoints can be achieved. Using \(r-1\) sites' support families yields A, and pairwise disjoint support families yield \(B\).\par
+For \(q=3,r=2\) the endpoints are \(3/\ln(3/2)\) and \(1/\ln(9/8)\). For the deterministic \(13\times8\) array extension and the constraints at lengths 19 and 20 see \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R030/papers/argument/main.tex}{R030, the section on unique extension}.\par
+\subsection*{\raggedright\color{ink}The distribution held fixed}
+All logarithms in the asymptotic constants are natural. Each site and trial receives an independent uniform symbol. The extremization is over the geometry of the specified supports, with their number fixed. Allowing optimization of the single-draw distribution would define a different collection problem.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}Quantifiers for extreme value problems and existing works}
+Let \(H\) be a finite simple \(r\)-uniform hypergraph. Its vertices are sites and its \(m\) edges are the requested supports. In each of \(N\) independent rows, assign independent uniform symbols to the sites. Fix an ordering of each edge. Success means that each edge has seen every ordered symbol tuple. This is a coverage requirement. The precision of an estimate obtained from the measurements also depends on the number of observations.\par
+Write \(T(H)\) for the first successful row count. As \(m\to\infty\), what are the smallest and largest possible first-order constants for \(T(H)/\ln m\)? The bounds hold for every sequence of such hypergraphs. Two explicit families converge in probability to the endpoints \(A\) and \(B\). A single threshold for intermediate structures requires the stated additional hypotheses.\par
+The results also quantify the adjustments for a prescribed success probability and the integer row grid. Hansenne et al. relate two-body tomography to deterministic covering arrays. Meagher and Stevens describe graph covering arrays through homomorphisms. Here the supports are specified in advance, and we study the time until a random design covers all of them.\par
+For related Pauli sampling questions, see Chandramouli et al., \emph{Covering the Pauli Observables}, and Hansenne et al., \emph{Optimal Overlapping Tomography}.\par
+
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Two support families that reach the boundary}
+Write \(p=1/\allowbreak q,\allowbreak b=-\ln (1-p).\) For an edge and a specific symbol combination, the probability that \(N\) rows fail to hit is \((1-p^{r})^{N}.\) The union bound gives a failure probability at most \(m\allowbreak q^{r}\allowbreak (1-p^{r})^{N}.\) Immediately prove that any topology has an upper bound of \(B\).\par
+Pairwise disjoint edges\par
+Let \(d=q^{r}\). The failure probability of an edge is given by inclusion-exclusion, with the first term being \(d(1-1/\allowbreak d)^{N},\allowbreak\) and the absolute values of the remaining terms being \(O((1-2/\allowbreak d)^{N}).\) The constant depends only on \(q\) and \(r\). Since the disjoint edges are independent, the probability of success on an integer subsequence of \(N[-\ln (1-1/\allowbreak d)]-\ln (dm)\to t\) tends to \(\exp (-\exp (-t)).\) This also yields the first-order constant \(B\).\par
+Edges that use \(r-1\) sites\par
+Additionally, \(m\) sites each belong to exactly one edge. There are \(K=q^{r-1}\) symbol combinations, and the number of rows \(W_{1},\allowbreak \ldots ,\allowbreak W(K)\) follows a uniform multinomial distribution. Given the division of these rows, each leaf site samples independently within each group. Let \(h(w)\) be the probability that all \(q\) symbols occur in \(w\) independent uniform draws.\par
+\[h(w)=\sum_{j=0}^q(-1)^j\binom qj(1-j/q)^w,\qquad \Pr(\text{success})=\mathbb E\prod_a h(W_a)^m.\]
+Use \(0^0=1\). Each \(W_a/N\) converges in probability to \(1/K\). If \(\liminf N/\ln m>K/b\), then with high probability all core groups exceed \(\ln m/b\) by a fixed positive multiple of \(\ln m\). A union bound over missing leaf symbols tends to zero. If \(\limsup N/\ln m<K/b\), in any fixed group a leaf misses the specified symbol with sufficient probability that the conditional chance of at least one failure tends to one. Thus \(A=K/b\). Pointwise strict inequalities do not suffice in the critical window.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Critical window for shared core}
+Let \(r\ge 2\) and \(K=q^{r-1}\) be fixed. Take \(N\) as an integer such that \((N/\allowbreak K-\ln \allowbreak m/\allowbreak b)/\allowbreak \sqrt{N}\to x.\) Let \(Z\) be a K-dimensional centered Gaussian vector, and let the covariance matrix be \(I/\allowbreak K-11^{T}/\allowbreak K^{2},\allowbreak\) where 1 is a full column vector. \(Z\) supports itself on a hyperplane with zero sum of coordinates.\par
+\par\smallskip{\centering\noindent \(P(\) successful ) \(\to\allowbreak P(\min _{a}\allowbreak Z_{a} > -x).\)\par}\smallskip
+Several central limit theorems imply the joint convergence of \((W_{a}-N/\allowbreak K)/\allowbreak \sqrt{N}.\) If all \(W_{a}\ge \ln \allowbreak m/\allowbreak b+\eta \sqrt{N}\) have a false positive probability at most Kqm \(\exp (-b\) min \(W_{a}),\allowbreak\) it tends to zero. If there is \(W_{a}\le \ln \allowbreak m/\allowbreak b-\eta \sqrt{N},\allowbreak\) the probability that all leaves show a specified symbol is at most \(\exp (-m\allowbreak \exp (-bW_{a})),\allowbreak\) also tending to zero. First let \(m\to \infty ,\allowbreak\) then let \(\eta \downarrow 0.\) Each Gaussian coordinate has no atoms at the specified boundaries, hence the preceding identity holds.\par
+For \(x\le 0,\allowbreak\) the right-hand side is zero, since the sum of all coordinates is zero. The critical window width for matching is a constant setting, while the window width for shared cores is on the order of \(\sqrt{\ln m}\). In the two-body case, if there are \(h\) fixed centers, each center connects to a group of \(m\) leaves, and the same upper and lower estimates can be applied to hq cores simultaneously. The centers are independent of each other, and the limit is the hth power of the single-center limit.\par
+These distributions refer to the probability of measuring all outcomes when the random schedule is regenerated multiple times. The formula retains the correlation between multiple targets sharing the same site under the same settings.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Linear programming with a finite sample}
+Each edge \(e\) has at most \(r\) sites. The sites are independent with fixed symbol distributions, and rows are independent and identically distributed. Count the tuple frequencies on \(e\) across the \(N\) rows to obtain its joint type \(Q\). Retain exactly the positive-probability types on which the edge fails its requirement, for example because some word appears fewer than twice. Discard successful types and zero-probability types. On one binary site with one row, both possible outcomes fail a requirement to see both letters, so their total failure probability is one.\par
+For each nonempty \(U\subseteq e\) and projected type \(\tau\), let \(p(U,\tau)\) be its multinomial probability in \(N\) rows. Introduce one nonnegative variable for each positive-probability failure type \((e,Q)\). Omit successes and zero-probability types. The maximum value \(F\) of their sum is sought, subject to the constraint that the total load of each \((U,\allowbreak \tau )\) does not exceed \(p(U,\allowbreak \tau ).\) The load is the sum of the variables where all \(e\supseteq U\) and \(Q\) project onto \(\tau\) on \(U\). The full edge itself is also included in the constraint.\par
+\[\frac{F}{F+2^r-1}\le\Pr(\text{at least one edge fails})\le\min(1,F).\]
+\(F=0:\allowbreak\) the lower bound is zero. This holds for any finite topology and \(N\). When locality and the alphabet are fixed, the number of joint types is at most a constant power of \((N+1),\allowbreak\) and the scale of the linear program is polynomial in \(N\) and the number of edges. If the site distribution is rational, the capacities can be expressed exactly as rational numbers.\par
+For a bipartite graph, establish capacity arcs from the source to the left-end node and its single-point type, and the corresponding right-end node is connected to the sink. Each bad joint type adds an arc between the corresponding left and right nodes, with a capacity equal to its joint probability. Parallel arcs can be merged. The maximum flow yields \(F,\allowbreak\) as well as a verifiable minimum cut.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}Why do these capacity control methods fail to detect risks properly?}
+The dual of linear programming assigns a non-negative weight \(y\) to each \((U,\allowbreak \tau ),\allowbreak\) and requires the sum of weights of nonempty projections of each bad \((e,\allowbreak Q)\) to be at least one.\par
+If an edge fails, all its projections occur. Sum the weights of the actual projections to obtain the upper bound indicator of failure, then take the expectation and minimize it to obtain \(P(\) failure \()\le F.\)\par
+Take the optimal value \(f\) in the reverse direction. Let \(I(e,\allowbreak Q)\) be the corresponding type of indicator, \(Z=\sum_{(e,Q):p(e,Q)>0} f(e,Q)I(e,Q)/p(e,Q)\) and \(E\allowbreak Z=F\) follows. When the two edges do not intersect, the indicators are independent. When they intersect, \(U,\allowbreak\) the inconsistent edge types result in a product of zero. When they are consistent, \(\tau ,\allowbreak\) the probability of intersection equals the product of the probabilities of the two events divided by \(p(U,\allowbreak \tau ).\)\par
+To prove the final identity, fix all row records on \(U\). Records of the same edge type can be obtained by permuting rows, so the conditional probability of each event depends only on the type. Two events are pairwise disjoint at sites other than \(U,\allowbreak\) and they are conditionally independent. This also covers the case where both edges are identical or one edge contains the other.\par
+Group overlapping pairs by their nonempty common coordinates \(U\) and common projected type \(\tau\). For a cell of positive probability let \(L_{U,\tau}\) denote its load. The additional second moment is at most \(\sum_{U,\tau:p(U,\tau)>0} L_{U,\tau}^2/p(U,\tau)\le\sum_{U,\tau}L_{U,\tau}\le(2^r-1)F\). Each variable enters at most \(2^r-1\) cells.\par
+\par\smallskip{\centering\noindent \(E\allowbreak Z^{2} \le F^{2}+(2^{r}-1)F,\allowbreak P(Z>0) \ge (E\allowbreak Z)^{2}\allowbreak / E\allowbreak Z^{2}\).\par}\smallskip
+The lower bound is obtained using the Cauchy inequality. The generalization for a single type shares the second-order moment method with the classical mutual coverage lemma. The fractional coverage is related to the work on fractional expectation thresholds.\par
+Liu, Yassaee and Verdú, Sharp bounds for mutual covering Frankston, Kahn, Narayanan and Park, Thresholds versus fractional expectation-thresholds\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Any selected site in an arbitrary overlapping family}
+The following proof establishes the universal lower bound A. The key is to mark a node on almost every edge, so that the degree of each common subset at various levels passing through it is controlled. For a nonempty proper subset \(S,\allowbreak\) the degree \(d(S)\) is the super-edge count containing \(S\). Write \(j=r-|S|\) and \(\gamma (j)=(9/\allowbreak 20)\cdot 2^{1-j}.\) A subset of \(d(S)>m^{1-\gamma (j)}\) is called a high-degree subset.\par
+The high-degree subsets of size \(r-j\) have at most \(C(r,\allowbreak j)m^{\gamma(j)}\) elements, since the sum of the degrees of all such subsets is \(C(r,\allowbreak j)m.\) If each node of an edge lies within some high-degree subset of that edge, a minimal covering set of \(k\) subsets is chosen. Here \(k\ge 2.\) Each selected subset has at least one private vertex, since otherwise it could be deleted. Choose one such vertex for each selected subset. These \(k\) vertices are distinct.\par
+These \(k\) private sites are distinct from each other. Each subset misses at least \(k-1\) additional private sites, hence the number of missing sites is \(j\ge k-1.\) For a fixed \(k\) and the size of each subset, the number of possible coverings is \(O_{r}(m^{k\gamma (k-1)}).\) The union of a set of subsets determines the entire edge, so this also serves as an upper bound on the number of edges.\par
+\par\smallskip{\centering\noindent \(k\gamma (k-1)=(9/\allowbreak 20)k\cdot 2^{2-k} \le 9/\allowbreak 10\allowbreak (k\ge 2).\)\par}\smallskip
+Therefore, at most \(O_{r}(m^{9/\allowbreak 10})\) edges lack suitable labels. For the remaining edges, select a vertex outside every high-degree proper subset of the edge. Assign all vertices a uniformly independent coloring of color \(r\). The probability that a labeled vertex on an already labeled edge is colored with color \(r,\allowbreak\) while the other colors are distinct and used up before color \(r-1\) is \((r-1)!/\allowbreak r^{r}.\) Thus, there exists an \(r\)-partite subhypergraph retaining at least a constant proportion, and the labeled positions are uniform across the last subset.\par
+This step requires only that \(r\) be constant, while the independent variable \(m\) can tend to infinity. The number of vertices, degree distribution, and overlap patterns can vary depending on \(m\).\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}A joint distribution that causes missed detections}
+Track only whether a fixed symbol occurs, writing the binary site indicators as 1 or 0. The \(r\) coordinates under the original one-row law \(P\) are independent Bernoulli(p). On the retained r-partite subfamily construct an auxiliary law \(Q\). The first \(r-1\) indicators remain independent with law Bernoulli(p). When they all equal 1 force the last one to equal 0, and otherwise draw it independently with law Bernoulli(p). \(Q\) never generates the all-1 pattern.\par
+\par\smallskip{\centering\noindent \(J=D(Q\Vert P)=p^{r-1}\allowbreak b,\allowbreak A=1/\allowbreak J.\)\par}\smallskip
+Here, \(D\) represents the relative entropy defined in natural logarithm. The marginal distribution of the unmarked subsets is the same as \(P\). For the marked proper subset \(S,\allowbreak\) let \(j=r-|S|\) be denoted. Only when all other coordinates are 1, does the success rate of the marked coordinate become \(p(1-p^{j}).\) Let \(d(x\Vert p)\) represent the binary relative entropy; it is obtained from the conditional relative entropy formula\par
+\par\smallskip{\centering\noindent \(D(Q\) at the edge of \(S\allowbreak \Vert P\) at the edge of \(S\) ) / \(J=d(p(1-p^{j})\Vert p)/\allowbreak (p^{j}\allowbreak b) < \gamma (j).\)\par}\smallskip
+If \(q\ge 3,\allowbreak\) then \(p\le 1/\allowbreak 3.\) Using ln \(t\le t-1,\allowbreak\) we obtain \(d(x\Vert p)\le (x-p)^{2}/\allowbreak [p(1-p)],\allowbreak\) then with \(b\ge p+p^{2}/\allowbreak 2,\allowbreak\) the ratio on the right side is at most \(p^{j}/\allowbreak [(1-p)(1+p/\allowbreak 2)]\le (9/\allowbreak 7)3^{-j},\allowbreak\) and strictly less than \(\gamma (j).\)\par
+If \(q=2,\allowbreak\) let \(f(x)=d((1-x)/\allowbreak 2\Vert 1/\allowbreak 2).\) Within \(|x|<1,\allowbreak f(x)=\sum_{l}\allowbreak x^{2l}/\allowbreak [2l(2l-1)],\allowbreak\) the sum starts from \(l=1,\allowbreak\) and can be derived from a logarithmic series. Therefore, \(f(x)/\allowbreak x^{2}\) is increasing, and the \(j\) ratio is at most \(2^{1-j}\) times the first one. The first one is \((3/\allowbreak 2)\log _{2}3-2<2/\allowbreak 5,\allowbreak\) because \(3^{5}<2^{8}\). The binary case is also strictly less than \(\gamma (j).\)\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}Proof of the universal lower bound}
+Inductively prove a stronger conclusion. When \(N\le (1/\allowbreak J-\varepsilon )\ln \allowbreak m,\allowbreak\) with probability tending to one, at least one edge fails the full 1 pattern. Due to the monotonicity of the number of settings, only the integer part of the boundary is needed, and \(0<\varepsilon <1/\allowbreak J.\) When \(r=1,\allowbreak\) each site is independent, and \(m(1-p)^{N}\to \infty\) is thus.\par
+For any subsequence, choose a subsequence such that ln \(\Delta /\allowbreak \ln \allowbreak m\) converges, and \(\Delta\) is the maximum vertex degree. If the limit is 1, select a node with degree \(\Delta .\) On the rows where the node exhibits the specified symbol, remove the \(\Delta\) edges after removing that node to form a simple \((r-1)\) consistent hypergraph. The remaining nodes remain independent and uniform. The number of retained rows has law \(\operatorname{Bin}(N,p)\). By concentration, with probability tending to one this number is at most \((1/(p^{r-2}b)-\varepsilon^\prime)\ln\Delta\) for some fixed \(\varepsilon^\prime>0\). The induction hypothesis then gives failure with probability tending to one.\par
+If the limit is less than 1, then \(\Delta \le m^{1-\eta},\allowbreak\) where \(\eta >0.\) For the family of \(r\)-subsets above, assign the same empirical type of denominator \(N\) to every edge, approximating \(Q\) and keeping the all-ones cell at zero. On the finite alphabet, round the counts on the support of \(Q\) so that their sum is \(N\). For any fixed nonempty projection \(S,\allowbreak\) the type probability is \(\exp (-N\allowbreak D_{s}+o(N)),\allowbreak\) and \(D_{s}\) is the corresponding relative entropy of the edge. This directly follows from the factorial formula for multiple coefficients, with a fixed number of projections.\par
+Assign the same weight to all retained edges, and take the minimum value of the projection probabilities across all occurrences divided by the number of edges where the projection occurs. It satisfies all capacity constraints of the linear programming problem. The number of retained edges is at least \(c_{r}m\). The total weight allowed under the full edge constraint is at least \(c_{r}m\allowbreak \exp (-\mathrm{NJ}+o(N))\to \infty .\) The degree of any true subset without a marker is at most \(\Delta\) and \(D_{s}=0,\allowbreak\) allowing a total weight of at least \(m^{\eta +o(1)}.\) The degree of the remaining true subsets is at most \(m^{1-\gamma (j)}\) and \(D_{s}/\allowbreak J<\gamma (j),\allowbreak\) and the total weight also diverges as a positive power of \(m\).\par
+Therefore, \(F\to \infty .\) The lower bound of the second moment implies that the missed detection probability approaches 1. Any subsequence has a subsequence that achieves the same probability limit, so the conclusion for the original sequence holds. Together with the already proven upper bound on the union and the two families that reach the bound, both directions of the extreme value problem are established.\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}Continuous thresholds for double regular bipartite graphs}
+Now take \(r=2\) and \(q=3\). Assume that the bipartite graph has no isolated vertices, and all vertices on the same side have the same degree, while the degrees on the two sides may differ. The number of edges is \(m,\allowbreak\) and the number of vertices on each side is \(L\le R.\) If ln \(L/\allowbreak \ln \allowbreak m\to a,\allowbreak\) then the first-order threshold for the success probability is \(N=K(a)\ln \allowbreak m\). If \(N/\ln m\) remains below \(K(a)\) by a fixed positive amount, success tends to zero. If the ratio remains above it by a fixed positive amount, success tends to one.\par
+\par\smallskip{\centering\noindent Write \(c=\ln (9/\allowbreak 8),\allowbreak b=\ln (3/\allowbreak 2),\allowbreak d(u)=d(u\Vert 1/\allowbreak 3),\allowbreak H(u)=d(u)+bu,\allowbreak a_{0}=d(1/\allowbreak 4)/\allowbreak c\approx 0.139381.\)\par}\smallskip
+\par\smallskip{\centering\noindent \(a\ge a_{0}\) at \(K(a)=1/\allowbreak c.\allowbreak 0\le a<a_{0}\) at \(K(a)=1/\allowbreak H(u),\allowbreak\) where \(a=d(u)/\allowbreak H(u),\allowbreak 1/\allowbreak 4<u\le 1/\allowbreak 3.\)\par}\smallskip
+\(H\) attains a unique minimum value \(c\) at 1/4, which can be verified by differentiation. At [1/4,1/3], \(d\) strictly decreases to zero, and \(H\) strictly increases inside the interval; therefore, the root is unique.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Exponent of the number of small side sites a & \(K(a),\allowbreak\) the number of settings for each ln \(m\)\\
+\(0\) & \(7.398910\)\\
+\(0.01\) & \(7.882992\)\\
+\(0.05\) & \(8.299221\)\\
+\(0.10\) & \(8.461372\)\\
+\(0.139381\ldots\) and above & \(8.490187\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Complete bipartite graphs realize values of a throughout [0,1/2], so every leading constant between the two universal endpoints is attainable.\par
+The dual regular result also applies to many sparse graphs, such as matching corresponding to \(a=1\).\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}Both sides of the double regular formula}
+For the upper bound put \(N=k\ln m\), suppressing integer rounding. For \(a\ge a_0\) use the union bound over the \(m\) edges. For \(0<a<a_0\) take the corresponding cutoff \(u\). The count \(W\) of a specified symbol at a vertex on the smaller side has distribution \(\operatorname{Bin}(N,1/3)\). The probability that some such count is below \(uN\) is at most \(L\exp(-Nd(u)+o(N))\). For the remaining vertices, the expected number of edges missing the given pattern is at most \(m\,\mathbb E[\mathbf 1_{\{W\ge uN\}}e^{-bW}]\). Grouping by empirical frequencies gives exponent \(-N\min_{x\ge u}H(x)=-NH(u)\) for the expectation inside this bound. Both bounds vanish for \(k>K(a)\). A union bound covers the nine possible patterns.\par
+If \(a=0\) and \(k>K(0),\allowbreak\) choose \(u,\allowbreak\) which is slightly less than 1/3, so that \(H(u)>1/\allowbreak k\) and \(d(u)>0,\allowbreak\) then the same estimation can be used.\par
+Next consider \(k<K(a).\) When \(a>0\) choose for each edge a joint type avoiding 11. Set the small-side proportion of 1 to \(u\). For rows with small-side value 0, draw the large-side entry independently according to Bernoulli(1/3). This gives large-side proportion \(v=(1-u)/\allowbreak 3\) and joint relative entropy \(H(u).\) If \(a\ge a_{0}\) take \(u=1/\allowbreak 4.\) Use the same integer approximation of this type for every edge.\par
+When all variables receive the same weight, the allowed total flow equals the minimum of the following three values: \(m\) times the joint probability, \(L\) times the probability of the small side type, and \(R\) times the probability of the large side type. This stems from the double regular degree \(m/\allowbreak L\) and \(m/\allowbreak R.\) The first two terms involve exponents \(1-kH(u)>0\) and \(a-kd(u)>0\) respectively. Due to \(R\ge \sqrt{m},\allowbreak\) the third term also diverges. Indeed, \(2/\allowbreak 9\le v\le 1/\allowbreak 4,\allowbreak d(v)\le 1/\allowbreak 18<c/\allowbreak 2,\allowbreak\) and \(k<1/\allowbreak c\) hold true. Thus, \(F\to \infty .\) If \(a=0,\allowbreak\) then the degree of any point on the small side, \(m/\allowbreak L=m^{1-o(1)},\allowbreak\) and its star subgraph provides a lower bound.\par
+\phantomsection\label{sec:argument-12}
+Godbole, Skipper and Sunley analyze upper bounds and Poisson approximations for covering arrays. Moura, Raaphorst and Stevens study the variable-strength setting. The covering-time viewpoint also arises in the structured coupon collector problem of Falgas-Ravry, Larsson and Markström.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Sebastian Raaphorst. \emph{Variable strength covering arrays}. \href{https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/OOU/TC-OOU-23684.pdf\#page=74}{Section 2.2.4, p. 42}.
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \href{https://arxiv.org/abs/2611.23827}{arXiv:2611.23827}. \href{https://arxiv.org/pdf/2611.23827}{Full text}.
+\item Sebastian Raaphorst. \emph{Variable strength covering arrays}. \href{https://data2.archives.ca/obj/thesescanada/vol2/OOU/TC-OOU-23684.pdf}{Full text}.
+\item Victor Falgas-Ravry, Joel Larsson and Klas Markström. \emph{Speed and concentration of the covering time for structured coupon collectors}. \href{https://arxiv.org/pdf/1601.04455}{arXiv:1601.04455}.
+\item Karen Meagher. \emph{Covering arrays on graphs: qualitative independence graphs and extremal set partition theory}. \href{https://arxiv.org/abs/math/0701553}{arXiv:math/0701553}. \href{https://www.site.uottawa.ca/~lucia/grads/karen/KarenThesis.pdf}{Full text}. \item Karen Meagher and Brett Stevens. \emph{Covering arrays on graphs}. \href{https://doi.org/10.1016/j.jctb.2005.03.005}{doi:10.1016/j.jctb.2005.03.005}. \item K. Hansenne et al. \emph{Optimal overlapping tomography}. \href{https://arxiv.org/abs/2408.05730}{arXiv:2408.05730}.
+\item A. P. Godbole, D. E. Skipper and R. A. Sunley. \emph{t-Covering arrays: upper bounds and Poisson approximations}. \href{https://doi.org/10.1017/S0963548300001905}{doi:10.1017/S0963548300001905}.
+\item Lucia Moura, Sebastian Raaphorst and Brett Stevens. \emph{Upper bounds on the sizes of variable strength covering arrays using the Lovász local lemma}. \href{https://arxiv.org/abs/1901.05386}{arXiv:1901.05386}.
+\end{enumerate}\endgroup
+\end{document}

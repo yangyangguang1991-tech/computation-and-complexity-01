@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R103. The sharp fourth moment of a two-local Pauli sum},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R103}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Quantum error correction \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent The sharp fourth moment of a two-local Pauli sum\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Let \(p\ge 3,\allowbreak n=p+1\) and \(H\) be a nonzero traceless real combination of one- and two-site Pauli terms. For normalized trace \(\tau\) the stated upper bound on \(\tau (H^{4})/\allowbreak \tau (H^{2})^{2}\) is \((15n^{2}-63n+68)/\allowbreak (n(n-1)).\)
+\end{abstract}
+\noindent{\small\textbf{Keywords.} quantum error correction, a three-qubit equality example.}\par
+\section{Hypotheses and scope}
+The identity coefficient is excluded. The diagonal example gives sharpness. Controlling noncommuting terms and identifying every equality case require the coefficient-compression proof.
+\section{Mathematical argument}
+
+\paragraph{A three-qubit equality example.} Let \(H\) equal the sum of the three \(Z\) operators and their three pair products. If the sum of the three eigenvalue signs is \(s,\allowbreak\) then \(H\) has eigenvalue \(s+(s^{2}-3)/\allowbreak 2.\) The spectrum is 6 once, \(-2\) three times and zero four times. The normalized second and fourth moments are 6 and 168, so the ratio is 14/3. Substituting \(n = 4\) into the bound gives the same value.\par \par\paragraph{Application to code extension.} The two applications concern one bit flip at an unknown site and an arbitrary error on one qubit, respectively. The first list contains the identity and the single-site \(X\) operators. The second contains the identity and all single-site \(X,Y,Z\) operators. The extension bounds require purity for the relevant list. Correctable codes may have coincident error images. The fixed two-body fourth-moment inequality itself requires no purity assumption.\par
+\section{Evidence and reproducibility}
+Enumerate the eight computational basis states and their eigenvalues. Normalize both moments by eight before dividing the fourth moment by the square of the second.
+\par\noindent The full proofs appear in \texttt{R103.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Bowei Liu. \emph{Rank-two scalar compressions and the dimension threshold for a correctable qubit}. \href{https://arxiv.org/abs/2612.14414}{arXiv:2612.14414}.
+\item Daniel Gottesman. \emph{Stabilizer Codes and Quantum Error Correction}. \href{https://arxiv.org/abs/quant-ph/9705052}{arXiv:quant-ph/9705052}.
+\item Ashley Montanaro, Tobias J. Osborne. \emph{Quantum boolean functions}. \href{https://arxiv.org/abs/0810.2435}{arXiv:0810.2435}.
+\end{enumerate}\endgroup
+
+\end{document}

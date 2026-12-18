@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R029. Smallest order beating a coloring template},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R029}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Readout and schedules\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R029}{R029}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Smallest order beating a coloring template\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For local product Pauli settings the first possible strict advantage is at eleven vertices. The supplied 26-edge example uses ten rows against eleven.
+\end{abstract}
+\noindent\textbf{Keywords.} readout and schedules, size of the covering test.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Coloring gaps in Pauli tomography and schedules on cycles}
+\par\medskip\noindent\textbf{Abstract.}\enspace
+A common schedule for local product measurements assigns identical axes to all qubits of the same color in a proper coloring of the demand graph. We determine the smallest order at which a direct schedule improves on an optimal complete-graph template. An eleven-vertex graph with \(26\) edges and chromatic number five admits ten settings, whereas \(K_5\) requires eleven. The third power of the eleven-cycle gives another example of minimum order.\par
+\subsection*{\raggedright\color{ink}Model and quantifiers}
+For a finite simple graph \(G\), let \(\varphi(G)\) be the least number of settings in which each vertex is assigned one of \(X,Y,Z\) and each edge realizes all nine ordered pairs of axes. Fix an orientation of each edge for specifying the order. Reversing the orientation preserves coverage. Write \(\chi(G)\) for the vertex chromatic number. Among graphs with at least one edge, we prove\par
+\[\min\bigl\{|V(G)|:\ \varphi(G)<\varphi(K_{\chi(G)})\bigr\}=11.\]
+A table gives the upper bound. For the lower bound, a reduction to critical graphs leaves \(215\) cases on at most ten vertices. We also consider periodic chains with interactions up to distance three and determine when adding universal vertices makes the coloring criterion exact at a fixed setting budget. In ternary combinatorial testing, the same parameter counts the minimum number of tests covering all ordered pairs on the specified edges.\par
+\subsection*{\raggedright\color{ink}Relation to prior work}
+Hansenne et al. ask about strict inequality in the supplement to \emph{Optimal Overlapping Tomography}, p.~5, and report no example on at most eight vertices. The covering-array formulation, the qualitative independence graph and examples of strict inequality predate the present analysis [1--4]. A separate \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R026}{45-site certificate} gives a gap of two settings. Here the objective is the minimum order for any positive gap.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}An eleven-vertex demand graph and its chromatic number}
+Let \(p_0,p_1,p_2,p_3,a,b,c,d,e,f,g\) be distinct vertices. Add three triangles and join every vertex of each triangle to the two indicated endpoints.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Triangle & Common neighbors of its three vertices\\
+\(T_1=\{a,b,c\}\) & \(p_0,p_1\)\\
+\(T_2=\{a,d,e\}\) & \(p_1,p_2\)\\
+\(T_3=\{d,f,g\}\) & \(p_2,p_3\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Add the edge \(p_0p_3\). Each triangle contributes three internal edges. Among the eighteen incidences with endpoints, \(ap_1\) and \(dp_2\) each occur twice. There are \(9+16+1=26\) distinct edges.\par
+\par\medskip\noindent\textbf{Chromatic number.}\enspace
+In a four-coloring, each triangle uses three colors. Its two designated common neighbors must both receive the remaining color.\par
+Applying this to \(T_1,T_2,T_3\) forces \(p_0,p_1,p_2,p_3\) to have the same color, contradicting \(p_0p_3\in E(G)\).\par
+Assign \(a,b,c,d,e,f,g\) the colors \(1,2,3,2,3,1,3\) and \(p_0,p_1,p_2,p_3\) the colors \(4,4,4,5\). This is a proper five-coloring. The known ternary covering number gives \(\varphi(K_5)=11\) [1,5].\par
+\par\medskip\noindent\textbf{Identification in the graph catalogue.}\enspace
+Lalonde's \href{https://github.com/lalondeo/gencrit}{edge-critical graph generator} and \href{https://users.cecs.anu.edu.au/~bdm/data/graphs.html}{McKay's catalogue} supply a graph isomorphic to this construction. The graph6 code is \texttt{JCQbQqcutj\_}, at line \(2362\) of \texttt{crit\_11\_5.g6}. With graph6 vertices numbered from zero, an isomorphism sends \((p_0,p_1,p_2,p_3,a,b,c,d,e,f,g)\) to \((6,7,0,2,9,1,4,10,3,5,8)\). Substitution maps the \(26\) distinct edges above onto the decoded edge set. The graph itself is known. Our question concerns its tomography requirements and the minimum order for this phenomenon. See reference~[6].\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Ten settings for all required measurements}
+Each row represents a set of simultaneously performed local Pauli measurements. First, arrange the four endpoints in the order of \(p_{0},\allowbreak p_{1},\allowbreak p_{2},\allowbreak p_{3},\allowbreak\) and then arrange the remaining seven columns in the order of a, \(b,\allowbreak c,\allowbreak d,\allowbreak e,\allowbreak f,\allowbreak g.\) Spaces indicate the boundaries between these two sets of bits.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcc@{}}\toprule
+Set up & \(p_{0}\allowbreak p_{1}\allowbreak p_{2}\allowbreak p_{3}\) & abcdefg\\
+\(1\) & XXXX & XXXXXXX\\
+\(2\) & XYYY & XYYYYXY\\
+\(3\) & XYZZ & YXZZXXZ\\
+\(4\) & YZYY & XXXZZYX\\
+\(5\) & YXXZ & YZYYZYZ\\
+\(6\) & YXXX & ZYZZYZY\\
+\(7\) & ZZZZ & XZZYYZX\\
+\(8\) & ZZYX & ZXYYXYZ\\
+\(9\) & ZZYY & YYXXYZZ\\
+\(10\) & XYZZ & ZZXXZYY\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+On each required edge, two columns are read row by row to obtain all nine ordered pairs. Taking \(p_{0}p_{3}\) as an example, ten rows successively present XX, XY, XZ, YY, YZ, YX, ZZ, ZX, ZY, XZ. Thus, XZ appears twice, in rows 3 and 10, on that edge, and the other eight types appear once each. For the requirement on the 234 values across all 26 edges, a program is used to check each item individually.\par
+The number of settings is selected based on different global axes for counting. In experiments, the number of repeated samples taken to achieve a given confidence is another resource.\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Why are nine groups insufficient?}
+The measurement columns of two adjacent vertices must appear together in nine ordered axis pairs. In the nine rows, each pair occupies a single position. Arrange the nine rows into a \(3\times 3\) grid, with the axis markers in the first column indicating the grid rows, and the axis markers in the second column indicating the grid columns.\par
+A triangle has only one possible completed column\par
+If the third column is adjacent to both of these vertices, its axes must appear once in each row and each column of the grid, thus forming a third-order Latin square. Reassigning the axes within a column does not affect coverage. Set the first row as 0, 1, 2. The second row must avoid the corresponding positions, with only two options: 1, 2, 0, and 2, 0, 1. The last row is then uniquely determined.\par
+Therefore, there are only two types of unlabeled columns that are compatible with both the first two columns. Both are indeed compatible and can be written as \(x+y\) and \(x-y,\allowbreak\) with operations performed in a field of three elements. Once the third column is chosen, the only other type of unlabeled column that is compatible with all three columns remains.\par
+Along the triangle transmission\par
+By uniqueness of completion for \(T_{1},\allowbreak\) the columns \(p_{0}\) and \(p_{1}\) must induce the same partition into three blocks. Likewise \(T_{2}\) and \(T_{3}\) imply identical partitions for \(p_{0}\) and \(p_{3}\). If two columns differ only by relabeling axes, at most three ordered axis pairs occur, which cannot cover \(p_{0}p_{3}\). With fewer than nine rows even one edge cannot be covered.\par
+\par\smallskip{\centering\noindent \(\varphi (G) = 10 < 11 = \varphi (K_{5}).\)\par}\smallskip
+The coloring contradiction and the nine-row contradiction respectively give the graph theory and measurement lower bounds. Both proofs can be read independently of the enumeration procedure.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}A graph with at most ten vertices is exhaustive}
+If a graph is strictly efficient under a chromatic number \(k,\allowbreak\) by continuously removing edges and isolated vertices while preserving the chromatic number, a subgraph with the same chromatic number and a chromatic number decrease per removed edge can be obtained. The removal constraints only reduce the number of settings required, so the subgraph remains strictly efficient. Graphs with edges and at most four colors can achieve a lower bound of a single edge using the nine-row template of \(K_{4}\). The complete graph can also be directly excluded.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Vertex count & Noncomplete critical graphs to be examined, listed by chromatic number\\
+At most \(6\) & \(0\)\\
+\(7\) & Five colors \(1\) pieces\\
+\(8\) & Five colors: \(2\) pieces; Six colors: \(1\) pieces\\
+\(9\) & Five-color: \(21\) pieces, Six-color: \(2\) pieces, Seven-color: \(1\) pieces\\
+\(10\) & Five-color: \(162\) pieces, Six-color: \(22\) pieces, Seven-color: \(2\) pieces, Eight-color: \(1\) pieces\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+The complete graphs \(K_5,K_6,K_7,K_8\) require \(11,12,12,13\) rows, respectively [1,5]. A shorter schedule extends to any larger budget by repeating rows. Thus for the four chromatic numbers it suffices to exclude \(10,11,11,12\) rows, respectively. Both searches exclude every one of the \(215\) critical graphs in the table [6].\par
+\subsection*{\raggedright\color{ink}Completeness of the graph catalogue}
+Starting from an empty graph, add a vertex at a time and enumerate the edges between it and the old vertices. In each isomorphism class, a vertex of minimum degree can always be recovered. Group by the degree of neighbors, and apply a bijection preserving adjacency to remove duplicates. The parent layer of nine vertices has 274,668 classes. When recovering vertices from each parent graph, delete each edge individually and recompute the chromatic number. After the deletion of any non-isolated vertex in a critical graph, the chromatic number decreases by one, and the minimum degree is at least \(k-1;\allowbreak\) therefore, the corresponding pruning retains all candidates. [6]\par
+\phantomsection\label{sec:argument-6}
+The homomorphism formulation below assumes \(N\ge9\). If \(N<9\), even one edge is impossible, while edgeless instances have no pair constraints.\par A column with \(N\) rows partitions the row set into three symbol classes. If its vertex is incident to an edge, each class must contain at least three rows. Two such partitions are compatible when each of the nine pairwise block intersections is nonempty. Let \(Q(N)\) have these partitions as vertices, with an edge for every compatible pair. An \(N\)-row schedule is equivalent to a homomorphism \(G\to Q(N)\) [2]. Isolated vertices impose no edge conditions.\par
+Fix an oriented demand edge. The two columns of its endpoints must realize every cell of a three-by-three array at least once. Distribute the \(N-9\) remaining rows among the cells with repetitions allowed. Quotient by permutations of the rows and independent symbol permutations within each column. For \(N=10,11,12\), the numbers of normalized types are \(1,4,10\), respectively.\par
+For each type, initialize the domains of all other vertices with the allowed partitions. Branch on a vertex and a column in its domain. Intersect every unassigned neighbor's domain with the neighborhood of the chosen column, and reject a branch if a domain becomes empty. This procedure never removes a feasible extension. Nonadjacent vertices may use the same column. Every solution has a normalized representative and survives along at least one branch.\par
+\subsection*{\raggedright\color{ink}Computational checks}
+In the code directory, run \texttt{python verify\_anchor.py --anchors} to check the universal-vertex criterion. Run \texttt{python verify\_anchor\_rings.py} for the cycle thresholds.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Four thresholds for universal vertices}
+Let \(q(N)\) be the largest order of a complete graph admitting an \(N\)-row schedule. The join \(K_t\vee H\) adds \(t\) pairwise adjacent vertices, each adjacent to every vertex of \(H\). Define \(\tau(N)\) as the least \(t\) for which every finite simple graph \(H\) satisfies\par
+\[\varphi(K_t\vee H)\le N\quad\Longleftrightarrow\quad \chi(H)\le q(N)-t.\]
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Set the budget \(N\) & \(q(N),\allowbreak \tau (N);\allowbreak\) after reaching the threshold, the upper limit of the color for \(H\)\\
+\(9\) & \(4,\allowbreak 1,\allowbreak 3\)\\
+\(10\) & \(4,\allowbreak 2,\allowbreak 2\)\\
+\(11\) & \(5,\allowbreak 2,\allowbreak 3\)\\
+\(12\) & \(7,\allowbreak 4,\allowbreak 3\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+For the reverse implication map the coloring into a maximum clique template. The forward implication is equivalent to \(q(N)-t-\)colorability of the common neighborhood of every t-clique in \(Q(N).\) For necessity take \(H\) to be the common neighborhood itself. If the formula holds for \(t\) it also holds for \(t+1\) by including the additional vertices in \(H\).\par
+Fix an edge and enumerate the remaining clique vertices. For the four budgets in the table, check respectively 1, 1, 4 and 211,586 normalized choices. Every common neighborhood admits a coloring within its listed bound. With 9 rows each column has three equal blocks, so a single representative suffices for one column.\par
+The count \(211{,}586\) enumerates pairs of compatible columns after fixing the first two columns. Isomorphic choices can occur more than once.\par
+For sharpness at nine rows with no universal vertex, the \(280\)-vertex qualitative independence graph is a core containing a four-clique [3]. A four-coloring would therefore give a nonsurjective endomorphism. For \(10,11,12\) rows and one fewer universal vertex than the threshold, the data give common-neighborhood subgraphs of the following orders: \(N=10\) gives 13 vertices, \(N=11\) gives 900 vertices, and \(N=12\) gives 86 vertices. Exhaustive tests exclude \(3,4,4\) colors, respectively. This establishes necessity independently of the eleven-vertex example.\par
+\phantomsection\label{sec:argument-8}
+The extremal order problem and the setting counts for periodic chains concern different graph classes. For related work on local overlapping tomography on lattices, see Araújo et al. [7]. Further questions include classifying all minimum-order examples and extending the criteria to other interaction radii and setting budgets.\par
+\subsection*{\raggedright\color{ink}Sources for the graph and covering bounds}
+[1] Hansenne et al., \emph{Optimal Overlapping Tomography}, supplement, Eq.~(3) and p.~5.\par [2] K. Meagher, \emph{Covering Arrays on Graphs}, Chap.~5, on qualitative independence and the homomorphism criterion.\par
+[3] C. D. Godsil and M. W. Newman, \emph{Independent Sets in Association Schemes}, on the core property of the partition graph.\par
+[4] S. Raaphorst, \emph{Variable Strength Covering Arrays}, Section~2.2.4, p.~42.\par
+[5] C. J. Colbourn, G. Kéri, P. P. Rivas Soriano and J.-C. Schlage-Puchta, \emph{Covering and Radius-Covering Arrays}, Section~4.\par
+[6] B. D. McKay, graph catalogue, and O. Lalonde, edge-critical graphs and generator.\par
+[7] B. G. M. Araújo, M. M. Taddei, D. Cavalcanti and A. Acín, \emph{Local Quantum Overlapping Tomography}.\par
+\section*{Linked editions and data}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kiara Hansenne, Rui Qu, Lisa T. Weinbrenner, Carlos de Gois, Haifei Wang, Yang Ming, Zhengning Yang, Paweł Horodecki, Weibo Gao, Otfried Gühne. \emph{Optimal Overlapping Tomography}. \url{https://arxiv.org/abs/2408.05730}
+\item Sebastian Raaphorst. \emph{Variable strength covering arrays}. \href{https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/OOU/TC-OOU-23684.pdf\#page=74}{Section 2.2.4, p. 42}.
+\item Sebastian Raaphorst. \emph{Variable strength covering arrays}. \href{https://ruor.uottawa.ca/handle/10393/23684}{University of Ottawa record}.
+\item Brendan D. McKay. \emph{Combinatorial data: graph catalogues}. \href{https://users.cecs.anu.edu.au/~bdm/data/graphs.html}{Australian National University}. \item Karen Meagher. \emph{Covering arrays on graphs: qualitative independence graphs and extremal set partition theory}. \href{https://arxiv.org/abs/math/0701553}{arXiv:math/0701553}. \item Karen Meagher. \emph{Covering arrays on graphs: qualitative independence graphs and extremal set partition theory}. \href{https://www.site.uottawa.ca/~lucia/grads/karen/KarenThesis.pdf}{Full text}. \item Karen Meagher and Brett Stevens. \emph{Covering arrays on graphs}. \href{https://doi.org/10.1016/j.jctb.2005.03.005}{doi:10.1016/j.jctb.2005.03.005}. \item C. D. Godsil and M. W. Newman. \emph{Independent sets in association schemes}. \href{https://arxiv.org/abs/math/0311535}{arXiv:math/0311535}. \item C. J. Colbourn, G. Kéri, P. P. Rivas Soriano and J.-C. Schlage-Puchta. \emph{Covering and radius-covering arrays: constructions and classification}. \href{https://old.sztaki.hu/~keri/arrays/Colbourn_Keri_Rivas-Soriano_Schlage-Puchta.pdf}{Full text}. \item Bruna G. M. Araújo, Márcio M. Taddei, Daniel Cavalcanti and Antonio Acín. \emph{Local quantum overlapping tomography}. \href{https://arxiv.org/abs/2112.03924}{arXiv:2112.03924}.
+\end{enumerate}\endgroup
+\end{document}

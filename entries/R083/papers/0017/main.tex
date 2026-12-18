@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Generating optimal coherent probe lists}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Generating optimal coherent probe lists}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Generating optimal coherent probe lists}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+
+\begin{abstract}
+For fixed mode count and fixed positive mean input energy, we give a uniform deterministic algorithm generating the optimal order of prescribed coherent tests with a per-probe intensity cap. It generates a list of $O_d(n^d\log n)$ dyadic amplitudes, where $n=H/\log(e+H/L)$, $L$ is the cap and $e^{-H}$ is the allowed output discrepancy. Each amplitude takes $O_d(H)$ bits. The delay per amplitude is polynomial in $H$ and the input bit length of $L$. The proof uses an explicit rational mesh on complex projective space, retaining the algebraic curves of the companion reconstruction result. No maximum determinant search is required.
+\end{abstract}
+
+\section{A uniform algorithm}
+Fix $d\ge1$ and $E>0$. The inputs are a positive integer $H$ and either $L=\infty$ or a positive rational $L$ given as binary integers of total bit length $b$. Take $b=1$ in the infinite case and $n=H/\log(e+H/L)$. The input space consists of $d$ bosonic modes. For an amplitude $z\in\mathbb C^d$ write $C(z)$ for its coherent projector of mean photon number $\|z\|^2$. For a pair of quantum channels into any common output space let $\Delta$ denote their difference and let $\|\Delta\|_{\diamond,E}$ be the supremal output trace norm, without a factor of one half, on joint states of the signal and an arbitrary reference with mean signal photon number at most $E$.
+
+\begin{theorem}
+For all sufficiently large $n$, the following deterministic list can be generated with delay $\operatorname{poly}_d(H+b)$ and working space $\operatorname{poly}_d(H+b)$. It has $O_d(n^d\log n)$ amplitudes, each of intensity at most $L$ and bit length $O_d(H)$. It has the property
+\[
+ \max_{z\ {\rm listed}}\|\Delta(C(z))\|_1\le e^{-H}
+       \quad\Longrightarrow\quad
+ \|\Delta\|_{\diamond,E}\le C_{d,E}/\sqrt n .
+\]
+Repeated settings may be retained. Even counting distinct settings the list length is optimal up to constants depending on $d,E$ and the guarantee constant.
+\end{theorem}
+
+We use the curve extraction lemma of \cite[Section 2]{Energy}, the Gaussian coefficient estimate of \cite[Section 3]{Energy}, and the elementary mesh bound of \cite{Mesh}. The statistical cost of certifying any output discrepancy is outside the statement. Running times are polynomial in the accuracy parameter $H$ itself. No claim of polynomial time in the binary length of $H$ is intended.
+
+\paragraph{Integer scales.}
+Let $m$ be the least nonnegative integer with $2^m\ge H/L$, taking $m=0$ for $L=\infty$. Put $\Lambda=2+m$. Then $\lambda=\log(e+H/L)\le\Lambda\le5\lambda$. Use
+\[
+ r=\text{largest dyadic power up to }H/(2^{16}(d+1)\Lambda),
+ \quad D=2^{20}(d+1)^2,\quad j_0=\min(r,\lfloor D\sqrt r\rfloor).
+\]
+If the defining threshold for $r$ is below one, output the vacuum only. The theorem is asymptotic. Otherwise $r\asymp_d n$, and all these choices are by integer comparisons.
+
+\paragraph{Low levels.}
+Use the tensor grid of \cite[Lemma 4.1]{Energy} at cutoff $j_0$. Specifically set $a=2^{-20d-40}$, $q'=\max(1,j_0/L)$, $\gamma^2=aj_0/q'$. Use the $4j_0+1$ Chebyshev roots on $[-1,1]$ in each real coordinate and put
+$z_i=\gamma(x_{2i-1}+{\rm i}x_{2i})/\sqrt{2d}$. Its size is $O_d(r^d)$ since $j_0\le D\sqrt r$.
+For clarity, the coefficient bound before undoing the variable scaling in that lemma allows $C_d=81\cdot 10^{2d}$. Indeed the factor is at most
+$2^{2d}(4j_0+1)^{2d}3^{4j_0}\le C_d^{j_0}$.
+Our choice of $a$ gives $4(2d C_d e^2 a)^{j_0}\le e^{-4j_0}$
+and the data amplification is at most $(2d C_d e^a q'/a)^{j_0}\le e^{H/2}$, since $\log(2d C_d e^a/a)\le100(d+1)$ and $\log q'\le\Lambda$.
+
+\paragraph{High levels.}
+For each dyadic $B$ with $j_0<B\le r$, put
+\[
+ A=T=r/B,\quad y=B/A,\quad \chi=\log(e+y),\quad
+ h=3+\lfloor\log_2 y\rfloor,\qquad
+ P=\lceil128(d+1)(1+h/T)\rceil.
+\]
+Here $y>D^2$ and $\chi\le h\le3\chi$. Set
+\[
+ q=\max(1,H/L),\quad x=B e^{-100T}/q,\quad J=8B.
+\]
+For each of $2J+1$ Chebyshev nodes $t$ on $[1,2]$ and $2A+1$ nodes $a'$ on $[1/2,1]$, set
+\[
+ \phi=\arccos\!\left(\frac{a'}{2t^{1+P/2}}\right),\qquad
+ \zeta=\sqrt{xt}\exp\!\left(-{\rm i}(2\pi j\pm\phi)/P\right),
+ \qquad 0\le j<P.
+\]
+List $\zeta w$ for all directions $w$ below. The negative phase implements the conjugation in the physical evaluation. The intensity is at most $2x\le L$.
+
+For $d=1$ use only $w=1$. Otherwise let $g$ be the least integer with $g^2\ge10^4 d A B$. For all $2d-2$ integers in $[-g,g]$ take the corresponding $d-1$ complex coordinates divided by $g$ to form $v$. Use the rational directions
+\[
+ w=\frac{(1-\|v\|^2,2v)}{1+\|v\|^2}.
+\]
+They are unit vectors even when $\|v\|>1$. The mesh lemma in \cite{Mesh} bounds the supremum of every bidegree $(A,B)$ form on the sphere by twice its maximum on this set. It also applies to bidegrees $(i,j)$ with $i\le A,j\le B$ by multiplying the form for the evaluation at $w_0$ by
+$\langle w_0,w\rangle^{A-i}\overline{\langle w_0,w\rangle}^{B-j}$,
+using the inner product linear in its second argument.
+
+\paragraph{Verification of scales.}
+In the curve lemma the only needed inequalities involving $P$ at the start of its proof are $(P+1)A\le B/4$, $100(d+1)A\chi\le B$, $P\le J$ and $PT\ge128(d+1)\chi$ with $P\ge128$. These follow from $y>D^2$, using $\chi\le\sqrt y$ there. In particular replacing $\chi$ by $h$ only in the angular grid preserves the proof. The lemma gives trace-norm error at most $e^{-100(d+1)A\chi}$ for every directional unit $|i\rangle\langle j|$ with $i\le A$, $B/2<j\le B$, with sum of absolute weights at most
+\[
+                 \exp((40T+\log q)8B)\le e^{H/2}.
+\]
+The Gaussian step costs at most $2e^{(3d+1)A\chi}$ by the mesh bound and \cite[Section 3]{Energy}. There is a factor two outside the exponential to include $d=1$. We have $A\chi\ge\log(B+1)\ge(\log n)/3$ for large $n$ and $(3d+1)A\chi\le B/20$. The errors therefore suffice for an $n^{-4d-4}$ comparison of every retained matrix unit even at ideal probe discrepancy $e^{-H}+4e^{-3H/4}$. The low grid satisfies this as well since $j_0\ge\lfloor\sqrt r\rfloor$.
+
+For each $B$ there are $O_d((AB)^{d-1})$ directions. The number of listed amplitudes on that shell is $O_d(r^d(1+(B/r)\log(e+r)))$ since $AB=r$. Summing over the dyadic shells gives $O_d(n^d\log n)$. The shell summation in \cite[Section 5]{Scattered} now applies directly. It retains all pairs with dyadic shell limits of product at most $r$, grouping levels zero and one together. These are covered by the low grid or a high-level rectangle and its adjoint. The discarded blocks contribute $O((1+2E)/\sqrt r)$ and there are at most $(r+1)^{2d}$ retained matrix units. The lower bound of \cite[Section 6]{Scattered} applies to any prescribed set with the resulting fixed guarantee constant.
+
+\section{Computing physical amplitudes}
+Compute each ideal real coordinate $z_0$ to an absolute error at most $\tau=2^{-2H}$ with dyadic output $v_0$ of mesh $\tau$. Emit
+\[
+              {\rm sign}(v_0)\max(0,|v_0|-\tau).
+\]
+This can only reduce $|z_0|$ and changes the coordinate by at most $2\tau$. Thus every emitted amplitude respects the cap and its Euclidean error is at most $e^{-3H/4}$ for sufficiently large $H$. The coherent projector distance is at most twice the Euclidean error. Channel differences have induced norm at most two, explaining the extra $4e^{-3H/4}$ allowed above. The intensity of every ideal point is at most $2H$, yielding $O_d(H)$ bits per amplitude.
+
+Here are implementation details to avoid comparisons of transcendental numbers for determining floors. All index ranges use integer arithmetic, including integer square roots. The $\lfloor\log_2 y\rfloor$ is determined by bit lengths and a comparison of integers. Chebyshev nodes on an interval are affine images of $\cos(\pi(j+1/2)/m)$ for $m$ nodes. All nonrational parts of a single coordinate use bounded-argument sines and cosines, $\pi$, square roots, $\arccos$ on $[0,1/2]$, $e^{-100T}$, and powers of $t$ with integer or half-integer exponents of size $O_d(\log(H+2))$. For example, compute $\pi$ by the arctangent series at $1/5,1/239$ using Machin's formula. Use $\arccos x=\pi/2-\arcsin x$ with the power series for $\arcsin$ on $|x|\le 3/4$. The latter series has coefficients of modulus at most one. Trigonometric Taylor remainders on bounded real intervals and these geometric tails require polynomially many terms. For $e^{-100T}$ approximate $e^{-1}$ first and raise to the integer power $100T$, increasing precision to control the absolute error. Square roots of nonnegative rationals can use integer bisection.
+
+More explicitly, for absolute precision $2^{-p}$ these elementary evaluations at rational arguments require polynomially many bit operations in $p+H+b$, by exact rational evaluation of the finite sums with final dyadic rounding. All inputs of elementary operations can first be restricted to their known closed real ranges. Square roots obey a $1/2$-H\"older bound and occur at bounded nesting depth. The arccosine arguments have a fixed margin from one. Nonrational denominators involving $t$ are at least one, and division by the possibly large rational $q$ may use its exact reciprocal. The remaining products, integer powers and quotients amplify absolute errors by at most $2^{\operatorname{poly}_d(H+b)}$. Thus interval evaluation with successively doubled precision reaches enclosure width below $\tau/2$ in polynomial time. Rounding the enclosure midpoint to mesh $\tau$ then has error at most $\tau$, including a midpoint tie. All loops use counters of polynomial bit length. Repeated amplitudes need no duplicate detection. This proves the claimed delay and space bounds.
+
+\paragraph{Scope.}
+The constants are chosen for a proof of uniform generation. They make the asymptotic construction unsuitable as a practical design at ordinary laboratory precision. The algorithm generates tests only. It requires no classical simulation of the unknown channels.
+
+\begin{thebibliography}{9}
+\bibitem{Scattered} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R077}{R077}. \emph{Constrained diamond distance from scattered coherent probes}.
+\bibitem{Energy} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R077}{R077}. \emph{Coherent probe counts at varying test energy}.
+\bibitem{Mesh} Yang-Guang Yang. \emph{Rational meshes for bihomogeneous polynomials}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R082/papers/0004/main.pdf}{R082, paper~0004}.
+\end{thebibliography}
+\end{document}

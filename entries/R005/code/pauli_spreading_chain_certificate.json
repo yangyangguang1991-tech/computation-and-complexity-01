@@ -1,0 +1,132 @@
+{
+  "status": "PASS",
+  "scope": "Ancilla-free CNOT plus one-qubit Clifford on a path; specified input Pauli pair is at an endpoint; signs may be corrected by a final local Pauli.",
+  "theorem": "Even n is impossible. For odd n>=1, the exact minimum CNOT count to map X_1 to X^{tensor n} and Z_1 to Z^{tensor n} is 2n-2.",
+  "proof": {
+    "even": "Clifford conjugation preserves anticommutation, whereas the target pair commutes for even n.",
+    "oddUpper": "Apply the four-CNOT three-site extension on sites (1,2,3), then (3,4,5), and so on. Each extends both global strings by two positions.",
+    "oddLower": "For every path cut, the two columns corresponding to input X_1,Z_1 project on the right to two independent binary vectors. Thus the cross block of the symplectic matrix has rank at least two. It starts at rank zero, every CNOT crossing that cut raises rank by at most one, and other gates do not raise it. Each of n-1 edges must occur at least twice."
+  },
+  "extension": [
+    {
+      "type": "R",
+      "factors": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "type": "R",
+      "factors": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "type": "L",
+      "frames": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "n": 1,
+      "cnot": 0,
+      "X1MapsTo": "X",
+      "Z1MapsTo": "Z"
+    },
+    {
+      "n": 3,
+      "cnot": 4,
+      "X1MapsTo": "XXX",
+      "Z1MapsTo": "ZZZ"
+    },
+    {
+      "n": 5,
+      "cnot": 8,
+      "X1MapsTo": "XXXXX",
+      "Z1MapsTo": "ZZZZZ"
+    },
+    {
+      "n": 7,
+      "cnot": 12,
+      "X1MapsTo": "XXXXXXX",
+      "Z1MapsTo": "ZZZZZZZ"
+    },
+    {
+      "n": 9,
+      "cnot": 16,
+      "X1MapsTo": "XXXXXXXXX",
+      "Z1MapsTo": "ZZZZZZZZZ"
+    },
+    {
+      "n": 11,
+      "cnot": 20,
+      "X1MapsTo": "XXXXXXXXXXX",
+      "Z1MapsTo": "ZZZZZZZZZZZ"
+    },
+    {
+      "n": 13,
+      "cnot": 24,
+      "X1MapsTo": "XXXXXXXXXXXXX",
+      "Z1MapsTo": "ZZZZZZZZZZZZZ"
+    },
+    {
+      "n": 15,
+      "cnot": 28,
+      "X1MapsTo": "XXXXXXXXXXXXXXX",
+      "Z1MapsTo": "ZZZZZZZZZZZZZZZ"
+    }
+  ],
+  "novelty": "This auxiliary synthesis family is fully proved here but not established as academically new. It does not solve general shadow-score CNOT minimality."
+}

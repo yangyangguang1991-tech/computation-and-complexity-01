@@ -1,0 +1,406 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Sharp completion of binary codes at all Hamming lengths}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Sharp completion at all binary Hamming lengths}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\B}{\mathbf b}
+\newcommand{\ep}{\boldsymbol\epsilon}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Span}{\operatorname{span}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\Dg}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\sffamily COMPUTATION AND COMPLEXITY}\\[10pt]
+{\LARGE\bfseries\color{ink} Sharp completion of binary codes\\[3pt] at all Hamming lengths $2^t-1\ge7$}\\[7pt]
+{\large The largest inclusion-maximal codes below the packing bound}\\[6pt]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+Put $n=2^t\ge8$, $m=n/2$ and $A=2^{n-1}/n$. We prove that every binary one-error-correcting code of length $n-1$ with more than $A-m+1$ words extends uniquely to a perfect code. At exactly $A-m+1$ words every exception is obtained uniquely by inserting an outside word into a perfect code and deleting the $m$ conflicts. All exceptions are maximal under inclusion. The result also holds at length $n$ and minimum distance four without an assumed parity. The proof combines a middle-layer character identity, a matching bound on almost complementary pairs and a local counting argument that forces a whole neighborhood of uncovered words. We include the finite arithmetic for $n=16,32,64,128$ and two reproducible implementations.
+\end{abstract}
+
+\section{Main result}
+A binary code is any set of words. Its distance is the minimum Hamming distance of its distinct words. At length $n-1$ and distance at least three the radius-one balls are disjoint and each has $n$ words. Their centers number at most $A$, with equality precisely for a \emph{perfect code}. The code whose check matrix has the nonzero $t$-bit columns, each once, attains equality. The matrix has rank $t$ and no dependency on one or two columns. No linearity is imposed below.
+
+\begin{theorem}\label{th:big}
+Let $n=2^t$, $t\ge3$, $m=n/2$, $A=2^{n-1}/n$ and $M_*=A-m+1$. Every binary code $C$ of length $n-1$, distance at least three and size $M\ge M_*$ satisfies exactly one of the following alternatives.
+\begin{enumerate}
+\item $C$ is contained in a unique perfect code of the same length.
+\item $M=M_*$ and for a unique perfect code $P$ and a unique word $v\notin P$,
+\[
+           C=\{v\}\cup\{x\in P:\dist(v,x)\ge3\}.
+\]
+Every such choice gives an inclusion-maximal code of size $M_*$.
+\end{enumerate}
+The second alternative is detected by the existence of a pair at distance $n-3$ or $n-2$. All such pairs together form a star of $m$ edges with center $v$.
+\end{theorem}
+
+\begin{theorem}\label{th:even}
+Every length-$n$ binary code of distance at least four with $M\ge M_*$ has constant weight parity. Puncturing any coordinate gives the classification in Theorem~\ref{th:big}. It lifts back with the original parity. The exceptional codes are exactly those with a pair at distance $n-2$.
+\end{theorem}
+
+In particular, the largest size below $A$ of a code maximal under inclusion is $M_*$. The first thresholds are as follows.
+\[
+\begin{array}{r|rrr}
+\toprule
+ \text{length}&A& M_*&\text{guaranteed unique completion from}\\
+\midrule
+7&16&13&14\\
+15&2048&2041&2042\\
+31&67\,108\,864&67\,108\,849&67\,108\,850\\
+63&2^{57}&2^{57}-31&2^{57}-30\\
+\bottomrule
+\end{array}
+\]
+
+\smallskip\noindent\textbf{Context.}
+Tseng and Yu \cite[Sec.~VI(ii)]{TY} consider integrality constraints on distance counts. In preceding notes \cite{old} a question about extra congruences led to a completion theorem at length 15. We give a self-contained structural proof at all the lengths above. The numerical enumeration of perfect codes at length 15 in \cite{OP} is unnecessary for these thresholds. Related work on quadratic ball discrepancy \cite{Z,GZ} bounds departures from a tiling for codes at a prescribed perfect-code cardinality. Here we assume a packing with a deficit in cardinality and ask for exact completion while retaining every center. Our search for related results does not certify priority.
+
+\section{Reduction to a graph and a character identity}\label{sec:pre}
+Append an even parity bit. This identifies the codes in Theorem~\ref{th:big} with even length-$n$ codes of distance at least four, preserving size and inclusions. Distances $n-3,n-2$ become $n-2$. We work in this even model until Section~\ref{sec:par}. Write $C$ for an even code, $r=A-|C|$, and $\bar x$ for the bitwise complement of $x$. Its neighborhood consists of the odd words at distance one from $C$. Each codeword covers $n$ distinct odd words, and the neighborhoods are disjoint. There are $nr$ uncovered odd words.
+
+\subsection{The unpaired words}
+Let $U=\{x\in C:\bar x\notin C\}$, $B=|U|$, and join two vertices of $U$ at distance $n-2$ to form a simple graph $G$ with $b$ edges. All distance-$(n-2)$ pairs of $C$ occur in this graph, since the complement of one endpoint would be at distance two from the other.
+
+On the full cube let $\A$ denote adjacency. The characters $\chi_a(x)=(-1)^{a\cdot x}$ are orthogonal and summing over single flips gives eigenvalue $n-2\wt(a)$. Complementation negates $f=1_C-1_{\bar C}$, so its spectrum has odd weights. Since $m$ is even these eigenvalues have absolute value at least two. Both $\A1_C$ and $\A1_{\bar C}$ are indicators of neighborhoods. With counting measure,
+\begin{equation}\label{eq:B}
+                 8B=4\|f\|_2^2\le\|\A f\|_2^2\le2nr.
+\end{equation}
+In particular every extended perfect code is antipodal, i.e., closed under complementation.
+
+\subsection{Holes and double coverage}
+Identify each word with its complement and call the resulting objects classes. Parity is well defined. Write $\delta(x,y)=\min\{\dist(x,y),n-\dist(x,y)\}$ for distance between classes. Each class has $n$ neighbors of the other parity. Two classes at distance two have exactly two common neighbors, since $n\ge8$.
+
+Mark all $(|C|+B)/2$ even classes meeting $C$ as centers. Each odd class is adjacent to at most two centers, since its two representatives are each covered at most once. Two centers share an odd neighbor exactly when they are at folded distance two. Both are then singletons in $C$, giving an edge of $G$. Conversely every edge accounts for two shared odd classes. Let $D$ and $W$ denote the odd classes with two centers and no center respectively. Counting incidences at the $2^{n-2}$ odd classes gives
+\begin{equation}\label{eq:w}
+                   |D|=2b,\qquad w=|W|=m(r-B)+2b.
+\end{equation}
+
+Each edge is labeled by the pair of coordinates where its original endpoints agree. In the folded cube the edge changes exactly those two positions. Its two members of $D$ are obtained by changing either one at a single endpoint. Labels at a vertex $x$ are disjoint, since its neighbors differ from $\bar x$ in pairs of positions and have mutual distance at least four. In particular the degree is at most $m$.
+
+\subsection{The middle layer}
+A character of weight $m$ is constant on each class, sums to zero on all odd classes, and sums to zero on the odd neighbors of any center. Therefore its sums on $D$ and $W$ agree. Multiply by its value at an arbitrary odd class $y$ and average over all such characters. This gives
+\begin{equation}\label{eq:radial}
+       \sum_{z\in D} K(\delta(y,z))=\sum_{z\in W} K(\delta(y,z)),\qquad
+       K(2j)=(-1)^j\binom mj\bigg/\binom n{2j}.
+\end{equation}
+Indeed the average can be taken over all difference sets of size $2j$ for a fixed balanced sign vector. The numerator is the coefficient of $z^{2j}$ in $(1-z^2)^m$. Absolute values decrease up to distance $m$, since a step of two multiplies them by $(2j+1)/(n-2j-1)$. In particular
+\[
+ K(0)=1,\; K(2)=-\frac1{n-1},\; K(4)=\frac3{(n-1)(n-3)},\;
+ K(d)\ge\frac{-15}{(n-1)(n-3)(n-5)}\quad(d\ge4).
+\]
+Here and throughout these bounds apply to even folded distances. For $n=8$ the last inequality is simply a lower bound on $K(4)$. Taking $y\in W$ and using the extrema off the diagonal gives
+\begin{equation}\label{eq:wtest}
+               w=0\quad\text{or}\quad (n-w)(n-3)\le6b.
+\end{equation}
+
+\section{The case of almost complementary pairs}\label{sec:edges}
+Assume $r=m-1$ and $b>0$. Then $B$ is odd and $B\le n(m-1)/4$ by \eqref{eq:B}. Our aim is to prove that $G$ is a star on $m+1$ vertices.
+
+\subsection{Structural bounds}
+An odd cycle of length $g$ must toggle every position an odd number of times in its edge labels, since every step also complements the word. Thus $g\ge m+1$. In particular $G$ is triangle-free. Two distinct vertices have at most two common neighbors. If any exist, the two vertices are at original distance four, and each common neighbor corrects two of those four positions from the complement of the first vertex. The pairs corrected are disjoint.
+
+In a bipartite subgraph complement one part, preserving distinctness since $U$ contains no complementary pair. All edges now have ordinary distance two and the same labels. For any subgraph one can instead double it by adjoining its complement and replacing each edge $xz$ by $x\bar z$ and $\bar x z$. In either representation, edges crossing a coordinate cut form a matching because labels at each vertex are disjoint.
+
+Define $F(0)=F(1)=0$ and
+\begin{equation}\label{eq:F}
+          F(v)=\max_{1\le i\le\lfloor v/2\rfloor}\{F(i)+F(v-i)+i\}.
+\end{equation}
+An ordinary representation with $v$ vertices has at most $F(v)$ edges by splitting along a nonconstant coordinate. Also $F(v)\le (v/2)\log_2 v$ for $v\ge1$. Induct in the recurrence using $H_2(i/v)\ge2i/v$, where $H_2$ is binary entropy, by concavity on $[0,1/2]$. The doubled representation gives
+\begin{equation}\label{eq:log}
+                 b\le (B/2)\log_2(2B),\qquad
+                 B(1-2\log_2(2B)/n)\le m-1
+\end{equation}
+using $w\ge0$. Since $2B<n^2/4$, this gives $B<n$ for $n\ge32$. For $n\ge256$, using $B<n$ again gives $B<4n/7$.
+
+\subsection{The smallest length}
+When $n=8$ the bound gives $B\le6$. The case $B=3$ has $b\le2$ and $w=2b$, incompatible with \eqref{eq:wtest}. Hence $B=5$. A five-cycle would use ten label positions with multiplicity and each of eight positions an odd number of times. A position would occur on three edges, impossible for a matching in this cycle. Thus $G$ is bipartite and $4\le b\le F(5)=5$ by \eqref{eq:w}.
+
+If $b=5$, then $w=2$ and equality holds in \eqref{eq:wtest}. Every element of $D$ is at distance four from a fixed element of $W$. Every nonisolated center is consequently at distance three from it. Relative to that element of $W$, take the representative of the center supported on three positions. Both positions of each incident edge label must lie outside those three, since each individual flip leads to distance four. The degree is at most two. Five edges would force a five-cycle.
+
+If $b=4$ then $w=0$ and $|D|=8$. At any $y\in D$, the seven other terms in \eqref{eq:radial} must all be $-1/7$. Thus all points of $D$ are mutually at distance two. Relative to one point the others are two-element sets meeting pairwise. At least four such distinct sets share a common position, since without one they are contained in a triangle. All of $D$ is therefore adjacent to one even class. For each edge the two odd points shared by its endpoints have exactly those two common even neighbors. The even class just found is consequently an endpoint of every edge. This proves the star assertion for $n=8$.
+
+\subsection{How a matching restricts the degree sums}\label{sec:match}
+From now through Section~\ref{sec:star} take $n\ge16$. Let $L$ be the maximum number of pairwise disjoint edges of $G$. If $s=\deg x+\deg z$ for an edge $xz$, its two endpoint neighborhoods in $G$ are disjoint by triangle freedom, and their union has $s$ vertices. For two disjoint edges these unions overlap in at most four vertices. Indeed a common member is adjacent to one endpoint of each edge. Two endpoint choices cannot agree at just one edge and differ at the other. They would give an odd closed walk of length five and hence an odd cycle of length at most five. Thus at most two choices occur, each with at most two common neighbors.
+
+Consequently if every edge has $s\ge T$, counting the union for any $k$ disjoint edges gives
+\begin{equation}\label{eq:match}
+                     kT-2k(k-1)\le B\qquad(1\le k\le L).
+\end{equation}
+
+\subsection{Counting at the two odd points of an edge}\label{sec:R}
+Fix $xz$ and one of its two points $y\in D$. Of the other points of $D$, its partner and the $2(s-2)$ points of other incident edges are at distance two. Let $R_y$ count the edges disjoint from $xz$ that have at least one associated odd point at distance two from $y$.
+
+No such edge can have both points there. They would be $y+e_i+e_j$ and $y+e_i+e_k$ for distinct $i,j,k$ since they themselves have distance two. One common center would be $y+e_i$, already a center of $y$. If just one point is at distance two, the other must be at distance four. In particular $a_y$, the number of other points of $D$ at distance two from $y$, equals $2s-3+R_y$.
+
+\begin{lemma}\label{le:R}
+Take $R$ to be the smaller of the two values $R_y$ at $xz$. Then
+\begin{align}
+ R&\le b-s+1,\qquad 2R\le3B-2s-2,\qquad
+ 2R\le b-\lceil s/2\rceil,\qquad R\le6(L-1).\label{eq:R}
+\end{align}
+\end{lemma}
+\begin{proof}
+There are $b-s+1$ disjoint edges. For every edge counted in $R_y$, each endpoint has folded distance three from $y$, because it is adjacent to a distance-two point and cannot be a center at $y$. At least one position of its label lies among the three positions of difference from $y$. Thus at most three counted edges use any one vertex. Moreover a neighbor of $x$ other than $z$ already uses two of these three positions on the edge to $x$. To see this, translate $x$ to zero. Such a neighbor has a two-position support disjoint from the label of $xz$, while $y$ is a singleton in that label. The same reasoning applies at $z$. Thus $s-2$ vertices can contribute at most once each, giving
+\[
+                    2R_y\le3(B-2)-2(s-2).
+\]
+A maximal matching among the edges disjoint from $xz$ has at most $L-1$ edges and its endpoints cover all these edges. Counting at most three contributions at each of those endpoints gives the last bound in \eqref{eq:R}.
+
+For the remaining bound translate $x$ to zero and let $z$ be the class of $\{1,2\}$. The two points of $xz$ are the singleton positions 1 and 2. A point at distance two from both is either a singleton or a triple containing both positions. It would be adjacent to $x$ or $z$, so cannot belong to a disjoint edge. An edge counted for both singletons must therefore have one point $\{1,i,j\}$ and one $\{2,i,j\}$ with $i,j$ outside $\{1,2\}$. The same $i,j$ are forced by mutual distance two. Its endpoints are $\{i,j\}$ and $\{1,2,i,j\}$ as classes, forming a four-cycle with $xz$. Distinct such edges use distinct neighbors at both $x$ and $z$. Thus at most $\min(\deg x,\deg z)-1$ disjoint edges count twice. Adding the two values of $R_y$ gives at most $b-s+1+\lfloor s/2\rfloor-1$, as required.
+\end{proof}
+
+Choose the point $y$ with $R_y=R$. In \eqref{eq:radial} each counted edge gives $K(2)+K(4)$, each other disjoint edge at least twice the lower bound for distances at least four. Each point of $W$ contributes at most $K(4)$. Multiplying by $(n-1)(n-3)(n-5)$ gives
+\begin{equation}\label{eq:test}
+ (n+2-2s)(n-3)(n-5)-R(n-6)(n-5)-30(b-s+1-R)
+       \le 3w(n-5).
+\end{equation}
+The left side decreases with $R$ for $n\ge16$. We will use upper bounds on $R$ to lower-bound $s$.
+
+\section{Forcing the star}\label{sec:star}
+
+\subsection{The range \texorpdfstring{$n\ge256$}{n at least 256}}
+First a slightly weaker use of \eqref{eq:radial} suffices. Charge every point of $D$ beyond distance two the same negative lower bound, using at most $2b$ points. This gives
+\begin{align}
+ a_y&\ge n-1-\frac{3w}{n-3}-\frac{30b}{(n-3)(n-5)}\nonumber\\
+    &=\frac n4-1+\frac{3B}2+\frac{9B/2-3n/4}{n-3}-\frac{6b}{n-5}.
+                                                        \label{eq:lower}
+\end{align}
+By Lemma~\ref{le:R}, $a_y\le s+3B/2-4$. Recall $B<4n/7$ and $b\le B(\log_2 n+1)/2$. Thus
+\[
+ s\ \ge\ \frac n4+2-\frac74(\log_2 n+1)\ >\ \frac{3n}{16}.
+\]
+Here $(12/7)n/(n-5)\le7/4$ for $n\ge256$, and the strict inequality holds at 256 and persists under doubling. Four disjoint edges would imply $B>3n/4-24>4n/7$ by \eqref{eq:match}. Therefore $L\le3$.
+
+Now $R\le12$ and $a_y\le2s+9$. In \eqref{eq:lower} this gives
+\[
+              2s\ge n/4-11+3B/2-6b/(n-5)> B+4,
+\]
+using $3(\log_2 n+1)/(n-5)<1/2$. Thus two disjoint edges are impossible by \eqref{eq:match}.
+
+\subsection{Finite arithmetic for \texorpdfstring{$n=16,32,64,128$}{16, 32, 64 and 128}}\label{sec:finite}
+Here are all steps of the finite reduction. A shortest odd cycle has no chord. Each vertex outside it has at most two neighbors on it, because otherwise the arcs between consecutive neighbors have lengths at least two and one odd arc has length at most the cycle length minus four. It would give a shorter odd cycle. Consequently for $v$ vertices an upper bound on the edge count is
+\[
+ O(v)=\max_{\substack{m+1\le g\le v\\g\ {\rm odd}}}
+            \{2v-g+J(v-g)\},\qquad
+ J(v)=\min\{\lfloor F(2v)/2\rfloor,\max\{F(v),O(v)\}\}.
+\]
+Set $O(v)=0$ for an empty range. The term in braces counts cycle edges, crossing edges, and edges on the remaining vertices. $F(v)$ handles the bipartite case. All recurrences are evaluated in increasing order.
+
+Assume $L\ge2$. For each odd $B$ from three to $\min\{n(m-1)/4,n\}$ when $n\ge32$, or to 28 when $n=16$, take $1\le b\le J(B)$. Here is precise pseudocode for the remaining tests. Define $T(c)$ as the smallest integer $s$ in $[2,\min\{B,b+1,n\}]$ for which
+\[
+ R=\min\left\{b-s+1,\left\lfloor\frac{3B-2s-2}{2}\right\rfloor,
+           \left\lfloor\frac{b-\lceil s/2\rceil}{2}\right\rfloor,c\right\}
+\]
+is nonnegative and satisfies \eqref{eq:test}. An empty search returns infinity.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Stage& Keep a pair $(B,b)$ by the following rules\\
+\midrule
+1 & Compute $w=m(m-1-B)+2b$. Require $w\ge0$ and \eqref{eq:wtest}.\\
+2 & Set $T=T(b)$. Require $T$ finite.\\
+3 & Require $2T-4\le B$.\\
+4 & If $4T-24>B$, set $T=T(12)$. Require $2T-4\le B$.\\
+5 & If $3T-12>B$, set $T=T(6)$. Require $2T-4\le B$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each update follows from \eqref{eq:match} and $R\le6(L-1)$. The respective counts of pairs and the last triples are
+\[
+\begin{array}{r|rrrrr|l}
+\toprule
+ n&1&2&3&4&5& (B,b,T)\\
+\midrule
+16 &13&6&2&2&2&(9,13,6),\ (11,16,7)\\
+32 &89&35&6&5&2&(15,28,9),\ (17,33,9)\\
+64 &505&218&37&0&0&\varnothing\\
+128&2580&1238&185&0&0&\varnothing\\
+\bottomrule
+\end{array}
+\]
+
+For each remaining triple $b>O(B)$ and $b>\max_{1\le i<B}(F(i)+F(B-i))$, so the graph is bipartite and connected. Let its part sizes be $p\le q=B-p$. For the first part enumerate the nonincreasing lists $d_1,\ldots,d_p$ of positive integers at most $q$ summing to $b$, retaining
+\begin{equation}\label{eq:degs}
+ d_1+d_2\le q+2,\qquad
+ \sum_i d_i(d_i-1)\le 2q(q-1),\qquad
+ d_i(T-d_i-1)\le2(p-1).
+\end{equation}
+Omit the first test for $p=1$. Use the same rules with sides reversed for the second part. The first two follow from the two-common-neighbor bound. For the third, all $d_i$ neighbors of vertex $i$ have degree at least $T-d_i$. Count their other edges, which go to each other vertex on the first side at most twice.
+
+For reproducibility the lists can be generated by choosing the next entry from one to the previous entry, initially $q$, and checking the sum at the end. The table includes all part sizes for which both sides admit lists, before testing the two sides against one another.
+\[
+\begin{array}{c|cclc}
+\toprule
+(B,b,T)&p&q&\text{possible first-side list}&\text{second-side lists}\\
+\midrule
+(9,13,6)&4&5&(4,3,3,3)&2\\
+(11,16,7)&5&6&(4,4,4,2,2)&4\\
+(15,28,9)&-&-&\text{none}&0\\
+(17,33,9)&7&10&(6,6,6,6,6,2,1)&9\\
+\bottomrule
+\end{array}
+\]
+If a vertex has degree $d$ then the $d$-th largest opposite degree must be at least $T-d$. In the first row, the second list is $(3,3,3,3,1)$ or $(3,3,3,2,2)$. A degree-one vertex would need degree five opposite, and a degree-two vertex would need two opposite vertices of degree four. In the second row the opposite maximum is at most four, while degree two requires five. In the last row the opposite maximum is at most six, while degree one requires eight. This exhausts the possibilities.
+
+\subsection{Finishing the graph argument}
+At every $n\ge16$ we now have $L=1$. A triangle-free graph with an edge and no two disjoint edges consists of a star and possibly isolates. All $2b$ members of $D$ are mutually at distance two. Equation~\eqref{eq:radial} at any one of them gives
+\[
+ n-2b\le\frac{3w}{n-3},\qquad
+ w=m(m-1-B)+2b\le(m-2)(m-b),
+\]
+because $B\ge b+1$. Since $b\le m$ and $3(m-2)/(n-3)<2$, necessarily $b=m$, $w=0$ and $B=m+1$. This also describes the outcome at $n=8$.
+
+If a code of size $M_*+1$ contains an edge, retain it in a size-$M_*$ subset. Replace one leaf of the resulting star by the omitted vertex. The $m-1$ surviving edges force the new vertex also to be adjacent to the center, contradicting the degree bound $m$ in the original set. Taking subsets excludes an edge at any larger size.
+
+\section{Antipodal completion by a quadratic inequality}\label{sec:holes}
+\begin{lemma}\label{le:holes}
+Let $C$ be an antipodal even length-$n$ code of distance at least four with deficiency $r=A-|C|\le m-2$. It is contained in an extended perfect code.
+\end{lemma}
+\begin{proof}
+Here $B=b=0$ and $h=|W|=mr$. The odd neighborhoods of the marked even classes are disjoint. If $W$ is nonempty, we will find an even class all of whose $n$ neighbors are in $W$. Its two representatives can be adjoined, preserving distance and antipodality. Iteration then gives the lemma.
+
+Suppose no such class exists. For any odd class $y$, let $a(y)$ count points of $W$ at distance two from $y$. If $y\notin W$, \eqref{eq:radial} gives
+\[
+       \frac{a(y)}{n-1}\le\frac{3(h-a(y))}{(n-1)(n-3)},\qquad
+       a(y)\le 3h/n=3r/2.
+\]
+For each even class $x$ the number $q_x$ of adjacent holes is even. A marked center has zero. For any other $x$, the covered neighbors occur in disjoint pairs from marked centers at distance two.
+
+Choose $x$ maximizing $q=q_x<n$ and write $I=\{i:x+e_i\in W\}$. For $j\notin I$ let $t_j$ count triples of distinct positions containing $j$ whose simultaneous flip from $x$ is a hole. Then $a(x+e_j)=q+t_j$. For each $i\in I$, the even class $x+e_i+e_j$ has one adjacent hole $x+e_i$ and the nonhole $x+e_j$, so evenness forces a hole from a triple containing $i,j$. Each triple through $j$ handles at most two positions of $I$. Hence
+\begin{equation}\label{eq:q}
+              q\le2t_j\le 2(3r/2-q),\qquad q\le r.
+\end{equation}
+
+Choose $y\in W$ minimizing $a=a(y)$. Let $c$ count holes at distance four from $y$. Use \eqref{eq:radial} at $y$, retaining the exact terms at distances zero, two and four and lower-bounding the remaining $h-1-a-c$ terms. This gives
+\begin{equation}\label{eq:cup}
+               3n c\le(a-n+1)(n-3)(n-5)+15(h-1-a).
+\end{equation}
+
+On the $n$ coordinate positions draw an edge $ij$ if $y+e_i+e_j\in W$. This graph has $a$ edges. Its degrees $d_i=q_{y+e_i}-1$ lie in $[1,q-1]$ by evenness, so $2a\ge n$.
+
+For $n=8$, the bound $q\le r\le2$ makes every $d_i=1$, so $a=4$. As $h=mr\le8$, the radial sum at $y$ is at least $1-a/7>0$ since $K(4)>0$, a contradiction. In this case the earlier triple argument is valid since three is less than $n/2$.
+
+Assume henceforth $n\ge16$. For each edge $ij$, the corresponding hole has at least $a$ other holes at distance two by minimality. Of these, $d_i+d_j-1$ come from $y$ and the other edges meeting $ij$. The rest must be distance-four holes from $y$ whose four positions include $i,j$. A four-set is used at most six times. Summing over the edges gives
+\begin{align}
+ 6c &\ge a(a+1)-\sum_i d_i^2
+        \ge a(a-1)-(q-1)(2a-n), \label{eq:clow}
+\end{align}
+since $(d_i-1)(d_i-q+1)\le0$. All local counts use supports of size at most four, unique in the folded cube for $n\ge16$.
+
+Use $q\le m-2$, $2a\ge n$ and $h\le m(m-2)$ in \eqref{eq:cup}--\eqref{eq:clow}. Eliminating $c$ yields
+\[
+ 0\ \ge\ a^2-(3n-21)a+\frac{5n^2-57n+152}{2}
+    =\left(a-\frac{3n-21}{2}\right)^2+\frac{n^2+12n-137}{4}>0.
+\]
+This contradiction forces a full neighborhood of holes.
+\end{proof}
+
+\section{Completion and uniqueness}
+\begin{proof}[Proof of Theorem~\ref{th:big}]
+Use the even parity extension. If no distance-$(n-2)$ pair occurs, adjoin the missing complements. The only possible conflict of $\bar x$ with another word of $C$ would be a word at distance $n-2$ from $x$. Mutual distances of added words are preserved. The resulting antipodal code has even size at least $M_*+1$, so Lemma~\ref{le:holes} completes it.
+
+Two extended perfect codes have indicator difference $g$ satisfying $\A g=0$, since each covers every odd word exactly once. Thus $g$ is a linear combination of characters of weight $m$. If nonzero, it is a multilinear polynomial of degree $m$ in $n$ signs with support at least $2^{n-m}=2^m$. Fix a nonzero top monomial. Under every assignment of the remaining signs its coefficient survives, so at least one assignment of its own signs gives a nonzero value. Two completions would have support of their difference at most $2(m-1)<2^m$, proving uniqueness.
+
+If an edge occurs, Sections~\ref{sec:edges}--\ref{sec:star} force $M=M_*$ and give a star on all unpaired vertices. Delete the center $v$ and add the complements of the $m$ leaves. There are no remaining edges to obstruct adding these complements, and the size becomes $A$. The star determines both $v$ and the reconstructed extended perfect code. The original code is inclusion-maximal since keeping the edge at a larger size is impossible.
+
+Conversely take an even word $v$ outside an extended perfect code. Each of the $n$ odd neighbors of $v$ is covered by a codeword at distance two from $v$. Each such codeword covers two of the neighbors. Deleting the $m$ conflicting words and inserting $v$ therefore gives a valid size-$M_*$ code. The complements of the deleted words remain and give all $m$ edges at $v$. Puncturing the appended bit turns the deleted words into the conflicts at distance one or two from the inserted word, as claimed.
+\end{proof}
+
+\section{Removing the parity assumption}\label{sec:par}
+\begin{lemma}\label{le:conn}
+On a perfect code of length $n-1$, the graph joining words at distance three remains connected after deleting at most $m$ vertices.
+\end{lemma}
+\begin{proof}
+For $n=8$, complementation pairs the words. Words of opposite weight parity have distance three unless they are complements, since distance five would give distance two to a complement. The graph is $K_{8,8}$ minus a perfect matching and remains connected after four deletions.
+
+For $n\ge16$ the graph is regular of degree $d=(n-1)(n-2)/6$, since the $\binom{n-1}2$ words at distance two from a codeword are covered three at a time by centers at distance three. If deletion disconnects the graph, a smallest component has size
+\[
+                  k_0=d-m+1\le k\le A/2.
+\]
+The union $S$ of its radius-one balls has $nk$ words. Every cube edge leaving $S$ leads to a deleted ball, since distinct balls touching along an edge have centers at distance three. Thus at most $m(n-1)(n-2)$ edges leave $S$.
+
+A set of $u$ vertices in the $(n-1)$-cube has at most $(u/2)\log_2 u$ internal edges by the same matching-cut recurrence \eqref{eq:F} applied to ordinary cube edges. Its outgoing edges therefore number at least $u\log_2(2^{n-1}/u)$. For $S$ the lower bound is $nk\log_2(A/k)$, a concave function of $k$. For $n=16$ it exceeds $1680$ at both $k=28$ and $k=1024$. For $n\ge32$, one has
+\[
+  k_0>(n-1)(n-2)/8,\qquad k_0<n^2,\qquad A\ge16n^2.
+\]
+The last inequality holds at 32 and persists under doubling. Thus the lower bound exceeds $m(n-1)(n-2)$ at $k_0$ and at $A/2$. Concavity gives a contradiction throughout.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:even}]
+Puncture any one coordinate. By Theorem~\ref{th:big} and Lemma~\ref{le:conn} the remaining distance-three graph is connected in the completion case. In the exceptional case the surviving old vertices are still connected. The outside word $v$ has one original perfect-code center at distance one and $m-1$ centers at distance two. They account for $n-2$ and $m-1$ words respectively in its distance-two shell. All remaining words in the shell are covered three at a time by retained centers at distance three. Thus $v$ has $(n-2)(n-4)/6>0$ neighbors in this graph.
+
+Along every distance-three edge the original missing bits must differ to give distance at least four. Hence the original weight parity agrees along each edge and is constant by connectivity. Each of the two parity choices determines a unique lift. The two classifications now agree, including the condition for an exception.
+\end{proof}
+
+\section{Consequences and verification}
+\subsection{Reconstruction and counting}
+Given the even extension, the graph is obtained by looking up the complement of each word with every pair of bits flipped. If a star occurs, its center and the complements of the leaves identify the modification. Otherwise add missing complements and search for a class all of whose odd neighbors remain uncovered. At most $(m-2)/2$ such additions of complementary pairs are needed. A table indexed by words permits a scan of all even words in $O(n2^{n-1})$ time per iteration. Because $M\ge A-m+1$ and $2^{n-1}=nA$, this is polynomial in the explicit list size. Including all scans takes $O(n^3 M)$ table operations on an $n$-bit word RAM. Ordinary dictionaries also give a polynomial implementation.
+
+Let $P_{n-1}$ be the number of perfect codes as distinct subsets of the labeled cube. Uniqueness gives the following number of distance-at-least-three codes of size $M$ throughout $M_*\le M\le A$.
+\[
+          P_{n-1}\left[\binom A M+(2^{n-1}-A)\mathbf 1_{\{M=M_*\}}\right].
+\]
+At length $n$ and distance at least four there are exactly twice as many. This formula does not require evaluating $P_{n-1}$.
+
+\subsection{The complete lattice of pair-count differences}
+For even codes of length $n$ and distance at least four, write $\B$ for the vector of unordered pair counts at distances $4,6,\ldots,n$. Write $L_M$ for the integer span of all differences $\B(C)-\B(C')$ at fixed size $M$, and $L_0$ for the lattice of coordinate sum zero. Combining with the mixed differences of \cite[\href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R097}{R097}, Theorem 4]{old} gives
+\[
+ L_M=
+ \begin{cases}
+ L_0& 2\le M\le A-m,\\
+ \{z\in L_0:z_{n-2}\equiv0\pmod m\}&M=M_*,\\
+ \{z\in L_0:z_{n-2}=0\}&M_*<M\le A-2,\\
+ \{0\}&M=A-1,A.
+ \end{cases}
+\]
+Indeed the argument there gives the first line and all differences of coordinate units other than position $n-2$ for $M\le A-2$. At $M_*$ the exceptional count at $n-2$ is exactly $m$ and the completion case gives zero. It is zero at every larger size. Finally for an extended perfect code $P$,
+$\A(1_P-1_{\rm even}/n)=0$. The centered function therefore has spectral support of weight $m$. Summing a character of this weight over a sphere of even radius $i$ multiplies it by $(-1)^{i/2}\binom m{i/2}$. Thus the distance counts from any word of $P$ into $P$ are fixed across all extended perfect codes. This fixes the full histogram and that after any one deletion.
+
+\subsection{Checks and open directions}
+The finite calculations in Section~\ref{sec:finite} can be reproduced with \texttt{maximal\_finite.py}. A separate implementation \texttt{maximal\_dual.py} computes the kernel by expanding the character sums, calculates how many nearby disjoint edges are necessary, and tests possible matching sizes up to the original bound \eqref{eq:B}. It independently generates the degree lists in ascending order. Both tests use integer arithmetic or exact fractions. The separate reconstruction program \texttt{maximal\_recover.py} handles both lengths in the theorems. It tests 2547 inputs from three explicit parent codes, including every permitted deletion set and outside insertion for one length-seven perfect code and both parity lifts. The large-$n$ step and the hole-filling lemma are analytic. The statements give no classification at deficiency $m$ or larger, and no analogous threshold is established here for nonbinary alphabets.
+
+\begin{thebibliography}{9}
+\bibitem{TY} P.-C. Tseng and W.-H. Yu.
+\emph{Integer projections and capacity: new upper bounds for binary codes}.
+\href{https://arxiv.org/pdf/2612.18146\#page=5}{arXiv:2612.18146v1, Sec.~VI(ii)} (2026).
+\bibitem{old} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R097}{R097} and \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R098}{R098}.
+\emph{The lattice of pair counts in even binary codes} and
+\emph{A sharp completion threshold for binary one-error-correcting codes of length fifteen}. Both are
+\bibitem{OP} P.~R.~J. {\"O}sterg{\aa}rd and O. Pottonen.
+\emph{The perfect binary one-error-correcting codes of length 15, Part I---Classification}.
+IEEE Trans. Inform. Theory 55 (2009), 4657--4660.
+\href{https://arxiv.org/abs/0806.2513}{arXiv:0806.2513}.
+\bibitem{Z} A.~L. Zabokritskiy (Yohananov).
+\emph{Perfect codes as exact minimizers of quadratic discrepancy in $q$-ary Hamming spaces}.
+\href{https://arxiv.org/abs/2608.01134}{arXiv:2608.01134} (2026).
+\bibitem{GZ} V. (Binyamin) Grishin and A.~L. Zabokritskiy (Yohananov).
+\emph{Quantitative tiling stability from quadratic discrepancy in Hamming spaces}.
+\href{https://arxiv.org/abs/2608.25716}{arXiv:2608.25716} (2026).
+\end{thebibliography}
+\end{document}

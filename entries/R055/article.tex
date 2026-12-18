@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R055. A quaternary 256-row, 17-column exclusion},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R055}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Covering and coding \hfill Partial exclusion\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent A quaternary 256-row, 17-column exclusion\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Intersection strictly greater than 128 with the fixed elliptic code forces equality under the stated extremal parameters. One structural branch of the classification is excluded.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} covering and coding, the half-intersection example.}\par
+\section{Hypotheses and scope}
+Exactly 128 is insufficient. The residual \(h=0\) branch remains. Matching counts alone cannot settle existence of that branch.
+\section{Mathematical argument}
+Swapping two symbols in a column changes exactly 128 rows. None can be another original word since the old minimum distance is twelve. A candidate residual 3-(17,5,3) design would have 204 blocks. The slice verifier enumerates maps and checks the surviving forms.
+\paragraph{The half-intersection example.} Suppose the four symbols occur equally often in a chosen column of the 256-row code. Transposing two symbols in that column fixes 128 rows and moves the other 128 by distance one. Minimum distance greater than one prevents any moved row from belonging to the original code. The intersection is exactly 128, explaining the strict threshold.
+\section{Evidence and reproducibility}
+Do not rely on withdrawn versions of arXiv:2504.09372 or arXiv:1205.1431 for uniqueness. The surviving branch and the 8 by 6,128 matching subproblem require their own assessment.
+\par\noindent The full proofs appear in \texttt{R055.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Tim Alderson. \emph{Length-Maximal Codes over Arbitrary Alphabets: Structure, Distance Distributions, and Nonexistence}. \href{https://arxiv.org/abs/2604.03784}{arXiv:2604.03784}.
+\item Koichi Inoue. \emph{On the uniqueness of a generalized quadrangle of order (4,16)}. \href{https://arxiv.org/abs/2504.09372v5}{arXiv:2504.09372v5}.
+\item Koichi Inoue. \emph{The uniqueness of a generalized quadrangle of order (4,16)}. \href{https://arxiv.org/abs/1205.1431v5}{arXiv:1205.1431v5}.
+\end{enumerate}\endgroup
+
+\end{document}

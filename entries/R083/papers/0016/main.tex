@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Sharp energy-constrained diamond bounds from coherent probes}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Coherent probes and energy-constrained distance}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Sharp energy-constrained diamond bounds\\[.22em]from coherent probes}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+How far apart can two bosonic channels be if their outputs differ by at most $\eta$ in trace norm on low-energy coherent states? We determine the worst-case energy-constrained diamond distance up to constants depending only on the number of input modes. Write $H=\log(1/\eta)$, let $L$ be the mean photon cap on each coherent probe and put $n=\max\{1,H/\log(e+H/L)\}$. For mean input photon number at most $E$, the sharp order is $\min\{2,\eta+\sqrt{E/n}\}$. The estimate is uniform in both energy parameters and allows an arbitrary retained reference. A fixed set of order $n^{2d}$ probes suffices. This number is optimal in order for a single prescribed set that must imply the upper bound at every input energy. Binary-output channels attain the lower bound up to constants. This addresses the extension proposed by Pereira, Zhuang and Banchi at the end of Section VII of their work on low-energy coherent probes.
+\end{abstract}
+
+\section{The comparison problem}
+Let $A$ denote the Fock space of $d\ge1$ bosonic modes, with $d$ fixed. Use multi-indices $\mathbf m\in\mathbb N_0^d$, $|\mathbf m|=\sum_j m_j$, $\mathbf m!=\prod_j m_j!$, $z^{\mathbf m}=\prod_j z_j^{m_j}$ and write
+\[
+ N=\sum_{\mathbf m}|\mathbf m|\,|\mathbf m\rangle\langle\mathbf m|,
+ \quad
+ |z\rangle_{\rm coh}=e^{-\|z\|_2^2/2}
+       \sum_{\mathbf m}\frac{z^{\mathbf m}}{\sqrt{\mathbf m!}}|\mathbf m\rangle,
+ \quad C(z)=|z\rangle_{\rm coh}\langle z|_{\rm coh}.
+\]
+Here $N$ is the total photon number operator and $\tr(N C(z))=\|z\|_2^2$.
+Let $\Phi,\Psi$ be quantum channels from $A$ to a common output system, acting on trace-class operators. Their output space may be infinite dimensional. Put $\Delta=\Phi-\Psi$. For $0<L\le\infty$ and $0\le E<\infty$ define
+\begin{align}
+ d_L(\Delta)&=\sup_{\|z\|_2^2\le L}\|\Delta(C(z))\|_1 ,\label{eq:cl}\\
+ \|\Delta\|_{\diamond,E}
+ &=\sup_{R,\omega_{AR}}\|(\Delta\otimes{\rm id}_R)(\omega_{AR})\|_1,
+ \qquad \tr(N\omega_A)\le E .\label{eq:diamond}
+\end{align}
+The supremum in \eqref{eq:diamond} is over all reference systems and all joint density operators satisfying the indicated constraint on their input marginal. We use full trace norms, with no factor of $1/2$. There is no constraint on the reference energy or output energy. For $\eta>0$ put
+\[
+ \mathcal M_d(\eta,E,L)
+ =\sup_{\Phi,\Psi:\ d_L(\Phi-\Psi)\le\eta}\|\Phi-\Psi\|_{\diamond,E}.
+\]
+The supremum permits any common output. The same bounds hold with any fixed output of dimension at least two, by embedding a classical bit.
+
+\begin{theorem}\label{th:main}
+For $0<\eta\le e^{-1}$ let
+\[
+ H=\log(1/\eta),\qquad
+ \lambda=\log(e+H/L),\qquad
+ n=\max\{1,H/\lambda\}
+\]
+with $1/L=0$ for $L=\infty$. Uniformly in $\eta,E,L$,
+\begin{equation}\label{eq:main}
+ \mathcal M_d(\eta,E,L)
+       \asymp_d \min\left\{2,\ \eta+\sqrt{E/n}\right\}.
+\end{equation}
+For the upper bound it suffices to assume $\|\Delta(C(z))\|_1\le\eta$ at a prescribed set of $O_d(n^{2d})$ amplitudes of squared norm at most $L$. The set depends only on $d,\eta,L$. The lower bound uses two-outcome measurement channels, a single occupied mode and no reference.
+\end{theorem}
+
+\begin{theorem}\label{th:settings}
+Fix $C_0\ge1$ and $0<\eta\le\min(e^{-1},1/(2C_0))$. Suppose a prescribed set $\mathcal S$ of allowed amplitudes, independent of $E$, satisfies the following implication for every pair of channels.
+\[
+ \|\Delta(C(z))\|_1\le\eta\quad(z\in\mathcal S)
+ \quad\Longrightarrow\quad
+ \|\Delta\|_{\diamond,E}\le C_0\min\{2,\eta+\sqrt{E/n}\}
+ \quad\text{for every } E\ge0 .
+\]
+Then $|\mathcal S|\ge c_{d,C_0} n^{2d}$ for some constant $c_{d,C_0}>0$. Thus the setting count of Theorem~\ref{th:main} is optimal in order for this simultaneous implication.
+\end{theorem}
+
+For fixed $E>0$ and $L>0$ finite, the modulus has order $\sqrt{\log H/H}$ as $\eta\downarrow0$. With all coherent states available the order becomes $1/\sqrt H$. The term $\eta$ is needed near zero input energy. At $E=0$ the modulus is exactly $\eta$ because the input is a vacuum product.
+
+\paragraph{Relation to prior work.}
+Pereira, Zhuang and Banchi \cite[Theorem 3 and Section VII]{PZB} bound the change in the action of channels on general inputs from their behavior on coherent states. At the end of Section VII they propose extending this comparison to multiple modes and energy-constrained diamond distance with an idler. Theorem~\ref{th:main} gives that comparison and its worst-case order for each fixed number of modes. Their separate question about saturation at specified negativity concerns a different constraint.
+
+The coefficient relation underlying coherent-state process tomography goes back to Rahimi-Keshari and coauthors \cite{RK}. Energy-constrained diamond norms and continuity of infinite-dimensional channels were studied by Shirokov \cite{Sh} and Winter \cite{Wi}. He \cite{He} considers identity-channel certification with coherent probes, including a fixed brightness cap, and identifies a related logarithmic scale for the query count. We compare two arbitrary channels under a uniform output constraint. Our proof quantifies coefficient recovery on a photon cutoff that grows with the required accuracy, using a polynomial grid and a trace-norm tail estimate. The companion paper \cite{Light} studies the cost of predicting one event at a fixed finite-photon target from binary observations. Here the hypothesis concerns trace-norm separations between entire output states. The number of settings in Theorem~\ref{th:main} does not bound the samples required to certify those separations.
+
+\section{Recovering low-photon matrix units}
+
+Write $E_{\mathbf m\mathbf k}=|\mathbf m\rangle\langle\mathbf k|$. A channel, also tensored with an identity channel, contracts the trace norm on arbitrary trace-class operators. This follows by duality from the operator-norm contraction of a unital completely positive adjoint, which in turn follows from its Schwarz inequality. Thus $\Delta$ and its extensions have induced trace norm at most two.
+
+\begin{lemma}\label{lem:cut}
+There is a constant $K_d\ge1$ with the following property. For each integer $r\ge1$ let $q=\max(1,r/L)$. A set of $(4r+1)^{2d}$ allowed amplitudes can be chosen such that if $\|\Delta(C(z))\|_1\le\eta$ on this set, then
+\begin{equation}\label{eq:cut}
+ \sum_{|\mathbf m|,|\mathbf k|\le r}\|\Delta(E_{\mathbf m\mathbf k})\|_1
+ \le (K_d q)^r\eta+e^{-4r}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The trace-class power series is
+\begin{equation}\label{eq:series}
+ e^{\|z\|_2^2} C(z)
+   =\sum_{\mathbf m,\mathbf k}
+       \frac{z^{\mathbf m}\overline z^{\mathbf k}}
+            {\sqrt{\mathbf m!\mathbf k!}}\ E_{\mathbf m\mathbf k}.
+\end{equation}
+At a given total degree $h$ the sum of terms of that degree has trace norm at most
+\[
+ \|z\|_2^h\sum_{j=0}^h\frac1{\sqrt{j!(h-j)!}}
+ \le\|z\|_2^h\left(\frac{(h+1)2^h}{h!}\right)^{1/2}.
+\]
+Indeed the degree-$j$ component of the unnormalized ket has squared norm $\|z\|_2^{2j}/j!$ by the multinomial theorem. Grouping the ket and bra components proves the first inequality, and Cauchy--Schwarz gives the second. This also justifies convergence by total degree.
+
+Choose $0<a\le1/(4e)$, a constant to be made small depending only on $d$, and put $b^2=ar/q$. In particular $b^2\le L$. Write $D=2d$, take $x\in[-1,1]^D$ and use amplitudes
+\[
+ z_j=(b/\sqrt D)(x_{2j-1}+{\rm i}x_{2j}),\quad 1\le j\le d .
+\]
+They have $\|z\|_2\le b$. Define $P(x)$ by applying $\Delta$ to the part of \eqref{eq:series} through total degree $4r$. The norm of the omitted output is at most
+\[
+ 2\sum_{h>4r}\sqrt{h+1}\left(\frac{2 e b^2}{h}\right)^{h/2}
+ \le 2\sum_{h>4r}(ea/q)^{h/2}
+ \le4(ea/q)^{2r},
+\]
+using $h!\ge(h/e)^h$ and $h+1\le 2^h$. Hence at any tested amplitude,
+\[
+ \|P(x)\|_1\le e^{ar}\eta+4(ea/q)^{2r}=:B.
+\]
+
+Test the Cartesian product of the $M=4r+1$ nodes
+$\cos((k+1/2)\pi/M)$, $0\le k<M$, in each of the $D$ coordinates. In the tensor basis of Chebyshev polynomials $\mathsf T_j(\cos\theta)=\cos(j\theta)$, each coefficient of $P$ has trace norm at most $2^D B$. Indeed the average over those angles of $\cos(i\theta)\cos(j\theta)$ is zero for unequal $0\le i,j<M$, is $1/2$ for equal positive indices and is one for $i=j=0$. This follows by summing cosines of integer multiples of the angles. Discrete orthogonality gives the coefficients by averaging the values times the basis functions and multiplying by at most $2^D$.
+
+The sum of absolute monomial coefficients of $\mathsf T_j$ is at most $3^j$ by the recurrence $\mathsf T_{j+1}=2x\mathsf T_j-\mathsf T_{j-1}$. Only terms of total degree at most $4r$ occur in this basis since the univariate changes of basis preserve every degree filtration. Thus the sum of the trace norms of the monomial coefficients of $P$ is at most
+\[
+                    2^D M^D 3^{4r} B .
+\]
+Now substitute formally $x_{2j-1}=(u_j+v_j)/2$ and $x_{2j}=(u_j-v_j)/(2{\rm i})$, with $u,v$ independent commuting variables. Each linear form has coefficient absolute sum one, so the same bound holds for the new coefficients by the triangle inequality. The coefficient at $u^{\mathbf m}v^{\mathbf k}$, for $h=|\mathbf m|+|\mathbf k|\le4r$, equals
+\[
+   \frac{(b/\sqrt D)^h}{\sqrt{\mathbf m!\mathbf k!}}\,
+                \Delta(E_{\mathbf m\mathbf k}) .
+\]
+If both indices have total occupation at most $r$, the reciprocal scalar is bounded by
+$(\sqrt{Dr}/b)^h\le (Dq/a)^r$, using $\mathbf m!\mathbf k!\le r^h$. We obtain
+\[
+ \sum_{|\mathbf m|,|\mathbf k|\le r}\|\Delta(E_{\mathbf m\mathbf k})\|_1
+ \le (C_d q/a)^r\big(e^{ar}\eta+4(ea/q)^{2r}\big)
+\]
+for a constant $C_d$ independent of $a,r,L$. Here we used $(4r+1)^D\le 5^{Dr}$. Choose $a$ so small that $4C_d e^2 a\le e^{-4}$. The second term is then at most $e^{-4r}$ because $q\ge1$. The first term is bounded by $(K_d q)^r\eta$ with $K_d=C_d e^a/a$, proving \eqref{eq:cut}.
+\end{proof}
+
+\section{The upper bound with an arbitrary reference}
+We include $z=0$ in the tested set. Let $\omega_{AR}$ be any allowed input, with operator blocks $\omega_{\mathbf m\mathbf k}$ in the Fock basis of $A$, and put $p_{\mathbf m}=\tr\omega_{\mathbf m\mathbf m}$. We use the following two estimates.
+\begin{align}
+ \|\omega_{\mathbf m\mathbf k}\|_1&\le \sqrt{p_{\mathbf m}p_{\mathbf k}},
+ \label{eq:block}\\
+ \|\omega-P\omega P\|_1&\le 2\sqrt{\tr((I-P)\omega)}
+ \qquad\text{for every projection }P .
+ \label{eq:gentle}
+\end{align}
+For \eqref{eq:block} factor the block through $\omega^{1/2}$ and apply the Hilbert--Schmidt product inequality. For \eqref{eq:gentle} write the difference as $(I-P)\omega+P\omega(I-P)$ and apply the same inequality through $\omega^{1/2}$ to both terms. In particular when either multi-index is nonzero, \eqref{eq:block} is at most $\sqrt E$, since each nonvacuum probability is at most $E$.
+
+Let $P$ project onto at most $r$ total photons and act as the identity on $R$. The discarded probability is at most $E/(r+1)$. Expanding $P\omega P$ in its matrix blocks and applying Lemma~\ref{lem:cut} gives
+\begin{equation}\label{eq:upper}
+ \|(\Delta\otimes{\rm id}_R)(\omega)\|_1
+ \le \eta+\sqrt E\big((K_d q)^r\eta+e^{-4r}\big)
+              +4\sqrt{E/(r+1)} .
+\end{equation}
+The first term uses the tested vacuum and $p_{\mathbf 0}\le1$. For all other blocks use multiplicativity of the trace norm on tensor products. The last term is \eqref{eq:gentle} and the induced norm bound for the channel difference. None of these estimates depends on the size of $R$.
+
+Take $c_d=1/(4(1+\log K_d))$. If $n\ge2/c_d$, choose $r=\lfloor c_d n\rfloor$, so $r\asymp_d n$ and $n=H/\lambda$. Since $r\le H$ and $\lambda\ge1$, we have $\log q\le\lambda$ and
+\[
+             r\log(K_d q)\le c_d n(1+\log K_d)\lambda =H/4.
+\]
+Thus $(K_d q)^r\eta\le e^{-3H/4}$. The parenthesis in \eqref{eq:upper} is $O_d(1/\sqrt n)$. For $n<2/c_d$ use only the vacuum and apply \eqref{eq:gentle} to the vacuum projection, giving $\eta+4\sqrt E=O_d(\eta+\sqrt{E/n})$. Taking the trivial upper bound two as well proves the upper half of \eqref{eq:main}, with the stated finite set.
+
+\section{Channels that hide a high-photon coherence}
+
+A pair of constant channels with binary output distributions at trace-norm separation $\eta$ gives $\mathcal M_d\ge\eta$. For the energy term choose $m=\lceil48n\rceil$. Let $|0\rangle$ denote the vacuum and $|m\rangle$ the vector with $m$ photons in the first mode and vacuum elsewhere. Put
+\[
+ W=|0\rangle\langle m|+|m\rangle\langle0| ,
+ \qquad B_\pm=(I\pm W)/2 .
+\]
+The two channels record classical bits with probabilities of one given by $B_+$ and $B_-$, respectively. They are valid since $\|W\|_{\op}=1$. At any input $\sigma$ the output trace-norm separation is $2|\tr(W\sigma)|$. On a probe of intensity $x=\|z\|_2^2\le L$ this is at most
+\begin{equation}\label{eq:coh}
+ \frac{4e^{-x}x^{m/2}}{\sqrt{m!}}
+ \le 4\min\{2^{-m/2},(eL/m)^{m/2}\}.
+\end{equation}
+For the first estimate on the right maximize $e^{-x}x^{m/2}$ at $m/2$ and use $m!\ge(m/e)^m$. For the other estimate drop $e^{-x}$ and use the cap.
+
+To see uniformity, put $y=H/L$ so $\lambda=\log(e+y)$. Then
+\[
+          \log\max\{2,m/(eL)\}\ge\lambda/8 .
+\]
+For $0\le y\le64$ this follows from $\log(e+64)<8\log2$. For $y>64$ we have $m/(eL)\ge(48/e)y/\lambda\ge\sqrt y$, using $\log(e+y)\le\sqrt y$ in this range, and $\log y\ge\lambda/2$. Hence \eqref{eq:coh} is at most $4e^{-m\lambda/16}\le 4e^{-3H}\le\eta$, including $L=\infty$.
+
+Finally use the pure input $\sqrt{1-p}\,|0\rangle+\sqrt p\,|m\rangle$, with $p=\min\{1/2,E/m\}$. The mean photon number is $mp\le E$ and the output trace-norm separation is $4\sqrt{p(1-p)}$. Since $m\le49n$, this is at least an absolute constant times $\min\{2,\sqrt{E/n}\}$. Taking the larger of this bound and $\eta$ proves the lower half of \eqref{eq:main}.
+
+\section{How many probes must be tested?}
+
+\begin{proof}[Proof of Theorem~\ref{th:settings}]
+Let $r=\lfloor n/(4C_0^2)\rfloor$, possibly zero. The subspace of total photon number at most $r$ has dimension $D_r=\binom{r+d}{d}$, by counting multi-indices. Its Hermitian operators form a real space of dimension $D_r^2$. If $|\mathcal S|<D_r^2$, there exists a nonzero Hermitian $W$ on this subspace whose extension by zero satisfies
+\[
+                         \tr(WC(z))=0\qquad(z\in\mathcal S).
+\]
+Indeed each tested input imposes at most one real linear constraint. Scale $W$ to operator norm one and use the two binary-output channels with effects $(I\pm W)/2$ as in Section~4. They agree on every tested input. On an eigenvector of $W$ with eigenvalue of modulus one their output trace-norm separation is two. The eigenvector has energy at most $r$. At $E=r$ the claimed implication would give the upper bound
+\[
+                     C_0(\eta+\sqrt{r/n})\le1 ,
+\]
+a contradiction. Hence $|\mathcal S|\ge D_r^2\ge (r+1)^{2d}/(d!)^2\ge n^{2d}/((4C_0^2)^{2d}(d!)^2)$.
+\end{proof}
+
+This argument even allows exact agreement at the test points. It does not require that the points form a Cartesian product or that the experiment use any specified reconstruction rule. It concerns a single set of settings for all energy budgets. It leaves the smallest set for one fixed budget open.
+
+\clearpage
+\section{Moment constraints and scope}
+\begin{corollary}
+For each fixed $s>0$, replace the energy condition in \eqref{eq:diamond} by $\tr(N^s\omega_A)\le E_s$. The resulting worst-case modulus is
+\[
+             \asymp_{d,s}\min\{2,\eta+\sqrt{E_s/n^s}\}.
+\]
+\end{corollary}
+\begin{proof}
+The discarded mass above $r$ photons is now at most $E_s/(r+1)^s$. Each nonvacuum probability is still at most $E_s$. The two exponentials in \eqref{eq:upper} are $O_{d,s}(n^{-s/2})$ for the same choice of $r$. For the lower bound take $p=\min\{1/2,E_s/m^s\}$ in the same construction.
+\end{proof}
+
+The theorem quantifies the worst case over channels at fixed input mode count. It leaves open sharp constants, the dependence on a growing mode count and optimal designs at one prescribed energy. A promise of closeness on an average over coherent probes is a different hypothesis. This paper awaits external review.
+
+\begin{thebibliography}{9}
+\bibitem{PZB}
+J.~L.~Pereira, Q.~Zhuang and L.~Banchi.
+\emph{Out-of-Distribution Generalization for Learning Quantum Channels with Low-Energy Coherent States}.
+PRX Quantum \textbf{6}, 040306 (2025).
+\href{https://doi.org/10.1103/5m7p-kbf3}{DOI}, \hx{2502.04454v2}.
+\bibitem{RK}
+S.~Rahimi-Keshari, A.~Scherer, A.~Mann, A.~T.~Rezakhani, A.~I.~Lvovsky and B.~C.~Sanders.
+\emph{Quantum process tomography with coherent states}.
+New J.\ Phys.\ \textbf{13}, 013006 (2011). \hx{1009.3307}.
+\bibitem{Sh}
+M.~E.~Shirokov. \emph{Energy-constrained diamond norms and their use in quantum information theory}. \hx{1706.00361}.
+\bibitem{Wi}
+A.~Winter. \emph{Energy-constrained diamond norm with applications to the uniform continuity of continuous variable channel capacities}. \hx{1712.10267}.
+\bibitem{He}
+Z.~He. \emph{Brightness limits in quantum channel certification with coherent light}.
+\href{https://zenodo.org/records/23644816}{Zenodo preprint, version 1.0} (2026).
+\bibitem{Light}
+Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R076}{R076}. \emph{Estimating finite-photon measurement statistics with coherent probes}.
+\end{thebibliography}
+\end{document}

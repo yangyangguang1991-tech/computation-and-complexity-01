@@ -1,0 +1,412 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{20,48,69}
+\definecolor{teal}{RGB}{8,102,101}
+\definecolor{muted}{RGB}{67,89,106}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,unicode]{hyperref}
+\hypersetup{pdftitle={Independent domination and maximal pure codes},colorlinks=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}Computation and Complexity\quad / \quad First edition}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\footnotesize\color{ink}Yang-Guang Yang\quad / \quad First edition v1.0.0\quad / \quad\thepage}
+\linespread{1.06}\raggedbottom
+\setlength\parindent{0em}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\quad}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\arxiv}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\XX}{\mathsf X}
+\newcommand{\ZZ}{\mathsf Z}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{Id}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\vspace{4mm}
+{\huge\bfseries\color{ink} How large must a maximal pure quantum code be? }\par
+\vspace{3mm}
+{\large\color{muted} The one-half constant for single-site error detection and independent domination in Hamming graphs}\par
+\vspace{4mm}
+\lead{Abstract} A code on a fixed register is maximal if no additional direction preserves its error-detection conditions. The radius-one neighborhood of a maximal classical code covers every word. In the quantum setting we must also test the expectation values of the proposed new direction itself. This extra condition changes the leading constant in the minimum dimension of a maximal code.
+
+On $n$ qubits let $\nu=1$ denote detection of $X$ at every site and $\nu=3$ detection of $X,Y,Z$ at every site. Among pure codes let $m_\nu(n)$ denote the smallest dimension of a maximal code. Let $c_\nu(n)$ denote the minimum dimension subject to the requirement that the code and its error images span the ambient space. We obtain
+\[
+ \boxed{\displaystyle
+ \lim_{n\to\infty}\frac{(1+\nu n)m_\nu(n)}{2^n}=\frac12,\qquad
+ \lim_{n\to\infty}\frac{(1+\nu n)c_\nu(n)}{2^n}=1.}
+\]
+Both limits hold along all integer lengths, and the construction has relative remainder $O(n^{-1/3})$. On 27 qubits we also give an explicit maximal pure code of dimension $2^{20}$. The code and all its single-site Pauli error images together span only a fraction $75/128$ of the full space.
+
+\lead{Classical setting} Let $H(n,q)$ be the $q$-ary Hamming graph and let $i$ denote the independent domination number. For every fixed prime power $q$ a finite conversion from ordinary covering to independent domination gives
+\[
+ \boxed{\displaystyle i(H(n,q))\sim\frac{q^n}{1+(q-1)n}.}
+\]
+The classical corollary and the CWS upper bound below use the ordinary covering theorem of Kabatiansky and Panchenko. The two limits for general quantum codes have independent proofs.
+
+
+\clearpage
+\section{A lower bound allowing arbitrary complex subspace extensions}
+Set $\HH=(\C^2)^{\otimes n}$, $N=2^n$ and $D=\nu n$. Let $T_1,\ldots,T_D$ be the specified single-site Hermitian Pauli operators. When only $X$ is detected, a sitewise Hadamard transform allows us to use single-site $Z$ instead. A nonzero subspace $\Q$ is a pure code when its projector satisfies $P T_jP=0$. For all Pauli axes this is a pure error-detecting code of distance at least two. Even if an extension need only compress each error to a scalar, restriction to $\Q$ forces every scalar to vanish.
+
+Definition
+\[
+ S(\Q)=\Q+\sum_{j=1}^D T_j\Q,\qquad U=S(\Q)^\perp.
+\]
+Maximality is equivalent to the absence of a unit vector in $U$ satisfying all the conditions $\langle z,T_jz\rangle=0$. This follows by inspecting the matrix elements when adjoining an orthogonal direction. We call the code spanning if $S(\Q)=\HH$. Write $K=\dim\Q$. Spanning clearly requires $(D+1)K\ge N$.
+
+\lead{Theorem 1} Every maximal pure code satisfies
+\[
+                 2(D+1)K+D+1\ \ge\ N. \tag{1}
+\]
+\lead{Proof} If the inequality fails, $U$ is nonzero. On its unit sphere minimize the following function
+Let the chosen vector minimize $\Phi(z)=\sum_j\langle z,T_jz\rangle^2$. If the minimum is positive, write
+$\mu_j=\langle z,T_jz\rangle$ and $H=\sum_j\mu_j T_j$. Then
+$\langle z,Hz\rangle=\Phi(z)>0$.
+
+$H$ is a sum of traceless single-site Hermitian matrices. The two eigenvalues at site i are $\pm h_i$. Reversing the signs at every site pairs the eigenvalues with their negatives, preserving multiplicities. Thus the nonpositive spectral subspace has complex dimension at least $N/2$. Its intersection with $U$ has real dimension at least $N-2(D+1)K>D+1$. We can therefore impose the additional constraints
+\[
+ \Re\langle v,z\rangle=0,\qquad
+ \Re\langle v,T_j z\rangle=0\quad(1\le j\le D)
+\]
+and choose a unit vector $v$. The curve $z\cos t+v\sin t$ stays on the unit sphere of $U$. Along this curve the expansion of $\Phi$ at zero has quadratic coefficient $2(\langle v,Hv\rangle-\Phi(z))<0$ and zero linear coefficient, a contradiction. Thus the minimum is zero and the code admits an extension. \hfill $\square$
+
+Only the symmetry of the single-site spectrum is used here. Two-body terms generally destroy this symmetry. The order bound in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R112}{R112} for fixed higher weights does not directly give the constant in (1).
+\clearpage
+\section{Converting ordinary covers into independent dominating sets}
+The vertices of $H(n,q)$ are $\F_q^n$, with two words adjacent if they differ in exactly one coordinate. Maximal independent sets are precisely independent dominating sets. Let $C\subseteq\F_q^d$ be any code of covering radius at most one. Adjacent codewords are allowed. Write
+\[
+ t=1+(q-1)d,\quad Q=q^m,\quad b=(q^u-1)/(q-1),\quad
+ L\ge \frac{q(Q-1)}{q-1}\,t,\quad n=L+b .
+\]
+Here $m,u\ge1$. Use the first $L$ coordinates $x$ to define three linear quantities
+\[
+ P x\in\F_q^m,\quad a x\in\F_q,\quad Zx\in\F_q^d .
+\]
+The directions $v$ of $P$ run over one nonzero representative of each one-dimensional subspace of $\F_q^m$. Pair each direction with every $\alpha\in\F_q$ and then with
+$\mathcal D=\{0\}\cup\{\gamma e_j:1\le j\le d,\ \gamma\ne0\}$
+each $w$ in the displayed set to form a column $(v,\alpha,w)$. Additional positions may repeat any existing column.
+
+\lead{Theorem 2} There exists an independent dominating set of size
+\[
+ q^n\left(\frac{\rho}{Qq}+
+              \frac{1-\rho}{Q(1+(q-1)b)}\right),\qquad
+ \rho=\frac{|C|}{q^d}, \tag{2}
+\]
+For the construction let $y\in\F_q^b$ denote the suffix. Choose a perfect single-error-correcting Hamming code $R$ of length $b$ with check columns representing all one-dimensional directions. For $u=1$ use $\{0\}$. Select only words satisfying $Px=0$ and choose the suffix according to the table.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Prefix condition & Allowed suffixes & Fraction in the fiber\\\midrule
+$Zx\in C$ & $\sum_j y_j=ax$ & $1/q$\\
+$Zx\notin C$ & $y\in R$ & $1/(1+(q-1)b)$\\\bottomrule
+\end{tabular}
+\end{center}
+Changing one prefix coordinate changes $Px$. Each suffix fiber is independent and dominating. The matrix $P$ has full rank. Subtracting columns with the same direction and the same $\alpha$ generates each $Z$ direction separately, so $Zx$ is uniform conditional on $Px=0$. This gives (2).
+\clearpage
+\section{The classical leading term along all lengths}
+\lead{Completing the proof of domination} Given $Px\ne0$ write it uniquely as $Px=\delta v$ with $\delta\ne0$. Choose
+\[
+ \alpha=(ax-\textstyle\sum_j y_j)/\delta.
+\]
+The ordinary cover supplies $c\in C$ such that $Zx-c$ has weight at most one. Thus $w=(Zx-c)/\delta\in\mathcal D$. Subtract $\delta$ from the coordinate of $x$ corresponding to column $(v,\alpha,w)$. This simultaneously gives $Px'=0$, $ax'=\sum y_j$ and $Zx'=c$. The original word therefore has a selected neighbor, proving Theorem 2. \hfill $\square$
+
+\lead{Corollary} For every fixed prime power $q$ we have $i(H(n,q))\sim q^n/(1+(q-1)n)$.
+
+Take $Q=q^m\asymp n^{2/3}$ and $b=(q^u-1)/(q-1)\asymp n^{2/3}$. Subject to $L=n-b$ choose the largest admissible $d$. Then $t\asymp n^{1/3}$ and
+\[
+ \frac{q(Q-1)}{q-1}\,t=L-O_q(Q).
+\]
+by \href{https://www.mathnet.ru/eng/ppi717}{The radius-one covering theorem of Kabatiansky and Panchenko}, allows us to take $\rho t=1+o(1)$. This step uses the limit along all increasing integer lengths $d$. Substituting into (2) gives leading term $(1+o(1))/((q-1)n)$ and second term $O_q(n^{-4/3})$. The reverse bound follows because each vertex dominates at most $1+(q-1)n$ vertices. \hfill $\square$
+
+\lead{The input covering code can contain adjacent words} For the binary example $C=\{00,10\}$ take $m=1,u=2,L=7$. The output has $n=10$ and size 192. The input contains an edge and the output contains none. This example tests the hypotheses of the conversion. No optimality at small lengths is intended.
+
+\lead{Connection to the quantum construction} Below we likewise reserve a set of positions for each main syndrome and treat the zero main syndrome separately. In the quantum construction, column spaces of complex matrices ensure simultaneous spanning without invoking the ordinary covering theorem.
+\clearpage
+\section{Simultaneous spanning by one set of columns under several errors}
+\lead{Lemma 3} Let $U_1,\ldots,U_t$ be pairwise commuting unitary matrices on a complex space of dimension $p$, with
+$\Tr(U_i^*U_j)=p\delta_{ij}$. If $kt\ge p$, there exists an $p\times k$ matrix $W$ such that the following matrix has
+\[
+                     [U_1W\ \cdots\ U_tW]\quad\text{full row rank}.\tag{3}
+\]
+This holds for every $W$ outside a proper algebraic set.
+
+\lead{Proof} Diagonalize the matrices simultaneously. Write $v_r\in\C^t$ for the column consisting of their $t$ eigenvalues on the common eigenvector indexed by $r$. The hypothesis gives
+\[
+ \|v_r\|^2=t,\qquad \sum_{r=1}^p v_rv_r^*=p I_t.
+\]
+For any set $J$ of indices let $e$ be the dimension of the span of the corresponding vectors. Project onto this span and take the trace to get $t|J|\le pe$, hence $|J|\le ke$. In (3) the row indexed by $r$ can be chosen arbitrarily in $L_r=v_r^{\mathsf T}\otimes\C^{1\times k}$, and
+\[
+                  \dim\sum_{r\in J} L_r=ke\ge |J| .
+\]
+
+\lead{A short proof for independent representatives} For a finite family of subspaces the preceding dimension condition suffices to select one vector from each so that all selected vectors are independent. Induct on the number of subspaces. The assertion is clear for one subspace. If a nonempty proper index set attains equality, first make the selection there and pass to the quotient by the sum of those subspaces. Apply the original inequality to the union of any remaining index set with the equality set to obtain the quotient dimension condition. If all inequalities for nonempty proper subsets are strict, choose any nonzero vector in the first subspace. Quotienting by its span decreases the dimension for each remaining nonempty subset by at most one. In either case apply induction and lift the representatives.
+
+The independent representatives provide the required rows. Full row rank means that at least one maximal minor is nonzero. That minor is therefore a nonzero complex polynomial in the matrix entries. \hfill $\square$
+
+This dimension criterion is the linear case of the independent representatives theorem of Rado. The proof shows that the boundary case $kt=p$ is allowed. We also apply the same criterion to a direct sum.
+\clearpage
+\section{Orthogonality constraints and simultaneous choices}
+\lead{Lemma 4} Let $J\subset E$ have respective dimensions $m$ and $M$. Consider finitely many families of operators. Within each family, $T_1,\ldots,T_t$ are unitary isomorphisms from $E$ to a common target space. The target space and $t$ may vary across families. In each family assume the following
+\begin{itemize}\setlength\itemsep{0pt}
+\item The operators $U_i=T_1^*T_i$ commute pairwise and preserve $J$.
+\item Their restrictions to $E$ and $J$ separately satisfy the trace orthogonality condition of Lemma 3.
+\end{itemize}
+If $2k\le m$ and $k\le M-m$ and if $tk\ge M+m$ in every family, we can choose isometries $W,V:\C^k\to E$ with $\im V\subseteq J$ and $W^*V=0$ such that all families simultaneously satisfy
+\[
+ \spn_{i,x}\{(T_iWx,T_iVx):x\in\C^k\}
+                 =T_1 E\oplus T_1 J . \tag{4}
+\]
+\lead{Proof} First ignore orthogonality. After left multiplication by $T_1^*$ apply Lemma 3 on $E\oplus J$ with operators $U_i\oplus U_i|_J$. For each family choose a nonzero minor. Their product remains a nonzero polynomial in arbitrary $W$ and arbitrary $V$ taking values in $J$.
+
+On $J$ take the first two groups $V,H$ of $k$ columns each of an arbitrary unitary. On $J^\perp$ take the first $k$ columns $G$ of another unitary. Put $W=(H+G)/\sqrt2$. If both unitaries are replaced by arbitrary square matrices, $W,V$ can be assigned arbitrarily. The polynomial after substitution is therefore still nonzero.
+
+A complex polynomial that vanishes on every unitary matrix vanishes identically. Indeed, choose a real basis $B_j$ of Hermitian matrices and write $\exp(i\sum_j z_j B_j)$. If the substitution vanishes for all real parameters, the holomorphic identity theorem applied one variable at a time gives vanishing for every complex parameter. This basis is also a complex basis of all complex matrices, and the image of a neighborhood of zero under the exponential contains an open neighborhood of the identity. Apply this argument to each matrix in turn. Thus unitaries satisfying all requirements exist. \hfill $\square$
+
+Similarly, if we only need $T_i W$ jointly to span $T_1 E$, apply Lemma 3 and take the first $k$ columns of a unitary. Only $tk\ge M$ and $k\le M$ are then needed.
+\clearpage
+\section{Checks and multiplicities on the main register}
+Use $r$ independent commuting Pauli checks to split the space into $2^r$ joint eigenspaces of equal dimension. Encode the eigenvalue signs as binary labels. A Pauli error adds to the label the string of its anticommutation bits with the checks, called its syndrome. If the syndromes of $X,Z$ on site $i$ are $x_i,z_i$, the commutation condition is $\sum_i(x_i z_i^{\mathsf T}+z_i x_i^{\mathsf T})=0$. For detection of $Z$ alone use only $X$-type checks, which realize any binary syndrome table.
+
+\lead{Parameters} Let $P=4^j\asymp n^{2/3}$, and take $h=8$ for one axis or $16$ for all Pauli axes. The main register $A$ has length $L=n-O(P)$. Write its labels as $(u,a)$ with $P,h$ possible values in the two components respectively. Denote the associated space by $\A_{u,a}$, its dimension by $M=2^L/(Ph)$, and set $\A_0=\bigoplus_a\A_{0,a}$.
+
+\lead{Single axis} For every $u\ne0$ and every $a$ assign positions with label $(u,a)$ as evenly as possible, with multiplicities differing by at most one.
+
+\lead{All Pauli axes} Take the two label spaces to be $\F_4^j$ and $\F_4^2$, where $\omega^2+\omega+1=0$. Choose a representative $v$ for each one-dimensional direction whose main component is nonzero. Use $x_i=v,\ z_i=\omega v$ on one group of positions, so the three errors give the three nonzero vectors of this direction. There are $h(P-1)/3$ groups. Use an even number of positions in each group. For odd $L$ first use each of the five directions in a two-dimensional quaternary subspace of the main space once, with zero auxiliary component. Then distribute the remaining even number of positions evenly in pairs. The five directions contribute zero in total to the commutation condition. The cross term for one direction equals the sum of the outer products of its three nonzero vectors, and the sum of outer products over a four-dimensional binary space is zero. Even multiplicities also cancel.
+
+In both models every allowed label occurs and together they span the label space. The minimum multiplicity of any specified error syndrome satisfies
+\[
+              t_*=\frac{\nu L}{h(P-1)}+O(1)\asymp n^{1/3}.\tag{5}
+\]
+Errors with the same label arise at different sites and commute. Each single-site error maps $\A_0$ into its orthogonal complement. We further subdivide each $\A_{0,a}$ on Section~8.
+\clearpage
+\section{Two simultaneous systems of checks on the auxiliary register}
+Take an auxiliary register $B$ of length $b=P-1$ for one axis or $b=(P-1)/3+4$ for all Pauli axes. We construct three kinds of subspaces.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item $B=\bigoplus_a\B_a$ consists of $h$ equal-dimensional spaces, each a spanning pure code in $B$.
+\item For each $a$ we can also choose three mutually orthogonal pure codes $C_{a,1},C_{a,2},C_{a,3}$ orthogonal to $\B_a$. Each has dimension $2^b/P$ and spans within $B$ under the error action.
+\item On $B$ and on $B$ with one flag qubit adjoined, respectively, there are spanning pure codes $R_B,R_{B+1}$ of dimensions $2^b/P$ and $2^{b+1}/P$.
+\end{enumerate}
+
+\lead{Single axis} The large table lists all nonzero $\log_2 P$-bit syndromes. The small table retains the first two bits and adds one bit. Append one when the first two bits vanish. For each other prefix append one at a single position and zero elsewhere. All seven nonzero values occur in the small table. When adjoining the flag, duplicate any column of the large table.
+
+\lead{All Pauli axes} The large table lists each direction of $\F_4^j$ once with four additional copies of the first direction. Commutation follows as on Section~6. Normalize each representative with nonzero first component to have first component one. The small table retains this quaternary component and adds another. Append one for first component zero. For first component one choose three positions and append $1,\omega,\omega^2$ respectively, using zero elsewhere. Among the five directions, $(0,1)$ occurs $(4^{j-1}-1)/3$ times, $(1,0)$ occurs $4^{j-1}+1$ times and each remaining direction occurs once. All multiplicities are odd, so the small table also commutes. For the flag extension start from the original direction table and append all five directions of a two-dimensional quaternary subspace.
+
+\lead{Selection} The eigenspaces of the small table are precisely $\B_a$. For each of the three prefixes different from the first two bits of $a$, choose one eigenspace of the large table to obtain the three $C_{a,i}$. The tables share these two binary checks with the same sign convention. Any eigenspace of the large or extended table can serve as the corresponding $R$. Each table has no zero column and realizes every nonzero syndrome. Every chosen space is therefore pure and its error images together with the space itself cover all eigenspaces.
+\clearpage
+\section{Trace orthogonality of error images and a spanning code}
+\lead{Refinement} Let $R$ be the largest power of two at most $t_*/4$. In the full Pauli construction on Section~6 choose $\log_2 R$ distinct groups of even multiplicity. For each group add a single-axis check supported exactly on that group, using all $X$ in the single-axis model and, for example, all $X$ in the full Pauli model. The original check factors are identical throughout each group, so the new checks commute. In the single-axis case many groups may have odd multiplicity. There we can choose arbitrary groups because all checks are of type $X$.
+
+Every nontrivial product of the original checks acts nontrivially on at least one unselected group. Indeed, the associated nonzero linear functional equals one on $Ph/2$ labels. Even after removing the $h$ labels with zero main component and at most $\nu\log_2 R$ selected labels, some remain. Each group has length at least $t_*>2$. A nontrivial product involving only new checks also has at least one whole group in its support. Thus the checks are independent and there are no stabilizers of weight one or two. Write $J_a$ for the subspace of $\A_{0,a}$ with all new check signs positive. Its dimension is $m=M/R$.
+
+\lead{Verifying Lemma 4} Fix a target $\A_{u,c}$ with $u\ne0$. The single-site errors $T_i$ mapping $\A_{0,a}$ to this target have the same original syndrome and also agree on the new checks. Hence $T_1^*T_i$ preserves $J_a$. These relative operators commute pairwise since the sites are distinct. For distinct $i,j$ the operator $T_i^*T_j$ has weight two and is trace-orthogonal to every signed product of checks. Expanding the eigenprojectors gives trace orthogonality separately on both spaces.
+
+\lead{Constructing a spanning code first} Take $L=n-b$ and $k_0=\lceil M/t_*\rceil$. By the conclusion at the end of Section~5 choose, for each $a$, a subspace $W_a\subset\A_{0,a}$ of dimension $k_0$ whose error images span every target with $u\ne0$. Write $D_0=\A_0\ominus\bigoplus_a W_a$ and take
+\[
+       \Q_{\rm full}=\bigoplus_a (W_a\otimes\B_a)
+                         \ \oplus\ (D_0\otimes R_B). \tag{6}
+\]
+Main-register errors leave $\A_0$ for its orthogonal complement. Auxiliary errors compress to zero in each summand, and orthogonality on the main register kills cross terms. Auxiliary spanning covers $\A_0\otimes B$. The main errors, each accompanied by the entire corresponding $\B_a$, span all outer sectors. Here the outer sectors are the spaces with $u\ne0$.
+\clearpage
+\section{Adding a flag qubit}
+Now take $L=n-b-1$ and add a flag qubit $F$. The register order is $F,A,B$. Take
+\[
+ k=\left\lceil\frac{M+m}{t_*}\right\rceil .
+\]
+Since $R\le t_*/4$, for all sufficiently large $n$ we have $2k\le m$ and $k\le M-m$. For each $a$ use Lemma 4 to choose isometries $W_a,V_a$ into $\A_{0,a}$ with $\im V_a\subset J_a$. On this page $W_a$ denotes a map. For every $x\in\C^k$ define
+\[
+ \Psi_{a,0}(x)=
+ \frac{\ket{1}_F W_ax+\ket{0}_F V_ax}{\sqrt2}.
+\]
+Left multiplication by $X_F,Y_F,Z_F$ respectively gives $\Psi_{a,1},\Psi_{a,2},\Psi_{a,3}$. Denote the images of these maps by $L_{a,i}$. We use all four images even in the single-axis detection model.
+
+By $W_a^* V_a=0$ and the isometry conditions on both maps, for any flag matrix $T$ we have
+$\Psi_{a,0}^*(T\otimes I)\Psi_{a,0}=\Tr(T)I_k/2$. Hence the four images are mutually orthogonal. Each is pure for single-site errors on the flag. Together they decompose precisely the space
+$F\otimes(\im W_a\oplus\im V_a)$. Set
+\[
+ D_1=\A_0\ominus\bigoplus_a(\im W_a\oplus\im V_a).
+\]
+The construction is as follows, with the final summand embedded according to the register order above.
+\[
+ \boxed{\displaystyle
+ \Q_*=
+ \bigoplus_a\left((L_{a,0}\otimes\B_a)
+    \oplus\bigoplus_{i=1}^3 (L_{a,i}\otimes C_{a,i})\right)
+       \oplus(D_1\otimes R_{B+1}).} \tag{7}
+\]
+
+\lead{Checking error detection term by term} Main errors change $u$. Auxiliary errors compress to zero in each summand, and cross terms vanish by orthogonality of $L_{a,i}$ or by the definition of $D_1$. Flag errors compress to zero in each summand. Between distinct terms with the same $a$, the four auxiliary spaces are pairwise orthogonal. Cross terms with distinct $a$ or involving $D_1$ vanish by orthogonality on the main register. Thus (7) is a pure code.
+\clearpage
+\section{Why no extension is possible}
+\lead{Central sector} Inside $\A_0$ each term associated with $L_{a,i}$ spans $L_{a,i}\otimes B$ using itself and its auxiliary error images. Combining all four handles the entire flag space over $\im W_a\oplus\im V_a$. Similarly $R_{B+1}$ supplies the full flag and auxiliary spaces over $D_1$. Hence
+$S(\Q_*)\supset F\otimes\A_0\otimes B$.
+
+\lead{Outer sectors} Fix $u\ne0,c,a$. Use only the main error images of $L_{a,0}\otimes\B_a$ in (7). By (4) we may set the second component exactly to zero and choose the first arbitrarily. Hence
+\[
+       S(\Q_*)\supseteq\ket{1}_F\otimes\A_{u,c}\otimes\B_a.
+\]
+Summing first over $a$ and then over all targets gives the entire half-space with flag one. Consequently every unit vector in $S(\Q_*)^\perp$ has expectation $+1$ for $Z_F$. Both models detect this error, so no extension is possible. For the original problem with detection of $X$ only, transform back site by site.
+
+\lead{Dimension calculation} Put $\delta_0=\dim D_0,\ \delta_1=\dim D_1$ using the respective values of $L$. Equations (6) and (7) give directly
+\[
+ \begin{aligned}
+ \dim\Q_{\rm full}&=k_0 2^b+\delta_0 2^b/P,\\
+ \dim\Q_*&=k 2^b+3hk\,2^b/P+\delta_1 2^{b+1}/P .
+ \end{aligned}
+\]
+Here $\delta_i\le 2^L/P$ and the final term divided by $N$ is at most $1/P^2$. Since $R\asymp t_*\asymp n^{1/3}$, equation (5) gives
+\[
+ \frac{M}{2^L t_*}=\frac{1+O(n^{-1/3})}{\nu n}.
+\]
+Rounding up adds only an exponentially small relative error. Thus the normalized dimensions $(D+1)K/N$ of the two codes are $1+O(n^{-1/3})$ and $1/2+O(n^{-1/3})$ respectively. The lower bound on Section~1 gives both limits. The ratio here compares two minima for the same error list. \hfill $\square$
+\clearpage
+\section{An explicit construction on 27 qubits}
+The finite witness below avoids the existence argument for unitary matrices in the general proof. First use 26 qubits to construct two orthogonal subspaces $E_-,E_+$, both of dimension $K=2^{20}$. Number physical sites from zero, order the elements of the quaternary field as $0,1,\omega,\omega^2$ and take binary coordinates in the basis $1,\omega$.
+
+\lead{Negative branch} List in lexicographic order
+\[
+ (1,y,z)\ (16\text{ in total}),\qquad (0,1,z)\ (4\text{ in total}),\qquad (0,0,1).
+\]
+Then repeat the five vectors whose final component is zero, in their original order. Each $v$ gives $X,Z$ syndromes $v,\omega v$. The six checks all have positive sign. They commute by the outer-product cancellation on Section~6. Every nonzero syndrome occurs, so $E_-$ is pure and spanning.
+
+\lead{Positive branch} Use three groups of sites with two checks per group, all $X$ and all $Z$. Only the all-$Z$ check on the first group has negative sign.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+groups & Location & Specified repeated pairs\\\midrule
+1 & $0$ through $7$, $21,22$ & $(0,21)$\\
+2 & $8$ through $15$, $23,24$ & $(8,23)$\\
+3 & $16$ through $20$, $25$ & $(16,25)$\\\bottomrule
+\end{tabular}
+\end{center}
+Every group has even length. The six checks are independent and commute. Single-site errors give exactly nine syndromes, none zero. The first negative-branch check is the product of the all-$Z$ checks on the first two groups and has opposite eigenvalues on the two branches. Thus the spaces are orthogonal.
+
+\lead{Common logical coordinates} For each repeated pair $(i,j)$ the two products $X_iX_j,Z_iZ_j$ preserve both branch code spaces. All six products commute. Appending them to the six checks in either branch gives binary rank twelve. For the positive branch this follows from the remaining positions in each group. For the negative branch every nontrivial product of checks has support on at least sixteen original positions, whereas the six products involve only six positions. Consequently all joint eigenspaces of the six signs have dimension $2^{14}$.
+\clearpage
+\section{Nine invertible differences and the exact uncovered dimension}
+Choose isometric isomorphisms $V,W:\C^{K}\to E_+,E_-$ such that the compressions of $XX,ZZ$ for each repeated pair to the logical space are respectively
+\[
+\begin{array}{c|cc}
+ & XX & ZZ\\\hline
+ V & Z_1 & Z_2\\
+ W & X_1 & X_1X_2
+\end{array}
+\]
+Each group uses its own two logical qubits. Each row consists of six independent commuting operators whose joint eigenvalue multiplicities agree with Section~11. Thus we can realize the maps by choosing bases one sign space at a time. For fixed bases, project the computational basis in order onto the sign spaces and apply Gram--Schmidt in that order, discarding zero residuals.
+
+The new code consists of all $(\ket0 Vx+\ket1 Wx)/\sqrt2$. Purity and orthogonality of the branches imply zero compression of all single-site errors, including those on the flag. Let $P$ run through $X,Z,Y$ and write
+$A=V^*P_iP_jV,\ B=W^*P_iP_jW$. Corresponding entries in the two rows anticommute. For the third case use $Y_iY_j=-X_iX_jZ_iZ_j$ to obtain $-Z_1 Z_2$ and $-X_2$, which also anticommute. Thus $(A-B)^2=2I$.
+
+\lead{Separating the branches} For the two error images of $P_i$ and $P_j$ use the respective logical vectors $x,y$. Their sum, omitting normalization, is
+\[
+      \ket0 P_iV(x+Ay)+\ket1 P_iW(x+By).
+\]
+Since $A-B$ is invertible, the two vectors in parentheses can be prescribed independently. The nine combinations of repeated pair and error type cover all positive-branch single-site syndromes. The identity and the flag operator $Z$ separate the two original branch spaces. We can therefore produce the positive component of each error separately. After subtracting it, the original table covers the entire negative branch. The flag operators $X,Y$ also exchange the original branch spaces.
+
+\lead{Exchange terms} The positive component produced by the flag operators $X,Y$ lies in $E_-$. Its intersection with the sum of the ten original positive-branch syndrome spaces still needs to be determined. Whatever the intersection dimension, the orthogonal complement remains on the flag-zero side. The expectation test already proves maximality.
+\clearpage
+\section{Intersection dimension, finite examples and verification}
+\lead{Flag exchange terms} The six negative-branch checks translate the positive-branch labels by the following amounts. Use the group order on Section~11, order $X,Z$ within each group and encode the low bit first
+\[
+                 0,\quad0,\quad21,\quad42,\quad16,\quad32 .
+\]
+They generate sixteen translations. Every nonzero $v\in E_-$ is fixed by the negative-branch checks. Thus the indices of its nonzero projections onto positive-branch syndrome spaces form a union of full translation orbits. There are at least sixteen terms, so the intersection of $E_-$ with the direct sum of the ten preceding spaces is zero. The negative branch is already spanned, so we can remove its components from the flag-error images. Finally
+\[
+       \dim S(\Q)=(64+10+1)K=75K,\qquad
+       \dim S(\Q)^\perp=53K .
+\]
+In addition, $(1+3\cdot27)K/2^{27}=41/64$ is only the upper bound obtained by adding dimensions term by term.
+
+\lead{An independent small example} For five qubits in the single-axis model, use the diagonal basis and take the four cosets of $\{0,7,12,11\}$ in the binary space on the final four positions. Pair each coset $H$ with a previously unused complementary pair $G=\{u,15-u\}$. Require the XOR of the two least significant bits to be the opposite of its value on $H$. On the flag-one side assign amplitude one on $H$. On the flag-zero side assign amplitude $\sqrt2$ on $G$. Then normalize. The rows have disjoint supports and every site is balanced. Scale the rows according to the flag side to remove square roots. The code and its error images have rank 24, and projection to the flag-zero side has rank 8. The span therefore contains all 16 dimensions of the flag-one side.
+
+\lead{Running the checks} From the entry root, enter the \file{code} directory. Use Python 3.11 or later with assertions enabled. All programs below use only the standard library.
+\begin{quote}\ttfamily
+python domination\_witness.py\\
+python domination\_tests.py\\
+python domination\_cross.py\\
+python domination\_lines.py
+\end{quote}
+The first program uses binary symplectic coordinates and logical signs to verify the 27-qubit construction. The second checks the rank lower bounds in the preceding example modulo 101. Column count and support size on the positive side give the respective upper bounds. It also enumerates four classical cases with 129,705 words in total and checks the auxiliary and main tables and twenty simultaneous-spanning witnesses modulo primes. The third recomputes the four orbits and nine determinants using Pauli strings and integer Walsh matrices. The fourth checks the finite line-cover cases. The general-length proofs are independent of these examples.
+\clearpage
+\section{What constant is attainable within a single stabilizer basis?}
+Call the span of any subset of a complete stabilizer basis a codeword-stabilized (CWS) code. Equivalently, take the sum of selected full joint eigenspaces of a system of independent commuting Pauli checks. Such a system can be completed to full rank by repeatedly choosing a new independent vector in the symplectic orthogonal complement of the isotropic span until the rank is $n$.
+
+\lead{Theorem 5} In both error models the smallest dimension of a maximal pure CWS code is $(1+o(1))2^n/(1+\nu n)$, asymptotically twice the smallest dimension of a general maximal pure code.
+
+In a complete stabilizer basis each error translates the basis labels by a fixed syndrome. Purity rules out a zero translation and makes the selected label set disjoint from every error translate. If their union with the original set leaves any label uncovered, the corresponding basis vector extends the code. Thus every maximal pure CWS code spans under the errors. For one axis apply the binary independent dominating set from Section~3 directly in the conjugate basis.
+
+\lead{Upper bound for all Pauli axes} Set $q=4$ and use the check columns $(v,\alpha,w)$ from Section~2. Use each column and its $\omega$ multiple as the $X,Z$ syndromes. Take $Q=4^m\asymp n^{2/3}$ and change the suffix length to $b=2(Q-1)/3$. Set $L=n-b$ and choose the largest positive odd integer $d$ satisfying
+\[
+    L_0=4(Q-1)(1+3d)/3\le L-5 .
+\]
+The three single-site errors give the three nonzero quaternary multiples of a column. The original $L_0$ columns give commuting checks. Indeed, fix $v,w$ and sum $x_i z_i^{\mathsf T}+z_i x_i^{\mathsf T}$ over the four values of $\alpha$. All constant and linear terms cancel, leaving a term involving only the two binary bits of $\alpha$. This term is independent of $v,w$ and $(Q-1)(1+3d)/3$ is even. Fill the remaining positions with pairs of repeated columns. For an odd remainder first add five directions in the main component as on Section~6. Every main component remains nonzero. The quaternary multiples of the original columns span the full label space.
+\clearpage
+\section{Auxiliary labels and a necessary condition on stabilizer rank}
+The suffix records $y\in\F_4$ and $z\in\F_4^m$ simultaneously. Choose a representative $v'$ of each quaternary direction and use two copies of column $(1,v')$. Paired repetition ensures commutation. The labels have full rank because the $v'$ span and no linear functional can equal one on every $v'$. The kernel of each nonzero functional contains a direction. Here $m\ge2$.
+
+\lead{Selection rule} Write the prefix label as $(p,a,\xi)$. Use the ordinary quaternary covering code $C$ from Section~2 and select every joint eigenspace satisfying the following conditions.
+\[
+ p=0,\qquad
+ \begin{cases}
+ y=a,&\xi\in C,\\
+ z=0,&\xi\notin C .
+ \end{cases}
+\]
+Starting at $p=0$, any single error in the prefix changes $p$ to a nonzero value. Changing a suffix coordinate changes both $y,z$. Within $p=0$ any failed condition can be repaired by correcting $y$ or $z$ with at most one suffix error. If $p\ne0$, use a single prefix error as on Section~3 to set the main label to zero, send $a$ to $y$ and move $\xi$ into $C$. The selected space is therefore pure and spanning. Its dimension fraction is
+\[
+       \frac{\rho}{4Q}+\frac{1-\rho}{Q^2},\qquad
+       \rho=|C|/4^d\sim\frac1{1+3d}.
+\]
+Since $L_0=n-O(n^{2/3})$, this expression is asymptotic to $1/(3n)$, proving Theorem 5. \hfill $\square$
+
+\subsection*{Restriction to a single stabilizer space}
+Write $r$ for the check rank. The dimension is $2^{n-r}$. For one axis it suffices that the syndrome columns be nonzero and cover every nonzero value. The largest feasible rank is $\lfloor\log_2(n+1)\rfloor$. For all Pauli axes each site gives the three nonzero points of a two-dimensional binary subspace. Full coverage and commutation require the following identity for the listed points $v$ counted with multiplicity
+$\sum vv^{\mathsf T}=0$. This latter condition also suffices for commutation. Choose any two distinct nonzero points on each line as the $X,Z$ columns.
+\clearpage
+\section{The exact gap for a single stabilizer code}
+\lead{Theorem 6} For $r\ge3$ set $b_r=\lceil(2^r-1)/3\rceil$. In the full Pauli model a maximal pure stabilizer code of rank $r$ exists exactly at the following lengths.
+\[
+               n=b_r\qquad\text{or}\qquad n\ge b_r+2.
+\]
+\lead{Exclusion} Fewer than $b_r$ lines cannot cover. Taking each nonzero point once already gives zero sum of outer products. With $b_r+1$ lines, removing one occurrence of each point leaves three points at even rank or five at odd rank. Cancel pairs of duplicates. An odd number of distinct nonzero points remains. Their column matrix $D$ must satisfy $DD^{\mathsf T}=0$. Its row rank is therefore at most half the number of columns, hence at most two. Rank two permits at most three distinct nonzero points. With three columns the row rank is at most one, and with one column it must be zero. This is impossible.
+
+\lead{Attaining the shortest length} At rank three take the three lines through one fixed nonzero point. That point occurs three times and every other point once. For even rank take all quaternary directions. For odd rank $r\ge5$ write the space as $\F_2^2\oplus\F_{2^{r-2}}$ and choose a binary linear injection $f$ from the first factor to the second. For each field element $a$ take a line
+\[
+                \{(x,af(x)):x\in\F_2^2\}.
+\]
+These lines partition all points with nonzero first component. Handle the remaining space of dimension $r-2$ recursively. Only one point has two additional copies, so the sum of outer products remains zero. We may add two identical lines or the three lines respectively generated by $(u,v),(u,w),(u,v+w)$ for linearly independent $u,v,w$. Both additions have zero commutation sum. Two and three generate every integer increment of at least two. \hfill $\square$
+
+\lead{Corollary} For $n\ge5$ set $r_0=\lfloor\log_2(3n+1)\rfloor$. If $n=b_{r_0}+1$ the largest feasible rank is $r_0-1$, and otherwise it is $r_0$. Taking $n=b_r$ and $n=b_r+1$ shows that the ratio of the smallest maximal pure stabilizer dimension to the smallest general maximal pure dimension has limit inferior two and limit superior four. This also explains why the code on $n=27$, although its dimension is a power of two, can be neither a stabilizer code nor an CWS code.
+\clearpage
+\section{Sources, literature comparison and limits of the proof}
+\lead{Origin of the problem} The finite-field construction for \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R112}{R112} established the order of the minimum maximal size for fixed detection weights $1\le s\le7$. We ask for the leading constant at a single site and distinguish maximality from spanning. For the classical counterpart see \href{https://eudml.org/serve/228842/accessibleLayeredPdf/0\#page=3}{Quistorff's $v(q,n,2)$}. \arxiv{2205.06671}{Chowdhury, Das and Bhattacharya} studied recursive upper bounds on independent domination in binary hypercubes.
+
+\lead{External theorem} The argument on Section~3 invokes \href{https://www.mathnet.ru/eng/ppi717}{Kabatiansky and Panchenko, 1988} for the ordinary radius-one covering limit. Compare also \href{https://www.researchgate.net/publication/261264974_Covering_radius_1985-1994}{Covering radius 1985--1994  Section 3 }. The input code may contain adjacent words. No assertion about packing unit balls is required. The dimension criterion for independent representatives is related to \href{https://nvlpubs.nist.gov/nistpubs/jres/69B/jresv69Bn3p147_A1b.pdf}{the work of Edmonds and Fulkerson on transversals and matroid partition} The required case was proved above.
+
+\lead{Quantum background} For the detection conditions, check representation and quaternary field background see respectively \arxiv{quant-ph/9604034}{Knill and Laflamme}, \arxiv{quant-ph/9705052}{Gottesman} and \arxiv{quant-ph/9608006}{Calderbank and coauthors}. See also \arxiv{2612.14414}{the work of Liu on rank-two scalar compression} and \arxiv{2608.10202}{unextendible stabilizer bases}. Here we fix the existing space, allow arbitrary complex subspace extensions and require zero compression of single-site errors. Correction of an arbitrary unknown single-site error would require distance three and is outside the result.
+
+\lead{Additional structure} Compare \arxiv{0708.1021}{the CWS representation of Cross and coauthors}, \arxiv{0901.1968}{the classification of distance-three stabilizer codes by Yu and coauthors} and \arxiv{2610.30088}{the strengthened quantum Hamming bound of Grishin and Zabokritskiy}. Pure distance three requires different single-site errors to be distinguishable. Here we require only pure single-site detection. We allow repeated syndromes and require coverage of every syndrome. The conclusion of Section~16 is restricted to this model.
+
+\lead{Scope} The existence argument uses complex polynomials and gives no efficient encoder for general lengths. Small-instance optima, the leading constant for the next error weight and general upper bounds for $s\ge8$ remain open. \lead{Additional references} For background, see \href{https://arxiv.org/pdf/2205.06671}{Chowdhury et al., full paper}, \href{https://doi.org/10.37236/969}{the combinatorial reference}, \href{https://arxiv.org/abs/1905.13292}{arXiv:1905.13292}, and \href{https://zbmath.org/4114553}{zbMATH 4114553}.
+\par\smallskip
+{\footnotesize\textbf{Source clarification.} For each fixed prime power, including four, the ordinary radius-one covering limit is taken over all lengths.
+See \href{https://doi.org/10.1007/s002000050061}{Cohen et al.}, \href{https://www.researchgate.net/publication/261264974_Covering_radius_1985-1994}{Section 3, p.~192 and Proposition 3.3 on p.~194}. The accompanying argument also derives this input, using \href{https://arxiv.org/pdf/1002.0442\#page=8}{Dusart, Proposition 6.8}. For binary independent domination compare \href{https://doi.org/10.1016/0893-9659(93)90027-K}{Harary and Livingston}. The ordinary covering theorem is prior work.}\par
+\end{document}

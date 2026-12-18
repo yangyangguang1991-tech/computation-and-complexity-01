@@ -1,0 +1,254 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Decidability of bounded-round statistical two-party computation}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Statistical two-party computation}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\calT}{\mathcal T}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\view}{\mathsf{View}}
+\newcommand{\simu}{\mathsf{Sim}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\NN}{\mathcal N}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Decidability of bounded-round statistical\\[.16em]two-party computation}\\[.7em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+Given a randomized function, a round budget and a statistical error tolerance, does a private-coin protocol meet the specification? We give a finite decision procedure for the semi-honest simulation experiment of Basu, Amini Khorasgani, Maji and Nguyen. It works at equality and allows unrestricted message lengths. We compress the real protocol and both ideal simulators together, retaining their masses and their inputwise variation on each selected subtree. A bound on the number of children depends only on the input and output alphabets. For fixed depth the achievable region is effectively semialgebraic and the minimum error is attained. We also exhibit a rational four-output table for which the minimum simulation error decays geometrically with the communication budget and stays positive at every finite budget, even though an almost surely terminating protocol has zero error.
+\end{abstract}
+
+\section{Questions and answers}
+Basu, Amini Khorasgani, Maji and Nguyen (BKMN) ask in \cite[Sec.~1.4, p.~5]{b23} whether existence of an $r$-round $\eps$-secure protocol for a randomized function is decidable. Their model uses alternating classical messages, unbounded local computation, private randomness with arbitrary biases and worst-case round count \cite[p.~2, notes 1--2]{b23}. We use the authors' joint simulation experiment \cite[Appendix G, pp.~29--30]{b22}. Since \cite{b23} also describes the task as producing identical outputs, we explicitly cover the variant requiring the real parties always to agree. We cover exact correctness as a separate constraint too.
+
+The later full version \cite[pp.~13--14]{b25} discusses a given bit budget, the question without a specified budget and a possible gap between statistical and perfect security. We obtain a decision for given bit or round budgets and a gap under finite worst-case communication. Our argument leaves open the general decision problem with no supplied bound.
+
+\paragraph{Convention.}
+All alphabets are finite and nonempty. Alice and Bob receive $x\in X$, $y\in Y$, respectively, with $|X|=n, |Y|=p$. A table $f_{xy}$ prescribes an ideal output pair $(U_0,V_0)\in U\times V$, with $|U|=b$, $|V|=c$. The symmetric case has $U=V=Z$, $|Z|=d$, and $f_{xy}(u,v)={\bf1}_{u=v}f_{xy}(u)$. In the main model there is no initial shared random tape or other setup. A round is one classical message and the speaker order is known. Either starter may be prescribed. Paths ending early can be padded by deterministic messages using their public stopping rule.
+
+\begin{theorem}\label{th:main}
+For every $r\ge0$ the set of $(f,\eps)$ feasible with at most $r$ messages in the experiment below is effectively semialgebraic. Whenever feasible there is a finite tree with at most
+\begin{equation}\label{eq:bound}
+ D=\max(n,p)+nb+pc+np(bc+1)
+\end{equation}
+children per node, including if the original protocol allowed arbitrary standard Borel messages. For symmetric targets one can use
+\[
+ D_{\rm sym}=\max(n,p)+(n+p)d+np(d+2)
+\]
+even allowing disagreement. If the two actual outputs must always agree, the last term can be reduced to $np(d+1)$. The conclusions include the additional requirement of exact correctness whenever imposed.
+\end{theorem}
+
+The algorithm is uniform in $r$. It decides rational and real-algebraic instances in the Turing model. For arbitrary real parameters it yields a decision by exact real arithmetic and comparisons. A feasibility test based only on approximations to arbitrary real inputs would need a separate treatment of equality.
+
+\begin{theorem}\label{th:gap}
+On sign inputs $x,y\in\{-1,1\}$ take the four common labels
+\[
+ \mathcal Z_a=\{(1,a),(-a,1),(-1,-a),(a,-1)\},\qquad 0<a<1,
+\]
+and probabilities $f_{xy}(z)=(1+x z_1)(1+y z_2)/4$. Write $q=(1-a)/(1+a)$. The minimum joint simulation error over $m$-message protocols satisfies
+\[
+ \eps_m=\Theta_a(q^m).
+\]
+The same order holds under mandatory agreement, with exact correctness for all sufficiently large budgets, and with the number of messages replaced by a worst-case binary communication budget. A protocol of unbounded depth with finite expected communication attains zero error.
+\end{theorem}
+
+In particular $a=1/3$ gives a rational example with error of order $2^{-m}$. Thus a sequence of bounded protocols achieves arbitrarily small error for one fixed table, while no single bounded protocol has zero error. The cycle underlying this example already occurs in the bi-martingale construction of Aumann and Hart \cite[Example 2.5]{ah}. The simulation claims require the link to full private views and a quantitative lower bound at positive error.
+
+\section{From complete private views to finite statistics}
+\subsection{The three comparisons}
+For fixed inputs let $I,J$ be the actual outputs and $T$ the entire transcript. A local view contains the party's input, its private tape, all messages and its output. The environment selects inputs and a corruption choice before the honest execution. It sees the following observations, with the fixed inputs suppressed.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Observed party & Real experiment & Ideal experiment\\
+\midrule
+Neither & $(I,J)$ & $(U_0,V_0)$\\
+Alice & $(\view_A,J)$ & $(\simu_A(x,U_0),V_0)$\\
+Bob & $(I,\view_B)$ & $(U_0,\simu_B(y,V_0))$\\
+\bottomrule
+\end{tabular}
+\end{center}
+One pair of simulators must make every comparison have total variation at most $\eps$ for every $x,y$. These inequalities are necessary by the deterministic choices of environment. They suffice by conditioning on any randomized initial choices and averaging. A subsequent observation rule cannot increase total variation. The symmetric specialization is the experiment in \cite[Appendix G]{b22}. We explicitly allow the simulated party to report a local output in its view. We place no extra equality constraint on that reported output and the ideal output it was given.
+
+Write $P_{xy}(dt,i,j)$ for the real law of $(T,I,J)$. Project a simulated view onto transcript and reported local output. Denote the probability measures so obtained by $S^A_{x,u}(dt,i)$ and $S^B_{y,v}(dt,j)$. Their simulated observation laws in the same order as $P_{xy}$ are
+\begin{align}
+ Q^A_{xy}(dt,i,j)&=\sum_{u\in U}f_{xy}(u,j)S^A_{x,u}(dt,i),\notag\\
+ Q^B_{xy}(dt,i,j)&=\sum_{v\in V}f_{xy}(i,v)S^B_{y,v}(dt,j).
+ \label{eq:ideal}
+\end{align}
+For example, with a symmetric target the first line is $f_{xy}(j)S^A_{x,j}(dt,i)$. This retains the honest output. If a simulator uses malformed transcripts, map them into the transcript space by a fixed measurable rule leaving the real law unchanged. Define
+\[
+ M_{xy}(i,j)=P_{xy}(I=i,J=j),\qquad
+ E^A_{xy}=\|P_{xy}-Q^A_{xy}\|_1,\qquad E^B_{xy}=\|P_{xy}-Q^B_{xy}\|_1 .
+\]
+Here $\|\cdot\|_1$ is the mass of the absolute variation measure. Projection gives the necessary inequalities
+\begin{equation}\label{eq:tv}
+ \|M_{xy}-f_{xy}\|_1\le2\eps,\qquad E^A_{xy}\le2\eps,\qquad E^B_{xy}\le2\eps.
+\end{equation}
+We will show sufficiency for the finite tree constructed below.
+
+\subsection{Local kernels and recovery of private tapes}
+For this argument alone use independent uniform priors on both input sets, and attach each party's entire independent tape to its input. The two augmented variables are independent given any public prefix. The induction starts at the root, and a message computed from the past and one augmented variable conditions only that variable. This argument allows arbitrary reuse of randomness. Thus the next-message kernel depends on the sender's input and prefix alone. Conditional on final transcript and inputs, outputs factor into local kernels $L^A_{x,t}$ and $L^B_{y,t}$. Since the auxiliary priors have full support this representation works for every input pair. Choose versions arbitrarily where the corresponding law gives zero mass.
+
+For finite trees with next-message kernels $K_{h,s}$, the resulting law is
+\begin{equation}\label{eq:real}
+ P_{xy}(t,i,j)=L^A_{x,t}(i)L^B_{y,t}(j)
+                \prod_{\nu=1}^{r}K_{t_{<\nu},s_\nu}(t_\nu),
+\end{equation}
+where $s_\nu=x$ or $y$ according to the speaker. Conversely independent local random choices realize these kernels. Each finite probability row can be generated by testing its alternatives sequentially using the required conditional biases, with a deterministic last choice. Over a finite tree use a finite tape of independent bits, including unused bits as necessary.
+
+For this realization the conditional law of Alice's full view at any positive real atom $(x,y,t,i,j)$ depends only on $(x,t,i)$. The requirements on her tape are exactly her prescribed messages along $t$ and the output $i$, and the requirements on Bob's tape involve only $(y,t,j)$. The independent tape laws restrict separately. Denote this recovery kernel by $J^A_{x,t,i}$. On impossible arguments return any valid local view at $x$, since no real mass is changed. Use the analogous kernel for Bob.
+
+A full simulator samples from $S^A_{x,u}$ and then $J^A_{x,t,i}$. Applying this same latter kernel to the projected real observation gives exactly the real view, while leaving the honest output $j$ untouched. By contraction the full error is at most $E^A_{xy}/2$. The other simulator works identically. The argument needs one recovery kernel for each local argument, common to all opposite inputs. It follows that \eqref{eq:tv} suffices for any finite realization. In particular the projections do not discard a privacy constraint on private randomness.
+
+\section{A simultaneous bound on branching}\label{sec:compress}
+At each history we will compress all sender rows using the same selected children, while also rescaling both simulators. Their policies are arbitrary probability laws on complete observations. In particular the simulators have no obligation to generate a transcript online.
+
+\subsection{Finite messages}
+Fix a prefix $h$. For each next message $w$ let $B_w$ denote the set of complete transcripts extending $hw$. Write $s$ for a possible input of the next speaker. Form the following nonnegative vector $v_w$.
+\begin{enumerate}
+\item Include every $K_{h,s}(w)$, using arbitrary legal rows at unreachable inputs.
+\item Include the $nb+pc$ masses of $B_w$ under all rows $S^A_{x,u},S^B_{y,v}$, summing over reported outputs.
+\item For each $(x,y)$ include the real masses $P_{xy}(B_w,i,j)$ for all but one fixed pair $(i,j)$. The omitted mass is recovered since the full sum is $P_{xy}(T\succeq h)K_{h,s}(w)$, where $\succeq$ means extension.
+\item For every $(x,y)$ include both $\|(P_{xy}-Q^A_{xy})|_{B_w}\|_1$ and $\|(P_{xy}-Q^B_{xy})|_{B_w}\|_1$. Use the entire subtree in each entry. In \eqref{eq:ideal} the sum over the ideal output is taken before absolute values.
+\end{enumerate}
+Only the first block is a normalized conditional sender row. All other entries use absolute masses. There are at most $D$ coordinates. By conic Carath\'eodory there are at most $D$ selected children and positive factors $\lambda_w$ with
+\begin{equation}\label{eq:prune}
+ \sum_{\rm selected}\lambda_w v_w=\sum_{\rm all} v_w.
+\end{equation}
+Discard all other children. On each retained child multiply the sender probabilities for every input by $\lambda_w$, and multiply each simulator's entire measure on $B_w$ by that same factor. Leave subsequent real kernels unchanged. The first two blocks imply the modified rows remain probability laws. By \eqref{eq:real} every real leaf mass in the subtree scales by $\lambda_w$. By \eqref{eq:ideal} the two simulated laws scale by exactly the same amount. Absolute variation on this subtree therefore scales linearly. Variation adds over disjoint subtrees. The last two blocks and the recovered entry preserve \eqref{eq:tv}, including all output probabilities. A child used solely by a simulator is allowed in this argument.
+
+Process the root and then the retained children recursively with their updated masses. Earlier retained statistics are unchanged at each step. At most $D^r$ leaves remain. Renaming retained messages injectively at each history preserves all three comparisons. The finite implementation and recovery argument then apply.
+
+\subsection{Symmetric targets}
+In this case
+\[
+ \TV(M_{xy},f_{xy})=1-\sum_{z\in Z}\min\{M_{xy}(z,z),f_{xy}(z)\}.
+\]
+It suffices to keep only the $d$ real diagonal masses per input pair in block three. This also preserves exact correctness when initially imposed. Both full variation entries of block four are still required. If actual outputs agree almost surely on every input, the independent full-support prior and conditional independence of the two sides imply a product distribution supported on the diagonal at almost every transcript. Such a distribution is concentrated at a single point. We may therefore give each transcript a common deterministic label $o(t)$ and use it on both sides. In that case one diagonal mass per input follows from the others and the first block. This gives the two symmetric bounds.
+
+\subsection{Arbitrary alphabets}
+We give the measure argument to avoid a density or rounding assumption at the error threshold. If $v$ is an integrable nonnegative vector with $D$ entries on a finite measure space, its integral is a positive combination of at most $D$ values chosen from any prescribed full-measure set, allowing an empty combination at zero. This is a finite-moment reduction as in \cite{bt}. To see it, normalize nonzero vectors by their coordinate sum and tilt the measure proportionally to that sum. The mean belongs to the convex hull of the normalized values. Indeed it lies in the closed convex hull by separation. At a relative boundary point a supporting hyperplane contains the random vector almost surely, by the zero expected slack. Reduce the affine dimension and repeat. In the relative interior, a small simplex around the mean in the closed hull can have its vertices approximated by convex combinations while keeping the mean inside. Dimension zero is immediate. Carath\'eodory in the unit-sum hyperplane gives at most $D$ points, and undoing the normalization proves the claim.
+
+At a retained node, let $p_{xy}$ be its incoming real masses. The two incoming simulator families are finite measures on the remaining messages and reported output, with their current masses. At the root these are the probability rows. Take a finite measure $\mu$ dominating the next message in every sender row and every incoming simulator row, for example their marginal sum. Use as the first block of $v(w)$ the sender densities $k_s(w)$ relative to $\mu$ and as the second block the simulator marginal densities. Disintegrate each simulator measure into that density times a conditional probability kernel for the remaining record and output. Its tail measure at $w$ is the kernel multiplied by the density. For each input pair, the real tail measure is the continuation law at $hw$ multiplied by $p_{xy}k_s(w)$.
+
+Form the third block from these real tail measures. For the fourth take the variations of the differences between real and simulated tail measures, using \eqref{eq:ideal} pointwise in $w$. These variations are measurable and integrate to the respective variations at the parent. For example one may dominate each pair of tail measures by their sum kernel and integrate the absolute difference of their densities. Equivalently on a standard Borel tail space use the countable family of finite partitions from a generating algebra and take increasing refinements. Variation on the refinements converges to full variation and monotone convergence gives the integral identity. All entries are integrable.
+
+Apply the integral reduction on the common full-measure set of valid kernel versions. For each selected $w$ use next-message probability $\lambda_w k_s(w)$, incoming real masses $p_{xy}\lambda_w k_s(w)$, and the simulator tail measures multiplied by $\lambda_w$. The original continuation kernels remain available at the selected points. No original singleton need have positive probability. This constructs finitely many children with the desired total vector. Repeat for the remaining depth. Histories of zero incoming real mass can use arbitrary real continuations while the simulator measures are still retained. This also covers countable messages and proves the branching claims of Theorem~\ref{th:main}.
+
+\section{An exact decision procedure}
+Use a complete tree of the stated branching bound and depth $r$. Introduce variables for each sender probability row, for each pair of terminal local output kernels and for each projected simulator row on complete transcripts and its reported output. Require nonnegativity and unit row sums. Empty branches may carry zero real mass. In the agreement variant enumerate the finite label choices or use binary indicators with exactly one per leaf. Form \eqref{eq:real} and \eqref{eq:ideal}. For each absolute difference $|s|$ introduce a variable $h$ with $h\ge s$ and $h\ge-s$, and constrain the corresponding sums by $2\eps$. This is exact because equality $h=|s|$ can always be chosen. For exact correctness use $M_{xy}=f_{xy}$. Either starter is a finite disjunction. The empty transcript at $r=0$ requires no special reduction.
+
+We now have a finite existential formula over the reals. Necessity follows by compression and projection. Sufficiency follows by finite implementation and full-view recovery. Effective quantifier elimination over real closed fields \cite{basu} proves Theorem~\ref{th:main}. In particular:
+\begin{itemize}
+\item For fixed $r$ and explicit rational tables the formula has polynomial size in the input length. The decision problem is in the existential theory of the reals. This is an upper bound on complexity.
+\item At fixed $f$ the probability rows form a compact set and the maximum of the finitely many distances is continuous. Thus the minimum simulation error is attained, also for a finite union of label choices. For real-algebraic data the optimum and optimal witnesses can be chosen real algebraic, by one-dimensional elimination and sampling over the real algebraic numbers.
+\item A prescribed worst-case bit budget $B$ in the public binary tree model of \cite{b22} needs no compression. Enumerate the finitely many tree shapes of depth at most $B$ and their legal speaker schedules, and use the same formula. This gives the fixed-communication decision discussed in \cite[p.~13]{b25}.
+\end{itemize}
+An upper bound on fair-bit usage is a different restriction. A finite sequence of arbitrary biased bits can generate the probability rows above exactly. A bounded sequence of fair bits can generate only dyadic probabilities.
+
+\paragraph{A separate transcript convention.}
+If a common label is required and one relaxes the identities of \cite[Definition 1]{b22} directly, the Alice comparison instead uses $\|P_{xy,T}-\sum_z f_{xy}(z)S^A_{x,z,T}\|_1$ and analogously for Bob. Replace the two entries per input in block four by these transcript variations. Homogeneity and additivity over children are unchanged, and the same decision proof works. For joint simulation with a common label, the honest output remains in the comparison and one sums absolute variations over its values. We do not identify the two metrics at positive error.
+
+\paragraph{A boundary example.}
+Take singleton input sets, no communication and a common fair ideal bit. The two real outputs are independent, with probabilities $p_1,p_2$ of one. Uncorrupted overlap is
+\[
+ \min\{p_1p_2,1/2\}+\min\{(1-p_1)(1-p_2),1/2\}.
+\]
+At fixed average $t$ both products are maximal at $p_1=p_2=t$. By symmetry choose $t\ge1/2$. The overlap increases up to $t=1/\sqrt2$ and decreases thereafter. The minimum joint error is $\sqrt2-1$. Reporting the ideal bit also keeps both corrupted comparisons within this joint optimum. With mandatory agreement the output must be constant and the optimum error is $1/2$. This shows why the agreement hypothesis and equality at the threshold matter.
+
+\section{A gap at every finite budget}
+We prove Theorem~\ref{th:gap}. This proof also specifies the sense in which the example answers the separation question in \cite[p.~14]{b25}.
+
+\subsection{A lower bound allowing disagreement}
+Under an independent uniform input prior the labels are uniform. The posterior distribution given $z$ is $R_z(x,y)=f_{xy}(z)$, with means $z$. Write $H_s=(s,as)$ and $V_t=(-at,t)$ for the two types of labels. Each input $(x,y)$ has only two possible ideal labels, $H_x,V_y$.
+
+For analysis append two messages to make both actual outputs public. Denote the final record by $W=(T,I,J)$ and its conditional input means by $M(W)$. Let
+\[
+ d(w)=\min_{z\in\mathcal Z_a}\|w-z\|_\infty .
+\]
+The conditional means along a protocol form a martingale starting at zero that moves one coordinate per message. From the quadratic distance lemma in Section 2 of the companion paper \cite{mart}, with $\alpha=\beta=a$,
+\begin{equation}\label{eq:moment}
+ \E d(M(W))^2\ge c_a q^{m+2}.
+\end{equation}
+This lower bound applies even when the terminal record has no prescribed label.
+
+On records $I=J=z$ define a proxy measure on inputs and records. For $z=H_s$ use the Alice-corrupted ideal measure restricted to this event, multiplied by the input prior. By \eqref{eq:ideal} it is
+\[
+ \tfrac14 f_{xy}(H_s)S^A_{s,H_s}(dt,H_s).
+\]
+Indeed only $x=s$ has positive target mass. The proxy factors into $R_{H_s}(x,y)$ and a measure on the observed records. For $z=V_t$ use the Bob-corrupted measure, which similarly factors with posterior $R_{V_t}$. These restrictions of two ideal experiments give a subproblem on disjoint records. The sum of their $L^1$ differences from the corresponding real restrictions is at most $4\eps$ by \eqref{eq:tv}. No normalization of the proxy is needed.
+
+At an agreeing record write $p\mu$ and $hR_z$ for the two input measure densities against a common record measure, with $p,h$ their masses. Then
+\[
+ p\|\mu-R_z\|_1\le\|p\mu-hR_z\|_1+|p-h|\le2\|p\mu-hR_z\|_1 .
+\]
+A difference of sign means is at most the $L^1$ difference. Also $d\le1$ on the whole square. For like signs use the horizontal target with matching first sign, and for opposite signs the vertical target with matching second sign. Thus the agreeing part of $\E d^2$ is at most $8\eps$. The disagreeing part is at most $\eps$ by the uncorrupted comparison. Equation~\eqref{eq:moment} implies
+\[
+                    9\eps\ge c_a q^{m+2}.
+\]
+Any binary tree of depth $B$ has at most $B$ one-bit transmissions, so the same argument applies with $m=B$. Publicly scheduled repeated speakers also satisfy the distance lemma.
+
+\subsection{An exact continuation and finite truncations}
+The protocol of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R087}{R087} and \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R088}{R088} \cite{cycle} uses binary posterior splits. For clarity, at a node with sender mean $u$, a split to means $u_j$ with probabilities $p_j$ is implemented on sign $s$ by probabilities $p_j(1+s u_j)/(1+s u)$, with arbitrary completion at impossible inputs. A split is valid when $\sum_jp_j u_j=u$ and the $p_j$ are nonnegative and sum to one.
+
+Alice first splits zero to $\sigma a$ with $\sigma$ equally likely to be either sign. Bob splits zero to $-\sigma$ with probability $a/(1+a)$ and to $\sigma a$ otherwise. The first case ends at $V_{-\sigma}$. From the corner $(\sigma a,\sigma a)$ Alice splits to $\sigma$ or $-\sigma a$ with probabilities $1-q,q$. The first ends at $H_\sigma$. After failure apply the same rule at the next corner by a quarter turn and exchange of speakers. Thus after $n'\ge2$ messages the prior probability of still running is
+\[
+                     b_{n'}=q^{n'-2}/(1+a).
+\]
+On each fixed input it is at most $4b_{n'}$ since every input has prior mass $1/4$. The expected length is finite. The terminal posterior is a product law with means exactly $z$. The means of the two coordinates and their product are all zero by bounded convergence and the one-coordinate update rule. This forces the four label masses to equal $1/4$. Bayes' rule gives the table $f_{xy}$ and makes the full transcript independent of the inputs given the label. The recovery kernels from Section 2 apply record by record. Hence the unbounded-depth protocol is perfectly secure.
+
+For a bounded construction truncate after $n'=m-2$ messages. On an unfinished path one party discloses its input, then the other discloses its own input and a sample from the exact conditional continuation law given the prefix and both inputs. This is a finite distribution. Indeed at any corner the next four attempts return to that corner on failure with the same posterior, so summing a geometric series gives the law. Equivalently compute first-passage masses under the auxiliary prior and condition by Bayes' rule. Only two labels are possible at fixed inputs. The real output law remains exact. A binary budget can use $n'=B-3$, with one bit for each input and one for the label index in a public binary tree. Even if strict alternation of individual bits is imposed, a dummy pass costs at most one more bit.
+
+For each ideal label simulate the early completed transcripts with their original conditional probabilities, preserving the simulated output there. Assign the remaining probability in each simulator row to an arbitrary valid observation. The projected real and ideal observations share the early completed submeasure on every input. Recovering the actual private tapes as in Section 2 retains this overlap. The joint error on every input is therefore at most $4b_{n'}$. The finitely many smaller budgets with unrestricted correctness are covered by increasing the constant. This proves Theorem~\ref{th:gap}. At $a=1/3$ even a linear budget in a security parameter gives exponentially small error. The finite truncations and their simulators can use rational biases for rational $a$.
+
+\subsection{Lower bound under the marginal transcript convention}
+For completeness take a deterministic common label $o(T)$ and the weaker marginal transcript comparisons following \cite[Definition 1]{b22}. Fix $x$. Write $P_y$ for the real transcript law, $M_y=\sum_z f_{xy}(z)S_{x,z}$ for Alice's simulated law and $\lambda_y=f_{xy}(H_x)\ge d_0=(1-a)/2$. Assume the transcript comparison and output correctness each have error at most $\eps$. The two possible target supports $\{H_x,V_+\}$ and $\{H_x,V_-\}$ intersect just at $H_x$. Since $M_y$ gives at most $2\eps$ to labels outside its support for that input, summing the two bounds gives
+\[
+                S_{x,H_x}(o\ne H_x)\le4\eps/d_0 .
+\]
+On $E_x=\{o=H_x\}$ the nonnegative remainder $M_y-\lambda_y S_{x,H_x}$ has mass at most $2\eps+4\eps/d_0$ by the bound $M_y(E_x)\le\lambda_y+2\eps$. Consequently
+\[
+ \|(P_y-\lambda_y S_{x,H_x})|_{E_x}\|_1\le4\eps+4\eps/d_0.
+\]
+Repeat with Bob and $V_y$. At each fixed input labels outside the two allowed ones have real mass at most $\eps$. Thus the same factored proxy on the labelled records has total $L^1$ discrepancy at most $(9+8/d_0)\eps$ after averaging the prior. The same posterior estimate proves the lower order with no appended messages. The upper bound follows by projection.
+
+\section{Scope and verification}
+BKMN \cite{b22,b23,b25,b26} develop geometric methods for perfect security and convex-set inequalities. Jhanji, Maji and Meyer \cite{or} studied a tradeoff for OR, and Data et al.\ \cite{data} use convex cardinality bounds for information quantities. Here the quantities preserved include the masses of two independent simulator families and the absolute variations of all joint observations at every input. We do not infer priority from a literature search. In particular a fixed-depth decision does not give an algorithm for the union over unbounded depths.
+
+The supplied \texttt{bounded\_check.py} and \texttt{bounded\_reduce.py} implement rational checks of pruning and full-view reconstruction, including changes in off-diagonal output mass. Some checks retain all output entries, using one redundant coordinate per input. The omitted-coordinate argument in Section~\ref{sec:compress} is algebraic. The examples are regression tests. The general conclusion rests on the reductions and quantifier elimination above.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{b22} S. Basu, H. Amini Khorasgani, H. K. Maji and H. H. Nguyen. \href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN22.pdf}{Geometry of Secure Two-party Computation}. FOCS 2022, full version, Definition 1 and Appendix G.
+\bibitem{b23} Same authors. \href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN23.pdf}{Randomized Functions with High Round Complexity}. TCC 2023, Sec.~1.4.
+\bibitem{b25} Same authors. \href{https://www.cs.purdue.edu/homes/hmaji/papers/FOCS:BKMN25.pdf}{Solving Linear Inequalities over the Space of Convex Sets \& its Applications to Cryptography and Hydrodynamics}. FOCS 2025, full version, Sec.~2.
+\bibitem{b26} Same authors. \href{https://arxiv.org/abs/2608.07794}{Solving polynomial inequalities over spaces of convex sets and applications}. Preprint, 2026.
+\bibitem{bt} C. Bayer and J. Teichmann. \href{https://www.wias-berlin.de/people/bayerc/files/tchakaloff.pdf}{The proof of Tchakaloff's theorem}. Corollary 2.
+\bibitem{basu} S. Basu. \href{https://arxiv.org/abs/1409.1534}{Algorithms in Real Algebraic Geometry, A Survey}. Theorem 2.1.
+\bibitem{ah} R. J. Aumann and S. Hart. \href{https://math.huji.ac.il/hart/papers/bi-co.pdf}{Bi-Convexity and Bi-Martingales}. Israel J.\ Math.\ 54 (1986), 159--180.
+\bibitem{or} A. Jhanji, H. K. Maji and R. A. Meyer. \href{https://www.cs.purdue.edu/homes/hmaji/papers/ISIT:JhaMajMey17.pdf}{Characterizing Optimal Security and Round-Complexity for Secure OR Evaluation}. 2017.
+\bibitem{data} D. Data, G. R. Kurri, J. Ravi and V. M. Prabhakaran. \href{https://arxiv.org/abs/1812.03838}{Interactive Secure Function Computation}. See the cardinality argument on p.~20.
+\bibitem{mart} Yang-Guang Yang. \emph{Parallel approximation of bipartite quantum instruments and channels}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R089/papers/0001/main.pdf}{R089, paper~0001}. Section~2, Lemma~2.
+\bibitem{cycle} Yang-Guang Yang. \emph{Sharp message tails for implementing a four-output channel, symmetric formulation}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R087/papers/0002/main.pdf}{R087, paper~0002}. \emph{Sharp message tails for implementing a four-output channel, including unequal biases}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R087/papers/0001/main.pdf}{R087, paper~0001}. \emph{Exact parallel completion for a family of private sampling channels}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R088/papers/0002/main.pdf}{R088, paper~0002}.
+\end{thebibliography}
+\end{document}

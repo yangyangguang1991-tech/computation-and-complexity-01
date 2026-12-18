@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Crossed quantum and classical message budgets}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Heterogeneous quantum messages}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dt}{d_{\rm tr}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\newcommand{\HS}{\mathrm F}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\I}{I}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\Prob}{\mathbb P}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Crossed quantum and classical\\[.16em]message budgets}\\[.8em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+In a simultaneous comparison of two unknown quantum states, one side may have smaller quantum registers yet larger combined output dimensions. For these crossed budgets we prove that the original sender cuts characterize success up to absolute constants at small gaps in two regimes. The first allows arbitrary types on one side and a common combined dimension on the other. The second allows both dimensions to vary on both sides, subject to a multiplicity bound. We construct controlled phase encoders that make many different sets of Pauli directions available on the same registers. A cumulative allocation across scales and a signed two-site moment estimate keep the bounds independent of the number of types.
+\end{abstract}
+
+\section{The criterion}
+Each sender on list $A$ receives one fresh copy of $\rho$ and each on list $B$ one of $\sigma$, states on $\mathbb C^D$. Sender $i$ transmits one of $k_i$ labels and a $q_i$-dimensional register. Communication is simultaneous with a public seed independent of the input, independent private randomness and arbitrary joint decoding. There is no feedback, prior entanglement or inter-sender communication. The task distinguishes $\rho=\sigma$ from $\|\rho-\sigma\|_1\ge\eps$ with success at least $2/3$ for every promised input. Take $D\ge2$, $0<\eps\le1/16384$, the full trace norm and $T=D^4/\eps^4$.
+
+For $x\ge1$ write $[x]=2^{\lfloor\log_2 x\rfloor}$. Discard senders with $k_i q_i=1$. Use the rounding in \cite[Section 1]{Ordered},
+\[
+ u_i=[\min(q_i,D)],\qquad v_i=\max\{2,u_i,[\min(k_i q_i,D)]/2\},
+ \qquad p_i=(u_i,v_i).
+\]
+The grid $\mathcal L$ consists of dyadic powers $p=(u_p,v_p)$ with $1\le u_p\le v_p\le[D]$ and $v_p\ge2$. Order points coordinatewise. Every $p\le p_i$ is available to sender $i$ as $v_p/u_p$ labels and a register of dimension $u_p$, by packing extra labels into orthogonal subspaces. Put
+\[
+ K_p=u_p v_p,\quad M_{ab}=K_{a\wedge b},\quad
+ n_a(S)=\#\{i\in S:p_i=a\},\quad m_p(S)=\sum_{a\ge p}n_a(S).
+\]
+The meet $\wedge$ and join $\vee$ take coordinatewise minima and maxima.
+
+For sublists put $W(X,Y)=\sum_{i\in X,j\in Y}M_{p_i p_j}$, counting diagonal terms as well. The sender cut score of \cite{Cuts}, here using rounded coordinates, is
+\begin{equation}\label{eq:cut}
+ \Phi(A,B)=\min_{A_0\subseteq A,\ B_0\subseteq B}
+ \big[W(A_0,A_0)+W(B_0,B_0)+W(A\setminus A_0,B\setminus B_0)\big].
+\end{equation}
+For arbitrary lists, success implies $\Phi+D^6\gtrsim T$ by \cite[Theorem 1.1]{Cuts}, since rounding loses at most a factor eight in each pair weight. The converse to that statement at small gaps fails for general lists \cite{Anti}.
+
+Assume both lists are nonempty and
+\begin{equation}\label{eq:crossed}
+ u_i\le u_j,\quad v_i\ge v_j\qquad(i\in A,\ j\in B).
+\end{equation}
+Write
+\[
+ Q=\max_{j\in B} v_j,\qquad M=\frac1Q\sum_{j\in B}v_j,\qquad
+ n_{u,r}=\#\{i\in A:p_i=(u,Qr)\},\qquad n_u=\sum_r n_{u,r}.
+\]
+Here $r$ runs over powers of two from $1$ to $[D]/Q$. The effective count $M$ need not be an integer. A pair of types $a$ on $A$ and $b$ on $B$ has weight $u_a v_b$.
+
+\begin{theorem}\label{th:main}
+Under \eqref{eq:crossed} assume at least one of the following conditions.
+\begin{enumerate}
+ \item All $j\in B$ have $v_j=Q$. The quantum dimensions on $B$ are arbitrary subject to \eqref{eq:crossed}.
+ \item $n_u\le M$ for every $u$. Both coordinates may vary on both sides.
+\end{enumerate}
+There are absolute positive constants $c_0,c,C$ such that $\Phi\ge CT$ suffices for success with $O(\log D)$ public random bits in the standing range. For $\eps\le c_0/\sqrt D$, success requires $\Phi\ge cT$.
+\end{theorem}
+An empty list makes the task impossible. The result also holds after reversing the lists and corresponding hypotheses. Case 1 includes a common pure quantum register on $B$ against two-dimensional lists on $A$. Even in Case 2 the gaps between coordinates of a cross pair can be arbitrarily large. Neither the comparability condition nor its bounded-factor relaxation from \cite{Cross} is imposed here.
+
+The communication setting is based on the known-reference problem of \cite{CDSW,Chen}. We use the two-unknown-state converse \cite{Cuts} and one upper bound \cite{Ordered} from this research series. All companion results are paper arguments awaiting external review. The following reduction and construction address an extension question of this series.
+
+\section{Reduction to the multiplicity bound}
+The main construction, proved in Sections 3--5, is the following statement.
+\begin{proposition}\label{prop:small}
+Under \eqref{eq:crossed} and $n_u\le M$ for every $u$, a sufficient condition in the standing range is
+\begin{equation}\label{eq:score}
+ S_0=Q\sum_{u,r}u\, n_{u,r}\min(n_{u,r}r,M)\ge C_*T
+\end{equation}
+for a sufficiently large absolute $C_*$. The protocol uses $O(\log D)$ public bits.
+\end{proposition}
+
+First $\Phi\lesssim S_0$ without any restriction on counts. Put in $A_0$ precisely the types with $n_{u,r}r\le M$, and take $B_0$ empty. For any list $X$,
+\begin{equation}\label{eq:diag}
+ W(X,X)\lesssim \sum_p K_p\,n_p(X)^2.
+\end{equation}
+Indeed $M_{ab}/\sqrt{K_a K_b}=2^{-\|\log_2 a-\log_2 b\|_1/2}$ has bounded row sums by geometric summation. Apply the resulting norm bound to the vector $n_a(X)\sqrt{K_a}$. The remaining cross term of this cut is $QM\sum_{u,r:\, n_{u,r}r>M}u n_{u,r}$. This proves the claim and gives Case 2 of Theorem~\ref{th:main} from Proposition~\ref{prop:small}.
+
+In Case 1 put $m=|B|=M$. Split $A$ into $A^-$ with $n_u\le m$ and $A^+$ with $n_u>m$, using the full multiplicity at each $u$. We have
+\[
+ \Phi(A,B)\le 2\big(\Phi(A^-,B)+\Phi(A^+,B)\big).
+\]
+Take the union of the deleted sets in the two minimizing cuts on each side. The surviving cross term can only decrease relative to the sum. For self-terms, $M_{ab}$ is a Gram kernel of indicators of rectangles $[0,u_a]\times[0,v_a]$. Monotonicity and the squared triangle inequality with factor two suffice. Thus it remains to show sufficiency when $\Phi(A^+,B)$ is large.
+
+Reduce the $A^+$ types to $(u,Q)$, retaining all their senders. Each reduced type is below every $B$ type. By \cite[Theorem 1.1]{Ordered} success follows if the following minimum is at least a sufficiently large absolute constant times $T$,
+\[
+ \min_{0\le t\le m,\ t\in\mathbb Z}\left(H_B(t)+t Q\sum_{u:n_u>m}n_u u\right),\qquad
+ H_B(t)=\sum_{p:\,m_p(B)>t} K_p m_p(B)^2 .
+\]
+Here the minimum may be restricted to $t\le m$ since $H_B(t)=0$ above that point and the original row costs are nondecreasing. For each such $t$ delete the types $b$ on $B$ with $m_b(B)>t$, with no deletions on $A^+$. The types of $B$ form a chain. The remaining senders on $B$ number at most $t$ by considering the smallest remaining type. The deleted self-term is at most $H_B(t)$ since every deleted pair has a meet with upper count greater than $t$. The surviving cross term is at most $tQ\sum_{u:n_u>m}n_u u$ in the original cut. Thus $\Phi(A^+,B)$ is at most the displayed minimum. This proves the reduction. The necessity assertion follows by absorbing $D^6/T=D^2\eps^4$ in the original converse.
+
+\paragraph{Computable versions and an example.}
+In Case 2 one can use $S_0$ in place of $\Phi$ in both conclusions of Theorem~\ref{th:main}. In Case 1 one can use the sum of $S_0$ for $A^-$ and the displayed minimum for $A^+$, with a missing part scored zero. These assertions follow from the two directions of the reduction. The minimum requires only $t=0$ and the positive upper counts of grid points, since its linear term is nondecreasing between jumps.
+
+For a concrete separation from using a single type pair, take $Q=2^h$, $D=2Q^2$, and $\eps=1/D$ for large $h$. Let $B$ have $m$ senders of type $(Q,Q)$. For $u=2,4,\ldots,Q$, with only powers of two included, let $A$ have $m/u$ senders of type $(u,Q^2)$. The latter types are realized by $q_i=u$ and $k_i=2Q^2/u$. Take $m$ to be a multiple of $Q$. Every row contributes $m^2Q$ to $S_0$, since $(m/u)Q\ge m$. Thus $S_0=hm^2Q$. Choose $m$ by rounding $C'\sqrt{T/(hQ)}$ up to a multiple of $Q$ for a large absolute $C'$. The full lists suffice. Any one row, even against all of $B$, has cross weight $m^2Q=o(T)$ and fails by the converse. If the second-list senders are partitioned among rows, the sum of within-assignment cross weights is only $m^2Q$, because each assigned sender contributes $mQ$ on its row.
+
+\section{A simultaneous allocation across scales}
+We prove Proposition~\ref{prop:small}. Set $P=[D]$ and let $N$ be the least power of two at least $D$. Use an absolute integer $k$ of independent repetitions fixed later and put $L=kP$. All constants in the variance estimates below are independent of $k$. We may focus on either $u=1$ alone or all $u\ge2$, retaining at least half of $S_0$. No experiment will mix the two cases. Write $R=P/Q$.
+
+\subsection{Reducing the number of labels}
+For each fixed $u$ choose new counts $a_r$ by reducing some $r$ coordinates and merging the corresponding senders, so that
+\begin{equation}\label{eq:merge}
+ \sum_r a_r r\le2M,\qquad
+ \sum_r a_r^2 r\ \gtrsim\ \sum_r n_{u,r}\min(n_{u,r}r,M).
+\end{equation}
+If the old demand $\sum_r n_{u,r}r$ is below $M$, make no change. Otherwise let $s$ be the smallest power of two with $\sum_{r\le s} n_{u,r}r\ge M$. Keep $r<s$ and move all $J=\sum_{r\ge s} n_{u,r}$ tail senders to $t=\min(s,[M/J])$, which exists since $J\le n_u\le M$. The demand bound follows from the prefix and tail separately.
+
+If $Js\ge M$, the tail earns $J^2t\ge JM/2$, sufficient for all tail terms, and merging can only increase the sum of squares. If $Js<M$, then $t=s$ and the tail target is below $M^2/s$. The new total earns at least $M^2/(2s)$, by Cauchy--Schwarz using $\sum_{r\le s} r\le2s$ and $\sum_{r\le s} a_rr\ge M$. It also covers the unchanged prefix target. This proves \eqref{eq:merge}.
+
+Set $a_{u,r}=L\lfloor a_r/(4L)\rfloor$ at each $u$ and $d_{u,r}=a_{u,r}r$. We now have
+\begin{equation}\label{eq:demand}
+ \sum_r d_{u,r}\le M/2,\qquad
+ Q\sum_{u,r}u\,d_{u,r}^2/r\gtrsim S_0
+\end{equation}
+when $C_*$ is sufficiently large in terms of $k$. Indeed counts of at least $4L$ lose at most a factor eight before squaring, and smaller counts originally contributed at most $(4L)^2\sum_{u,r}uQr\le64 L^2D^2$ to the merged sum. Also $S_0\le 2D^2 M^2$ since $n_u\le M$ and $\sum_{u\le Q} u\le2Q$. In particular take $C_*$ large enough that $M\ge4L$.
+
+\subsection{Fitting the demands to nested ranks}
+Keep the most valuable residue class of $\log_2 u$ modulo seven in \eqref{eq:demand}, losing at most a factor seven. In this subsection all $u$ indices range over the selected values. Define
+\[
+ D_u(r)=\sum_{s\le r}d_{u,s},\qquad E_u(r)=\max_{w\ge u}D_w(r),\qquad
+ e_{u,r}=E_u(r)-E_u(r/2),
+\]
+with cumulative values zero below one. All endpoints are multiples of $L$. Use cells $(u,r)$ with $d_{u,r}>0$ and $e_{u,r}\ge d_{u,r}/2$. These retain a constant fraction of the score.
+
+Indeed for a discarded positive cell some $w>u$ satisfies $D_w(r/2)>d_{u,r}/2$. Otherwise the difference between $E_u(r)$ and $E_u(r/2)$ is at least half the demand. Thus
+\begin{align*}
+ \sum_{\rm discarded} u d_{u,r}^2/r
+ &\le4\sum_w\left(\sum_{u<w}u\right)\sum_r D_w(r/2)^2/r\\
+ &\le \frac{4}{127(\sqrt2-1)^2}\sum_w w\sum_s d_{w,s}^2/s .
+\end{align*}
+For the second inequality, selected $u$ grow by factors of at least $128$. The sequence $D_w(r/2)/\sqrt r$ is a sum of shifts of $d_{w,s}/\sqrt s$ on the dyadic indices with coefficients $2^{-j/2}$ for $j\ge1$. The triangle inequality in $\ell^2$ gives the displayed constant, strictly below one after the leading factor. Hence
+\begin{equation}\label{eq:kept}
+ Q\sum_{\rm used}u r a_{u,r}^2\gtrsim S_0 .
+\end{equation}
+
+\section{Encoding overlapping families of observables}
+Pad the states by zero to dimension $N$. Each repetition uses a common Haar rotation $U$. The first $\log_2 P$ qubits carry the active masks. Any remaining qubit is traced out. A point $(u,v)$ uses the usual prefix channel retaining the first $\log_2 u$ qubits, dephasing the next $\log_2(v/u)$ as a classical label and tracing out the rest. Within its retained algebra this channel supports all tensor Paulis with binary $X$-mask below $u$ and $Z$-mask below $v$. Identify bit strings with integers, numbering the first qubit as the least significant bit. Take the Hermitian tensor representative, using $Y$ when both masks have a one at the same position.
+
+\subsection{Blocks on the second side}
+Group $B$ by $v$, allowing its first coordinates to differ. Within each group take disjoint blocks of $L=kP$ senders and leave a remainder of size less than $L$ unused. Each block has effective length $L v/Q$. The total effective length is at least $M-2L\ge M/2$, because $\sum_{v\le Q} v/Q\le2$. Lay the blocks consecutively starting at zero in decreasing order of $v$. Each block length divides $L$ and each preceding length, so no block straddles a multiple of $L$. Consequently every interval
+\[
+ (E_u(r/2),E_u(r)]
+\]
+is covered by complete blocks, counting a block by its right endpoint $\beta$. For a selected $u$ and any block define $r_u(\beta)$ as the least $r$ with $\beta\le E_u(r)$, or $R$ if none exists. These values are nondecreasing with $u$ for each block. A block belongs to a cell only when its endpoint lies in the displayed interval, irrespective of the default value.
+
+For every used cell put
+\[
+ \mathcal X_u=\{u/2,\ldots,u-1\}\quad (u\ge2),\qquad
+ \mathcal Z_Q=\{0,\ldots,Q-1\},\qquad
+ \mathcal L_r=\begin{cases}\{0\},& r=1,\\\{r/2,\ldots,r-1\},&r\ge2.\end{cases}
+\]
+For the separate case $u=1$ instead put $\mathcal X_1=\{1\}$ and restrict $\mathcal Z_Q$ to even integers. Define a set $\mathcal P_{u,r}$ of Paulis on the rotated input with masks
+\begin{equation}\label{eq:masks}
+ (x,z+Q l),\qquad x\in\mathcal X_u,\quad z\in\mathcal Z_Q,\quad l\in\mathcal L_r .
+\end{equation}
+These are distinct, traceless, and disjoint between cells. Their number per cell is comparable to $uQr$.
+
+Split the $a_{u,r}$ first-list senders evenly among repetitions. Each sends the prefix compression at $(u,Qr)$, available by the reductions already performed. In the separate $u=1$ experiment, apply a Hadamard on qubit one before the prefix channel, so its dephased output supports the $X$ direction on that qubit. Thus every Pauli of the cell is available on every assigned first-list sender.
+
+\subsection{Linear phase maps on the second side}
+Each block assigns $P$ physical senders to each repetition, indexed by all strings $\xi$ of length $\log_2 P$. In a block with coordinate $v$, set $h=\log_2 v$, and write a computational basis vector of the active qubits as $(b,y)$ with $h$ low bits $b$ and the other bits $y$. Construct a binary linear map $F_\xi$ from the low bits to the remaining bits. For a selected $u\ge2$ use column $j=\log_2 u$. In the separate $u=1$ case use only column $j=1$. These indices are at most $h$ by \eqref{eq:crossed} and $v\ge2$. Define
+\[
+ s_j=\log_2(Qr_u(\beta)/v),\qquad
+ (F_\xi e_j)_t=
+ \begin{cases}
+  \xi_{j+t-1},&1\le t\le s_j,\\
+  0,&s_j<t\le\log_2(P/v).
+ \end{cases}
+\]
+All unselected columns are zero. On the selected columns the lengths $s_j$ are nondecreasing. For $x\in\mathcal X_u$ its highest nonzero bit is $j$. As $\xi$ ranges over the block in one repetition, $F_\xi x$ is uniform on the prefix of $s_j$ bits with other bits zero. Indeed each of its first $s_j$ coordinates has a fresh pivot $\xi_{j+t-1}$ and only earlier bits can occur in the other summands. This triangular argument includes $s_j=0$.
+
+Before its own prefix compression, this sender applies the phase
+\[
+ |b,y\rangle\longmapsto (-1)^{\langle F_\xi b,y\rangle}|b,y\rangle .
+\]
+For $u=1$ follow this by the same first-qubit Hadamard as on the first side. Conjugating a low-bit Pauli with masks $(x,z_0)$ by the phase adds $F_\xi x$ to its high $Z$-mask. All required low-bit Paulis are available, since $x<u\le u_i$ for the relevant second-list sender $i$ in the quantum case. In the $u=1$ case $x=1$ and $z_0$ is even, so the Hadamard permits a classical first bit. The lifted representatives are Hermitian with the same sign.
+
+Fix a desired Pauli $H$ in \eqref{eq:masks}. Use only blocks in the interval for $(u,r)$. In each of these blocks take the second-list senders for which
+\[
+ F_\xi x=\left\lfloor (z+Ql)/v\right\rfloor,\qquad
+ z_0=(z+Ql)\bmod v .
+\]
+The first equation specifies exactly $Pv/(Qr)$ senders in this repetition. Thus the numbers of available senders for each $H$ on the first and second sides are
+\begin{equation}\label{eq:counts}
+ a_H=a_{u,r}/k,\qquad b_H=e_{u,r}/(kr)\ge a_H/2 .
+\end{equation}
+Both counts are at least two. Indeed $a_H\ge P$, and every participating block contributes at least $v\ge2$ to $b_H$. For each sender, membership in a given Pauli's support depends on $z$ through $\lfloor z/v\rfloor$ on side $B$. In particular it is independent of the lowest $\log_2 v$ bits of $z$ within the allowed range. This invariance gives the sign cancellation below.
+
+\section{One measurement and its variance}
+Let the union of the used Pauli families be $\mathcal P$. Define $w_H=a_H^2$ and
+\[
+ S=\sum_{H\in\mathcal P}w_H\gtrsim S_0/k^2,\qquad
+ c_N=(N^2-1)/N,\qquad X=\rho-\sigma,\qquad \mu=\tr X^2 .
+\]
+The lower bound uses \eqref{eq:kept}. For each $H$ take the mean of $H^{(s)}H^{(t)}$ over unordered distinct pairs within its first set of senders, plus the analogous mean within its second set, minus twice the mean over cross pairs. Denote the resulting Hermitian operator by $Y_H$. Here each $H^{(s)}$ denotes the actual available representative on the message from $s$. Measure the single Hermitian observable
+\[
+ Y=\frac{c_N}{S}\sum_{H\in\mathcal P}w_H Y_H .
+\]
+No Pauli measurements are required individually. At a fixed rotation, products in this calculation may be lifted to the rotated inputs. Indeed on each sender's whole retained block algebra, adding identities on discarded factors and conjugating by the fixed local preprocessing is a unital $*$-homomorphism, also after restricting to the used packing subspace.
+
+Write $Z_U=UZU^*$ for any padded input matrix $Z$. The conditional mean of $Y_H$ is $(\tr X_U H)^2$. The Haar second moment gives $\E Y=\mu$, and the Haar fourth moment gives $\E|\tr X_U H|^4\lesssim\mu^2/N^2$ for every $H$. For the latter, twirl $X^{\otimes4}$ on the permutation algebra by Schur--Weyl duality. The contractions with permutations vanish at fixed points and have absolute value at most $\mu^2$ otherwise. The Gram matrix of permutations has diagonal $N^4$ and off-diagonals bounded by $N^3$, so for $N\ge48$ the expansion coefficients are $O(\mu^2/N^4)$. Contractions with $H^{\otimes4}$ are at most $N^2$ on permutations without fixed points, zero otherwise. Bounded smaller $N$ follow from Cauchy--Schwarz. The conditional mean of $Y$ therefore contributes $O(\mu^2)$ to its variance.
+
+At fixed $U$ decompose each pair term into its mean, centered one-site terms and a term centered in each site. Terms with different exact supports are orthogonal under the product-state inner product $\tr(\omega Z^*Z')$ on operators, where $\omega$ is the whole rotated product state. This follows by tracing out a site present only in one support. Centering on either site is a contraction since partial expectation tensored with the identity is an orthogonal projection. These projections commute on different sites. The arguments also hold in the quotient by any null space for singular states.
+
+\subsection{One-site terms}
+Before the factor $c_N/S$ and a sign, the contribution on sender $s$ is twice the centered version of
+\[
+ \sum_H \alpha_{sH}(\tr X_U H)H,\qquad
+ \alpha_{sH}=w_H/b_{sH}
+\]
+on its available directions, with $\alpha_{sH}=0$ elsewhere. Here $b_{sH}$ is $a_H$ or $b_H$ according to the list. For $Z=\rho$ or $\sigma$, the Haar expectation of
+\[
+ (\tr X_U H)(\tr X_U H')\tr(Z_U HH')
+\]
+is $O(\mu/N)$ for $H=H'$ and $O(\mu/N^2)$ in absolute value otherwise. For distinct directions $H,H',HH'$ are traceless unitaries. Twirl $X\otimes X\otimes(Z-I/N)$ as in the fourth moment argument. Only three-cycles survive in the input contractions, bounded by $\mu$, and in the output contractions, bounded by $N$. The coefficients are $O(\mu/N^3)$ for $N\ge12$ by diagonal dominance, with smaller dimensions absorbed in the constant.
+
+By \eqref{eq:counts} we have
+\begin{align*}
+ \sum_{s,H}\alpha_{sH}^2
+ &=\sum_H w_H^2(1/a_H+1/b_H)\lesssim S^{3/2},\\
+ \left(\sum_s\left(\sum_H\alpha_{sH}\right)^2\right)^{1/2}
+ &\le\sum_H w_H\sqrt{1/a_H+1/b_H}
+ \lesssim\sum_H w_H^{3/4}\le N^{1/2} S^{3/4}.
+\end{align*}
+The last inequality uses $|\mathcal P|\le N^2$. After normalization these bounds give a one-site variance of order at most $N\mu/\sqrt S$.
+
+\subsection{Two-site terms}
+Consider one fixed unordered pair of senders. Before centering in both sites and before normalization, its operator is $\sum_H \gamma_H H\otimes H$. Its coefficients are zero outside the directions shared by the pair. In the three pair types they equal $w_H/\binom{a_H}{2}$, $w_H/\binom{b_H}{2}$ or $-2w_H/(a_Hb_H)$ respectively. Let $Z,Z'$ be the two input states on this pair. For distinct $H,H'$ the ordinary product $HH'$ is a nonidentity Pauli times a phase whose square equals $(-1)^{[H,H']}$, with the binary symplectic pairing in the exponent. The Haar second moment gives
+\[
+ \E_U \tr(Z_U HH')\tr(Z'_U HH')=
+ (-1)^{[H,H']}\zeta,\qquad
+ \zeta=\frac{N\tr(ZZ')-1}{N^2-1},\quad |\zeta|\le1/N .
+\]
+The expression for equal directions is one. Therefore the expected squared norm of the pair before centering is
+\begin{equation}\label{eq:signed}
+ (1-\zeta)\sum_H\gamma_H^2+
+ \zeta\sum_{H,H'}\gamma_H\gamma_{H'}(-1)^{[H,H']}.
+\end{equation}
+Here the product has its ordinary sign even for anticommuting operators.
+
+In the $u\ge2$ experiment put $u_*=\max_{i\in A} u_i$, so $u_*\le v$ in every second-list block. For fixed $x,l$ and fixed bits above $\log_2 u_*$ in $z$, the coefficient $\gamma_H$ is invariant over all low $\log_2 u_*$ bits of $z$. This follows from the sender selection rule for both members of the pair, and from \eqref{eq:counts}. For any fixed $H'$ with coefficient nonzero, its $X$-mask $x'$ satisfies $0<x'<u_*$. Summing $(-1)^{[H,H']}$ over the low bits of $z$ gives zero by character orthogonality. Thus the full double sum in \eqref{eq:signed} vanishes. In the separate $u=1$ experiment there are at most $P/2$ directions in total, so Cauchy--Schwarz and $|\zeta|\le 1/N$ suffice.
+
+In both cases \eqref{eq:signed} is $O(\sum_H\gamma_H^2)$. Centering decreases the norm. Summing the latter bound over pairs costs at most a constant times
+\[
+ \sum_H w_H^2\left(\binom{a_H}{2}^{-1}+
+              \binom{b_H}{2}^{-1}+\frac4{a_H b_H}\right)\lesssim S .
+\]
+After normalization the two-site variance is $O(N^2/S)$. This proves the desired bound for one repetition,
+\[
+ \Var Y\lesssim\mu^2+N\mu/\sqrt S+N^2/S .
+\]
+
+\subsection{Decision and public randomness}
+Average the $k$ independent repetitions to obtain variance at most an absolute constant times
+\[
+ \mu^2/k+D\mu/\sqrt{S_0}+kD^2/S_0 .
+\]
+Equality gives $\mu=0$, while the alternative has $\mu\ge\eps^2/D$. Fix $k$ large enough and then $C_*$ large enough. Chebyshev's inequality at threshold $\eps^2/(2D)$ gives error at most $1/4$. The choices also ensure all count cutoffs in Section 3.
+
+Only the common rotations use randomness. For each repetition the first two moments of the measured statistic involve at most four tensor sites after unaffected outputs are traced out. These moments have bidegree at most $(4,4)$ in the rotation entries and conjugates. The comparison observable itself is fixed on the messages. Applying Carath\'eodory's theorem to the real and imaginary parts of all such monomials gives a distribution supported on $\operatorname{poly}(D)$ rotations with exactly the same moments for every input. Use independent draws from this law in each repetition. Round the joint probabilities to dyadic values within total variation $1/24$ using $O(\log D)$ bits, valid since $k$ is absolute. This proves Proposition~\ref{prop:small} and completes the proof of Theorem~\ref{th:main}.
+
+\paragraph{Scope.}
+The result concerns simultaneous communication and unrestricted joint decoding. It leaves open arbitrary crossed lists when the second combined dimensions vary and some first-side multiplicities exceed $M$. The necessity proof retains the small-gap restriction from the companion converse. No efficiency claim is made for implementing the collective measurement.
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CDSW} K.~Chen, M.~Doosti, R.~Sweke and C.~Wadhwa.
+\emph{Distributed quantum property testing with quantum carrier pigeons}. \hx{2609.08864}.
+\bibitem{Chen} K.~Chen. \emph{Distributed property testing with (quantum) carrier pigeons: Tight bounds on state certification}. \hx{2606.31753}.
+\bibitem{Cuts} Companion result \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R081}{R081}. \emph{Resource cuts in heterogeneous quantum closeness testing}.
+\bibitem{Anti} Companion result \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R081}{R081}. \emph{When all cuts pass and quantum comparison still fails}.
+\bibitem{Ordered} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R081}{R081}. \emph{Comparing quantum states with ordered heterogeneous budgets}.
+\bibitem{Cross} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R081}{R081}. \emph{Cross-comparable budgets in distributed quantum testing}.
+\end{thebibliography}
+\end{document}

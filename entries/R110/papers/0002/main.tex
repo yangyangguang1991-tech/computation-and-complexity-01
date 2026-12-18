@@ -1,0 +1,264 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{20,48,69}
+\definecolor{teal}{RGB}{8,102,101}
+\definecolor{muted}{RGB}{67,89,106}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,unicode]{hyperref}
+\hypersetup{pdftitle={Extensions of sparse codes and random seeds},colorlinks=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}Computation and Complexity\quad / \quad First edition}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\footnotesize\color{ink}Yang-Guang Yang\quad / \quad First edition v1.0.0\quad / \quad\thepage}
+\linespread{1.06}
+\setlength\parindent{0em}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pp}{\mathbb P}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\diag}{\mathrm{sep}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\quad}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\arxiv}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+{\small\bfseries\color{teal} Coherent extensions\quad /\quad Quantum error correction and classical coding}\par
+\vspace{3mm}
+{\huge\bfseries\color{ink} How few dimensions can be added to a fixed initial code to make it maximal? }\par
+\vspace{1mm}
+{\large\color{muted} Coherent superpositions of missing syndromes and the cost of extending a random initial code}\par
+\vspace{3mm}
+
+The extension must contain every original codeword or quantum state, correct the same errors, and admit no further enlargement. Among all such maximal extensions we minimize the number of added words in the classical case and the added complex dimension in the quantum case. We study this problem in two regimes.
+
+\subsection*{How much dimension does superposition save near full coverage?}
+A binary linear code can be used classically or through the quantum span of its computational basis vectors. Let $K$ be its initial size. Suppose $h$ syndromes are missed by errors of weight at most $2t$, and let $\lambda$ be the mean number of nonidentity errors of these weights per syndrome. The table gives the typical cost of extension in the random model below.
+\begin{center}\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Extension class & $h=0$ & $h=1$ & $h\ge 2$\\
+\midrule
+Linear or stabilizer & $0$ & $K$ & $K$\\
+Classical or syndrome by syndrome & $0$ & $K$ & $\Theta(K/\lambda)$\\
+Any complex subspace & $0$ & $K$ & $\Theta(K/(h\lambda))$\\
+\bottomrule
+\end{tabular}\end{center}
+These orders hold for each fixed error radius $t$. The comparison between the two quantum models also applies to arbitrary Pauli errors. Coherence can save a factor of order $h$ in added dimension. The total dimension still includes the initial $K$.
+
+\lead{A finite separation} A 32-bit code correcting three flips starts with 32,768 words. Every maximal classical extension adds at least 4,734 words. A quantum extension adds 4,096 dimensions and is maximal at dimension 36,864. This example is independent of the asymptotic estimates.
+
+\subsection*{Can sparse initial codes avoid the logarithmic cost of deleting checks?}
+For detection through weight $s=2t$ with $t=1,2,3$, the minimum total size of an inclusion-maximal extension retaining a sparse random initial code (with purity in the quantum model) is of order $2^n/n^{2t}$ with high probability under the hypotheses of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R111}{R111}, including $a\ge(1+\delta)\log_2 D$ for fixed $\delta>0$. For deletion alone the large-initial-rank logarithmic comparison in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R111/papers/0003/main.pdf}{R111, Theorem~7} also assumes $a\le n^{1-\varepsilon}$. For the unrestricted minimum at all sufficiently large lengths when $t=3$, see \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R112}{R112}. These statements concern total size, whereas the near-covering problem concerns the increment.
+
+\clearpage
+\section{Errors, extensions and the number of gaps}
+Fix $t\ge 1$ and set $s=2t$. Each site has $\nu=1$ nonzero label for bit flips and $\nu=3$ for arbitrary Pauli errors. Ignoring phase, the label spaces are $\F_2^n$ and $\F_2^{2n}$, respectively. Weight counts the nonzero sites. Write
+\[
+ \B_s=\{E:\wt E\le s\},\qquad D=|\B_s|-1=\sum_{j=1}^s\binom nj\nu^j .
+\]
+Let $A$ be a binary syndrome matrix of full row rank $r$. For flips, use its classical kernel or the span of the corresponding computational basis vectors, with $Z$ checks. For Pauli noise, rows $(x,z),(x',z')$ satisfy $x\cdot z'+z\cdot x'=0$. Swap the two halves of each row to obtain the stabilizer label, so that ordinary multiplication gives the commutation signs $AE$. Fix consistent generator signs and write $Q_a$ for the eigenspace with syndrome $a$. Expanding its projector and taking traces gives
+\[
+ \dim Q_a=K=2^{n-r},\qquad E Q_a=Q_{a+AE}.
+\]
+The classical analogues are cosets of equal size. Require the initial code $Q_0$ to be pure, so every nonzero label in $\B_s$ has nonzero syndrome. The Knill--Laflamme conditions force each such operator to compress to a scalar on any correcting extension. Restriction to the initial code forces this scalar to vanish. Conversely, every label of weight at most $s$ is the difference of two of weight at most $t$, so vanishing compression suffices. In the classical model the corresponding condition is minimum distance at least $s+1$.
+
+\lead{Maximality} Fix the register, the error model and the initial code. Even when a restricted construction is used, test the resulting code for maximality under arbitrary extensions in its ambient model. Write
+\[
+ H=\F_2^r\setminus A\B_s=\{a_1,\ldots,a_h\},\quad N=2^r,\quad
+ \lambda=D/N,\quad \mu=(N-1)e^{-\lambda}.
+\]
+The initial code and its error images fill all sectors except the holes. The added orthogonal summand $W$ therefore lies in $\bigoplus_i Q_{a_i}$. A syndrome-wise extension decomposes as $W=\bigoplus_i W_i$ with $W_i\subseteq Q_{a_i}$. A general quantum extension may superpose vectors in distinct sectors.
+
+\lead{Theorem A} Draw a full-rank pure check matrix uniformly, imposing commutation also in the Pauli model. Suppose $\lambda=\Theta(\ln n)$ and $\mu=O(n^\beta)$ for fixed $0<\beta<1/4$. With probability tending to one the table holds for the realized value of $h$. If $\mu\to u<\infty$, then $h$ converges in distribution to $\operatorname{Poisson}(u)$. If $\mu\to\infty$, then $h/\mu$ converges in probability to one.
+
+Fix $0<\alpha<1/4$. For increasing $r$, take the least $n$ satisfying $D/N+\alpha\ln n\ge\ln(N-1)$. The step at the threshold is $O(\ln n/n)$, so $\mu\sim n^\alpha$. The savings in added dimension can thus be polynomial.
+\clearpage
+\section{Constraints and admissible labels at each gap}
+First argue deterministically. For $h=0$ the code is maximal. For $h=1$ the entire missing sector can be added, and every proper subspace of that sector can still be enlarged. Suppose $h\ge2$, the sums $a_i+a_j$ for distinct unordered pairs are different, and none belongs to $H$. Put
+\[
+ {\cal E}_{ij}=\{E\in\B_s:AE=a_i+a_j\},\quad m_{ij}=|{\cal E}_{ij}|,\quad
+ d_i=\sum_{j\ne i}m_{ij},\quad d=\max_i d_i,\quad m=\min_{i<j}m_{ij}.
+\]
+Call these labels connecting errors. Each interchanges just one pair of holes and maps every other hole outside the missing sectors.
+
+\lead{Linear and stabilizer extensions} The added coset labels together with zero must form a subspace. The same holds for stabilizer extensions. Indeed any Pauli acting as a fixed scalar on the initial code belongs to its stabilizer up to phase, by tracing the product with the code projector and using Pauli orthogonality. Thus the retained checks form a subspace of the initial checks. Any one missing direction is admissible. Two are impossible because their sum is not missing.
+
+\lead{Necessary conditions} For a maximal syndrome-wise extension put $k_i=\dim W_i$. Then
+\[
+ k_i+\sum_{j\ne i}m_{ij}k_j\ \ge K \qquad (1\le i\le h). \tag{1}
+\]
+Otherwise a vector in $Q_{a_i}$ orthogonal to the code and all relevant error images could be added, since its self-compressions vanish. Classical coverage gives the same inequalities by counting. Summing shows that at least $hK/(1+d)$ dimensions are added. For general $W$ write $k=\dim W$. Then its projection and each projected error image have dimension at most $k$ in a given hole. The same argument gives $k\ge K/(1+d)$.
+
+\lead{Auxiliary checks} Assume the connecting errors have disjoint physical supports and the $X$ columns of $A$ on the unused sites still have full row rank, with at least $r+\ell$ sites unused. We can prescribe any $\ell$-bit label $b(E)$ for each connecting error. First choose pure $X$ operators $P_j$ on unused sites with $AP_j=e_j$. They commute with each other and with all connecting errors.
+
+At one site of each connecting error choose a single-site Pauli anticommuting with that error, using $Z$ for flips. Start check $j$ with the product of the chosen Paulis whose labels have bit $j$ set. These checks commute. For Pauli noise multiply by the $P_i$ needed to restore commutation with the original generators, then append a different member of an independent family of $\ell$ unused-site pure $X$ labels in $\ker A$ to each check. Since $AP_i=e_i$, the two correction spaces intersect trivially. The new checks commute with all $P_i$, so the combined checks are independent. For flips extend the new $Z$ rows on unused sites to make all rows independent and choose a pure $X$ dual there with zero new labels for the $P_i$.
+\clearpage
+\section{Stratifying the connecting errors}
+Write $L=2^\ell$. The joint syndrome spaces $Q_{a,b}$ have dimension $K/L$. The commuting involutions give $P^a=\prod_j P_j^{a_j}$ mapping $Q_{0,b}$ onto $Q_{a,b}$. The extra checks are only a construction tool. All the spaces $Q_{0,b}$ remain in the code.
+
+\lead{Syndrome-wise upper bound} Suppose $m\ge4$ and take $L$ to be the largest power of two at most $m$. Add $Q_{a_1,0}$ and $Q_{a_2,0}$. On edge $12$ use every nonzero label at least once and never use zero. On each edge $1j$ for $j\ge3$ use every label. Assign all remaining edges arbitrarily. No forbidden image joins the new sectors, and the images fill every remaining layer. Thus adding $2K/L$ dimensions achieves maximality. For flips these are coordinate subspaces, proving the classical upper bound. This also suffices for general quantum extensions when $h=2$.
+
+\lead{Coherent upper bound} Let $m\ge4$ and $h\ge3$. Take
+\[
+ L=2^{\lfloor\log_2(1+h\lfloor(m-1)/3\rfloor)\rfloor}.
+\]
+Use a spanning star at vertex 1 for label zero. For each nonzero label use a connected graph containing an odd cycle. In a batch of $h$ graphs take a star at each $j$ with the extra edge $\{j+1,j+2\}$, using cyclic indices. Each pair occurs at most three times per batch. Truncate the last batch as needed and give surplus errors a nonzero label. The definition of $L$ ensures sufficient multiplicity on every edge.
+
+Set $w=(\mathrm i,1,\ldots,1)$ and add
+\[
+ W=\left\{h^{-1/2}\sum_i w_iP^{a_i}v:v\in Q_{0,0}\right\},\qquad
+ \dim W=K/L .
+\]
+Identify the layers by $P^a$. For $E\in{\cal E}_{ij}$ the projection of $EW$ onto the holes is exactly
+\[
+ (w_j e_i+w_i e_j)\otimes Q_{0,b(E)} . \tag{2}
+\]
+Indeed the common vector in both terms is acted on by $P^{a_i+a_j}E$, which maps $Q_{0,0}$ isometrically onto $Q_{0,b(E)}$. Nonconnecting short errors project to zero. Orthogonality needs checking only at label zero, where each star edge satisfies $\bar w_iw_j+\bar w_jw_i=0$. This proves correctability.
+
+In layer zero the $h-1$ star vectors are independent and, together with $w$, span $\C^h$. In any other layer a row $y$ annihilating every edge vector satisfies $y_i/w_i=-y_j/w_j$ on every edge. An odd cycle and connectivity force $y=0$. Thus the projections of the extension and its error images span all holes, proving maximality. If $m_{ij}=\Theta(\lambda)$ uniformly, (1) and its coherent analogue give the matching orders.
+\clearpage
+\section{Joint gap probabilities and typical structure}
+First sample all matrix bits independently and uniformly. Fix $b=O(1)$ distinct nonzero points. Require every nonzero short error to avoid these points and zero. Optionally choose another nonzero point $y$, mark errors independently with probability $p$, and require marked errors also to avoid $y$. Write $G$ for this event. The following estimates are uniform in the specified points.
+
+\lead{Local dependence} Each nonzero short error violates the restrictions with probability $\theta=(b+1+p)/N$. Distinct nonzero binary labels are pairwise linearly independent, so violations are pairwise independent. Support intersection gives a dependency graph of maximum degree $\Delta=O(D/n)$. Write $\delta=(1+\Delta)\theta=o(1)$. Conditional on avoiding any collection of other violations, each violation has probability $\theta(1+O(\delta))$.
+
+Prove the upper bound $2\theta$ by induction on the number of conditions. Exclude nonneighbors first. The probability remains $\theta$. Excluding neighbors next costs a denominator of at least $1-2\Delta\theta$, giving $\theta/(1-2\Delta\theta)$. Without neighbors no induction is needed. For the lower bound subtract from $\theta$ the conditional intersections with each neighbor. Retaining only conditions disjoint from both events gives joint probability $\theta^2$. The remaining at most $\Delta$ conditions enlarge it by at most $(1-2\Delta\theta)^{-1}$. Multiply the conditional avoidance probabilities and take logarithms to obtain
+\[
+ \ln\pp(G)=-(b+1+p)\lambda+O((\ln n)^2/n). \tag{3}
+\]
+
+\lead{Commuting Pauli checks} Write the two columns at site $i$ as $u_i,v_i$. Commutation requires $\sum_i(u_iv_i^T+v_iu_i^T)=0$. A nontrivial Fourier character has one-site mean $\E(-1)^{u_i^TCv_i}=2^{-\rank C}$ for a nonzero alternating matrix $C$. With $a=\lceil(\ln n)^3\rceil$ sites reserved, conditioning on commutation changes every assignment probability outside the reserve by a factor $1+O(2^{\binom r2-a})$.
+
+Initially impose avoidance only for errors disjoint from the reserve. The exponent in (3) changes by $O(a\lambda/n)$. For each error meeting the reserve keep only constraints disjoint from both the reserve and its support, and impose its violation. At least $a-s$ sites remain free. The preceding marginal estimate and independence bound this probability by $\theta e^{-(b+1+p)\lambda}(1+o(1))$. Summing gives relative loss $O(a\lambda/n)$. The error in (3) is still $o(1)$ after conditioning on commutation. Rank deficiency is exponentially unlikely, whereas purity has probability $e^{-\lambda}(1+o(1))$, so rank deficiency remains negligible.
+
+Put $\rho=e^{-\lambda}$. In the final ensemble the probability that the $b$ points are holes and the marked errors avoid $y$ is $(1+o(1))\rho^b e^{-p\lambda}$. If images are additionally prescribed for $j=O(\ln n)$ linearly independent short labels, discard avoidance conditions touching their supports. This costs $O(j\lambda/n)$ in the exponent and gives the upper bound $(1+o(1))N^{-j}\rho^b$.
+\clearpage
+\section{Combining the probability bounds and three verifiable examples}
+For fixed $b$ the falling factorial moments satisfy $\E(h)_b=(1+o(1))\mu^b$. Use the Poisson factorial moment criterion when $\mu$ has a finite limit and the second moment bound when $\mu$ diverges. This proves the assertions about $h$ in Theorem A.
+
+\lead{Sum collisions and support intersections} The expected number of bad triples and quadruples is $O((\mu^3+\mu^4)/N)$. Only $O(D^2/n)$ pairs of distinct short errors have overlapping supports. Enumerating their two to four endpoints and prescribing both images gives expected number $O(\lambda^2(1+\mu)^4/n)=o(1)$ of bad pairs.
+
+\lead{Edge multiplicities} For two distinct holes let $y$ be their sum and set $p=1/2$. Using $\E 2^{-m_{ij}}$, the probability that some pair has at most $\lambda/8$ hits is at most
+\[
+ (1+o(1))\mu^2\exp[-(1/2-(\ln 2)/8)\lambda]=o(1)
+\]
+after summing over all pairs, since $\lambda\ge(s-\beta-o(1))\ln n$. Conversely, once overlaps are excluded, $j=\lceil10\lambda\rceil$ hits are linearly independent. The probability of any such edge is at most $(1+o(1))\mu^2\lambda^j/j! =o(1)$.
+
+With high probability $h\le n^\beta\ln n$, so all connecting errors together use $o(n)$ sites. A binomial tail bound and a union bound give weight at least $n/4$ for every nonzero row combination of the $X$ columns, with conditioning costing at most $2^{O((\ln n)^2)}$. Removing the used sites therefore preserves rank and leaves room for $O(\ln n)$ extra checks. This verifies every assumption of the construction. $\square$
+
+\lead{Finite examples} Each row uses $L=8$. The final column gives the syndrome-wise lower bound divided by $K$, also valid classically for flips. Each coherent construction adds exactly $K/8$, with no claim of minimality.
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrlr@{}}
+\toprule
+Error & $n$ & $r$ & $h$ & $m_{ij}$ (lexicographic) & Lower bound divided by $K$\\\midrule
+One flip &502&14&4& $4,7,9,8,9,8$ &$770/4633$\\
+One Pauli &245&15&4& $7,3,11,4,4,5$ &$6/26$\\
+Three flips &32&17&3& $12,8,9$ &$52/360$\\\bottomrule
+\end{tabular}\end{center}
+Multiply (1) by the entries of $(120,187,201,262)$, $(0,0,5,1)$ and $(20,21,11)$, respectively, and sum. No coefficient exceeds the corresponding denominator. Check the ranks in (2) layer by layer, including $w$ at zero. Arbitrary phase groups suffice if the endpoints of each zero edge differ by $\pi/2$ modulo $\pi$ and every layer has full rank. Sending $\mathrm i$ to 469 modulo 1009 turns a full-rank modular minor into evidence for a nonzero complex minor. These direct checks of labels, commutation and rank do not require disjoint error supports.
+\clearpage
+\section{Sparse seed codes and general extensions}
+Let $a$ be the number of independent checks of the initial code. In this part we compare total sizes after extension. The initial code must be pure, and the extension must contain it in its entirety.
+
+\lead{Theorem B} Fix $\delta>0$ and let $(1+\delta)\log_2 D\le a\le n$. Choose uniformly among rank-$a$ pure check spaces, requiring pairwise commutation in the Pauli model. For $t=1,2$, with probability tending to one the smallest maximal extension containing the initial code has total size
+\[
+                  \Theta(2^n/D).
+\]
+This holds for classical codes, quantum bit-flip codes and codes correcting arbitrary Pauli errors. If also $a\le C(\ln D)^A$ for fixed $C,A$, Theorem 1 of \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R107}{R107} gives optimal total size $\Theta(2^n\ln D/D)$ under check deletion. Both constructions can start from the same code. The logarithmic comparison uses this separate deletion bound.
+
+\lead{General lower bound} In the classical case each codeword covers $1+D$ words. In the quantum case let $M=2^n$ be the ambient dimension and let the pure code $Q$ have dimension $k$. Use $T_j$ to enumerate the $D$ nonidentity Hermitian Pauli operators of small weight, including every label allowed in the model. Put $U=(Q+\sum_j T_jQ)^\perp$, of codimension at most $(1+D)k$. Minimize $\sum_j\langle z,T_jz\rangle^2$ on the unit sphere of $U$. If the minimum is zero an extension exists.
+
+If the minimum is positive, put $\mu_j=\langle z,T_jz\rangle$ at a minimizer and $H=\sum_j\mu_j T_j$. For the normalized trace $\tau$ we have $\tau H=0$ and $\tau(H^2)>0$. Quantum hypercontractivity gives $\tau(H^4)\le 3^{2s}\tau(H^2)^2$. Sample an eigenvalue $X$ uniformly with multiplicity. The negative part has mean half the mean absolute value. Cauchy--Schwarz and interpolation give
+\[
+ \pp(X<0)\ge\frac{(\E |X|)^2}{4\E X^2}\ge\frac1{4\cdot3^{2s}}.
+\]
+If $(D+1)k+1+D<M/(4\cdot3^{2s})$, the negative spectral subspace contains a unit vector $v\in U\cap z^\perp$ with every $\Re\langle v,T_jz\rangle=0$. Indeed even imposing complex orthogonality costs at most one dimension per constraint. Along $z\cos u+v\sin u$ the quadratic coefficient is $2(\langle v,Hv\rangle-\sum_j\mu_j^2)<0$, contradicting minimality. Thus maximality requires $k=\Omega(M/D)$.
+
+\lead{A sufficient condition at higher orders} Suppose that for each sufficiently large length $m$ a binary matrix with codomain $\F_2^r$, $2^r=\Theta(m^s)$, has at most $O(m^{1-\eta})$ nonzero short labels in its kernel and misses at most $O(m^{s-\eta})$ points, for fixed $\eta>0$. Then the general upper bound in Theorem B holds. We prove the reduction and verify the hypothesis for the first two orders.
+\clearpage
+\section{From approximate coverage to disjoint representations}
+For fixed $J$ construct the main block of an auxiliary matrix $B$. It acts on binary labels for flips. In the Pauli model append $Z$ columns but temporarily defer commutation. The block must have no nonzero short kernel label, and every nonzero value must have $J$ pure $X$ representations of weight exactly $s$ with pairwise disjoint supports.
+
+\lead{Cleaning the seed} Reduce $\eta$ to at most one if necessary. Put $m=\lfloor(n-\lceil\sqrt n\rceil)/L_0\rfloor$, where the constant $L_0$ is chosen below. Delete the union of one chosen site for each nonzero short kernel label. Each deletion affects $O(m^{s-1})$ short labels, so the number of missed points is still $O(m^{s-\eta})$.
+
+\lead{Successive blocks} Take $L_0$ copies of the cleaned matrix. For each, independently left multiply by a uniform $R\in\mathrm{GL}(r,2)$ to obtain its $X$ columns. In the Pauli case independently add uniform $Z$ columns. Append the new block to surviving sites and delete every new site in a nonzero short kernel label. Conditional on the past, a candidate meeting the new block has uniform new image if it uses a new $Z$ component. Otherwise its new preimage is nonzero and the rotation is uniform on nonzero points. There are $O(n^s)$ candidates, so only $O(1)$ additional sites are deleted in expectation per block.
+
+\lead{Survival at a specified value} For nonzero $y$, the point $z=R^{-1}y$ is uniform among nonzero points. The probability that it is missed or has a representation shorter than $s$ is $O(n^{-\eta})$. Otherwise select by a fixed rule a support $S$ of size $|S|=s$ with pure $X$ image $z$ before rotation. Conditional on $Rz=y$, only $O(n^{s-1})$ short labels meet $S$.
+
+A candidate with a new $Z$ component still has kernel probability $2^{-r}$. For a pure $X$ contribution the new preimage $v$ is nonzero. If $v\ne z$, then $Rv$ is uniform outside $\{0,y\}$. If $v=z$, all $s$ sites are already used, so no old contribution can cancel $y$. Hence the selected representation is damaged with probability $O(n^{-1})$, uniformly over the past.
+
+\lead{Simultaneous coverage} Later steps delete sites only from the newly appended block. Thus for each $y$ the probability of fewer than $J$ successful blocks is at most
+\[
+ 2^{L_0}(C_0 n^{-\eta})^{L_0-J+1}.
+\]
+Choose $\eta(L_0-J+1)>s$. The bound summed over all $y$ tends to zero. By the expectation bound the number of extra deletions can simultaneously be at most $\sqrt n$. Fix a main block independent of the initial code with a free tail of length $u$ satisfying $\sqrt n\le u=O(\sqrt n+n^{1-\eta})=o(n)$.
+\clearpage
+\section{Coverage compatible with the original code}
+First take $a=\lceil(1+\delta)\log_2D\rceil$. If more checks are present, choose a uniform subspace of this dimension. Before conditioning on purity it is uniform by linear or symplectic transitivity. The probability that it is impure is $O(D2^{-a})$ by a union bound. Impurity of the original space implies impurity of this subspace. Conditioning therefore preserves the high-probability conclusion. Retaining the code of the smaller check space retains the original code.
+
+\lead{Avoiding images of the initial code} Put $S=A\B_s$. Choose an integer $k$ with $\delta k>2+\delta$ and set $J=2sk$. For each nonzero $b$ choose the $J$ disjoint representations $E_i$ supplied by the main block. We claim that with high probability
+\[
+       \forall b\ne0,\ \forall x\notin S,\quad \exists i:\ x+AE_i\notin S . \tag{3a}
+\]
+Otherwise there are $F_i\in\B_s$ with $A(E_i+F_i)=x$. Since $x\ne0$, each $E_i+F_i$ meets the support of $E_i$. Otherwise $F_i$ exhausts its weight cancelling $E_i$ and equals it. The union of the supports of the sums therefore contains at least $J$ sites. A basis chosen from the sums uses at most $2s$ sites per vector, so the rank is at least $k$. Enumerate $b,x$, the $k$ independent indices and their $F_i$. By the commutation marginal bound and the fact that purity now has probability tending to one, the failure probability is
+\[
+ O\big(2^r2^a(D+1)^k2^{-ak}\big)=o(1).
+\]
+
+\lead{Filling the tail} With high probability the restriction of $A$ to the tail retains full row rank after any $s$ tail sites are removed. Use the independent-matrix union bound with conditioning cost $2^{O((\ln n)^2)}$. Fix such an $A$ and choose the tail of $B$ independently and uniformly. For Pauli errors require the internal alternating product of the tail and its cross product with $A$ to cancel the respective contributions of the main block. These $\binom r2+ar$ conditions hold jointly with probability $2^{-\binom r2-ar}(1+o(1))$, even after fixing any at most $s$ tail sites.
+
+In the Fourier expansion each nonzero alternating coefficient $C$ gives bias at most $2^{-\rank C}$ per free site, even with linear terms, by first summing over one column. For $C=0$ a nonzero cross coefficient gives zero mean by the remaining rank of $A$. The total relative error is $2^{O((\ln n)^2)-\Omega(u)}$. Combined rank deficiency remains unlikely since any fixed combination involving new rows vanishes on the tail with unconditional probability at most $2^{-u}$. For flips use independent tail columns directly. A new short kernel label meeting the tail occurs with probability $O(un^{s-1}2^{-r})=o(1)$.
+
+\lead{The maximal extension} Index joint sectors of $A,B$ by $(x,b)$. Take all $(0,b)$ and all $(x,0)$ with $x\notin S$. The first group retains the initial code. The groups are separated by the definition of $S$ and protected internally by purity of $A$ and $B$, respectively. The initial code covers every sector with $x\in S$. For $x\notin S,b\ne0$, (3a) connects the sector to the selected $(x+AE_i,0)$. Thus the extension is maximal and its total size is
+$\frac{2^n}{2^r}\big(1+(2^r-|S|)/2^a\big)=\Theta(2^n/D)$.
+\clearpage
+\section{Initial constructions correcting one or two errors}
+\lead{Eliminating holes} It suffices for a pure binary matrix to cover a subspace $U$ of size $\Omega(m^s)$. Quotient by the line through any missed point. No nonzero short label enters the kernel and the quotient is injective on $U$. Repeat until all points are covered. The final range has size at most $1+D(m)$. When fewer than $m$ columns are used, pad with columns carrying independent new coordinates before taking quotients. For one error take the nonzero points on both axes of $\F_q^2$ for the largest power of two $q$ with $2(q-1)\le m$. At most two columns cover every value and there are no zero or repeated columns.
+
+\lead{Two errors} We use a relaxation of the binary construction in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R104}{R104}. Take $F=\F_{2^d}$ for the largest even $d$ with $17\cdot 2^d\le m$. For large $m$ we have $d\ge6$. Let $U=F^2\oplus F^2$. Choose a four-dimensional binary subspace $W\subset F$. For each nonzero $a$ in it, use direction $v_a=(a,a^2)$ and columns $(xv_a,x^3v_a)$ for $x\in F$. Take two further distinct nonzero directions outside this family with the two components interchanged. Append a different unit tag to each direction and zero tags to the target subspace.
+
+For $u\ne0$ the equation $(u,v)=(x+y,x^3+y^3)$ has a solution exactly when $\Tr_{F/2}(v/u^3)=0$. The unordered pair is then unique. Indeed $v/u^3=1+z+z^2$ with $z=x/u$. Since $d$ is even, the field element $1$ has trace zero. The binary linear map taking a field element to the sum of that element and its square has kernel of size two. Its image is therefore the trace-zero hyperplane. The two roots differ by one, interchanging $x$ and $y$. A short zero sum uses each direction an even number of times. Uniqueness rules out two distinct pairs in one direction, and independence rules out pairs from distinct directions. This proves purity.
+
+To represent $(S,T)$ with $S=0$, expand $T$ in the two interchanged directions. Otherwise discard the at most one ordinary direction parallel to $S$. For each remaining $b$ define the binary linear form
+\[
+ f_b(a)=\Tr_{F/2}\left(\det(T,v_b)\det(v_a,v_b)^2/\det(S,v_b)^3\right).
+\]
+Then $f_b(b)=0$. We claim that two distinct remaining indices $a,b$ annihilate each other. Suppose otherwise. For any retained triple $x,y,x+y$ the three forms have a common nonzero kernel vector $w$ in the four-dimensional binary space. It cannot be in the triple. If retained, $f_w$ takes value one on all three points, contradicting linearity. Thus $w$ is the unique discarded index. Every retained point belongs to a retained triple, so every retained form vanishes at $w$. But $x$ and $x+w$ now annihilate each other, a contradiction. By Cramer's rule, the coefficients of $S,T$ along $v_a,v_b$ satisfy the trace criterion in both directions. At most four columns suffice. Thus $|U|=2^{4d}=\Theta(m^4)$, completing Theorem B. $\square$
+
+\lead{Three-error coverage} For detection through weight six, \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R112/R112.pdf}{R112} proves that the minimum size of an inclusion-maximal code, pure in the full-Pauli case, has order \(2^n/n^6\) at every sufficiently large length in the specified binary and full-Pauli models. Finite examples alone cannot establish this asymptotic result.\par
+\clearpage
+\section{Verification methods and comparison with published work}
+\lead{The 32-site witness} The missing syndromes are $48164,109470,120914$. The initial dimension is $2^{15}$. Three auxiliary checks split each hole into eight layers. The weighted sum of (1) yields
+\[
+ 360(k_1+k_2+k_3)\ \ge\ 52\cdot32768,\quad
+ k_1+k_2+k_3\ \ge\ \lceil 13\cdot32768/90\rceil=4734 .
+\]
+A complex extension adding $4096$ dimensions is attainable. This saves at least 638 relative to the classical minimum. The three edges have $12,8,9$ connecting errors, respectively. There are $1\,149\,016$ nonzero errors of weights one through six.
+
+The supplied matrices allow verification without repeating the search. Keep Python assertions enabled. Generation requires NumPy.
+\begin{enumerate}
+\item \file{sparse_generate.py} uses a fixed seed to search for matrices and labels and writes \file{sparse_examples.json}. The records contain the matrix, auxiliary checks, holes, phases and syndrome shifts. Search supplies candidates only.
+\item \file{sparse_audit.py} independently enumerates supports and error types to check rank, commutation, purity, holes, layer ranks and the dual weights in (1). For bit flips the rank of the joint checks ensures the required shifts.
+\item \file{sparse_word32.py} builds 4,096 orthogonal added vectors on actual binary words. Restricting error images to the 98,304 missing coordinates gives 118,784 columns. Each involves two coordinates with ratio a fourth root of unity. Propagate exponents modulo four through connected components. A contradictory cycle forces the whole component to vanish. Orthogonality to the added vectors eliminates the remaining 4,096 free scalars. This check is independent of the layer rank formula.
+\end{enumerate}
+
+\lead{References} See \arxiv{quant-ph/9604034}{Knill and Laflamme} for correctability, \arxiv{quant-ph/9705052}{Gottesman} for stabilizers, \arxiv{0708.1021}{Cross and coauthors} for translated codes and \arxiv{0810.2435}{Montanaro and Osborne} for hypercontractivity. The proof gives the needed part of the \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R104}{R104} covering construction. The comparison with restricted deletion invokes the separate result in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R107}{R107}. For a different extremal problem on syndrome subspaces see \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R108}{R108}.
+
+\arxiv{2612.14414}{Liu} studies two-dimensional correctable spaces under general noise constraints, \arxiv{2612.18678}{Grauman and Sobolev} study distance-five linear codes, \arxiv{2608.30961}{Xiong and coauthors} study generalized covering radii of BCH codes and \arxiv{2607.22297}{Alderson} studies maximality under coordinate extension. Here the register is fixed, the initial code must be retained, and the objective is the smallest maximal extension.
+\end{document}

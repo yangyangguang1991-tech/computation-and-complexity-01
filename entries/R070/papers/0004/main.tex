@@ -1,0 +1,587 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,hyperref}
+\usepackage[margin=27mm]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z/3\mathbb Z}
+\newcommand{\Orb}{\mathcal O}
+\title{Excluding the last order-three symmetry of a 39-term binary
+decomposition of seven-input multiplication over $\F_4$}
+\author{Yang-Guang Yang}
+\date{}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exclude a prescribed affine order-three symmetry that rotates
+two disjoint triples of positions and shifts the remaining two
+letters in opposite directions. Paired contractions first force
+a collection of $3$-by-$3$ frequency tables to have every entry
+at least four. We then enumerate 4467660 projected arrays and test
+two compatible linear systems, over $\F_2$ and $\F_4$.
+Together with the earlier symmetry exclusions, this implies that
+the stabilizer of any 39-term support is a $2$-group. A single transposition costs exactly 42 terms,
+which further bounds the stabilizer order by 128. The unrestricted
+rank remains between 39 and 41.
+\end{abstract}
+
+\section{Problem and previous inputs}
+Write $\F_4=\F_2[\omega]$ with $\omega^2+\omega+1=0$.
+Let $f_b(x)=\tr_{\F_4/\F_2}(\omega^{-b}x)$ for $b\in\Z$. Thus
+$f_b(\omega^a)$ is the indicator of $a\ne b$. A word $v$ represents
+the pure binary tensor $[v]=\prod_i f_{v_i}(x_i)$. A support of
+$T_{d,h}=\tr(\omega^h\prod_{i=1}^d x_i)$ is a set of words with
+binary sum $T_{d,h}$. Put $T_d=T_{d,0}$. Nondegeneracy of the trace
+pairing identifies $\rank T_8$ with the binary multilinear rank of
+seven-input multiplication. We use the word group of simultaneous
+negation, coordinate permutations and translations with label sum
+zero. All arithmetic on letters and phases is modulo three.
+
+\begin{theorem}\label{thm}
+No 39-word support of $T_8$ is stable under
+\[
+ g(a,c,b,d,e,f,h,i)=(a+1,c-1,d,e,b,h,i,f).
+\]
+\end{theorem}
+Use $R(x,y,z)=(y,z,x)$. Every orbit of $g$ has the form
+\begin{equation}\label{orb}
+ \Orb(j,v,w)=\{(a,j-a,R^a v,R^a w):a\in\Z\}
+\end{equation}
+for a unique $j\in\Z$ and three-letter words $v,w$. We refer to
+the first two positions as $A,C$ and the other two triples as
+$B,D,E$ and $F,H,I$.
+
+For clarity we list the earlier finite inputs.
+\begin{enumerate}
+\item The rank of $T_6$ is 15. Its supports of sizes 15 and 16
+have respectively one and 804 orbits under the word group. The
+counts and seed checks are from \cite{r55,r56}.
+\item The lower bound $\rank T_8\ge39$ and the fact that at least
+six positions are balanced in a 39-word support are from
+\cite{r56}. Balanced means 13 occurrences of each letter.
+\end{enumerate}
+Only the following consequence uses the other symmetry exclusions.
+\begin{corollary}
+For every 39-word support of $T_8$ the stabilizer in the word group
+is a $2$-group, of order dividing $2^8$.
+\end{corollary}
+\begin{proof}
+The order-five and order-seven exclusions are from \cite{r57}.
+By \cite{r58}, an element of order three stabilizing a 39-word
+support would be conjugate to $g$. Theorem~\ref{thm} rules this out.
+The full group has order $2\cdot3^7\cdot8!$, so Cauchy's theorem
+and Lagrange's theorem give the result.
+\end{proof}
+
+\section{A necessary frequency condition}
+Assume such a support exists. It consists of 13 orbits
+\eqref{orb}. Positions $A,C$ are balanced. Positions within either
+rotating triple have identical frequencies. An imbalance would thus
+give at least three unbalanced positions, contradicting the previous
+input. All eight positions are balanced.
+
+Fix two positions and one excluded letter in each. Write $n$ for
+the number of words having both excluded letters there. Substituting
+the associated powers of $\omega$ at the two inputs gives a double
+contraction. Exactly
+\[
+                         39-13-13+n=13+n
+\]
+terms survive before cancellation. Thus $n\ge2$. If $n=2$ or 3,
+the surviving suffixes are all distinct, since cancellation would
+leave fewer than 15 terms. This places the contraction in the
+small complete lists specified above after restoring its phase.
+
+\begin{lemma}\label{near}
+For a pair of positions of any of the following types, its joint
+frequency matrix is the all-four matrix plus a permutation matrix.
+\begin{enumerate}
+\item $A,C$.
+\item One of $A,C$ and one rotating position.
+\item Two positions within the same rotating triple.
+\end{enumerate}
+\end{lemma}
+Every row and column of the matrix sums to 13. It suffices to
+exclude entries two and three. Type 1 follows from the paired
+contraction test for a double cycle with shifts in \cite{r58}.
+The remaining two types are proved below by a direct exact cover
+calculation. We include an alternative implementation in
+Section~\ref{fast}. Neither argument assumes a frequency condition
+for a pair taken from different rotating triples.
+
+\subsection{Normal forms for the excluded letters}
+In type 2 use $A,B$ and exclude $0,0$. In type 3 use $B,D$ and
+exclude $0,u$ for $u=0$ or 1. Indeed we may exchange the two
+triples, rotate a triple, or interchange $A,C$ while reversing
+both triples and replacing the generator by its inverse.
+A common shift within a triple costs zero in the label sum. We may
+also shift $A,C$ oppositely. If the two excluded letters within
+a triple are different, simultaneous negation combined with
+interchanging $A,C$ negates both letters while preserving the
+group action. These operations give the claimed normal forms.
+
+For type 2 the suffix in the direct test has positions
+$(C,D,E,F,H,I)$ and phase zero. For type 3 the suffix has positions
+$(A,C,E,F,H,I)$ and phase $u$. In each case start from every
+six-mode seed of size 15 or 16, permute its positions, apply a common
+sign, and translate. The translation must sum to the negative of
+the desired phase, as adding $t$ to word labels replaces the
+arguments by $\omega^{-t_i}x_i$. We can require the smallest of the
+three source indices assigned to $F,H,I$ to go to $F$, and its
+offset to be zero. This uses cyclic rotation and uniform translation
+of that last triple, both preserving the setting. In type 3 we
+can require the offset at $A$ to be zero by compensating at $C$.
+Thus there are $240\cdot2\cdot81$ placements per seed in type 2
+and $240\cdot2\cdot27$ per seed for each $u$ in type 3.
+These numbers count attempts with possible repetitions.
+
+\subsection{Direct enumeration of covers}
+Build all $3^7=2187$ orbits \eqref{orb}. For a given contraction,
+store the list of suffixes visible from each orbit. Delete an orbit
+from consideration if it has a repeated visible suffix. For a
+placed seed $X$ the nonempty lists of a valid solution must cover
+$X$ exactly. Group identical lists, retaining all possible underlying
+orbits. Enumerate disjoint collections of lists of size at least
+two and complete the uncovered points by singleton lists. To reduce
+$|X|$ singleton lists to at most 13 lists, the selected nonsingleton
+lists $L$ must save at least $|X|-13$ in $\sum_L(|L|-1)$. It is
+safe to skip a placement where the sum over \emph{all} available
+nonsingleton lists is smaller.
+
+If $z$ more orbits are needed to reach 13, they must have empty
+visible lists. The full contribution of an orbit is evaluated on
+all $2^8$ binary basis inputs. Choose one contribution per nonempty
+list and quotient by the binary span of all changes within these
+lists. In this quotient the residual to $T_8$ must be a sum of $z$
+empty-list contributions. For $z\le3$ test the residual against
+zero, a stored value, a pair or a triple as appropriate. Allowing
+repetitions or arbitrary linear combinations of visible changes
+only enlarges the search. The only larger case has $z=5$ in type 3
+with $u=0$. Even choosing the minimum possible number of zeros at
+$B$ independently in each list and in the five missing orbits gives
+more than 13, so these covers are impossible.
+\[
+\begin{array}{lrrrr}
+\toprule
+\text{pair}&\text{placements}&\text{savings test}&
+ \text{covers}&\text{passes}\\\midrule
+ A,B&31298400&210518&302&0\\
+ B,D\ (u=0)&10432800&4148&8&0\\
+ B,D\ (u=1)&10432800&31458&38596&0\\\bottomrule
+\end{array}
+\]
+This proves Lemma~\ref{near}. The calculation uses the original
+phase of $T_8$ throughout.
+
+\section{Projecting to five positions}
+Normalize the frequency-five class of $j$ in \eqref{orb} to $j=0$
+by translating $C$. This may change the target to $T_{8,h}$, and
+we allow all three phases $h$. For $j=0,1,2$ let $V_j$ be the
+multiset of words $v$ in the corresponding orbits. Their respective
+sizes are $5,4,4$. Define the $3$-by-$3$ matrices
+\[
+ M_j(t,b)=\#\{v\in V_j:v_t=b\},\qquad
+ J_j(b,c)=\sum_{v\in V_j}\#\{t:v_t=b,\ v_{t+1}=c\}.
+\]
+Here positions within a triple are indexed by $0,1,2$. For matrices
+write $(RM)(t,b)=M(t+1,b)$. Let $\mathcal P$ consist of the six
+matrices all of whose entries are four except for one five per row
+and column. Lemma~\ref{near} requires
+\begin{equation}\label{counts}
+ \begin{split}
+   M_0+M_1+M_2&=P\in\mathcal P,\\
+   M_0+RM_1+R^2M_2&=Q\in\mathcal P,\\
+   J_0+J_1+J_2&\in\mathcal P .
+ \end{split}
+\end{equation}
+These are the tables for $(A,B),(-C,B),(B,D)$, respectively.
+In particular the second table uses the sign of $C$ explicitly.
+
+Generate each multiset as a sorted list of word indices and drop it
+if any entry of $J_j$ exceeds five. Group by the two matrices.
+For each $P,Q,M_0$ set $L=P-M_0$. The remaining conditions on
+the $M$ matrices are exactly
+\[
+ (R-R^2)M_1=Q-M_0-R^2L,\qquad M_2=L-M_1.
+\]
+Indexing $M_1$ by its cyclic difference gives all solutions.
+Only the first two letter counts in each row are needed since
+the row sums are prescribed. For the adjacency tables, match
+their leading two-by-two blocks by addition. The total row and
+column sums are already 13 by the first condition, so this tests
+all entries. In the implementation the four entries use base 16
+with no overflow, since each entry of a summand is at most five.
+
+\subsection{Symmetry and an independent count}
+For $\alpha=\pm1$, $\beta\in\{0,1\}$ and $r,l\in\Z$, put
+$\delta=(-1)^\beta\alpha$. The action on the five-position data is
+\begin{equation}\label{sym}
+  j'=\alpha j,\qquad v'_t=\alpha v_{\delta t+r+\beta j}+l .
+\end{equation}
+To see this, apply the common sign $\alpha$, interchange the two
+fixed positions if $\beta=1$, and use the reindexing by $\delta$
+on both triples. Rotate the first triple by $r$ and translate its
+letters by $l$. To restore first letter zero choose the former
+orbit point $a=\beta j$. As $a$ advances by $\delta$, the new
+first letter advances by one and both triples rotate once.
+Thus every operation takes a solution to a solution and the
+36 transformations form a group. The operations act on $P,Q$ by
+interchanging them if $\beta=1$, then applying the same common
+position and label changes. Choose the lexicographically least
+pair, then the least three multisets under its stabilizer.
+We index each matrix by the permutation locating its fives, in
+lexicographic order starting at zero.
+\[
+\begin{array}{rrrrr}
+\toprule
+(P,Q)&|\mathrm{Stab}(P,Q)|&\text{before reduction}&
+ \text{representatives}&\text{expanded}\\\midrule
+(0,0)&6&4620857&770686&27725142\\
+(0,1)&4&4460525&1118793&40144725\\
+(0,3)&3&4378164&1459388&52537968\\
+(1,0)&4&4460525&1118793&40144725\\\midrule
+&&&4467660&160552560\\\bottomrule
+\end{array}
+\]
+The third column counts arrays for the specified pair. The last
+column sums $36$ divided by each array's stabilizer order. The
+same total 160552560 is obtained by counting triples of multisets
+directly over all 36 pairs without the group reduction.
+
+\section{Recovering the last three positions}
+On prefix words define $K(a,c,v)=(a+1,c-1,Rv)$. We use $K$
+and $R$ also for the induced linear maps on tensors. For a linear
+operator $L$ of order three define
+\[
+ C_L=1+L+L^2,\quad
+ E_L=1+\omega L+\omega^2 L^2,\quad
+ \overline E_L=1+\omega^2 L+\omega L^2 .
+\]
+The latter two operators use scalar extension to $\F_4$.
+The identity
+\[
+ \sum_{a=0}^2 K^a p\otimes R^a z =
+ C_Kp\otimes C_Rz+
+ E_Kp\otimes\overline E_R z+
+ \overline E_Kp\otimes E_Rz
+\]
+follows by expanding both sides. The target $T_{8,h}$ is
+invariant under $K$ on its first five positions and under $R$ on its
+last three positions separately. The three displayed terms lie in
+distinct eigenspaces of $K$. Thus, writing $p_s=[0,j_s,v_s]$ and
+$z_s=[w_s]$ for the 13 rows, we need
+\begin{align}
+ \sum_s C_Kp_s\otimes C_Rz_s
+ &= T_{5,h+2}\otimes T_{3,0}+T_{5,h}\otimes T_{3,1},
+ \label{eqbin}\\
+ \sum_s E_Kp_s\otimes\overline E_Rz_s&=0 .
+ \label{eqext}
+\end{align}
+The right side of \eqref{eqbin} is the trace of the product
+obtained by writing the two partial products in the basis
+$(1,\omega)$. The third equation is the conjugate of
+\eqref{eqext}.
+
+\subsection{A rank filter on the first equation}
+The matrix with columns $C_Rz_s$ has rank four. Indeed its span
+contains $T_{3,0},T_{3,1}$ by \eqref{eqbin}, since the two
+five-mode coefficients are independent. The space of cyclically
+invariant three-mode tensors has dimension four. Modulo the span
+of these two targets, the possible $C_R[w]$ fall into the following
+classes, as verified by evaluation at the eight binary basis inputs.
+\begin{itemize}
+\item The zero class is given by words with three distinct letters.
+\item For each $b\in\Z$ one nonzero class consists of $bbb$ and
+words using exactly the other two letters.
+\end{itemize}
+If the column span had dimension at most three, at most one
+nonzero class could occur. Fix the corresponding $b$ (any $b$ if
+none occurs) and let $c,d$ be the other letters. In the adjacency
+table of the $w_s$, the two diagonal entries at $c,d$ must each
+be at least four by Lemma~\ref{near}. Only repeated-letter words
+on $c,d$ can supply them, each supplying one diagonal entry and
+also one $c$-to-$d$ transition. This would force at least eight
+such transitions, contradicting the upper bound five.
+
+The right side of \eqref{eqbin} has matrix rank two under the
+five-versus-three flattening. Sylvester's rank inequality over
+$\F_2$ now gives
+\[
+ \rank(C_Kp_1,\ldots,C_Kp_{13})+4-13\le2.
+\]
+We may discard a prefix matrix of rank 12. The audit run omits
+this filter entirely.
+
+\subsection{Elimination and complete compatibility tests}
+Combine identical prefixes within each $V_j$. If a prefix occurs
+$m$ times, replace its $m$ suffix words by their tensor sum $Z$.
+Its unrestricted rank is exactly $m$. Otherwise substituting a
+shorter expression at all three points of the prefix orbit would
+give fewer than 39 terms. This argument still applies if the
+translation used to normalize $j$ has changed the target phase,
+since a single-coordinate shift restores phase zero.
+
+Compute the rank of every three-mode binary tensor by inserting
+the 27 word masks one at a time into a subset minimum table on
+256 entries. The maximum is three. For each $m\le3$ record all
+pairs
+\[
+                     \big(C_R Z,\overline E_R Z\big),
+             \qquad \rank Z=m .
+\]
+The first component is a binary tensor encoded by eight bits.
+The second ranges over a space of dimension two over $\F_4$.
+For instance $\overline E_R[001],\overline E_R[011]$ give a
+basis, which the table checks by expressing all images in their span.
+This list enforces compatibility of the two equations even when
+several prefixes coincide.
+
+A pure prefix column and its next two images have 32-bit codes
+$x,y,z$ on binary basis inputs. Thus the two coefficient columns in
+\eqref{eqbin} and \eqref{eqext} are $x+y+z$ and
+$(x+z)+\omega(y+z)$. For the 81 possible prefix words beginning
+in zero, binary and quaternary row selection gives 12 and 10
+independent coordinates, respectively. Testing just these
+coordinates is necessary even without using their completeness.
+First require the binary column span to contain $T_{5,0},T_{5,1}$.
+The third phase is their sum.
+
+In \eqref{eqbin}, solve the two target vectors by binary elimination
+using only the pivot columns. For each nonpivot column enumerate
+every allowed value of $C_R Z$ and determine the pivot values from
+the resulting equations, trying all three phases. The two suffix
+targets have masks 126 and 151 when binary tuples are in
+lexicographic order starting at bit zero. Reject any value absent
+from the rank table. For each surviving assignment the same table
+gives the allowable values of $\overline E_R Z$ at every position.
+
+Eliminate the coefficient columns of \eqref{eqext} over $\F_4$.
+Each nonpivot column gives a kernel vector with a 1 there and
+zero on every other nonpivot column, so the two scalar components
+of an allowable $\overline E_R Z$ on the nonpivots determine all
+pivot values. Enumerate those choices and check membership of the
+computed values in the same rank table. The following counts
+include repetitions where different free-column choices are tested.
+\[
+\begin{array}{lrr}
+\toprule
+ &\text{main run}&\text{audit run}\\\midrule
+\text{projected arrays}&4467660&4467660\\
+\text{after optional rank filter}&2327574&4467660\\
+\text{after target span test}&434277&2574363\\
+\text{binary assignments including phases}&78568128&131592477\\
+\text{compatible binary assignments}&156783&160098\\
+\text{quaternary assignments tested}&2450001&2483922\\
+\text{compatible joint assignments}&0&0\\\bottomrule
+\end{array}
+\]
+The audit run changes the order of the 32 input bits before
+selecting coordinates and reverses the column order used for
+elimination within each multiplicity group. It also retains
+all rank-12 matrices. The absence of a joint assignment completes
+the proof of Theorem~\ref{thm}.
+
+\section{A separate implementation for small joint counts}\label{fast}
+The direct cover test above suffices for Lemma~\ref{near}. We give
+the reductions used by the faster implementation so that its
+additional exclusions can be checked separately.
+
+\subsection{A fixed and a rotating position}
+Use the projected order $(C,D,E,F,H,I)$ with excluded letters
+$A=B=0$. Each orbit can supply zero, one or two suffixes. For a
+pair, write $x$ for the suffix at $A=1$ and $y$ for that at $A=2$.
+The necessary and sufficient pairing conditions in the original
+labels are
+\[
+ y_C=x_C-1,\quad y_D=x_E,\quad
+ x_D\ne0,\quad y_E\ne0,\quad y_{FHI}=R x_{FHI}.
+\]
+The deleted label $B$ at $x$ must equal $y_E$. For a singleton
+at $A=1$ we need $D=0$, while at $A=2$ we need $E=0$. The omitted
+nonzero label $B$ has two choices. The third point of the orbit
+has $A=0$.
+
+Consequently words with both $D,E$ nonzero must be paired among
+themselves. An odd number of them is impossible. Those with both
+zero are singletons. A further pair may join a word with $E=0$
+to one with $D=0$. The program loops over the three designated
+suffix positions and over the two labels to be translated to zero
+at $D,E$. It uses a single sign because simultaneous negation and
+reversal of both rotating triples takes $g$ to its inverse, fixes
+the excluded values and preserves the set of arrangements.
+For the last three letters it uses both cyclic orientations. With
+the first offset fixed at zero, a forced pair fixes the two other
+offsets by the displayed rotation condition. The program checks
+that the preliminary tests never leave zero forced words. The
+offset at $C$ balances the total translation.
+
+If $p$ pairs are chosen and $|X|=13+n$, there must be $p-n$
+invisible orbits. Of the 13 points at $A=0$, exactly $n$ have
+$B=0$. Such a zero is forced by a singleton with $D=E=0$ or a
+pair with $x_E=y_D=0$. The remaining zeros can only occur in
+invisible orbits. Testing these bounds leaves 130 placements with
+pairings. Each invisible orbit can be described at $A=1$ by
+$B=D=0$ and unrestricted $C,E,F,H,I$. Trying the missing orbits
+and relaxing singleton choices to their affine spans gives 89910
+tests against the full 256-bit target, with no success.
+
+\subsection{Two positions in one triple}
+For $B,D$ exclude $0,u$. In this implementation translate $C$
+by $u$ relative to the direct test. The observed set now has phase
+zero and the \emph{full} target is $T_{8,-u}$. The test below uses
+this full target, including the sign of its phase.
+
+Each suffix has the key $(A+C,R^{-A}(F,H,I))$. An orbit has
+constant key. For a first rotating word $v$ the visible list at
+the three successive values $a$ of $A$ has entry $v_{a+2}$ if
+$v_a\ne0,\ v_{a+1}\ne u$ and is blank otherwise. For $u=0$ a
+triple of visible entries has no zero, and a singleton has visible
+entry zero. For $u=1$ a visible pair in cyclic order has values
+$01,02$ or $21$ and the only visible triple is $222$. These rules
+follow by listing the 27 words. Enumerate disjoint matching lists
+with a common key and complete by singletons. The key frequencies
+must fit the $4,4,5$ profile at $A,C$. The second triple, already
+known on the visible orbits, must allow completion of its two mixed
+tables to entries four or five. Each omitted orbit can add at most
+one to any particular mixed entry. These tests leave 118 covers,
+including eight rejected by the zero count at $B$.
+For each remaining cover, enumerate all underlying words $v$ of
+each visible pattern. Relax choices to an affine span and test
+the possible sums of missing full orbit contributions in the
+quotient. None of these 110 tests succeeds.
+
+\section{The exact cost of a transposition}
+Let $R_2(8)$ be the minimum size of a support invariant under
+the swap of the first two letters.
+\begin{theorem}
+Under the earlier classifications in \cite{r55,r56}, $R_2(8)=42$.
+\end{theorem}
+\begin{proof}
+The three nonconstant two-letter orbits give the same binary
+tensor, equal to $[00]+[11]+[22]$. In a shortest invariant
+support no two of these orbits can have the same suffix, since
+they would cancel. Let $G$ be their six-letter suffix set and
+$F_i$ the suffix set at prefix $ii$. Denote by $[U]$ the sum
+of word tensors in a set $U$. Evaluating the first two positions
+at the two powers with labels different from $i$ gives
+\[
+        [G]+[F_i]=T_{6,2i}.
+\]
+These three identities suffice, since the constant prefixes form a
+basis for the symmetric two-position tensors. Put $g=|G|$,
+$t_i=g+|F_i|$ and $m=2g+\sum_i|F_i|$. Then $t_i\ge15$
+and $\sum_i t_i=m+g$.
+
+If all three $t_i=15$, each $G\cup F_i$ is a minimum support,
+with no cancellation. The maximum common intersection of three
+minimum six-mode supports, one per phase, is three. Indeed fix a
+phase-zero representative by transitivity from \cite{r55}, and
+generate its 14580 images by adjacent swaps, a compensated
+translation and negation. Translate one coordinate to generate
+each other phase. Each gives 39 distinct intersections of size
+at least three with the fixed representative. Intersecting the
+two lists gives maximum size three. Thus $m=45-g\ge42$.
+Conversely take a maximizing triple, use its common intersection
+as $G$, and use the remaining terms as the respective $F_i$.
+The supplied witness puts $01,10$ over $G$ and checks all 6561
+nonzero input tuples.
+
+Suppose now $m\le41$ and $t_i=\max_j t_j\ge16$. Make a seven-mode
+support with first label $i$ over $G$ and first label $j$ over
+$F_j$ for each $j\ne i$. Its contractions at the two labels other
+than $i$ show that its target is $T_{7,i}$. Add $i$ at the first
+position to restore phase zero. This gives a marked letter
+$x=2i$ over $G$ and a size
+\[
+         s=m-t_i\in\{24,25\}.
+\]
+Here $s\ge24$ follows from \cite{r55}. The missing tensor
+$U=T_{6,x}+[G]$ must have rank at most $b=41-s-g$.
+On normalizing the seven-mode support, keep the marked position
+and letter. A displacement there has the opposite total on the
+suffix, so $x$ remains the correct residual phase. For $s=25$,
+$t_i=16$, and each contraction at a nonmarked letter has length
+15 or 16 before cancellation. Hence $5\le g\le7$ and the two
+other frequencies are 9 or 10.
+
+Scan all marks of the five size-24 and 151 size-25 orbits of
+\cite{r55,r56}, applying these last restrictions at size 25.
+At each position of $U$ sum the three ranks of the five-mode
+contractions. This sum must be at most $2b$. To compute those
+ranks, first find all four-mode costs $c$ by subset minimization
+on 65536 binary tensors. Given binary basis slices $p,q$, the
+five-mode cost is $\min_z(c(z)+c(p+z)+c(q+z))$, by assigning the
+three suffix sums to the first letters.
+\[
+\begin{array}{crrc}
+s&\text{marks}&\text{passing}&
+ \text{numbers of shortest supports per slice}\\\midrule
+24&105&2&(6,6,6)\\
+25&259&2&(6,1,1)
+\end{array}
+\]
+In all four remaining cases $b=11$ and at one position all three
+slice ranks are seven. A shortest expression of length at most
+11 must have length 11 and slice sizes $7,7,8$ in some order.
+A shortest expression has no two words differing at just one
+position, so the two size-seven lists must intersect in three
+suffixes. Enumerate all shortest slice supports by retaining the
+minimizers in the same recurrence down to two modes. No pair
+from different slices has intersection size three. This finishes
+the exclusion.
+\end{proof}
+
+\begin{corollary}
+The stabilizer order of a 39-word support divides 128.
+\end{corollary}
+\begin{proof}
+Its positive-sign subgroup embeds into $S_8$ because the stabilizer
+is a $2$-group and translations have exponent three. If the image
+had order 128 it would be a Sylow $2$-subgroup of $S_8$ and would
+contain a transposition. Its lift has order two, so the shift is
+zero off the two exchanged positions and opposite on them. A
+compensated translation conjugates it to a pure transposition,
+which was just excluded. The positive-sign subgroup therefore has
+order at most 64, and its index is at most two.
+\end{proof}
+\clearpage
+\section{Reproduction}
+Use the earlier finite verifiers described in
+\cite{r55,r56,r57,r58} to check the stated inputs. For this
+supplement the first two scripts read \texttt{catalog\_rank\_data.json}.
+The transposition script also reads \texttt{catalog\_rank.json}.
+Place the data alongside the scripts. With standard Node.js and
+UTF-8 output redirection use
+\begin{verbatim}
+node verify_swap_rank.cjs > swap_rank.json
+node verify_swap_rank.cjs --audit > swap_rank_audit.json
+node verify_swap_rank_direct.cjs > swap_rank_direct.json
+node verify_swap_rank_swap.cjs > swap_rank_swap.json
+\end{verbatim}
+The direct script also recomputes the 160552560 projected arrays
+as a count without using the symmetry group. It uses
+$Q-RP=(I-R)M_0+(R^2-R)M_2$ to select the third multiset, in
+place of the main program's difference table for the second
+multiset. Both dense elimination runs use the same projected array
+generator. These finite calculations have not been formalized in a
+proof assistant.
+
+\begin{thebibliography}{9}
+\bibitem{r55} Yang-Guang Yang. \emph{Growth of a restricted multiplication recursion}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R068/papers/argument/main.pdf}{R068, proofs}. The size-24 classification uses \texttt{verify\_restricted\_rank.py}. For size 25 and the eight-mode lower bound 39 see \texttt{verify\_catalog\_rank.py}.
+\bibitem{r56} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R070}{R070}, \emph{Seven-input multiplication
+in $\F_4$ over $\F_2$}. In particular see
+\texttt{verify\_catalog\_rank.py},
+\texttt{verify\_catalog\_weak40.py} and their input data.
+\bibitem{r57} Companion \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R070}{R070}, \emph{The cost of cyclic symmetry
+for multiplication in $\F_4$}. See
+\texttt{verify\_public\_rank.cjs}.
+\bibitem{r58} Yang-Guang Yang. \emph{Three-cycle symmetries in binary decompositions of multiplication}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R070/papers/0003/main.pdf}{R070, paper~0003}. See the final theorem and \texttt{verify\_spectrum\_rank\_twisted.cjs}.
+\end{thebibliography}
+\end{document}

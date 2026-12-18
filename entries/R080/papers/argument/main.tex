@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R080. Number of coherent settings needed for extrapolation},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R080}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Optical channels\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R080}{R080}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}Number of coherent settings needed for extrapolation\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+Put \(H = \ln (1/\allowbreak \eta )\) and \(n = \max (1,\allowbreak H/\allowbreak \ln (e+H/\allowbreak L)),\allowbreak\) where \(\eta\) is the error and \(L\) is the brightness cap. With \(d\) fixed modes, a list serving every energy budget at a sufficiently large fixed error multiplier requires order \(n^{2d}\) settings. Fixing positive \(E\) and a positive brightness cap in advance gives order \(n^d\ln n\) as \(n\to\infty\), again with a sufficiently large upper-bound constant.
+\end{abstract}
+\noindent\textbf{Keywords.} optical channels, counting grid settings.\par\medskip
+\phantomsection\label{sec:argument-1}
+Number of coherent probe settings and the cost of testing channel equality. Arbitrary point sets, low-energy lower bounds and a statistical test for two unknown devices.\par
+The two optical devices perform similarly under a limited set of coherent light inputs. If the inputs can be entangled with any reference system, how can this be transformed into a guarantee for the worst case? How many times must the devices be called repeatedly to make a reliable determination? These two issues will be solved separately.\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Fix the test energy, allowing arbitrary dispersion & In a single mode with no limit on probe intensity, the minimum number of settings is on the order of \(n\) log \(n.\)\\
+points & The complete radius and phase grid require \(n^{2}\) settings.\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Under fixed positive upper limits for intensity and fixed positive average energy, the dominant constants for whether two unknown channels with the minimum number of calls are identical are provided.\par
+In the worst case, multiple exponential calls are still required. The cancellation between multiple pairs of photon numbers reduces the upper bound of probe intensity and yields an exponential lower bound.\par
+These conclusions allow any reference system. The setting number theorem does not limit the output dimension, while the upper bound for statistical judgment requires a fixed output dimension. The appendix provides a sufficient condition for the non-local stabilizer entropy problem and the boundary of its proof method.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}The same distance, two experiments}
+The input contains \(d\) Bose modes. The coherent state \(C(z)\) is specified using the complex vector \(z,\allowbreak\) with an average photon number of \(\Vert z\Vert ^{2}.\) The maximum allowed average photon number per probe is denoted as \(L\). Let \(\Phi\) and \(\Psi\) be two quantum channels with identical output spaces, \(\Delta =\Phi -\Psi .\allowbreak \widehat{N}\) represents the operator for the total number of photons in the input.\par
+Given a positive number \(s,\allowbreak\) the joint input \(\omega\) is allowed such that the \(s-th\) moment of the signal part does not exceed \(E_{s}\). The dimension and energy of the reference system \(R\) are not restricted. This paper uses the full trace norm, and the discussed distance is\par
+\[D=\sup_{\omega:\ \operatorname{Tr}(\widehat N^s\omega_{\mathrm{signal}})\le E_s}\lVert(\Delta\otimes\operatorname{id}_R)(\omega)\rVert_1.\]
+The first experiment presets a limited set of amplitudes. If the difference in output corresponding to each amplitude is at most \(\eta ,\allowbreak\) an upper bound for \(D\) must be derived. The question is: how many amplitudes are required at minimum? During testing, it is assumed that the results of each comparison are known.\par
+The second experiment uses only two memoryless devices. Each time, one device and a fresh coherent state are selected in a classical manner, allowing selection to be changed based on observations, while the quantum output is retained and combined for measurement. The two devices must be identical or equal to \(D\ge \varepsilon ,\allowbreak\) and the probability of both types of errors must not exceed \(\alpha .\) Let \(T\) be the minimum worst-case budget, and the vacuum input be counted as one.\par
+Original problem and extrapolation background, Pereira, Zhuang, and Banchi, Section 7 the coherent-state estimate, the worst error on the entire coherent state sphere\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Dominant constant of the grading}
+Fixed pattern count \(d,\allowbreak\) output dimension \(q\ge 2,\allowbreak\) and moment order \(s>0\). Let \(\varepsilon\) approach zero, \(0<\alpha \le 1/\allowbreak 4,\allowbreak A=\log (1/\allowbreak \alpha ).\) In the following equation, \(K\) must approach infinity, and the energy can increase or approach zero. The full logarithmic scale is based on \(e\).\par
+\par\smallskip{\centering\noindent \(K = (16\allowbreak E_{s}\allowbreak / \varepsilon ^{2})^{1/\allowbreak s}.\)\par}\smallskip
+For a positive per-call peak \(L\) satisfying \(L/K\to0\), possibly fixed or growing, the following equivalence holds uniformly over the stated risks. It concerns the logarithm of the normalized call budget.\par
+\[\log(T/A)\sim\max\{K\log(K/L),\,2\log(1/\varepsilon)\}.\]
+Here, \(\sim\) indicates that the ratio of the two sides approaches one. By taking \(s=1,\allowbreak\) a fixed average energy \(E>0,\allowbreak\) a fixed positive finite value \(L,\allowbreak\) and a fixed risk, we obtain\par
+\[\log T\sim 32E\varepsilon^{-2}\log(1/\varepsilon).\]
+Here, 32 depends on the distance using the convention of a full trace norm. Even if the optimal logarithmic term is accurately calculated, it cannot be directly taken to the exponent as a constant factor for \(T\). When the energy is very small, the \(\varepsilon -\)order deviation between constant-energy channels may determine the main cost.\par
+If the sequential upper limit is changed to the average value of \(\exp (\lambda\allowbreak B^{\beta})\) expectations for all probes, which is at most \(M,\allowbreak\) and if \(\lambda >0,\allowbreak M>1,\allowbreak\) and \(\beta >1\) are fixed, and \(B\) represents the intensity at each time, then the first term in the above equation becomes \((1-1/\allowbreak \beta )\allowbreak K\) log \(K\). The second term remains unchanged.\par
+English theorems 1.1 and 1.2, containing risk and brightness budgets in complete quantifiers\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Why is the photon number scale equal to \(K\)}
+The lower bound assumes a device that produces fair random bits in both cases. In another case, the binary measurement effect \((I\pm W)/\allowbreak 2\) is used, where \(W\) exchanges vacuum and the \(k\) photon state of the first mode, and all other values are zero. \(k\) is positioned slightly below \(K\). With a probability weight of \(p=E_{s}/\allowbreak k^{s},\allowbreak\) the \(k\) photon state is coherently superimposed with vacuum, thereby obtaining\par
+The output trace norm difference \(=\allowbreak 4\sqrt{p(1-p)} \ge \varepsilon .\)\par
+This explains 16 in \(K\). For a coherent probe with any intensity \(B,\allowbreak\) the square of the difference in two-qubit probabilities is at most 4 \(\exp (-2B)\allowbreak B^{k}/\allowbreak k!\) By accumulating this small amount using the chain rule of relative entropy, a lower bound applicable to adaptive selection and quantum memory output is obtained. The constant-channel case also yields \(T\ge A/\allowbreak \varepsilon ^{2}.\)\par
+The upper bound truncates the signal slightly above \(K\). The projection removes the high-photon portion, resulting in an output loss of at most \(4\sqrt{E_{s}/\allowbreak (k+1)^{s}}.\) Matrix blocks with high photon numbers at both ends contribute probability mass only once. The reference operator trace norm for the remaining non-vacuum blocks is at most \(\sqrt{E_{s}},\allowbreak\) which ensures error control when the energy approaches zero.\par
+Use the retained matrix elements as coefficients of the coherent-state expansion. Its total degree cutoff is \(D=(1+o(1))K\). A tensor Chebyshev grid in \(2d\) real coordinates can use \((D+1)^{2d}\) distinct probes. Estimate the vacuum separately. Repeated evaluations to control sampling error also count toward the total call complexity \(T\). The leading asymptotic statement concerns \(\log T\), and the polynomial degree alone does not bound the number of calls.\par
+Prove sections 2 to 4, including truncated residual and coefficient amplification\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}The arbitrary brightness may still be insufficient}
+Under a fixed positive bound on brightness averaged over the entire sequence of calls, or without a brightness constraint, the minimum number of calls satisfies the following estimate. An average constraint permits individual calls above that bound.\par
+\par\smallskip{\centering\noindent \(\log (T/\allowbreak A) = \Theta (K +\allowbreak \log (1/\allowbreak \varepsilon )).\)\par}\smallskip
+The single vacuum coherent term can only provide the coefficient log 2 for \(K\). To further reduce the response of all coherent probes, we exchange the photon numbers 2j and \(k+2j\) simultaneously, adjusting the real weights of each pair of exchanges. Let \(k\) be a multiple of 500 and at least 1000, and let \(u\) be the intensity of the first mode divided by \(k\). Thus, the expectation value of the coherent state contains an additional factor\par
+\par\smallskip{\centering\noindent \(Q(u) = (1-6u^{2})^{0.042k}\allowbreak (1-1.76u^{2})^{0.14k}.\)\par}\smallskip
+All exchange pairs are disjoint. The mean value inequality for symmetric polynomials ensures that the absolute value of each weight is at most one, and the exchange weight between the vacuum and the \(k\) photon state remains one. The positive half-axis is divided into three segments based on two positive roots, and the logarithm on each segment is controlled by the tangent of a strictly concave function\par
+\par\smallskip{\centering\noindent \(\log (T/\allowbreak A) \ge (0.913-o(1))\allowbreak K\).\par}\smallskip
+Weighted exchange construction and rational certificates of strict upper bounds for three intervals He, identity channel authentication, and brightness constraints\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}How much less the scatter points can be compared to a complete grid}
+Back to the first experiment. Let the trace norm difference of the output on each specified coherent state be at most \(\eta ,\allowbreak 0<\eta \le 1/\allowbreak e.\) Denote\par
+\par\smallskip{\centering\noindent \(H = \log (1/\allowbreak \eta ),\allowbreak n = H\allowbreak / \log (e+H/\allowbreak L).\)\par}\smallskip
+When taking \(L=\infty ,\allowbreak H/\allowbreak L\) is treated as zero. All results for the argument require \(n\) to be sufficiently large. Taking \(s=1,\allowbreak\) the average input energy \(E>0\) is fixed. Points are selected in advance to yield \(D\le C/\allowbreak \sqrt{n}\) for any pair of channels, where \(C\) is a sufficiently large fixed constant. For any allowed \(L,\allowbreak\) the minimum number of probes required is\par
+\par\smallskip{\centering\noindent \(\Theta (n^{d}\) log \(n).\)\par}\smallskip
+Using every phase at every radius incurs a quadratic cost for the indicated grid. The unrestricted single-mode construction with \(O(n\log n)\) settings disproves the conjectured quadratic lower bound for arbitrary point sets at fixed positive test energy and sufficiently large fixed error multiplier.\par
+The number of settings only accounts for different complex amplitudes. What measurements each amplitude corresponds to and how many times it should be repeated need to be specified additionally in the output model and statistical tasks. The number of exponential calls on the first few pages can be consistent with the number of settings here.\par
+Exact assumption for the lower boundary of the complete grid\par
+Scatter plot construction and matching lower bound\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}Select both the phase and the radius}
+To restore a matrix element that is very small for one component and very large for the other, physical points are selected at several scales. Let \(u\) and \(v\) be formal variables. On the physical curve, \(v\) is the complex conjugate of \(u,\allowbreak\) and the amplitude is taken as \(\sqrt{x}\allowbreak v\). Let \(t\) and a be the Chebyshev nodes within a given interval, and it is required that\par
+\par\smallskip{\centering\noindent uv \(=\allowbreak t,\allowbreak t(u^{P}+v^{P}) =\) a.\par}\smallskip
+Each node pair provides two sets of equally spaced phases. Two discrete Fourier averages separate the aliasing terms. By substituting the form branch at infinity and then inverting the series of a, the low-order aliasing can be eliminated. Higher-order residues are reduced by factorial ratios. In this way, the same set of settings can be reused for entire matrix elements.\par
+In multi-mode scenarios, select a set of directions on the unit sphere such that the absolute value of the determinant of the evaluation matrix is maximized. Using the highest-order term of the complex Gaussian orthogonal polynomials, an upper bound on the error from direction estimation to individual occupied indices is obtained.\par
+The analysis only proves that such a point set exists, and does not claim that the global maximum determinant can be found efficiently.\par
+The lower bound divides the photon numbers into powers of two, selecting multiple pairs that are pairwise disjoint and have similar product of layer scales. Each probe provides a real linear equation for the Hermitian operator to be constructed. When the number of equations is insufficient, the two binary output channels are identical at all test points, yet can be separated by allowed superposition states.\par
+Physical points, inversion identities, multi-mode directions, and the inversion of rounding precision orders: 93,019 integer checks\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}When energy also varies with precision}
+Fix \(d\) and \(s>0\) of any order, and let \(e_{s}=E_{s}^{1/\allowbreak s}.\) Each time, a new set of points can be selected for the specified order budget. If \(E_{s}\ge 1,\allowbreak\) the target distance is \(C\sqrt{E_{s}/\allowbreak n^{s}},\allowbreak\) and \(C\) is a sufficiently large fixed constant. If the target upper bound is at least 2, the empty probe set suffices by the trace-norm bound for states. When the target is strictly less than 2, the minimum number of settings required is\par
+\par\smallskip{\centering\noindent \(\Theta (\allowbreak (n\allowbreak e_{s})^{d}\allowbreak \log (e+n/\allowbreak e_{s})\) ).\par}\smallskip
+Here, \(e\) is the base of the natural logarithm. Let \(s=1\) be given, and if \(E\) increases from a constant value to be proportional to \(n\) while the target remains less than 2, the value can increase to the order of magnitude of \(n^{2d}\) via \(n^{d}\) log \(n\). It is shown that precision is set for the intensity of the lower photon layers and the angle of the higher layers, and the interpolation error is controlled based on the ratio between the two layers.\par
+At \(0<E_{s}\le 1,\allowbreak\) if a set of points must cover each such budget, with the target being \(C(\eta +\sqrt{E_{s}/\allowbreak n^{s}}),\allowbreak\) then at least \(\Theta (n^{d}\) log \(n)\) points are required. The method involves adding a vacuum point to the setup of the unit-moment budget.\par
+Divide the coupled state into vacuum and excited parts, and separate the off-diagonal blocks using two opposite-positive operators.\par
+The stricter requirement is that the same set of points accounts for all positive average energies. In this case, the coherent-state estimate has shown that the overall minimum requires \(\Theta (n^{2d})\) points. The quantifiers for the three conclusions are different.\par
+Proofs of high-energy per-item budgets and implications of positive order moments: A unified point set and per-item budget conclusion\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}There are four costs associated with approaching vacuum}
+At \(0<E_{s}\le 1,\allowbreak\) if the point set can rely on a given budget, the number of points required can be even smaller. Maintain the target \(C(\eta +\sqrt{E_{s}/\allowbreak n^{s}})\) from the preceding argument, let it be\par
+\par\smallskip{\centering\noindent \(N = \min \{n,\allowbreak (E_{s}/\allowbreak \eta ^{2})^{1/\allowbreak s}\},\allowbreak R = E_{s}^{1/\allowbreak s}\allowbreak N\).\par}\smallskip
+For all upper limits of strength, the minimum number should be of the same order as the sum of the following four items. The constant depends only on \(d,\allowbreak s,\allowbreak\) and a sufficiently large fixed \(C\).\par
+{\small\noindent\hspace*{1em}Set the order of magnitude Source\par}
+Even when extremely close to vacuum, it is necessary to exclude two outputs that are completely different constant values\par
+\par\smallskip{\centering\noindent \(1\)\par}\smallskip
+
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+\(N^{d}\) & Detecting the coherent term between the vacuum and the high-photon layer.\\
+\(R^{d}\allowbreak \log (2+R)\) & Coherence terms between different photon layers in the excitationer subspace.\\
+\(N^{d+1}\allowbreak \log (2+N)\allowbreak / H\) & When there is tolerance, the additional cost required for the separation vacuum step.\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Take \(s=1\) as an example. If \(E\le \eta ^{2},\allowbreak\) then a vacuum point is sufficient. If \(L=\infty\) and \(n\eta ^{2}\le E\le 1,\allowbreak\) then \(N=n=H\).\par
+At this point, only the coherence term between the vacuum and the high-photon layer is considered, and a magnitude of \(n^{d}\) log \(n\) points are required.\par
+For a fixed finite upper limit on the positive strength, the fourth term can be combined with the second term. The proof of the first moment also handles any prescribed target that is sufficiently multiple times greater than the optimal error and not exceeding one.\par
+Proof and target distance inference for the zero-energy limit when the average energy is zero, along with upper and lower bounds for arbitrary fixed positive moments\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}How to prove the additional cost of vacuum operation}
+Only relying on the number of unknown quantities and equations, \(N^{d}\) can be obtained, but it does not explain the fourth term above. A stronger argument uses the fact that if a vacuum coherent term can be canceled out by other rows at a small cost, then two measurement channels can be constructed that pass at all test points, yet yield different results for the superposition states of vacuum and high photon numbers.\par
+Arrange the values of the high photon number direction at the test points into a matrix A. Other rows correspond to left multiplication by the power of the conjugate diagonal matrix \(D\) of the first coordinate, then divided by the square root of the corresponding factorial. Sum these blocks of Gram matrices, and add \(\eta ^{2}\) times the identity matrix to obtain the positive definite matrix \(B\).\par
+The first proof considers the matrix \(B^{-1/\allowbreak 2}\allowbreak D\allowbreak B^{1/\allowbreak 2}\) that is similar to \(D\). It is bounded on a subspace of the same dimension as \(N^{d},\allowbreak\) and the whole-space norm is at most a constant multiple of \(\sqrt{H}.\) On the other hand, the first coordinate of each remaining probe cannot be too small. Writing the determinant as a product of eigenvalues and singular values yields the required additional lower bound.\par
+The second proof uses only a finite number of rows. First, apply the Schur complement to eliminate the least costly rows, then compare the logarithmic determinants layer by layer, and finally sum over the photon layers. Both derivations allow arbitrary deviations. The challenging examples require only a difference of at most \(\eta\) at test points, without the need for perfect consistency at each point.\par
+After regularization, a proof is provided for the layered determinants of singular values and determinants of a finite matrix\par
+\phantomsection\label{sec:argument-11}
+For the number of arbitrary settings at fixed positive energy, the uncapped bound is \(\Theta(H^d\log H)\) under the hypotheses of the scattered-point theorem in paper 0010. That paper also proves the quadratic one-mode bound for full products of radii and phases. The upper estimate in paper 0003 concerns a particular reconstruction procedure. For the distinct statistical question about the leading logarithm of the number of calls, see \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R082}{R082}.\par
+
+
+
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}The same set of probes covers all energies}
+The tester is allowed to first know \(d,\allowbreak \eta ,\allowbreak\) and \(L,\allowbreak\) and a preset list of coherent states is established. As long as the outputs of the two channels are similar in the table, a certain guarantee must be provided for each input energy \(E\). When the allowed constant is fixed and the error is small enough, the optimal order of points required is \(n\) raised to the power of 2d. The upper bound is achieved by the aforementioned cubic lattice points.\par
+The lower bound uses only linear algebra. Assume that the desired error is at most \(C\) times \(\eta +\sqrt{E/\allowbreak n}.\) Let \(r\) be the floor of \(n/\allowbreak (4C^{2}),\allowbreak\) and the subspace dimension for at most \(r\) photons is\par
+\par\smallskip{\centering\noindent \(P = (r+d)!\allowbreak / (r!\allowbreak d!).\)\par}\smallskip
+If the number of points is less than \(P^{2},\allowbreak\) there exists a nonzero Hermitian matrix \(W\) such that the compression projection of all probes is orthogonal. Set \(W\) to zero outside the domain and reduce it to the operator norm, and use the two bit channels from the preceding argument. They output the same value at each test point.\par
+\(W\) has an eigenvalue with absolute value one. The corresponding eigenstate energy is at most \(r,\allowbreak\) resulting in an output difference of 2, which contradicts the guarantee at \(E=r\). Here, \(\eta \le 1/\allowbreak (2C)\) is required. This reasoning also indicates that if only a lower energy is given in advance, the lower bound on the above number no longer holds automatically.\par
+General theory of energy constraint diamond norm, Shirokov\par
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}Why can the fixed energy be measured less accurately}
+Fix \(d,\allowbreak E>0,\allowbreak\) and \(\delta >0.\) Let \(n\) tend to infinity, and \(L\le n^{1-\delta}.\) This includes any fixed positive upper bound on strength. After verifying that the output difference does not exceed \(\eta\) at predefined points, a guarantee is provided that the diamond norm for \(E\) does not exceed \(C/\allowbreak \sqrt{n}.\) For a sufficiently large fixed \(C,\allowbreak\) the iteration yields\par
+The minimum number of settings should be of the same order as \(n^{d}\) log \(n\).\par
+Compared to covering all the energy, the energy saved comes from only the matrix blocks that contribute. The space is stratified according to the binary scale of the total number of photons. When the scales of the layers are a and \(b,\allowbreak\) if ab is large, the energy budget itself limits the coherence strength between the two layers. Therefore, those blocks whose product exceeds a constant multiple of \(n\) can be omitted.\par
+Specifically, let \(p_{i}\) be the probability of each layer, and \(q_{i}\) be the corresponding scale. The square sum of the vector component \(\sqrt{q_{i}p_{i}}\) is controlled by \(1+E\). On the discarded blocks, the sum of each row of the kernel \(1/\allowbreak \sqrt{q_i q_j}\) is \(O(1/\allowbreak \sqrt{n}),\allowbreak\) which is obtained directly using a geometric series. This allows the total error to be controlled to the required level, and any reference system is allowed.\par
+Number of settings for fixed average energy and proof of complete error\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Jason L. Pereira, Quntao Zhuang, Leonardo Banchi. \emph{Out-of-distribution generalisation for learning quantum channels with low-energy coherent states}. \url{https://arxiv.org/abs/2502.04454}
+\item Zixuan He. \emph{Brightness limits in quantum channel certification with coherent light}. \url{https://zenodo.org/records/23644816}
+\end{enumerate}\endgroup
+\end{document}

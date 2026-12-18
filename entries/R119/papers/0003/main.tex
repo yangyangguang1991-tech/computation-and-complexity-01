@@ -1,0 +1,466 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{20,48,69}
+\definecolor{teal}{RGB}{8,102,101}
+\definecolor{muted}{RGB}{67,89,106}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,unicode]{hyperref}
+\hypersetup{pdftitle={Worst-case variance for local classical shadows with a pairing budget},colorlinks=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}Computation and Complexity\quad / \quad First edition}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\footnotesize\color{ink}Yang-Guang Yang\quad / \quad First edition v1.0.0\quad / \quad\thepage}
+\linespread{1.06}
+\setlength\parindent{0em}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pp}{\mathbb P}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\diag}{\mathrm{sep}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\quad}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\arxiv}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\sy}{\operatorname{syn}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Trs}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\vct}[1]{\lvert #1\rangle\!\rangle}
+\newcommand{\brav}[1]{\langle\!\langle #1\rvert}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sh}{\widehat{\rho}}
+\newcommand{\Cl}{\mathcal C}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\M}{\mathcal M}
+\newcommand{\pub}[1]{\href{https://arxiv.org/abs/#1}{\texttt{#1}}}
+\newcommand{\adju}{\operatorname{adj}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ketbra}[2]{\vct{#1}\brav{#2}}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\rt}{\star}
+\newcommand{\gm}{\Gamma}
+\newcommand{\crossp}{\mathbin{\boxtimes}}
+\newcommand{\slabel}[1]{\small\color{muted}#1}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\vspace{4mm}
+{\huge\bfseries\color{ink} Worst-case variance of local classical shadows}\par
+\vspace{3mm}
+{\large\color{muted} The exact effect of pairing, a strict three-qubit separation and new bounds for arbitrary inputs}\par
+\vspace{4mm}
+
+\lead{Main conclusions} For the same set of local measurement, how does the entanglement of the input state affect the worst-case variance of a single estimation? Assume there are $k$ single-qubits. Each pure component can be independently chosen in at most $r$ pairs, which are pairwise disjoint, with the remaining positions being single-qubits, and any convex mixture is allowed. For all $0\le 2r\le k$, the order of the worst-case variance is
+\[
+ \boxed{\displaystyle
+ V(k,r)\asymp C_1^{\,k-2r} C_2^{\,2r}/\sqrt{1+r} .}
+\]
+The implicit constants are independent of $k,r$. Here $C_1=3.065741454089\ldots$ and $C_2=3.065838447445995\ldots$. The bounds determine both the exponential and polynomial factors.
+
+\lead{The third bit has a strict function} Set $C_j$ as the base of the variance exponent for each bit with entanglement depth at most $j$. $C_3>3.0658952>C_2$ is constructed using a three-qubit pure state and five integer matrices. The same certification method and a new upper bound are provided
+\[
+  \boxed{3.0659938<C_\infty<3.1897693274}.
+\]
+This reduces the width of the preceding interval at unrestricted depth by approximately $32.8\%$. The six-qubit result provides only a lower bound. The exact constants for three-qubit and deeper depths remain unknown.
+
+For fixed $b$, if the blocks outside the bounded exceptional set form $g=o(k)$ groups and the state is invariant under permutations within each group, the $k$th-root limit is $C_b$. For $b=1,2$ a positive limit superior of $g/k$ strictly increases the limit superior of the roots, as specified in Theorem~4. Singleton groups impose no permutation constraint. In particular, taking $b=1$ and $g=k$ allows unrestricted inputs.
+
+
+\clearpage
+\section{Model and quantifiers}
+Measure using a quantum state of $k$ bits. The allowed POVM effects can be measurably decomposed into weighted rank-one product projections. The scheme is predetermined, yielding a Hermitian matrix $B$ that satisfies $\E_\rho B=\rho$ for all inputs. Both measurement and matrix reconstruction do not depend on the subsequently specified $A=A^\dagger$ or $\norm A_\infty\le1$. Also, selecting $A$ based on the observed results is not allowed. Denote
+\[
+ M(\mathcal D)=\inf_{\rm schemes}\ \sup_{\rho\in\mathcal D,\,A}\E_\rho(\Tr AB)^2,\qquad
+ V(\mathcal D)=\inf_{\rm schemes}\ \sup_{\rho\in\mathcal D,\,A}\Var_\rho(\Tr AB).
+\]
+The square of the mean is at most one, hence $M-1\le V\le M$. Write $\mathcal D_{k,b}$ for the convex hull of projectors onto pure states that factor over a partition of the $k$ sites into blocks of size at most $b$. The partition may depend on the component. For $b=\infty$ this is the full state space. Use $M_{k,b},V_{k,b}$ for the corresponding maxima.
+
+\lead{Three questions}
+\begin{enumerate}\setlength\itemsep{4pt}
+\item If there are at most $r$ pairs in the pure components, and the remaining bits are independent, can the worst-case variance order be determined for all $k,r$ simultaneously, even including the polynomial factors before the exponent?
+\item The block variational formula gives $C_1<C_2<C_4$. Is $C_3>C_2$? What upper bound holds at unrestricted depth?
+\item Under independent permutation symmetries within several groups, how many groups are needed to exceed the rate for pairs?
+\end{enumerate}
+
+\lead{Reduction of the two risks} The input classes are invariant under local unitaries. Measure $X,Y,Z$ independently and uniformly at each site. If $P_i$ is the observed eigenprojector, report $B=\bigotimes_i(3P_i-I)$. This minimizes both risks. Lemma~1 of the block variational argument refines separable effects, averages over local unitaries and conditions on the rotated product projector. Unbiasedness on all states fixes the conditional mean report uniquely. The six signed axes and the uniform sphere have identical moments through degree three.
+
+Therefore, various inputs can be compared under the same scheme. The second moment is linear with respect to the input, and an upper bound can be taken for each pure component. The lower bound can be given by a fixed input and a bounded Hermitian measurement. The entire analysis is limited to the above single-task scenario.
+\clearpage
+\section{A single matrix bound for one block}
+When transforming $\vct K=\sum_{ij} K_{ij}\ket i\ket j$ into a row vector, all rows and columns are automatically merged separately during the tensor product. The projection definition for the six Pauli results
+\[
+ \cT(\rho)=\sum_P \Tr(P\rho/3)\ketbra{3P-I}{3P-I},\quad
+ T_j(\rho)=\cT^{\otimes j}(\rho),\quad q_T(A)=\brav A T\vct A .
+\]
+Take $T=T_j(\rho)$, then for the Hermitian $A$, $q_T(A)$ is the second moment. Write
+\[
+ \begin{aligned}
+ m(T)&=\max\{q_T(A):A=A^\dagger,\ \norm A_\infty\le1\},\\
+ \Gamma(T)&=\min\{\Tr H^2:H\succ0,\ L_H=H\otimes\bar H\succeq T\}.
+ \end{aligned}
+\]
+In an eigenbasis of $H$ the squared entries in each row and column of a contraction sum to at most one. Applying $2h_x h_y\le h_x^2+h_y^2$ therefore gives $\sum_{xy}|A_{xy}|^2 h_xh_y\le\Tr H^2$. Consequently $m(T)\le\Gamma(T)$.
+
+\lead{A positive-map estimate} Let $W=\sum_i\ketbra{K_i}{K_i}$ and $\Phi_W(X)=\sum_i K_i X K_i^\dagger$. Suppose the list is closed under adjoints with matching weights. Then $\Phi_W$ is self-adjoint for the Hilbert--Schmidt inner product. If $\Phi_W(H)\preceq\lambda H$ for $H\succ0$, then $\norm{\Phi_W}_{2\to2}\le\lambda$. Indeed, conjugating the map by $X\mapsto H^{1/2}XH^{1/2}$ gives a similar positive map taking $I$ to at most $\lambda I$. By order preservation its operator-norm gain on Hermitian inputs is at most $\lambda$. Applying this bound to a Hermitian eigenvector for an eigenvalue of largest magnitude bounds the spectral radius. Self-adjointness gives the stated norm estimate. Thus
+\[
+ \Tr(WT)\le\lambda\Gamma(T).
+ \tag{1}
+\]
+The fixed-depth variational formula associates to an optimal $H$ a family $W$ with $\Phi_W(H)=H$ and $T\vct{K_i}=\vct{HK_iH}$. For the derivation of the variational characterization see \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R116/papers/0002/main.pdf}{R116, Lemma 2 and Theorem 1}. We give the quadratic estimate used for the stronger order bound here.
+\[
+ \sum_i A_i^2\preceq a I,\ A_i=A_i^\dagger
+       \ \Longrightarrow\ \sum_i q_T(A_i)\le4a\,m(T),
+ \qquad
+ C_b=\max_{\substack{j\le b\\\norm\psi=1}}
+            \Gamma(T_j(\ket\psi\bra\psi))^{1/j}.
+ \tag{2}
+\]
+Thus $C_b$ is the common exponential base of $V_{k,b}$ and $M_{k,b}$, with $C_\infty=\sup_b C_b$. The second formula assumes fixed finite $b$. \par \textbf{Proof of the first inequality in (2).} For \(a=0\) every term vanishes. Otherwise rescale to \(a=1\). Extend \(q_T\) to complex matrices by the same positive Hermitian form. Since \(T\) is a positive weighted sum of outer products of vectorized Hermitian reports, \(q_T(X+iY)=q_T(X)+q_T(Y)\) for Hermitian \(X,Y\). For a contraction both parts are contractions, so the complex optimum is at most \(2m(T)\). Every contraction is a convex combination of unitaries by applying a sign decomposition to its singular values. Convexity therefore gives a maximizing unitary \(U\). Write \(\ell(B)=\operatorname{Re}\langle\vct{U},T\vct{BU}\rangle\). For Hermitian \(X\), expand \(q_T(e^{itX}U)\) at zero. The quadratic coefficient \(q_T(XU)-\ell(X^2)\) is nonpositive by maximality. Hence \(\ell\) is positive on the positive semidefinite cone and \(\ell(I)=q_T(U)\le2m(T)\). Write \(A_iU^\dagger=X_i+iY_i\) with Hermitian parts. Then \(\sum_i(X_i^2+Y_i^2)=\tfrac12\sum_i(A_i^2+UA_i^2U^\dagger)\preceq I\). The quadratic triangle bound gives \(\sum_i q_T(A_i)\le2\sum_i(q_T(X_iU)+q_T(Y_iU))\le2\ell(I)\le4m(T)\). Restoring the scale proves the claim.\par
+\clearpage
+\section{One qubit and the structure of extremal pairs}
+\lead{single-qubit} Take the input $\ket0$. Let
+\[
+ a=(11-\sqrt{13})/4,\quad b=9/(4a),\qquad H=\operatorname{diag}(\sqrt a,\sqrt b).
+\]
+Then $\gamma=\Tr H^2=C_1=a+b$. Set $r_0=-2(a-3/2)$, $u=(a-b)/(a-r_0^2 b)$, $v=(1-u)\sqrt{a/b}$. Take the three matrices
+\[
+ \sqrt u\operatorname{diag}(1,r_0),\qquad \sqrt v E_{01},\qquad \sqrt v E_{10}.
+\]
+They satisfy the two equality relations on the previous page, and $u,v>0$. Here, $E_{ij}=\ket i\bra j$.
+
+\lead{Two bits} Using local unitary covariance, only the relevant aspects need to be considered
+$v_t=(\ket{00}+t\ket{11})/\sqrt{1+t^2}$, $0\le t\le1$. Write $T=T_2(v_tv_t^\dagger)$. The two-qubit variational analysis in the companion proof gives a feasible $H(t)$ such that
+\[
+ H=\begin{pmatrix}x&0&0&z\\0&m&0&0\\0&0&m&0\\z&0&0&y\end{pmatrix},
+ \qquad m=3/2,\quad \Tr H^2\le\Lambda=C_2^2 .
+\]
+Equality occurs only at $t_*=0.0210896689936225\ldots$. The path is continuous nearby. Outside any fixed small neighborhood the positive polynomial remainders in the pair certificate give $\Tr H^2\le(1-\delta)\Lambda$ for some $\delta>0$.
+
+At the root, the vectorizations of the following matrices span the kernel of $L_H-T$. Scaling each matrix by the square root of its positive weight in the pair certificate (6) gives the $K_i$ in the two equality conditions.
+\[
+ D_0=\begin{pmatrix}1&0&0&h\\0&e&0&0\\0&0&e&0\\h&0&0&d\end{pmatrix},
+ \quad D_1=E_{01}+E_{20}+r(E_{23}+E_{31}),\quad D_2=D_1\trp,\quad
+ D_3=E_{12},\; D_4=E_{21}.
+\]
+The original rational certificate provides $1.848<x<1.849,\ 1.217<y<1.218,\ 0<z<0.00002$ and $1.27<h<1.28,\ 0.49<d<0.50,\ -0.70<r<-0.69$. Therefore, on the even subspace $\spn\{\ket0,\ket3\}$, there are two eigenvalues of $H$---one larger and one smaller---both distinct from $m$ and $[H,D_0]\ne0$. Below, only these rough bounds are used.
+\clearpage
+\section{No polynomial loss for separable inputs}
+\lead{Theorem: The first step of 1} When the single-qubit input is repeated $n$ times, $m(T^{\otimes n})\asymp C_1^n$. The notation $\asymp$ indicates the ratio enclosed between two positive numbers. The required lower bound is given below.
+
+Choose $H,K_i$ and $\gamma=\Tr H^2$ on the previous page, and denote the eigenvalue by $h_x$. Define the symmetric probability
+\[
+ p_{xy}=\gamma^{-1}h_xh_y\sum_i |(K_i)_{xy}|^2,\qquad
+ p_x=h_x^2/\gamma .
+\]
+The second formula is given by $\Phi_W(H)=H$. Under this distribution, $D=\log h_x-\log h_y$ is symmetric. For even $n$, independent sampling occurs
+\[
+ \pp\{|D_1+\cdots+D_n|\le1\}\ge c/\sqrt n .
+ \tag{3}
+\]
+By symmetry this sum has the same distribution as $U-U^\prime$, where the two variables are independent sums of $n/2$ increments. Chebyshev gives mass at least $1/2$ in an interval of length $O(\sqrt n)$ for either half. Cover it by $J=O(\sqrt n)$ disjoint half-open unit intervals, with probabilities $p_j$ (enlarging at the endpoints if needed). Falling in the same interval implies $|U-U^\prime|\le1$. The probability is at least $\sum_{j=1}^Jp_j^2\ge(\sum_jp_j)^2/J\ge1/(4J)$.
+
+\lead{Balanced tensor terms} Set $K_I=\bigotimes_{j=1}^n K_{i_j}$ and $H'=H^{\otimes n}$. All nonzero entries of each $K_I$ have the same log-eigenvalue difference. Retain the matrices for which this difference has absolute value at most one. The resulting list is closed under adjoints. By the equality relations, the sum of $q_{T^{\otimes n}}(K_I)$ over the retained list equals $\gamma^n$ times the probability on the left of (3).
+
+Each $K_I K_I^\dagger$ is diagonal. Fix the row string $x$. Sample the column letters independently according to $p_{y|x}$ at the corresponding sites. Both conditional laws have two atoms of positive mass. At least half the sites have a common row letter. Conditioning on the other sites leaves a binomial variable with maximum point mass $O(n^{-1/2})$. Its step size is a fixed nonzero constant, so an interval of length two contains only a bounded number of lattice points. Thus the conditional probability of (3) is at most $C/\sqrt n$. On this event $h_y/h_x\ge e^{-1}$, with $h_x,h_y$ denoting products. Hence
+\[
+ \sum_{\rm kept} K_IK_I^\dagger\preceq e C I/\sqrt n .
+\]
+Taking the Hermitian real and imaginary parts preserves both the sum of squares and the total quadratic form by closure under adjoints. Substitution into (2) proves the lower bound. For odd length, adjoining the identity on the remaining qubit costs only a constant factor.
+\clearpage
+\section{A lower bound for extremal pairs with only a square-root loss}
+Take $n$ copies of the pair at $t_*$. Replace each adjoint pair of $K_i$ by Hermitian combinations of its sum and difference, preserving $W$. Put $\gamma=\Lambda$, $H'=H^{\otimes n}$ and $\Phi=\Phi_W$. Define the unital completely positive map
+\[
+ \mathcal L(X)=H^{-1/2}\Phi(H^{1/2}X H^{1/2})H^{-1/2}.
+\]
+Let $O=\spn\{\ket1,\ket2\}$ be the odd subspace. Let $Q$ project onto the sectors in which at least $n/4$ factors lie in $O$. Under $H^2/\gamma$ the single-factor probability of $O$ is $2m^2/\Lambda>0.47$.
+
+\lead{Interval probability bound} For any interval $J$ of length one,
+\[
+ \norm{Q\,\mathcal L^{\otimes n}(\one_J(\log H'))Q}_\infty\le C/\sqrt n . \tag{4}
+\]
+The operator $\mathcal L(H^{it})$ preserves parity and is diagonal on the odd subspace. By the matrices in Section~3, each odd diagonal entry is a characteristic function assigning positive mass to $\log m$ and to the logarithm of an even eigenvalue distinct from $m$. Its modulus is at most $e^{-ct^2}$ for $|t|\le a$ with $a>0$ small. On the even subspace the norm is at most one by unital complete positivity. Tensoring and compressing to $Q$ gives $e^{-cnt^2/4}$. A constant multiple of a translate of $\big|\int_0^a e^{itx}\,dt\big|^2$ majorizes $\one_J$. Integrating its Fourier representation gives (4).
+
+\lead{Truncation} Take even $n$. Set $P_l=Q\one_{[l,l+1)}(\log H')$ and $A_I=\sum_{|l-j|\le1}P_lK_IP_j$. Apply (3) to the joint law $p_{xy}$, whose row and column marginals both equal the spectrum of $H^2/\gamma$. For each marginal the probability removed by $I-Q$ is exponentially small by the binomial tail bound. Hence
+\[
+ \sum_I\brav{A_I}T^{\otimes n}\vct{K_I}\ge c'\gamma^n/\sqrt n,\qquad
+ \sum_I q_{T^{\otimes n}}(A_I)\ge (c')^2\gamma^n/n .
+\]
+The second formula uses the Cauchy inequality. From equation (4) and $P_l\preceq e^{-l}H'P_l$,
+$P_j\Phi^{\otimes n}(P_l)P_j\preceq e^{j+1-l}C P_j/\sqrt n$. Each output layer receives at most three layers; thus, $\sum_I A_I^2\preceq3\sum_{|l-j|\le1}P_j\Phi^{\otimes n}(P_l)P_j\preceq9e^2 C I/\sqrt n$. According to the equation (2), we obtain $m(T^{\otimes n})\gtrsim\gamma^n/\sqrt n$. In the odd case, the padding is also applied.
+\clearpage
+\section{Rotation of the optimal direction in the upper bound}
+For each block with an upper-bound certificate, set
+\[
+ R=L_H^{-1/2}T L_H^{-1/2}\preceq I,\qquad
+ D=\log H\otimes I-I\otimes\overline{\log H}.
+\]
+Consider one pair. Put $N=\operatorname{diag}(0,1,-1,0)$ and decompose the space into the eigenspaces of $N\otimes I-I\otimes N$ with eigenvalues $j=0,\pm1,\pm2$. The local unitary $e^{isN}$ fixes $v_t$, and $H$ commutes with $N$. Thus $R$ and $D$ preserve each sector.
+
+At $t_*$, the eigenvalue one of $R$ is simple in each sector. Its eigenvector is the corresponding $L_H^{1/2}\vct{D_i}$ from Section~3. Call the sectors $j=0,\pm1$ active. In each active sector the leading eigenvector of $R$ is not an eigenvector of $D$.
+\begin{itemize}\setlength\itemsep{2pt}
+\item Since $D_0$ is Hermitian and does not commute with $H$, its support includes two opposite nonzero log-eigenvalue differences.
+\item Both $D_1$ and $D_2$ involve the same nonzero even vector $(1,r)$ in the even-to-odd and odd-to-even directions. Neither even eigenvalue equals $m$, so two opposite nonzero differences occur here as well.
+\end{itemize}
+Multiplication by $L_H^{1/2}$ does not change this criterion because the multiplier is invertible and commutes with $D$. By continuity, in a fixed neighborhood of $t_*$ the $D$ variance of the top vector $u$ in each active sector has a uniform positive lower bound, and the second eigenvalue is uniformly at most $1-\delta$.
+
+\lead{Rotation bound} There are constants $a,c>0$ such that in every active sector throughout this neighborhood, for all $|s|\le a$,
+\[
+            \norm{R^{1/2}e^{isD}R^{1/2}}_\infty\le e^{-cs^2} . \tag{5}
+\]
+Set $P=uu^\dagger$ and $U=e^{isD}$. The variance bound and uniform boundedness of $D$ give $\norm{(I-P)Uu}\ge c_0|s|$ by Taylor expansion. For a unit vector $v$ put $w=R^{1/2}v$. The loss in squared norm under the two contractions is at least
+\[
+ \delta\big(\norm{(I-P)v}^2+\norm{(I-P)Uw}^2\big).
+\]
+If the first norm is at least $c_0|s|/4$, this suffices. Otherwise, after shrinking the neighborhood and $a$, we have $\norm{Pw}\ge1/2$ and $\norm{(I-P)w}\le c_0|s|/4$. The reverse triangle inequality gives $\norm{(I-P)Uw}\ge c_0|s|/2-c_0|s|/4$. In both cases the loss is at least $\delta c_0^2s^2/16$. Taking square roots proves (5).
+\clearpage
+\section{Exact order for every pairing budget}
+\lead{Theorem 1} Let $V(k,r)$ and $M(k,r)$ denote the variance and second-moment risks when each pure component contains at most $r$ pairs and the remaining qubits are singletons. Uniformly for $0\le r\le\lfloor k/2\rfloor$,
+\[
+ \boxed{\displaystyle V(k,r)\asymp M(k,r)\asymp
+ \frac{C_1^{\,k-2r} C_2^{\,2r}}{\sqrt{1+r}}.}
+ \tag{6}
+\]
+
+\lead{upper bound} Unused pairs can be regarded as $t=0$ pairs. For $r$ pairs and single points, write $\mathcal R=\bigotimes R_i$, $\mathcal H=\bigotimes H_i$, $\Delta=\sum_i D_i$ (each embedded in its own position), $G=\Tr\mathcal H^2$, $z=L_{\mathcal H}^{1/2}\vct A$. For $\norm A_\infty\le1$,
+\[
+        q_T(A)=\ip{z,\mathcal R z},\qquad
+        \ip{z,2\cosh(\Delta) z}\le 2G .
+\]
+The subsequent formula uses the sum of squares row by row and column by column, at most one. If there are fewer than $r/2$ pairs in the neighboring region on the upper page, $G$ suffers exponential loss. Otherwise, the number of pairs in the neighboring region is denoted as $l\ge r/2$.
+
+Let $P$ project onto the sectors with at least $l/4$ active pairs. On the complementary component $I-P$, at least $3l/4$ pairs are inactive and lie in the $\pm2$ region, and both rows and columns must lie in the odd subspace. Reducing the neighborhoods ensures that the odd probability of each pair under $H_i^2/\Tr H_i^2$ is less than $0.55$. Based on the independent Bernoulli tail limit and $h_xh_y\le(h_x^2+h_y^2)/2$, there is $\norm{(I-P)z}^2\le O(e^{-cl})G$.
+
+On $P$, by the weighted Cauchy inequality, the required quadratic form is at most
+$2G\norm{P\mathcal R^{1/2}(2\cosh\Delta)^{-1}\mathcal R^{1/2}P}_\infty$. Utilize
+\[
+ (2\cosh x)^{-1}\le C\left|\int_0^a e^{t}e^{itx}\,dt\right|^2
+\]
+The squared modulus of the integral on the right is at least $(e^a-1)^2/(1+x^2)$. Expanding the double integral and using the formula (5) for each region yields a norm at most $C'\int_{-a}^a e^{-cl s^2/4}\,ds=O(l^{-1/2})$. Since all regions are orthogonal, the maximum value can be taken.
+
+\lead{lower bound} Multiply the respective measurements on pages 5 and 6 with the input using the tensor product, and multiply the second moments. Subtract the mean square of at most one to obtain the variance, and fill in the finite small lengths with a Pauli string. $r=0$ is used with Section~4.
+\clearpage
+\section{Using row and column constraints together}
+\lead{Theorem 2 \quad Unrestricted upper bound} For every $k\ge1$, allowing arbitrary entangled inputs,
+\[
+              M_{k,\infty}\le U^k,\qquad
+              3.1897693273<U<3.1897693274 .
+\]
+The old upper bound is $(13/4)^k$. The improvement involves introducing two comparison matrices for the same point Choi matrix, using constraints on rows and columns respectively.
+
+\lead{Pointwise decomposition} Let $R$ be the input reference and $B,C$ the vectorized row and column registers. Write $J=\sum_{ij}E_{ij}\otimes\cT(E_{ij})$. Put $\psi^-=(|01\rangle-|10\rangle)/\sqrt2$ and $\Pi^-=|\psi^-\rangle\langle\psi^-|$. After the local change of basis $iY$ on both $R$ and $C$, set $P=\Pi^-_{RB}\otimes I_C$ and $Q=\Pi^-_{RC}\otimes I_B$, with tensor factors returned to order $R,B,C$. Both have rank two. Let $S$ be the orthogonal projector onto the fully symmetric three-qubit subspace. Then
+\[
+ J=2P+\tfrac32 S,\qquad PQP=P/4,\qquad QPQ=Q/4 .
+ \tag{7}
+\]
+Before the change of basis, $P$ is the projector onto the normalized Bell vector $(|00\rangle+|11\rangle)/\sqrt2$ on $RB$, tensored with $I_C$. The singlet projector on $RC$ tensored with $I_B$ is invariant because the same rotation acts on both factors. Transform the six terms of the channel and substitute $S=\sum_{j=0}^3\ket{s_j}\bra{s_j}$, with $s_j$ the normalized sum of the basis vectors of weight $j$. Direct contraction gives the first identity, with trace $2\cdot2+(3/2)\cdot4=10$. Contracting the two singlet factors gives the remaining identities.
+
+\lead{Two comparative quantities} Define the weighted geometric mean for the positive definite $F,G$
+\[
+ F\#_\theta G=F^{1/2}(F^{-1/2}GF^{-1/2})^\theta F^{1/2},
+ \qquad 0<\theta<1.
+\]
+It is compatible with the tensor product. For any positive functional $\varphi$, there is
+$\varphi(F\#_\theta G)\le\varphi(F)^{1-\theta}\varphi(G)^\theta$ is the scalar concavity on the spectrum of $F^{-1/2}GF^{-1/2}$.
+
+Let $F=I+(r-1)P,\ G=I+(s-1)Q$ and $J\preceq(3/2)(F\#_\theta G)$. Take a positive functional defined by $\rho\trp\otimes\ketbra A A$ under the corresponding basis. Since $AA^\dagger,A^\dagger A\preceq I$, the values of $F^{\otimes k},G^{\otimes k}$ are at most $((3+r)/2)^k,((3+s)/2)^k$. This is the partial trace of the rows or columns register, leaving only one input for the trace. Combining the above gives
+\[
+          U=3\big((3+r)/4\big)^{1-\theta}\big((3+s)/4\big)^\theta .
+\]
+\clearpage
+\section{A two-by-two matrix inequality gives a strict constant}
+Take the precise rational parameter $r=1.8823924,\ s=0.4577693,\ \theta=2/5$. On the fully symmetric subspace, both comparison matrices are unit, and the inequality required by equation (7) is satisfied. The remaining four-dimensional space is divided into two identical two-dimensional blocks. In fact, take the orthogonal basis $u_i$ of $P$, and normalize $Qu_i-u_i/4$ to become the second basis vector. From equation (7), each block can be directly obtained
+\[
+ P=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ Q=\frac14\begin{pmatrix}1&\sqrt3\\\sqrt3&3\end{pmatrix}.
+\]
+For a positive definite $M=F\#_\theta G$ and $2P\preceq(3/2)M$, they are equivalent to $(M^{-1})_{11}\le3/4$. Here, the subscript $11$ represents the first diagonal element. Let $X=F^{1/2}G^{-1}F^{1/2}$. Then
+\[
+ \alpha=X_{11}=r(1+(1/s-1)/4),\quad
+ \beta=X_{22}=1+3(1/s-1)/4,\quad \det X=r/s.
+\]
+Let $u>v$ be the two roots of the polynomial $z^2-(\alpha+\beta)z+r/s$. The interpolation yields
+\[
+ (M^{-1})_{11}
+   =\frac{w u^{2/5}+(1-w)v^{2/5}}{r},\qquad
+ w=\frac{\alpha-v}{u-v}.
+\]
+\lead{Just a rational comparison is needed} The polynomial has $u_-=2.91989546335$ as negative and $u_+=2.91989546336$ as positive, and both are on the right side of the axis of symmetry. Let $v_\pm=\alpha+\beta-u_\mp$ be denoted. By comparing with the fifth power, it can be shown that
+\[
+ \begin{gathered}
+ 0<v_-<v_+<\alpha<u_-,\qquad
+ u^{2/5}<1.53513622983,\qquad v^{2/5}<1.14677568885,\\
+ w\le(\alpha-v_-)/(u_--v_+)<1.
+ \end{gathered}
+\]
+Substituting the three upper bounds yields $(M^{-1})_{11}<0.749999966$. By comparing with $U^5=3^5((3+r)/4)^3((3+s)/4)^2$, the strict constant below can be obtained. This certificate does not rely on floating-point spectral decomposition, and it does not claim that these three parameters reach the optimal values of this method.
+
+\lead{Comparison range} The single fully supported Pauli string remains $3^k$. Here, the worst case of all bounded Hermitian measurement quantities is controlled, allowing entanglement across all positions to be input. The upper bound also controls the true variance, as subtracting the square of the mean only reduces the second moment.
+\clearpage
+\section{Three qubits outperform all groupings into pairs}
+\lead{Theorem 3 \quad Strict separation} We have $C_1<C_2<C_3$ and
+\[
+          3.0659938<C_6\le C_\infty\le U<3.1897693274 .
+\]
+The conclusion uses four independent finite integer certificates. The values in the table below are strict lower bounds.
+
+Let $c=(c_0,\ldots,c_n)$ denote the unnormalized vector $u=\sum_{x\in\{0,1\}^n} c_{|x|}\ket x$. Only even-weight terms are listed; all odd-weight coefficients are zero. The input is $u/\norm u$. In the table, $L$ represents the lower bound to be proven per bit.
+\begin{center}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}crrrrcr@{}}
+\toprule
+$n$ & $c_0$ & $c_2$ & $c_4$ & $c_6$ & Number of seeds & $L$\\\midrule
+3 & 1000&19&--&--&5&3.0658952\\
+4 & 125&2&0&--&6&3.0659353\\
+5 & 40000&600&27&--&6&3.0659664\\
+6 & 100000&1500&65&4&8&3.0659938\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each input is entangled under any non-trivial binary split. Select one bit on each side, and fix the rest to zero; the corresponding minor of the coefficient matrix is $c_0 c_2\ne0$.
+
+\lead{Certificate format} Each document contains several real integer matrices $K_i$, which are either symmetric or antisymmetric, as well as a real symmetric integer matrix $H$. $H$ remains unchanged under any bit permutation. First, construct
+\[
+ W_0=\sum_i\ketbra{K_i}{K_i},\qquad W=\frac1{n!}\sum_\pi
+         \sum_i\ketbra{U_\pi K_i U_\pi\trp}{U_\pi K_i U_\pi\trp},
+\]
+Here, $U_\pi$ permutes the bits. Thus, $\Phi_W$ is self-adjoint. The symmetry of the input yields $E=\Tr(TW)=\Tr(TW_0)$ and $T=T_n(uu^\dagger/\norm u^2)$. Only verification is required
+\[
+ H\succ0,\qquad EH-L^n\Phi_W(H)\succ0 .
+ \tag{8}
+\]
+The strict positive definiteness in finite dimension ensures the existence of $\lambda<E/L^n$ such that $\Phi_W(H)\preceq\lambda H$. From equations (1) and (2), $C_n\ge\Gamma(T)^{1/n}>L$ is obtained. The first row strictly exceeds $C_2=3.065838447445995\ldots$, and the last three rows each increase the known lower bound; they cannot directly imply a strict separation in adjacent depths.
+\clearpage
+\section{Verifying integer certificates independently of the search}
+\lead{Exact calculation} The program \file{pairing_exact.py} uses only the Python standard library. It checks the input weights, the transpose relations among the matrices and the permutation invariance of $H$. Let
+\[
+ S=\sum_\pi U_\pi\Big(\sum_i K_i H K_i\trp\Big)U_\pi\trp=n!\Phi_W(H).
+\]
+The orbit of the permutation on the ordered binary string $(x,y)$ is uniquely determined by $|x|,|y|,|x\wedge y|$. By summing the orbit and multiplying by the size of the stabilizer, $S$ is obtained. If $n! E/L^n=p/q$ is a reducible positive fraction, checking each row shows that the diagonal element of $H$ and $pH-qS$ strictly greater than the sum of the absolute values of the remaining terms in that row, thereby proving equation (8).
+
+\lead{Calculate $E$} In the order of rows and columns of double bits $00,01,10,11$, the form variable $a,b$ for the record input index is introduced. The local generating matrix is
+\[
+   \sum_{i,j=0}^1 a^j b^i\,2\cT(E_{ij})=
+   \begin{pmatrix}
+    3+ab&b&a&-1-ab\\
+    a&3+3ab&0&a\\
+    b&0&3+3ab&b\\
+    -1-ab&b&a&1+3ab
+   \end{pmatrix}.
+\]
+The elements at each position are multiplied together; replace $a^i b^j$ with $c_i c_j$, and dividing by $2^n\norm u^2$ yields an element of $T$. The seed vector is then summed using a quadratic form. The program counts the identical monomials, and no floating-point numbers are involved in the calculation.
+
+\lead{Independent calculation}\file{pairing_direct.py} Reconstructed from six physical projections without invoking the first route. For the $X,Y$ direction, use unnormalized eigenvectors; for the $Z$ direction, multiply by two. The Born weight and each report are respectively scaled by $6^n$ and $2^n$, and then an inner product modulo square is taken for each seed. The sum is divided by $24^n\norm u^2$ to obtain $E$. $S$ is accumulated directly by permutation, and positive definiteness is checked independently without fraction cancellation.
+
+\lead{Why the search error can be ignored} During search, utilize symmetric partitioning to approximate the constraint boundary with a logarithmic determinant penalty term, and then take a few directions and integer approximations. The certificate uses only integer data and the expression (8). Whether the exit threshold and search space for logarithmic determinant optimization are complete is not a lower bound assumption.
+\clearpage
+\section{Can symmetric inputs attain the exponential base at greater depth?}
+All the above certificates use a permutation-symmetric pure state. But what happens when the global bit count increases continuously while requiring exchangeability at all positions? The following results explain the difference between repeated finite small blocks and maintaining global symmetry.
+
+\lead{Definition} Choose a fixed positive integer $b$. Keep at most $b-1$ exception bits. The remaining positions are divided into blocks of size at most $b$, and these blocks are further divided into at most $g$ groups. Within each group, the size of each block is $j_i$, and the number of such blocks is $m_i$. The total number of bits satisfies
+\[
+                 k=k_0+\sum_{i=1}^{g'} m_i j_i,\quad
+     0\le k_0<b,\quad g'\le g,\quad 1\le j_i\le b .
+\]
+Allowance for empty exceptions and single block groups. It is required that the input density matrix remains invariant under the independent permutations of the group $\prod_i S_{m_i}$ for each group. Entanglement between different groups is allowed, as well as entanglement involving exception bits. Taking the union of all partitions, any local unitary conjugation, and the convex hull yields the input class $\mathcal S(k,b,g)$. Let the corresponding worst-case risk be $M^{\rm sym},V^{\rm sym}$. Taking the local unitary closure ensures the optimal reduction of Section~1 is preserved.
+
+\lead{Theorem 4 \quad Permutation groups} Fix $b$. If $g=g(k)\ge1$ and $g=o(k)$, then
+\[
+          \lim_k (V^{\rm sym})^{1/k}=
+          \lim_k (M^{\rm sym})^{1/k}=C_b .
+ \tag{9}
+\]
+For $b=1,2$, as long as $\limsup g(k)/k>0$, the limit superior of the $k$th roots of both quantities is strictly greater than $C_b$. If $\liminf g(k)/k>0$, the lower limit also strictly increases.
+
+\lead{Dominant inequality} Let $d_i=2^{j_i}$ denote the dimension of one block in group $i$. The exceptional subsystem has dimension $D_0=2^{k_0}$ and contributes $D_0^2$ after adjoining its reference. For invariant $\rho$, the vector $v=\vct{\sqrt{\rho}}$ has unit norm since $\operatorname{Tr}\rho=1$. A simultaneous permutation of the blocks and their reference copies fixes $v$ because the permutation matrices are real and the positive square root commutes with them. Pairing each block with its reference places $v$ in the tensor product of the groupwise symmetric subspaces and the exceptional space. Thus the outer product $vv^\dagger$ is dominated by the orthogonal projector onto that tensor product.
+
+The symmetric projection of each group is equal to
+\[
+ \binom{m_i+d_i^2-1}{d_i^2-1}\int(\ket x\bra x)^{\otimes m_i}\,dx ,
+\]
+Here, $x$ is a Haar-distributed unit vector in $\C^{d_i^2}$. This is the standard integral formula for a symmetric tensor, which can also be verified by integrating term by term.
+\clearpage
+\section{Threshold for the number of independent permutation groups}
+Trace out the reference system in the projection inequality. The exceptional part gives $D_0 I$, which is $D_0^2$ times the maximally mixed state. Each doubled block reduces to a mixed state on $j_i$ qubits. Thus some $\sigma\in\mathcal D_{k,b}$ satisfies
+\[
+        \rho\preceq D_0^2\prod_{i=1}^{g'}
+        \binom{m_i+4^{j_i}-1}{4^{j_i}-1}\,\sigma .
+\]
+For any fixed observable the second moment is a positive linear functional of the state, so the same factor bounds its increase. Local unitaries and convex mixing preserve the bound. Set $a_b=4^b-1$. Combining
+$\binom{m+a_b}{a_b}\le(m+1)^{a_b}$ with the arithmetic--geometric mean inequality gives
+\[
+ M^{\rm sym}\le 4^{b-1}
+       \exp\!\{a_b g\log(1+k/g)\}\, C_b^k .
+\]
+Pad with empty groups up to $g$ if necessary. If $g=o(k)$, then $g\log(1+k/g)=o(k)$. For the lower bound, repeat a maximizing block of size $j\le b$ in (2) and fill the fewer than $j$ remaining sites with a product state. The repeated-block estimate in Lemma 4 of the accompanying entanglement-depth analysis gives exponential base $C_b$. All identical blocks form a single group. If an even number of repeats is required, keep the last copy of an odd batch unchanged and use the identity observable on it.
+
+\lead{Linearly many groups} For $b=1,2$ take $j=2,3$, respectively. Sections~3 and~10 give a pure state on $j$ qubits with fixed-block base $L_*=\Gamma(T_j)^{1/j}>C_b$. Suppose $g(k)\ge\delta k$. Fix $0<\alpha<\min(\delta,1)$ and choose a multiple of $2j$ within $2j$ of $\alpha k$. Fill that many sites with independent copies of the state. Assign each of these qubits its own singleton group. Joint inputs across the groups may be entangled.
+
+On the remaining sites repeat an optimal $b$-qubit block as one further group, leaving at most $b-1$ exceptional sites. Since $\alpha<\delta$, the group count is within budget for all large $k$. Tensoring the two observables multiplies the second moments. Taking $k$th roots removes subexponential factors and gives an asymptotic lower bound of
+\[
+                         L_*^\alpha C_b^{1-\alpha}>C_b .
+\]
+The argument applies along any subsequence satisfying the hypothesis, or at all sufficiently large lengths if the hypothesis holds eventually. It does not determine the optimal base at a specified positive group density.
+\clearpage
+\section{Reproducing the finite certificates}
+\lead{Reproducing the calculation} From the entry root containing the code directory, run the commands below in order with assertions enabled. The first program requires Python 3.10 or later. The second also requires NumPy.
+\begin{verbatim}
+python code/pairing_exact.py
+python code/pairing_direct.py
+\end{verbatim}
+Each file from \file{pairing_w3.json} through \file{pairing_w6.json} specifies $n$, an integer amplitude table, a seed matrix, a positive definite matrix $H$ and a target exponential base. The two programs write \file{pairing_exact.json} and \file{pairing_direct.json}. The direct calculation uses the final value from the exact calculation only for comparison.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+block length & Physical records & Permutation & $H$ minimum diagonal residual & Two-way verification\\\midrule
+3 &216&6&25\,022\,198\,007&The rational values are the same\\
+4 &1\,296&24&15\,751\,987\,138&The rational values are the same\\
+5 &7\,776&120&9\,906\,273\,579&The rational values are the same\\
+6 &46\,656&720&6\,175\,274\,708&The rational values are the same\\\midrule
+Total&55\,944&870& &All passed successfully\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Verification depth} The first method uses integer operations on the original matrix. The second method checks the overflow limit of the integer intermediate values for local tensor transformations, and then computes the square sum and fractions using arbitrary-precision integers. Both methods yield positive definite results for (8). The geometric average upper bound is determined by the rational inequality Section~9, and the direct computation of the eight-dimensional spectrum is merely a numerical cross-check.
+
+\lead{Analytic dependencies} Theorems 1 and 4 are analytic. They use truncation in Section~5, rotation of the leading eigenvectors in Section~6, the weighted matrix sum in Section~7 and the projection for a symmetric purification in Section~12. The companion proof on entanglement depth establishes the multiplier for (2), the repeated-block lower bound, isolation of the optimal pair and the global upper estimate for pairs.
+
+\lead{Scope of the certificates} The programs check finite inequalities. The theoretical reductions require separate proofs. The bounds determine the polynomial prefactor up to constant factors. They do not determine the limiting constant, the smallest effective length or the number of measurements needed in a particular experiment.
+\clearpage
+\section{Prior work, connections to earlier results and open questions}
+\lead{Measurement model} The \href{https://arxiv.org/pdf/2002.08953\#page=26}{appendix of Huang, Kueng and Preskill} distinguishes individual Pauli strings from general local observables. Related work covers \arxiv{2301.13229}{general measurements}, \arxiv{2601.16266}{nonadaptive postprocessing}, \arxiv{2608.08429}{resource-constrained Pauli measurements} and \arxiv{2610.04621}{Clifford optimality under bilateral local randomization}. Optimizing for specified targets, allowing entangled measurements and requiring a single unbiased state estimator impose different constraints. \arxiv{2610.06781}{Multiple shadow tomography} and \arxiv{2607.29686}{online shadow tomography} use other resource and error criteria.
+
+\lead{Mathematical methods} \arxiv{2503.13379}{Frenkel, Mosonyi, Vrana and Weiner} study weighted Kubo--Ando means and composite hypothesis testing. Sections~8 and~9 derive the tensorization and second-order estimates used here. The symmetry argument uses the \arxiv{0809.3019}{postselection method of Christandl, K\"onig and Renner}. See also \arxiv{2610.02176}{Baghali Khanian, Leung and Smith} on permutation symmetry and quantum communication. The strict separation for classical shadows distinguishes sublinear from linear numbers of groups. The general operator means and the postselection method are established tools.
+
+
+\lead{Open questions} The exact unrestricted base, its possible attainment at finite entanglement depth and the strictness of $C_3\le C_4$ remain open. Increasing values of individual finite-block certificates do not establish strict increase of the optimum with depth.
+\end{document}

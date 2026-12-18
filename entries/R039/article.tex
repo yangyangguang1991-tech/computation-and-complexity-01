@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R039. Site-dependent kernels, coloring and odd cycles},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R039}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Readout and schedules \hfill Mathematical result\par}
+\vspace{4pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Site-dependent kernels, coloring and odd cycles\par}
+\vspace{4pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+The best single-edge avoidance factor is the cube root of 5/8. A deterministic three-cycle at one endpoint and a fair mixture of two cyclic moves at the other attain it.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} readout and schedules, the three-step kernel.}\par
+\enlargethispage{0.65\baselineskip}
+\section{Hypotheses and scope}
+The shared-kernel benchmark, the single-edge optimum and the chromatic decay bound are separate comparisons. The interval, transfer and local perturbation arguments apply to the long-run objective.
+\section{Mathematical argument}
+The second kernel after three steps has diagonal 1/4 and off-diagonal 3/8. At each clock opportunity avoidance is 5/8. A bipartite graph can assign complementary endpoint roles. Odd cycles force a loss under the equality characterization.
+\paragraph{The three-step kernel.} Let \(C\) be a three-cycle and \(K = (C+C^{2})/\allowbreak 2.\) Using \(C^{3} =\) I gives \(K^{3} = (2I+3C+3C^{2})/\allowbreak 8.\) Its diagonal is 1/4 and each off-diagonal entry is 3/8. From either state different from the target, avoidance at the next observation three steps later has probability 5/8. The associated per-step factor is its cube root.
+\section{Evidence and reproducibility}
+Cube the second transition matrix and sum a row to check the normalization. Examine whether the preferred roles at the two ends of every edge can be assigned around an odd cycle.
+\par\noindent\small For proofs see \texttt{R039.pdf}. \texttt{EVIDENCE.md} lists sources and pages. \texttt{REPRODUCE.md} describes the checks.
+\par\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\normalsize\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \href{https://arxiv.org/abs/2611.23827}{arXiv:2611.23827}.
+\item Mishel George, Rushabh Patel, Francesco Bullo. \emph{The Meeting Time of Multiple Random Walks}. \href{https://arxiv.org/abs/1806.08843}{arXiv:1806.08843}.
+\item Brecht Verbeken, Vincent Ginis. \emph{The eigenvalue region of doubly stochastic matrices near roots of unity}. \href{https://arxiv.org/abs/2611.35235}{arXiv:2611.35235}.
+\item Shuowei Ma, Qianfan Wang, Lvzhou Li, Fei Shi. \emph{Optimal qudit overlapping tomography and optimal measurement order}. \href{https://arxiv.org/abs/2601.10059}{arXiv:2601.10059}.
+\end{enumerate}\endgroup
+
+\end{document}

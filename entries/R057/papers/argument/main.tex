@@ -1,0 +1,233 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R057. A fourth moment for one operator and exterior projections},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R057}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Nonlocal stabilizer entropy\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R057}{R057}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}A fourth moment for one operator and exterior projections\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For nonnegative spectra with descents only at powers of two or one below them, sorted computational order is proposed to maximize the one-operator fourth moment. A rank \(b=2^{k}-1\) projector satisfies \(F\le b(b^{2}-b+1).\)
+\end{abstract}
+\noindent\textbf{Keywords.} nonlocal stabilizer entropy, a fourth-moment normalization.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}The problem of weighted projection of seven vectors}
+Xiao proves the entropy optimum for Schmidt rank seven by combining losses in different sectors. Here we ask the stronger question of whether the alternating overlap alone is at most its computational-basis value. Sierant proves this inequality for at most six vectors in Theorem 8. We give a sufficient condition for seven vectors that constrains only two pairs of vectors.\par
+Let \(d=2^{n}\ge 8,\allowbreak q=4/\allowbreak d,\allowbreak \Pi\) be the projections in equation~(38) of Sierant. Take seven orthogonal unit vectors \(u_{0},\allowbreak \ldots ,\allowbreak u_{6}\) and non-negative weights \(t_{0}\ge \ldots \ge t_{6}.\) Let \(m_{A}=\Vert \Pi u_{A}\Vert ^{2}/\allowbreak q,\allowbreak\) where \(A\) ranges over the four-element subsets of \(\{0,\dots,6\}\). We aim to prove\par
+\[\sum_A m_A\prod_{i\in A}t_i\ \le\sum_{A\text{ an affine plane}}\prod_{i\in A}t_i.\]
+For distinct labels \(i,j\), define \(B_{ij}=\sum_{A\supseteq\{i,j\}}m_A\).\par
+Our sufficient condition is\par
+\par\smallskip{\centering\noindent \(B_{01}\le 2,\allowbreak B_{02}\le 2.\)\par}\smallskip
+Several families of vectors satisfying the conditions are provided below. The spectral range without additional geometric conditions is also given. The theorem discusses alternating overlaps in any local dimension.\par
+For the spectral bound see \href{https://arxiv.org/abs/2609.13106}{Sierant, Theorem 8 and Appendix C}. The sector compensation method at rank seven is due to \href{https://github.com/heming-xiao/rank-seven-stabilizer-entropy}{Xiao}.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}From the four-element set exchange to the three-element set of seven points}
+Replace the original label \(i\) with \(7-i,\allowbreak\) which is a bit-by-bit inversion followed by the complement of the set. Thus, each four-element set A corresponds to a three-element set \(T\) in \(\{1,\allowbreak \ldots ,\allowbreak 7\}.\) Let \(x_{T}=m_{A}\) be denoted as such. The XOR sum of seven points is zero; bit-by-bit inversion of all four labels does not change the XOR, so the \(x_{T}\) on the computational basis is exactly the indicator quantity of the seven Fano lines with zero XOR.\par
+For any fixed pair \(P\), the sum \(\sum_{T\supset P} x_T\) is at most one. The complementary four-sets lie in the five coordinates outside \(P\), so the five-dimensional trace estimate applies. For each four-set \(H\), one also has \(\sum_{T\subset H} x_T\le1\). In complementary coordinates these terms complete one fixed triple by one of four vectors. The three-body marginal bounds their sum by one after normalization. See \href{https://arxiv.org/pdf/2609.13106\#page=34}{Sierant, Appendix C, proof of Proposition 10}, in particular Corollary 4 and Theorem 17.\par
+For each ordered pair of distinct points \(i,j\), the total weight of the sets containing \(i\) and excluding \(j\) is at most two. This follows from the occupation bound for four-sets in six dimensions containing a prescribed index (Theorem 19 and Lemma 14). The constraint count is \(21+35+42=98\).\par
+The remaining two inequalities are \(\sum_{T\subset\{1,2,3,4,5\}}x_T\le2\) and \(\sum_{T\subset\{1,2,3,4,6\}}x_T\le2\), which express the assumed bounds for \(B_{01}\) and \(B_{02}\), respectively. The Fano line indicators satisfy all one hundred constraints.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Prefix counting and integer certificates}
+Set all \(t_{i}\) to be positive. Take \(r_{i}=1/\allowbreak t_{7-i}\) and \(i=1,\allowbreak \ldots ,\allowbreak 7,\allowbreak\) and also take \(r_{8}=0,\allowbreak\) and let \(\delta _{i}=r_{i}-r_{i+1}\ge 0.\) After removing the common factor \(\prod t_{i},\allowbreak\) the result is \(\sum x_{T}\allowbreak \prod _{i\in T}\allowbreak r_{i}\). Expand each \(r_{i}\) into a sum of \(\delta\) starting from \(i\).\par
+For \(1\le a\le b\le c\le 7,\allowbreak\) let \(n_{T}(a,\allowbreak b,\allowbreak c)\) be the number of permutations of \(T\) that satisfy \(i\le a,\allowbreak j\le b,\allowbreak\) and \(k\le c.\) We use the following formula\par
+\par\smallskip{\centering\noindent \(\sum _{T}\allowbreak n_{T}(a,\allowbreak b,\allowbreak c)\allowbreak x_{T} \le \#\{(i,\allowbreak j):1\le i\le a,\allowbreak 1\le j\le b,\allowbreak 1\le i\) xor \(j\le c\}.\)\par}\smallskip
+On the right side is the corresponding count for Fano. For each prefix, the preceding identity has a positive rational dual certificate. Sum the hundred constraints with the listed coefficients and cancel the denominator; check each triple set to ensure the left side's coefficients are not less than \(n_{T},\allowbreak\) and the right side equals the indicated integer multiplied by the same common denominator. There are 84 groups and 2,940 column comparisons; only integer operations are required. For each group, multiply by the corresponding \(\delta\) triple product and divide by the number of prefix permutations by six, to obtain the required comparison. Take the continuous limit of \(t_{i}\) containing zero.\par
+Integer pair duality, ternary set, and constraint order independent verification procedure\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Which spectra hold automatically}
+The prefix \(a,\allowbreak b,\allowbreak c\) is represented by a three-digit number. In group 84, except for the following nine groups, all attached certificates use only the first 98 constraints.\par
+\par\smallskip{\centering\noindent \(346,\allowbreak 355,\allowbreak 356,\allowbreak 445,\allowbreak 446,\allowbreak 455,\allowbreak 456,\allowbreak 555,\allowbreak 556.\)\par}\smallskip
+Only for 346 and 446, the certificates require \(B_{02}\). Therefore, if \(B_{01}\le 2\) is known and \(t_{0}=t_{1}\) or \(t_{2}=t_{3}\) holds, then \(B_{02}\) does not need further verification. Furthermore, if \(t_{1}=t_{2}\) also holds, then all nine groups of \(\delta\) triple products vanish, without any additional vector conditions. These are sufficient conditions; it is not stated that other cases must fail. When encountering zero weights, the limit can be taken by adding the same positive number to all weights, and the equality relations remain intact.\par
+Taking 446 as an example, the inner weights of \{1,2,3,4\}, at most one constraint, and two five-point constraints each multiplied by two and then added together result in ten on the right side. A ternary set that fully covers the first four points requires a coefficient of six, which is exactly six. A ternary set containing two of the first four points and the fifth or sixth point requires two, which is exactly two. The coefficients required for other ternary sets are zero. This indicates how the two five-point constraints enter the derivation.\par
+Throughout the following argument write \(x,\allowbreak y\) for the fixed pair of vectors and \(Y\) for the space spanned by the five others. Abbreviate the corresponding \(B_{ij}\) to \(B(x,\allowbreak y;\allowbreak Y).\)\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}The direction of a single stabilizer is sufficient}
+\(B(x,\allowbreak y;\allowbreak Y)\) is the projection trace of subspace \((x\wedge y)\wedge \Lambda ^{2}Y\) divided by \(q,\allowbreak\) thus depending solely on the two subspaces. If \(\operatorname{span}(x,\allowbreak y)\) contains a stabilizer state, choose that direction as \(x,\allowbreak\) and perform a common Clifford transformation to transform it into a computational basis vector with label zero. \(\Pi\) remains invariant under this transformation because the sign generated by Pauli conjugation disappears in the fourth tensor power.\par
+By Sierant, equation (39), each parallel class contributes the projector onto its normalized sum vector. The block of \(\Pi/q\) is therefore the all-ones matrix of rank one. For example, a complementary pair in dimension eight contributes two identical rows. Contracting the zero label selects just the plane through zero in each direction. On the third exterior power the resulting operator is diagonal, supported on triples of distinct nonzero labels whose XOR is zero. We call these triples lines.\par
+The sampling process involves taking projection determinants from the subspaces \(Y\) and \(Y+\operatorname{span}(y),\allowbreak\) that is, the probability based on the squares of the full minor of the corresponding orthogonal basis matrices as the coordinate set. The probability that a given three-element set is included is given by the projection principal minor corresponding to those three rows, which can be obtained using the Cauchy–Binet formula. Thus, \(B\) is precisely the difference between the expected number of lines in six-point and five-point samples.\par
+Subspace nesting allows the two samples to be coupled as set nesting; see the calculation below for the proof. After adding one more point, the pairs of points that can form lines with it among the remaining five points do not overlap, so at most two additional lines can be added, \(B\le 2.\)\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}Nested coupling and four specified labels}
+Let \(\Omega\) be the unit volume form of the small space, \(z\wedge \Omega\) be the unit volume form of the large space, and \(z\) be the new orthogonal direction. For any family of small sets, the projection of \(\Omega\) onto the coordinates of that family is taken. Since \(\Omega\) is the contraction of the large volume form \(z,\allowbreak\) and the contraction norm is at most one, the square norm of the chosen projection is at most the sum of the probabilities of a large set containing each of the sets in the family. From the splitting conditions of the bipartite graph, the required coupling is obtained. This also provides a direct proof of the monotonicity of the projection point process used in this section.\par
+As a separate sufficient condition, suppose that four vectors in \(Y\) belong to a common stabilizer basis. After changing the basis, the label set becomes I, and the fifth vector is \(w\).\par
+Take the above coupling for \(\operatorname{span}(x,\allowbreak y)\) and \(\operatorname{span}(x,\allowbreak y,\allowbreak w),\allowbreak\) and the sample is \(S\subset T.\) Let \(h\) be the XOR of the two labels \(S\). Both avoid I. \(B\) can be written as\par
+\[B=\mathbb E\left[\frac{|I\cap(I+h)|}{2}+\mathbf1\left\{\bigoplus_{a\in T}a\in I\right\}\right].\]
+Indeed, after fixing a pair of labels in I, each parallel class has at most one plane containing that pair of labels, so the remaining two points only need to be XOR matched. When fixing a single label in I using \(w,\allowbreak\) the remaining three points must be XOR equal to that label. If the first term is two, \(I+h=I,\allowbreak\) and the new point is not in I, then the second term must be zero. In other cases, the first term is at most one. Therefore, regardless of the values of \(x\) and \(y,\allowbreak B\le 2\) remains unchanged.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}The five-dimensional space lies within an eight-dimensional stabilizer space}
+We may instead require only that \(Y\) lie in an eight-dimensional stabilizer space \(H\). After a change of basis by Clifford it is spanned by eight coordinates of a three-dimensional binary affine space. Translation lets us use a linear space, also denoted \(H\). Split \(X=x\wedge y\) by the cosets of the labels. Only pairs of labels in a single coset contribute, since the plane has zero XOR and both remaining labels lie in \(H\). Write \(X_{B}\) for these blocks.\par
+The plane direction \(L\) that contributes either lies within \(H\) or intersects \(H\) at a one-dimensional and uniquely determined outer quotient \(B\). Therefore, there is no interference between different blocks. The internal \(X_{H}\) is the exterior product of two vectors projected onto \(H,\allowbreak\) which remain perpendicular to \(Y\).\par
+If the exterior product is nonzero, normalize and orthogonalize it, the orthogonal complement in \(H\) of the resulting two-plane has a six-dimensional dimension. Fixing this pair of vectors and covering all the remaining two positions within this six-dimensional space results in a total weight of three. Since for each third vector, the extended weight for the fourth position is exactly one, each pair is counted twice. Here, the projection within the eight-dimensional space and its normalization are used, and the all-ones matrix of the parallel plane is consistent with external compression. By removing the one-dimensional component orthogonal to \(Y\) from the six-dimensional space, exactly one unit is lost. Therefore, the internal contribution is \(2\Vert X_{H}\Vert ^{2}.\)\par
+For any given outer coset, the following processing is performed accurately, without making any general position assumption regarding its projection.\par
+\phantomsection\label{sec:argument-8}
+\subsection*{\raggedright\color{ink}Binary Fourier computation of external representations}
+Let \(H\) correspond to the lowest three digits. The external coset is denoted by \(B=\tau +H,\allowbreak\) where the lowest three digits of \(\tau\) are zero. Fix \(h\in H\) nonzero, and take \(h\) as a four-element section with the highest nonzero digit as zero: \(U\). For the orthogonal basis \(v_{i}\) of \(Y,\allowbreak\) take \(i<j;\allowbreak\) denote\par
+\par\smallskip{\centering\noindent \(z_{u}=(X_{B})_{\tau +u,\allowbreak \tau +u+h},\allowbreak w_{u}=(v_{i}\wedge v_{j})_{u,\allowbreak u+h},\allowbreak u\in U.\)\par}\smallskip
+The contribution corresponding to direction \(\operatorname{span}(h,\allowbreak \tau +s)\) is \(|\sum _{u}\allowbreak z_{u+s}\allowbreak w_{u}|^{2},\allowbreak\) where \(s\in U.\) During sorting, the label of \(H\) comes first, and the two labels are also ordered, so no additional relative symbols are needed. Summing up for \(s,\allowbreak\) and the unit-one binary Fourier transformation yields\par
+\par\smallskip{\centering\noindent \(4\sum _{\chi}\allowbreak |\widehat{z}_{\chi}|^{2}\allowbreak |\widehat{w}_{\chi}|^{2}.\)\par}\smallskip
+For each character \(\chi ,\allowbreak\) the quantity \(2\widehat{w}_{\chi}\) equals \(v_{i}^{T}Jv_{j}\). In the skew-symmetric block on \((u,\allowbreak u+h),\allowbreak\) the upper off-diagonal entry of \(J\) is \(\chi (u).\) The matrix \(J\) is real, skew-symmetric and orthogonal. Its five-dimensional compression by congruence is still skew-symmetric and has operator norm at most one. The determinant vanishes in odd dimension, so the squared Frobenius norm is at most four. Summing over the upper triangle gives\par
+\par\smallskip{\centering\noindent \(\sum _{i<j}\allowbreak 4|\widehat{w}_{\chi}|^{2} \le 2.\)\par}\smallskip
+Apply Parseval’s identity and sum over \(h\). Each pair of exterior labels occurs once, so the contribution of this block is at most \(2\Vert X_{B}\Vert ^{2}.\) Summing over blocks gives at most two.\par
+\phantomsection\label{sec:argument-9}
+\subsection*{\raggedright\color{ink}The fixed two-plane lies in the eight-dimensional stabilizer space}
+Conversely, if only \(x,\allowbreak y\) lies in a eight-dimensional stabilizer space \(H,\allowbreak Y\) can be completely arbitrary. Divide the two vectors in \(\Lambda ^{2}Y\) into identical cosets. Due to direction uniqueness, there is no interference between different blocks. For each block, select \(k\) orthogonal directions, and first prove that the total local contribution of all direction pairs is at most \(\lfloor k/\allowbreak 2\rfloor .\)\par
+The outer block uses the same Fourier identity as above. Here, \(z\) is replaced by a fixed internal \(X\) coefficient, and \(w\) is replaced by the exterior product coefficient of the external \(k\) vectors. The same calculation yields \(\lfloor k/\allowbreak 2\rfloor ,\allowbreak\) since the rank of the k-order antisymmetric compression is at most \(2\lfloor k/\allowbreak 2\rfloor .\) The inner block only takes the six-dimensional components in \(H\) that are orthogonal to \(x,\allowbreak y.\) Each point in the six complete directions has a degree of one, so the even \(k\) can be directly summed by degree. The odd \(k\) has a degree of one, three, and five. Obviously, the three-use fixed five-dimensional inner all four-element sets and at most one; the five-use removes one from six.\par
+Select orthogonal bases for each block simultaneously, so that the orthogonal projection of \(Y\) on the block compresses into diagonal elements. For the entire \(Y,\allowbreak\) extract five labels based on the previous projection point process. The probability that a specific pair of labels is selected simultaneously in each block is precisely the product of the two diagonal elements. Since the projections within a block are diagonal, this is exactly the diagonal element of the projection of \(\Lambda ^{2}Y\) on that pair, while the projections between different labels within the same block are zero.\par
+\phantomsection\label{sec:argument-10}
+\subsection*{\raggedright\color{ink}From local comparisons to the seven-point conclusion}
+Therefore, \(B\) is equal to the expectation of the sum of the local contributions of the randomly selected directions per block. The total number of directions \(k_{B}\) obtained per draw is five, hence \(\sum _{B}\allowbreak \lfloor k_{B}/\allowbreak 2\rfloor \le 2.\) This satisfies the eight-dimensional condition for the fixed two planes. In conjunction with the previous conditions, different justifications can be applied to the two pairs of vectors respectively.\par
+For example, the vectors of the first three largest eigenvalue are all located in the same eight-dimensional stabilizer space, or the vectors of the smallest six are all located in the same eight-dimensional stabilizer space, which ensures the original weighted superposition conclusion. If the vector of the largest eigenvalue itself is a stabilizer, no additional assumptions are required for the other vectors. If the four smallest eigenvalues correspond to four vectors of the same stabilizer basis, the other three can also be arbitrary.\par
+For any family of vectors with overlapping comparisons, the compression given by Theorem Sierant-7 yields an upper bound on the alternating sector squared terms. If the above conditions are satisfied on both sides, the paired argument provides an upper bound on the purity of the computation basis. This application is consistent with the rank-7 entropy result of Xiao. The superposition of individual weighting factors and the odd-dimensional local bound of a fixed two-plane in general dimension still require distinction between the sufficient conditions and the unconditional propositions proven here.\par
+\phantomsection\label{sec:argument-11}
+\subsection*{\raggedright\color{ink}Another Proof of the Eight-Dimensional Local Space}
+For the three-qubit one-sided pairing bound, let \(d=8\), \(q=1/2\), and \(C=2\Pi\). Let \(u_i\) be an orthonormal eigenbasis and \(u_A\) its exterior basis indexed by four-element sets. First assume all eight amplitudes \(\mu_i\) are strictly positive and set \(D=\prod_{i=1}^8\mu_i\). Define \(a_A=\prod_{i\in A}\mu_i\) and \(s_A=\ln(a_A/\sqrt D)\). The final polynomial inequality extends to zero amplitudes by continuity. Put the following probability on ordered pairs \(A,B^\prime\).\par
+\par\smallskip{\centering\noindent \(p(A,\allowbreak B' )=|\langle u_{A},\allowbreak \Pi u_{B}' \rangle |^{2}/\allowbreak 7.\)\par}\smallskip
+The denominator is seven because \(\Pi\) is spanned by normalized sums over seven pairs of complementary planes. The probability is symmetric, with marginals equal to the diagonal entries of \(\Pi\) divided by seven. Fix A of positive probability. Conditional on A, the probability that \(B'\) contains any specified site is 1/2. Indeed, the corresponding occupation projector compressed to the image of \(\Pi\) is qI. Apply this to \(\Pi u_{A}.\)\par
+Let \(s=s_{A}\) and \(t=s_{B}' \). Since \(s_{A}\) is the inner product of the occupation indicators minus 1/2 with ln \(\mu _{i},\allowbreak\) then \(E[t|A]=0;\allowbreak\) similarly for \(E[s|B' ]=0\). Moreover, on the fourth exterior power the antilinear Hodge star sends \(u_A\) to \(u_{A^c}\) up to a phase of modulus one, including the orientation sign. The seven real planes are self-adjoint, so the star preserves the projection image and its orthogonal complement. Taking the two complements does not change the probability, thus \((s,\allowbreak t)\) and \((-s,\allowbreak -t)\) are identically distributed.\par
+\phantomsection\label{sec:argument-12}
+\subsection*{\raggedright\color{ink}Even moments give the determinant correction}
+\par\smallskip{\centering\noindent For any real number \(s,\allowbreak t\) and integer \(j\ge 1,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \((s+t)^{2j} \le 2^{2j-2}\allowbreak (s+t)(s^{2j-1}+t^{2j-1}).\)\par}\smallskip
+Write \(s=a+b,\allowbreak t=a-b.\) When expanding on the right side, only the even powers of \(b\) are retained; the powers of a are also even, and the first term is exactly the same as that on the left side. Taking the expectation, the conditional mean eliminates two cross terms. Using the hyperbolic cosine series term by term, we obtain\par
+\par\smallskip{\centering\noindent \(E\allowbreak \exp (s+t)=E\) cosh\((s+t) \le [1+E\) cosh\((2s)]/\allowbreak 2.\)\par}\smallskip
+Based on the edge distribution, \(B=28D\allowbreak E\allowbreak \exp (s+t),\allowbreak L=14D\allowbreak E\) exp(2s). Thus, \(B\le L+14D\) is applicable to all positive amplitudes.\par
+After subtracting the minimum value from \(t_{i}=\mu _{i}^{2}\) and performing spectral translation, only up to seven positive residuals remain. In the complete eight-dimensional space, the sum of the four-element expansion weights of any three vectors equals one. When two points are fixed, the expansion weight for each of the remaining six points is one, so the total is three. After removing one point, the total becomes exactly two. Therefore, the two aforementioned \(B_{ij}\) conditions automatically hold. The weighted comparison of seven points yields \(L\le L_{0},\allowbreak\) thus restoring the three-qubit result. Here, the finite certificate of rank seven from the previous section is used; the entropy optimization of rank seven is not employed to infer its alternating overlap.\par
+\phantomsection\label{sec:argument-13}
+\subsection*{\raggedright\color{ink}Real support on any register}
+Assume \(N\) is real symmetric on its eight-dimensional real support \(K\), and put \(D=\det(N|_K)\). We require \(D\ge0\), as holds for nonnegative Schmidt amplitudes. This is needed in \(14c^2D\le14D\). Choose an oriented orthonormal basis of \(K\). Let \(J_K\) be a real linear Hodge star on \(\Lambda ^{4}K.\) For each binary affine three-dimensional subspace \(H,\allowbreak\) the coordinate space corresponding to the eight labels is also denoted as \(H\) and oriented according to the coordinate order. Let \(A_{H}\) be the orthogonal projection limit from \(K\) to this space, and \(B_{H}=\Lambda ^{4}A_{H}.\) Let \(\Pi _{H}\) be the seven-dimensional plane within \(H\) and the projection.\par
+It can be obtained term by term according to the coordinates\par
+\par\smallskip{\centering\noindent \(I-C=\sum _{H}\allowbreak B_{H}^{T}\allowbreak (I-2\Pi _{H})\allowbreak B_{H}\).\par}\smallskip
+Before compression, the non-planar quadruple exactly lands on \(H,\allowbreak\) giving the diagonal element one. All diagonal elements of the plane are zero. Two distinct parallel planes form a unique \(H,\allowbreak\) resulting in a negative one for the off-diagonal element, while all other off-diagonal elements are zero. Compatible with equation (39).\par
+Sierant Lemma 11 indicates that the exterior product direction on the complementary plane is positive. Thus, the image of \(\Pi _{H}\) lies in the real dual part, and \(I-2\Pi _{H}\ge -J_{H}.\) The exterior product pairing yields \(B_{H}^{T}\allowbreak J_{H}\allowbreak B_{H}=\operatorname{det}(A_{H})\allowbreak J_{K}\). Therefore\par
+\par\smallskip{\centering\noindent \(C \le I+c\allowbreak J_{K},\allowbreak c=\sum _{H}\allowbreak \operatorname{det}(A_{H}).\)\par}\smallskip
+Referring to the eight-form and even permutation identities, Appendix \(C\)\par
+\phantomsection\label{sec:argument-14}
+\subsection*{\raggedright\color{ink}Correction terms on real support}
+To prove \(|c|\le 1\), split an oriented orthonormal basis of \(K\) into groups of five and three. Let \(\xi\) and \(\zeta\) be the corresponding unit exterior products. Up to conjugation, \(c\) is the pairing of \(\xi\wedge\zeta\) with \(\Theta=\sum_H e_H\). In the notation of Sierant (Theorem 17, Proposition 6 and Corollary 4), the associated flattening is \(K_\Theta=DC^\dagger/q\), where \(D\) denotes contraction and \(C\) denotes exterior multiplication. The bounds \(\|D\|=\sqrt q\) and \(\|C^\dagger\xi\|\le\sqrt q\) give \(|c|\le 1\) by Cauchy--Schwarz.\par
+Returning to our notation, \(\operatorname{Tr}(CJ_K)=14c\). Indeed, expand the trace before compression by pairing the projections of parallel planes under the wedge pairing on \(\bigwedge^4 K\). Identical planes give zero. Two distinct parallel planes with union \(H\) contribute \(\det(A_H)\), and each \(H\) admits fourteen ordered complementary pairs.\par
+Let \(X=\Lambda ^{4}(N|K).\) By real symmetry, \(X\allowbreak J_{K}\allowbreak X=D\allowbreak J_{K}\). Using the positive semidefinite XCX to test the previous inequality, we obtain\par
+\par\smallskip{\centering\noindent \(B \le L+c\) Tr(XCX \(J_{K})=L+14c^{2}D\le L+14D.\)\par}\smallskip
+This gives the square term of the actual case. If the comparison at seven points after spectral shift also holds, then there is an upper bound on the pairing purity as well.\par
+On general complex support, the contract is different from the Hermitian conjugate, and no conclusions can be drawn about any complex register or any rank-8 spectrum.\par
+\phantomsection\label{sec:argument-15}
+\subsection*{\raggedright\color{ink}The fourth moment under stabilizer state overlap restriction}
+In the qubit space with total dimension \(L,\allowbreak\) take any unit vector \(\xi .\) Write it as \(x_{P}=\langle \xi |P|\xi \rangle ^{2},\allowbreak\) then \(\sum x_{P}=L.\)\par
+All \(x_{P}>1/\allowbreak 2\) commute with Pauli pairwise, as the anticommute \(P,\allowbreak Q\) satisfies \(x_{P}+x_{Q}\le 1,\allowbreak\) which can be immediately derived from the operator norm of any real linear combination as the length of the coefficient vector.\par
+Ignoring phase, extend these Pauli to a maximal commuting subgroup \(S\) of size \(L\). This is possible by extending the corresponding totally isotropic subspace to a maximal one in the binary symplectic space. Choose independent generators. Their joint eigenstates form a stabilizer basis. Denote the probabilities of \(\xi\) in this basis by \(p_{i},\allowbreak\) with \(m=\max \allowbreak p_{i}\). By character orthogonality,\par
+\par\smallskip{\centering\noindent \(y=L^{-1}\allowbreak \sum _{P\in S}\allowbreak x_{P}=\sum\allowbreak p_{i}^{2}\).\par}\smallskip
+There is \(x_{P}^{2}\le x_{P}/\allowbreak 2\) outside \(S,\allowbreak\) and \(x_{P}^{2}\le x_{P}\) inside \(S\). If \(m\le 1/\allowbreak 2,\allowbreak\) then \(y\le 1/\allowbreak 2.\) Therefore\par
+\par\smallskip{\centering\noindent \(F(\xi )\le (1+y)/\allowbreak 2\le 3/\allowbreak 4.\)\par}\smallskip
+If \(m>1/\allowbreak 2,\allowbreak\) let \(\delta =(2m-1)^{2}.\) The absolute value of each element in the group is at least \(2m-1,\allowbreak\) hence \(x_{P}^{2}\le (1+\delta )x_{P}-\delta .\) Also \(y\le m^{2}+(1-m)^{2}=(1+\delta )/\allowbreak 2.\) Thus\par
+\par\smallskip{\centering\noindent \(F(\xi ) \le 1/\allowbreak 2+(1/\allowbreak 2+\delta )y-\delta\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\le\allowbreak 3/\allowbreak 4-\delta /\allowbreak 4+\delta ^{2}/\allowbreak 2.\)\par}\smallskip
+Therefore, if the overlap square of \(\xi\) with each stabilizer state does not exceed a certain \(\lambda \in [1/\allowbreak 2,\allowbreak 1],\allowbreak\) then let \(z=2\lambda -1.\) Due to the convexity of the latter quadratic function at \(0\le \delta \le z^{2},\allowbreak\) we obtain\par
+\par\smallskip{\centering\noindent \(F(\xi ) \le \max (3/\allowbreak 4,\allowbreak 3/\allowbreak 4-z^{2}/\allowbreak 4+z^{4}/\allowbreak 2).\)\par}\smallskip
+\phantomsection\label{sec:argument-16}
+\subsection*{\raggedright\color{ink}Pauli Fourth Moment Expansion Prefix Theorem}
+For \(n\) qubits, \(d=2^{n},\allowbreak P\) traverse \(d^{2}\) Hermitian Pauli representations. Define\par
+\par\smallskip{\centering\noindent \(F(A)=d^{-1}\sum _{P}\) (Tr \(\mathrm{PA})^{4}.\)\par}\smallskip
+Sierant: The \(F_{P}\) in the appendix \(B\) has an additional \(d\) factor compared to this. For a given spectrum, \(F\) determines whether the Pauli coefficients of a single operator can concentrate. Pair purity also requires summing the two Pauli values on both sides, and their optimization must be demonstrated separately.\par
+\par\medskip\noindent\textbf{Theorem.}\enspace Let the descending non-negative spectrum be \(\lambda _{1},\allowbreak \ldots ,\allowbreak \lambda _{d},\allowbreak\) and let \(\lambda _{d+1}=0.\) If the prefix length \(j,\allowbreak\) where each strictly decreasing \(\lambda _{j}>\lambda _{j+1}\) occurs, is a power of two or one less than a power of two, then among all complex unitary conjugates, the maximum value of \(F\) is achieved by the descending computational diagonal. These prefix lengths, bit counts, and the number of strictly decreasing elements can be mixed arbitrarily.\par
+Theorem 1 of Sierant addresses the pairing problem of bipartite pure states with prefixes of powers of two. In this section, a prefix of removing a point is added to the quartic moment of a single operator. The proof below will also yield a mixed upper bound that does not require spectral specification.\par
+Sierant, Theorem 1 and Appendix \(B:\allowbreak\) Pauli fourth moment\par
+\phantomsection\label{sec:argument-17}
+\subsection*{\raggedright\color{ink}The general upper bound given by the three inputs}
+\par\smallskip{\centering\noindent Let \(c_{P}(A)=\operatorname{Tr}(\mathrm{PA}),\allowbreak\) denote the quadlinear form\par}\smallskip
+\par\smallskip{\centering\noindent \(M(A,\allowbreak B,\allowbreak C,\allowbreak D)=d^{-1}\sum _{P}\allowbreak c_{P}(A)c_{P}(B)c_{P}(C)c_{P}(D).\)\par}\smallskip
+If \(A,\allowbreak B,\allowbreak C,\allowbreak D\) are orthogonal projections with ranks \(a\le b\le c\le s\) respectively, then \(0\le M\le\)abc. This does not require projection nesting.\par
+Define a complex-linear map on the Hermitian Pauli basis by \(\varphi(P)=P\otimes P\otimes\overline P\). For \(PQ=\xi R\), the product of the images has phase \(\xi^2\overline{\xi}=\xi\). Thus the map is multiplicative on basis elements and hence on their linear span. It is unital and preserves adjoints, as seen on the Hermitian basis. Consequently \(\varphi(D)\) is a projection when \(D\) is. Expanding in this basis gives\par
+\[ M=\operatorname{Tr}\big[(A\otimes B\otimes\overline C)\varphi(D)\big]. \]
+The trace of the product of the two projections is non-negative and does not exceed the rank abc of the first projection.\par
+Under the sorted computational basis, the Pauli expansion of the prefix projection contains only diagonal symbols. The XOR property of Walsh yields that \(M\) is exactly the number of ordered quadruples of labels where the XOR of the four prefixes equals zero, with labels counted starting from zero. Therefore, if \(s\) is a power of two, any of the first three labels can be chosen, and the fourth label can always be determined. If \(s=2^{k}-1\) and \(c<s\) satisfy the condition, and all the first three allowed prefix lengths do not exceed \(2^{k-1},\allowbreak\) the completion is also possible.\par
+\phantomsection\label{sec:argument-18}
+\subsection*{\raggedright\color{ink}Antisymmetric Pauli yields the odd-rank correction}
+The remaining two largest prefixes are equal in length. Let \(C=D\) be the projection of the odd-rank \(c\). Let \(A\subseteq B\) denote the inclusion in the projection space, requiring \(a\le b\le c.\) We prove\par
+\par\smallskip{\centering\noindent \(M(A,\allowbreak B,\allowbreak C,\allowbreak C)\le a[1+b(c-1)].\)\par}\smallskip
+Let Pauli represent \(R\). Let \(\tau (R)\) be defined by \(R^{T}=\tau (R)R,\allowbreak\) and \(\chi _{R}(P)\) is the sign of the conjugate action \(\mathrm{RPR}=\chi _{R}(P)P.\) Define a non-negative quantity\par
+\[
+\begin{aligned}
+ S_{AB}(R)&=\operatorname{Tr}(A R\overline B R^\dagger)
+ =d^{-1}\sum_P\chi_R(P)\tau(P)c_P(A)c_P(B),\\
+ M&=d^{-1}\sum_R S_{AB}(R)S_{CC}(R),\\
+ d^{-1}\sum_R\tau(R)S_{AB}(R)S_{CC}(R)
+ &=d^{-2}\sum_{P,Q}\chi_P(Q)c_P(A)c_P(B)c_Q(C)^2.
+\end{aligned}
+\]
+The first identity expands \(\overline B\) in the Hermitian Pauli basis. The second is Parseval's identity.\par
+
+
+
+
+Indeed \(\tau (P+Q)=\tau (P)\tau (Q)\chi _{P}(Q),\allowbreak\) where addition is the addition of phase-labels. On a single-qubit, the transpose symbol of \(I,\allowbreak X,\allowbreak Y,\allowbreak Z\) is positive, positive, negative, positive, so multiplying each bit yields \(\sum _{R}\allowbreak \tau (R)\chi _{R}(P)=d\tau (P).\)\par
+Substituting the two expansions yields the preceding identity.\par
+\phantomsection\label{sec:argument-19}
+\subsection*{\raggedright\color{ink}The remainder is only added in the antisymmetric part}
+In the signature, first sum up \(P\) and then divide by \(d\) to obtain Tr(AQ BQ), at most a. Sum up \(Q\) and Parseval to get the total signature, at most ac. On the other hand,\par
+\[\frac1d\sum_{R^T=-R}S_{AB}(R)=\frac{ab-\operatorname{Tr}(AB)}2=\frac{a(b-1)}2.\]
+This is because the unsigned sum divided by \(d\) equals ab, and the sum with \(\tau\) divided by \(d\) equals Tr(AB); both expressions are derived from the first-order expansion above.\par
+Write \(C=UU^\dagger\), where \(U\) has orthonormal columns. Then \(S_{CC}(R)=\|U^\dagger R\overline U\|_F^2\). For \(R^T=-R\), this compression is skew-symmetric under transpose and its operator norm is at most one. Its rank is even, hence at most \(c-1\) for odd \(c\). Summing the squared singular values gives \(S_{CC}(R)\le c-1\). Adding twice the antisymmetric contribution to the signed sum now yields\par
+\par\smallskip{\centering\noindent \(M\le ac+a(b-1)(c-1)=a[1+b(c-1)].\)\par}\smallskip
+For \(c=2^k-1\), the prefix omits one label from a binary subspace. Equal first labels give zero XOR and \(c\) completions. Different first labels give nonzero XOR. The omitted point and its distinct translate are then forbidden, leaving \(2^k-2=c-1\) completions. The total \(ac+(ab-a)(c-1)\) reaches the upper bound.\par
+\phantomsection\label{sec:argument-20}
+The conclusion of the fourth moment theorem and its application are the orthogonal projection \(P_{j}\) of the first \(j\) vectors in the given eigenbasis, as written\par
+\par\smallskip{\centering\noindent \(A=\sum _{j=1}^{d}\allowbreak (\lambda _{j}-\lambda _{j+1})P_{j}.\)\par}\smallskip
+Express \(F\) as the sum of a quartic linear form. The four prefixes of each nonzero term involve only the lengths permitted by the theorem, and the coefficients are non-negative. After rearranging these four parameters, if the largest prefix is a power of two, or a power of two minus one that appears only once, the upper bound of three inputs is used. If the largest prefix is a power of two minus one and appears at least twice, an odd-rank correction is applied. The sorted computational basis takes the same value for each item, thus the theorem holds.\par
+In particular, for any projection \(Y\) of rank \(b=2^{k}-1,\allowbreak\) there exists.\par
+\par\smallskip{\centering\noindent \(F(Y)\le b(b^{2}-b+1).\)\par}\smallskip
+Let \(X\) be a projection of rank \(a\le b,\allowbreak\) without requiring it to commute with \(Y\). Taking \(X\) for both parameters, we obtain\par
+\par\smallskip{\centering\noindent \(d^{-1}\sum _{P}\allowbreak c_{P}(X)^{2}\allowbreak c_{P}(Y)^{2} \le a^{2}\allowbreak b-a(a-1).\)\par}\smallskip
+This equality holds when \(X\) and \(Y\) are the corresponding computational basis prefixes. In this case, the odd-rank correction also applies to any odd number \(b\). If \(b+1\) is not a power of two, the upper bound may not be achievable using the computational basis.\par
+\phantomsection\label{sec:argument-21}
+\subsection*{\raggedright\color{ink}The literature boundary on the computational basis optimality}
+This section concerns bipartite pure states. With given Schmidt amplitudes, can local unitaries lower the second-order stabilizer Rényi entropy below its value in the sorted computational basis? This is Conjecture 1 of Sierant. The E27 of Open Quantum Problems already listed the rank-seven proof for arbitrary registers by Xiao and the proof for at most three qubits per side by Kang. The latter includes full rank eight on three qubits. Both are treated as publicly available progress here; their complete formalization is not reconstructed.\par
+We use Kang’s determinant correction and retain the additional modes available in larger registers. Following Singh, we distinguish spectra with two exceptional amplitudes from spectra with additional zero modes.\par
+For the rank-seven comparison, the \href{https://github.com/heming-xiao/rank-seven-stabilizer-entropy}{companion repository of Heming Xiao} provides the calculation and its supporting data.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Piotr Sierant. \emph{Spectral geometry of nonlocal stabilizer entropy}. \url{https://arxiv.org/abs/2609.13106}
+\item Open Quantum Problems. \emph{E27 · Computational-basis optimality of nonlocal stabilizer entropy}. \url{https://openquantumproblems.com/p/E27}
+\end{enumerate}\endgroup
+\end{document}

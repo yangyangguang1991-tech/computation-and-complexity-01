@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R119. Three-qubit separation and unrestricted bounds},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.15pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R119}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-1.8ex plus -.4ex minus -.2ex}{.7ex plus .14ex}%
+ {\normalfont\large\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+ {1.5ex plus .2ex minus .1ex}{-.9em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlist[enumerate]{itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Measurements and circuits \hfill Bounds and finite witnesses\par}
+\vspace{5pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Three-qubit separation and unrestricted bounds\par}
+\vspace{5pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+The bounds are \(C_1<C_2<C_3\) and \(3.0659938<C_\infty<3.1897693274\). The three-qubit example alone exceeds the certified upper endpoint of \(C_2\).
+\end{abstract}
+\noindent{\small\textbf{Keywords.} measurements and circuits, enumerating the local records.}\par
+\section{Hypotheses and scope}
+The six-site witness bounds the unrestricted base from below. Increasing witness values do not imply \(C_{3}<C_{4}\) or \(C_{5}<C_{6},\allowbreak\) nor do they determine \(C_6\) exactly.
+\section{Mathematical argument}
+The direct enumeration covers \(6^3+6^4+6^5+6^6=55{,}944\) records. The lower certificates use integer comparisons after clearing denominators. For the upper bound, the row and column constraints are combined by their geometric mean. The rational domination and interval comparisons in the accompanying proof certify the spectral bound.
+\paragraph{Enumerating the local records.} There are six local signed Pauli eigenstates. For ordered records of lengths three through six the total is \(216+1296+7776+46656 = 55944\). If a certified lower endpoint for a three-site witness exceeds the two-site upper endpoint, monotonicity of the block-size maximum gives the strict comparison independently of any four-site optimizer.\par The record-count check tests only basic consistency. The exact certificate and direct enumeration give the interval comparison.
+\section{Evidence and reproducibility}
+The independent direct enumeration uses 55,944 records. Bounds for individual block sizes and the unrestricted exponent have different quantifiers.
+\par\noindent The full proofs appear in \texttt{R119.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+\item Hsin-Yuan Huang, Richard Kueng, John Preskill. \emph{Predicting Many Properties of a Quantum System from Very Few Measurements}. \href{https://arxiv.org/pdf/2002.08953\#page=26}{p.~26}.
+\item Péter E. Frenkel, Milán Mosonyi, Péter Vrana and Mihály Weiner. \emph{Error bounds for composite quantum hypothesis testing and a new characterization of the weighted Kubo–Ando geometric means}. \href{https://arxiv.org/abs/2503.13379}{arXiv:2503.13379}.
+\item Xiaotian Nie, Tao Zhang, Yadong Wu, Linghui Chen. \emph{Exact Clifford Optimality for Two-Sided Locally Randomized Classical Shadows}. \href{https://arxiv.org/abs/2610.04621}{arXiv:2610.04621}.
+\end{enumerate}\endgroup
+
+\end{document}

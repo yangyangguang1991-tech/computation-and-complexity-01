@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R046. Deterministic coverage up to a weight budget},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R046}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Covering and coding \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Deterministic coverage up to a weight budget\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For fixed permitted missing fraction \(\delta ,\allowbreak O(3^{w})\) rows suffice for the required fraction of fully covered supports simultaneously at every \(j\le w.\)
+\end{abstract}
+\noindent{\small\textbf{Keywords.} covering and coding, rank failure for random columns.}\par
+\section{Hypotheses and scope}
+Construction time includes a \(3^{\min(m,n-m)}\) term in the relevant regime. The row count is a coverage guarantee with a prescribed missing fraction.
+\section{Mathematical argument}
+Choose \(m=w+c\) with \(1/(2\cdot3^c)\le\delta\) A ternary rank defect \(d\ge 1\) contributes at least one to \((3^{d}-1)/\allowbreak 2.\) A random w-set controls a uniform j-subset because dependence persists in supersets. Fix entries by conditional expectations. Use the full table when \(m>n\).
+\paragraph{Rank failure for random columns.} Expose \(j\) independent uniform columns in the m-dimensional ternary space. Conditional on independence so far, column \(i+1\) falls in their span with probability \(3^{i-m}\). A union bound gives failure probability at most \((3^{j}-1)/\allowbreak (2\cdot 3^{m}).\) At \(m = w+c\) this is below \(1/\allowbreak (2\cdot 3^{c})\) for every \(j \le w.\)
+\section{Evidence and reproducibility}
+For a fixed rank defect, count the nonzero kernel vectors up to scalar multiples. Check that extending a dependent set to size \(w\) cannot restore independence.
+\par\noindent The full proofs appear in \texttt{R046.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \href{https://arxiv.org/abs/2611.23827}{arXiv:2611.23827}.
+\item Kaushik Sarkar, Charles J. Colbourn, Annalisa De Bonis, Ugo Vaccaro. \emph{Partial Covering Arrays: Algorithms and Asymptotics}. \href{https://arxiv.org/abs/1605.02131}{arXiv:1605.02131}.
+\item Shagnik Das, Tamás Mészáros. \emph{A Semi-Random Construction of Small Covering Arrays}. \href{https://arxiv.org/abs/1703.05252}{arXiv:1703.05252}.
+\end{enumerate}\endgroup
+
+\end{document}

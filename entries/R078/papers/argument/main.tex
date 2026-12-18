@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R078. How many brightness levels resolve a photon response},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R078}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Optical channels\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R078}{R078}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}How many brightness levels resolve a photon response\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For single-mode order \(J\ge 1,\allowbreak\) at most \(m\le J\) intensities cannot guarantee arbitrary accuracy. With fixed \(m>J,\allowbreak\) fixed peak and fixed risk the proposed query order is \(\varepsilon ^{-2-2J/\allowbreak (m-J)}.\)
+\end{abstract}
+\noindent\textbf{Keywords.} optical channels, balancing two powers.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}Estimating the response to a specified state}
+Fix the number of optical modes and a known target state \(\rho\) supported on total photon numbers at most \(J,\allowbreak\) with positive mass at \(J\).\par
+The state may have coherences between different photon-number sectors. On a coherent input \(C(z),\allowbreak\) the unknown effect \(0 \le F \le\) I returns a bit with probability \(\operatorname{Tr}(F\allowbreak C(z))\) of one. Each input has total intensity at most \(L,\allowbreak\) and settings may depend on the observed history.\par
+Estimate \(\operatorname{Tr}(F\rho )\) to additive error \(\varepsilon\) with failure probability at most \(\alpha \le\) 1/4. Set \(H = \ln (1/\allowbreak \varepsilon ),\allowbreak n =\) max\{1, \(H/\allowbreak \ln (e+H/\allowbreak L)\}\) and\par
+\par\smallskip{\centering\noindent \(R = n +\allowbreak n^{2}/\allowbreak L.\)\par}\smallskip
+The argument provides two optimal orders. Using a coherent projection of real-valued signs, \(\rho\) is approximated to the trace norm \(\varepsilon ,\allowbreak\) and the sum of the absolute values of the minimum weights is of the same order as \(R^{J}\). The worst number of calls required for the actual estimation is\par
+\par\smallskip{\centering\noindent \(\Theta (\varepsilon ^{-2}\allowbreak R^{2J}\allowbreak \log (1/\allowbreak \alpha )).\)\par}\smallskip
+The constant can depend on \(\rho .\) The error must be sufficiently small, and the upper limit \(L\) can vary arbitrarily with precision. The upper bound is set using only \(O(n)\) settings. The lower bound also allows an adaptive scheme that almost stops and charges according to the worst-case expectation. If \(J=0,\allowbreak\) the vacuum can be input directly.\par
+For any target state with a limited number of photons, Theorem 1.1\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}The cost of signed combinations}
+Fix the complex unit direction \(u,\allowbreak\) and expand \(\exp (t^{2})C(tu)\) in terms of the real amplitude \(t\). The coefficients of each \(h\) order only connect matrix elements where the sum of photon numbers on both sides equals \(h\). If a Hermitian matrix is orthogonal to the coefficients in all directions at this layer, the homogeneous polynomial is zero everywhere. Treating the complex and conjugate coordinates as independent variables shows that each term is zero. Therefore, fixing the target requires only a limited number of directions and at most coefficients of order 2J.\par
+Two additional nodes of \(+\tfrac12\) and \(-\tfrac12\) are added outside the symmetric integer lattice. The Lagrangian basis has an additional square decay factor in the coefficients of the nonzero integer points, which is sufficient to control the total weight after multiplying by the exponent. A sufficiently large constant multiple of the truncation order \(n\) is used; the scaling ensures that all nodes satisfy the strength limit, and the truncation tail is less than a constant multiple of \(\varepsilon .\) The error of total mass less than one can be corrected by vacuum.\par
+Divide the absolute value of each coefficient in the combination by the total amount to obtain the sampling probability. Then multiply the observed bit by the original sign and the total amount to get a random variable whose expectation equals the combination response. Its absolute value is controlled by the total weight. By repeating the averaging process, the deviation and the sampling error each have a half tolerance, thereby obtaining the upper bound.\par
+Existing simulation methods for mixed signed coherent states, Mikhalychev, etc\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Can adaptive change in intensity reduce the number of operations}
+Take the diagonal operator \(W\) that depends only on the total photon number, such that the absolute value of the response on all allowed probes is at most one, and \(b=\operatorname{tr}(W\rho )\) is at least a constant multiple of \(R^{J}\). The construction also ensures that \(\varepsilon \Vert W\Vert\) is at most \(b/\allowbreak 8,\allowbreak\) making both of the following effects physically permissible measurements.\par
+\par\smallskip{\centering\noindent \(F_{+}=I/\allowbreak 2+(2\varepsilon /\allowbreak b)W,\allowbreak F_{-}=I/\allowbreak 2-(2\varepsilon /\allowbreak b)W.\)\par}\smallskip
+When \(n\) is bounded, use the projection of the Jth photon number multiplied by an appropriate coefficient. When \(n\) is large, scale the Chebyshev polynomial onto the intensity axis and multiply by \(\exp (-x).\) At the measurement end, it is bounded, and the target response is dominated by the highest photon layer. The decreasing exponent ensures that \(x\) does not go out of control when it exceeds the original interval of the polynomial.\par
+If the response function is known only up to deterministic error \(\eta ,\allowbreak\) the same witness gives minimax absolute error of order min(1, \(\eta R^{J}),\allowbreak\) with \(R\) recomputed at tolerance \(\eta .\)\par
+\phantomsection\label{sec:argument-4}
+\subsection*{\raggedright\color{ink}Only a few have adjustable strengths}
+For single-mode light with phase randomization, the intensity \(x\) gives the Poisson photon count. Let \(Y_{h}\in [0,\allowbreak 1]\) be the detection probability when exactly \(h\) photons are present. Each observation yields exactly one bit, with a mean of \(\exp (-x)\Sigma\allowbreak Y_{h}\allowbreak x^{h}/\allowbreak h!\) To estimate the fixed \(Y_{j},\allowbreak\) this positive integer is denoted by the uppercase \(J\). On each actual observation path, only \(m\) distinct intensities are possible.\par
+If \(m\le J,\allowbreak\) even multiple calls are insufficient when the precision is high enough. If \(m>J,\allowbreak\) define\par
+\par\smallskip{\centering\noindent \(K=\min \{r\allowbreak \exp (H/\allowbreak r)\allowbreak |\allowbreak 1\le r\le m-J,\allowbreak r\) is an integer \}.\par}\smallskip
+Let \(M=\max (R,\allowbreak K).\) The total optimal weight is of the same order as \(M^{J},\allowbreak\) and the optimal call count is of the same order as \(\varepsilon ^{-2}\allowbreak M^{2J}\allowbreak \log (1/\allowbreak \alpha ).\) When \(m,\allowbreak L>0,\allowbreak\) and confidence are fixed, the exponent of the error inverse is \(2+2J/\allowbreak (m-J).\)\par
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+Estimate the single-photon response & The order of magnitude of calls when the upper limit is fixed\\
+An intensity & No guarantee can be made for arbitrarily small errors\\
+Two strengths & \(\varepsilon\) to the negative fourth power\\
+Three strengths & \(\varepsilon\) to the negative third power\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+For the regression approach to estimating photon statistics from several intensities see the work of Yuan et al. cited here. The intensity cap and the number of distinct settings are separate constraints.\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}Why is it still valid to choose to witness afterwards?}
+The difficulty lies in the fact that the tester can first observe the results before selecting the intensity. A set of parameters that are invisible to a fixed list may become visible along a different observation path. If the parameters selected later are simply treated as pre-determined true devices, the argument loses its validity.\par
+Draw the selected finitely many coordinates independently from the uniform distribution. Fix every remaining \(Y_h\) at \(1/2\). First, the private random tape is fixed, and then a stopped bit record is fixed. The intensity along the entire path is now determined. A direction \(D\) is constructed from this list such that the target component of \(D\) is one, the response on the list is small, and the displacement at each coordinate is controlled.\par
+For the regions in the record where the estimate is correct and sufficiently far from the boundary of the parameter box, positive and negative values of \(4\varepsilon D\) are applied respectively. The two images do not intersect, and both cause errors in the estimate given by this record. The volume is preserved during translation; the first-order changes in the log-likelihood in both directions cancel each other out, while the second-order changes are due to the square of the response along the path and control.\par
+First, compare the prior integral for each record, then sum the records and perform the random band integral. Different records represent distinct observation events; choosing a different direction for each does not alter the prior. Use the worst-case expected number to control the loss when removing overly long paths. This yields a lower bound that covers any allowed adaptive process.\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}There are two settings for the number under multiple modes}
+Each mode follows a Poisson distribution independently, and the unknown tables are numbered according to multiple indicators. To estimate the specified \(Y_{j},\allowbreak\) the total number of photons is \(J\). If only the number of possible values of the total intensity is restricted, and the ratio between different intensities can be changed arbitrarily, the aforementioned one-dimensional curve remains valid. After fixing the total order \(J,\allowbreak\) by selecting a sufficient number of directions and inverting a finite-dimensional homogeneous polynomial, it is possible to do so. The lower bound only requires selecting devices whose response depends solely on the total photon number.\par
+If the complete intensity vectors are counted individually, the minimum number required to achieve any small error is\par
+\par\smallskip{\centering\noindent \(m_{0}=\prod _{i}(j_{i}+1).\)\par}\smallskip
+When the number of points is less than \(m_{0},\allowbreak\) the dimension of the polynomial space with each coordinate degree at most \(j_{i}\) exceeds the test condition number. By removing the vanishing polynomials and moving the coefficient with the largest absolute value to the target position, a direction that is invisible along this path is obtained. Using the tensor product for forward difference in the reverse direction yields the threshold.\par
+With exactly \(m_{0}\) settings the query count is of order \(\varepsilon ^{-2}\allowbreak \min (L,\allowbreak \varepsilon )^{-2J}\allowbreak \log (1/\allowbreak \alpha ).\) For fixed \(m=m_{0}+h\) the general lower bound replaces \(\varepsilon\) only inside the minimum by \(\varepsilon ^{1/\allowbreak (h+1)}.\) Whether this bound is attainable for all parameters when \(h>0\) remains open.\par
+\phantomsection\label{sec:argument-7}
+\subsection*{\raggedright\color{ink}An example of one photon in each of the two modes}
+To estimate \(Y_{1,1},\allowbreak\) four points give arbitrary precision as \(t\downarrow0\), with bias \(O(t)\). They do not identify this coefficient exactly for fixed \(t\). Starting with all yields \(1/2\), add \(xy(x-t)/4\) to the exponential generating function. It vanishes on the four grid points but changes \(Y_{11}\) by \(-t/4\) and \(Y_{21}\) by \(1/2\). The new yields remain admissible for \(0<t\le1\). Let \(F(x,\allowbreak y)\) be the mean of bits multiplied by \(\exp (x+y).\) Calculate using four settings\par
+\par\smallskip{\centering\noindent \([F(t,\allowbreak t)-F(t,\allowbreak 0)-F(0,\allowbreak t)+F(0,\allowbreak 0)]\allowbreak / t^{2}\).\par}\smallskip
+The single-variable term and constant term are eliminated, resulting in an error term that causes a deviation in \(O(t).\) Taking \(t\) as a small constant multiple of \(\min (L,\allowbreak \varepsilon ),\allowbreak\) and fixing \(L\) and confidence, the number of calls required for the four points is on the order of the negative sixth power of \(\varepsilon .\)\par
+If six settings are allowed, take two distinct positive radii for each of the three rays (1,1/2), (1/2,1), and (1,1). First, retain the quadratic terms and eliminate the cubic terms in the weighted sum along each ray. Then, adjust the reciprocals and the square sum of reciprocals of the radii, so that the constant and linear terms disappear after the three rays are combined. Take the ray weights \(-1,\allowbreak -1,\allowbreak\) and 5/4; both pure quadratic terms are eliminated, and the mixing term coefficient is 1/4.\par
+With \(L\) and the confidence level fixed, this construction reduces the six-point upper bound to the inverse fourth power of \(\varepsilon .\) Optimality of six points is left open. The accompanying program uses rational arithmetic to verify each of the ten moments of total order at most three.\par
+The coherent-state regression method and the Wang--Chau formulas supply the comparison. The six-point construction above cancels the other moments through total degree three. It gives an upper bound on the required calls. Optimality among all designs is open.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Xiao Yuan, Zhen Zhang, Norbert Lutkenhaus, Xiongfeng Ma. \emph{Simulating single photons with realistic photon sources}. \url{https://arxiv.org/abs/1609.06799}
+\item Jason L. Pereira, Quntao Zhuang, Leonardo Banchi. \emph{Out-of-distribution generalisation for learning quantum channels with low-energy coherent states}. \url{https://arxiv.org/abs/2502.04454}
+\item Wenyuan Wang, H. F. Chau. \emph{Decoy-state optical quantum information processing with coherent states}. \url{https://arxiv.org/abs/2610.04581}
+\end{enumerate}\endgroup
+\end{document}

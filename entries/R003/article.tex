@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R003. One noisy ancillary qubit in channel discrimination},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R003}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Channel discrimination \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent One noisy ancillary qubit in channel discrimination\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+The gain is the supremum over distinct unital qubit channel pairs of the ratio of assisted to unassisted one-shot bias at equal priors. For depolarizing visibility \(v\) it is max(1,3v/2).
+\end{abstract}
+\noindent{\small\textbf{Keywords.} channel discrimination, visibility threshold.}\par
+\section{Hypotheses and scope}
+For (1,1/2,1/2) a partially entangled input achieves \(Q^{2} =\) 16/15 while the Bell branch is 1. Hall's Werner calculation is separate prior work. Individual pairs may have smaller gains.
+\paragraph{Prior work and scope.} The Bell-probe formula and the Werner threshold are included for comparison with Hall. The optimization over ancillary inputs concerns a separate variational problem.
+\section{Mathematical argument}
+For Pauli singular values a \(\ge\) \(b \ge c\) let \(\delta = a^{2}+b^{2}-1.\) Compare 1 and \((a+b+c)/\allowbreak 2\) with the rank-two term \(Q\) when \(\delta\) is positive. Here \(Q^{2} = 4a^{2}\) \(b^{2}/\allowbreak (4a^{2}\) \(b^{2}-\delta ^{2}).\) Signed singular value reduction leads to the identity versus complete depolarization.
+\paragraph{Visibility threshold.} For the identity and complete depolarization the difference on a pure input has trace norm one. On half of a maximally entangled pair the difference has eigenvalues 3/4 and \(-1/\allowbreak 4\) with multiplicities one and three. Depolarizing the reference at visibility \(v\) multiplies this traceless difference by \(v\). This realizes 3v/2. Ignoring the reference gives one, with equality of these two lower bounds at \(v =\) 2/3.
+\clearpage
+\section{Evidence and reproducibility}
+Hall, equation (16) and the Werner example, gives the familiar visibility factor 3v/2 under its own marginal convention. The gain defined here optimizes the assisted bias ratio for the same channel pair.
+\par\noindent The full proofs appear in \texttt{R003.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Rajarshi Pal, Sibasish Ghosh. \emph{Non-locality breaking qubit channels}. \href{https://arxiv.org/abs/1306.3151}{arXiv:1306.3151}.
+\item Michael J. W. Hall. \emph{Correlation Distance and Bounds for Mutual Information}. \href{https://arxiv.org/abs/1307.2697}{arXiv:1307.2697}\enspace \href{https://arxiv.org/pdf/1307.2697}{Alternate link}.
+\item Yujie Zhang, Rodrigo Araiza Bravo, Virginia O. Lorenz, Eric Chitambar. \emph{Channel Activation of CHSH Nonlocality}. \href{https://arxiv.org/abs/1911.06349}{arXiv:1911.06349}\enspace \href{https://arxiv.org/pdf/1911.06349}{Alternate link}.
+\end{enumerate}\endgroup
+
+\end{document}

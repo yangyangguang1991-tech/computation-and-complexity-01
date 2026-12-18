@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R050. Odd message counts and erasure-dependent optima},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R050}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Covering and coding \hfill Mathematical result\par}
+\vspace{5pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Odd message counts and erasure-dependent optima\par}
+\vspace{5pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For \(M=2k+1\ge7\) equiprobable messages and blocklength a positive multiple of \(\binom{M}{k}\), no binary code minimizes the decoding error at every erasure probability. We establish the exact two-coordinate projection bound and construct a code that improves on the fair weak flip code at high erasure probabilities.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} covering and coding, balancing the fair array.}\par
+\section{Hypotheses and scope}
+At low erasure rates optimality forces equal row distances. At high rates it forces a minimum two-coordinate deficit. These requirements are incompatible.
+\section{Mathematical argument}
+For \(M=7\) and \(n=35\), compare the array of all weight-three columns with two copies of each of the fifteen weight-three columns having least significant bit one, followed by masks \(7,13,25,49,35\). The two-retained-column deficits are 70 and 50. Replication extends the comparison.
+\paragraph{Balancing the fair array.} Using every column of weight \(k\) on \(2k+1\) messages gives length \(\binom{2k+1}{k}\). A specified pair of messages differs in exactly \(2\binom{2k-1}{k-1}\) columns, by choosing which message receives a one and filling the remaining positions. For seven messages this gives length 35 and pair distance 20. Equality of distances alone need not control erasure decoding.
+\section{Evidence and reproducibility}
+Inclusion--exclusion gives a positive error gap at \(\varepsilon=29/30\) for the seven-message example.
+\par\noindent See \texttt{R050.pdf} and the source map in \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Po-Ning Chen, Hsuan-Yin Lin and Stefan M. Moser. \emph{Weak Flip Codes and Applications to Optimal Code Design on the Binary Erasure Channel}. \href{https://moser-isi.ethz.ch/docs/papers/chen-lin-smos-2012-12.pdf\#page=7}{p.~7}.
+\item Hsuan-Yin Lin, Stefan M. Moser and Po-Ning Chen. \emph{Weak Flip Codes and their Optimality on the Binary Erasure Channel. Journal edition, Conjectures 54 and 55}. \href{https://moser-isi.ethz.ch/docs/papers/lin-smos-chen-2018-4.pdf\#page=18}{p.~18}.
+\end{enumerate}\endgroup
+
+\end{document}

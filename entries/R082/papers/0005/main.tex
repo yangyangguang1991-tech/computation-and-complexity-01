@@ -1,0 +1,345 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={A positive square-root correction for coherent equality tests}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A square-root correction for coherent tests}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\hx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}A positive square-root correction\\[.22em]for coherent equality tests}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+We give a positive second term in an exponential lower bound for testing equality of bosonic channels with fresh coherent inputs. For large integers $k$, a Hermitian contraction interchanges the vacuum and the $k$-photon state, while every coherent expectation has squared modulus at most $1024\exp(-k-0.7\sqrt{k+1})$. A weighted form also holds under exponential brightness budgets. We use a signed cutoff on the negative binomial spectrum of a two-mode squeeze, and impose an additional orthogonality condition to keep the witness plane invariant. An explicit estimate for the entire coefficient tail supplements a finite-degree Gaussian limit.
+\end{abstract}
+
+\section{Statement and normalization}
+Use the one-mode number basis $|n\rangle$ and the coherent projector $C(z)$ on
+\[
+              e^{-|z|^2/2}\sum_{n\ge0}\frac{z^n}{\sqrt{n!}}|n\rangle .
+\]
+For $u\ge0$ write
+\[
+       \lambda=2(\cosh u-1),\qquad \gamma=k+1,\qquad
+       H_u(k)=u(\gamma\coth u-1)+\frac{0.7u\sqrt\gamma}{\sinh u}.
+\]
+The continuous extension is $H_0(k)=k+1+0.7\sqrt{k+1}$. All terminating decimals in this note are exact.
+
+\begin{theorem}\label{th:main}
+For each finite $U>0$, all sufficiently large integers $k$ depending only on $U$, and all $0\le u\le U$, there exists a Hermitian contraction $W$ with
+\[
+        W|0\rangle=|k\rangle,\qquad W|k\rangle=|0\rangle,\qquad
+        \sup_{z\in\mathbb C}
+        e^{-\lambda |z|^2}|\tr(W C(z))|^2\le1024 e^{-H_u(k)} .
+\]
+\end{theorem}
+
+At $u=0$ this improves the estimate in \cite{Weyl} by moving the cutoff above the spectral mean. The proof first treats $u>0$ and then passes to the endpoint at fixed $k$. We give the required transform directly on one chain of matrix units. In particular, the proof uses no asymptotic formula for matrix elements of large degree.
+
+\section{An orthogonal matrix and coherent responses}
+Fix $0<u\le U$, put $w=e^{-u}$ and let
+\[
+        d_n=\sqrt{\binom{k+n}n},\qquad
+        E_n=|n\rangle\langle n+k|.
+\]
+Define a real matrix $S=(S_{nj})_{n,j\ge0}$ by power series at zero,
+\begin{equation}\label{eq:gf}
+    \sum_{n\ge0}d_n S_{nj}t^n
+       =d_j(1-w^2)^{\gamma/2}
+                     \frac{(w-t)^j}{(1-wt)^{\gamma+j}} .
+\end{equation}
+Multiplying by $d_jv^j$ and summing over $j$ gives
+$(1-w^2)^{\gamma/2}(1-w(t+v)+tv)^{-\gamma}$, so $S$ is symmetric. Summing the products of the right sides of \eqref{eq:gf} at $t$ and $v$ over $j$ gives $(1-tv)^{-\gamma}$. Both computations are absolutely convergent in a neighborhood of zero. Comparing coefficients shows that $S$ has orthonormal rows, and symmetry then gives orthonormal columns and a unitary involution on $\ell^2$.
+
+Let $B=|z|^2$ and define
+\[
+    Q_j(z)=e^{-\lambda B/2}\sum_{n\ge0}S_{nj}\tr(E_n C(z)).
+\]
+We will use the bound
+\begin{equation}\label{eq:Q}
+                   |Q_j(z)|\le\sqrt{1-w^2}\,w^{j+k/2}.
+\end{equation}
+Indeed $\tr(E_n C(z))=e^{-B}z^k B^n/(\sqrt{k!}\,n!d_n)$. Summing with \eqref{eq:gf} and using symmetry gives, with $c=w^{-1}-w$,
+\[
+ \sum_{j\ge0}d_j v^j Q_j(z)=
+ \frac{z^k(1-w^2)^{\gamma/2}}{\sqrt{k!}}\,
+  (1-wv)^{-\gamma}
+           \exp\!\left(-\frac{cB}2-\frac{cBwv}{1-wv}\right).
+\]
+Here $1+\lambda/2=(w+w^{-1})/2$. The sums may be interchanged for $|v|$ small since $|S_{nj}|\le1$. Expand
+\[
+   (1-t)^{-\gamma}\exp\!\left(-\frac{xt}{1-t}\right)
+      =\sum_{j\ge0} L_j^{(k)}(x)t^j,\qquad
+   L_j^{(k)}(x)=\sum_{i=0}^j \binom{j+k}{j-i}\frac{(-x)^i}{i!}.
+\]
+It follows that
+\[
+ Q_j(z)=\sqrt{1-w^2}\,w^{j+k/2}
+  \left[e^{-cB/2}(\sqrt c\,z)^k
+                  \sqrt{\frac{j!}{(j+k)!}}L_j^{(k)}(cB)\right].
+\]
+The bracket is $\langle j|D(-\sqrt c\,\bar z)|j+k\rangle$ for the unitary displacement $D$. To see this directly, write $e_v=\sum_{n\ge0}v^n|n\rangle/\sqrt{n!}$ and set $D(\xi)e_v=e^{-|\xi|^2/2-\bar\xi v}e_{v+\xi}$. This preserves inner products, has inverse $D(-\xi)$, and the $e_v$ span a dense subspace by power series uniqueness. Extracting the coefficient of $v^{j+k}$ in $\langle j|D(\xi)e_v\rangle$ gives the formula. Unitarity proves \eqref{eq:Q}.
+
+\section{Orthogonal polynomials and a uniform tail bound}
+Let $J$ be a nonnegative integer variable with probabilities
+\[
+   \pi_j=S_{0j}^2=(1-w^2)^\gamma d_j^2 w^{2j}.
+\]
+This is a negative binomial distribution with probability generating function $[(1-w^2)/(1-w^2t)]^\gamma$. Use the standardized variable and its lattice spacing
+\[
+ X=X_J,\qquad X_j=\Delta j-w\sqrt\gamma,\qquad
+ \Delta=\frac{1-w^2}{w\sqrt\gamma}.
+\]
+Thus $\E X=0$, $\E X^2=1$. Define $p_n(X_j)=(-1)^n S_{nj}/S_{0j}$. This is a complete real orthonormal system in $L^2(\pi)$ by unitarity. Its recurrence is
+\begin{equation}\label{eq:jac}
+   X p_n=b_n p_{n+1}+a_n p_n+b_{n-1}p_{n-1},\quad
+   a_n=\frac{(w+w^{-1})n}{\sqrt\gamma},\quad
+   b_n=\sqrt{\frac{(n+1)(\gamma+n)}{\gamma}},
+\end{equation}
+where $p_0=1$ and $b_{-1}p_{-1}=0$. In fact division in \eqref{eq:gf} by $S_{0j}$ gives
+$G(t)=(1-t/w)^j(1-wt)^{-\gamma-j}$, and
+\[
+ (1-t/w)(1-wt)G'(t)
+       =\big[\gamma w-\gamma t-j(w^{-1}-w)\big]G(t).
+\]
+Comparison of coefficients gives \eqref{eq:jac}. In particular $p_n$ has degree $n$ and positive leading coefficient. These are the normalized Meixner polynomials for this law.
+
+Set
+\[
+             a=0.7,\qquad T=2.06,\qquad
+             F(x)=(T-x)\mathbf 1_{\{x\ge a\}},
+             \qquad f_n=\E[F(X)p_n(X)] .
+\]
+The sign change at $T$ makes the first few coefficients small compared with $f_0$.
+
+\begin{lemma}\label{lem:tail}
+For every integer $N\ge0$ and $\gamma\ge2$,
+\[
+       \sum_{n>N}|f_n|^2\le D_N,\qquad
+       D_N=26(N+1)^{-1/3}+8\Delta .
+\]
+\end{lemma}
+\begin{proof}
+Fourier inversion on the integer lattice and $\sin(\theta/2)\ge\theta/\pi$ for $0\le\theta\le\pi$ give
+\[
+ \sup_j\pi_j\le\frac1\pi\int_0^\pi
+       \left(1+\frac{4w^2\sin^2(\theta/2)}{(1-w^2)^2}\right)^{-\gamma/2}
+          d\theta
+ \le\frac1\pi\int_0^\infty\frac{d\theta}{1+2\theta^2/(\pi^2\Delta^2)}
+       <2\Delta .
+\]
+The second inequality uses $(1+t)^{\gamma/2}\ge1+\gamma t/2$. Thus an interval of length $\tau$ in the $X$ variable has probability at most $2(\tau+\Delta)$.
+
+On functions of $j$ consider
+\[
+ (\mathcal L g)(j)=
+    \frac{w^2(j+\gamma)}{1-w^2}\big(g(j+1)-g(j)\big)
+      +\frac{j}{1-w^2}\big(g(j-1)-g(j)\big),
+\]
+where the second term is zero at $j=0$. Detailed balance follows from $\pi_jw^2(j+\gamma)=\pi_{j+1}(j+1)$. Summing by parts gives
+\[
+   \langle g,-\mathcal L g\rangle_\pi
+      =\sum_j\pi_j\frac{w^2(j+\gamma)}{1-w^2}|g(j+1)-g(j)|^2 .
+\]
+All sums converge absolutely for functions with polynomial growth. The operator is symmetric, preserves degree at most $n$ and multiplies the leading coefficient at degree $n$ by $-n$. Hence $\mathcal L p_n=-np_n$ by orthogonality. Expanding $g$ and $\mathcal Lg$ in this basis yields
+\[
+        \sum_{n\ge0}n|\langle p_n,g\rangle_\pi|^2
+                =\langle g,-\mathcal L g\rangle_\pi .
+\]
+
+For $0<\tau\le1$ replace the indicator in $F$ by a linear ramp from zero at $a$ to one at $a+\tau$, constant outside that interval. The resulting $F_\tau$ differs from $F$ in squared $L^2$ norm by at most $4(\tau+\Delta)$ since $(T-a)^2<2$. Its Lipschitz constant is at most $3/\tau$. The energy on $g(j)=F_\tau(X_j)$ is at most $9/\tau^2$, because
+$\Delta^2\E[w^2(J+\gamma)/(1-w^2)]=1$.
+Thus the squared tail for $F$ is at most
+$8(\tau+\Delta)+18/(\tau^2(N+1))$. Take $\tau=(N+1)^{-1/3}$.
+\end{proof}
+
+\section{The limiting low-degree coefficients}
+As $k\to\infty$, uniformly for $0<u\le U$, $X$ converges in law to a standard normal variable $Z$, with convergence of all fixed moments. Indeed, for any fixed real $t$ in a bounded interval,
+\[
+  \E e^{tX}=e^{-tw\sqrt\gamma}
+        \left[1-\frac{w^2}{1-w^2}(e^{t\Delta}-1)\right]^{-\gamma},
+ \qquad
+ \frac{w^2}{1-w^2}(e^{t\Delta}-1)
+   =\frac{wt}{\sqrt\gamma}
+      +\frac{(1-w^2)t^2}{2\gamma}+O_U(\gamma^{-3/2}).
+\]
+The remainder constant can depend on the fixed interval. Since $w\ge e^{-U}$ the expansion is uniform, and the logarithm of the moment generating function tends to $t^2/2$. This proves convergence in law along every sequence of allowed parameters. Uniformly bounded exponential moments near zero give uniform integrability of every fixed power.
+
+Let $\mathrm{He}_n$ denote the probabilists' Hermite polynomials with generating function $\exp(tx-t^2/2)=\sum_n\mathrm{He}_n(x)t^n/n!$. By \eqref{eq:jac}, for fixed $n$ the coefficients of $p_n$ converge to those of $\mathrm{He}_n/\sqrt{n!}$, since $a_n\to0$ and $b_n\to\sqrt{n+1}$. The normal law gives zero mass to the only discontinuity of $F$. By truncation and uniform integrability we get, uniformly in $0<u\le U$ for each fixed $n$,
+\begin{equation}\label{eq:lim}
+      f_n\longrightarrow
+          h_n=\frac{\E[F(Z)\mathrm{He}_n(Z)]}{\sqrt{n!}} .
+\end{equation}
+
+\begin{lemma}\label{lem:gauss}
+The limiting coefficients satisfy $h_0>0.186$ and $|h_n|<0.985 h_0$ for every $n\ge1$.
+\end{lemma}
+\begin{proof}
+Write $\varphi$ for the standard normal density, $m=\varphi(a)$ and $p=\Pr(Z\ge a)$. Integration by parts using
+$(\varphi\,\mathrm{He}_{n-1})'=-\varphi\,\mathrm{He}_n$ gives
+\begin{align*}
+ h_0&=Tp-m,\qquad h_1=(T-a)m-p,\\
+ h_n&=\frac{m}{\sqrt{n!}}\big[(T-a)\mathrm{He}_{n-1}(a)
+                              -\mathrm{He}_{n-2}(a)\big]\qquad(n\ge2).
+\end{align*}
+The elementary enclosures
+\[
+    0.31225<m<0.31226,\qquad 0.24196<p<0.24197
+\]
+follow by using $3.1415926<\pi<3.1415927$ and expanding $e^{-x^2/2}$ through degree $16$ for $x\in[0,a]$, with error at most $(a^2/2)^9/9!$. Evaluate at $a$ and integrate from zero to $a$ to obtain the two enclosures. This gives $h_0>0.186$. Substitution with $\mathrm{He}_0=1,\mathrm{He}_1=x,\mathrm{He}_{j+1}=x\mathrm{He}_j-j\mathrm{He}_{j-1}$ gives the following upper bounds in order,
+\[
+ \left(\frac{|h_n|}{h_0}\right)_{n=1}^5
+       <(0.984,\ 0.059,\ 0.958,\ 0.646,\ 0.334)
+\]
+coordinate by coordinate.
+
+For the remaining indices, Fourier inversion for the normal density and its derivatives gives
+\[
+  \frac{\varphi(a)|\mathrm{He}_j(a)|}{\sqrt{j!}}
+       \le \frac{1}{\sqrt{2\pi}}\,
+                 \frac{\E|Z|^j}{\sqrt{j!}}.
+\]
+The last ratio $r_j=\E|Z|^j/\sqrt{j!}$ satisfies
+$r_{j+2}=r_j\sqrt{(j+1)/(j+2)}$ by integration by parts. Since $r_4=3/\sqrt{24}$ and $r_5=8\sqrt{2/\pi}/\sqrt{120}$, one has $r_j<0.62$ for all $j\ge4$. Thus, for $n\ge6$,
+\[
+  \frac{|h_n|}{h_0}
+     \le \frac{0.4\cdot0.62}{0.186}
+           \left(\frac{1.36}{\sqrt n}+
+                         \frac1{\sqrt{n(n-1)}}\right)<0.985 .
+\]
+\end{proof}
+
+\section{Removing a single edge and bounding every remaining coefficient}
+Let $P$ multiply by $\mathbf1_{\{X\ge a\}}$ in $L^2(\pi)$. For sufficiently large $k$ uniformly in the range of $u$,
+\begin{equation}\label{eq:proj}
+                    \|P p_k\|_2^2\ge1/4 .
+\end{equation}
+Indeed under $p_k^2d\pi$ the variable $X$ has mean $a_k\ge2k/\sqrt\gamma$ and variance $b_k^2+b_{k-1}^2$ by \eqref{eq:jac}. Cauchy--Schwarz bounds the probability of $X\ge a$ from below by
+\[
+       \frac{(a_k-a)^2}{a_k^2+b_k^2+b_{k-1}^2}.
+\]
+The lower limit is at least $1/2$, since $b_k^2+b_{k-1}^2=4k+O(1)$ and $a_k^2\ge4k^2/(k+1)$.
+
+As $PF=F$, we can impose orthogonality to $p_k$ without leaving this spectral region. Put
+\[
+  G=F-\frac{f_k}{\|P p_k\|_2^2}P p_k,\qquad
+  g_n=\langle p_n,G\rangle_\pi .
+\]
+Then $PG=G$, $g_k=0$ and
+\begin{equation}\label{eq:all}
+ \|G-F\|_2\le2\sqrt{D_{k-1}},\qquad
+ \left(\sum_{n>N}|g_n|^2\right)^{1/2}
+         \le\sqrt{D_N}+2\sqrt{D_{k-1}}
+\end{equation}
+by \eqref{eq:proj} and Lemma~\ref{lem:tail}. Also $\|G\|_2\le\|F\|_2\le\sqrt{T^2+1}$, since this is an orthogonal projection. Because $\Delta\le2\sinh U/\sqrt\gamma$, $D_{k-1}\to0$ uniformly.
+
+It follows that $g_0>0.18$ eventually and
+\begin{equation}\label{eq:contract}
+    \max_{1\le n<k}|g_n|/g_0\le0.99,\qquad
+    \left(\sum_{n\ge k}|g_n|^2\right)^{1/2}/g_0<0.004 .
+\end{equation}
+To justify the full index range, first take a fixed $N$ so large that
+$\sqrt{26(N+1)^{-1/3}}<0.05$. Equation~\eqref{eq:all} then makes the entire tail after $N$ smaller than $0.1$ in norm for all sufficiently large $k$. For $1\le n\le N$ use \eqref{eq:lim}, Lemma~\ref{lem:gauss} and $\|G-F\|_2\to0$. Finally the second estimate of \eqref{eq:contract} follows from \eqref{eq:all} at $N=k-1$. This argument needs only a finite list of fixed-degree limits.
+
+Define a spectral vector $y_j=S_{0j}G(X_j)/g_0$, and take
+\[
+     c_n=(Sy)_n=(-1)^n g_n/g_0,\qquad
+     V=\sum_{n\ge0}c_n E_n,\qquad W=V+V^* .
+\]
+The series converges in Hilbert--Schmidt norm, with $\|y\|_2=\|G\|_2/g_0<16$. The coefficients satisfy $c_0=1$ and $c_k=0$. Thus the plane spanned by $|0\rangle,|k\rangle$ is invariant and $W$ interchanges its two basis vectors. On its orthogonal complement the edges with $1\le n<k$ have disjoint endpoints, so the Hermitian sum of those terms has norm at most $0.99$. The remaining edges together with their adjoints have norm below $2\cdot0.004$ by \eqref{eq:contract}. Hence $W$ is a Hermitian contraction.
+
+The support constraint $X_j\ge a$ on $y_j$ implies
+\[
+       2j+k\ge \gamma\coth u-1+
+                          a\sqrt\gamma/\sinh u=H_u(k)/u .
+\]
+Using \eqref{eq:Q}, Cauchy--Schwarz, and the geometric series in $w^2$, we obtain
+\begin{align*}
+   e^{-\lambda B/2}|\tr(V C(z))|
+      &=\left|\sum_j y_j Q_j(z)\right|\\
+      &\le\|y\|_2\left(\sum_{2j+k\ge H_u(k)/u}
+                               (1-w^2) w^{2j+k}\right)^{1/2}
+        \le 16 e^{-H_u(k)/2}.
+\end{align*}
+This proves Theorem~\ref{th:main} for $u>0$.
+
+For each sufficiently large fixed $k$, take $u\downarrow0$ within $(0,U]$. A diagonal subsequence of these contractions converges entrywise in the countable number basis. The uniform operator-norm bound gives a limiting Hermitian contraction and convergence of matrix elements for arbitrary pairs of vectors by finite-dimensional approximation. In particular the same subsequence works for all coherent states. The exact action on $|0\rangle,|k\rangle$ persists, and the desired unweighted bound follows by continuity of $H_u(k)$ and $\lambda$. This completes the proof.
+
+\section{Consequences for testing two channels}
+Fix any input mode count $d\ge1$, common finite output dimension $q\ge2$ and photon-number moment order $s>0$. In the experiment of \cite{Calls} two unknown memoryless channels are either identical or separated by at least $\eps$ in unhalved trace norm on some joint input with arbitrary reference and input moment $\tr(\mathcal N^s\omega_A)\le E_s$, where $\mathcal N$ is total photon number. Each call chooses the device classically and supplies a fresh coherent state. Adaptive choices and joint processing of stored outputs are allowed. Both maximal errors must be at most $\alpha\in(0,1/4]$.
+
+For a deterministic call budget $T_{\rm call}$ let $B_i$ be the total intensity on call $i$. Impose
+\[
+    T_{\rm call}^{-1}\sum_i \E e^{\lambda B_i}\le M
+\]
+on every promised instance, with fixed $M\ge1$. At $\lambda=0$ this is no restriction and one may use $M=1$.
+
+\begin{corollary}
+Let $\eps\to0$ and $K=(16E_s/\eps^2)^{1/s}\to\infty$, with no further constraint on $E_s>0$. Set
+\[
+    k=\left\lfloor K\left(\frac{1+\sqrt{1-\eps^2/4}}2\right)^{1/s}
+                    \right\rfloor,\qquad A=\log(1/\alpha).
+\]
+Every valid test satisfies, eventually and uniformly in $\alpha$ and $0\le u\le U$,
+\[
+   \log(T_{\rm call}/A)\ge
+     \max\left\{H_u(k)-\log(4096M),\quad 2\log(1/\eps)\right\}.
+\]
+\end{corollary}
+
+\begin{proof}
+Under the null both devices give a fair bit. Under the alternative use the outcome-one effects $(I\pm W)/2$ in the two devices, with $W$ from Theorem~\ref{th:main} on one mode and the identity on the rest. The bit is encoded in two orthogonal output states. For $p=E_s/k^s$ we have
+\[
+  \frac{1-\sqrt{1-\eps^2/4}}{2}\le p<1/2
+\]
+eventually, since the ratio to the left side tends to one. The input
+$\sqrt{1-p}\,|0\rangle+\sqrt p\,|k\rangle$ with the other modes in vacuum has the required moment and yields separation $4\sqrt{p(1-p)}\ge\eps$.
+
+Conditional on the chosen amplitude the alternative bit probabilities are $(1\pm x)/2$ with $x$ the expectation of $W$. Their divergence to the fair bit is at most $x^2$. Exposing each bit before its basis state is prepared leaves the tester's conditional memory and subsequent choice kernels identical under both hypotheses on common histories, by induction. The chain rule, with expectation under the alternative, and data processing to the decision give
+\[
+ \frac A4\le(1-2\alpha)\log((1-\alpha)/\alpha)
+       \le 1024 e^{-H_u(k)}\sum_i\E e^{\lambda B_i}
+       \le 1024 M T_{\rm call} e^{-H_u(k)} .
+\]
+Here total intensity dominates the first-mode intensity. The constant alternative $W=(\eps/2)I$ gives separation $\eps$ and divergence at most $T_{\rm call}\eps^2/4$, proving the other bound.
+\end{proof}
+
+\paragraph{Interpretation.}
+The positive term is relative to the integer $k$ defined above. Replacing $k$ by $K$ costs $O_s(1+\eps^2 K)$, which can exceed $\sqrt K$ for varying moments. At fixed $\lambda>0$ the leading coefficient of $k$ is $u\coth u$ and the coefficient of $\sqrt{k+1}$ is $0.7u/\sinh u$. We do not determine the optimal second-order term or an explicit threshold for sufficiently large $k$. This AI-assisted paper awaits independent review.
+
+\begin{thebibliography}{9}
+\bibitem{Calls}
+companion paper, \emph{Testing equality with coherent light}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R082}{R082}.
+\bibitem{Weyl}
+companion paper, \emph{A Weyl cutoff for coherent equality tests}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R082}{R082}.
+\end{thebibliography}
+\end{document}

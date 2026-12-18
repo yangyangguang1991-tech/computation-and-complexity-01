@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R069. Certification, equality and tomography with hybrid messages},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R069}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Distributed computation \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Certification, equality and tomography with hybrid messages\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Let \(kq\ge 2,\allowbreak Q=\min (q,\allowbreak D),\allowbreak K=\min (kQ^{2},\allowbreak \mathrm{DQ})\) and allow \(R\) public seeds. Certification and equality of two equal-size groups have proposed order \(D^{2}\) \(\max (1,\allowbreak D/\allowbreak \sqrt{\mathrm{KR}})/\allowbreak (\sqrt{K}\) \(\varepsilon ^{2}).\) Tomography has order \(D^{4}/\allowbreak (K\) \(\varepsilon ^{2}).\)
+ The known-target bound is worst-case over the target. A pure target admits a two-outcome projection test with \(O(\varepsilon^{-2})\) samples.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} distributed computation, saturation of the message budget.}\par
+\section{Hypotheses and scope}
+The converses here use \(\varepsilon \le 1/\allowbreak 16384.\) There is no feedback or preshared entanglement. Certification against a known reference and equality of two unknown states use different experiments.
+\section{Mathematical argument}
+Each node receives one copy and sends one of \(k\) labels plus a q-dimensional system. At \(kq\le D\) the plentiful-seed formula reduces to the known \(D^{2}/\allowbreak (q\) \(\sqrt{k}\) \(\varepsilon ^{2}).\) At \(R=1\) it is \(D^{3}/\allowbreak (K\) \(\varepsilon ^{2}).\) Saturation above \(kq=D\) is essential.
+\paragraph{Saturation of the message budget.} Put \(Q = \min (q,\allowbreak D).\) If kQ \(\le\) \(D,\allowbreak\) the minimum of \(kQ^{2}\) and DQ is \(kQ^{2}\). Otherwise it is DQ. At \(Q = D\) every nonempty classical alphabet gives \(K = D^{2}\). At \(Q = 1\) the expression reduces to \(\min (k,\allowbreak D),\allowbreak\) as required for a purely classical message.
+\section{Evidence and reproducibility}
+Substitute a single public seed and then the plentiful-seed limit. Keep the dimension of the quantum part separate from the number of possible classical labels.
+\par\noindent The full proofs appear in \texttt{R069.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Kenny Chen, Mina Doosti, Ryan Sweke, Chirag Wadhwa. \emph{Distributed Quantum Property Testing with Quantum Carrier Pigeons}. \href{https://arxiv.org/abs/2609.08864}{arXiv:2609.08864}.
+\item Mina Doosti, Ryan Sweke, Chirag Wadhwa. \emph{Distributed Quantum Property Testing with Communication Constraints}. \href{https://arxiv.org/abs/2604.05962}{arXiv:2604.05962}.
+\end{enumerate}\endgroup
+
+\end{document}

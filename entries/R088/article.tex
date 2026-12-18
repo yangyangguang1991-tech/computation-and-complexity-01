@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R088. Parallel deadlines for joint sampling},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.15pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R088}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-1.8ex plus -.4ex minus -.2ex}{.7ex plus .14ex}%
+ {\normalfont\large\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+ {1.5ex plus .2ex minus .1ex}{-.9em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlist[enumerate]{itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Classical protocols \hfill Mathematical result\par}
+\vspace{4pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Parallel deadlines for joint sampling\par}
+\vspace{4pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Fix the first speaker and independent input pairs. Require the exact product output law on every input, conditional independence of the public transcript and the inputs given the output vector, and almost sure termination. A coordinate finishes when the public transcript first determines its output. The maximum probability of meeting every deadline and the minimum probability of missing every deadline each factor into the corresponding one-task optima.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} classical protocols, two independent schedules.}\par
+\enlargethispage{0.65\baselineskip}
+\section{Hypotheses and scope}
+For each pair of independent uniform signs \(c,d\), the outcome \((x,y)\) is one of \((1,a),(-a,1),(-1,-a),(a,-1)\) with probability \((1+cx)(1+dy)/4\), where \(0<a<1\). A single message may address several tasks. Message lengths are unrestricted. Without privacy one could send all first inputs and then sample and announce the entire vector in the second message.
+\section{Mathematical argument}
+At \(a=1/\allowbreak 3\) and deadlines two and three the one-task success values are 1/4 and 5/8. Joint all-success is 5/32, all-timeout is 9/32 and at least one success is 23/32. The two extrema require separate inequalities.\par The converse assumes independent inputs and the specified first sender. The two extremal events do not determine a product rule for arbitrary monotone rewards.
+\paragraph{Two independent schedules.} If the respective one-task success probabilities are 1/4 and 5/8, independent use gives both successes with probability 5/32 and both failures with probability 9/32. The latter is the product of the complementary probabilities. Complementing 5/32 instead counts every outcome containing at least one failure. With correlated posteriors, minimization over vertices and averaging need not commute. In the rational example the average of the separate minima is 701/10080, strictly below the minimum after averaging, 2731/18000. The finite rectangular calculation involves 84 rectangles and 86,016 vertex comparisons. Its initialization requires the joint posterior.
+\section{Evidence and reproducibility}
+Multiply the two success probabilities and then the two failure probabilities. Complement the second product and check which extremum each inequality controls.
+\par\noindent\small For proofs see \texttt{R088.pdf}. \texttt{EVIDENCE.md} lists sources and pages. \texttt{REPRODUCE.md} describes the checks.
+\par\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\normalsize\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item Saugata Basu, Hamidreza Amini Khorasgani, Hemanta K. Maji, Hai H. Nguyen. \emph{Geometry of Secure Two-Party Computation}. \href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN22.pdf}{Online text}.
+\item Saugata Basu, Hamidreza Amini Khorasgani, Hemanta K. Maji, Hai H. Nguyen. \emph{Randomized Functions with High Round Complexity}. \href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN23.pdf\#page=5}{p.~5}.
+\end{enumerate}\endgroup
+
+\end{document}

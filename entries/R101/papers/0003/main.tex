@@ -1,0 +1,634 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={One dimension short: maximal quantum codes for bit flips}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}One dimension short}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\B}{\mathbf b}
+\newcommand{\ep}{\boldsymbol\epsilon}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Span}{\operatorname{span}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\Dg}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cut}{\mathcal T}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\hc}{\mathcal H}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\wal}{\mathcal W}
+\newcommand{\sfile}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\raggedbottom
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\noindent{\small\color{teal}\textbf{QUANTUM ERROR CORRECTION}\hfill }\par
+\vspace{6mm}
+{\color{ink}\noindent\LARGE\bfseries One dimension short of perfect packing\par}
+\vspace{2mm}
+{\noindent\large Maximal complex codes for a single bit flip\par}
+\vspace{5mm}
+\noindent\textbf{Abstract.}
+Can every code missing just one dimension from the largest possible size be completed?
+For a single bit flip we give explicit counterexamples at all binary Hamming lengths
+starting at 15. They have mutually orthogonal error images.
+A switch on five Walsh cosets leaves a twice-redundant frame whose graph contains
+a triangle. A completion would put opposite phases on every edge of that triangle.
+A separate construction realizes every other integer dimension in the upper half
+of the admissible range. We also give a completion test for arbitrary complex
+codes at deficit one and prove completion inside a family of coordinate subspaces.
+
+\section{The completion question}
+Let $t\ge4$, $n=2^t$, $N=2^{n-1}$, and $A=N/n$. A code is a nonzero complex
+subspace $Q\subseteq(\mathbb C^2)^{\otimes(n-1)}$ correcting the linear span of
+\[
+ E_0=I,\qquad E_i=X_i\quad(1\le i<n).
+\]
+This noise model permits a bit flip in an unknown location. There is no requirement
+to correct arbitrary phase errors. The dimension $K$ counts orthogonal logical
+states and need not be a power of two. A code is \emph{maximal} if it has no
+proper extension satisfying the same conditions on the same register.
+A maximum code has the largest possible dimension, here $A$.
+
+\medskip
+\noindent\textbf{Question.}
+Must every code of dimension $A-1$ lie in a code of dimension $A$?
+This is our own question, prompted by completion under a large computational-basis
+overlap assumption in the companion paper \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R100}{R100}. We remove that assumption entirely.
+
+\begin{theorem}\label{th:main}
+For every $t\ge4$ and every integer $A/2\le K\le A$ there is a maximal
+code of dimension $K$. One may require mutually orthogonal error images
+$E_i Q$ and no computational basis vector in $Q$ simultaneously.
+In particular the question has a negative answer for each such $t$.
+\end{theorem}
+
+\noindent For 15 qubits this gives all 1,025 dimensions from 1,024 through 2,048.
+An unextendible code of dimension 2,047 and a hyperplane of a perfect code have
+the same dimension. The obstruction concerns the given subspace, even when an
+arbitrary coherent direction may be added. We do not claim a classification of
+all smaller maximal dimensions.
+
+\clearpage
+\section{Capacity and the equality case}\label{sec:capacity}
+Work in the tensor product of the $X$ eigenbases, called the Fourier basis.
+Its labels are $s\in\F_2^{n-1}$. At label $s$ the eigenvalues of the $n$ errors
+are the entries of the real column
+\[
+ a_s=(1,(-1)^{s_1},\ldots,(-1)^{s_{n-1}})^T.
+\]
+For an encoding isometry $V$ with range $Q$, the Knill--Laflamme
+criterion \cite{KL} reads
+\begin{equation}\label{eq:kl}
+ V^* E_i E_j V=\Lambda_{ij} I_K,\qquad 0\le i,j<n.
+\end{equation}
+The commuting Hermitian errors make $\Lambda$ real symmetric with unit
+diagonal. Concatenating the $n$ matrices $E_i V$ gives a matrix $M$ with
+$M^*M=\Lambda\otimes I_K$. In particular $\Lambda$ is positive semidefinite.
+Every extension has the same $\Lambda$, by restriction to $Q$.
+
+\begin{lemma}\label{lem:bound}
+Write $d=\rank\Lambda$. Then $dK\le2^{d-1}$ and $K\le A$.
+If $K\ge A-1$ then $d=n$. If $K=A$ then $\Lambda=I_n$.
+\end{lemma}
+\begin{proof}
+For each real $c\in\ker\Lambda$, the matrix $\sum c_i E_i V$ vanishes by
+its squared norm. Every nonzero row of $V$ therefore has $a_s$ in the same
+$d$-dimensional subspace $(\ker\Lambda)^\perp$. On that subspace one can
+choose $d$ independent coordinate functionals including the first, since
+the first is nonzero there. Their values determine $a_s$, leaving at most
+$2^{d-1}$ choices. The rows of $M$ have the same support. Thus
+$dK=\rank M\le2^{d-1}$. The ratio $2^{d-1}/d$ is nondecreasing, and
+$2^{n-2}/(n-1)<A-1$ in the stated range.
+
+When $d=n$, put $P=VV^*$ and $H^\Lambda_{sr}=a_s^T\Lambda^{-1}a_r$.
+The orthogonal projector onto the span of all error images is
+\[
+ M(\Lambda^{-1}\otimes I_K)M^*=H^\Lambda\circ P ,
+\]
+where $\circ$ denotes entrywise multiplication. Its diagonal is at most one.
+Cauchy--Schwarz applied to $\Lambda^{1/2}a_s$ and $\Lambda^{-1/2}a_s$
+gives
+\[
+ K\le\sum_s\frac1{H^\Lambda_{ss}}
+ \le\frac1{n^2}\sum_s a_s^T\Lambda a_s=A,
+\]
+since $\sum_s a_s a_s^T=N I_n$ and $\Tr\Lambda=n$.
+At equality every $a_s$ is an eigenvector of $\Lambda$. Neighbors of the
+binary cube have inner product $n-2\ne0$, hence equal eigenvalues.
+Connectivity and spanning give $\Lambda=I_n$.
+\end{proof}
+The Walsh partition below attains the bound. The argument also works at
+$n=8$, which we use solely to illustrate the completion test.
+
+\clearpage
+\section{Two ways to certify maximality}\label{sec:blocks}
+Identify a Fourier label with its sign row $a_s^T$. Suppose we partition
+all labels into blocks $B$ satisfying
+\begin{equation}\label{eq:oa}
+ \sum_{s\in B}a_s a_s^T=|B| I_n .
+\end{equation}
+After deleting the constant coordinate these are binary orthogonal arrays of
+strength two. For each block take one normalized column
+\[
+ q_B=|B|^{-1/2}\sum_{s\in B}\ket{s}_X .
+\]
+Their span satisfies \eqref{eq:kl} with $\Lambda=I_n$ by disjointness and
+\eqref{eq:oa}. A diagonal unitary in this basis preserves every error and
+carries extensions bijectively to extensions. Change the phase of a single
+Fourier label to $i$. Every computational basis vector has nonzero Fourier
+entries with ratios in $\{1,-1\}$. On the changed block a vector with no
+zero entries has a nonreal ratio, excluding all computational basis vectors.
+All blocks used below have at least two elements.
+
+\begin{lemma}\label{lem:span}
+If on every block the matrices $a_s a_s^T$ are linearly independent,
+the code is maximal. Equivalently, this independence says
+$\Span\{E_iE_j Q:0\le i,j<n\}=\mathbb C^N$ for this block construction.
+\end{lemma}
+\begin{proof}
+A new direction $z$ orthogonal to $Q$ in an extension must obey
+$\langle E_i E_j q_B,z\rangle=0$ for all $i,j,B$ by \eqref{eq:kl}.
+On each block these equations say $\sum_{s\in B}z_s a_s a_s^T=0$.
+Their common kernel is exactly the orthogonal complement of the indicated
+span, before any phase change. The unitary transports the span as well.
+\end{proof}
+
+For $|B|=n$, the rows form an orthogonal basis, so independence follows
+by evaluating a relation on each row. For $|B|=2n$ we have a graph test.
+Join distinct $s,r$ if $H_{sr}=a_s^Ta_r\ne0$.
+
+\begin{lemma}\label{lem:gram}
+For a block of size $2n$ satisfying \eqref{eq:oa}, the dimension of the
+space of linear relations among its outer products equals the number
+of bipartite components of this graph.
+\end{lemma}
+\begin{proof}
+Put $G=H_{B,B}/n$. Then $G^2=2G$ and $G_{ss}=1$. Thus the weights
+$G_{sr}^2$ off the diagonal sum to one at each vertex. The Gram matrix
+of the outer products divided by $n$ each is $G\circ G$. Its quadratic form is
+\[
+ z^*(G\circ G)z=\sum_{\{s,r\},\,s\ne r} G_{sr}^2 |z_s+z_r|^2 ,
+\]
+with each unordered pair counted once. The kernel consists of scalars
+alternating along edges, necessarily zero on any component with an odd cycle.
+\end{proof}
+
+\clearpage
+\section{A switch on five Walsh cosets}\label{sec:switch}
+We construct the missing dimension $K=A-1$ first. Write $n=16$ for
+the seed. Number the sign coordinates by $x\in\F_2^4$, with $x=0$ first,
+and identify a binary vector with the integer having those four bits.
+A row is the sign function $(-1)^{f(x)}$ for a mask $f$ with $f(0)=0$.
+All additions of masks or labels are binary. Put
+\[
+ w_a(x)=a\cdot x,\qquad \chi_a=(-1)^{w_a},\qquad
+ \wal=\{w_a:0\le a<16\}.
+\]
+Each coset $g+\wal$ gives 16 mutually orthogonal sign rows. This observation
+for arbitrary $t$ gives the maximum code of dimension $A$ by taking all cosets.
+
+\subsection{Exchange two pairs of four rows}
+In the following display products are pointwise binary products. Define
+\[
+ \begin{split}
+ g_1=w_1 w_2,\quad g_2=w_1w_4,\quad g_3=0,\qquad
+ h_2=w_4w_{10},\quad h_3=w_1w_8,\\
+ g_4=g_2+h_2,\qquad g_5=h_3 .
+ \end{split}
+\]
+The five tags have distinct quadratic parts, so their cosets are disjoint.
+Let $R_j(a)$ denote the row indexed by $a$ in the $j$th coset, initially with
+mask $g_j+w_a$. Exchange the corresponding rows as follows and denote the
+result by $R'_j(a)$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Cosets & Indices exchanged & Mask difference\\
+\midrule
+$2,4$ & $L_2=\{0,4,10,14\}$ & $h_2$\\
+$3,5$ & $L_3=\{0,1,8,9\}$ & $h_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For independent $p,q$ the sign multiplier
+\[
+ (-1)^{w_pw_q}=(1+\chi_p+\chi_q-\chi_{p+q})/2
+\]
+preserves the span of the Walsh rows on every affine translate of
+$\langle p,q\rangle$. It is unitary. The same holds after multiplying all
+rows by a common sign function. Thus both exchanges preserve each affected
+orthogonal basis. These are instances of switching a closed quadruple
+\cite[Prop.~3.2]{Orrick}, with the other coset supplying the switched rows.
+
+\subsection{Form a new basis}
+Take from the first three switched bases, respectively, the index sets
+\[
+ S_1=\{0,1,2,3\},\quad S_2=\{8,9,12,13\},\quad
+ S_3=\F_2^4\setminus(S_1\cup S_2).
+\]
+None of these selected rows was exchanged. Indeed $S_2\cap L_2$ and
+$S_3\cap L_3$ are empty. The first multiplier preserves the span on $S_1$,
+the second preserves that on $S_2=8+\langle1,4\rangle$, and the third is
+constant. The three spans are mutually orthogonal and exhaust all 16 dimensions.
+
+\clearpage
+\section{Why no complex direction fits}\label{sec:triangle}
+Keep the new basis and the fourth and fifth switched bases. Let $T$ be
+the 32 rows left over from the first three. Subtracting the sum
+\eqref{eq:oa} for the selected basis from the three original sums gives
+$\sum_{s\in T}a_sa_s^T=32 I_{16}$.
+In $T$ consider the rows
+\[
+ R'_1(8),\quad R'_2(0),\quad R'_3(8).
+\]
+For a mask $f$ encode its truth table by $\sum_{x=0}^{15}2^x f(x)$.
+In this order the masks and the corresponding Gram matrix are
+\[
+ (30600,36960,21760),\qquad
+ \begin{pmatrix}16&-4&8\\-4&16&4\\8&4&16\end{pmatrix}.
+\]
+These entries can be checked by subtracting twice the Hamming distance
+from 16. In particular all three edges are present.
+
+\begin{lemma}\label{lem:triangle}
+A partition as in \eqref{eq:oa} with one block $T$ of size $2n$ and
+all other blocks of size $n$ is unextendible if the graph on $T$ contains
+any odd cycle.
+\end{lemma}
+\begin{proof}
+Such a code has dimension $A-1$. Before changing phases, an extension
+would add a unit column $\phi$ orthogonal to the old code. By restriction,
+$\Lambda=I_n$ in the extension, whose error images fill $\mathbb C^N$.
+Writing $P$ for the old projector gives
+\[
+ H\circ(P+\phi\phi^*)=I_N,\qquad H_{sr}=a_s^Ta_r.
+\]
+For $s\in T$, $P_{ss}=1/(2n)$, so $|\phi_s|^2=1/(2n)$. On every edge
+inside $T$ one has $\phi_s\overline{\phi_r}=-1/(2n)$, since
+$P_{sr}=1/(2n)$. The phases would have to be opposite on each edge.
+An odd cycle makes this impossible.
+\end{proof}
+
+\subsection{Lift to every larger Hamming length}
+Index the coordinates by $(x,y)\in\F_2^4\times\F_2^{t-4}$.
+Extend each tag as a function of $x$ alone. Replace every seed row $r(x)$
+by all $r(x)(-1)^{b\cdot y}$ with $b\in\F_2^{t-4}$.
+The five lifted cosets are disjoint because their differences still have
+nonzero quadratic parts. Each of the four resulting blocks is the tensor
+product with a Walsh basis, preserving \eqref{eq:oa}. The three rows with
+$b=0$ have their Gram matrix multiplied by $2^{t-4}$.
+Leave every other coset unchanged. There are $A-2$ blocks of size $n$ and
+one of size $2n$. Lemma~\ref{lem:triangle} proves the required obstruction
+uniformly in $t$, without any connectivity assumption or finite search.
+
+\clearpage
+\section{A partition with four local choices}\label{sec:templates}
+We now handle every dimension in Theorem~\ref{th:main} except $A-1$.
+
+\subsection{The character test}
+Let $G$ be a binary vector space and let $C\subset G^*$ consist of $n$
+distinct linear forms including zero, placed first. Form sign rows
+$((-1)^{c(z)})_{c\in C}$ for $z\in G$. Suppose
+\begin{equation}\label{eq:sum}
+ C+C=G^* .
+\end{equation}
+Then $C$ spans the dual, so the rows are distinct. The columns are orthogonal
+by the character sum over $G$, giving \eqref{eq:oa}. The coordinate
+products of the rows, viewed as functions of $z$, are the characters
+of $C+C$. They span every function on $G$ by \eqref{eq:sum}, proving
+the independence in Lemma~\ref{lem:span}. This argument also applies on an
+affine flat if the restricted forms are distinct and their pair sums exhaust
+the dual of its direction space. A translate only changes fixed column signs.
+
+\subsection{One subgroup of order \texorpdfstring{$8n$}{8n}}
+Write $m=n/2$, $U=\F_2^{t-1}$ and $Y=\F_2^4$ with ordered basis
+$e,u,v,w$. Number the $n$ sign coordinates by $(a,b)\in U\times\F_2$,
+starting with $(0,0)$. Interpret four-bit strings below as tuples of
+coefficients in the indicated order. Define
+\[
+ d_0=1011,\quad d_1=1100,\quad d_2=1110,\quad d_3=1101,\qquad
+ d_a=1111\quad(a\ge4).
+\]
+As before the indices in $U$ are read as binary integers. For $(x,y)\in U\times Y$ take
+\[
+ r(x,y)_{a,b}=(-1)^{a\cdot x+b\,d_a\cdot y}.
+\]
+These rows form a subgroup $\Omega$ under entrywise sign multiplication.
+The $b=0$ positions recover $x$, and the $d_a$ span the four-dimensional dual
+(the differences $d_1+d_2$ and $d_1+d_3$ give the last two coordinates).
+Thus $|\Omega|=16m=8n$.
+
+\subsection{Allowed lines and planes}
+Keep all $x$ and let $y$ range over a translate of any one of
+\[
+ L=\langle e\rangle,\quad P_1=\langle u,v\rangle,\quad
+ P_2=\langle u,w\rangle,\quad P_3=\langle u,e+v+w\rangle .
+\]
+On $L$ every $d_a$ restricts to 1, giving every character of $U\times L$.
+On each listed plane the restrictions of $d_0$ and $d_h$ for $h\ne0$
+are $(0,1)$ and $(1,*)$, respectively. Both values of the star occur.
+All $n$ coordinate forms are distinct. Pair sums with first component zero
+give zero and the three nonzero restrictions by using the same $a$ twice.
+For first component $h\ne0$, take indices $0,h$. The two independent
+restrictions give all four second components by varying the two $b$ values.
+This proves \eqref{eq:sum} for every allowed flat.
+
+\clearpage
+\section{Filling the interval}\label{sec:interval}
+Each line gives a block of size $n$ and each plane gives one of size $2n$.
+Partition $Y$ by any row of the following table. Here $z+L$ denotes the
+two-point line through $z$ with direction $e$.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{cll}
+\toprule
+Blocks & Planes & Lines\\
+\midrule
+8 & none & all translates of $L$\\
+6 & $P_1,\ e+P_1$ & all $L$-lines in $w+\langle e,u,v\rangle$\\
+5 & $P_1,\ e+P_2,\ e+v+P_3$ & $v+w+L,\ u+v+w+L$\\
+4 & all translates of $P_1$ & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the five-block row, represent $e,u,v,w$ by the integers $1,2,4,8$.
+The parts are
+\[
+ \{0,2,4,6\},\ \{1,3,9,11\},\ \{5,7,8,10\},\ \{12,13\},\ \{14,15\}.
+\]
+The other rows partition by parallel classes or by the two halves of $Y$.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+There are $M=A/8$ cosets of $\Omega$ in the normalized sign cube.
+Choose a table row independently on each coset. By Lemma~\ref{lem:span}
+and the character test the resulting code is maximal. Its dimension is
+$A$ less the sum of $M$ numbers chosen from $\{0,2,3,4\}$. The attainable
+sums are $\{0\}\cup[2,4M]_{\mathbb Z}$. Indeed the formula holds at $M=1$,
+and adding $0,2,3,4$ to the existing integer interval covers the next
+one with no gap. The only missing deficit is 1, supplied in
+Section~\ref{sec:triangle}. The single phase change of Section~\ref{sec:blocks}
+proves the last assertion.
+\end{proof}
+
+\subsection{A smaller maximal code and a bound for the span condition}
+On $G=U\times U$ identify the group and its dual by the dot product. Take
+the $n$ forms
+\[
+ C=(U\times\{0\})\cup(\{0\}\times U)\cup\{(1,1)\}.
+\]
+The two axes alone give every pair sum. Thus cosets of this row subgroup
+realize maximal dimension $N/m^2=4N/n^2$, for example 512 at 15 qubits.
+For any code satisfying the full-span condition in Lemma~\ref{lem:span},
+\[
+ K\ge\left\lceil N/(1+\tbinom n2)\right\rceil
+\]
+by counting the distinct products $E_i E_j$. The example is within a factor
+two of this bound. The bound concerns the span condition only.
+For instance the line of a single simultaneous eigenstate of all errors is maximal
+because its eigenvalues fix a one-dimensional joint eigenspace.
+
+\clearpage
+\section{Which hyperplanes actually extend?}\label{sec:test}
+The construction gave a short obstruction. Here is a necessary and sufficient
+test without any assumption on coordinates, phases or how the code was built.
+Let $K=A-1$. If $\Lambda\ne I_n$, restriction and Lemma~\ref{lem:bound}
+already rule out extension. Otherwise use the Fourier matrix entries
+\[
+ H_{sr}=n-2\dist(s,r),\qquad R=I_N-H\circ P,\qquad
+ p_s=R_{ss}/n .
+\]
+The projector calculation in Section~\ref{sec:capacity} makes $R$ an orthogonal
+projector of rank $n$. In particular the $p_s$ are nonnegative and sum to one.
+On $S=\{s:p_s>0\}$ join distinct $s,r$ when $H_{sr}\ne0$.
+
+\begin{theorem}\label{th:criterion}
+With $\Lambda=I_n$, completion is possible precisely when on each oriented
+edge the value
+\[
+ \gamma_{sr}=\frac{R_{sr}}{H_{sr}\sqrt{p_s p_r}}
+\]
+has modulus one and the product of these values around each cycle is one.
+When possible, the distinct extensions are parametrized by a torus of
+dimension $c-1$, where $c$ is the number of connected components on $S$.
+\end{theorem}
+\begin{proof}
+Completion by a unit column $\phi$ perpendicular to $Q$ forces
+\begin{equation}\label{eq:factor}
+ R=H\circ(\phi\phi^*).
+\end{equation}
+Conversely, the right side is the sum of the $n$ outer products of
+$E_i\phi$. If it equals a rank-$n$ orthogonal projector, the $n$ columns
+are orthonormal, as all their singular values are one. They are
+orthogonal to all old error images by the definition of $R$. They give
+a completion by \eqref{eq:kl}.
+
+On the diagonal, \eqref{eq:factor} requires $|\phi_s|^2=p_s$. Outside $S$
+the corresponding rows and columns of $R$ vanish by positivity. At off-diagonal
+zeros of $H$, the defining formula for $R$ gives zero as well.
+Thus the remaining conditions on $\phi_s=\sqrt{p_s}\eta_s$ are exactly
+$\gamma_{sr}=\eta_s\overline{\eta_r}$ for unit phases. Propagate the phases
+along a spanning forest. Every other edge is consistent precisely when
+its fundamental cycle has product one. There is one free phase per component.
+The additional line in $Q^\perp$ determines the extension and is determined
+by it, so only the common phase is redundant.
+\end{proof}
+
+In the switched example $S=T$ and every edge prescribes $-1$. A triangle
+fails the cycle test even though every prescribed modulus is correct.
+This is why testing only diagonal weights, or the absolute values of all
+entries, cannot decide completion.
+
+\clearpage
+\section{A family in which completion always works}\label{sec:paired}
+There is a complementary positive result. Append a parity bit to each
+computational string to get an even word of length $n$. Partition these
+coordinates into $m=n/2$ pairs and write the two halves as $(a,b)$.
+Let $F$ be any even binary code of length $m$ with minimum distance at
+least four and size $2^{m-1}/m$, such as an extended Hamming code.
+Define the coordinate subspace
+\[
+ \HH_F=\Span\{\ket{a,a+y}:a\in\F_2^m,\ y\in F\}.
+\]
+Here the appended coordinate is just a label, with no extra physical qubit.
+The dimension of $\HH_F$ is $2^m|F|=2A$.
+
+\begin{theorem}\label{th:paired}
+Every $(A-1)$-dimensional correcting subspace of $\HH_F$ has an
+$A$-dimensional correcting extension in $\HH_F$. The set of such extensions
+inside $\HH_F$ is a singleton or a circle. No basis vector is required to
+lie in the initial code.
+\end{theorem}
+\begin{proof}[Proof of Theorem~\ref{th:paired}, reduction to a hyperplane problem]
+In the even labels, the nonidentity products $E_iE_j$ implement precisely
+the two-coordinate flips, including those involving the parity coordinate.
+A flip in two different pairs changes $y$ in two positions and leaves the
+allowed set, so its compression to $\HH_F$ is zero. A flip within pair $i$
+toggles $a_i$. Fourier transform in $a$ gives commuting sign operators
+$D_1,\ldots,D_m$, with each joint pattern occurring $|F|$ times.
+The correction conditions are precisely that each $D_i$ compress to
+a scalar $\lambda_i$ on the code.
+
+Split according to $D_1$. Both halves have dimension $A$. Relabel the
+negative half by negating all remaining signs, so $D_i=T_i\oplus(-T_i)$
+for $i\ge2$. Put $p=(1+\lambda_1)/2$ and $q=1-p$. The two blocks
+of the encoding isometry have squared Gram matrices $p I$ and $q I$.
+Neither can be zero. Otherwise the code is a hyperplane in one half,
+meeting both eigenspaces of $T_2$ nontrivially, impossible for a scalar
+compression. Hence the blocks are $\sqrt p\,U$ and $\sqrt q\,V$ for
+isometries $U,V$ from dimension $A-1$ to $A$.
+
+Write $A_i=U^*T_iU$ and $B_i=V^*T_iV$ for $i\ge2$. The equation is
+\[
+ p A_i=q B_i+\lambda_i I.
+\]
+The largest and smallest eigenvalues of both compressions are $1,-1$
+because both sign eigenspaces have dimension $A/2>1$. Comparing the two
+extremes gives $p=q=1/2$, all $\lambda_i=0$, and $A_i=B_i$.
+Thus it remains to complete two matching hyperplane compressions.
+\end{proof}
+\vspace{-1ex}
+\noindent Lemma~\ref{lem:match} supplies this last step, including the number of choices.
+
+\clearpage
+\section{Matching the two missing columns}\label{sec:columns}
+\begin{lemma}\label{lem:match}
+Let the $T_i$ ($i=2,\ldots,m$) be commuting Hermitian involutions on a finite-dimensional
+complex space. If $U,V$ are hyperplane isometries with identical
+compressions $A_i$, their unitary completions can be made to have identical
+compressions on the full space. The relative phase of the two new columns
+is unique unless every $T_i$ preserves $\im U$, when it is arbitrary.
+\end{lemma}
+\begin{proof}
+Choose unit normals $u,v$ and write the full matrices in the respective
+bases as
+\[
+ \begin{pmatrix}A_i&x_i\\x_i^*&c_i\end{pmatrix},
+ \qquad
+ \begin{pmatrix}A_i&y_i\\y_i^*&c_i\end{pmatrix}.
+\]
+The lower diagonal entries agree by the trace. Squaring gives
+$x_i x_i^*=I-A_i^2=y_i y_i^*$. For $x_i\ne0$, write $y_i=\rho_i x_i$
+with $|\rho_i|=1$. We need a common value of $\rho_i$.
+
+If $x_i,x_j$ are independent, subtracting the upper left blocks of
+the two commutator identities gives
+\[
+ (1-\rho_i\overline{\rho_j})x_i x_j^*
+   =(1-\rho_j\overline{\rho_i})x_j x_i^* .
+\]
+Distinct ranges force both coefficients to vanish. If the $x_i$ span
+at least two dimensions, comparison with an independent direction connects
+any two nonzero vectors. If every $x_i$ vanishes the assertion is immediate.
+
+Suppose their span has dimension one. Then $\Span\{u,T_i u: i\ge2\}$
+has dimension two. Decompose $u$ into its nonzero joint sign components
+$u_\sigma$. This dimension equals the rank of the rows $(1,\sigma)$ for
+these components, by their orthogonality. Rank two permits at most two
+distinct rows by the coordinate projection argument of Lemma~\ref{lem:bound}.
+There are exactly two, say $\sigma,\tau$. The same reasoning applies to $v$.
+
+For each joint mode $\xi$ the dimension of
+$\bigcap_i\ker(A_i-\xi_i I)$ equals the full joint multiplicity minus one
+if the normal has a nonzero component there, and the full multiplicity otherwise.
+Indeed attaining an extremal sign in a compression forces the lifted
+vector to belong to that sign eigenspace. Thus both normals use the same
+two modes. Now $x_i=(\sigma_i-\tau_i)U^*u_\sigma$ and
+$y_i=(\sigma_i-\tau_i)V^*v_\sigma$, giving a common relative phase.
+\end{proof}
+
+\noindent\emph{Conclusion of Theorem~\ref{th:paired}.}
+Append the matched normals scaled by $1/\sqrt2$ to the two blocks.
+Conversely any new orthogonal unit column in an extension must have equally
+long halves orthogonal to $\im U,\im V$ by the identity and $D_1$ conditions.
+It therefore has exactly this form. Distinct relative phases give distinct
+lines in the old orthogonal complement, as claimed. \hfill$\square$
+
+\clearpage
+\section{Reproduction and prior work}\label{sec:audit}
+\paragraph{Exact checks.}
+The proofs do not require a computer. Four small standard-library Python
+programs accompany the manuscript. Run them with assertions enabled, in
+the following order.
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.65\linewidth}@{}}
+\toprule
+Program & What is checked\\
+\midrule
+\sfile{codimension_defect.py} & Partitions all 32,768 labels, checks 245,640
+off-diagonal moments and exports the four modified blocks.\\[3pt]
+\sfile{codimension_audit.py} & Reads only these blocks from the certificate.
+Recovers the untouched cosets by normalizing four coordinates. Checks
+the ranks $16,16,16,32$ modulo 3, all four local templates and the 64-row
+example. A nonzero minor modulo 3 is nonzero over $\mathbb C$.\\[3pt]
+\sfile{codimension_spectrum.py} & Tests character coverage for $4\le t\le10$,
+lifts for $4\le t\le9$ and sums of up to 256 local deficits.\\[3pt]
+\sfile{codimension_residual.py} & Tests five hyperplanes of a 7-qubit example
+with $F=\{0000,1111\}$. The component counts in Theorem~\ref{th:criterion}
+are $2,8,1,1,1$. The test allows extensions outside $\HH_F$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Scope and attribution.}
+The scalar compression criterion is due to Knill and Laflamme \cite{KL}.
+Orthogonal partitions have been used for quantum codes \cite{Yan}, and
+outer-product independence is related to uniqueness of frame scalings
+\cite{CC}. The switch uses a standard Hadamard operation \cite{Orrick}.
+The sum condition \eqref{eq:sum} has a familiar coding interpretation.
+Using the nonzero forms as parity-check columns, all syndromes require
+at most two columns, the covering-radius setting of \cite{DMPW}.
+Our arguments concern maximality against arbitrary complex extensions
+for the specified commuting errors. We give the five-coset arrangement,
+the varying block partitions and the completion arguments explicitly.
+No claim of literature priority, external
+review or formal verification is made.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{KL} E. Knill and R. Laflamme.
+\paper{quant-ph/9604034}{A theory of quantum error-correcting codes}.
+Theorem 3.2, preprint (1996).
+\bibitem{Orrick} W. P. Orrick.
+\paper{math/0507515}{Switching operations for Hadamard matrices}.
+Section 3.2, preprint (2005).
+\bibitem{Yan} R. Yan, S. Pang, M. Chen and F. Yang.
+\href{https://doi.org/10.3390/e25040680}{Quantum error-correcting codes based on orthogonal arrays}.
+Entropy 25, 680 (2023).
+\bibitem{CC} J. Cahill and X. Chen.
+\paper{1301.7292}{A note on scalable frames}. Preprint (2013).
+\bibitem{DMPW} A. A. Davydov, S. Marcugini, F. Pambianco and S. Wu.
+\paper{2609.16078}{Further results on binary linear covering codes and saturating sets
+in projective spaces}. Version 2 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

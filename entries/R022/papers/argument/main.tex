@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R022. An integer supremum missed at every finite copy count},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R022}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Pauli graphs and coloring\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R022}{R022}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}An integer supremum missed at every finite copy count\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+For amplitudes (12,5)/13 and threshold 120 times 119 divided by \(169^{2},\allowbreak\) let \(L\ge1\) be the copy count and set \(m=\lfloor L/2\rfloor\). The fractional chromatic number is \(4(2m+1)/\allowbreak (2m+2),\allowbreak\) strictly below four for every finite \(L\).
+\end{abstract}
+\noindent\textbf{Keywords.} pauli graphs and coloring, the finite-length deficit.\par\medskip
+\phantomsection\label{sec:argument-1}
+\subsection*{\raggedright\color{ink}A limit of four with strict inequality at every finite copy number}
+Fix a qubit state with \(|\langle X\rangle |=a\ge b=|\langle Z\rangle |>0,\allowbreak \langle Y\rangle =0\) and \(a<1\). Assume \(\max (a^{3},\allowbreak b^{2})<t\le ab.\) A mixed example is \(\rho =(I+2X/\allowbreak 3+Z/\allowbreak 2)/\allowbreak 2\) with \(t=1/\allowbreak 3.\) A pure example with rational amplitudes is \(\psi =(12|0\rangle +5|1\rangle )/\allowbreak 13\) with \(t=(120\cdot 119)/\allowbreak 169^{2}.\) Both satisfy these inequalities.\par
+On \(L\) identical independent copies form \(G_L\) from the phase-free Pauli strings \(P\) satisfying \(\lvert\operatorname{tr}(\rho^{\otimes L}P)\rvert\ge t\). Adjacency means anticommutation. Apart from the identity, the allowed strings are \(X_i,Z_i,X_iX_j,X_iZ_j\), where the two-site terms have \(i\ne j\). Put \(m=\lfloor L/2\rfloor\).\par
+\paragraph{Theorem.} For every \(L\ge1\) the fractional chromatic number is
+\[
+ \chi_f(G_L)=\frac{4(2m+1)}{2m+2}.
+\]
+The first seven values are \(2,3,3,10/3,10/3,7/2,7/2\). The limit is four. We later exhibit infinitely many rational thresholds with distinct integer limits.\par
+\paragraph{Upper bound.} For \(L=1\) the two nonidentity vertices are adjacent, giving value two. For \(L\ge2\), choose a uniformly random \(x\)-subset of the sites for \(X\) measurements and use \(Z\) elsewhere. All compatible strings commute. For distinct sites the conditional inclusion probabilities are
+\[
+ p_{XX}(x)=\frac{x(x-1)}{L(L-1)},\qquad
+ p_{XZ}(x)=\frac{x(L-x)}{L(L-1)}.
+\]
+For odd \(L\ge3\) take \(x=(L+1)/2\), giving common probability \((L+1)/(4L)\). For \(L=2m\), choose \(x=m+1\) with probability \(m/(2m+1)\) and \(x=m\) otherwise. Averaging gives \((L+2)/(4(L+1))\) for both types. The inclusion event of each singleton contains that of a corresponding pair. Scaling the resulting distribution by the reciprocal of the common probability gives the claimed upper bound.\par
+\paragraph{Directed cuts and commuting sets.} Represent \(X_iZ_j\) by the arc \(i\to j\). Two arcs conflict precisely when they form a directed path on three distinct sites. Reciprocal arcs commute because their two local anticommutations cancel. In a commuting family, a site with incoming and outgoing arcs must therefore belong to an isolated directed two-cycle. Remove all \(k\) such cycles. If \(s\) remaining sites have indegree zero, every remaining arc goes from one of those \(s\) sites to one of the other \(L-2k-s\). Thus the family contains at most \(s(L-2k-s)+2k\) arcs. An \(X_iX_j\) term conflicts with every arc ending at \(i\) or \(j\), so at most \(\binom{s}{2}\) such terms can occur.\par
+For nonnegative weights of total mass \(W\), suppose every independent set has weight at most \(A>0\). Multiply each covering constraint by the corresponding vertex weight and sum. Each independent set contributes at most \(A\) per unit of cover weight, so \(\chi_f\ge W/A\).\par
+\paragraph{Odd \(L\ge3\).} Assign unit weight to the arcs and zero to all other vertices. If \(s\ge1\), the number of arcs is at most \(s(L-s)+2k(1-s)\le\lfloor L^2/4\rfloor\). For \(s=0\), there are at most \(L-1\) arcs, again within this bound. Dividing the total weight \(L(L-1)\) by the bound gives \(4L/(L+1)\).\par
+\paragraph{Even \(L=2m\).} For \(m\ge2\) give each arc weight one and each unordered \(XX\) pair weight \(1/m\). All other weights vanish. For \(s\ge1\) each independent set has weight at most
+\[
+ s(2m-s)+\binom{s}{2}/m
+ = m^2+(m-1)/2-\frac{2m-1}{2m}(s-m)(s-m-1).
+\]
+The maximum over integer \(s\) occurs at \(m\) and \(m+1\). For \(s=0\) the weight is at most \(2m\), which is no larger. The total weight is \((2m+1)(2m-1)\). Division gives the matching lower bound \(4(L+1)/(L+2)\). At \(L=2\), the operators \(X_1X_2,X_1Z_2,Z_1\) form a three-clique, completing the proof.\par
+\phantomsection\label{sec:argument-2}
+\paragraph{Ordinary coloring.} For \(L\ge2\), the arc subgraph has chromatic number equal to the least positive \(k\) with \(L\le 2\binom{k-1}{\lfloor(k-1)/2\rfloor}\), by the arc-coloring result in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R000}{R000}. Here reciprocal arcs may share a color. For \(L\ge3\), the full threshold graph needs between \(k\) and \(k+1\) colors. Indeed, label pairs of sites by distinct middle-layer subsets of a \((k-1)\)-set, leaving at most one singleton group. For each coordinate use \(X\) on sites whose label contains it and \(Z\) elsewhere. These \(k-1\) settings cover all cross-group arcs and all singletons. The within-group reciprocal arcs form one commuting class, and one all-\(X\) setting covers the \(XX\) terms. Stirling's formula gives \(\log_2 L+\tfrac12\log_2\log_2 L+O(1)\) colors, whereas the fractional cost stays below four.\par
+\paragraph{Hardness for a specified subfamily.} Given a subset of the allowed observables, deciding whether it contains a commuting family of size at least a prescribed integer is NP-complete. Reduce from unweighted Max-Cut [4]. For each edge \(uv\) introduce two directed paths of length three, one from \(u\) to \(v\) and the other from \(v\) to \(u\), with distinct fresh internal vertices. Take the \(X_iZ_j\) terms of the resulting digraph. There are no reciprocal arcs, so commuting families are exactly the subsets of directed cuts. For the two paths, fixed endpoints on opposite sides allow two forward cut arcs in one direction and one in the other. Equal endpoint sides allow one on each path. No two consecutive arcs can both cross forward, and alternating sides attain the stated bounds when the endpoints differ. The internal vertices are private, so the optimum equals \(2|E|+\operatorname{MaxCut}(G)\). Pairwise commutation can be tested in polynomial time. This reduction concerns arbitrary input subsets. The preceding formula concerns the full threshold graph.\par
+\paragraph{Relation to shift graphs.} Simonyi and Tardos [3, Section 3] obtain \(\chi_f(S_m)=m(m-1)/\lfloor m^2/4\rfloor\) for the symmetric shift graph via vertex transitivity and a balanced cut. In that graph reciprocal arcs conflict. Here they commute, and the full threshold graph also contains \(XX\) pairs and singleton terms. The lower bound above takes those differences into account.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Infinitely many unattained integer suprema for the same qubit}
+For a fixed qubit state \(\rho\) and threshold \(t,\allowbreak\) take the unsigned Pauli strings with absolute expectation at least \(t\) on \(N\) copies of \(\rho .\) Join two strings if they anticommute. Denote the fractional chromatic number by \(\chi _{N}(t)\) and write \(F(t)=\operatorname{sup}_{N\ge 1}\allowbreak \chi _{N}(t).\) An independent set consists of pairwise commuting strings. Over distributions on independent sets, the greatest achievable minimum vertex inclusion probability is \(1/\allowbreak \chi _{N}(t).\)\par
+\par\medskip\noindent\textbf{Theorem.}\enspace Let \(B=3^3\cdot 7^{28}\). There is a fixed rational density matrix for which \(F(B^{-k})=B^k\) for every integer \(k\ge 1\). There is also a fixed pure state for which \(F(B^{-k})=B^{2k}\) for every \(k\ge 1\). In both cases the fractional chromatic number at each finite copy number is strictly below the indicated supremum.\par
+\paragraph{A criterion for the supremum.} Suppose exactly \(r\in\{2,3\}\) single-qubit Pauli axes have nonzero absolute expectations, each strictly less than one. At a positive threshold, only finitely many types \(\tau=(\tau_1,\ldots,\tau_r)\) are feasible, where \(\tau_i\) counts occurrences of axis \(i\). Write \(m_\tau(p)=\prod_i p_i^{\tau_i}\). Choose a feasible type \(\nu\) with positive integer components, put \(m=\sum_i\nu_i\) and \(p_i=\nu_i/m\), and suppose \(c=m_\nu(p)\) is the unique minimum of \(m_\tau(p)\) over the feasible types.\par
+Choose axes independently at all sites with distribution \(p\). The commuting set of strings compatible with the chosen axes, allowing the identity at each site, contains a given string of type \(\tau\) with probability \(m_\tau(p)\). Scaling this distribution by \(1/c\) gives a fractional coloring. Conversely, the dual moment bound supported on \(\nu\) gives \(F\ge 1/c\), since the weighted arithmetic-geometric mean inequality gives \(\prod_i q_i^{\nu_i}\le c\) whenever \(q_i\ge0\) and \(\sum_i q_i\le 1\). We give the direct counting proof as well.\par
+For \(N\ge m\), the orbit of type \(\nu\) contains \((N)_m/\prod_i\nu_i!\) strings, where \((N)_m=N(N-1)\cdots(N-m+1)\). In a pairwise commuting subfamily, fix a site and a string using axis \(a\) there. Any string using another nonidentity axis \(b\) at this site must anticommute locally with the fixed string at a second site. There are at most \(m-1\) choices of that site, at most \(r\) choices of its axis, and at most \(N^{m-2}\) placements of the remaining letters for fixed \(b\). Hence at most one axis at the original site can occur more than \(mrN^{m-2}\) times. Discard all strings using any less frequent axis at any site, retaining at most one designated axis per site. The number discarded is \(O_{m,r}(N^{m-1})\), a fraction \(O_{m,r}(1/N)\) of the orbit. If axis \(i\) is designated at \(Nq_i\) sites, the remaining fraction is at most
+\[
+ \frac{\prod_i\binom{Nq_i}{\nu_i}}{(N)_m/\prod_i\nu_i!}
+ \le\frac{N^m}{(N)_m}\prod_i q_i^{\nu_i}\le c+O_{m,r}(1/N).
+\]
+A fractional coloring must cover the whole orbit. Dividing the orbit size by the maximum size of a commuting subfamily and passing to the limit gives \(F\ge 1/c\).\par
+\paragraph{Strict inequality at finite copy number.} Take \(N\) divisible by \(m\) and partition the sites uniformly into classes of sizes \(Np_i\). Again allow the identity or the designated axis at each site. The inclusion probability of a string of type \(\tau\) is \(P_N(\tau)=\prod_i(Np_i)_{\tau_i}/(N)_{|\tau|}\). For fixed \(h\), expansion of \(\log((n)_h/n^h)\) gives \(-h(h-1)/(2n)+O_h(n^{-2})\). Thus
+\[
+ \log\frac{P_N(\nu)}c
+ =\frac{m(m-1)-\sum_i\nu_i(\nu_i-1)/p_i}{2N}+O(N^{-2})
+ =\frac{m(r-1)}{2N}+O(N^{-2}).
+\]
+The leading term is positive. The other finitely many feasible types have limiting inclusion probabilities strictly above \(c\). Thus \(\chi_N<1/c\) for every sufficiently large multiple of \(m\). Appending the identity preserves all commutation relations and expectations, so the graphs embed as induced subgraphs and \(\chi_N\) is nondecreasing. Comparing each \(N\) with a larger multiple proves the strict bound for all finite \(N\).\par
+\phantomsection\label{sec:argument-4}
+\paragraph{An integer supremum on three axes.} Set \(\nu=(1,27,56)\), \(m=84\), and \(p=(1/84,9/28,2/3)\). The rows of the following matrix list the valuations of \(1/p_i\) at \(2,3,7\), in that order.
+\[
+ A=\begin{pmatrix}2&1&1\\2&-2&1\\-1&1&0\end{pmatrix},
+ \qquad \det A=-3,\qquad \nu A=(0,3,28).
+\]
+Hence \(m_\nu(p)=B^{-1}\). Unique factorization and invertibility of \(A\) imply that distinct integer types yield distinct monomials. For the rational density matrix \(\rho=(I+p_1X+p_2Y+p_3Z)/2\), the squared Bloch norm is less than one because the positive \(p_i\) sum to one. A type \(\tau\) is feasible at \(B^{-k}\) if and only if \(m_\tau(p)\ge B^{-k}\). The unique tight type \(k\nu\) still has proportions \(p\), yielding the unattained supremum \(B^k\).\par
+The vector \((\sqrt{p_1},\sqrt{p_2},\sqrt{p_3})\) has unit length and therefore defines a pure state. For this state the absolute expectation is \(\sqrt{m_\tau(p)}\), so feasibility at the same threshold is equivalent to \(m_\tau(p)\ge B^{-2k}\). The unique tight type \(2k\nu\) gives the unattained supremum \(B^{2k}\).\par
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\paragraph{A two-axis pure state.} Take \((2|0\rangle+|1\rangle)/\sqrt{5}\), \(a=4/5\), \(b=3/5\), \(p=(16/25,9/25)\) and \(\nu=(16,9)\). At \(t_k=a^{16k}b^{9k}\), the unique tight type is \(k\nu\), since the valuations at two and three determine the two letter counts. Hence \(F(t_k)=t_k^{-2}\) is rational and unattained at every finite copy number. Multiple simultaneous tight types require further analysis. The arithmetic checks include the valuations of \(B\), the strict gain under fixed counts at \(N=840\) and finite graph examples.\par \par For Pauli matrices involving \(Y\), rational entries here mean that the real and imaginary parts are both rational. The covering parameter is fractional.\par
+\phantomsection\label{sec:argument-5}
+\paragraph{Uniform support bounds.} Let \(G\) be a nonempty finite one-site anticommutation graph with fractional chromatic number \(q\). Use words over \(V(G)\) and the identity, with at most \(k\) nonidentity positions. Two words conflict if they have an odd number of local conflicts. Sample a local independent set at each site independently from a normalized fractional coloring and allow the identity everywhere. Each word is included with probability at least \(q^{-k}\). Thus the fractional chromatic number is at most \(q^k\).\par
+For the reverse bound, place one site at each prefix of length less than \(k\) over \(V(G)\), using \(\sum_{j=0}^{k-1}|V(G)|^j\) sites. A leaf word places each successive letter at its preceding prefix and the identity elsewhere. Two distinct leaves have just one common site at which their letters differ, namely the prefix before their first disagreement. Their induced graph is the \(k\)-fold lexicographic power. Give each leaf the product of its letter weights from an optimal fractional-coloring dual on \(G\). Independent sets project to independent first letters, with independent suffix families in every fiber. Induction bounds their product weight by one. The total product weight is \(q^k\), so the upper bound is attained with this many sites, without assuming transitivity. For \(k=0\) the single identity has cost one.\par
+\phantomsection\label{sec:argument-6}
+\paragraph{Related constructions.} For three Pauli letters this prefix construction specializes to the ternary tree mapping [5] used by King et al. [6, proof of Theorem 26]. Stempin et al. [1] use lexicographic products to amplify Pauli threshold examples. The finite-copy cut argument above is independent of the limiting moment formula. Its even case uses the two adjacent integers around the quadratic vertex \(m+1/2\).\par
+\phantomsection\label{sec:argument-7}
+\paragraph{Joint measurement interpretation.}
+On \(n\) qubits, each directed arc \(i\to j\) corresponds to the observable \(X_{i}Z_{j}\). When two directed arcs meet head to tail at one vertex and have three distinct endpoints, the two operators anticommute at exactly one point; two reciprocal arcs instead anticommute at two positions, so their observables commute. Therefore, \(c(n)\) is the minimum number of groups in a partition of the observables such that any two members of each group commute and can be measured together. General common measurements are allowed here. \(d(n)\) additionally requires that any non-identity site permutation will change the color of the groups.\par\par Each group may contain any number of pairwise commuting observables. For four sites use one group for the two reciprocal pairs on \(12\) and \(34\), a second for the cut from \(\{1,2\}\) to \(\{3,4\}\), and a third for the reverse cut.
+On the fixed rational amplitude pure state \((12|0\rangle +5|1\rangle )/\allowbreak 13,\allowbreak\) the range is extended to all absolute Pauli expectations that exceed or equal the threshold \(120\cdot 119/\allowbreak 169^{2},\allowbreak\) and probabilistic mixture measurements are allowed. At this point, the fractional chromatic number of \(L\) copies is precisely \(4(2m+1)/\allowbreak (2m+2)\) and \(m=\lfloor L/\allowbreak 2\rfloor .\) The limit is an integer 4, and each finite number of copies is strictly less than it. For another fixed pure state, infinitely many rational thresholds yield distinct integer limits, each unattainable at any finite copy count.\par
+\section*{References}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Jędrzej Stempin, Santiago Llorens, Felix Huber. \emph{Counterexamples to the fractional coloring conjecture for triply efficient shadow tomography}. \url{https://arxiv.org/abs/2608.20113}
+\item Rafał Kalinowski, Monika Pilśniak, Magdalena Prorok. \emph{Distinguishing symmetric digraphs by proper arc-colourings of type I}. \url{https://home.agh.edu.pl/~pilsniak/56.pdf#page=8}
+\item Gábor Simonyi, Gábor Tardos. \emph{On directed local chromatic number, shift graphs, and Borsuk-like graphs}. \url{https://arxiv.org/abs/0906.2897}
+\item M. R. Garey, D. S. Johnson and L. Stockmeyer. \href{https://www.sciencedirect.com/science/article/pii/0304397576900591}{Some simplified NP-complete graph problems}. \emph{Theoretical Computer Science} 1 (1976), 237--267.
+\item Z. Jiang, A. Kalev, W. Mruczkiewicz and H. Neven. \href{https://arxiv.org/abs/1910.10746}{Optimal fermion-to-qubit mapping via ternary trees with applications to reduced quantum states learning}. \emph{Quantum} 4 (2020), 276.
+\item R. King, D. Gosset, R. Kothari and R. Babbush. \href{https://arxiv.org/pdf/2404.19211#page=26}{Triply efficient shadow tomography}, Theorem 26 and its proof.
+\end{enumerate}\endgroup
+\end{document}

@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm,top=23mm,bottom=22mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Two thresholds for parallel statistical security}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Parallel statistical security}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\un}{\mathrm{Unif}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\eqerr}{\varepsilon^{\mathrm{agree}}_{k,m}}
+\newcommand{\er}{\varepsilon_{k,m}}
+\newcommand{\Sim}{\mathsf{Sim}}
+\newcommand{\View}{\mathsf{View}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Two thresholds for parallel statistical security}\\[.8em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+Consider a randomized two-party function with binary inputs and four possible common outputs. We ask how well $k$ independent instances can be implemented with $m$ messages of unrestricted size against a passive observer of either party. The error is the largest total variation distance over inputs and over three real and ideal experiments. For a parameter $0<q<1$, the optimal error tends to $1/3$ whenever $kq^m$ tends to infinity and $kq^{2m}$ tends to zero. It tends to $1/2$ with an exponentially small gap in $kq^{2m}$ when the latter quantity diverges. Requiring the two real outputs always to agree changes the exponent to order $kq^m$ and eliminates the intermediate regime. The converse allows joint local processing of all inputs. The constructions use only private coins and give bounds for every input pair.
+\end{abstract}
+
+\section{The three experiments}
+
+Fix $0<a<1$, and put $q=(1-a)/(1+a)$ and $\eta=(1-a)/2$. An input pair consists of signs $s,t$. For $z=(x,y)$ define $r_x(s)=(1+sx)/2$ and $R_z=r_x\otimes r_y$. Our output alphabet and functionality are
+\[
+ H_s=(s,as),\qquad V_t=(-at,t),\qquad
+ \calT_a=\{H_+,H_-,V_+,V_-\},\qquad K(z\mid s,t)=R_z(s,t).
+\]
+On input $s,t$ the ideal functionality gives both parties the same label. Its only possibilities are $H_s$ and $V_t$, with probabilities $(1+ast)/2$ and $(1-ast)/2$. Under independent uniform inputs, the output is uniform and the input posterior given $z$ is $R_z$. Call $H_s$ a horizontal label and $V_t$ a vertical label. For vectors of labels we use the same notation $R_z$ for the product of the indicated posteriors, with party marginals $R_z^A,R_z^B$.
+
+Alice holds $A\in\{-1,1\}^k$ and Bob holds $B\in\{-1,1\}^k$. On these inputs the ideal output $Z$ follows the product channel. The real protocol has ordered transcript $T$ and local outputs $U,V\in\calT_a^k$. Either party may operate jointly on its entire string. They use independent private randomness of arbitrary bias, no setup and at most $m$ alternating messages of arbitrary length with a prescribed starter. A stopped branch may be padded by deterministic messages. All message spaces may be standard Borel. We allow no communication via timing.
+
+We use the environment of Basu, Amini Khorasgani, Maji and Nguyen (BKMN) \cite[Appendix G]{b22}. For each fixed pair of inputs consider the following three comparisons.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Corruption & Real observation & Ideal observation\\
+\midrule
+None & $(U,V)$ & $(Z,Z)$\\
+Alice & $(\View_A,V)$ & $(\Sim_A(A,Z),Z)$\\
+Bob & $(U,\View_B)$ & $(Z,\Sim_B(B,Z))$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The local view includes the local input, private tape, messages and local output. An input-dependent simulator may use only its own input and ideal output, and the same two simulators must work for all inputs. A randomized environment selecting inputs and corruption before the protocol is covered by conditioning on its choices. The error is the largest total variation distance, half the $L^1$ distance, over all inputs and rows. The basic experiment imposes no extra constraint that the simulated local output field equal the simulator's given ideal label. The two real output strings may disagree. Their probability of disagreement is charged by the first row.
+
+Write $\er$ for the infimum error over protocols and simulators and $\eqerr$ for the corresponding infimum when the two real outputs must agree almost surely on every input. All logarithms are natural.
+
+\begin{theorem}\label{th:main}
+Let $u=kq^m$ and $v=kq^{2m}$. There are $c,C>0$ depending only on $a$ such that, for all integers $k\ge1$ and $m\ge3$,
+\begin{align}
+ \max\left\{\frac{1-e^{-cu}}{3},\frac{1-e^{-cv}}{2}\right\}
+ &\le \er \le
+ \min\left\{Cu,\frac13+\frac13 e^{-c/v},\frac12-\frac1{32}e^{-Cv}\right\},
+ \label{eq:free}\\
+ \frac{1-e^{-cu}}{2}
+ &\le \eqerr \le \min\left\{Cu,\frac12-\frac1{32}e^{-Cu}\right\}.
+ \label{eq:agree}
+\end{align}
+The lower bounds hold for all $m\ge0$. The bounds in \eqref{eq:agree} also hold if one requires exact correctness of the real output pair, or if one requires at least one simulator's reported local output to equal the ideal label it receives.
+\end{theorem}
+
+Both errors have order $u$ for small $u$. If $u\to\infty$ and $v\to0$, they converge to $1/3$ and $1/2$, respectively. This occurs, for instance, when $m=\lfloor\theta \log k/\log(1/q)\rfloor$ with $1/2<\theta<1$. For $v\to\infty$ the gap $1/2-\er$ is $\exp[-\Theta_a(v)]$. Under agreement $1/2-\eqerr$ is $\exp[-\Theta_a(u)]$ for $u\to\infty$. We make no claim of exact constants in these exponents.
+
+\paragraph{Context.}
+BKMN \cite{b22,b23} develop posterior geometry for perfect secure computation and ask about statistical security at bounded interaction. Their later discussion \cite[pp.~13--14]{b25} also asks about the existence of randomized functions admitting statistical security without a bounded perfect protocol. For the example above the single-copy bounds give such a separation under a worst-case finite communication cap. The perfect protocol used to obtain the upper bounds terminates almost surely with unbounded worst-case length. The distinction between these stopping conditions matters. Data et al.\ \cite{data} study fixed-round interactive computation with asymptotic information privacy. Here the observer sees an individual private view and the other party's output, and our objective is uniform in all input strings. The arguments below include the posterior estimates needed for the converse.
+
+\section{An entropy bound for collective protocols}\label{sec:entropy}
+
+Let $P$ be any actual protocol law on independent uniform inputs $A,B$ and transcript $D$ of $n$ messages. In this section $\ell(D)\in\calT_a^k$ can be any transcript label. Write $\KL$ for relative entropy. We need the following estimate for an auxiliary law $W$ on the same variables. It need not be a protocol.
+
+\begin{lemma}\label{lem:posterior}
+There is $\kappa_a>0$ such that
+\[
+ \KL(W\Vert P)+\E_W\KL(W_{AB\mid D}\Vert R_{\ell(D)})
+                          \ \ge\ \kappa_a k q^n .
+\]
+\end{lemma}
+
+We first prove a one-coordinate geometric estimate. Under $P$, the two parties' private states, including their inputs and tapes, are conditionally independent given any public history. Initially they are independent. An update conditions only one party given that history, which proves the induction. With a single pair of inputs the posterior means thus form a martingale in the square with just one coordinate changing at each step.
+
+\begin{lemma}\label{lem:geom}
+Let $Z_0=(0,0)$ and let $Z_j$ be such a martingale, with the direction of each update specified before it occurs. Put $d(z)=\min_{w\in\calT_a}\|z-w\|_\infty$. Then $\E d(Z_n)^2\ge c_a q^n$ for a constant $c_a>0$.
+\end{lemma}
+\begin{proof}
+Write $h=\min(a,1-a)$, $\mathcal R(x,y)=(-y,x)$, and
+\[
+ H(x,y)=\min\left\{1,\frac{1-\max(|x|,|y|)}{1-a}\right\},\quad
+ F=\sum_{j=0}^3\phi\circ\mathcal R^j,\quad \phi(x,y)=(x-a)_+^2(y-a)^2 .
+\]
+We have $H\le d/h$. Each term of $F$ has a factor vanishing at a nearest target and the other unsquared factor is bounded by two, so $F\le16d^2$. Separate convexity gives $\E F(Z_j)\le16\E d(Z_n)^2$ for every $j$.
+
+For $r$ steps remaining put $e_r=q^{r/2}/8$ and $J_r(w)=w^2/(w+e_r)$ on $w\ge0$. For $r\ge1$ put
+\[
+ \delta_r=\frac{h}{8(r+1)^2},\qquad
+ b_r=\frac{1-\delta_r/h-e_{r-1}}{1+\delta_r}.
+\]
+The $J_r$ are increasing and convex, with $w-e_r\le J_r(w)\le w$ and $J_{r-1}\ge\sqrt q\,J_r$. Also $0<b_r<1$ and $\prod_{r\ge1} b_r>0$, since $\sum_r(1-b_r)<\infty$. For a horizontal update $(x,y)\mapsto(x',y)$, use primes for the new values and take conditional expectations. We claim
+\begin{equation}\label{eq:step}
+ \E J_{r-1}(H')\ \ge\ q b_r J_r(H)-2\delta_r^{-4}\E F'.
+\end{equation}
+By simultaneous sign reversal assume $y\ge0$. Put $\delta=\delta_r$. If $y\ge a+\delta$, then on $|x'|\le a+\delta$,
+\[
+ H'\ge\min\{(1-y)/(1-a),\,1-\delta/h\}.
+\]
+For the first entry use $J_{r-1}\ge\sqrt q\,J_r$ and $H\le (1-y)/(1-a)$. For the second use $J_{r-1}(w)\ge w-e_{r-1}$ and $J_r(H)\le1$. Outside this event $F'\ge\delta^4$. This proves \eqref{eq:step} in this case.
+
+If $0\le y<a+\delta$, put $w=(1-x')/(1-a)$. On $x'\ge-a-\delta$ we have $H'\ge\min\{w,1-\delta/h\}$ and $qJ_r(w)\le1+\delta$. The same two comparisons imply $J_{r-1}(H')\ge q b_r J_r(w)$. Otherwise $F'\ge\delta^4$ and $qJ_r(w)\le2$. Since $\E w=(1-x)/(1-a)\ge H$, Jensen proves \eqref{eq:step}. Rotation gives the vertical case.
+
+Initially $H=1$. Iteration, using $J_n(1)\ge8/9$ and $J_0(H)\le8d^2/h^2$, yields
+\[
+ \left(8/h^2+32\sum_{r\ge1}q^{r-1}\delta_r^{-4}\right)\E d(Z_n)^2
+                   \ \ge\ (8/9)q^n\prod_{r\ge1} b_r .
+\]
+The series converges, proving the claim.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:posterior}]
+For one input pair write $\BC(p,r)=\sum_x\sqrt{p(x)r(x)}$. Minimizing the left side over $W$ gives
+\[
+ -\log\E_{P_D}\BC(P_{AB\mid D},R_{\ell(D)})^2 .
+\]
+Indeed the two conditional divergences are minimized by the normalized geometric mean of their references. The record law is then tilted from $P_D$ by the squared affinity. Zero affinity gets zero tilt, and a zero total score gives infinite cost. Total variation dominates half the largest mean difference and is at most $\sqrt{1-\BC^2}$ by Cauchy--Schwarz. Lemma~\ref{lem:geom} now gives the one-coordinate bound, since $-\log x\ge1-x$.
+
+For the passage to $k$ coordinates, write $D_j=(M_1,\ldots,M_j)$, $D_0$ constant and $D_n=D$. At message $j$ let $S_j,N_j$ be the sender's and nonsender's strings. The minimum of $\KL(W\Vert P)$ over all actual laws on these same message spaces is
+\begin{align*}
+ \Gamma(W)
+ &=\KL(W_{AB}\Vert\un)+\sum_{j=1}^n I_W(N_j;M_j\mid S_j,D_{j-1})\\
+ &=\KL(W_A\Vert\un)+\KL(W_B\Vert\un)
+     +\sum_{j=1}^n I_W(N_j;M_j\mid D_{j-1})+I_W(A;B\mid D).
+\end{align*}
+For the first line the minimizing kernel is $W(M_j\mid S_j,D_{j-1})$ by the KL chain rule. For the second line the difference between the two information charges at time $j$ is $I_W(A;B\mid D_j)-I_W(A;B\mid D_{j-1})$. All entropies expanded here concern finite inputs, so regular conditional laws suffice for general messages.
+
+Let $\mathcal L(W)=\Gamma(W)+\E_W\KL(W_{AB\mid D}\Vert R_{\ell(D)})$. Replacing $W_{AB\mid D}$ by the product of its two marginals lowers this cost by $2I_W(A;B\mid D)$, preserving each separate joint law of a party and $D$. Hence suppose the parties are independent given $D$ under $W$.
+
+Put $C_i=(A_{<i},B_{>i})$. For each prefix $J$ define
+\[
+ K(J)=\HH(A\mid J)-\sum_i\HH(A_i\mid C_i,J)
+     =\HH(B\mid J)-\sum_i\HH(B_i\mid C_i,J)
+\]
+with entropies under $W$. The equality follows by telescoping $\HH(A_{\le i},B_{>i}\mid J)$ over $i$. Conditional independence implies $K(D)=0$. At the root
+\[
+ K(D_0)=\sum_i I(A_i;B_{>i}\mid A_{<i})\le I(A;B)\le\Gamma(W),
+\]
+using the first expression for $\Gamma$. The sum of initial marginal divergences for the conditional coordinate laws $W_{A_iB_iD\mid C_i}$ exceeds the global initial marginal divergences by $2K(D_0)$. At each step the global nonsender charge minus the sum of corresponding coordinate charges is $K(D_{j-1})-K(D_j)$. Terminal marginal divergences split by the forward chain rule for $A$ and the reverse one for $B$, with all terminal mutual informations zero. Thus
+\[
+ \sum_i\E_{C_i}\mathcal L_i(W_{A_iB_iD\mid C_i})
+                   =\mathcal L(W)+K(D_0)\le2\mathcal L(W).
+\]
+For each fixed $C_i$ the law inside the sum is a valid auxiliary law with one input pair and label $\ell_i(D)$. The one-coordinate bound applies after minimizing over all actual one-pair protocols. Summing proves the lemma.
+\end{proof}
+
+\section{Converse from a shared submeasure}\label{sec:lower}
+
+Give the input strings independent uniform priors. Project each observed private view to the transcript and own output and retain the honest output. Write $P$ for the real law of $(A,B,T,U,V)$. Let $I(A,B,Z)$ denote the ideal input and output law. In the common ordering of observations the projected ideal laws are
+\begin{equation}\label{eq:ideals}
+ Q_A=I(A,B,V)S_A(T,U\mid A,V),\qquad
+ Q_B=I(A,B,U)S_B(T,V\mid B,U) .
+\end{equation}
+In particular under $Q_A$ the conditional distribution of $B$ given $A,T,U,V$ is $R_V^B$. Under $Q_B$ the conditional distribution of $A$ given $B,T,U,V$ is $R_U^A$. The two comparisons give $\TV(P,Q_i)\le\varepsilon$ by projection and averaging. The uncorrupted comparison gives $P(U\ne V)\le\varepsilon$.
+
+Take any common submeasure of $P,Q_A,Q_B$ of mass $p>0$, normalize to a law $W$, and set $L=-\log p$. Then $\KL(W\Vert P)$, $\KL(W\Vert Q_A)$ and $\KL(W\Vert Q_B)$ are all at most $L$. Write $D=(T,U,V)$. From \eqref{eq:ideals} and the chain rule,
+\begin{equation}\label{eq:terminal}
+ \E_W\KL(W_{A\mid B,D}\Vert R_U^A)\le L,\qquad
+ \E_W\KL(W_{B\mid D}\Vert R_V^B)\le L.
+\end{equation}
+For the second inequality first marginalize $A$ in the comparison with $Q_A$.
+
+For the purpose of applying Lemma~\ref{lem:posterior}, append two messages to the real protocol announcing the local outputs in the order allowed by the schedule. This supplies precisely the record $D$ and leaves the joint law $P$ unchanged. With $d_a=\kappa_a q^2$ we get
+\begin{equation}\label{eq:expense}
+ d_a u\le L+\E_W\KL(W_{AB\mid D}\Vert R_U).
+\end{equation}
+If $W$ is supported on agreement, \eqref{eq:terminal} bounds the right side by $3L$.
+
+The pointwise minimum of the three densities has mass at least $1-2\varepsilon$. Indeed the loss from $P$ is bounded above by the sum of its two positive-part discrepancies. Restricting this common measure to $U=V$ retains mass at least $1-3\varepsilon$. Thus $\varepsilon\ge (1-e^{-d_a u/3})/3$. If the actual protocol always agrees, or either projected ideal law is supported on agreement, the full minimum already lives on agreement. Then $\varepsilon\ge (1-e^{-d_a u/3})/2$. These bounds are automatic if the corresponding common mass is zero.
+
+We now use the unrestricted minimum to prove the second lower bound in \eqref{eq:free}. On its support two different horizontal labels in one coordinate are impossible, since they force opposite values of $A_i$. Different vertical labels similarly force opposite $B_i$. Let $N_+$ count coordinates where $U_i$ is horizontal and $V_i$ vertical, and let $N_-$ count the opposite orientation. On each of the latter coordinates $A_i$ is determined by $V_i$, whereas $R_{U_i}^A$ gives this sign mass at most $1-\eta$. Given $B,D$, these restrictions have probability at most $(1-\eta)^{N_-}$ under the product reference $R_U^A$. The first inequality in \eqref{eq:terminal} therefore gives
+\[
+       \E_W N_-\le L/\rho,\qquad \rho=-\log(1-\eta).
+\]
+
+Under $Q_B$, $U$ is uniform on the label strings. Under $Q_A$ the same holds for $V$. Hence each of their $W$ marginals has divergence at most $L$ from this uniform distribution. For $h$ the number of horizontal labels, the uniform law satisfies
+\[
+ \log\E e^{\lambda(h-k/2)}=k\log\cosh(\lambda/2)\le k\lambda^2/8 .
+\]
+Changing the law by divergence at most $L$ moves the mean by at most $\sqrt{kL/2}$. This follows by bounding the mean shift by $L/\lambda+k\lambda/8$ for $\lambda>0$, optimizing and applying the same inequality to the negative variable. As $N_+-N_-=h(U)-h(V)$,
+\begin{equation}\label{eq:orient}
+               \E_W N_+\le L/\rho+\sqrt{2kL}.
+\end{equation}
+On the common support, each term of $\log(R_V^B(B)/R_U^B(B))$ is nonpositive unless counted by $N_+$, and then is at most $M=\log(1/\eta)$. Consequently \eqref{eq:terminal}--\eqref{eq:orient} give
+\[
+             d_a u\le (3+M/\rho)L+M\sqrt{2kL}.
+\]
+If $L\le k$ the right side is at most $(3+M/\rho+\sqrt2M)\sqrt{kL}$. If $L>k$ then $L>v$. In either case $L\ge c_a v$ with
+\[
+ c_a=\min\left\{1,\left(\frac{d_a}{3+M/\rho+\sqrt2M}\right)^2\right\}.
+\]
+Since the unrestricted common mass is at least $1-2\varepsilon$, this proves the converse. In the next sections we exhibit protocols showing why the square in $v=kq^{2m}$ is necessary.
+
+\section{Two ways to finish an unfinished coordinate}
+
+We begin with Alice as starter. Rotation by $(s,t)\mapsto(-t,s)$ and the same rotation of output coordinates gives the other case. We describe a one-pair protocol by its public posterior means for independent uniform inputs. A prescribed split of a sender mean $x$ into means $x_j$ with probabilities $p_j$ averaging to $x$ is implemented on local sign $s$ by sending $j$ with probability $p_jr_{x_j}(s)/r_x(s)$. Define the kernel arbitrarily when the denominator is zero. This keeps the posterior a product.
+
+Initially split $(0,0)$ equally into $(a,0)$ and $(-a,0)$. From $(a,0)$ Bob splits the second coordinate between $-1$ and $a$, and from $(-a,0)$ he uses the simultaneous sign reversal. Stop on reaching a label. At $(a,a)$ Alice splits the first coordinate between $1$ and $-a$. At the surviving corner $(-a,a)$ Bob splits the second coordinate between $1$ and $-a$. The next two steps are simultaneous sign reversals of these steps and the cycle repeats. The probability of surviving the second message is $1/(1+a)$, and at each subsequent corner the probability of surviving is $q$. Thus the probability of no hit by message $n\ge2$ is $q^{n-2}/(1+a)$ under uniform inputs.
+
+Infinite continuation terminates almost surely. By sign symmetry opposite labels have equal mass. The product of the two posterior means is a bounded martingale, so its terminal expectation is zero. This product is $a$ on horizontal labels and $-a$ on vertical ones. Thus each label has probability $1/4$, and Bayes' rule gives the prescribed channel. Each completed transcript has exactly the posterior of its label.
+
+Stop this procedure provisionally after $n=m-2$ messages. For every fixed input the unfinished event $F$ has probability at most
+\begin{equation}\label{eq:tail}
+ \delta_m=D_a q^m,\qquad D_a=4q^{-4}/(1+a).
+\end{equation}
+For $m\ge4$ multiply the uniform-input bound by four, as each input has probability $1/4$. For $m=3$ the displayed upper bound exceeds one. If finished, pad deterministically. Otherwise use the remaining two messages as follows.
+
+\paragraph{Agreement.}
+The scheduled first sender discloses its sign. The other party now knows both inputs and the prefix, samples the label from the conditional distribution of the eventual label in the infinite continuation, and sends it publicly. This samples only a finite alphabet and requires no further continuation. Both outputs equal this label and the channel is exact. Under uniform inputs, the joint law of inputs and common label is therefore $I$.
+
+\paragraph{Disagreement.}
+The two remaining messages disclose the two signs in the scheduled order. Alice outputs $H_s$ and Bob outputs $V_t$. Both labels have positive ideal probability on this input. On the unfinished event they disagree with certainty. We use this procedure only for the basic simulation convention.
+
+\section{Uniform bounds on the likelihood ratios}
+
+For either procedure define the two projected simulators from its own real law $P^\circ$ under uniform inputs by
+\[
+ S_A=P^\circ(T,U\mid A,V),\qquad S_B=P^\circ(T,V\mid B,U).
+\]
+For Alice the argument $V$ is supplied by the ideal label, and similarly for Bob. Zero-mass rows can be extended arbitrarily with the desired view format. Write $P_{st},Q_{A,st},Q_{B,st}$ for the real and two ideal projected laws at fixed signs $s,t$. We show $P_{st}\ll Q_{i,st}$ and estimate $Z_i=dP_{st}/dQ_{i,st}$ for $i=A,B$. These $Z_i$ denote likelihood ratios, distinct from the ideal label $Z$.
+
+\paragraph{Agreement.}
+Here the $(A,V)$ marginal is the corresponding ideal marginal. By the definition of $S_A$, on positive real mass
+\[
+ Z_A=\frac{P^\circ(B=t\mid A=s,D)}{R_V^B(t)} .
+\]
+The denominator is positive by exact correctness and is at least $\eta$. The simulator gives each such record positive probability. On a completed prefix the ratio equals one by the exact terminal posterior. The argument for Bob interchanges the parties. Therefore
+\begin{equation}\label{eq:agreez}
+                  \E_{P_{st}} Z_i\le1+\delta_m/\eta .
+\end{equation}
+The two projected simulators match the actual law on every completed prefix. Running $k$ independent protocols in parallel gives error at most $k\delta_m$ by the union bound and exact correctness, uniformly over all fixed input strings.
+
+\paragraph{Disagreement.}
+The real conditional laws satisfy
+\[
+        P^\circ(B\mid A,D)=R_V^B,\qquad P^\circ(A\mid B,D)=R_U^A .
+\]
+On completed prefixes these are the terminal posterior identities. On unfinished prefixes they hold since $V_t$ fixes $t$ and $H_s$ fixes $s$. Consequently, $Q_{i,st}$-almost surely,
+\begin{equation}\label{eq:disz}
+ Z_A=\frac{P^\circ(A=s,V)}{I(A=s,Z=V)},\qquad
+ Z_B=\frac{P^\circ(B=t,U)}{I(B=t,Z=U)} .
+\end{equation}
+For clarity, for each observed tuple $(\tau,i,j)$ the unconditioned real mass including the fixed input is
+\[
+ P^\circ(A=s,V=j)\,R_j^B(t)\,S_A(\tau,i\mid s,j).
+\]
+The projected ideal mass has the same last two factors with first factor $I(A=s,Z=j)$. Conditioning on the given inputs divides both by $1/4$. Whenever the ideal first factor vanishes, so does the real one, by validity of both labels on the real input. If only the real first factor vanishes, the ratio is zero on ideal mass for every extension of the simulator's null row. These facts prove absolute continuity and \eqref{eq:disz}, including the support cases.
+
+Couple the two finishing procedures through their common prefix. The first factors differ by at most $\delta_m/2$, since the specified one-party input has uniform mass $1/2$. Every positive ideal first factor is at least $\eta/4$. Thus $B_a=2D_a/\eta$ gives, for each fixed input,
+\begin{align}
+ |Z_i-1|&\le B_a q^m\qquad Q_{i,st}\text{-almost surely},\notag\\
+ \E_{P_{st}} Z_i&=1+\E_{Q_{i,st}}(Z_i-1)^2\le1+B_a^2 q^{2m}.
+ \label{eq:quadratic}
+\end{align}
+This is where allowing different real outputs changes the exponent. The same bounds apply when the fixed input pairs vary across the batch.
+
+\section{Mixing the three real branches}
+
+For each fixed input batch run the chosen procedure independently across coordinates, grouping the messages in each round into one tuple. Use the product simulators. Write $P_*$ for this real product law at the fixed inputs, and $Z_i^{[k]}$ for its likelihood ratio against the corresponding ideal product law. By \eqref{eq:agreez} and \eqref{eq:quadratic},
+\[
+ \E_{P_*} Z_i^{[k]}\le e^b,\qquad
+ b=\begin{cases}
+       (D_a/\eta)u&\text{for agreement},\\
+       B_a^2 v&\text{for disagreement}.
+    \end{cases}
+\]
+
+Alice draws a branch using an independent private choice. She sends the branch number together with the first message of the chosen procedure. The three possibilities are as follows.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Real weight & Messages after selecting the branch\\
+\midrule
+$w$ & The product procedure, starting in the first message.\\
+$(1-w)/2$ & Alice sends $A$ in message one. Bob samples and sends $Z$ in message two.\\
+$(1-w)/2$ & Message one gives only the branch. Bob sends $B$ in message two.\\
+ & Alice samples and sends $Z$ in message three.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two branches both sample the exact product channel. The second branch is perfectly simulable for corrupt Alice, who knows $A,Z$. The third is perfectly simulable for corrupt Bob, who knows $B,Z$. Dummy messages pad any shorter paths. The construction needs no initial shared randomness, and $m\ge3$ suffices even when the first sender is prescribed.
+
+For each corruption, its simulator assigns weight $(1-w)/2$ to the perfectly simulable branch for that corruption, zero to the other one, and $(1+w)/2$ to the product procedure. These choices use only the corrupt input and ideal label. In the product branch the ideal mass covers the entire real mass on
+\[
+                   Z_i^{[k]}\le\frac{1+w}{2w}.
+\]
+Take $w=e^{-b}/8$. Then $0<w\le1/8$, and Markov's inequality bounds the real product probability of the complementary event by $2we^b/(1+w)\le1/4$. The common mass of each projected privacy comparison is at least
+\[
+              \frac{1-w}{2}+\frac{3w}{4}=\frac12+\frac w4 .
+\]
+The uncorrupted distance is at most $w$, and is zero in the agreement construction. Since $w\le1/8$, the worst error is at most $1/2-e^{-b}/32$.
+
+For the intermediate regime use the disagreement procedure with $w=1/3$. The likelihood threshold is now two, so the largest of the three distances is at most
+\[
+             \frac13+\frac13\max_i P_*(Z_i^{[k]}>2).
+\]
+Under $P_*$ the coordinate variables $Z_{i,j}-1$ are independent. Each has absolute value at most $B_a q^m$ and their mean sum is at most $B_a^2 v$. If $B_a^2 v\le(\log 2)/2$, then $\log z\le z-1$ and the bounded-sum estimate of Hoeffding \cite{hoeffding} give
+\[
+ P_*(Z_i^{[k]}>2)
+ \le\exp\left(-\frac{(\log 2)^2}{8B_a^2 v}\right).
+\]
+When $B_a^2v>(\log 2)/2$ the resulting upper bound on the distance is already at least $1/2$, and the previous construction suffices.
+
+\paragraph{Lifting to complete private views.}
+All constructed protocols have finite trees and can use finite tapes of arbitrary biased bits. Given $s,\tau,i$, the conditions on Alice's tape to have sent her messages in $\tau$ and output $i$ depend only on these data. The constraints on Bob's tape are separate. Thus under the real law on positive mass, Alice's conditional private tape given both inputs, the transcript and both outputs depends only on $s,\tau,i$. The same holds on the other side. Complete any locally impossible pairs by a view of the specified format, retaining a prescribed output field if required. Applying this same reconstruction kernel to real and simulated projections cannot increase total variation. It recovers the real full view exactly and defines a legal complete simulator. This includes the private bits used for the initial branch choice, since the branch number is in the transcript. Under agreement the simulator may always report the given ideal output.
+
+Taking the smallest required positive $c$ and largest required finite $C$ proves Theorem~\ref{th:main}. The constructions and bounds are uniform in the input strings, and the only averaging of the inputs in the converse was a necessary consequence of satisfying every fixed-input comparison.
+
+\begin{thebibliography}{9}
+\bibitem{b22}
+S.~Basu, H.~Amini Khorasgani, H.~K.~Maji and H.~H.~Nguyen.
+\href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN22.pdf}{Geometry of Secure Two-party Computation}.
+FOCS 2022. See Appendix~G of the full version for the three simulation experiments.
+
+\bibitem{b23}
+S.~Basu, H.~Amini Khorasgani, H.~K.~Maji and H.~H.~Nguyen.
+\href{https://www.cs.purdue.edu/homes/hmaji/papers/BKMN23.pdf}{Randomized Functions with High Round Complexity}.
+TCC 2023. See Sections~1.4 and~8.
+
+\bibitem{b25}
+S.~Basu, H.~Amini Khorasgani, H.~K.~Maji and H.~H.~Nguyen.
+\href{https://www.cs.purdue.edu/homes/hmaji/papers/FOCS:BKMN25.pdf}{Solving Linear Inequalities over the Space of Convex Sets \& its Applications to Cryptography and Hydrodynamics}.
+FOCS 2025. See the statistical questions on PDF pages~13--14 of this version.
+
+\bibitem{data}
+D.~Data, G.~R.~Kurri, J.~Ravi and V.~M.~Prabhakaran.
+\href{https://arxiv.org/abs/1812.03838}{Interactive Secure Function Computation}.
+arXiv:1812.03838, version~3, 2020.
+
+\bibitem{hoeffding}
+W.~Hoeffding.
+\href{https://doi.org/10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables}.
+Journal of the American Statistical Association 58 (1963), 13--30.
+\end{thebibliography}
+\end{document}

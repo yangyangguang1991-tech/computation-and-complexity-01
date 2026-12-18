@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fancyhdr}
+\ifdefined\pdfoutput
+  \ifnum\pdfoutput=0 \PassOptionsToPackage{dvipdfmx}{hyperref}\fi
+\fi
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Four guesses can be necessary for one-way discrimination}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Four guesses in one-way discrimination}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Id}{I}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Four guesses can be necessary\\[.2em]for one-way discrimination}\\[.8em]
+{\small Maximally entangled two-qubit states with arbitrary priors}
+\end{center}
+
+\begin{abstract}
+We determine the sharp universal number of guesses needed for one-way minimum-error discrimination of maximally entangled two-qubit states. Four suffice. For a family of four states with priors arbitrarily close to uniform, every optimal protocol requires all four guesses after each message of positive probability. One rational instance has optimal success $323/756$ and loses more than $1/1200$ under a three-guess restriction. The separation persists for linearly independent states with four distinct priors.
+\end{abstract}
+
+\section{Model and conclusions}
+Let $|S\rangle=(|01\rangle-|10\rangle)/\sqrt2$. For $i=1,\ldots,k$ the source sends $(I\otimes U_i)|S\rangle$ with probability $p_i>0$, where $\sum_i p_i=1$. The induced rotations $R_i\in SO(3)$ satisfy $U_i(u\cdot\sigma)U_i^\dagger=(R_i u)\cdot\sigma$ for the Pauli triple $\sigma=(X,Y,Z)$. Local ancillas and shared randomness are allowed. There is no additional shared entanglement. Alice sends a classical message to Bob, who guesses the label. Write $P_\to$ for the maximum success probability.
+
+Group all of Bob's outcomes reporting the same label into one POVM effect. We count nonzero effects after a given message. A bound of three on this number may allow a different set of guesses after each message. It places no restriction on the number of messages.
+
+\begin{theorem}\label{th:main}
+For a finite nonempty ensemble and the probability simplex $\Delta_k$,
+\begin{equation}\label{eq:formula}
+ P_\to=
+ \max_{w\in\Delta_k}
+ \frac{1+\sqrt{1-\sigma_{\min}(\sum_i w_i R_i)^2}}
+      {\sum_i w_i/p_i}.
+\end{equation}
+Alice can attain the optimum with a binary projective measurement. Bob can use a fixed set of at most four labels after either outcome. The formula and these conclusions hold with the parties exchanged.
+\end{theorem}
+
+The uniform case of \eqref{eq:formula} is the rotation formula of Fable and Astra \cite{FA}. For uniform priors at most three labels suffice by \cite[Section 5, Theorem 3]{Prev}. Section~\ref{sec:family} below proves that the four-label bound is sharp arbitrarily close to equal priors. Section~\ref{sec:gap} supplies a quantitative separation.
+
+\newpage
+\section{A formula for arbitrary priors}
+Put $\rho(s)=(I+s\cdot\sigma)/2$. Alice's effect $A\ne0$ has probability $\tr A/2$ under every hypothesis. Write $A/\tr A=\rho(-u)$ with $|u|\le1$. The singlet correlations give Bob the conditional states $\rho(R_i u)$ with unchanged priors. Bob's optimal value is convex in $u$, as a supremum of affine functions. Its maximum over the ball occurs on the sphere. The two unit vectors $u,-u$ have equal values because reversing every Bloch vector of a POVM preserves positivity and completeness. Thus an optimal direction is implemented by Alice's two projectors $\rho(\mp u)$. This argument works also for a restricted set of labels, retaining the original prior weights. For continuous messages use the effect density with respect to their common probability measure $\tr A(\mathrm d m)/2$. Statements about every positive-probability branch then hold almost everywhere.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Fix a unit $u$ and put $s_i=R_i u$. For $\alpha\in\Delta_k$ let $a=\sum_i\alpha_i p_i$ and $b=\sum_i\alpha_i p_i s_i$. Define
+\[
+ T=\max_{\alpha\in\Delta_k}\big(a+\sqrt{a^2-|b|^2}\big).
+\]
+In particular $T\ge\max_i p_i$. The defining inequality gives $2Ta-|b|^2\le T^2$ for every $\alpha$, with equality for a maximizing $\alpha$. At that point the directional derivative toward each simplex vertex is nonpositive, giving
+\[
+ 2p_i(T-b\cdot s_i)\le T^2-|b|^2,\qquad |b-p_i s_i|\le T-p_i .
+\]
+Hence $Y=(TI+b\cdot\sigma)/2$ dominates each $p_i\rho(s_i)$, so any POVM $(E_i)$ has success at most $\sum_i\tr(YE_i)=T$. If $T=a$, guessing a most likely label suffices. Otherwise take
+\[
+ E_i=\frac{\alpha_i}{T-a}\big((T-p_i)I+(p_i s_i-b)\cdot\sigma\big).
+\]
+These effects are positive, sum to $I$ and have success $(Ta-|b|^2)/(T-a)=T$.
+
+Keeping $b$ fixed, maximize $a$ over the simplex slice. The value cannot decrease. An extreme solution has at most four positive entries, since there are at most four linear equalities including normalization. Now substitute $w_i=\alpha_i p_i/a$, so $a^{-1}=\sum_i w_i/p_i$. Maximizing also over unit $u$ gives \eqref{eq:formula}. Reversing the parties transposes all rotations and preserves the singular values.
+\end{proof}
+
+For any fixed allowed set of labels the same proof restricts the simplex to that face, keeping the original $p_i$. The optimum when at most three guesses are allowed per message is the maximum over faces with at most three vertices. Indeed every branch is bounded by this maximum, and one fixed face attains it on both antipodal outcomes. For uniform priors the denominator is $k$ and \cite[Section 5]{Prev} reduces this maximum to three labels even without imposing the restriction.
+
+\newpage
+\section{Four decisions on each branch}\label{sec:family}
+Take $0<c_1<d<c_2<1$, and put
+\[
+ r=\frac d{1+\sqrt{1-d^2}},\qquad
+ C=\left(\frac2{1-r c_1}+\frac2{1-r c_2}\right)^{-1},
+ \qquad T=\frac{2C}{1-r^2}.
+\]
+Use two rotations by angles $\pm\arccos c_1$ about $e_x$ and two by $\pm\arccos c_2$ about $e_y$. Each label in pair $j$ has prior $C/(1-r c_j)$. A rotation about $e$ through angle $\theta$ is represented by $\exp(-i\theta e\cdot\sigma/2)$.
+
+\begin{theorem}\label{th:four}
+For these four states $P_\to=T$. In any optimal protocol, every positive-probability message requires all four guesses. Alice's normalized effects must be the two antipodal projectors along $e_z$, allowing proportional splits and relabeling. Bob's grouped POVM is unique on each such branch.
+\end{theorem}
+
+\begin{proof}
+For unit $u$ take $Y_u=(TI+rT u\cdot\sigma)/2$. If label $i$ is in pair $j$ with axis $e$, then $T>p_i$ and
+\[
+ (T-p_i)^2-|p_iR_i u-rT u|^2
+       =2T p_i r(1-c_j)(e\cdot u)^2 .
+\]
+This follows from $u\cdot R_i u=c_j+(1-c_j)(e\cdot u)^2$ and $T(1-r^2)=2C$. Thus $Y_u\ge p_i\rho(R_i u)$ with trace bound $T$. At equality of success, each effect must be supported in the kernel of its positive slack, since their trace pairings are nonnegative and sum to zero. Only labels with $e\cdot u=0$ can be used. For such labels the effect takes the form $m_i(I+n_i\cdot\sigma)$, where $m_i\ge0$ and
+\[
+ n_i=\frac{p_i R_i u-rT u}{T-p_i},\qquad
+ n_i\cdot u=h_j=\frac{c_j-d}{1-d c_j}.
+\]
+Here $|n_i|=1$ and $d=2r/(1+r^2)$. Completeness requires $\sum m_i=1$ and $\sum m_i n_i=0$. As $h_1<0<h_2$, both pairs must occur. Thus $u=\pm e_z$. The transverse components in each pair are opposite and nonzero, and the two transverse lines are perpendicular. Each pair must therefore split its mass equally. The pair totals are $h_2/(h_2-h_1)$ and $-h_1/(h_2-h_1)$. These positive weights give a POVM attaining $T$.
+
+Every optimal protocol must attain the branch bound almost surely. If $|u|<1$, decompose it into two antipodal unit vectors with positive weights. The same Bob POVM would have to be optimal on both. This is impossible because the required directions reverse and every mass is positive. The argument also applies in reverse order since transposition just exchanges the two rotations in each pair.
+\end{proof}
+
+Taking $d=(c_1+c_2)/2$ and coalescing the two cosines at any fixed point inside $(0,1)$ makes the priors arbitrarily close to uniform.
+
+\newpage
+\section{A rational example and a uniform loss}\label{sec:gap}
+Set
+\[
+ c_1=\frac35,\qquad c_2=\frac45,\qquad d=\frac{20}{29},\qquad
+ r=\frac25,\qquad
+ (p_1,p_2,p_3,p_4)=\frac1{72}(17,17,19,19).
+\]
+By Theorem~\ref{th:four} the optimal success is $T=323/756$. On the branch $u=e_z$, the optimal effects $m_i(I+n_i\cdot\sigma)$ are specified by
+\[
+ (m_i)_{i=1}^4=\frac1{882}(272,272,169,169),\qquad
+ n_{1,2}=\frac{(0,\mp84,-13)}{85},\qquad
+ n_{3,4}=\frac{(\pm63,0,16)}{65}.
+\]
+In particular the guesses themselves are four distinct decisions after either message.
+
+\begin{proposition}\label{prop:loss}
+Every branch restricted to at most three labels has conditional success at most
+\[
+                  T-\frac{2873}{3380820}<T-\frac1{1200}.
+\]
+The unique maximizing simplex weights in \eqref{eq:formula} are $(16,16,13,13)/58$.
+\end{proposition}
+\begin{proof}
+Write $x=w_1+w_2$, $y=w_1-w_2$, $z=w_3-w_4$, $s_j=\sqrt{1-c_j^2}$ and
+\[
+ a=x+(1-x)c_2,\quad b=1-x+xc_1,\quad h=xc_1+(1-x)c_2.
+\]
+The matrix $\operatorname{diag}(1,1,-1)\sum_iw_i R_i$ equals
+\[
+             \begin{pmatrix}
+             a&0&s_2z\\
+             0&b&-s_1y\\
+             s_2z&-s_1y&-h
+             \end{pmatrix}.
+\]
+It has two positive eigenvalues and one negative eigenvalue $-v$, by restriction to the first two coordinates and then to the last. Its trace is one and its operator norm at most one, so the smaller positive eigenvalue is at least $v$. Hence $v$ is the least singular value. Eliminating the first two coordinates of the negative eigenvector gives
+\[
+ v=h+\frac{s_2^2 z^2}{a+v}+\frac{s_1^2 y^2}{b+v}
+       \ge h+\frac9{50}(y^2+z^2).
+\]
+For $F(t)=1+\sqrt{1-t^2}$ the tangent at $d$ is $L(t)=(50-20t)/21$. We have $L(h)=T\sum_i w_i/p_i$. Since $F''(t)\le-1$ for $0<t<1$, by continuity also allowing $v=1$,
+\[
+ L(h)-F(v)\ge \tfrac{20}{21}(v-h)+\tfrac12(h-d)^2
+       \ge \frac6{35}(y^2+z^2)+\frac1{50}(x-16/29)^2 .
+\]
+Both squares vanish exactly at the displayed maximizing weights, where $v=h=d$.
+
+\noindent
+If a label is missing then $y^2+z^2\ge\min(x^2,(1-x)^2)$. Completing the square separately about zero and one gives a lower bound $(6/335)(13/29)^2$ on the last expression. Dividing by $\sum_i w_i/p_i\le72/17$ proves the loss.
+\end{proof}
+
+\newpage
+\section{Stability and scope}
+\paragraph{Linearly independent states and four distinct priors.}
+In the rational instance, replace the fourth unitary $U_4$ by
+\[
+ U'_4=\frac{\sqrt{999999}\,I-iZ}{1000}U_4
+\]
+and use the priors
+\[
+                 p'=\frac1{72000}(17001,16999,19001,18999).
+\]
+The first three unitaries span $I,X,Y$ and the new fourth has nonzero $Z$ coefficient. The linear map $U\mapsto(I\otimes U)|S\rangle$ is injective, so the four maximally entangled vectors are linearly independent over the complex numbers.
+
+The absolute inner product of the old and new fourth vectors is $\sqrt{999999}/1000$, by the normalized trace formula. Thus the change in probability of any fixed measurement event on that state is at most $1/1000$ by the pure-state trace distance formula. For any fixed protocol the total change in success is bounded by
+\[
+ p_4/1000+\tfrac12\sum_i|p_i-p'_i|
+   =\frac{19}{72000}+\frac{1}{36000}=\frac7{24000}.
+\]
+The same applies separately to optimal success and to the three-guess optimum. By Proposition~\ref{prop:loss} the new gap exceeds
+\[
+                    \frac1{1200}-\frac7{12000}=\frac1{4000}.
+\]
+Thus all four decisions are necessary on each positive-probability branch here as well. This follows because each branch is bounded by the corresponding optimum over directions, and both restricted and unrestricted directional optima are individually attainable using antipodal messages.
+
+\paragraph{Any larger number of inputs.}
+For a fixed $k>4$, start with Theorem~\ref{th:four}. Append $k-4$ copies of the first state with individual positive weights strictly smaller than $p_1$, then renormalize. Replacing each duplicate guess by the original cannot hurt success or increase the number of guesses. Consequently both optima, unrestricted and limited to three guesses, are rescaled by the same factor. The strict gap persists. By taking the added weights close to $p_1$ and the pair cosines close together, the new priors approach uniformity. Small perturbations may make all states and all priors pairwise distinct without closing the gap, by the same trace-distance continuity argument.
+
+\paragraph{Verification and scope.}
+Run \texttt{python -I -B pe\_feedback\_verify.py} to reproduce the rational comparisons in \texttt{pe\_feedback\_verify.json}. These finite checks supplement the proof. The count concerns final decisions in a one-way protocol. It does not address the number of guesses required by protocols with feedback. This working manuscript awaits external review.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{Prev} Yang-Guang Yang. \emph{The sharp gain from feedback in local discrimination}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R084/papers/0003/main.pdf}{R084, paper~0003}. Section~5, Theorem~3.
+\bibitem{FA} Fable and Astra, research led by J.-P. Bruneton. \emph{Local discrimination of maximally entangled two-qubit states}. \href{https://github.com/jpbruneton/open_quantum_problems/blob/13558d92e57c3743ce3ac5423ba015a6b1bb05c0/research/entries/local-discrimination-entangled-qubits/manuscript/local-discrimination-entangled-qubits.tex}{Source at commit 13558d9}.
+\end{thebibliography}
+\end{document}

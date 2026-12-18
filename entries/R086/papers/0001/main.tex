@@ -1,0 +1,99 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec,adjustbox}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{RGB}{20,48,68}
+\definecolor{sea}{RGB}{5,100,98}
+\definecolor{slate}{RGB}{65,81,94}
+\hypersetup{pdftitle={Mathematical overview},pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0},colorlinks=true,linkcolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\footnotesize Computation and Complexity}
+\fancyhead[R]{\footnotesize First edition v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}
+\newcommand{\lead}[1]{\par{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\titleline}[1]{\par\noindent{\LARGE\bfseries\color{ink}#1\par}\nobreak\vspace{.5em}\nobreak}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\loc}{P_{\overline{\rm LOCC}}}
+\newcommand{\sep}{P_{\rm SEP}}
+\newcommand{\one}{P_{\to}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\begin{document}
+\titleline{Four quantum states and a protocol with no fixed stopping time}
+
+Two parties each receive one qubit of a maximally entangled pure state drawn from a known ensemble. They must identify the label from a single copy without additional shared entanglement. Write $P_m$ for the optimal success probability with at most $m$ rounds of local operations and classical communication, $\loc=\sup_m P_m$ for the finite-round supremum, $\sep$ for the optimum over separable measurements and $\one$ for the optimum with one message.
+
+\lead{Attainment and approximation}
+For one ensemble of four states, every fixed finite bound on the number of rounds gives a strict loss, but the finite-round supremum equals the separable optimum. A nearby ensemble of the same size has a strict gap even at the supremum.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lll@{}}
+\toprule
+Height of the second set of axes & $\sqrt{542/1613}\simeq0.57967218$ & $5797/10000=0.5797$\\
+\midrule
+Separable optimum $S$ & $0.45007982796583\ldots$ & $0.45007982966232\ldots$\\
+Each fixed finite $m$ & $P_m<S$ & $P_m<S$\\
+The supremum for all finite rounds & $\loc=S$ & $\loc<S$\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{center}
+
+Both examples have only four labels with priors in two pairs. In each example a single parameter determines both the priors and the rotation axes. The two $S$ are the respective upper bounds. The gap is $\sep-\loc$ within the same column. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R085}{R085} proved that one message suffices to reach the separable upper bound for at most three labels, so the number of labels here is minimal.
+
+\lead{How many rounds are needed for the first example}
+At the algebraic height there exists a constant $\kappa>0$, independent of $m$, such that for all $m\ge4$,
+\[
+            \kappa\,200^{-m}\le S-P_m\le S(0.274)^{m-3}.
+\]
+Consequently, the optimal worst-case number of rounds for additive error at most $\varepsilon$ is $\Theta(\log(1/\varepsilon))$. The worst-case classical bit cost has the same order if the public transcript determines the speaker, each step sends one bit and timing carries no information. The exponential constants in the two estimates differ.
+
+With outcome-dependent stopping, an explicit protocol halts almost surely with uniformly bounded expected length for every input. When the preset truncation is removed, it exactly achieves the optimal separable success probability. The full proof gives the protocol parameters.
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8\baselineskip\newpage\else\medskip\fi
+\titleline{How geometry changes the limits of communication}
+\lead{The algebraic height allows the two measurements to be retried alternately}
+Each party's local effect on a branch has a normalized Bloch vector in the unit ball. Under the maximally mixed input, only one party updates its vector at each step, and its conditional expectation equals the preceding vector. The outer product of the two vectors is also a martingale. Branch probabilities for the actual input must be evaluated separately.
+
+For the first case, the two unit directions $a,b$ are perpendicular to each other. Before each attempt, the vectors of both parties are $(\pm\lambda a,\pm\lambda b)$, where $\lambda=0.5702748889\ldots$. When the signs are the same, the first party attempts to move onto the sphere; when the signs are different, the second party attempts. If successful, the other party splits the effect into two acceptable outcomes, and the protocol ends. If failed, only the sign of one party is flipped, and the next attempt is given to the other party.
+
+\[
+ q=\frac{1-\lambda}{1+\lambda}=0.27366234669\ldots,\qquad
+ \Pr_{\rm mix}(\text{no success in the first }N\text{ attempts})=q^N.
+\]
+The tail probability of any actual input is at most $4q^N$. The reverse lower bound arises from measurement equality conditions. An optimal-approaching protocol must concentrate measurement results near a finite set of line segments. These segments are separated in each party's projection, and a condition mean constraint yields a lower bound on exponential losses at any finite depth.
+
+\lead{A positive error floor at height \(5797/10000\)}
+Keep the protocol used in the first case and apply it to the second case. Calculate the true weights separately for each successful branch of the two groups, and assume the unfinished branches as label 1. Thus, we obtain
+\[
+ S-P_{21}<8.4\times10^{-11},\qquad S-P_{24}<7\times10^{-11}.
+\]
+This gives only an upper bound on the gap. To prove that the gap is indeed non-zero, first reduce all possible equal values to 48 labeled endpoints on 24 segments, and then perform 16 steps of pruning using condition Jensen inequality and product moment constraints. Finally, only one set of directions remains, where the product of its first coordinate strictly greater than $0.14$ contradicts the zero intersection moment with the starting point.
+
+After controlling the error of each cutting using the first entry time of the small step martingale, we obtain
+\[
+                \boxed{10^{-1273}\le\sep-\loc\le6.929\times10^{-11}} .
+\]
+The lower bound is extremely conservative, confirming strict separation. The upper bound comes from a specific protocol, and the actual optimal gap has not been determined yet. The original 77 row certificate is found through floating-point linear programming. The independent checker recalculates all symmetric directions using integer intervals, verifying 39,904 strict inequalities. The minimum residual of the certificate cannot be directly used as the success rate gap.
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8\baselineskip\newpage\else\medskip\fi
+\titleline{Extrema for general priors and how to verify them}
+\lead{Reduce any number of tags to at most eight}
+The orthogonal-outlier problem imposes a geometric condition and groups the priors. Dropping both restrictions, consider arbitrary finite ensembles of maximally entangled two-qubit pure states. For single-copy discrimination, the optimal gains satisfy
+\[
+ 0.00959450751079356
+       <\max(\loc-\one)\le\max(\sep-\one)<0.01610 .
+\]
+Each maximum is attained by an ensemble with at most eight labels. Existence of a maximizing ensemble does not imply attainment of its local supremum in a bounded number of communication rounds. Equality of the two maxima, sufficiency of four labels and the exact constants remain open.
+
+The proof transforms the spectral upper bound into a simplex on a four-dimensional sphere, compares it with the single lower bound provided by a triangular surface, and then controls the removal of labels and re-normalization of the resulting profit. At most five active points describe this spectral upper bound. It cannot directly reduce the number of input labels of the original problem to five.  \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R086/papers/0008/main.pdf}{R086, paper 0008} gives an eight-label proof and a rigorous global upper bound; another determinant estimate and an early nine-label argument are retained for independent comparison.
+\end{document}

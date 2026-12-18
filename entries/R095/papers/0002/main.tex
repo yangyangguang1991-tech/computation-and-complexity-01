@@ -1,0 +1,71 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec,adjustbox}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{RGB}{20,48,68}
+\definecolor{sea}{RGB}{5,100,98}
+\definecolor{slate}{RGB}{67,81,94}
+\hypersetup{pdftitle={Mathematical overview},pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0},colorlinks=true,linkcolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\footnotesize Computation and Complexity}
+\fancyhead[R]{\footnotesize First edition v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}
+\newcommand{\lead}[1]{\par{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\titleline}[1]{\par\noindent{\LARGE\bfseries\color{ink}#1\par}\nobreak\vspace{.5em}\nobreak}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\loc}{P_{\overline{\rm LOCC}}}
+\newcommand{\sep}{P_{\rm SEP}}
+\newcommand{\one}{P_{\to}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\begin{document}
+\titleline{Extremal functions for exact quantum queries through 32 bits}
+
+\lead{Classification at even lengths through 32 bits}
+Let $f$ be a nonconstant symmetric total Boolean function on $2N$ bits. Its value depends only on the Hamming weight, the number of ones in the input. Count each of the $2N+1$ weight layers once. Relabel the less frequent output as acceptance and write $m+1$ for the number of accepted layers.
+
+For $1\le N\le16$, the exact quantum query complexity of $f$ equals $N$ if and only if the accepted weights are
+\[
+               \boxed{\quad N-m,\ N-m+2,\ \ldots,\ N+m
+                        \quad(0\le m<N)\quad}.
+\]
+Either physical output can be the minority label. Thus precisely $2N$ functions attain the lower bound, including 32 functions at length 32. Every such function has deterministic classical query complexity $2N$. The classification concerns total symmetric functions at positive even lengths in the zero-error model.
+
+\lead{Three results for unbounded input length}
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cll}
+\toprule
+Family & Accepted weights & Conclusion\\
+\midrule
+Small minority & $m+1\le13$ weights & Equality holds precisely for the central progression\\
+Even & $2,4,\ldots,2N-2$, $N\ge2$ & Exact query complexity $N$\\
+Odd & $3,5,\ldots,2N-3$, $N\ge3$ & Exact query complexity $N$\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{center}
+On 100 bits, the final two families accept 49 and 48 weights, respectively. Both require 50 adaptive quantum queries, 99 parallel quantum queries by \href{https://arxiv.org/pdf/1111.0475\#page=18}{Montanaro, Jozsa and Mitchison, Theorem 12}, and 100 deterministic classical queries. See \href{https://arxiv.org/pdf/2612.12924\#page=7}{Ye et al., Section 5} and \href{https://arxiv.org/pdf/2612.09507\#page=23}{Xu et al., Section 3.4.2} for the general problem.
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<8\baselineskip\newpage\else\medskip\fi
+\titleline{From one amplitude to two}
+
+\lead{Why two amplitude corrections are needed}
+Deleting the two endpoints of even parity changes one polynomial amplitude per stage. The squared norms of the adjacent pieces are sums of squares of subset differences. Deleting weights $1$ and $2N-1$ from odd parity can change two amplitudes per stage. The first admits the same argument, but the correction from the second can affect every subsequent squared norm.
+
+\lead{How to control the second modification}
+Index a matrix by subsets of input positions. If two subsets intersect in $x$ positions, then $\binom xa$ counts the $a$-subsets they share. These entries form a Gram matrix of incidence vectors, hence a positive semidefinite matrix.
+
+The correction matrix is a constant matrix minus a positive combination of these Gram matrices. Integrating an explicit positive polynomial against a beta weight gives the coefficients. On the zero-sum subspace the constant matrix vanishes and the last subtracted term is a positive multiple of the identity. The correction thus increases the subsequent squared norms. Bounds on the mean subset size and a binomial tail control the first two terms separately for all $N\ge3$.
+
+\lead{Exhaustion of the remaining cases through 32 bits}
+The classification for $m\le12$ leaves only $N-m\in\{1,2,3\}$ when $N\le16$. Parity and its two truncations realize every required pattern. Endpoint products and strict concavity reduce the other patterns to 15,772 necessary-condition tests across six parameter pairs. Both the transposed integer equations and modular interpolation exclude all remaining candidates.
+\end{document}

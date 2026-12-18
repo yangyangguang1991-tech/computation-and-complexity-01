@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R110. Coherent extensions retaining a fixed initial code},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.15pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R110}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-1.8ex plus -.4ex minus -.2ex}{.7ex plus .14ex}%
+ {\normalfont\large\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+ {1.5ex plus .2ex minus .1ex}{-.9em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlist[enumerate]{itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Quantum error correction \hfill Conditional random model\par}
+\vspace{5pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Coherent extensions retaining a fixed initial code\par}
+\vspace{5pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+We minimize the number of added words or the added dimension over inclusion-maximal correcting extensions containing the initial code. In the near-covering random model, for a realized number \(h\ge2\) of holes and mean short-error occupancy \(\lambda\), the coherent increment has order \(\Theta(K/(h\lambda))\) with high probability. Separate syndrome additions cost \(\Theta(K/\lambda)\), and preserving linear or stabilizer structure costs \(K\). The probability is over the initial instance. It need not be large conditional on a prescribed rare count.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} quantum error correction, comparing augmentation scales.}\par
+\section{Hypotheses and scope}
+The branches \(h=0\) and \(h=1\) are separate. The reported 4,096 is achievable. It is not certified as the exact minimum. Testing the saved witness and searching for it have different costs.
+\section{Mathematical argument}
+Assume \(\lambda=\Theta(\ln n)\) and \(\mu=O(n^\beta)\), where \(0<\beta<1/4\). In the systematic 32-site example one may add the word with integer label \(48164\) alone, since its syndrome is a hole. For maximality, weighting the three covering constraints by \(20,21,11\) gives coefficient \(360\) on every column. The classical increment is therefore at least \(\lceil52\cdot32768/360\rceil=4734\). A coherent extension adds \(4096\) dimensions to \(32768\), giving \(36864\) in total.
+\paragraph{Comparing augmentation scales.} In the proposed regime, division of \(K/\allowbreak \lambda\) by \(K/\allowbreak (h\lambda )\) gives \(h\). The gain can diverge only when \(h\) grows. Division of \(K\) by \(K/\allowbreak \lambda\) gives \(\lambda ,\allowbreak\) which diverges for logarithmic occupancy. These ratios concern increments in dimension and need not be the ratios of the final dimensions.\par For detection through weight six, the minimum dimension of a maximal pure code has order \(2^n/n^6\) by \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R112}{R112}. For a retained sparse random seed see \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R111}{R111}. These total-size results do not determine the near-covering increment. \par The large-initial-rank result uses \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R111/papers/0003/main.pdf}{R111, Theorem~7}. The small-initial-rank distribution in \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R107}{R107} addresses a separate range.\par
+\section{Evidence and reproducibility}
+The supplied 32-bit example has holes 48164, 109470 and 120914. The existing-witness audit is separate from searching for examples. The comparison 4,734 is the ceiling of 13 times 32,768 divided by 90.\par Weight the three classical inequalities by \(20,21,11\). Each column receives coefficient \(360\), so at least \(\lceil52\cdot32768/360\rceil=4734\) new dimensions are needed. The coherent construction has total dimension \(36{,}864\). It supplies an upper bound.
+\par\noindent The full proofs appear in \texttt{R110.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+\item Emanuel Knill, Raymond Laflamme. \emph{A Theory of Quantum Error-Correcting Codes}. \href{https://arxiv.org/abs/quant-ph/9604034}{arXiv:quant-ph/9604034}.
+\item Andrew Cross, Graeme Smith, John A. Smolin, Bei Zeng. \emph{Codeword Stabilized Quantum Codes}. \href{https://arxiv.org/abs/0708.1021}{arXiv:0708.1021}.
+\item Daniel Gottesman. \emph{Stabilizer Codes and Quantum Error Correction}. \href{https://arxiv.org/abs/quant-ph/9705052}{arXiv:quant-ph/9705052}.
+\end{enumerate}\endgroup
+
+\end{document}

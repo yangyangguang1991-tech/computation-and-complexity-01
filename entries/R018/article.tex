@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R018. Finite powers recovering the weighted independence number},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R018}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Pauli graphs and coloring \hfill Mathematical result\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Finite powers recovering the weighted independence number\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+For each finite nonempty graph a single even exponent suffices simultaneously for all nonnegative weights. Four suffices for four-colorable graphs.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} pauli graphs and coloring, rounding a half-integral vector.}\par
+\section{Hypotheses and scope}
+The sufficient real bound, an even integer choice and the minimum quantum exponent are different. Tightness of the edge relaxation need not imply quantum tightness. A second Hamiltonian approximation error remains.
+\section{Mathematical argument}
+Squared Pauli expectations \(x\) satisfy the edge relaxation. Random half-integral rounding preserves their means. Keep the ones and sample an independent set on the halves by fractional coloring. For \(p\ge 1\) and \(2^{p}\) at least the fractional chromatic number this dominates \(x^{p}\) by convexity. One admissible even exponent is \(2\max\{1,\lceil\log_2 n\rceil\}\).
+\paragraph{Rounding a half-integral vector.} For an edge-feasible vector with coordinates 0, 1/2 and 1, every neighbor of a unit coordinate is zero. Assume that the subgraph induced by the half-valued coordinates is four-colorable. Include all unit coordinates and choose one of four color classes uniformly on the half-integral support. The result is independent, with inclusion probabilities equal to the coordinate squares. For a convex decomposition into such vectors, Jensen’s inequality makes the average inclusion probabilities at least the squares of the original coordinates.
+\clearpage
+\section{Evidence and reproducibility}
+Check the scaling from the exponent on a Pauli expectation to the exponent on its square. On the complement of the seven-cycle, compare the exact witness with the bound obtained from edge inequalities alone.
+\par\noindent The full proofs appear in \texttt{R018.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Zhen-Peng Xu, Jie Wang, Qi Ye, Gereon Koßmann, René Schwonnek, Andreas Winter. \emph{Simultaneous variances of Pauli strings, weighted independence numbers, and a new kind of perfection of graphs}. \href{https://arxiv.org/abs/2511.13531}{arXiv:2511.13531}\enspace \href{https://arxiv.org/pdf/2511.13531v1}{arXiv:2511.13531v1}.
+\item Mohit Singh. \emph{Integrality Gap of the Vertex Cover Linear Programming Relaxation}. \href{https://arxiv.org/abs/1907.11209}{arXiv:1907.11209}.
+\item \emph{Zenodo record 24731581}. \href{https://doi.org/10.5281/zenodo.24731581}{doi:10.5281/zenodo.24731581}.
+\end{enumerate}\endgroup
+
+\end{document}

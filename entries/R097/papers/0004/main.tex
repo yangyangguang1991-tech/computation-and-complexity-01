@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[margin=25mm]{geometry}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={A sharp completion threshold for binary codes of length fifteen}}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Near-perfect binary codes of lengths 15 and 16}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\B}{\mathbf b}
+\newcommand{\ep}{\boldsymbol\epsilon}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Span}{\operatorname{span}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\suppo}{\operatorname{supp}}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\sffamily COMPUTATION AND COMPLEXITY}\\[10pt]
+{\LARGE\bfseries\color{ink} A sharp completion threshold for binary\\[3pt] one-error-correcting codes of length fifteen}\\[8pt]
+{\large Classification through deficiency seven, with a recovery procedure}\\[6pt]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+\begin{abstract}
+We prove that every binary length-15 code of minimum distance at least three and size at least $2042$ has a unique completion to a perfect code of size $2048$. At $2041$ words, every exception arises uniquely by inserting an outside word in a perfect code and deleting its eight conflicts. These exceptions are inclusion-maximal. The same threshold holds at length 16 and distance four, without a parity assumption. Our argument bounds the graph of almost complementary pairs and then fills the uncovered part of the cube. It also determines the affine congruences on even distance counts at the critical size. The structural proof uses no database of perfect codes.
+\end{abstract}
+
+\section{Statement and background}
+
+A binary code here is an arbitrary set of distinct words. No linearity is assumed. At length 15 and minimum Hamming distance at least three, the radius-one balls are disjoint and have size 16. Thus $M\le 2^{15}/16=2048$. Equality is precisely a \emph{perfect} code, one whose balls partition the cube. The usual Hamming code gives equality by taking a check matrix with all nonzero four-bit columns. A completion of a code adds words at the same length without changing any word already present.
+
+\begin{theorem}\label{th:main}
+Let $C\subseteq\F_2^{15}$ have minimum distance at least three and $2041\le |C|\le2048$. Exactly one of the following holds.
+\begin{enumerate}
+\item There is a unique perfect code $P$ containing $C$.
+\item $|C|=2041$ and there is a unique pair $(P,v)$, with $P$ perfect and $v\notin P$, such that
+\[
+        C=\{v\}\cup\{x\in P:\dist(x,v)\ge3\}.
+\]
+Exactly eight words are deleted from $P$. Every such pair gives an inclusion-maximal code of this size.
+\end{enumerate}
+The second case occurs exactly when two words of $C$ are at distance 13 or 14. In that case all such pairs form a star with eight edges.
+\end{theorem}
+
+\begin{theorem}\label{th:16}
+Every length-16 code of minimum distance at least four and size at least $2041$ has constant weight parity. On puncturing a coordinate Theorem~\ref{th:main} applies, and the unique completion or exceptional construction lifts back with this parity. The exceptional codes are exactly those containing a pair at distance 14.
+\end{theorem}
+
+The starting question was about congruences on distance counts, motivated by Tseng and Yu \cite[Sec.~VI(ii)]{TY}. The preceding note \cite{prev} reduced one boundary case to asking whether the number of pairs at distance 14 could be odd. The two theorems instead give the full structure at that boundary. The classification of perfect codes by {\"O}sterg{\aa}rd and Pottonen \cite{OP} supplies a numerical factor in the counting corollary only. We do not assume that near-optimal codes can be found by removing words from a known list. We also make no priority claim.
+
+\section{Parity extension and the folded cube}
+
+Appending one parity bit identifies length-15 codes of distance at least three with \emph{even} length-16 codes of distance at least four. Distances $13,14$ become 14 and distance 15 becomes 16. In Sections~\ref{sec:fold}--\ref{sec:complete} we work with even codes $C$ of length 16. An extended perfect code means the even extension of a perfect code, equivalently one whose neighborhoods of 16 odd words partition the odd words.
+
+\subsection{Unpaired words and the graph of distance 14}\label{sec:fold}
+Write $\bar x$ for the bitwise complement of $x$. Let $U=\{x\in C:\bar x\notin C\}$, $B=|U|$, $r=2048-|C|$. Put an edge between words of $U$ at distance 14 and call the graph $G$. Write $b=|E(G)|$. Every distance-14 pair lies in $U$ since a complement would be at distance two from its other endpoint.
+
+Let $\A$ be adjacency on the full 16-cube. On characters $\chi_a(x)=(-1)^{a\cdot x}$ it has eigenvalue $16-2\wt(a)$ by summing over single-coordinate flips. For $f=1_C-1_{\bar C}$, complementation negates $f$, so its spectrum has odd weights. All its eigenvalues have absolute value at least two. Also $\A1_C$ and $\A1_{\bar C}$ are indicators on the odd words, each missing $16r$ words. With counting measure,
+\begin{equation}\label{eq:B}
+             8B=4\|f\|_2^2\le\|\A f\|_2^2\le32r.
+\end{equation}
+In particular every extended perfect code is antipodal. At $r=7$, $B$ is odd and at most 27.
+
+Identify each word with its complement. Call the resulting objects classes, with distance $\min(\dist(x,y),16-\dist(x,y))$, and retain parity. The $2^{14}$ odd classes have 16 distinct even neighbors each, and conversely. Mark the $(|C|+B)/2$ even classes meeting $C$ as centers. An odd class sees at most two distinct centers, because each of its two representatives is covered by at most one codeword. Two distinct centers meet at an odd class precisely when they are at folded distance two. Such centers are singletons of $C$ at original distance 14, and they share exactly two odd classes.
+
+Let $D$ be the odd classes adjacent to two centers and $W$ those adjacent to none. Counting incidences gives
+\begin{equation}\label{eq:holes}
+             |D|=2b,\qquad w=|W|=8(r-B)+2b.
+\end{equation}
+Each edge carries a label consisting of the two bit positions where its endpoints agree in the original code. Its two classes in $D$ are obtained by flipping one of the two positions from the first endpoint. The labels at a vertex are disjoint, since neighbors of $x$ differ from $\bar x$ in disjoint pairs. Consequently every degree is at most eight.
+
+\subsection{A radial identity}
+Characters of weight eight descend to classes, have sum zero over the odd classes, and have sum zero on the neighbors of any center. Thus
+\begin{equation}\label{eq:characters}
+        \sum_{z\in D}\chi_a(z)=\sum_{z\in W}\chi_a(z)
+                     \qquad(\wt(a)=8).
+\end{equation}
+For an odd class $y$, multiply by $\chi_a(y)$ and average over $a$. Denote the folded distance by $\delta$. Then
+\begin{equation}\label{eq:radial}
+    \sum_{z\in D}K(\delta(y,z))=\sum_{z\in W}K(\delta(y,z)),\quad
+    \big(K(0),K(2),K(4),K(6),K(8)\big)
+        =\left(1,-\tfrac1{15},\tfrac1{65},-\tfrac1{143},\tfrac7{1287}\right).
+\end{equation}
+For example, averaging over the positions of the difference from a fixed balanced sign word gives $K(2j)=(-1)^j\binom8j/\binom{16}{2j}$, by extracting coefficients in $(1-z^2)^8$.
+
+\section{Reducing the possible graphs at size 2041}\label{sec:graph}
+Assume $r=7$ and $b>0$ until the end of Section~\ref{sec:star}. We give the short finite bounds explicitly.
+
+\subsection{An edge bound using coordinate cuts}
+If $G$ is bipartite, complement one side. All its edges now join distinct words at ordinary distance two, with the same labels. This is injective since no two words of $U$ are complements. In general take both $U$ and $\bar U$, and replace each edge $xy$ by $x\bar y$ and $\bar x y$. This gives $2B$ vertices and $2b$ ordinary distance-two edges. In both representations the edges crossing any one coordinate cut form a matching.
+
+For such an ordinary representation on $m$ vertices the edge count is at most
+\[
+ F(0)=F(1)=0,\qquad
+ F(m)=\max_{1\le i\le\lfloor m/2\rfloor}\{F(i)+F(m-i)+i\}.
+\]
+Indeed, split on a nonconstant coordinate and use the smaller part to bound the matching. For $G$ itself, an odd cycle of length $g$ must toggle all 16 coordinates by its edge labels, since each step also complements the word. Thus $g\ge9$. A shortest odd cycle has no chord. An outside vertex has at most two neighbors on it, for otherwise the arcs between consecutive neighbors all have length at least two and an odd one has length at most $g-4$, giving a shorter odd cycle.
+
+The following recursion therefore bounds the edges of any induced subgraph on $m$ vertices. Omit the inner maximum if there is no such $g$.
+\[
+ J(m)=\min\left\{\left\lfloor F(2m)/2\right\rfloor,\
+ \max\left\{F(m),\max_{\substack{9\le g\le m\\g\ {\rm odd}}}
+                  \{2m-g+J(m-g)\}\right\}\right\}.
+\]
+The inner term counts the cycle, crossing edges, and the remaining induced subgraph. Comparing $b\le J(B)$ with $b\ge4(B-7)$ from \eqref{eq:holes} gives $B\le11$.
+\[
+\begin{array}{c|rrrrrrrrrrrrrr}
+B&1&3&5&7&9&11&13&15&17&19&21&23&25&27\\
+\hline
+J(B)&0&2&5&9&13&17&22&28&37&44&52&59&66&73
+\end{array}
+\]
+
+\subsection{Two inequalities from the radial identity}
+If $w>0$, use $y\in W$ in \eqref{eq:radial}. Since the minimum and maximum off the diagonal are $-1/15$ and $1/65$,
+\begin{equation}\label{eq:w}
+               1-(w-1)/15\le 2b/65,\qquad 13w+6b\ge208.
+\end{equation}
+For an edge $xz$ let $s=\deg(x)+\deg(z)$ and take one associated $y\in D$. Its partner and both points of each of the $s-2$ incident other edges are at distance two from $y$. Each disjoint edge contributes at least $-2/39$ to the left of \eqref{eq:radial}. To see this, its two points cannot both be at distance two from $y$. Otherwise they would have the forms $y+e_i+e_j$ and $y+e_i+e_k$ for distinct $i,j,k$, since they are at distance two from each other. One of their two centers would be $y+e_i$, already a center of $y$. If just one point is at distance two, the other is at distance four, giving $-1/15+1/65=-2/39$. In all other cases the sum is at least $-2/143$.
+
+It follows that
+\begin{equation}\label{eq:s}
+       1-\frac{2s-3}{15}-\frac{2(b-s+1)}{39}\le\frac w{65},
+       \qquad s+b\ge (7+3B)/2.
+\end{equation}
+Triangle freedom gives $s\le B$. Substitution of $w=56-8B+2b$ in \eqref{eq:w} and \eqref{eq:s}, with $1\le b\le J(B)$ and $w\ge0$, leaves the following possibilities.
+\[
+\begin{array}{c|rrrrrr}
+B&7&7&7&9&9&11\\
+b&7&8&9&8&13&16\\
+w&14&16&18&0&10&0\\
+\text{minimum required }s&7&6&5&9&4&4
+\end{array}
+\]
+
+\section{Only the eight-edge star remains}\label{sec:star}
+\subsection{Seven unpaired words}
+Here $G$ is bipartite. Two vertices have at most two common neighbors. In fact their complements would have to be distance four apart, and a common neighbor corrects two of the four different positions. The corrections are disjoint for distinct common neighbors.
+
+For $b=7$ every edge has $s=B$. In a bipartition both endpoints must be adjacent to the entire opposite part. This forces a complete bipartite graph, impossible since $7$ is not $a(7-a)$ for any integer $a$. For $b=8,9$ the parts must have sizes three and four, by the common-neighbor bound. For $b=8$ some vertex in the part of size three has positive degree at most two. Indeed an isolate there would force the other two vertices to share all four neighbors. The edge at that vertex has $s\le5$, a contradiction.
+
+For $b=9$ the three degrees on the smaller side are all three. A vertex of degree four would force the other two to have degrees at most two. The three omitted neighbors are distinct. Thus on the larger side there is one vertex of degree three and three of degree two. Pick a degree-two vertex $x$ with neighbors $z,u$. Its two edges belong to a common four-cycle, since $z,u$ have another common neighbor.
+
+Use the ordinary distance-two representation and translate $x$ to zero. Write $P,Q$ for the disjoint two-position labels to $z,u$. Opposite edges of a four-cycle have the same label, since consecutive labels are disjoint and the total symmetric difference is empty. The third edge at $u$ has label $R$ disjoint from $P$ and $Q$. Its two odd points have supports $Q\cup\{i\}$ for $i\in R$. Both are at distance four from either odd point of $xz$, whose support is a singleton in $P$. Thus this disjoint edge gives strict improvement in \eqref{eq:s}, whereas $s+b=5+9=14$ requires equality. This excludes $B=7$.
+
+\subsection{Nine unpaired words}
+A set of at least five odd classes pairwise at folded distance two is contained in the 16 neighbors of an even class. Relative to one point its other members are two-element sets meeting pairwise. Four or more such sets share a common position, since without a common position they are contained in the three edges of a triangle.
+
+If $b=13$, equality holds in \eqref{eq:w}. Hence the ten points of $W$ have mutual distance two, and each point of $D$ is at distance four from each point of $W$. Translate the common even center of $W$ to zero, so $W$ consists of ten singleton positions. An odd representative of least weight of a point of $D$ must have weight three avoiding these positions, or weight five containing all ten. Only the first is possible, leaving at most $\binom63=20$ classes, fewer than $2b=26$.
+
+For $b=8$ we have $W=\varnothing$ and $|D|=16$. Applying \eqref{eq:radial} at any point of $D$ gives $1+15(-1/15)=0$ as a tight lower bound. Thus $D$ consists of the 16 neighbors of one even class. Each pair of odd points belonging to an edge has exactly two common even neighbors, the endpoints of that edge. The even class just found is one of them for every edge. This proves that $G$ is the star $K_{1,8}$ in this case.
+
+\subsection{Eleven unpaired words}
+Suppose $B=11$ and $b=16$. Then $G$ is bipartite. An odd cycle of length nine or eleven would give at most $9+4+F(2)=14$ or eleven edges. It is connected, since the largest value of $F(i)+F(11-i)$ for $1\le i\le5$ is 15.
+
+\begin{lemma}\label{le:support}
+In the ordinary distance-two representation of this graph the union of all edge labels uses at most ten coordinates.
+\end{lemma}
+\begin{proof}
+Peel vertices of current degree at most two until the remaining graph is empty or has minimum degree at least three. Every component of the remainder has at least eight vertices by $F(m)$ for $m\le7$. Thus a nonempty remainder is connected. If it has $k$ vertices and $e$ edges, necessarily $(k,e)=(8,12)$ or $(10,15)$, using $2e\ge3k$, $e\le16$ and the values $F(8)=12,F(9)=13,F(10)=15$.
+
+Every coordinate used in this remainder appears on at least four of its edges. If its cut has smaller part of size $i\le5$, at least $3i-2F(i)$ edges cross. For $i=1,2,3$ this exceeds the matching limit $i$, and for $i=4,5$ it is at least four. The remainder therefore uses at most $\lfloor2e/4\rfloor$ coordinates.
+
+Restore the peeled vertices in reverse order. A restored vertex has at most two edges to older vertices. If two older neighbors are already in one component, these two edge labels introduce no new coordinate. Indeed they are disjoint, and their union is the symmetric difference along an old path between the neighbors. Exactly such steps increase the cycle rank (edges minus vertices plus components), each by one. The final rank is $16-11+1=6$. Starting with an empty remainder, six steps consume twelve edges and use only old coordinates, leaving at most eight coordinates from four other edges. Starting with $(8,12)$, the rank rises from five to six, leaving at most $6+2(4-2)=10$ coordinates. Starting with $(10,15)$ it stays six, giving at most $7+2=9$.
+\end{proof}
+
+Translate one vertex of the connected graph to zero. Lemma~\ref{le:support} puts all its vertices, and hence representatives of all 32 points of $D$, in a fixed ten-coordinate subcube. The representatives are distinct. Since $W$ is empty, \eqref{eq:characters} forces every character sum of $D$ on these ten coordinates of weight two through eight to vanish. Indeed complete the mask to weight eight using the six outside positions. Only $2(1+10)=22$ sums can remain, each of absolute value at most 32. Parseval now gives the impossible inequality
+\[
+                      2^{10}\cdot32\le22\cdot32^2.
+\]
+This completes the proof that at size 2041 any distance-14 edge forces the star on nine unpaired words.
+
+\smallskip\noindent\textbf{Larger codes.}
+A size-2042 code with such an edge would have a size-2041 subset retaining it. Replace one leaf of the resulting star by the omitted vertex. Seven edges remain at the old center, forcing the new vertex also to be its neighbor. The size-2042 code would have a vertex of degree at least nine. This is impossible by disjointness of labels. Taking subsets rules out an edge at every larger size as well.
+
+\section{Filling the holes of an antipodal code}\label{sec:holes}
+\begin{lemma}\label{le:fill}
+Every antipodal even length-16 code of minimum distance at least four and size at least $2042$ is contained in an extended perfect code.
+\end{lemma}
+\begin{proof}
+Here $B=b=0$. The centers cover disjoint neighborhoods in the folded cube. If $W$ is empty we are done. Otherwise $h=|W|=8r\in\{16,32,48\}$ since $r$ is even. We will find an even class whose 16 odd neighbors are all in $W$. Adding its two words respects the distance condition and decreases $h$ by 16. Iterating proves the lemma.
+
+\smallskip\noindent\textbf{Distance profiles.}
+For any odd class $y$ write $u=1_W(y)$ and let $(a,c_4,c_6,c_8)$ count members of $W$ at distances $2,4,6,8$ respectively. In the distance-two shell of 120 points, each center at distance three covers exactly three points. A center at distance one, if present, covers 15. This gives $3\mid a$. Equation~\eqref{eq:radial} with $D=\varnothing$ yields
+\begin{align}
+ a+c_4+c_6+c_8 &= h-u,\nonumber\\
+ 6435u-429a+99c_4-45c_6+35c_8 &= 0.\label{eq:prof}
+\end{align}
+The following table records the possible $a$ and, for $u=1$, the maximum allowed $c_4$ at each $a$. A dash means impossible.
+\[
+\begin{array}{cc|rrrr}
+\toprule
+ &u=0&\multicolumn{4}{c}{u=1,\ \text{upper bound on }c_4}\\
+ h&\text{values of }a&a=12&a=15&a=18&a=21\\
+\midrule
+ 16&0,3&-&0&-&-\\
+ 32&0,3,6&-&5&13&-\\
+ 48&0,3,6,9&2&10&18&26\\
+\bottomrule
+\end{array}
+\]
+For a direct check substitute $c_8=h-u-a-c_4-c_6$ into \eqref{eq:prof}. For $a$ a multiple of three between zero and $h-u$, and $0\le c_4\le h-u-a$, keep exactly the cases where
+\[
+             c_6=(6400u+35h-464a+64c_4)/80
+\]
+is an integer between zero and $h-u-a-c_4$. This gives the table without geometric assumptions beyond those stated.
+
+\smallskip\noindent\textbf{Local multiplicities.}
+For each even class $x$ let $m_x$ count its odd neighbors in $W$. It is even. A center has none, and otherwise every center at distance two accounts for two distinct covered neighbors. Suppose no $m_x$ equals 16. Choose $x$ of largest $m=m_x$, and let $I$ be the $m$ coordinates for which $x+e_i\in W$. Write $J$ for the other positions. Let $\mathcal T$ consist of triples of positions whose simultaneous flips from $x$ give a hole in $W$, and write $q_i$ for the number of these triples containing $i$. For each $j\in J$ we have
+\[
+     a(x+e_j)=m+q_j\le9,\qquad
+     a(x+e_i)=m-1+q_i\quad(i\in I).
+\]
+For $i\in I,j\in J$, the even class $x+e_i+e_j$ sees exactly one of the two corresponding single flips as a hole. Its even multiplicity forces at least one triple through $i,j$. Hence $m\le2q_j\le2(9-m)$ and $m\le6$.
+
+At any hole $y$, the neighbors in $W$ at distance two specify a graph on the 16 positions, with edge $ij$ for the flip to a hole $y'=y+e_i+e_j$. Its degree at $i$ is $m_{y+e_i}-1\le5$. If $a(y)=12$, take an edge $ij$. Neighbors of $y'$ at distance two consist of $y$, other edges meeting $ij$, and some holes at distance four from $y$. Their total is at most $5+5-1+c_4(y)\le11$, contrary to the table. Thus all holes have $a\ge15$. If $m=2$ every position at every hole has degree one, giving only eight edges. Since $W$ is nonempty, only $m=4,6$ remain.
+
+\smallskip\noindent\textbf{Ruling out $m=4$.}
+Set $T=|\mathcal T|$. Each $i\in I$ has $q_i\ge12$. Any pair in $I$ lies in at most two triples because its double flip already sees both singleton holes, and $m=4$. Counting contributions of a triple meeting $I$ in $l$ positions by $l\le1+\binom l2$ gives
+\[
+             \sum_{i\in I}q_i\le T+2\binom42=T+12.
+\]
+Consequently $c_4(x+e_i)\ge T-q_i\ge3\cdot12-12=24$ for every $i\in I$, since each triple avoiding $i$ gives a hole at distance four. The table forces $a=21$ and $q_i=18$ for all four. But $72\le T+12\le48-4+12=56$ is impossible.
+
+\smallskip\noindent\textbf{Ruling out $m=6$.}
+Each $j\in J$ must cover all six mixed pairs with $I$ using at most three triples. Thus it occurs in exactly three, all with two positions in $I$, and each mixed pair occurs once. This gives 30 triples meeting $J$, of which exactly ten contain a fixed $i\in I$. Therefore $c_4(x+e_i)\ge20$ for all $i\in I$, forcing $a=21$ and $q_i=16$. Each $i$ occurs in six further triples internal to $I$, giving twelve internal triples. Counting incidences of pairs inside $I$ with triples gives $30+3\cdot12=66$. Each pair can be used at most $m-2=4$ times, giving at most $4\binom62=60$. This contradiction proves the existence of a full neighborhood of holes.
+\end{proof}
+
+\section{Completion, uniqueness and recovery}\label{sec:complete}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Use the even extension. If there is no distance-14 pair, add all missing complements. This preserves distance four, since the only obstruction to adding $\bar x$ would be a word at distance 14 from $x$. The antipodal code has even size at least 2042. Lemma~\ref{le:fill} completes it.
+
+For uniqueness, the difference $g$ of the indicators of two extended perfect codes satisfies $\A g=0$. Thus it is a linear combination of characters of weight eight. If nonzero, it is a multilinear polynomial of degree eight in 16 signs and has support at least $2^8=256$. Indeed choose a nonzero monomial of degree eight. For every assignment of the other eight signs its coefficient survives, so at least one assignment of the chosen signs gives a nonzero value. Two completions of a common set of at least 2041 words would differ on at most 14 words. Hence they coincide.
+
+If a distance-14 pair is present, Section~\ref{sec:star} gives a star with center $v$, eight leaves and no other unpaired words. Delete $v$ and adjoin the complements of the eight leaves. The result has size 2048 and distance at least four, so is extended perfect. The deleted center and the reconstructed code are intrinsic to the graph. This code with the star cannot be enlarged, since the edge would persist at size 2042.
+
+Conversely let $v$ be an outside even word of an extended perfect code $P$. Each of the 16 neighbors of $v$ is covered by a center of $P$ at distance two from $v$. Each such center covers two of these neighbors, so exactly eight centers conflict. Removing them and inserting $v$ gives a valid code of size 2041. Their complements remain and yield the eight edges. In particular $v$ is the unique center recovered by the preceding rule. Puncturing restores the length-15 statement, since conflicts at distance two in the extension are precisely conflicts at distance one or two before extension.
+\end{proof}
+
+\smallskip\noindent\textbf{Recovery.}
+The proof is constructive. Extend by parity, then for each word look for another word obtained by complementing it and flipping two positions. If any pair is found, use the star to reconstruct the unique parent and the exceptional insertion. Otherwise add the missing complements. Mark covered odd words and search for an even word all of whose 16 neighbors are uncovered. Add it and its complement and repeat, at most three times. Puncture the appended bit at the end. With a table indexed by words, the initial search takes at most $120M$ membership tests. Each full scan of the even words uses at most $16\cdot 2^{15}$ neighbor tests. No preclassified list is required.
+
+\section{Arbitrary length-16 codes}
+\begin{lemma}\label{le:connect}
+The graph joining pairs at distance three in a length-15 perfect code remains connected after deleting at most eight vertices.
+\end{lemma}
+\begin{proof}
+Each vertex has 35 neighbors. Indeed the 105 words at distance two from it are covered three at a time by centers at distance three. Suppose the remaining graph disconnects. A smallest component has size $k$ with $28\le k\le1024$, by the degree bound and the number of vertices. The union $S$ of its radius-one balls has size $16k$. Cube edges crossing out of $S$ must lead to balls of deleted centers, since two distinct balls touching along an edge have centers at distance three. There are at most $8\cdot15\cdot14=1680$ such edges.
+
+For completeness, a subset of $s$ vertices of a binary $n$-cube has at least $s\log_2(2^n/s)$ outgoing edges. Induct by splitting along a coordinate into parts of sizes $a\le b$. Between the two halves there are at least $b-a$ outgoing edges. Adding the two inductive bounds gives the stated inequality using the binary entropy bound $H_2(a/s)\ge2a/s$ by concavity on $[0,1/2]$, with zero terms interpreted by continuity. For $S$ the resulting lower bound is $16k\log_2(2048/k)$. This concave function exceeds 1680 at both endpoints $28,1024$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:16}]
+Puncture one coordinate of an arbitrary length-16 code as in the theorem. Apply Theorem~\ref{th:main}. The resulting distance-three graph is connected by Lemma~\ref{le:connect} in the completion case. In the exceptional case the old vertices still form a connected graph. The inserted word $v$ has 28 neighbors in it. To see this in length 15, the unique old center at distance one from $v$ covers 14 of its 105 distance-two words. The seven other removed centers at distance two cover themselves in this shell. The remaining 84 words are covered three at a time by centers at distance three.
+
+Along every distance-three edge the punctured bits must differ, so the original words on that edge have the same weight parity. Connectivity forces constant parity throughout. The missing bit is now determined by the common parity. Both parity choices give distance at least four, and all parts of the assertion follow.
+\end{proof}
+
+\section{Counting and distance distributions}
+\begin{corollary}\label{co:count}
+Let $P_{15}$ count perfect length-15 codes as distinct subsets of the labeled cube. For $2041\le M\le2048$ the number of length-15 codes of minimum distance at least three and size $M$ equals
+\[
+        P_{15}\left[\binom{2048}{M}+30720\,\mathbf 1_{\{M=2041\}}\right].
+\]
+The count for length 16 and minimum distance at least four is twice this number.
+\end{corollary}
+\begin{proof}
+Uniqueness in Theorem~\ref{th:main} counts each subset of a perfect code once, and gives a bijection for the exceptional codes with pairs of a perfect code and one of its $2^{15}-2048$ outside words. Theorem~\ref{th:16} supplies exactly two lifts.
+\end{proof}
+
+The numerical input $P_{15}=1\,397\,746\,513\,516\,953\,600$ is from \cite[Table II and the count on p.~5 of the preprint]{OP}. It gives
+\[
+                  42\,938\,772\,895\,240\,814\,592\,000
+\]
+exceptional codes at length 15. We count coordinate-labeled subsets, without identifying isometries. The absolute numerical count uses the published classification. The multiplicative formula does not.
+
+\subsection{An exact histogram for every exception}
+Let $b_i$ count unordered pairs at distance $i$ in length 16. Translate a constant-odd code to even parity if needed. In an extended perfect code $P$, the distance-$i$ count from an even word $x$ depends only on $\epsilon=1_P(x)$. For even $i$ the count is
+\[
+       A_i^\epsilon=\frac1{16}\binom{16}i+
+             \left(\epsilon-\frac1{16}\right)(-1)^{i/2}\binom8{i/2}.
+\]
+Indeed $\A(1_P-1_{\rm even}/16)=0$, so the centered function has character support of weight eight. Summing one such character on a radius-$i$ shell multiplies it by the coefficient of $z^i$ in $(1-z^2)^8$.
+
+At positive even $i$, deleting $r$ words $R$ from $P$ leaves $(1024-r)A_i^1+b_i(R)$ pairs. For an exception the eight deleted words are pairwise at distance four, since their correction pairs at $v$ are disjoint. Adding $v$ back to the remaining code therefore gives
+\[
+        b_i=1016A_i^1+28\,\mathbf 1_{\{i=4\}}+A_i^0-8\,\mathbf 1_{\{i=2\}}.
+\]
+In order $4,6,8,10,12,14,16$ the histogram is
+\[
+        (142380,\ 455672,\ 884720,\ 455672,\ 142352,\ 8,\ 1016).
+\]
+
+\subsection{All linear congruences at the boundary}
+For even length-16 codes of distance at least four, let $L$ be the integer span of differences of histograms at the same size, and $L_0$ the integer lattice of coordinate sum zero on the seven displayed positions. With the preceding note \cite[Theorem 4 and its boundary argument]{prev} we obtain
+\[
+ L=
+ \begin{cases}
+   L_0,&2\le M\le2040,\\
+   \{z\in L_0: z_{14}\equiv0\pmod8\},&M=2041,\\
+   \{z\in L_0: z_{14}=0\},&2042\le M\le2046,\\
+   \{0\},&M=2047,2048.
+ \end{cases}
+\]
+Indeed the mixed-difference argument there, applied within the extended Hamming code, gives all differences of coordinate units other than position 14 for $M\le2046$. In the range beginning at size 2041 the only possible values of $b_{14}$ are zero and, just at size 2041, eight. Both occur there. At sizes 2047 and 2048 the perfect-code formula fixes the whole histogram. This is a statement about the lattice of differences. It does not make all integer points satisfying congruences realizable.
+
+\section{Independent checks and limitations}
+Four standard-library Python programs accompany this paper. The first computes the radial kernel by direct character enumeration, recomputes the graph and hole tables, and checks the local triple constraints by counting how many triples meet $I$ in $0,1,2,3$ positions. The second cross-checks Lemma~\ref{le:support} using candidate bipartite graphs. It lists sorted neighborhood masks subject to the bound of two common neighbors. At $(B,b)=(11,16)$ it obtains 713 lists, with repetitions up to isomorphism. Starting at one vertex it adds adjacent vertices, minimizing the number of steps with only one earlier neighbor. A step with two or more earlier neighbors adds no new coordinate. The minima are four on 671 lists and five on 42 lists.
+
+The third program constructs the length-15 Hamming code and a nonlinear Vasil'ev code \cite{V}. For the latter, with $H_7$ the length-seven Hamming code, it takes
+\[
+       (x,x+y,\wt(x)+\lambda(y)\bmod2),\qquad x\in\F_2^7,\quad y\in H_7,
+\]
+where $\lambda$ marks one nonzero word. It checks the partitions, all $30\,720$ outside insertions per code, the conflict sets and the 28 neighbors at distance three. For one insertion per code it independently counts every pair in the extension. These examples test the construction. The universal conclusions rest on the arguments above.
+
+The fourth program implements recovery and tests 120 inputs, including paired deletions and insertions, at both lengths and both weight parities in length 16.
+
+Our proof uses the length-specific numerical restrictions in \eqref{eq:prof} and the graph bound. We have not classified smaller codes or established an analogous general threshold for lengths $2^t-1$.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{OP} P.~R.~J. {\"O}sterg{\aa}rd and O. Pottonen.
+\emph{The perfect binary one-error-correcting codes of length 15, Part I---Classification}.
+IEEE Trans. Inform. Theory 55 (2009), 4657--4660.
+\href{https://arxiv.org/pdf/0806.2513\#page=5}{arXiv:0806.2513, p.~5}.
+\bibitem{V} Y.~L. Vasil'ev. \emph{On nongroup close-packed codes} (1962).
+Construction restated in T. Westerb{\"a}ck,
+\href{https://www.math.kth.se/xComb/westerback.pdf\#page=25}{KTH thesis, Theorem 5} (2005).
+\bibitem{TY} P.-C. Tseng and W.-H. Yu.
+\emph{Integer projections and capacity: new upper bounds for binary codes}.
+\href{https://arxiv.org/pdf/2612.18146\#page=5}{arXiv:2612.18146v1, Sec.~VI(ii)} (2026).
+\bibitem{prev} \emph{The lattice of pair counts in even binary codes}.
+\href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R097}{R097}.
+\end{thebibliography}
+\end{document}

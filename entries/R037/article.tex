@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R037. Foresight on star measurement schedules},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R037}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Readout and schedules \hfill Restricted parameter range\par}
+\vspace{4pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Foresight on star measurement schedules\par}
+\vspace{4pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+The offline adjacent-integer concentration claim assumes \(k\le C\) ln \(m,\allowbreak\) where \(m\) is the number of leaves. The online optimal distribution is a convolution of hitting times without this restriction.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} readout and schedules, stacks indexed by the center.}\par
+\enlargethispage{0.65\baselineskip}
+\section{Hypotheses and scope}
+Foresight concerns the settings table alone. For \(k\) much larger than ln \(m,\allowbreak\) only the common first term \(q^{2}\) \(k\) is claimed here. The offline 95 percent figure is at most 93. Its large second-moment certificate has not been independently replayed.
+\section{Mathematical argument}
+Preassign an independent leaf-row stack to each center letter. Every online policy needs the sum of stack completion times. Finishing one stack at a time achieves it. At fixed \(k\) the saving from knowing the table is \(q\) ln ln \(m\) / \((-\ln (1-1/\allowbreak q))\) up to a tight remainder.
+\paragraph{Stacks indexed by the center.} Preassign an independent infinite stack of leaf rows to each center letter. At each decision expose only the next unused row of the chosen stack. Conditional on the revealed history this row has its original law. The number of uses required for each letter is a function of that stack alone. A policy that never uses a completed stack spends exactly the sum of these independent requirements.
+\section{Evidence and reproducibility}
+For three axes, a million leaves and unit quota, the online convolution gives quantiles 108, 116 and 126. The offline upper certificate is a different calculation.
+\par\noindent\small For proofs see \texttt{R037.pdf}. \texttt{EVIDENCE.md} lists sources and pages. \texttt{REPRODUCE.md} describes the checks.
+\par\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\normalsize\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item Kausthubh Chandramouli, Noah Siekierski, Bojko N. Bakalov, Dror Baron. \emph{Covering the Pauli Observables: Sampling Thresholds and the Design Effect of a Measurement Setting}. \href{https://arxiv.org/abs/2611.23827}{arXiv:2611.23827}\enspace \href{https://arxiv.org/pdf/2611.23827}{Alternate link}.
+\item Karen Meagher and Brett Stevens. \emph{Covering arrays on graphs}. \href{https://doi.org/10.1016/j.jctb.2005.03.005}{doi:10.1016/j.jctb.2005.03.005}.
+\item Dimitris Achlioptas and Cristopher Moore. \emph{On the 2-colorability of random hypergraphs}. \href{https://doi.org/10.1007/3-540-45726-7_7}{doi:10.1007/3-540-45726-7\_7}.
+\end{enumerate}\endgroup
+
+\end{document}

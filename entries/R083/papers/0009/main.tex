@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{19,49,67}
+\definecolor{teal}{RGB}{10,96,98}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Mixing strictly improves the Hermite threshold}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Mixing Hermite profiles}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\He}{\operatorname{He}}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Computation and Complexity}}\\[1em]
+{\LARGE\bfseries\color{ink}Mixing strictly improves the Hermite threshold}\\[.75em]
+{\small Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\end{center}
+
+\begin{abstract}
+We prove that the mixed second-order coefficient for equality testing of unknown single-mode channels is strictly larger than the one for swapping the vacuum with one prescribed photon level. Three bands suffice. The proof perturbs an arbitrary near-optimal single-band profile, using two fixed additional profiles and an auxiliary function supported to the right of a certified upper bound for the single-band threshold. An integer recurrence verifies the first 90,000 Hermite inequalities, and the Hermite differential equation controls the rest. We also derive an attained convex dual for arbitrary mixtures.
+\end{abstract}
+
+\section{Single and mixed profiles}
+Let $\mu$ be standard Gaussian measure, $h_n=\He_n/\sqrt{n!}$ the orthonormal probabilists' Hermite polynomials and $f_n=\langle f,h_n\rangle$. All functions are real. Write
+\[
+ \mathcal F_t=\{f\in L^2(\mu): f_0=1,\quad \supp f\subset[t,\infty)\},
+ \qquad x(f)=(f_n^2)_{n\ge1}.
+\]
+Let $r_*$ be the supremum of $t$ admitting $f\in\mathcal F_t$ with $\|x(f)\|_\infty<1$. The mixed threshold $\mix$ is the supremum of $\sum_i p_i t_i$ over finite probability lists with $f_i\in\mathcal F_{t_i}$ and $\|\sum_i p_i x(f_i)\|_\infty<1$. The constants are finite by \cite{S,M} and $1.278<r_*<1.286$ by \cite{Sharper}. These quantities govern the second-order costs in \cite{T}.
+
+Write $r_{\le3}$ for the supremum restricted to at most three components. We use the decimals below as exact rationals.
+
+\begin{theorem}\label{th:main}
+One has
+\[
+ \mix\ \ge\ r_{\le3}\ \ge\
+         r_*+\tfrac1{100}(1.295125-r_*)\ >\ r_*+9.125\cdot10^{-5}.
+\]
+\end{theorem}
+In particular the single-band value is insufficient for the unknown-channel coefficient. The size estimate is conservative. The independent two-component construction in \emph{pair} yields a stronger bound. The argument here also gives a perturbation criterion and an attained dual formula.
+
+The proof uses $r_*<1.286$ of \cite{Sharper}, improving the earlier $1.295$ of \cite{D}. The gain comes from changing the probabilities of two fixed profiles within the certified slack.
+
+\section{An auxiliary profile}
+Let $U\ge r_*$. Suppose we have fixed profiles $a_i\in\mathcal F_{t_i}$ and probabilities $p_i$ of mean threshold $T=\sum_i p_i t_i$. These profiles do not need to satisfy the column constraints. Suppose further that $h\in L^2(\mu)$ is supported on $[U,\infty)$, has mean $c>0$, and satisfies
+\begin{equation}\label{eq:test}
+     w_n+|h_n^{\rm aux}|\le 1+c-\delta,\qquad
+     w_n=\sum_i p_i a_{i,n}^2 \qquad(n\ge1)
+\end{equation}
+for $\delta>0$. Here $h_n^{\rm aux}=\langle h,h_n\rangle$ distinguishes the auxiliary coefficients from the Hermite polynomials.
+
+\begin{lemma}\label{lem:perturb}
+Suppose $0<\theta<1$ satisfies
+\[
+ \frac{\theta c}{2(1-\theta)}\le1,\qquad
+ \frac{\theta}{4(1-\theta)}\max(1,c^2)<\delta .
+\]
+Then $\mix\ge(1-\theta)r_*+\theta T$, using at most one more component than the given list.
+\end{lemma}
+\begin{proof}
+Choose single-band profiles $f\in\mathcal F_t$ with $|f_n|\le1$ for $n\ge1$, taking $t\uparrow r_*$. Put $\beta=\theta/[2(1-\theta)]$ and
+\[
+              v=(1-\beta c) f+\beta h .
+\]
+This is in $\mathcal F_t$ since $t\le U$ and its mean is one. Use weight $1-\theta$ at $v$ and weights $\theta p_i$ at the given profiles. For $n\ge1$,
+\begin{align*}
+ (1-\theta)v_n^2+\theta w_n
+ &\le (1-\theta)(1+\beta(|h_n^{\rm aux}|-c))^2+\theta w_n\\
+ &\le 1-\theta\delta+
+           \frac{\theta^2}{4(1-\theta)}\max(1,c^2)<1 .
+\end{align*}
+The second step uses \eqref{eq:test} and $-c\le |h_n^{\rm aux}|-c\le1$. The margin is independent of $n,t$. Taking the supremum proves the lemma.
+\end{proof}
+
+\paragraph{The certificate.}
+For a list of integers $(X_j,B_j)$ put $x_j=X_j/1000$, $b_j=B_j/10^{12}$ and
+\[
+ U(x)=\sum_j \frac{b_j}{\varphi(x_j)}\mathbf1_{[x_j,\infty)}(x),
+ \qquad M_U=\sum_j |b_j|e^{x_j^2/4},
+\]
+where $\varphi$ is the standard Gaussian density. We use the three lists in the appendix, calling the resulting functions $A,B,C$. The estimates verified in Section~3 are
+\begin{align}
+ & A_0,B_0>0,\qquad
+ \frac{21}{50A_0^2},\ \frac{29}{50B_0^2}<1.0001,\qquad
+              1.09308\le C_0<1.09310,\label{eq:means}\\
+ & 1.0001(A_n^2+B_n^2)+|C_n|<2.08808
+                          \qquad(n\ge1).\label{eq:columns}
+\end{align}
+Use $a_1=A/A_0$, $a_2=B/B_0$ at the thresholds $1.15,1.4$ with probabilities $21/50,29/50$. Their mean threshold is $T=1.295$. The auxiliary function $h=C$ is supported on $[1.295,\infty)$ by its first knot. Thus \eqref{eq:test} holds with $U=1.295$ and $\delta=0.005$. Now replace the probabilities by $839/2000$ and $1161/2000$. This raises the mean to $T=1.295125$. Every $w_n$ increases by at most $w_n/1160\le 2.08808/1160$, since only the second probability increases. Thus we can use $\delta'=0.005-2.08808/1160$. For $\theta=1/100$ the larger correction test in Lemma~\ref{lem:perturb} is bounded by $1.1^2/396<\delta'$. Its other condition is immediate. This proves Theorem~\ref{th:main} conditional on \eqref{eq:means}--\eqref{eq:columns}.
+
+\section{Verification for every positive degree}
+The only computational part of the new proof is the deterministic integer certificate in \texttt{optics\_analytic\_analytic\_verify.py}. It uses the Python standard library. A search with floating point linear programming suggested the data by taking tangent planes to the squares in \eqref{eq:test} and both signs of the absolute value. Only the rounded integers in the appendix enter the proof.
+
+\paragraph{Means and absolute weights.}
+Gaussian integration and the Hermite lowering identity give, for any one of the three lists and associated function $U$,
+\begin{align}
+ U_0&=\sum_j b_j e^{x_j^2/2}
+       \left(\sqrt{\pi/2}-\int_0^{x_j}e^{-t^2/2}\,dt\right),\\
+ U_n&=\frac1{\sqrt n}\sum_j b_j h_{n-1}(x_j)\qquad(n\ge1).\label{eq:coefs}
+\end{align}
+For \eqref{eq:means} the script encloses $\sqrt{\pi/2}$ by the Machin formula, alternating sums of $\arctan(1/5)$ and $\arctan(1/239)$ through indices 54 and 55 and outward integer square roots at scale $10^{70}$. All knots are in $[0,6]$. The positive exponential on $[0,18]$ has remainder at most twice the next term after degree 150 by the ratio bound. Integrating the Taylor polynomials of $e^{-t^2/2}$ through degrees 149 and 150 in $t^2/2$ gives lower and upper bounds by the sign of the Taylor remainder. Combining intervals with the signs of $b_j$ gives \eqref{eq:means} and also
+\[
+             M_A<501,\qquad M_B<501,\qquad M_C<10001.
+\]
+
+\paragraph{Finite recurrence with certified error.}
+Set $N=90000$, $D=10^{70}$, $W=10^{12}$, $R_m=\lfloor D\sqrt m\rfloor$. At each rational knot $x$ take $T_{-1}=0,T_0=D$ and iterate
+\[
+ T_{m+1}=\left\lfloor\frac{(Dx)T_m-R_mT_{m-1}}{R_{m+1}}\right\rfloor .
+\]
+The script checks $|T_m|\le10^6D$ for every used value. Thus the recurrence for $T_m/D$ differs from the normalized Hermite recurrence by an additive residual of at most $3\cdot10^6/D$ per step. Indeed flooring the quotient costs less than $1/D$ after scaling, and replacing the two rounded roots by the true ones gives a residual of at most $2\cdot10^6/D$ after division by $\sqrt{m+1}$.
+
+For the first 36 steps the maximum norm of the two-component error is bounded by $7^{36}$ times the single-step residual bound, by the geometric sum with one-step factor at most $7$. To control all later steps, for any exact solution $z_m$ to the homogeneous recurrence set
+\[
+  Q_m=z_m^2+z_{m-1}^2-\frac{x}{\sqrt m}z_m z_{m-1}\quad(m\ge36).
+\]
+This is between one half and three halves of the squared Euclidean norm. Direct substitution gives
+\[
+ Q_{m+1}=\frac m{m+1}Q_m+\frac{z_m^2}{m+1}
+                 \le \frac{m+2}{m+1}Q_m.
+\]
+Any product of these later transfer matrices has Euclidean norm bounded by $2\sqrt{N+1}$. Propagate the error after step 36 and add the effects of each remaining residual. The resulting bound
+\[
+ 2\sqrt{N+1}(2\cdot7^{36}+N)\,3\cdot10^6/D<10^{-25}
+\]
+holds for every $|T_m/D-h_m(x)|$ used in \eqref{eq:coefs}.
+
+For $1\le n\le N$, an absolute upper bound on $|U_n|$ is therefore
+\[
+ \frac{|\sum_j B_j T_{n-1}(x_j)|+10^{-25}D\sum_j|B_j|}
+       {W R_n}.
+\]
+The script compares the three resulting upper bounds in \eqref{eq:columns} for every degree by clearing the common denominator and using only integer arithmetic.
+
+\paragraph{The infinite tail.}
+For $n>N$ let $y=e^{-x^2/4}h_{n-1}(x)$ and $q(x)=n-1/2-x^2/4$. The Hermite equation gives $y''+qy=0$. On $[0,6]$ the energy $y'^2+qy^2$ has derivative $q'y^2\le0$ and at zero is at most $\sqrt n$. Indeed $h_{2j}(0)^2=\binom{2j}j4^{-j}\le(2j+1)^{-1/2}$ by induction, odd polynomials vanish at zero, and $h_m'=\sqrt m\,h_{m-1}$. Since $q\ge n-10$ throughout, \eqref{eq:coefs} gives
+\[
+ |U_n|\le M_U n^{-3/4}\sqrt{\frac n{n-10}}
+          \le M_U\,L,\qquad
+ L=\frac{1001}{1000\lfloor N^{3/4}\rfloor}.
+\]
+The rational comparison
+$1.0001\cdot2(501 L)^2+10001 L<2.08808$ proves \eqref{eq:columns} for the entire tail and completes the proof of Theorem~\ref{th:main}.
+
+\section{A dual for the unrestricted mixture}
+For a probability vector $q$ on the positive integers define
+\[
+ Q_q(t)=\inf_{f\in\mathcal F_t}\ \sum_{n\ge1}q_n f_n^2.
+\]
+The function $Q_q$ is nondecreasing, with no convexity assumed.
+
+\begin{theorem}\label{th:price}
+The optimal price formula is
+\[
+ \mix=\min_{\substack{A>0,\ q_n\ge0\\ \sum_{n\ge1}q_n=1}}
+              \left[A+\sup_{t\in\R}\big(t-AQ_q(t)\big)\right].
+\]
+In particular $\mix=r_*$ if and only if some $q$ and $\alpha>0$ satisfy
+\begin{equation}\label{eq:line}
+             Q_q(t)\ge1+\alpha(t-r_*)\qquad(t\in\R).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The upper bound for each price follows by averaging $t\le\sup_s(s-AQ_q(s))+A\sum q_n f_n^2$. Conversely let $C$ be the convex hull of $(x(f),t)$ in $c_0\times\R$, over all $t$ and $f\in\mathcal F_t$. This is disjoint from the nonempty open convex set
+\[
+           U=\{(x,t):\ \sup_n x_n<1,\quad t>\mix\}.
+\]
+By separation a nonzero continuous linear functional has supremum on $C$ at most its infimum on $U$. Varying one coordinate downwards at a time and $t$ upwards shows this functional has the form $bt-\sum_n w_n x_n$, with $b\ge0$ and $w\in\ell^1_+$. Its infimum on $U$ is $b\mix-\sum_n w_n$ by finite truncation of constant vectors. A strictly feasible profile exists, so $b=0$ is impossible. Also $w\ne0$ since $\mathcal F_t$ is nonempty for every $t$. Divide by $b$ and take $A=\|w\|_1/b$, $q=w/\|w\|_1$. This proves attainment. The last claim follows by setting $\alpha=1/A$ and using $\mix\ge r_*$.
+\end{proof}
+
+\begin{lemma}\label{lem:inverse}
+With the conventions $0/0=0$ and $b^2/0=+\infty$ for $b\ne0$,
+\[
+ \frac{1}{Q_q(t)}=
+   \inf_{\substack{g\in L^2(\mu),\ g_0=1\\ \supp g\subset(-\infty,t]}}
+                  \sum_{n\ge1}\frac{g_n^2}{q_n}.
+\]
+The infimum is attained when $Q_q(t)>0$. Read $1/0=+\infty$.
+\end{lemma}
+\begin{proof}
+The product of the two costs is at least one by Parseval and Cauchy--Schwarz, using disjoint support up to a null set. In particular the case $Q_q(t)=0$ follows. Otherwise let $v$ be the nearest point to zero of the closed affine hull of $(\sqrt{q_n} f_n)_{n\ge1}$, $f\in\mathcal F_t$, in $\ell^2$. The image itself is affine and $\|v\|_2^2=Q_q(t)$. Its members all have scalar product $Q_q(t)$ with $v$. Set $g_0=1$ and $g_n=-\sqrt{q_n}v_n/Q_q(t)$. These coefficients define a function orthogonal to $\mathcal F_t$, hence to the entire subspace of functions supported on $[t,\infty)$. Its cost is $1/Q_q(t)$ because $v_n=0$ when $q_n=0$.
+\end{proof}
+\paragraph{Consequence.}
+Theorem~\ref{th:main} excludes every global supporting line in \eqref{eq:line}, including prices having zero entries. The perturbation proof does not assume either dual attainment for the single-band optimum or existence of an extremal single-band $L^2$ function.
+
+\appendix
+\section{Integer certificate}
+Each pair of columns below gives $(X_j,B_j)$ for the indicated function, with scale factors $1000$ and $10^{12}$ respectively. All 94 pairs are also embedded in \texttt{optics\_analytic\_analytic\_verify.py}. Run it with Python 3.10 or newer, without optimization. The decimal mean estimates printed for orientation are separate from the exact comparisons.
+
+\begin{center}
+\small
+\begin{tabular}{rr|rr|rr}
+\multicolumn{2}{c|}{$A$}&\multicolumn{2}{c|}{$B$}&\multicolumn{2}{c}{$C$}\\
+$X$&$B_j$&$X$&$B_j$&$X$&$B_j$\\\hline
+1150&126332737385962&1400&127458357601007&1295&2659469848312346\\
+1179&-156062101891998&1413&-47968533255416&1299&-2832864248095333\\
+1228&18569677251319&1429&-100179473106404&1308&-308963510691246\\
+1269&9810593823499&1478&12656307715260&1324&566463380076742\\
+1380&-8245279204827&1519&3663277966720&1344&-88256734582839\\
+1460&14284335497931&1570&4874596887380&1373&-12554996138132\\
+1550&-5490663732175&1630&-60473659070&1414&23038149195673\\
+1650&49142040897&1800&487057573153&1465&-14748447249845\\
+1750&2559743140619&2000&-117889430356&1525&7807179032757\\
+1870&-1280076694665&2120&-54715672963&1605&4598294442528\\
+2040&-201658734415&2290&22583619273&1695&-7042383612859\\
+2210&146465615959&2460&156109135981&1795&4625358127787\\
+2380&19472114644&2630&-98075272745&1895&-107156440763\\
+2550&13749572025&2800&48845112595&2015&-607555406420\\
+2720&-37436048321&3140&-8792299404&2185&455696959908\\
+2890&47581474619&3310&-12828505213&2355&-356902929099\\
+3230&5507943757&3480&-1904455670&2525&124394009690\\
+3400&-4233875949&3650&5489379155&2695&-60993268223\\
+3740&4202994971&3820&-4129053886&2865&22169250179\\
+3910&2006528198&3990&-1313473902&3035&-9527083266\\
+4080&1932987364&4160&-2598521540&3205&-17379931439\\
+4420&1061718251&4500&670229435&3375&32073272671\\
+4590&1168364441&4840&-594469567&3545&2332325987\\
+4760&613710266&5010&-948970714&3715&2503832511\\
+4930&-122226113&5180&1428548023&3885&-4468294592\\
+5100&-453274032&5350&525879669&4055&1390637045\\
+5270&803466662&5520&-146251440&4225&6007934072\\
+5440&-572025798&5690&120751922&4395&-3280478284\\
+5610&-77983473&5860&-176953392&4565&2196525090\\
+&&&&4735&-1521057232\\
+&&&&4905&1722486589\\
+&&&&5075&-1164017225\\
+&&&&5245&1003742793\\
+&&&&5415&-742946376\\
+&&&&5585&-336447902\\
+&&&&5755&288257309\\
+\end{tabular}
+\end{center}
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{S} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R083}{R083}. \emph{A Hermite threshold for hiding photon exchange}.
+\bibitem{D} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R083}{R083}. \emph{A Gaussian dual certificate for exact exchange} with exact check \texttt{optics\_cross\_dual\_check.py}.
+\bibitem{Sharper} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R083}{R083}. \emph{A narrower interval for the Hermite exchange threshold}.
+\bibitem{M} \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R083}{R083}. \emph{Computing the mixed Hermite threshold}.
+\bibitem{T} Yang-Guang Yang. \emph{A second term for testing unknown channels}. \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R083/papers/0007/main.pdf}{R083, paper~0007}.
+\end{thebibliography}
+\endgroup
+\end{document}

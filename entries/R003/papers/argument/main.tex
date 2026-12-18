@@ -1,0 +1,681 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{adjustbox}
+\usepackage[unicode,breaklinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={Proofs. R003. One noisy ancillary qubit in channel discrimination},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R003}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+
+\setlength{\emergencystretch}{8em}
+\tolerance=2700
+\relpenalty=150
+\binoppenalty=210
+\hfuzz=0pt
+\widowpenalty=4000
+\clubpenalty=4000
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+{\sffamily\noindent\small\color{sea}\bfseries Channel discrimination\hfill \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/tree/v1.0.0/entries/R003}{R003}\par}
+\medskip
+{\raggedright\noindent\Large\bfseries\color{ink}One noisy ancillary qubit in channel discrimination\par}
+\smallskip\noindent Yang-Guang Yang\quad \href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\noindent{\small First edition\quad v1.0.0\quad CC BY 4.0}\par
+\begin{abstract}
+The gain is the supremum over distinct unital qubit channel pairs of the ratio of assisted to unassisted one-shot bias at equal priors. For depolarizing visibility \(v\) it is max(1,3v/2).
+\end{abstract}
+\noindent\textbf{Keywords.} channel discrimination, visibility threshold.\par\medskip
+\phantomsection\label{sec:argument-1}
+For a single use of the channel, equal prior probabilities and a single auxiliary qubit with depolarizing memory \(D_v\), the largest discrimination gain over all pairs of Pauli channels is \(\max\{1,3v/2\}\).\par
+Hall, Section~4.2, equation~(16), gives the trace norm identity for the Bell input and the Werner-state threshold \(2/3\). Zhang et al., Lemma~1 and equation~(7), give the CHSH-breaking criterion. We distinguish these prior results from the optimization over probe states.\par
+The equal-prior problem of discriminating Pauli channels is treated by Sacchi in the two references arXiv:quant-ph/0505183 and arXiv:quant-ph/0506072. We impose an independent noise channel on the reference qubit.\par
+\phantomsection\label{sec:argument-2}
+\subsection*{\raggedright\color{ink}The discrimination model}
+An unknown Pauli channel is either \(E\) or \(F\), with equal prior probabilities. It may be used once. Let \(d_i=\lambda_i(E)-\lambda_i(F)\) be the differences of the diagonal Bloch multipliers and set \(m=\max_i |d_i|\). Assume \(E\ne F\), so \(m>0\).\par
+The optimal unassisted trace norm is\par
+\[B_0(E,F)=\sup_{\rho}\lVert(E-F)(\rho)\rVert_1=m.\]
+For \(\rho=(I+\sum_i r_i\sigma_i)/2\), where \(\lVert r\rVert_2\le1\), the output difference is \(\sum_i d_ir_i\sigma_i/2\). Its eigenvalues are \(\pm\sqrt{\sum_i d_i^2r_i^2}/2\). The trace norm is at most \(m\), with equality on a maximizing coordinate axis. A separable probe is a convex combination of products. On each product the ancillary output has trace norm one, so convexity gives the same bound. Keeping a classical label gives a block diagonal difference whose norm is the weighted sum of the branch norms, also at most \(m\).\par
+With trace norm \(B\), the optimal success probability is \(1/2+B/4\). Thus a ratio of trace norms compares the gains above random guessing.\par
+\subsection*{\raggedright\color{ink}Theorem A. A fixed Bell probe with Pauli noise}
+Prepare \(\lvert\Phi^+\rangle=(\lvert00\rangle+\lvert11\rangle)/\sqrt2\). The unknown channel acts on the first qubit and the known Pauli channel \(\Lambda_\eta\) acts on the second. Its Bloch multipliers are \(\eta_i\). The resulting trace norm is\par
+\[B_{\mathrm{Bell}}(E,F;\eta)=
+\max\left\{\max_i|\eta_i d_i|,\frac12\sum_i|\eta_i d_i|\right\}.\]
+Optimizing the ratio over distinct Pauli channels gives\par
+\[\sup_{E\ne F}\frac{B_{\mathrm{Bell}}(E,F;\eta)}{B_0(E,F)}
+=\max\left\{\lVert\eta\rVert_\infty,\frac{\lVert\eta\rVert_1}{2}\right\}.\]
+The fixed Bell protocol improves on the best unassisted probe for some pair precisely when \(\lVert\eta\rVert_1>2\).\par
+\par\medskip\noindent\textbf{Proof.}\enspace\nopagebreak[4]
+The Bell density operator is \(\Phi=(I\otimes I+X\otimes X-Y\otimes Y+Z\otimes Z)/4\). Since \((E-F)(I)=0\), its output difference is\par
+\[H=\tfrac14(\eta_xd_xX\otimes X-\eta_yd_yY\otimes Y+\eta_zd_zZ\otimes Z).\]
+Let \((a,b,c)=(\eta_xd_x,\eta_yd_y,\eta_zd_z)\). The Bell basis diagonalizes \(H\). Its four eigenvalues are \((a+b+c)/4\), \((a-b-c)/4\), \((-a+b-c)/4\) and \((-a-b+c)/4\). Consequently\par
+\[\begin{aligned}\lVert H\rVert_1&=\tfrac14\bigl(|a+b+c|+|a-b-c|+|-a+b-c|+|-a-b+c|\bigr)\\
+&=\max\{|a|,|b|,|c|,(|a|+|b|+|c|)/2\}.\end{aligned}\]
+Indeed, permuting coordinates or changing their signs preserves the sum of absolute values. Assume \(a\ge b\ge c\ge0\). If \(a\ge b+c\), the sum divided by four is \(a\). Otherwise it is \((a+b+c)/2\).\par
+The bound follows from \(|d_i|\le m\). For the identity channel and the completely depolarizing channel \(D_0\), all three \(d_i\) equal one and \(m=1\).\par
+Both channels are completely positive and trace preserving, so this pair attains the upper bound.\par
+Because \(\lVert\eta\rVert_\infty\le1\), equality \(\lVert\eta\rVert_1=2\) permits a tie only. If \(\eta=0\), a Bell probe gives no information about the unknown unital channel.\par
+\phantomsection\label{sec:argument-3}
+\subsection*{\raggedright\color{ink}Depolarizing noise on a single ancillary qubit}
+Hall (2013), Section 4.2, Eq. (16), gives the Werner-state value 3v/2 and the threshold \(v>2/\allowbreak 3\) for a Bell input. We show that even an arbitrary two-qubit input cannot exceed max\{1,3v/2\}.\par
+Let \(D_v(X)=vX+(1-v)\operatorname{Tr}(X)I/2\), where \(0\le v\le1\). Allow an arbitrary two-qubit density operator \(\rho\) and define\par
+\[R(v)=\sup_{\substack{E\ne F\\ E,F\ \mathrm{Pauli}}}\ \sup_\rho
+\frac{\lVert((E-F)\otimes D_v)(\rho)\rVert_1}{B_0(E,F)}.\]
+Then precisely\par
+\par\smallskip{\centering\noindent \(R(v)=\max \{1,\allowbreak 3v/\allowbreak 2\}.\)\par}\smallskip
+Therefore, in this model, the necessary and sufficient condition for any strict quantum auxiliary advantage is \(v>2/\allowbreak 3.\) More importantly, when \(v\le 2/\allowbreak 3,\allowbreak\) the optimal noisy-ancilla performance of each pair of Pauli channels is equal to that of the optimal unauxiliary input.\par
+The ratio is a supremum over pairs. A product input attains the unassisted benchmark for each pair. Some pairs have no gain even above the threshold.\par
+Complete proof\par
+Normalize the channel difference. Define \(L_{a}(I)=0\) and \(L_{a}(\sigma _{i})=a_{i}\sigma _{i}.\) Write \(E-F=L_{d}\) and \(m=\max _{i}|d_{i}|.\) The pair is distinct, so \(m>0\). Division by \(m\) gives \(a=d/\allowbreak m\) in \([-1,\allowbreak 1]^{3}.\) For fixed \(\rho ,\allowbreak\) the trace norm of \((L_{a}\otimes D_{v})(\rho )\) is convex in a and hence cannot exceed its maximum at the eight vertices.\par
+Equivalence of the eight vertices. Write \(L=id-D_{0}\). Every sign vector is \(\varepsilon t\) with \(\varepsilon =\pm 1\) and \(t\) having an even number of negative entries. Conjugation by a Pauli operator implements \(t\). Thus \(L_{s}=\varepsilon\allowbreak Ad_{P}\circ L.\) Both the global sign and the output unitary preserve the trace norm.\par
+At each vertex the optimized value is therefore\par
+\[M(v)=\sup_{\rho}\lVert(L\otimes D_v)(\rho)\rVert_1.\]
+Every vertex of the cube represents a Pauli conjugation minus the completely depolarizing channel, up to sign. Swapping the two channels reverses the sign. The identity channel and \(D_0\) attain the resulting bound.\par
+By convexity we may restrict the input to pure states. Both \(L\) and \(D_{v}\) are covariant under all one-qubit unitaries, so the local unitaries in the Schmidt decomposition can be absorbed into the output. It suffices to consider \(|\psi \rangle =\sqrt{t}\allowbreak |00\rangle +\sqrt{1-t}\allowbreak |11\rangle .\) Interchanging the basis vectors allows \(x=2t-1\) to range from zero to one.\par
+In the computational basis \(00,01,10,11\), the output difference is\par
+\[\frac14\begin{pmatrix}v+x&0&0&2v\sqrt{1-x^2}\\
+0&-v+x&0&0\\
+0&0&-v-x&0\\
+2v\sqrt{1-x^2}&0&0&v-x\end{pmatrix}.\]
+Its eigenvalues are \((v\pm \sqrt{4v^{2}+(1-4v^{2})x^{2}})/\allowbreak 4\) and \((-v\pm x)/\allowbreak 4.\) The radicand is at least \(v^{2}\) because its endpoint values as an affine function of \(x^{2}\) are \(4v^{2}\) and 1. Summing the absolute eigenvalues gives\par
+\[f_v(x)=\tfrac12\left[\sqrt{4v^2+(1-4v^2)x^2}+\max\{v,x\}\right].\]
+The critical point is \(v=2/\allowbreak 3.\) If \(x\le 2/\allowbreak 3\) the square root is at most 4/3 and the maximum term is 2/3, hence \(f\le 1.\) Otherwise it suffices to show \(\sqrt{16/\allowbreak 9-7x^{2}/\allowbreak 9}\le 2-x.\) The right-hand side is nonnegative. The difference of the squares is\par
+{\small\noindent\hspace*{1em}\((2-x)^{2}-(16/\allowbreak 9-7x^{2}/\allowbreak 9)\)\par}
+{\small\noindent\hspace*{1em}\(=(4/\allowbreak 9)(1-x)(5-4x) \ge 0.\)\par}
+Consequently \(M(2/\allowbreak 3)\le 1.\) At the two endpoints \(f_{0}(x)=x\le 1\) and \(f_{1}(x)=(\sqrt{4-3x^{2}}+1)/\allowbreak 2\le 3/\allowbreak 2.\)\par
+\phantomsection\label{sec:argument-4}
+For fixed \(\rho\) the output is affine in \(v,\allowbreak\) so its trace norm is convex. Interpolation between 0 and 2/3 bounds it by one throughout that interval. Interpolation between 2/3 and 1 bounds it by 3v/2. Both estimates are uniform in the input, whence\par
+\par\smallskip{\centering\noindent \(M(v)\le \max \{1,\allowbreak 3v/\allowbreak 2\}.\)\par}\smallskip
+Attainment. Take \(E=id\) and \(F=D_{0},\allowbreak\) for which the unassisted norm is one. A pure product input gives \(f_{v}(1)=1.\) A Bell input gives \(f_{v}(0)=3v/\allowbreak 2.\) These two feasible choices attain the upper envelope, proving equality.\par
+Operation meaning and counterexample intervals\par
+For the channel between id and complete depolarization, the optimal success rate is\par
+\par\smallskip{\centering\noindent \(P*(v)=1/\allowbreak 2 +\allowbreak (1/\allowbreak 4)\allowbreak \max \{1,\allowbreak 3v/\allowbreak 2\}.\)\par}\smallskip
+\(v\le 2/\allowbreak 3\) becomes 3/4; \(v=1\) becomes 7/8. It is continuous at the threshold.\par
+Adding Dv to the Bell state side yields \(v\Phi +(1-v)I4/\allowbreak 4,\allowbreak\) and the minimum eigenvalue of its partial transpose is \((1-3v)/\allowbreak 4.\) Thus, the state is entangled at \(v>1/\allowbreak 3;\allowbreak\) however, the aforementioned task does not become advantageous until \(v>2/\allowbreak 3.\) Within \(1/\allowbreak 3<v\le 2/\allowbreak 3,\allowbreak\) the hypothesis that "still being entangled is sufficient to assist this constrained discrimination task" is rigorously refuted. This does not conflict with the idea that "all entangled states are useful for some task," which quantifies a broader family of tasks.\par
+Extension to unital qubit channels\par
+The bound on \(R(v)\) holds for every pair of unital qubit channels. A signed singular value decomposition of the real Bloch matrix of their difference allows independent input and output rotations. For example, measuring \(Z\) and preparing the corresponding \(X\) eigenstate gives, after subtraction of the completely depolarizing channel, the nonzero nilpotent matrix \(e_xe_z^{\mathsf T}\). The reduction applies to this example as well.\par
+The argument assumes equal priors and a single use. Nonunital channels, encoded memories and multiple uses require additional analysis.\par
+For comparison, Yung et al., Eqs. (3)–(10) and Result 4, study \(E_{0}(\rho )=\rho _{E}\) and \(E_{1}(\rho )=\kappa \rho +(1-\kappa )\rho _{E}.\) At \(\rho _{E}=I/\allowbreak 2\) and equal priors the channel difference is \(\kappa (id-D_{0}),\allowbreak\) giving the ideal-ancilla case. Their Eqs. (5)–(6) use an identity channel for the idler. A fixed noisy \(\Lambda\) restricts the effective probes to \(\{(id\otimes \Lambda )(\rho )\},\allowbreak\) a condition distinct from a choice of background spectrum.\par
+The phase diagram below treats anisotropic memory noise and optimizes over the input. The boundary for the rank-two branch coincides with the condition in Lemma~1 and equation~(7) of Zhang et al.\par
+The Bell trace-norm formula agrees with direct evaluation on the \(17^3=4{,}913\) triples with coordinates \(-2,-1.75,\ldots,2\). No violation of the bound on \(f_v(x)\) occurred on the \(1{,}001^2\) pairs with spacing \(10^{-3}\) in the unit square. The algebraic argument proves the bounds over the full parameter ranges.\par
+
+
+The finite calculation uses only the built-in features of Node.js.\par
+Verification script \(\cdot :\allowbreak\) Results of this verification\par
+\phantomsection\label{sec:argument-5}
+\subsection*{\raggedright\color{ink}The optimum for a general unital qubit memory}
+\par\smallskip{\centering\noindent \(R=\max \{1,\allowbreak S/\allowbreak 2,\allowbreak Q(a,\allowbreak b)\}.\)\par}\smallskip
+A single, a priori, single noisy auxiliary qubit. Some entanglement can strictly surpass maximal entanglement.\par
+The depolarizing case above remains valid. For general unital noise the optimum over all inputs can exceed the Bell value. The example below exhibits this strict inequality.\par
+\subsection*{\raggedright\color{ink}Theorem, Model, and Operable Meaning}
+The unknown channel is \(E\) or \(F,\allowbreak\) both being qubit Pauli channels; each has a prior 1/2, used only once. Any two-qubit density matrix \(\rho _{\mathrm{AB}}\) can be prepared. The unknown channel acts on A; the other bit \(B\) passes through the known, independent, fixed Pauli noise \(\Lambda ,\allowbreak\) with Bloch having an eigenvalue of \(\eta _{x},\allowbreak \eta _{y},\allowbreak \eta _{z}.\) Finally, any joint POVM is allowed. There is no additional noise-free quantum memory, encoding, multiple queries, or free post-selection.\par
+Define the unassisted benchmark \(B0(E,\allowbreak F)=\operatorname{sup}_{\sigma}\allowbreak ||(E-F)(\sigma )||_{1}.\) Define the global maximum gain for \(E\ne F\)\par
+\par\smallskip{\centering\noindent \(R(\Lambda )=\operatorname{sup}_{E\ne F}\allowbreak \operatorname{sup}_{\rho}\allowbreak ||((E-F)\otimes \Lambda )(\rho )||_{1}\allowbreak / B0(E,\allowbreak F).\)\par}\smallskip
+\par\smallskip{\centering\noindent Let \(a\ge b\ge c\ge 0\) be the ordering of \(|\eta _{x}|,\allowbreak |\eta _{y}|,\allowbreak |\eta _{z}|,\allowbreak S=a+b+c,\allowbreak \delta =a^{2}+b^{2}-1,\allowbreak\) and define\par}\smallskip
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+\(Q(a,\allowbreak b)=1\) & When \(\delta \le 0;\allowbreak\)\\
+\(Q(a,\allowbreak b)=2ab\allowbreak / \sqrt{4a^{2}b^{2}-\delta ^{2}}\) & When \(\delta >0.\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+Theorem:\par
+\par\smallskip{\centering\noindent \(R(\Lambda )=\max \{1,\allowbreak S/\allowbreak 2,\allowbreak Q(a,\allowbreak b)\}.\)\par}\smallskip
+An ancilla gives a strict discrimination advantage for some pair of channels if and only if\par
+{\small\noindent\hspace*{1em}\(S>2\) or \(a^{2}+b^{2}>1\).\par}
+The ratio measures the ratio of the increment by which the success probability exceeds a random guess 1/2, not the ratio of the success probability itself. For each channel pair, the success probability is \(1/\allowbreak 2+B/\allowbreak 4.\) This formula is the exact value obtained by taking the maximum over all channel pairs, and it cannot be claimed that every channel pair reaches it. If \(R=1,\allowbreak\) then no channel pair can improve (the product of all terms is equal)).\par
+The entire formula is achieved by the same valid CPTP pair \(E=id\) and \(F=D0;\allowbreak\) D0 is a completely depolarized channel. For this channel pair, \(B0=1,\allowbreak\) the optimal success rate is \(1/\allowbreak 2+R(\Lambda )/\allowbreak 4.\)\par
+For the rank-two branch, \(Q>1\) if and only if \(a^2+b^2>1\). This is the known threshold for preserving a CHSH violation under a unital channel. See Zhang et al., Lemma~1 and equation~(7), and Pal and Ghosh, Section~V.A.1, equation~(43). The numerical value of \(Q\) also depends on the product \(ab\). The full discrimination criterion includes the Bell branch \(S>2\).\par
+\phantomsection\label{sec:argument-6}
+\subsection*{\raggedright\color{ink}Counterexamples and Two One-Parameter Complete Phase Diagrams}
+Bell branch attribution: correlation distance of Hall (2013), \S{}4.2 / Eq. (16) equals \(\max \{a,\allowbreak S/\allowbreak 2\}\) on the output of Bell, and its Werner example also has a 2/3 threshold. For any probe, \(I/\allowbreak 2\otimes \sigma B\) is subtracted in this problem, and Hall is subtracted by \(\sigma A\otimes \sigma B;\allowbreak\) these two are generally different, and the latter formula cannot directly replace all the input bounds in this paper.\par
+Counterexample. Take \(\Lambda (\rho )=3\rho /\allowbreak 4+X\rho X/\allowbreak 4,\allowbreak\) equivalently \(\eta =(1,\allowbreak 1/\allowbreak 2,\allowbreak 1/\allowbreak 2).\) The gain of the fixed Bell probe is \(S/\allowbreak 2=1.\) However, take\par
+\[\lvert\psi\rangle=\sqrt{\frac{1+x}{2}}\lvert00\rangle+\sqrt{\frac{1-x}{2}}\lvert11\rangle,\qquad x^2=\frac7{15}.\]
+For this input the gain is\par
+\[\frac{\sqrt{5/3}+\sqrt{3/5}}2=\frac4{\sqrt{15}}>1.\]
+Therefore, the statement "just need to choose between pure product state and maximally entangled state" does not hold in this model. The success rate increases from 3/4 to \(1/\allowbreak 2+1/\allowbreak \sqrt{15},\allowbreak\) approximately 0.7581988897.\par
+Depolarization-assisted memory: \(\eta =(v,\allowbreak v,\allowbreak v),\allowbreak 0\le v\le 1,\allowbreak\) and the full formula simplifies to \(R=\max \{1,\allowbreak 3v/\allowbreak 2\}.\) The strict advantage threshold remains \(v>2/\allowbreak 3,\allowbreak\) consistent with the result of proof.\par
+Retarded coherence-assisted memory: \(\eta =(1,\allowbreak u,\allowbreak u),\allowbreak 0\le u\le 1,\allowbreak i.e.,\allowbreak \Lambda _{u}=(1+u)id/\allowbreak 2+(1-u)Ad_{X}/\allowbreak 2.\) The complete formula is\par
+\par\smallskip{\centering\noindent \(R(\Lambda _{u})=\max \{1/\allowbreak 2+u,\allowbreak 2/\allowbreak \sqrt{4-u^{2}}\}.\)\par}\smallskip
+Strict gain occurs precisely for \(u>0\). The partially entangled probe with \(x^2=(2-u^2)/(4-u^2)\) attains the rank-two branch value. This need not be the full trace norm for that probe when a competing branch is larger. When the first branch dominates, a Bell state is optimal. At \(u=0\) complete dephasing is reproducible by measurement, giving \(R=1\).\par
+\subsection*{\raggedright\color{ink}Proof Step 1: Reduction to a single linear map}
+Let \(d=(d_{x},\allowbreak d_{y},\allowbreak d_{z})\) be the difference of the Bloch eigenvalues of \(E\) and \(F\). Define \(L_{d}(I)=0\) and \(L_{d}(\sigma _{i})=d_{i}\sigma _{i},\allowbreak\) so \(E-F=L_{d}\). Optimization over the Bloch ball for unassisted inputs gives \(B0=||d||_{\infty}.\)\par
+After normalization, \(d/\allowbreak ||d||_{\infty}\) lies on cube \([-1,\allowbreak 1]^{3}.\) For any fixed input, the output trace norm is a convex function of cube; any cube point forms a convex combination, thus not exceeding the maximum value at the vertex.\par
+The mappings corresponding to 8 vertices differ from \(L=id-D0\) by a Pauli conjugation on the output and an overall sign change. None of them alter the output trace norm. Therefore\par
+\par\smallskip{\centering\noindent \(R(\Lambda ) \le \operatorname{sup}_{\rho}\allowbreak ||(L\otimes \Lambda )(\rho )||_{1}.\)\par}\smallskip
+The pair \(E=\mathrm{id},\,F=D_0\) has \(B_0=1\) and attains the bound. Physicality refers to the two channels realizing the difference. The normalized difference annihilates the identity in this unital model. The cube is used only for the upper bound.\par
+Let \(T=L\otimes \Lambda\) and \(M=\operatorname{sup}_{\rho}\allowbreak ||T(\rho )||_{1}\) be denoted as follows. \(T(\rho )\) is always a trace-zero operator, and Hermitian is an operator. Convexity allows the input to be restricted to a pure state.\par
+The physical conditions for the 4. symbol, entanglement-breaking region, and Pauli channel are four probabilities\par
+\(p0=(1+\eta x+\eta y+\eta z)/\allowbreak 4,\allowbreak px=(1+\eta x-\eta y-\eta z)/\allowbreak 4,\allowbreak py=(1-\eta x+\eta y-\eta z)/\allowbreak 4,\allowbreak pz=(1-\eta x-\eta y+\eta z)/\allowbreak 4\)\par
+All are non-negative.\par
+If \(S\le 1\) and \(\Lambda\) can be written as a convex combination of a fully depolarized channel (weight \(1-S)\) and a three-axis measurement preparation channel (weight \(|\eta _{i}|).\)\par
+In the uniaxial channel, \(\sigma _{i}\) is measured first, and then eigenstates in the same or opposite direction are prepared using \(\operatorname{sign}(\eta _{i}).\) Therefore, \(\Lambda\) is entanglement-breaking;\par
+\((id\otimes \Lambda )(\rho )\) is separable. For each multiplicative term, \(||L(\sigma _{A})\otimes \tau _{B}||_{1}\le 1,\allowbreak\) it follows that \(M\le 1\) due to convexity. Pure multiplicative terms reach 1.\par
+\phantomsection\label{sec:argument-7}
+If \(\eta x\eta y\eta z<0,\allowbreak\) the three symbols can be made negative by taking the conjugate of Pauli. In this case, \(p0=(1-S)/\allowbreak 4\ge 0\) and \(S\le 1\) are already processed. If some \(\eta _{i}=0,\allowbreak\) the physical conditions are also given as the sum of the absolute values of the other two. \(\le 1.\)\par
+The remaining case requires consideration only of nonzero values, a positive product, and \(S>1\). Outputting the Pauli conjugate turns all \(\eta\) into positive values, and the permutation of axes arranges them into \(a\ge b\ge c.\) The known unitary input and output can be absorbed into preparation and measurement, thus \(M\) remains unchanged. Here, the Bloch matrix of \(\Lambda\) is denoted as \(D=\operatorname{diag}(a,\allowbreak b,\allowbreak c),\allowbreak\) and \(a,\allowbreak b,\allowbreak c\in [0,\allowbreak 1].\)\par
+\subsection*{\raggedright\color{ink}Helstrom projection rank decomposition}
+For a zero trace Hermitian \(H,\allowbreak\) we have \(||H||_{1}=2\allowbreak \max _{P}\) Tr(PH) and \(P\) that can be orthogonal projections onto the positive spectrum subspace. The non-trivial projections in the 4-dimensional space have ranks only 1, 2, and 3. Below, each class of global bounds is given.\par
+5.1 rank 1 and the upper bound of rank 3\par
+\(T\) is self-adjoint and positive semidefinite under the inner product of Hilbert–Schmidt: on the tensor basis of Pauli, the eigenvalues are 0, 1, a, \(b,\allowbreak\) and \(c,\allowbreak\) all of which are non-negative. Therefore, the positive inner product Cauchy–Schwarz inequality holds\par
+\par\smallskip{\centering\noindent \(|\operatorname{Tr}(\varphi\allowbreak T(\rho ))|^{2} \le \operatorname{Tr}(\varphi\allowbreak T(\varphi ))\allowbreak \operatorname{Tr}(\rho\allowbreak T(\rho )).\)\par}\smallskip
+Here, \(\varphi\) and \(\rho\) can both be in a pure state. For a pure two-qubit state, the length of the edge Bloch vector is \(x\in [0,\allowbreak 1],\allowbreak\) and the direction of the \(B\) edge is \(n\). Then the correlation matrix satisfies\par
+\par\smallskip{\centering\noindent \(C^{T}C=(1-x^{2})I+x^{2}nn^{T}.\)\par}\smallskip
+Simply expand substitute Bloch to obtain\par
+{\small\noindent\hspace*{1em}\(\operatorname{Tr}(\rho\allowbreak T(\rho ))=[(1-x^{2})S+x^{2}(1+n^{T}Dn)]/\allowbreak 4\)\par}
+{\small\noindent\hspace*{1em}\(\le \max \{S,\allowbreak 1+a\}/\allowbreak 4.\)\par}
+Thus, rank 1 contributes to the projection \(2\operatorname{Tr}(\varphi T\rho )\le \max \{S/\allowbreak 2,\allowbreak (1+a)/\allowbreak 2\}\le \max \{S/\allowbreak 2,\allowbreak 1\}.\) The contribution of rank 3 to the projection \(P=I-\varphi\) is \(-2\operatorname{Tr}(\varphi T\rho ),\allowbreak\) which is also controlled by the absolute value bound. This step covers all pure state orientations without making the Schmidt principal axis assumption.\par
+5.2 rank \(2\)’s global canonical form\par
+If \(P\) has rank 2, put \(U=2P-I\). Then \(U\) is a traceless Hermitia unitary. Perform a signed SO(3) singular value decomposition of its \(3\times 3\) two-body Pauli coefficient matrix, followed by a local change of basis. From \(U^{2}=I\) we obtain the normal form\par
+\[U=\alpha Z\otimes I+\beta I\otimes Z+t_1 X\otimes X+t_2 Y\otimes Y.\]\par Here \(\alpha\beta=t_1t_2\) and \(\alpha^2+\beta^2+t_1^2+t_2^2=1\).
+Write \(U\) in the Pauli basis and use a signed singular value decomposition of the correlation matrix. The two-body part becomes \(\sum_i t_i\sigma_i\otimes\sigma_i\). If \(r,s\) denote the local Bloch vectors, the equation \(U^2=I\) gives \(t_i r_i=t_i s_i=0\), \(r_i s_j=0\) for \(i\ne j\), and \(r_i s_i=t_jt_k\) whenever \(i,j,k\) are distinct. Three nonzero singular values would force \(r=s=0\), a contradiction. With two nonzero values both local vectors lie on the remaining axis. With one, at least one local vector vanishes and the other can be rotated to the third axis in the orthogonal plane. With none, at most one local vector is nonzero. These cases exhaust the normal form.\par
+Covariance of \(L\) absorbs the first change of basis. On the second system write \(u=De_1\), \(v=De_2\) for orthonormal \(e_1,e_2\). Since \(L(I)=0\), the term with coefficient \(\beta\) vanishes.\par
+\[K=T(U)=\alpha Z\otimes I+t_1 X\otimes(u\cdot\sigma)+t_2Y\otimes(v\cdot\sigma).\]
+In the diagonal frame, \(T\) is self-adjoint for the Hilbert--Schmidt inner product and \(T(\rho)\) is traceless. Hence \(2\operatorname{Tr}(PT(\rho))=\operatorname{Tr}(UT(\rho))=\operatorname{Tr}(\rho K)\le\|K\|\).\par
+\subsection*{\raggedright\color{ink}Two principal axes suffice for rank two}
+\phantomsection\label{sec:argument-8}
+\[K^2=(\alpha^2+t_1^2\|u\|^2+t_2^2\|v\|^2)I-2t_1t_2 Z\otimes((u\times v)\cdot\sigma).\]
+
+The two extreme eigenvalues of the cross term are opposite, so\par
+\[\|K\|^2=\alpha^2+t_1^2\|u\|^2+t_2^2\|v\|^2+2|t_1t_2|\|u\times v\|.\]
+Choose \(|t_1|\ge|t_2|\). By the variational principle and the singular value bound on \(\bigwedge^2 D\),\par
+\[t_1^2\|De_1\|^2+t_2^2\|De_2\|^2\le t_1^2a^2+t_2^2b^2,\qquad\|De_1\times De_2\|\le ab.\]
+Both bounds are attained on the two leading right singular vectors. Thus\par
+\[\|K\|^2\le\alpha^2+(a|t_1|+b|t_2|)^2.\]
+In these axes \(K\) splits according to \(\{\lvert00\rangle ,\allowbreak \lvert11\rangle \}\) and \(\{\lvert01\rangle ,\allowbreak \lvert10\rangle \}\) into two \(2\times 2\) blocks, both with diagonal \(\pm \alpha .\) A top eigenvector can be chosen in one block, giving a pure state with its Schmidt axis aligned with the third principal axis. The odd subspace can be mapped to the even subspace by a local \(X\) on side A, and covariance of \(L\) preserves the objective. Thus no other Schmidt orientation improves on the principal-axis input.\par
+\subsection*{\raggedright\color{ink}One-dimensional optimization}
+Align the Schmidt basis with the principal axes and take\par
+\[\lvert\psi_x\rangle=\sqrt{\frac{1+x}{2}}\lvert00\rangle+\sqrt{\frac{1-x}{2}}\lvert11\rangle,\qquad 0\le x\le1.\]
+Put \(y=1-x^2\). Diagonalizing \(T(\lvert\psi_x\rangle\langle\psi_x\rvert)\) gives\par
+\[\begin{aligned}f(y)&=\tfrac12[\max\{c,A(y)\}+\max\{c,B(y)\}],\\ A(y)&=\sqrt{1+[(a+b)^2-1]y},\\ B(y)&=\sqrt{1-[1-(a-b)^2]y}.\end{aligned}\]
+Expanding the two maxima gives four branches.\par
+\par\smallskip{\centering\noindent \(\operatorname{sup}_{y}\allowbreak f(y)=\max \{1,\allowbreak S/\allowbreak 2,\allowbreak \operatorname{sup}_{0\le y\le 1}\allowbreak [A(y)+B(y)]/\allowbreak 2\}.\)\par}\smallskip
+Here, \(c\le 1\) and \(|a-b|\le 1;\allowbreak\) the maximum value of A is \(\max (1,\allowbreak a+b),\allowbreak\) and the maximum value of \(B\) is 1. Therefore, the remaining branches are controlled by 1 and \(S/\allowbreak 2.\)\par
+\(y=0\) is a pure integral form, giving \(f=1\).\par
+Put \(u=(a+b)^2-1\), \(w=1-(a-b)^2\), and \(g(y)=(A(y)+B(y))/2\). This half-sum is distinct from the clipped objective \(f\). For \(\delta=a^2+b^2-1\le0\), concavity gives \(g(y)\le g(0)+g^\prime(0)y=1+\delta y/2\le1\) for nonnegative \(y\) in its domain.\par
+If \(\delta >0,\allowbreak\) then \(u>0\) and \(w>0\). The unique stationary point of \(g\) is\par
+\par\smallskip{\centering\noindent \(y*=(u-w)/\allowbreak (uw)=2\delta /\allowbreak (4a^{2}b^{2}-\delta ^{2}).\)\par}\smallskip
+This point is at [0,1], because\par
+\par\smallskip{\centering\noindent \(uw-(u-w)=1-(a^{2}-b^{2})^{2}\ge 0.\)\par}\smallskip
+At points \(A=\sqrt{u/w}\) and \(B=\sqrt{w/u},\allowbreak\) therefore\par
+{\small\noindent\hspace*{1em}\([A(y*)+B(y*)]/\allowbreak 2=(u+w)/\allowbreak (2\sqrt{uw})\)\par}
+{\small\noindent\hspace*{1em}\(=2ab/\allowbreak \sqrt{4a^{2}b^{2}-\delta ^{2}}=Q(a,\allowbreak b).\)\par}
+The denominator is strictly positive. When \(\delta \to 0+,\allowbreak\) then \(Q\to 1;\allowbreak\) thus the function is continuous on the boundary. \(Q>1\) holds if and only if \(\delta >0.\) The upper bound of the rank 1/3 and the principal reduction of the rank 2 yield \(M\le \max \{1,\allowbreak S/\allowbreak 2,\allowbreak Q\};\allowbreak\) the principal input family also reaches this value, so the theorem is proven.\par
+\phantomsection\label{sec:argument-9}
+Independent algebra cross-check: Direct optimization of rank 2 canonical form\par
+The matrix \(M=\left(\begin{smallmatrix}\alpha&t_1\\t_2&\beta\end{smallmatrix}\right)\) has zero determinant and unit Frobenius norm. Consequently its absolute entries factor as an outer product of two nonnegative unit vectors. By taking the support function of the Euclidean unit disk, maximizing \(\alpha^2+(a|t_1|+b|t_2|)^2\) is equivalent to maximizing the squared largest singular value of \(\left(\begin{smallmatrix}\cos\gamma&a\sin\gamma\\ b\sin\gamma&0\end{smallmatrix}\right)\) over \(0\le\gamma\le\pi/2\). The leading singular vectors may be taken nonnegative by entrywise comparison.\par
+\par\smallskip{\centering\noindent Write \(z=\sin ^{2}\gamma\) and \(p=a^{2}b^{2},\allowbreak\) and the maximum eigenvalue is\par}\smallskip
+\par\smallskip{\centering\noindent \(\lambda (z)=[1+\delta z+\sqrt{(1+\delta z)^{2}-4pz^{2}}]/\allowbreak 2.\)\par}\smallskip
+\(\delta \le 0\) at \(\lambda \le 1;\allowbreak\) at \(\delta >0,\allowbreak\) the only relevant internal maximal point is \(z*=2\delta /\allowbreak (4p-\delta ^{2}),\allowbreak\) and substituting gives \(\lambda *=4p/\allowbreak (4p-\delta ^{2})=Q^{2}.\) This independent path is consistent with one-dimensional optimization in the principal axis state.\par
+If \(\alpha=0\), then \(t_1t_2=0\) and the rank-two contribution is at most \(a\le1\). Otherwise set \(r=|t_1/\alpha|\), \(s=|t_2/\alpha|\). Then \(\alpha^2=1/[(1+r^2)(1+s^2)]\). It remains to maximize\par
+\par\smallskip{\centering\noindent \(F^{2}(r,\allowbreak s)=[1+(ar+bs)^{2}]/\allowbreak [(1+r^{2})(1+s^{2})].\)\par}\smallskip
+When \(\delta \le 0,\allowbreak\) the denominator minus the numerator equals \((1-a^{2})r^{2}+(1-b^{2})s^{2}+r^{2}s^{2}-2\)abrs. From \((1-a^{2})(1-b^{2})\ge a^{2}b^{2},\allowbreak\) it follows that it is non-negative; therefore, the maximum value is\par
+\par\smallskip{\centering\noindent \(1\).\par}\smallskip
+\par\smallskip{\centering\noindent When \(\delta >0,\allowbreak\) let \(D=4a^{2}b^{2}-\delta ^{2},\allowbreak z=4a^{2}b^{2}/\allowbreak D=Q^{2},\allowbreak D=2\delta +1-(a^{2}-b^{2})^{2}>0,\allowbreak\) and\par}\smallskip
+\(z-a^{2}=a^{2}(1-a^{2}+b^{2})^{2}/\allowbreak D,\allowbreak z-b^{2}=b^{2}(1+a^{2}-b^{2})^{2}/\allowbreak D,\allowbreak \sqrt{z(z-1)}+\sqrt{(z-a^{2})(z-b^{2})}=ab.\)\par
+Therefore, there exists an exact square sum decomposition\par
+{\small\noindent\hspace*{1em}\(z(1+r^{2})(1+s^{2})-[1+(ar+bs)^{2}]\)\par}
+{\small\noindent\hspace*{1em}\(=\allowbreak [\sqrt{z}rs-\sqrt{z-1}]^{2}\)\par}
+{\small\noindent\hspace*{1em}\(+[\sqrt{z-a^{2}}r-\sqrt{z-b^{2}}s]^{2} \ge 0.\)\par}
+The two squares in the preceding certificate vanish simultaneously. Take \(rs=\delta/(2ab)\) and \(r/s=\sqrt{(z-b^2)/(z-a^2)}\) in the nondegenerate case, and recover \(\alpha,\beta,t_1,t_2\) from these parameters. Aligning the two principal axes gives a positive eigenvalue \(Q\) of \(K\), attaining the rank-two bound. The eigenvalues of \(K^2\) need not vanish. At \(a=b=1\) and \(r=s=1/\sqrt2\) they are \(4/9\) and \(4/3\), each twice.\par
+\subsection*{\raggedright\color{ink}Range Extension and Unsolved Issues}
+The reduction extends to any pair of distinct unital qubit channels \(E\) and \(F\). The difference has a real Bloch matrix \(D\). In a signed singular value decomposition the input and output rotations can be absorbed into unitary operations. The unassisted benchmark is the operator norm of \(D\). The reduction is otherwise unchanged.\par
+It is known that the auxiliary noise can also be extended to any unital qubit channel: perform a signed singular value decomposition of its Bloch matrix with respect to \(\mathrm{SO}(3)\times \mathrm{SO}(3),\allowbreak\) absorb it unitary before and after, and \(a,\allowbreak b,\allowbreak c\) is the three singular values.\par
+The result assumes a single use, equal priors and one unital noise channel on a single ancillary qubit. It leaves open extensions to nonunital channels, unequal priors, repeated uses, additional quantum memory, encoding before storage and input preparation costs.\par
+\phantomsection\label{sec:argument-10}
+Correspondence to the quantum illumination model: Yung and others, (2020), Eqs. (3)–(10), Result 4 study \(E0(\rho )=\rho E\) and \(E1(\rho )=\kappa \rho +(1-\kappa )\rho E;\allowbreak\allowbreak \rho E=I/\allowbreak 2,\allowbreak\) and the a priori time difference mapping becomes \(\kappa (id-D0),\allowbreak\) covering the ideal auxiliary special case of this proof. Its Eqs. (5)–(6) clearly allows idler to pass through the identity channel; the noisy \(\Lambda\) fixes the effective probe to \(\{(id\otimes \Lambda )(\rho )\},\allowbreak\) so "any background spectrum" cannot replace "any auxiliary noise"".\par
+The comparison uses the following distinctions among discrimination problems.\par
+Sacchi considered discrimination of Pauli channels with an ideal ancillary system. The model here fixes a noise channel on the ancillary qubit.\par
+\url{https://arxiv.org/abs/quant-ph/0505183} and \url{https://arxiv.org/abs/quant-ph/0506072}.\par
+The minimax problem of D’Ariano, Sacchi and Kahn optimizes the worst-case risk over priors. Here the two prior probabilities are fixed and equal.\par
+\par\smallskip{\centering\noindent \url{https://arxiv.org/abs/quant-ph/0507081}.\par}\smallskip
+Caiaffa and Piani define the channel discrimination power of a fixed bipartite state through a worst case over channel pairs. Here the memory channel is fixed and we maximize the discrimination advantage over probes.\par
+\url{https://arxiv.org/abs/1703.09656}, \url{https://doi.org/10.1103/PhysRevA.97.032334}.\par
+The paper on channel discrimination with partially entangled probes shows that maximal entanglement can be suboptimal. See \url{https://arxiv.org/abs/2605.31519} .\par
+
+Ohst et al., \href{https://arxiv.org/abs/2411.08110}{\emph{Characterising memory in quantum channel discrimination via constrained separability problems}}, consider restrictions on ancillary dimension and memory in a discrimination protocol.\par
+The model here fixes the noise channel on a single auxiliary qubit.\par
+Hall’s Bell trace-norm identity and the known CHSH-breaking boundary are prior results. Comparisons with discrete quantum illumination and the Hermitian induced trace norm must account for the location of the noise, allowed inputs, risk and norm. Priority for the complete formula \(R=\max \{1,\allowbreak S/\allowbreak 2,\allowbreak Q\}\) is unresolved.\par
+The depolarizing threshold $2/3$ coincides with the antidegradability threshold for that family. This numerical coincidence does not imply equivalence of the two criteria. In the present model, absence of gain requires both $S\le 2$ and $a^2+b^2\le1$.\par
+\subsection*{\raggedright\color{ink}Numerical comparison and exact checks}
+A numerical comparison over 106 physically admissible Pauli channels used complex pure input states followed by local optimization. The largest observed discrepancy from the closed form was approximately $6.9\times10^{-12}$. No sample exceeded the analytic value. The two-branch expression $\max(1,S/2)$ is insufficient, as the exact example below shows.\par
+The numerical comparison applies the Pauli Kraus operators and takes the partial trace directly. The spectrum of the resulting Hermitian matrix can be computed by Jacobi rotations on its real $8\times8$ representation. This procedure is independent of the analytic eigenvalue formula.\par
+\paragraph{Verification.} The one-dimensional optimization and the limiting cases follow from the branch analysis above. Compare the product and Bell branches with the partially entangled branch at $(a,b,c)=(1,1/2,1/2)$. Here $\delta=1/4$, so $4a^2b^2=1$ and $Q^2=1/(1-1/16)=16/15$, whereas $(a+b+c)/2=1$. At the degenerate boundary $\delta=0$ with $ab>0$, the same expression gives $Q=1$. If $ab=0$, one must use the original branch conditions before dividing. For the finite checks in this entry run \texttt{python -B compute.py} from the entry directory. The analytic maximization is a separate step.\par
+Numerical examples check the formulas. The global bound follows from the analytic argument.\par
+The sum-of-squares certificate covers vanishing or negative eigenvalues, positivity in the Hilbert–Schmidt representation, degenerate canonical forms and the signs in \(K^{2}\). The equality construction attains the two principal-axis bounds simultaneously.\par
+\phantomsection\label{sec:argument-11}
+Parts of the result have precedents. Priority for the complete formulas remains unconfirmed.\par
+Hall's correlation identity and the CHSH-breaking threshold give two points of comparison for the constrained discrimination problem.\par
+\subsection*{\raggedright\color{ink}Comparison with earlier work}
+We compare one-use discrimination of two unital qubit channels with fixed unital noise on a single ancillary qubit against related discrimination and resource measures.\par
+\par\medskip\noindent\textbf{Prior results and scope.}\enspace
+The argument identified two areas where substantial overlap must be acknowledged:\par
+Hall (2013), Section 4.2, Eq. (16), gives the two-qubit correlation distance \(\max \{t_{1},\allowbreak (t_{1}+t_{2}+t_{3})/\allowbreak 2\}.\) For Werner states the expression is \(3|p|/\allowbreak 2\) and the resulting threshold is \(p>2/\allowbreak 3.\)\par
+The strict inequality \(a^{2}+b^{2}>1\) for the entangled branch coincides with the established boundary for a unital channel to preserve CHSH nonlocality. Zhang and collaborators give the complementary CHSH-breaking condition \(a^{2}+b^{2}\le 1\) in Lemma 1 and equation (7), citing Pal and Ghosh.\par
+The formula \(R=\max\{1,S/2,Q(a,b)\}\) combines the rank branches with the reduction to the identity and completely depolarizing channels.\par
+The Bell identity and the CHSH threshold are established results. Their occurrence in this formula does not establish priority for the combined optimization.\par
+\subsection*{\raggedright\color{ink}The operators and the norm}
+Let \(L(X) = X-\operatorname{Tr}(X)I/\allowbreak 2,\allowbreak\) and let \(\Lambda\) be a known unital completely positive trace-preserving qubit channel. Write a \(\ge\allowbreak b \ge c \ge 0\) for the singular values of its Bloch matrix. Put \(S = a+b+c\) and \(\delta = a^{2}+b^{2}-1.\) The formula to be compared is\par
+{\small\noindent\hspace*{1em}\(R(\Lambda ) = \operatorname{sup}_{E\ne F}\allowbreak \operatorname{sup}_{\rho}\allowbreak ||((E-F)\otimes \Lambda )(\rho )||_{1}\)\par}
+{\small\noindent\hspace*{1em}/ \(\operatorname{sup}_{\sigma}\allowbreak ||(E-F)(\sigma )||_{1}\)\par}
+{\small\noindent\hspace*{1em}\(=\allowbreak \operatorname{sup}_{\rho}\allowbreak ||(L\otimes \Lambda )(\rho )||_{1}\)\par}
+{\small\noindent\hspace*{1em}\(=\allowbreak \max \{1,\allowbreak S/\allowbreak 2,\allowbreak Q(a,\allowbreak b)\},\allowbreak\)\par}
+{\small\noindent\hspace*{1em}\(Q=1\) When \(\delta \le 0;\allowbreak\)\par}
+{\small\noindent\hspace*{1em}\(Q=2ab/\allowbreak \sqrt{4a^{2}b^{2}-\delta ^{2}}\) When \(\delta >0.\)\par}
+\phantomsection\label{sec:argument-12}
+\(E\) and \(F\) are single-qubit unital channels; only one ancilla qubit undergoing \(\Lambda\) is retained; \(\rho\) is a random two-qubit state; measurement is arbitrary; no additional noise-free quantum memory, encoding, multiple calls, or free post-selection. \(R\) is the ratio of the deviation of Helstrom's success rate over 1/2, not the ratio of the original success probability.\par
+\par\smallskip{\centering\noindent Let \(\sigma =(id\otimes \Lambda )(\rho ),\allowbreak\) then the quantity to be optimized is\par}\smallskip
+\par\smallskip{\centering\noindent \(||\sigma -I/\allowbreak 2\otimes \sigma _{B}||_{1}.\)\par}\smallskip
+This is the key to distinguishing from several similar topics. It is not a general \(||\sigma -\sigma _{A}\otimes \sigma _{B}||_{1},\allowbreak\) nor \(||(\)Reduction\(\otimes \Lambda )(\rho )||_{1},\allowbreak\) and certainly not diamond norm with an additional ideal auxiliary system.\par
+\subsection*{\raggedright\color{ink}Comparison with Michael \(J\). \(W\). Hall, Correlation Distance and Bounds for Mutual Information, Entropy 15, 3698}
+Verification position: Definition of PDF page 2; \S{}4.2 / PDF page 6 Eq. (16); Werner example in the first paragraph of PDF page 7.\par
+The definition of Hall is \(C(\sigma )=||\sigma -\sigma _{A}\otimes \sigma _{B}||_{1}.\) He performs a singular value decomposition on the spin covariance matrix and obtains\par
+\[C(\sigma)=\max\{t_1,(t_1+t_2+t_3)/2\},\qquad t_1\ge t_2\ge t_3\ge0.\]
+If the input is Bell state and \(\Lambda\) unital, then \(\sigma _{A}=\sigma _{B}=I/\allowbreak 2,\allowbreak\) and the singular value of the covariance matrix is \(a,\allowbreak b,\allowbreak c.\) Thus, our fixed Bell quantity is exactly equal to \(C\) of Hall:\par
+\par\smallskip{\centering\noindent \(||(L\otimes \Lambda )(\Phi )||_{1} = \max \{a,\allowbreak S/\allowbreak 2\}.\)\par}\smallskip
+For an isotropic state, Hall gives the value 3v/2. It exceeds one precisely when \(v>2/\allowbreak 3.\) The fixed Bell probe calculation is an application of that identity.\par
+However, the Hall formula cannot directly perform arbitrary input optimization: some entangled inputs are typically represented by \(\sigma _{A}\ne I/\allowbreak 2.\) A simple distinction is made for pure product states: our quantity remains constant as 1, while Hall corresponds to \(C\) and 0. Mistaking Hall's \(t_{i}\) for the original spin correlation matrix singular value of arbitrary \(\sigma\) will result in the loss of the local Bloch term.\par
+Therefore, "Bell output formula known" does not mean "the noisy auxiliary upper bound for any input has been established in this paper." The latter requires us to prove the rank 2 projection optimization in the proof.\par
+\subsection*{\raggedright\color{ink}The CHSH boundary and the discrimination gain}
+Zhang, Araiza Bravo, Lorenz and Chitambar, \href{https://doi.org/10.1088/1367-2630/ab7bef}{\emph{Channel activation of CHSH nonlocality}}, \emph{New Journal of Physics} \textbf{22}, 043003.\par
+Lemma~1 and equation~(7) on p.~4 reduce the CHSH-breaking condition for a unital channel to the Bell-input test \(a^2+b^2\le 1\). See equations~(8)--(9) for depolarizing examples and Appendix~A for the proof.\par
+Pal and Ghosh, \href{https://arxiv.org/abs/1306.3151v3}{\emph{Non-locality breaking qubit channels}}, Theorem~1, equation~(33), and Section~V.A.1, equation~(43), discuss nonlocality breaking and Bell-diagonal Choi states. The two-qubit CHSH criterion is due to \href{https://doi.org/10.1016/0375-9601(95)00214-N}{R. Horodecki, P. Horodecki and M. Horodecki}, \emph{Physics Letters A} \textbf{200}, 340--344 (1995).\par
+The expression above satisfies \(Q>1\) precisely when \(a^2+b^2>1\). This is the familiar unital CHSH boundary.\par
+The maximal CHSH value for the Choi state is \(2\sqrt{a^2+b^2}\), whereas \(Q\) also depends on \(a^2b^2\). For example \((a,b,c)=(1,1/2,1/2)\) gives \(a^2+b^2=5/4\) and \(Q=4/\sqrt{15}\).\par
+For the isotropic choice $a=b=c=\sqrt{5/8}$ one has $a^2+b^2=5/4$ and the rank-two expression evaluates to $Q=5/(2\sqrt6)$. This term must be compared with the Bell and product branches.\par
+\phantomsection\label{sec:argument-13}
+Both triples describe physical Pauli channels. Thus equality of the maximum CHSH values is compatible with different values of \(Q\).\par
+The condition \(R>1\) also includes the branch \(S>2\). At isotropic visibility \(v=0.7\) the channel is CHSH-breaking since \(2v^2=0.98\), yet \(R=1.05\). Conversely \((1,0.3,0.3)\) has \(S=1.6\) and \(a^2+b^2=1.09\). A partially entangled input gives a strict advantage.\par
+The hidden CHSH problem of Pal and Ghosh allows local filtering of the output. Our input optimization keeps every trial. Choosing Schmidt coefficients does not implement postselection.\par
+\subsection*{\raggedright\color{ink}The fully entangled fraction}
+\[F(J_\Lambda)=\max_{\varphi\ {\rm maximally\ entangled}}\langle\varphi|J_\Lambda|\varphi\rangle,\]
+\[J_\Lambda=(\operatorname{id}\otimes\Lambda)(\Phi).\]
+We use the unprocessed fraction. For the distinction between this quantity and the best value after local operations and classical communication, see P. Horodecki, M. Horodecki and R. Horodecki, \href{https://arxiv.org/abs/quant-ph/9807091}{\emph{General teleportation channel, singlet fraction and quasi-distillation}}, Sections~II and III.\par
+Up to local unitaries \(J_\Lambda\) is Bell diagonal, so \(F\) is its largest eigenvalue. In a signed singular-value decomposition one may flip two signs by a proper rotation. For nonnegative determinant the diagonal can be taken to be \((a,b,c)\), including the case \(c=0\). Then\par
+\[F(J_\Lambda)=(1+a+b+c)/4=(1+S)/4.\]
+For negative determinant take \((a,b,-c)\). One Bell eigenvalue is \((1-a-b-c)/4\), so positivity forces \(S\le1\). The largest eigenvalue is \((1+a+b-c)/4\le1/2\). Hence in both cases\par
+\[S>2\quad\Longleftrightarrow\quad F(J_\Lambda)>3/4.\]
+Taking the maximum with one makes \(S/2\) interchangeable with \(2F-1/2\). Thus\par
+\[R>1\quad\Longleftrightarrow\quad F(J_\Lambda)>3/4\ \text{or}\ \Lambda\ \text{is not CHSH-breaking}.\]
+The threshold \(3/4\) is stronger than the entanglement threshold \(1/2\). For the depolarizing channel with \(v=1/2\), the Choi state is entangled and \(F=5/8\), yet \(R=1\).\par
+This reformulation identifies the union of two familiar resource tests. It has no independent implication for priority of the formula for \(R\).\par
+\subsection*{\raggedright\color{ink}Discrete Quantum Illumination: The Closest Known Operational Model}
+6.1 Yung–Meng–Zhang–Zhao (2020): Clearly covers the no-noise memory special case\par
+One-shot detection limits of quantum illumination with discrete signals, npj Quantum Information 6, 75\par
+The comparison uses the published article.\par
+The published versions of PDF page 3 Eqs. (3)–(10), page 4 Result 4 / Eq. (18), and page 5 Example 3 have been checked step by step. Their models are\par
+\(E0(\rho )=\rho _{E},\allowbreak E1(\rho )=\kappa \rho +(1-\kappa )\rho _{E},\allowbreak \Omega q=p1(E1\otimes id)(\rho )-p0(E0\otimes id)(\rho ).\)\par
+Eqs. (5)–(6) retains the system using id; this is not inferred from the abstract. Result 4 provides the optimal Schmidt coefficient varying with the background spectrum; in a fully mixed background, the optimal input is maximum entanglement. Especially in the presence of prior knowledge such as \(d=2,\allowbreak \rho _{E}=I/\allowbreak 2,\allowbreak\) etc., \(E1-E0=\kappa L\) exactly covers the special case of our \(\Lambda =id.\)\par
+If a fixed \(\Lambda\) is added, then valid probes can only belong to the set\par
+\par\smallskip{\centering\noindent \(S_{\Lambda}=\{(id\otimes \Lambda )(\rho ):\allowbreak \rho\) is a two-qubit state \}.\par}\smallskip
+\phantomsection\label{sec:argument-14}
+The original text refers to the optimization of all probes. Its pure state optimal theorem provides an upper bound, but unless its optimal state lies within \(S_{\Lambda},\allowbreak\) a constrained optimal value cannot be directly obtained. Our \(u=1/\allowbreak 2\) counterexample yields a mixed-effective probe, which also does not meet the conditions required to reverse \(\Lambda\) into a free pure state preparation. It is incorrect to treat "any background spectrum" as "any idler noise": the subsystems and feasible sets under noise action are different.\par
+6.2 Ray et al. (2019): Ideal idler and another analytical quantity Maximum advantage of quantum illumination, PRA 100, 012327 (2019). Verify PDF page 1 Eq. (5),\par
+\par\smallskip{\centering\noindent \S{}III Eq. \((9),\allowbreak\) \S{}IV, Appendix Eq. \((A.12).\)\par}\smallskip
+Eq. (5) explicitly defines idler as the identity channel; its main computation relies on the normalized inner product of Hilbert–Schmidt, while Eq. (A.12) uses the purity of the initial \(\Phi .\) Therefore, this scalar expression cannot be directly applied to general mixed effective probes with a fixed \(\Lambda ,\allowbreak\) nor can the geometric quantity HS be used to replace the trace norm in this problem. Its ideal environment Bell yields optimal results, which are consistent with our noise-free special case.\par
+The literature on continuous variables that truly consider noise, 6.3, is still diverse in optimization approaches\par
+Karsa–Pirandola, Noisy receivers for quantum illumination (2020). Verify the covariance parameter of the two modes Gaussian for \S{}II Eq. (1), the Chernoff/Bhattacharyya boundary for Eqs. (4)–(6), and the computation by the subsequent phase-conjugating / heterodyne receiver.\par
+This paper indeed discusses noise, which cannot be dismissed as "no study on noise". However, the feasible states, Hilbert space, energy constraint, specific receiver, and calculated performance are different; it does not provide a closed-form expression for the norm of this problem with any two-qubit input and any joint POVM.\par
+6.4 2026 two-qubit mixed resource paper: different objective functions\par
+Asadollahi–Zarei, Resources of the advantage in quantum illumination: Discord and entanglement,\par
+Check the maximally mixed marginal / Bell-diagonal family of \S{}III Eq. (8)–(9), \S{}IV Eqs. (17)–(19). It defines QA as the difference between combined measurements and local measurements Holevo / accessible information. Analyze the extreme values under the condition of fixed discord / entanglement. Our reference is the deviation of Helstrom without any auxiliary probe, with different targets and quantifiers; some entangled optimal outputs usually also do not belong to the MMM family. This is a substantial difference, and it cannot be simply determined as covered or not based on the title "mixed states".\par
+The induced trace norm on Hermitian inputs\par
+\par\smallskip{\centering\noindent \(R(\Lambda )=||L\otimes \Lambda ||_{1,\allowbreak H}.\)\par}\smallskip
+Since Hermitian \(H\) can be decomposed into positive and negative parts, and the triangle inequality of trace norm reduces its upper bound to a density matrix, the reverse process is achieved directly by the density matrix itself. Here, it cannot be written as \(||\cdot ||_{1\to 1}\) optimized for all complex matrices without further explanation, nor should the ideal reference system be referred to as diamond norm.\par
+Puzzuoli, Characterization of linear maps on \(M_{n}\) whose multiplicity maps have maximal norm, with an\par
+application in quantum information, Quantum 2, 51 (2018); entire text. Verify \S{}2 Eqs. (4)–(5), \S{}5 Eqs. (62)–(65), Corollary 8, Theorem 9, and \S{}6 Eq. (95). It clearly distinguishes the full matrix-induced norm from the Hermitian-induced norm; the main theorem studies the maximum amplification of \(\Phi \otimes id_{k}\) and extreme cases of Werner–Holevo, rather than the fixed \(L\otimes\) for \(\Lambda .\) This provides accurate terminology and a general upper bound context, without providing a closed form for the problem in the verified theorems.\par
+Standard qubit reduction map is\par
+Red\((X)=\operatorname{Tr}(X)I-X=\sigma _{y}\allowbreak X^{T}\allowbreak \sigma _{y},\allowbreak L=(id-\)Red\()/\allowbreak 2.\)\par
+Therefore, \(L\) itself is not the reduction map as commonly referred to. The positivity/negativity/entanglement-breaking theorem for Red\(\otimes \Lambda\) cannot be directly replaced by the trace zero difference mapping in this problem. For example, when \(\Lambda =id\) and Bell are input, the trace norm of Red\(\otimes id\) is 2, while \(L\otimes id\) is 3/2. The simplest endpoint between the two is different.\par
+\phantomsection\label{sec:argument-15}
+Known special cases\par
+Hall’s correlation-distance identity gives the Bell-input expression and the numerical Werner-state threshold. An upper bound for arbitrary probes requires a separate optimization.\par
+The condition \(Q>1\) agrees with the existing CHSH-breaking criterion at its boundary. The objective \(R\) measures the full discrimination advantage.\par
+The identity channel versus complete depolarization is a discrete quantum illumination model. The ideal idler is a special case.\par
+Comparisons between models must specify the location of the noise, the feasible inputs, the measurement and the loss function.\par
+The claims considered here are the gain formula, the expression for \(Q,\allowbreak\) principal-axis optimality and the reduction for arbitrary channel pairs.\par
+The comparison with prior work concerns the two-parameter formula for the Hermitian induced trace norm and the expression for \(Q\).\par
+\phantomsection\label{sec:argument-16}
+Subject of review:, Section 1—7, especially the symbol region, Helstrom projection rank, local canonical form, \(K^{2}\) two principal axis boundary, and one-dimensional optimization.\par
+determination\par
+In the explicitly defined model of the manuscript, no mathematical errors are found: a unknown qubit Pauli channel two-qubit discrimination, equal prior, a fixed known Pauli noise ancilla qubit, arbitrary two-qubit input and final joint measurement, no additional quantum memory. The optimized value for the global channel input / is\par
+\par\smallskip{\centering\noindent \(R(\Lambda )=\max \{1,\allowbreak (a+b+c)/\allowbreak 2,\allowbreak Q(a,\allowbreak b)\},\allowbreak\)\par}\smallskip
+Where \(a\ge b\ge c\) is the absolute value of the eigenvalue of the auxiliary channel Bloch; \(Q=1\) when \(\delta =a^{2}+b^{2}-1\le 0,\allowbreak\) otherwise \(Q=2ab/\allowbreak \sqrt{4a^{2}b^{2}-\delta ^{2}}.\)\par
+Random value checks are not considered as global proofs. The following lists individual checks and another independent rank 2 proof without derivation.\par
+\subsection*{\raggedright\color{ink}Cube Reduction and Benchmarking}
+The difference of two Pauli channels annihilates the identity and has diagonal Bloch matrix with entries \(d_{i}\). Maximizing over the Bloch sphere gives the unassisted norm \(B_{0} = \max _{i}\allowbreak |d_{i}|\). The factor of two from the two eigenvalues cancels the factor one half in the Bloch representation. The normalized diagonal lies in the cube. By convexity it suffices to consider vertices. Each vertex is \(\pm Ad_{P}\) composed with \(id-D_{0},\allowbreak\) and neither an overall sign nor Pauli conjugation on the output affects the trace norm.\par
+The relaxation of the upper bound does not require cube to be physically implementable at every point; \(E=id,\allowbreak F=D0\) exactly implements the mapping on the right side, and \(B0=1,\allowbreak\) thus the reduction is equality. Here, \(R\) is the ratio of the success rate increment of Helstrom, which cannot be interpreted as the ratio of the success rates themselves.\par
+\subsection*{\raggedright\color{ink}Symbol and zero eigenvalue}
+If the product of eigenvalues is negative, select an appropriate probability among the four Pauli values, namely \((1-a-b-c)/\allowbreak 4\) or CPTP to obtain \(S\le 1.\) If at least one eigenvalue is zero, another appropriate probability is \((1-a-b)/\allowbreak 4,\allowbreak\) and thus \(S\le 1.\) This covers the cases of zero, one /, and three negative signs for degradation.\par
+When \(S\le 1,\allowbreak\) the channel is a convex combination of the fully depolarized channel with weight \(1-S\) and the measured re-prepared channel with axis weights \(|\eta i|.\) Negative \(\eta i\) corresponds to measuring and then preparing the opposite eigenstate, which is still a legitimate measurement and re-prepared process. The output is a separable state; for any product state term, \(||(id-D0)(\sigma )||1\le 1,\allowbreak\) the convexity is achieved via \(R\le 1.\) The product state always reaches 1.\par
+The remaining physical Pauli channels with \(S>1\) can only have positive products and no zero eigenvalue; even negative signs are corrected by the output Pauli. Axis ordering can be achieved using the input / to produce the appropriate rotation, including a sign flip when performing an odd permutation, without assuming that all orthogonal transformations are realized as unitary transformations.\par
+3. Helstrom rank 1/3. For traceless Hermitian \(H,\allowbreak ||H||1=2\) maxP Tr(PH). In dimension 4 the rank-0/4 contribution of \(P\) is 0, so it suffices to consider 1/2/3.\par
+In coordinates with nonnegative eigenvalues, \(T=(id-D0)\otimes \Lambda\) is an Hilbert–Schmidt self-adjoint positive semidefinite superoperator. This does not imply that it is a positivity-preserving quantum channel, and that property is unnecessary. The HS semi-inner product Cauchy–Schwarz is well defined even if \(T\) has zero eigenvalues.\par
+The edges of the pure state, Bloch, length \(x,\allowbreak\) and \(B\) axes \(n\) satisfy \(C^{T}C=(1-x^{2})I+x^{2}nn^{T},\allowbreak\) thereby\par
+\par\smallskip{\centering\noindent \(\operatorname{Tr}(\rho T\rho )=[(1-x^{2})S+x^{2}(1+n^{T}Dn)]/\allowbreak 4\le \max (S,\allowbreak 1+a)/\allowbreak 4.\)\par}\smallskip
+The two pure states are substituted for CS, multiplied by the Helstrom factor 2, contributing \(\le \max (S/\allowbreak 2,\allowbreak (1+a)/\allowbreak 2)\le \max (S/\allowbreak 2,\allowbreak 1)\) to rank 1. Rank 3 is I minus rank 1, with the opposite sign, and the absolute value CS remains applicable. No assumption is made about all Schmidt directions being noise principal axes in advance.\par
+\subsection*{\raggedright\color{ink}Rank 2 canonical form and all degenerate cases}
+A rank-two projector \(P\) corresponds to a traceless Hermitian involution \(U=2P-I\). Denote its local Bloch vectors by \(r,s\) and its correlation matrix by \(C\). With a signed singular value decomposition in \(\mathrm{SO}(3)\times\mathrm{SO}(3)\), put \(C=\operatorname{diag}(t_1,t_2,t_3)\). The identity \(U^2=I\) implies\par
+\par\smallskip{\centering\noindent \(C\allowbreak s=0,\allowbreak C^{T}r=0,\allowbreak r\allowbreak s^{T}=\)cof(C),\par}\smallskip
+\phantomsection\label{sec:argument-17}
+\par\smallskip{\centering\noindent and \(|r|^{2}+|s|^{2}+||C||F^{2}=1.\)\par}\smallskip
+If rank \(C=3,\allowbreak\) the first two constraints yield \(r=s=0,\allowbreak\) and the third requirement yields cof\((C)=0,\allowbreak\) there is a contradiction. If rank \(C=2\) and \(r,\allowbreak s\) lie along the zero singular value axis, and the corresponding component products equal those of the remaining two singular values. If rank \(C\le 1\) and cof\((C)=0,\allowbreak\) then at least one of \(r,\allowbreak s\) is zero; nonzero local vectors can be rotated into the third axis within the zero subspace of the relevant matrix. rank \(C=0\) includes pure local cases.\par
+Therefore, all cases can be written as\par
+\[U=\alpha Z\otimes I+\beta I\otimes Z+t_1X\otimes X+t_2Y\otimes Y,\]
+\[\alpha\beta=t_1t_2,\qquad\alpha^2+\beta^2+t_1^2+t_2^2=1.\]
+The constraints also suffice. The displayed operator \(U\) is traceless and satisfies \(U^2=I\), so \((I+U)/2\) is a rank-two projector.\par
+\subsection*{\raggedright\color{ink}\(K^{2}\) and the two largest singular values}
+Covariance absorbs the change of basis on the first subsystem. On the second subsystem take orthonormal vectors \(e_1,e_2\) and put \(u=De_1\), \(v=De_2\). The map on the first subsystem annihilates the term \(\beta I\otimes Z\), leaving\par
+\[K=\alpha Z\otimes I+t_1 X\otimes(u\cdot\sigma)+t_2Y\otimes(v\cdot\sigma).\]
+The Pauli product identity gives\par
+\[K^2=(\alpha^2+t_1^2\|u\|^2+t_2^2\|v\|^2)I-2t_1t_2 Z\otimes((u\times v)\cdot\sigma).\]
+The spectrum of the last tensor product is symmetric, so its contribution to \(\|K\|^2\) is \(2|t_1t_2|\|u\times v\|\). Relabel the axes so that \(|t_1|\ge|t_2|\). For the two largest singular values \(a,b\) of \(D\), we have\par
+\[t_1^2\|De_1\|^2+t_2^2\|De_2\|^2\le t_1^2a^2+t_2^2b^2,\qquad\|De_1\times De_2\|\le ab.\]
+For the first inequality put \(r_j=\|De_j\|^2\). The left side equals \(t_2^2(r_1+r_2)+(t_1^2-t_2^2)r_1\). The Ky Fan bound gives \(r_1+r_2\le a^2+b^2\), and \(r_1\le a^2\). For the second inequality use \(\|\bigwedge^2 D\|=ab\). Taking the two leading right singular vectors attains both bounds simultaneously.\par
+In this aligned basis both parity blocks of \(K\) have trace zero. Their eigenvalues occur in opposite pairs, so \(\lambda_{\max}(K)=\|K\|\).\par
+\subsection*{\raggedright\color{ink}Global optimization in the rank-two case}
+If \(\alpha=0\), the identity \(\alpha\beta=t_1t_2\) gives \(t_1t_2=0\), so the rank-two contribution is at most \(a\le1\). Otherwise write \(x=|t_1/\alpha|\) and \(y=|t_2/\alpha|\). The constraints in the normal form give\par
+\par\smallskip{\centering\noindent \(\alpha ^{2}=1/\allowbreak [(1+x^{2})(1+y^{2})].\)\par}\smallskip
+The squared quantity to maximize is\par
+\par\smallskip{\centering\noindent \(F^{2}(x,\allowbreak y)=[1+(ax+by)^{2}]/\allowbreak [(1+x^{2})(1+y^{2})].\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\delta \le 0\)\par}\smallskip
+The difference between the denominator and the numerator is\par
+\par\smallskip{\centering\noindent \((1-a^{2})x^{2}+(1-b^{2})y^{2}+x^{2}y^{2}-2\)abxy.\par}\smallskip
+Because \((1-a^{2})(1-b^{2})-a^{2}b^{2}=1-a^{2}-b^{2}\ge 0,\allowbreak\) and the first two terms are \(\ge 2\)abxy, the difference is non-negative. \(x=y=0\) reaches 1. Therefore, the maximum rank 2 is exactly 1.\par
+\par\smallskip{\centering\noindent \(\delta >0\)\par}\smallskip
+\par\smallskip{\centering\noindent Let \(D=4a^{2}b^{2}-\delta ^{2},\allowbreak z=4a^{2}b^{2}/\allowbreak D=Q^{2}.\) Physical \(0\le b\le a\le 1\) and \(\delta >0\) mean \(b>0,\allowbreak\) and\par}\smallskip
+\par\smallskip{\centering\noindent \(D=2\delta +1-(a^{2}-b^{2})^{2}>0.\)\par}\smallskip
+There exists an identity\par
+\par\smallskip{\centering\noindent \(z-a^{2}=a^{2}(1-a^{2}+b^{2})^{2}/\allowbreak D,\allowbreak\)\par}\smallskip
+\phantomsection\label{sec:argument-18}
+\par\smallskip{\centering\noindent \(z-b^{2}=b^{2}(1+a^{2}-b^{2})^{2}/\allowbreak D,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\sqrt{z(z-1)}+\sqrt{(z-a^{2})(z-b^{2})}=ab.\)\par}\smallskip
+All square roots are taken as non-negative roots, and \(1-a^{2}+b^{2}\) and \(1+a^{2}-b^{2}\) are strictly positive; therefore, this identity has no hidden symbolic branches. Expansion yields a precise square sum identity\par
+\par\smallskip{\centering\noindent \(z(1+x^{2})(1+y^{2})-[1+(ax+by)^{2}]\)\par}\smallskip
+\par\smallskip{\centering\noindent \(=\allowbreak (\sqrt{z}xy-\sqrt{z-1})^{2}\)\par}\smallskip
+\par\smallskip{\centering\noindent \(+(\sqrt{z-a^{2}}x-\sqrt{z-b^{2}}y)^{2} \ge 0.\)\par}\smallskip
+equality can be achieved simultaneously, take\par
+\par\smallskip{\centering\noindent \(xy=\delta /\allowbreak (2ab),\allowbreak x/\allowbreak y=\sqrt{(z-b^{2})/(z-a^{2})}.\)\par}\smallskip
+Set \(\alpha=1/\sqrt{(1+x^2)(1+y^2)}\), \(\beta=\alpha xy\), \(t_1=\alpha x\), \(t_2=\alpha y\). The resulting \(U\) is feasible. Aligning the first two axes gives \(K\) a positive eigenvalue \(Q\). The corresponding unit eigenvector is an admissible input and attains the upper bound by trace-norm duality.\par
+By combining the upper bound on the rank 1/3 and the lower bound under the product and Bell conditions, the complete formula can be obtained directly, without relying on the intuitive notion of "optimal state for the principal axis Schmidt".\par
+\subsection*{\raggedright\color{ink}The argument one-dimensional optimization and boundary checking}
+The argument \(f(y)=[\max (c,\allowbreak A)+\max (c,\allowbreak B)]/\allowbreak 2\) comes from the eigenvalue \((c\pm A)/\allowbreak 4\) and \((-c\pm B)/\allowbreak 4\) of the two parity blocks, and the trace norm factor is correct. The four max branches are expanded and each takes sup as a valid value. The remaining branches are controlled by 1 and \(S/\allowbreak 2;\allowbreak\) even if the actual values of \(a+b<1\) and Bell are a instead of \(S/\allowbreak 2,\allowbreak\) no error will occur, as \(S/\allowbreak 2\le 1\) is covered by the integral form.\par
+For \(\delta >0,\allowbreak u=(a+b)^{2}-1=\delta +2ab>0,\allowbreak w=1-(a-b)^{2}=2ab-\delta >0,\allowbreak\) the extreme point \(y*=2\delta /\allowbreak (4a^{2}b^{2}-\delta ^{2}),\allowbreak uw-(u-w)=1-(a^{2}-b^{2})^{2}\ge 0;\allowbreak\) thus this point lies within the allowed interval. Degenerations \(a=b,\allowbreak a=1,\allowbreak \delta \to 0,\allowbreak c\to 0\) have been verified; for \(\delta >0,\allowbreak c=0\) cannot correspond to the physical Pauli channel, and non-physical triples cannot be treated as counterexamples. The denominator 0 can only occur at extreme degenerate points that do not belong to the \(\delta >0\) branch, such as \((a,\allowbreak b)=(1,\allowbreak 0).\)\par
+For the decoherence example \(\eta =(1,\allowbreak 1/\allowbreak 2,\allowbreak 1/\allowbreak 2),\allowbreak\) substitution into \(Q=4/\allowbreak \sqrt{15}\) gives optimal squared Schmidt marginal length 7/15 and success probability \(1/\allowbreak 2+1/\allowbreak \sqrt{15},\allowbreak\) in agreement with the argument.\par
+\subsection*{\raggedright\color{ink}Scope of the norm comparison}
+The cube is a relaxation used for the upper bound. Positivity of \(T\) as an operator on Hilbert–Schmidt space does not assert that \(T\) maps every positive matrix to a positive matrix. For equality in the rank-two branch one must also realize the positive eigenvalue of \(K\) within the channel model.\par
+The unknown channels and auxiliary noise can be extended to the unital qubit channel requiring \(\mathrm{SO}(3)\times \mathrm{SO}(3)\) signed SVD and input / output unitary absorption; it is not necessary for both unknown channels to be diagonalized simultaneously, only their difference is processed using SVD. Non-unital, non-equal a priori or additional auxiliary resources are not covered by this proof.\par
+\phantomsection\label{sec:argument-19}
+\subsection*{\raggedright\color{ink}The conclusion comes first}
+The argument identified two areas where substantial overlap must be acknowledged:\par
+Hall (2013), Section 4.2, Eq. (16), gives the two-qubit correlation distance \(\max \{t_{1},\allowbreak (t_{1}+t_{2}+t_{3})/\allowbreak 2\}.\) For Werner states the expression is \(3|p|/\allowbreak 2\) and the resulting threshold is \(p>2/\allowbreak 3.\)\par
+The rank-two condition \(a^2+b^2>1\) agrees with the criterion for preservation of a CHSH violation.\par
+The threshold by itself does not specify the optimal gain.\par
+The expression for \(R\) involves optimizing over input states and reducing the channel pair to the identity and complete depolarization. We make no claim of priority for this reduction or for the value of \(Q\).\par
+The Bell identity and the CHSH threshold are established results. Their occurrence in this formula does not establish priority for the combined optimization.\par
+Let \(L(X)=X-\operatorname{Tr}(X)I/2\). The known unital channel \(\Lambda\) has Bloch singular values \(a\ge b\ge c\ge0\). Set \(S=a+b+c\) and \(\delta=a^2+b^2-1\). For distinct unital qubit channels \(E,F\), the reduction above gives\par
+\[\begin{aligned} R(\Lambda)&=\sup_{E\ne F}\sup_\rho
+\frac{\lVert((E-F)\otimes\Lambda)(\rho)\rVert_1}{\sup_\sigma\lVert(E-F)(\sigma)\rVert_1}\\
+&=\sup_\rho\lVert(L\otimes\Lambda)(\rho)\rVert_1\\
+&=\max\{1,S/2,Q(a,b)\},\end{aligned}\]
+\[Q(a,b)=\begin{cases}1,&\delta\le0,\\
+2ab/\sqrt{4a^2b^2-\delta^2},&\delta>0.\end{cases}\]
+With \(\sigma=(\operatorname{id}\otimes\Lambda)(\rho)\), the expression to optimize is\par
+\[\lVert\sigma-(I/2)\otimes\sigma_B\rVert_1.\]
+Hall defines \(C(\sigma)=\lVert\sigma-\sigma_A\otimes\sigma_B\rVert_1\). For singular values \(t_1\ge t_2\ge t_3\) of the spin covariance matrix, his equation~(16) reads\par
+\[C(\sigma)=\max\{t_1,(t_1+t_2+t_3)/2\}.\]
+\phantomsection\label{sec:argument-20}
+For the Bell input \(\sigma_A=I/2\). Thus \(\lVert(L\otimes\Lambda)(\Phi)\rVert_1=\max\{a,S/2\}\).\par
+Zhang, Araiza Bravo, Lorenz and Chitambar, \href{https://doi.org/10.1088/1367-2630/ab7bef}{\emph{Channel activation of CHSH nonlocality}}, \emph{New Journal of Physics} \textbf{22}, 043003. See also \href{https://arxiv.org/abs/1911.06349}{the preprint}.\par
+See Lemma~1, equation~(7), the depolarizing examples in equations~(8)--(9), and Appendix~A.\par
+For a unital channel the criterion for CHSH breaking reduces to the Bell input and reads \(a^2+b^2\le1\).\par
+Pal and Ghosh, \href{https://arxiv.org/abs/1306.3151v3}{\emph{Non-locality breaking qubit channels}}, Theorem~1, equation~(33), and Section~V.A.1, equation~(43), discuss nonlocality breaking and Bell-diagonal Choi states. The two-qubit CHSH criterion is due to \href{https://doi.org/10.1016/0375-9601(95)00214-N}{R. Horodecki, P. Horodecki and M. Horodecki}, \emph{Physics Letters A} \textbf{200}, 340--344 (1995).\par
+The expression above satisfies \(Q>1\) precisely when \(a^2+b^2>1\). This is the familiar unital CHSH boundary.\par
+For the isotropic choice $a=b=c=\sqrt{5/8}$ one has $a^2+b^2=5/4$ and the rank-two expression evaluates to $Q=5/(2\sqrt6)$. This term must be compared with the Bell and product branches.\par
+For comparison, \((1,1/2,1/2)\) is a second physical triple with the same maximal CHSH value and \(Q=4/\sqrt{15}\).\par
+Write \(F(J_\Lambda)\) for the maximum of \(\langle\varphi|J_\Lambda|\varphi\rangle\) over maximally entangled unit vectors, where\par
+\[J_\Lambda=(\operatorname{id}\otimes\Lambda)(\Phi).\]
+This fraction is evaluated before any filtering or local processing.\par
+See P. Horodecki, M. Horodecki and R. Horodecki, \href{https://arxiv.org/abs/quant-ph/9807091}{\emph{General teleportation channel, singlet fraction and quasi-distillation}}, Sections~II and III.\par
+For nonnegative determinant the signed singular values may all be chosen nonnegative. For negative determinant positivity implies \(S\le1\) and \(F\le1/2\), as proved above. In the nonnegative case the largest Bell eigenvalue gives\par
+\phantomsection\label{sec:argument-21}
+\[F=(1+S)/4.\]
+\[S>2\quad\Longleftrightarrow\quad F(J_\Lambda)>3/4.\]
+In the outer maximum with one, \(2F-1/2\) may therefore replace \(S/2\). A strict advantage occurs precisely when \(F(J_\Lambda)>3/4\) or the channel preserves a CHSH violation.\par
+\subsection*{\raggedright\color{ink}Discrete quantum illumination}
+\par\medskip\noindent\textbf{The ideal-memory case.}\enspace
+Yung, Meng, Zhang and Zhao, \href{https://www.nature.com/articles/s41534-020-00303-z}{\emph{One-shot detection limits of quantum illumination with discrete signals}}, \emph{npj Quantum Information} \textbf{6}, 75 (2020).\par
+The signal channels in the \href{https://inspirehep.net/files/47d49749ff9dce54f0ed9784c01698cf}{published article} act as follows on a density operator.\par
+\[\begin{aligned}
+E_0(\rho)&=\rho_E,\\
+E_1(\rho)&=\kappa\rho+(1-\kappa)\rho_E,\\
+\Omega_q&=p_1(E_1\otimes\operatorname{id})(\rho)-p_0(E_0\otimes\operatorname{id})(\rho).\end{aligned}\]
+With fixed idler noise \(\Lambda\), effective probes are restricted to \(\mathcal S_\Lambda=\{(\operatorname{id}\otimes\Lambda)(\rho):\rho\text{ is a two-qubit state}\}\).\par
+\par\medskip\noindent\textbf{A comparison with an ideal idler.}\enspace
+Ray, Schneeloch, Tison and Alsing, \href{https://arxiv.org/abs/1902.05587}{\emph{The maximum advantage of quantum illumination}}, \emph{Physical Review A} \textbf{100}, 012327 (2019).\par
+See equation~(5), Section~III, equation~(9), Section~IV and equation~(A.12).\par
+Equation~(5) uses the identity channel on the idler. The calculation uses the normalized Hilbert--Schmidt inner product, and equation~(A.12) involves the purity of the initial state.\par
+A mixed effective probe with fixed memory noise need not obey the same scalar formula. The Hilbert--Schmidt comparison alone does not give the trace norm. The ideal Bell probe is consistent with the noiseless case here.\par
+Karsa and Pirandola, \href{https://arxiv.org/abs/2006.04772}{\emph{Noisy receivers for quantum illumination}}, analyze a continuous-variable model using Gaussian covariances, Chernoff and Bhattacharyya bounds, and phase-conjugating and heterodyne receivers. See Section~II, equations~(1) and (4)--(6).\par
+\par\medskip\noindent\textbf{Mixed two-qubit resources.}\enspace
+Asadollahi and Zarei study discord and entanglement in \emph{Resources of the advantage in quantum illumination}.\par
+\phantomsection\label{sec:argument-22}
+See their Section~III, equations~(8)--(9), and Section~IV, equations~(17)--(19). They compare the information obtainable with joint and local measurements on a Bell-diagonal family at fixed discord or entanglement.\par
+The baseline is the Helstrom bias optimized over all unassisted probes. Partially entangled probes need not give maximally mixed output marginals. Restricting the output family can therefore change the optimization.\par
+\par\smallskip{\centering\noindent \(R(\Lambda )=||L\otimes \Lambda ||_{1,\allowbreak H}.\)\par}\smallskip
+Write any Hermitian \(H\) as \(H_{+}-H_{-}\). The triangle inequality and \(\operatorname{Tr}(H_{+})+\operatorname{Tr}(H_{-})=\Vert H\Vert _{1}\) bound the induced norm by the supremum over density operators. Density operators are feasible Hermitian inputs, which proves the reverse inequality. This argument concerns Hermitian inputs and does not adjoin an ideal reference system.\par
+For comparison, see Puzzuoli, Characterization of linear maps on \(M_{n}\) whose multiplicity maps have maximal norm, with an application in quantum information, Quantum 2, 51 (2018), arXiv:1710.03281.\par
+Standard qubit reduction map is\par
+\par\smallskip{\centering\noindent Red\((X)=\operatorname{Tr}(X)I-X=\sigma _{y}\allowbreak X^{T}\allowbreak \sigma _{y},\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(L=(id-\)Red\()/\allowbreak 2.\)\par}\smallskip
+The discrimination objective requires a formula for \(Q,\allowbreak\) optimization over input axes and a reduction valid for every admissible pair of channels.\par
+\phantomsection\label{sec:argument-23}
+The depolarizing formula is a special case. A formula derived for a fixed Bell probe need not hold for arbitrary inputs. We give an exact counterexample to this extrapolation and optimize over the full family of input states.\par
+\subsection*{\raggedright\color{ink}Theorem, Model, and Operable Meaning}
+The unknown channel is either \(E\) or \(F,\allowbreak\) both being the qubit Pauli channel; each prior 1/2 is used only once. Any two-qubit density matrix \(\rho _{\mathrm{AB}}\) can be prepared.\par
+The unknown channel acts on A; another bit \(B\) is influenced by the known, independent, fixed Pauli noise \(\Lambda ,\allowbreak\) and the eigenvalue of Bloch is \(\eta _{x},\allowbreak \eta _{y},\allowbreak \eta _{z}.\) Finally, any joint POVM is allowed. There is no additional noise-free quantum memory, encoding, multiple queries, or free choice.\par
+\par\smallskip{\centering\noindent \(R(\Lambda )=\operatorname{sup}_{E\ne F}\allowbreak \operatorname{sup}_{\rho}\allowbreak ||((E-F)\otimes \Lambda )(\rho )||_{1}\allowbreak / B0(E,\allowbreak F).\)\par}\smallskip
+\par\smallskip{\centering\noindent Let \(a\ge b\ge c\ge 0\) be the ordering of \(|\eta _{x}|,\allowbreak |\eta _{y}|,\allowbreak |\eta _{z}|,\allowbreak S=a+b+c,\allowbreak \delta =a^{2}+b^{2}-1,\allowbreak\) and define \(Q(a,\allowbreak b)=1\) when \(\delta \le 0;\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(Q(a,\allowbreak b)=2ab\allowbreak / \sqrt{4a^{2}b^{2}-\delta ^{2}}\) when \(\delta >0.\)\par}\smallskip
+Theorem:\par
+\par\smallskip{\centering\noindent \(R(\Lambda )=\max \{1,\allowbreak S/\allowbreak 2,\allowbreak Q(a,\allowbreak b)\}.\)\par}\smallskip
+An ancilla gives a strict discrimination advantage for some pair of channels if and only if \(S>2\) or \(a^{2}+b^{2}>1\).\par
+\subsection*{\raggedright\color{ink}Counterexamples and Two One-Parameter Complete Phase Diagrams}
+counterexample; \(\Lambda (\rho )=3\rho /\allowbreak 4+X\rho X/\allowbreak 4,\allowbreak i.e.,\allowbreak \eta =(1,\allowbreak 1/\allowbreak 2,\allowbreak 1/\allowbreak 2).\) The gain of the Bell probe is set to \(S/\allowbreak 2=1;\allowbreak\) however, take\par
+\[\lvert\psi\rangle=\sqrt{\frac{1+x}{2}}\lvert00\rangle+\sqrt{\frac{1-x}{2}}\lvert11\rangle,\qquad x^2=\frac7{15}.\]
+The resulting gain is\par
+\[\frac{\sqrt{5/3}+\sqrt{3/5}}2=\frac4{\sqrt{15}}>1.\]
+In this model a partially entangled state improves on both endpoint choices. The success probability rises from \(3/4\) to \(1/2+1/\sqrt{15}\simeq0.7581988897\).\par
+
+Depolarization-Assisted Memory: \(\eta =(v,\allowbreak v,\allowbreak v),\allowbreak 0\le v\le 1;\allowbreak\) the complete formula simplifies to \(R=\max \{1,\allowbreak 3v/\allowbreak 2\},\allowbreak\) and the strict advantage threshold remains \(v>2/\allowbreak 3,\allowbreak\) consistent with the result of proof.\par
+decoherent auxiliary memory: \(\eta =(1,\allowbreak u,\allowbreak u),\allowbreak 0\le u\le 1,\allowbreak i.e.,\allowbreak \Lambda _{u}=(1+u)id/\allowbreak 2+(1-u)Ad_{X}/\allowbreak 2;\allowbreak\) the full formula is\par
+\par\smallskip{\centering\noindent \(R(\Lambda _{u})=\max \{1/\allowbreak 2+u,\allowbreak 2/\allowbreak \sqrt{4-u^{2}}\}.\)\par}\smallskip
+\phantomsection\label{sec:argument-24}
+\subsection*{\raggedright\color{ink}Proof Step 1: Reduction to a single linear map}
+\par\smallskip{\centering\noindent \(R(\Lambda ) \le \operatorname{sup}_{\rho}\allowbreak ||(L\otimes \Lambda )(\rho )||_{1}.\)\par}\smallskip
+\par\smallskip{\centering\noindent \(p0=(1+\eta x+\eta y+\eta z)/\allowbreak 4,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(px=(1+\eta x-\eta y-\eta z)/\allowbreak 4,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(py=(1-\eta x+\eta y-\eta z)/\allowbreak 4,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(pz=(1-\eta x-\eta y+\eta z)/\allowbreak 4\)\par}\smallskip
+All are non-negative.\par
+If \(S\le 1\) and \(\Lambda\) can be expressed as a convex combination of a fully depolarized channel (weight \(1-S)\) and a three-axis measurement preparation channel (weight \(|\eta _{i}|).\) The axis channel first measures \(\sigma _{i},\allowbreak\) and then prepares forward or reverse eigenstates based on \(\operatorname{sign}(\eta _{i}).\) Thus, \(\Lambda\) is equal to entanglement-breaking; \((id\otimes \Lambda )(\rho )\) is a separable state.\par
+For each multilinear term \(||L(\sigma _{A})\otimes \tau _{B}||_{1}\le 1,\allowbreak\) by convexity, we have \(M\le 1.\) Purely multilinear terms reach 1.\par
+\subsection*{\raggedright\color{ink}Helstrom projection rank decomposition}
+5.1 rank 1 and the upper bound of rank 3\par
+\par\smallskip{\centering\noindent \(|\operatorname{Tr}(\varphi\allowbreak T(\rho ))|^{2} \le \operatorname{Tr}(\varphi\allowbreak T(\varphi ))\allowbreak \operatorname{Tr}(\rho\allowbreak T(\rho )).\)\par}\smallskip
+\par\smallskip{\centering\noindent \(C^{T}C=(1-x^{2})I+x^{2}nn^{T}.\)\par}\smallskip
+Simply expand substitute Bloch to obtain\par
+\par\smallskip{\centering\noindent \(\operatorname{Tr}(\rho\allowbreak T(\rho ))=[(1-x^{2})S+x^{2}(1+n^{T}Dn)]/\allowbreak 4\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\le \max \{S,\allowbreak 1+a\}/\allowbreak 4.\)\par}\smallskip
+\phantomsection\label{sec:argument-25}
+5.2 rank \(2\)’s global canonical form\par
+\[U=\alpha Z\otimes I+\beta I\otimes Z+t_1 X\otimes X+t_2 Y\otimes Y.\]
+\[\alpha\beta=t_1t_2,\qquad \alpha^2+\beta^2+t_1^2+t_2^2=1.\]
+
+Write \(U\) in the Pauli basis and use a signed singular value decomposition of the correlation matrix. The two-body part becomes \(\sum_i t_i\sigma_i\otimes\sigma_i\). If \(r,s\) denote the local Bloch vectors, the equation \(U^2=I\) gives \(t_i r_i=t_i s_i=0\), \(r_i s_j=0\) for \(i\ne j\), and \(r_i s_i=t_jt_k\) whenever \(i,j,k\) are distinct. Three nonzero singular values would force \(r=s=0\), a contradiction. With two nonzero values both local vectors lie on the remaining axis. With one, at least one local vector vanishes and the other can be rotated to the third axis in the orthogonal plane. With none, at most one local vector is nonzero. These cases exhaust the normal form.\par
+Let \(e_1,e_2\) be orthonormal on the second Bloch sphere and put \(u=De_1\), \(v=De_2\). Then \[K=T(U)=\alpha Z\otimes I+t_1 X\otimes(u\cdot\sigma)+t_2Y\otimes(v\cdot\sigma).\]
+\[K^2=(\alpha^2+t_1^2\|u\|^2+t_2^2\|v\|^2)I-2t_1t_2 Z\otimes((u\times v)\cdot\sigma).\]
+
+The two extreme eigenvalues of the cross term are opposite, so\par
+\[\|K\|^2=\alpha^2+t_1^2\|u\|^2+t_2^2\|v\|^2+2|t_1t_2|\|u\times v\|.\]
+Choose \(|t_1|\ge|t_2|\). By the variational principle and the singular value bound on \(\bigwedge^2 D\),\par
+\[t_1^2\|De_1\|^2+t_2^2\|De_2\|^2\le t_1^2a^2+t_2^2b^2,\qquad\|De_1\times De_2\|\le ab.\]
+\[\|K\|^2\le\alpha^2+(a|t_1|+b|t_2|)^2.\]
+\subsection*{\raggedright\color{ink}One-dimensional optimization and closed constants considering principal axis alignment}
+\[\lvert\psi_x\rangle=\sqrt{\frac{1+x}{2}}\lvert00\rangle+\sqrt{\frac{1-x}{2}}\lvert11\rangle,\qquad 0\le x\le1.\]
+Put \(y=1-x^2\). Diagonalizing \(T(\lvert\psi_x\rangle\langle\psi_x\rvert)\) gives\par
+\[f(y)=\tfrac12[\max\{c,A(y)\}+\max\{c,B(y)\}],\]
+\[A(y)=\sqrt{1+[(a+b)^2-1]y},\]
+\[B(y)=\sqrt{1-[1-(a-b)^2]y}.\]
+The sum of two maxs can be expanded into four branches, therefore\par
+\par\smallskip{\centering\noindent \(\operatorname{sup}_{y}\allowbreak f(y)=\max \{1,\allowbreak S/\allowbreak 2,\allowbreak \operatorname{sup}_{0\le y\le 1}\allowbreak [A(y)+B(y)]/\allowbreak 2\}.\)\par}\smallskip
+\phantomsection\label{sec:argument-26}
+Here, \(c\le 1\) and \(|a-b|\le 1;\allowbreak\) the maximum value of A is \(\max (1,\allowbreak a+b),\allowbreak\) and the maximum value of \(B\) is 1. Therefore, the remaining branches are controlled by 1 and \(S/\allowbreak 2.\allowbreak y=0\) is a pure integral state, giving \(f=1\).\par
+If \(\delta >0,\allowbreak\) then \(u>0\) and \(w>0\). The unique zero of the derivative is\par
+\par\smallskip{\centering\noindent \(y*=(u-w)/\allowbreak (uw)=2\delta /\allowbreak (4a^{2}b^{2}-\delta ^{2}).\)\par}\smallskip
+This point is at [0,1], because\par
+\par\smallskip{\centering\noindent \(uw-(u-w)=1-(a^{2}-b^{2})^{2}\ge 0.\)\par}\smallskip
+At points \(A=\sqrt{u/w}\) and \(B=\sqrt{w/u},\allowbreak\) therefore\par
+\par\smallskip{\centering\noindent \([A(y*)+B(y*)]/\allowbreak 2=(u+w)/\allowbreak (2\sqrt{uw})\)\par}\smallskip
+\par\smallskip{\centering\noindent \(=2ab/\allowbreak \sqrt{4a^{2}b^{2}-\delta ^{2}}=Q(a,\allowbreak b).\)\par}\smallskip
+Independent Algebraic Cross-check: Direct Optimization of Rank 2 Normal Form\par
+The matrix \(M=\left(\begin{smallmatrix}\alpha&t_1\\t_2&\beta\end{smallmatrix}\right)\) has zero determinant and unit Frobenius norm. Consequently its absolute entries factor as an outer product of two nonnegative unit vectors. By taking the support function of the Euclidean unit disk, maximizing \(\alpha^2+(a|t_1|+b|t_2|)^2\) is equivalent to maximizing the squared largest singular value of \(\left(\begin{smallmatrix}\cos\gamma&a\sin\gamma\\ b\sin\gamma&0\end{smallmatrix}\right)\) over \(0\le\gamma\le\pi/2\). The leading singular vectors may be taken nonnegative by entrywise comparison.\par
+Write \(z=\sin^2\gamma\) and \(p=a^2b^2\). The larger eigenvalue of the Gram matrix is\par
+\par\smallskip{\centering\noindent \(\lambda (z)=[1+\delta z+\sqrt{(1+\delta z)^{2}-4pz^{2}}]/\allowbreak 2.\)\par}\smallskip
+If \(\alpha=0\), then \(t_1t_2=0\) and the rank-two contribution is at most \(a\le1\). Otherwise set \(r=|t_1/\alpha|\), \(s=|t_2/\alpha|\). Then \(\alpha^2=1/[(1+r^2)(1+s^2)]\). It remains to maximize\par
+\par\smallskip{\centering\noindent \(F^{2}(r,\allowbreak s)=[1+(ar+bs)^{2}]/\allowbreak [(1+r^{2})(1+s^{2})].\)\par}\smallskip
+For \(\delta\le0\), the denominator minus the numerator equals \((1-a^2)r^2+(1-b^2)s^2+r^2s^2-2abrs\). This is nonnegative by \((1-a^2)(1-b^2)\ge a^2b^2\). Taking \(r=s=0\) gives equality.\par
+\par\smallskip{\centering\noindent When \(\delta >0,\allowbreak\) let \(D=4a^{2}b^{2}-\delta ^{2},\allowbreak z=4a^{2}b^{2}/\allowbreak D=Q^{2},\allowbreak D=2\delta +1-(a^{2}-b^{2})^{2}>0,\allowbreak\) and\par}\smallskip
+\par\smallskip{\centering\noindent \(z-a^{2}=a^{2}(1-a^{2}+b^{2})^{2}/\allowbreak D,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(z-b^{2}=b^{2}(1+a^{2}-b^{2})^{2}/\allowbreak D,\allowbreak\)\par}\smallskip
+\par\smallskip{\centering\noindent \(\sqrt{z(z-1)}+\sqrt{(z-a^{2})(z-b^{2})}=ab.\)\par}\smallskip
+Therefore, there exists an exact square sum decomposition\par
+\par\smallskip{\centering\noindent \(z(1+r^{2})(1+s^{2})-[1+(ar+bs)^{2}]\)\par}\smallskip
+\par\smallskip{\centering\noindent \(=\allowbreak [\sqrt{z}rs-\sqrt{z-1}]^{2}\)\par}\smallskip
+\par\smallskip{\centering\noindent \(+[\sqrt{z-a^{2}}r-\sqrt{z-b^{2}}s]^{2} \ge 0.\)\par}\smallskip
+The two squares in the preceding certificate vanish simultaneously. Take \(rs=\delta/(2ab)\) and \(r/s=\sqrt{(z-b^2)/(z-a^2)}\) in the nondegenerate case, and recover \(\alpha,\beta,t_1,t_2\) from these parameters. Aligning the two principal axes gives a positive eigenvalue \(Q\) of \(K\), attaining the rank-two bound. The eigenvalues of \(K^2\) need not vanish. At \(a=b=1\) and \(r=s=1/\sqrt2\) they are \(4/9\) and \(4/3\), each twice.\par
+\par\smallskip{\centering\noindent \(Q\).\par}\smallskip
+\phantomsection\label{sec:argument-27}
+\subsection*{\raggedright\color{ink}Range Extension and Unsolved Issues}
+- Caiaffa–Piani's Channel Discrimination Power is the worst case quantity for a fixed dual state face against any channel pair; the round is the maximum gain after fixing the auxiliary noise, optimizing the input, and the channel pair, with different quantifiers and denominators. \url{https://arxiv.org/abs/1703.09656},\par
+\par\smallskip{\centering\noindent \url{https://doi.org/10.1103/PhysRevA.97.032334}.\par}\smallskip
+\emph{One-shot detection limits of quantum illumination with discrete signals} treats discrimination of a signal from a replacement background. The fixed ancillary noise in the present model is an additional channel on the reference system.\par
+\par\smallskip{\centering\noindent \url{https://www.nature.com/articles/s41534-020-00303-z}.\par}\smallskip
+The suboptimality of maximally entangled inputs in related discrimination tasks is documented in \url{https://arxiv.org/abs/2605.31519} .\par
+- *Characterising memory in quantum channel discrimination via constrained separability problems* primarily restricts the auxiliary dimension and memory in the protocol, which is different from the fixed single-qubit noise constraint. \url{https://arxiv.org/abs/2411.08110}.\par
+depolarizing/dephasing, quantum illumination noisy idler, channel discrimination power/correlation\par
+The erroneous path has been eliminated: the depolarization threshold and 2/3 the degradation reversal threshold have the same value, so they cannot be considered generally equivalent. The regions without advantage in this formula are \(S\le 2\) and \(a^{2}+b^{2}\le 1,\allowbreak\) rather than directly adopting the degradation reversal criterion. The coincidence of thresholds on a single noise family alone cannot establish theoretical equivalence in resource theory.\par
+\phantomsection\label{sec:argument-28}
+Conclusion positioning\par
+The proof gives an exact optimum within the specified model. Sacchi solved the ideal-ancilla version in 2005. No priority claim is made for the noisy-memory constant.\par
+\subsection*{\raggedright\color{ink}Discrimination with a fixed memory channel}
+Sacchi, \emph{Optimal discrimination of quantum operations}, Phys. Rev. A 71, 062340 (2005), \url{https://arxiv.org/abs/quant-ph/0505183}, and\par
+\emph{Minimum error discrimination of Pauli channels}, \url{https://arxiv.org/abs/quant-ph/0506072}, treat discrimination with and without assistance. The number of queries, the quantum memory dimension and the permitted measurements are distinct resources in channel learning. The single-use bound here concerns only the discrimination bias.\par
+
+
+
+\paragraph{Entanglement and memory dimension.} Kim and Oh show that a small amount of entanglement can yield an advantage for Pauli learning in certain models. Memory dimension is a separate resource. Entanglement surviving a noise channel alone does not establish an advantage for a specified protocol.\par
+\url{https://arxiv.org/abs/2507.11089}, 2026 official version \url{https://www.nature.com/articles/s41467-026-68532-y}.\par
+The single-use comparison fixes the memory noise channel.\par
+For the effect of Pauli twirling on the semigroup property, see Kattemölle, Gulácsi and Burkard,\par
+\url{https://arxiv.org/abs/2602.08464}, \url{https://www.nature.com/articles/s41534-026-01345-5}.\par
+model and notation\par
+The largest trace norm of the difference of the output states without an ancilla is\par
+\par\smallskip{\centering\noindent \(B0(E,\allowbreak F)=\operatorname{sup}_{\sigma}\allowbreak ||(E-F)(\sigma )||_{1} = m.\)\par}\smallskip
+\phantomsection\label{sec:argument-29}
+For a fixed Bell input \(\lvert\Phi^+\rangle=(\lvert00\rangle+\lvert11\rangle)/\sqrt2\), let \(d_i\) be the differences of the unknown Pauli multipliers and let \(\eta_i\) be the multipliers of the known ancillary noise. Hall's Bell-diagonal identity gives\par
+\[B_{\mathrm{Bell}}(E,F;\eta)
+=\max\left\{\max_i|\eta_i d_i|,\frac12\sum_i|\eta_i d_i|\right\}.\]
+Taking the supremum over distinct channel pairs yields\par
+\[\sup_{E\ne F}\frac{B_{\mathrm{Bell}}(E,F;\eta)}{B_0(E,F)}
+=\max\left\{\lVert\eta\rVert_\infty,\frac{\lVert\eta\rVert_1}2\right\}.\]
+\par\medskip\noindent\textbf{Proof.}\enspace\nopagebreak[4]
+\par\smallskip{\centering\noindent \(H=(\eta _{x}\allowbreak d_{x}\allowbreak X\otimes X-\eta _{y}\allowbreak d_{y}\allowbreak Y\otimes Y+\eta _{z}\allowbreak d_{z}\allowbreak Z\otimes Z)/\allowbreak 4.\)\par}\smallskip
+\par\smallskip{\centering\noindent \((|a+b+c|+|a-b-c|+|-a+b-c|+|-a-b+c|)/\allowbreak 4\)\par}\smallskip
+\par\smallskip{\centering\noindent \(=\) max\{ \(|a|,\allowbreak |b|,\allowbreak |c|,\allowbreak (|a|+|b|+|c|)/\allowbreak 2\) \}.\par}\smallskip
+\(|a|\ge |b|\ge |c|\) can be sorted: if \(|a|\ge |b|+|c|,\allowbreak\) the value is \(|a|;\allowbreak\) otherwise, the value is half of the sum of the three. A change in sign only reorders the four terms or changes the signs of all four terms simultaneously.\par
+Substituting \(a=\eta _{xd}{}_{x},\allowbreak\) etc., gives the following expression.\par
+From \(|d_{i}|\le m,\allowbreak\) we obtain an upper bound on the ratio. Taking \(E=id\) and \(F=\) to completely depolarize D0, then \(d=(1,\allowbreak 1,\allowbreak 1),\allowbreak m=1,\allowbreak\) and all terms simultaneously reach this upper bound. This also constitutes a clear and valid CPTP channel pair, avoiding the misidentification of any cube point as a physical channel. \(\Lambda _{\eta}\) is the physical qubit Pauli channel; therefore, \(|\eta _{i}|\le 1\) strictly exceeds the condition for 1, which is precisely \(||\eta ||_{1}>2.\) Proof complete.\par
+\subsection*{\raggedright\color{ink}Theorem \(B:\allowbreak\) Depolarizing auxiliary noise, allowing all two-qubit probes}
+\par\smallskip{\centering\noindent $R(v)=\sup_{\substack{E\ne F\\E,F\ \text{Pauli channels}}}\sup_\rho$\par}\smallskip
+\par\smallskip{\centering\noindent \(||((E-F)\otimes Dv)(\rho )||_{1}\allowbreak / B0(E,\allowbreak F).\)\par}\smallskip
+Then precisely\par
+\par\smallskip{\centering\noindent \(R(v)=\max \{1,\allowbreak 3v/\allowbreak 2\}.\)\par}\smallskip
+Complete Proof\par
+Normalize the channel difference. Define \(L_{a}(I)=0\) and \(L_{a}(\sigma _{i})=a_{i}\sigma _{i}.\) Write \(E-F=L_{d}\) and \(m=\max _{i}|d_{i}|.\) The pair is distinct, so \(m>0\). Division by \(m\) gives \(a=d/\allowbreak m\) in \([-1,\allowbreak 1]^{3}.\) For fixed \(\rho ,\allowbreak\) the trace norm of \((L_{a}\otimes D_{v})(\rho )\) is convex in a and hence cannot exceed its maximum at the eight vertices.\par
+\phantomsection\label{sec:argument-30}
+Equivalence of the eight vertices. Write \(L=id-D_{0}\). Every sign vector is \(\varepsilon t\) with \(\varepsilon =\pm 1\) and \(t\) having an even number of negative entries. Conjugation by a Pauli operator implements \(t\). Thus \(L_{s}=\varepsilon\allowbreak Ad_{P}\circ L.\) Both the global sign and the output unitary preserve the trace norm. It follows that every vertex has the same optimum, namely\par
+\par\smallskip{\centering\noindent \(M(v)=\operatorname{sup}_{\rho}\allowbreak ||(L\otimes Dv)(\rho )||_{1}.\)\par}\smallskip
+By convexity we may restrict the input to pure states. Both \(L\) and \(D_{v}\) are covariant under all one-qubit unitaries, so the local unitaries in the Schmidt decomposition can be absorbed into the output. It suffices to consider \(|\psi \rangle =\sqrt{t}\allowbreak |00\rangle +\sqrt{1-t}\allowbreak |11\rangle .\) Interchanging the basis vectors allows \(x=2t-1\) to range from zero to one.\par
+\subsection*{\raggedright\color{ink}Difference operator in the computational basis}
+\[\frac14\begin{pmatrix}v+x&0&0&2v\sqrt{1-x^2}\\0&-v+x&0&0\\0&0&-v-x&0\\2v\sqrt{1-x^2}&0&0&v-x\end{pmatrix}.\]
+
+
+
+\par\smallskip{\centering\noindent \(f_{v}(x)=1/\allowbreak 2\allowbreak [\sqrt{4v^{2}+(1-4v^{2})x^{2}}+\max (v,\allowbreak x)].\)\par}\smallskip
+5. critical boundary \(v=2/\allowbreak 3.\) if \(x\le 2/\allowbreak 3,\allowbreak\) square root \(\le 4/\allowbreak 3,\allowbreak \max =2/\allowbreak 3,\allowbreak\) thus \(f\le 1.\) If \(x\ge 2/\allowbreak 3,\allowbreak\) it must be proven that \(\sqrt{16/9-7x^{2}/9}\le 2-x;\allowbreak\) the right side is non-negative, and squaring gives the difference\par
+\par\smallskip{\centering\noindent \((2-x)^{2}-(16/\allowbreak 9-7x^{2}/\allowbreak 9)\)\par}\smallskip
+\par\smallskip{\centering\noindent \(=(4/\allowbreak 9)(1-x)(5-4x) \ge 0.\)\par}\smallskip
+Thus, when \(M(2/\allowbreak 3)\le 1\) and \(v=0,\allowbreak f_{0}(x)=x\le 1;\allowbreak\) when \(v=1,\allowbreak f_{1}(x)=(\sqrt{4-3x^{2}}+1)/\allowbreak 2\le 3/\allowbreak 2.\)\par
+6. provides the entire interval via convex interpolation., for a fixed \(\rho ,\allowbreak\) outputs an affine matrix for \(v,\allowbreak\) and the trace norm is convex for \(v\). \(0\le v\le 2/\allowbreak 3\) interpolates the value to \(\le 1\) between \(v=0\) and \(v=2/\allowbreak 3.\allowbreak 2/\allowbreak 3\le v\le 1\) interpolates the value to \(\le 3v/\allowbreak 2\) between \(v=2/\allowbreak 3\) and \(v=1\). This holds for all \(\rho\) simultaneously, hence \(M(v)\le \max \{1,\allowbreak 3v/\allowbreak 2\}.\)\par
+\paragraph{Attainment.} Take the identity channel and the completely depolarizing channel. Then \(B_0=1\). A pure product input gives \(x=1\), hence \(f_v(1)=1\). A Bell input gives \(x=0\), hence \(f_v(0)=3v/2\). These two inputs attain the upper bound \(R(v)=\max\{1,3v/2\}\).\par
+operation meaning and counter-example intervals, id and complete depolarization channel pair, optimal success rate is\par
+\par\smallskip{\centering\noindent \(P*(v)=1/\allowbreak 2 +\allowbreak (1/\allowbreak 4)\allowbreak \max \{1,\allowbreak 3v/\allowbreak 2\}.\)\par}\smallskip
+\(v\le 2/\allowbreak 3\) becomes 3/4; \(v=1\) becomes 7/8. It is continuous at the threshold.\par
+Adding Dv to the Bell state side yields \(v\Phi +(1-v)I4/\allowbreak 4,\allowbreak\) and the minimum eigenvalue of its partial transpose is \((1-3v)/\allowbreak 4.\) Therefore, when \(v>1/\allowbreak 3,\allowbreak\) the state becomes entangled;\par
+And the above task does not exhibit advantage until \(v>2/\allowbreak 3\) appears. In \(1/\allowbreak 3<v\le 2/\allowbreak 3,\allowbreak\) the conjecture that "even entanglement remains sufficient to assist this constrained discrimination task" is rigorously refuted. This does not conflict with the idea that "any entanglement is useful for some task"; the latter quantifies a broader family of tasks.\par
+has aspects that can be safely generalized and others that cannot be generalized\par
+The same upper bound on \(R(v)\) actually covers any twounital qubitchannels: their difference is expressed as a real matrix \(M\) in Bloch. For \(M,\allowbreak\) a signed singular value decomposition of \(\mathrm{SO}(3)\times \mathrm{SO}(3)\) is performed, and after rotating and absorbing the input /, \(L_{a}\) and \(B0=||M||op\) are restored; the Pauli channel reaches the boundary with id and D0. Therefore, the global worst ratio for all unital qubit pairs is the same. This generalization does not require the two channels to be diagonalized simultaneously, but only requires their difference to be diagonalizable.\par
+\phantomsection\label{sec:argument-31}
+When does the noisy ancilla qubit still help in single Pauli channel recognition? For depolarization visibility \(v\in [0,\allowbreak 1],\allowbreak\) when any two-qubit input is allowed, the maximum recognition error gain across all different Pauli channels is exactly max(1,3v/2), and the threshold for advantage is \(v>2/\allowbreak 3.\) Here, "gain" refers to the ratio of the part where the success rate exceeds 1/2, not the ratio of the success rate itself. The complete quantum identification proof also includes the exact expression for a fixed Bell probe under general Pauli auxiliary noise.\par
+\phantomsection\label{sec:argument-32}
+\subsection*{\raggedright\color{ink}Quantum side: The optimal gain formula for general auxiliary noise}
+The problem is: the unknown single-qubit Pauli channel is used only once, requiring prior binary identification; the other ancilla qubit is affected by known Pauli noise;\par
+Allowing any two-qubit input and the final joint measurement. After optimizing the channel pair and input, how much advantage can the relative optimal unassisted scheme have at most?\par
+Let the absolute values of the three Bloch scaling factors of the auxiliary noise be ordered as \(a\ge b\ge c,\allowbreak \delta =a^{2}+b^{2}-1.\) The exact formula we derived is:\par
+\par\smallskip{\centering\noindent \(R =\) max\{ \(1,\allowbreak (a+b+c)/\allowbreak 2,\allowbreak Q(a,\allowbreak b)\) \}\par}\smallskip
+\par\smallskip\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lc@{}}\toprule
+\(Q(a,\allowbreak b) = 1\) & If \(\delta \le 0\)\\
+\(Q(a,\allowbreak b) = 2ab\allowbreak / \sqrt{4a^{2}b^{2}-\delta ^{2}}\) & If \(\delta >0\)\\
+\bottomrule\end{tabular}\end{adjustbox}}\par
+\endgroup\smallskip
+There exists a strict advantage of \(\Leftrightarrow\allowbreak a+b+c>2\) or \(a^{2}+b^{2}>1\).\par
+\(R\) refers to the ratio of the success rate exceeding the random guess 1/2, not the ratio of the success rates themselves. The theorem takes the maximum value for all channel pairs, and cannot be used to claim that every pair reaches \(R\). The same physical channel pair, "identity channel vs and fully depolarized channel", can already achieve the global value.\par
+\clearpage
+\phantomsection\label{sec:argument-33}
+The upper bound allows arbitrary input states and arbitrary orientations of the Schmidt basis. Split the final binary measurement according to the rank of its projection. Ranks one and three admit a Hilbert–Schmidt semi-inner-product bound. Rank two uses a two-qubit normal form and a singular-value inequality. An explicit input attains equality. A sum-of-squares argument gives a separate verification.\par
+For auxiliary noise \(\eta =(1,\allowbreak 1/\allowbreak 2,\allowbreak 1/\allowbreak 2),\allowbreak\) the Bell probe gives the same gain as the strategy without an auxiliary system. A partially entangled input gives \(4/\allowbreak \sqrt{15}\approx 1.03280.\) Restricting the optimization to product and maximally entangled inputs can therefore miss the optimum.\par
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Rajarshi Pal, Sibasish Ghosh. \emph{Non-locality breaking qubit channels}. \href{https://arxiv.org/abs/1306.3151}{arXiv:1306.3151}.
+\item Michael J. W. Hall. \emph{Correlation Distance and Bounds for Mutual Information}. \href{https://arxiv.org/abs/1307.2697}{arXiv:1307.2697}\enspace \href{https://arxiv.org/pdf/1307.2697}{Alternate link}.
+\item Yujie Zhang, Rodrigo Araiza Bravo, Virginia O. Lorenz, Eric Chitambar. \emph{Channel Activation of CHSH Nonlocality}. \href{https://arxiv.org/abs/1911.06349}{arXiv:1911.06349}\enspace \href{https://arxiv.org/pdf/1911.06349}{Alternate link}.
+\end{enumerate}\endgroup
+\end{document}

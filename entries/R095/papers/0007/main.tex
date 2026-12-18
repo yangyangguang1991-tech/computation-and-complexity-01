@@ -1,0 +1,264 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage[paperwidth=227mm,paperheight=316mm,margin=21mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{RGB}{20,48,68}
+\definecolor{sea}{RGB}{5,100,98}
+\definecolor{slate}{RGB}{67,82,94}
+\hypersetup{pdftitle={Fourier coefficients and higher-order corrections},colorlinks=true}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\footnotesize\color{ink}Computation and Complexity\quad / \quad First edition}
+\fancyhead[R]{\footnotesize v1.0.0}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang\quad / \quad First edition v1.0.0}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.45em}
+\newcommand{\lead}[1]{\par{\large\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{ink}#1}\par\vspace{.5em}}
+\newcommand{\mix}{r_{\rm mix}}
+\newcommand{\loc}{P_{\overline{\rm LOCC}}}
+\newcommand{\sep}{P_{\rm SEP}}
+\newcommand{\one}{P_{\to}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\usepackage{mathtools}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\allowdisplaybreaks
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\AtBeginDocument{\setlength{\emergencystretch}{5em}\raggedbottom}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdfsubject={Computation and Complexity, Vol. 1. First edition v1.0.0}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\titleline{Fourier coefficients and higher-order corrections for arbitrary boundary parameters}
+
+On $2N$ bits accept precisely the weights $d,d+2,\ldots,2N-d$. To construct an exact $N$-query algorithm, undo queries from a valid terminal state. Each stage requires nonnegative squared norms. We address two parts of that requirement for all admissible boundary parameters.
+
+\textbf{Main results.} The first amplitude at each stage normalizes to a probability mixture. Its subset matrix is strictly negative definite on the spaces of order $d-1$ and higher. We decompose an amplitude square into squares for smaller problems and a low-order remainder. We use the monic convention of the \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R095/papers/0006/main.pdf}{four-excluded-weights construction}. The general low-order signs remain unresolved.
+
+\section{An exact moment identity for arbitrary parameters}
+
+Let the integer \(N\ge d\ge2,\ 0\le k\le N\), and set \(n=2N,\ r=N-k,\ L=d-2\). Normalize the direction by the coefficients of a single subset in the highest Fourier layer to get 1. That is,
+\[
+ F_d(N,k)=\frac{2^k}{k!}P_d(N,k)=\sum_{j=0}^n f_j U_j^{(N)},\qquad f_k=1.
+\]
+The coefficients on the same \(j\) subset are all \(f_j\). Here, \(U_j^{(N)}\) is the elementary symmetric sum of \(2N\) signs, whose sum is \(z=2t\). When \(j>k\) or \(j\) and \(k\) have different parity, \(f_j=0\).
+
+\textbf{Theorem. } There exists a real polynomial \(w(x)\) with degree equal to \(L\), and a positive leading coefficient, \(w(-x)=(-1)^L w(x)\), such that all \(j<k,\ j\equiv k\pmod2\) satisfy \(f_j=w(N-j)\). Moreover, for any real polynomial \(Q\) of degree at most \(L\), this holds,
+\[
+ \boxed{\displaystyle
+ \sum_{\substack{k\le j\le n-k\\j\equiv k\pmod2}}
+ \binom n j w(N-j)Q(N-j)
+ =\binom n k\big[Q(r)+(-1)^L Q(-r)\big].}
+\tag{1}
+\]
+When there are too few low-level layers available for short periods, \(w\) cannot be uniquely interpolated using only these layers. The theorem assumes the extension determined by the following recurrence relation.
+
+\textbf{Proof. } For all layers with correct parity, define \(W_j=w(N-j)\); for the remaining layers, set it to zero. Let \((Rf)_j=f_{n-j}\), and denote \(\epsilon=(-1)^L\). Define
+\[
+                 G=W-f-\epsilon Rf.
+\]
+Given the previous lower-level formulas, \(G\) can only support \([k,n-k]\). Equation (1) is equivalent to \(\sum_j\binom n j G_j Q(N-j)=0\) for all the aforementioned \(Q\). When the two endpoints of \(k=N\) coincide, both terms must be included.
+
+First, consider \(d=2\). Section~3 of the \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R095/papers/0006/main.pdf}{four-excluded-weights construction} gives the constant \(w=1/\theta_2(N,k)>0\). Due to the odd/even distribution of the binomial and the symmetry about the midpoint, equation (1) is precisely the definition of \(\theta_2\). Here, \(k=0,1\) can also be directly taken from this formula extended.
+
+Proceed by induction on \(d\). At the endpoint \(k=N\), separating the terminal factor in the monic polynomial gives
+\(F_d(N,N)=z F_{d-1}(N-1,N-1)/N\). Let \(u\) be the lower-level polynomial of the latter before multiplying by \(z/N\), and the top-level coefficient is 1. Divide the generating function by \(1-y^2\) to rewrite the local elementary symmetric sum into the grand system. For \(x=2i,\ i\ge1\), after multiplying by \(z/N\), the coefficient in layer \(N-2i\) is...
+\[
+ w(x)=2\left(1+\sum_{a=1}^{i-1}u(2a)\right)+(1-x/N)u(x).
+\]
+\clearpage
+Take its polynomial extension. Equivalently, specify \(w(0)=2-u(0)\) and
+\[
+ w(x+2)-w(x)=(1+x/N)u(x)+(1-(x+2)/N)u(x+2).
+\]
+The right-hand side has a degree of \(L-1\), and the leading coefficient is \(2(1-L/N)\) multiplied by the leading coefficient of \(u\). Thus, the new leading coefficient is the original \((1-L/N)/L>0\). By replacing \(x\) with \(-x-2\) and considering the parity of \(u\), it can be seen that \(w(x)-\epsilon w(-x)\) is a constant. If \(L\) is even, then \(u(0)=0\) and \(w(0)=2\). If \(L\) is odd, then according to the formula (1) in the smaller system, \(u(0)=2\), and hence \(w(0)=0\). Therefore, the difference is always zero, and \(w(0)=1+\epsilon\) is precisely the formula (1) required for the final state.
+
+For the same \(N,d\) pass from \(k\ge1\) to \(k-1\). On coefficients indexed by individual subsets, write \(T,M\) for the operations of multiplying by \(z\) and of multiplying by \(n^2-z^2\) starting with \(n-2\) signs, respectively. Equations (5) through (7) of that construction give
+\[
+ (Tf)_j=(n-j)f_{j+1}+j f_{j-1},\qquad
+ (Mh)_j=(n-j)(n-j-1)h_j-j(j-1)h_{j-2}.
+\]
+Set coefficients outside the interval to zero. Let \(h\) denote the coefficients of \(F_{d-1}(N-1,k-1)\) and \(u\) their low-layer continuation. The unnormalized new coefficient is \(Tf+Mh/k\). It vanishes on layer \(k+1\). On layer \(k-1\) the coefficient \(c>0\) follows from Lemma~5 of the central layer construction and holds directly in the monomial case.
+
+Let \(x=N-j\). The correct odd-even layers below \(k-1\) only use the lower layer of old rows; therefore, the new extension can be taken as
+\[
+ \begin{aligned}
+ w_{\rm new}(x)={}&\frac{(N+x)w(x-1)+(N-x)w(x+1)}c\\
+ &+\frac{(N+x)(N+x-1)u(x-1)-(N-x)(N-x-1)u(x+1)}{ck}.
+ \end{aligned}
+\]
+Its parity is \(\epsilon\), and its degree is exactly \(L\). Before normalization, the leading coefficients of the two parts are \(2(N-L)\) multiplied by the leading coefficient of \(w\), and \(2(2N-L)/k\) multiplied by the leading coefficient of \(u\), both of which are positive.
+
+The reflection satisfies \(RT=TR\), \(RM=-MR_{\rm small}\). Thus, the new quantity is \((TG+M G_{\rm small}/k)/c\), and the parity of the small system is \(-\epsilon\). The sum over the weight \(\binom n j\), with \(T\) applied to the test polynomial, yields
+\[
+ (N+x)Q(x-1)+(N-x)Q(x+1),
+\]
+The polynomial degree does not increase. Transfer \(M\) to the binomial weights of the small system, and for \(x'=(N-1)-j\), we get
+\[
+ n(n-1)\big[Q(x'+1)-Q(x'-1)\big],
+\]
+The polynomial degree is at most \(L-1\). Both of these are eliminated by the induction hypotheses of the large and small systems, hence the formula (1) holds. Proof complete.
+
+\textbf{Corollary. } Take \(Q(x)=(r^2-x^2)H(x)\), where \(\deg H\le L-2\). Then \(w\) is orthogonal to the positive weight \((r^2-x^2)\binom n{N-x}\) at the interior point and all these \(H\). The endpoint weight is zero. Due to the symmetry of the weights and the parity of \(w\), the orthogonality also automatically covers the monomial with degree \(L-1\).
+
+\textbf{Conclusion 2: Non-negativity of all parameters. } All the Fourier coefficients of \(F_d(N,k)\) are non-negative. After dividing by the values at the positive endpoints, the probabilities for the sizes of each subset mixture are obtained.
+
+When \(r\ge L+1\) and \(L\ge1\), there are at least \(L\) interior points. If \(w\) is zero at all these points, all roots lie in the open interval \((-r,r)\). Otherwise, if the number of real roots with changing sign in the interval is less than \(L\), take \(\prod_\xi(x-\xi)\) over the sign-changing roots \(\xi\) as the test polynomial. The product of this test polynomial and \(w\) remains of the same sign throughout the interval, and is non-zero at at least one interior point, violating orthogonality. Hence all roots of \(w\) lie in \((-r,r)\). Therefore, when \(x>r\), \(w(x)>0\). \(L=0\) has been given by a positive constant.
+
+\clearpage
+When \(r\le L+1=d-1\), we have \(k\ge N-d+1\). The fixed high-degree direction in Lemma~5 of the central layer construction gives \(P_d(N,k)=t^{k-(N-d+1)}q_{N-d+1}^{(N-d+1)}\). Dividing the elementary symmetric generating function by \((1-y^2)^{d-1}\) takes nonnegative combinations of its coefficients. Multiplication by successive powers of \(t\) preserves nonnegativity. This includes degenerate short stages. The leading coefficient is one, so the value at the positive endpoint is strictly positive.
+
+\section{A sum of squares for the higher-order correction matrix}
+
+The following proof holds for all \(N\ge d\ge2,\ d\le k\le N\). When \(k<d\), the discussed higher-order space is empty. Let \(p=k-1,\ q=n-k,\ L=d-2\). If the polynomial is \(V=\sum_{h=0}^{p} V_h U_{2h}^{(N)}\), define an array
+\[
+ \mathcal D(V)_x=\frac{h!^2 x!(q-h)!}{(2h)!(n-2h)!}V_h,\qquad x=p-h.
+\]
+Put \(V_d=F_d(N,k)^2-(U_k^{(N)})^2\). It has degree at most \(2p\). Its array agrees with the matrix entries in (3) of the \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R095/papers/0006/main.pdf}{four-excluded-weights construction} up to a common positive factor.
+
+\textbf{Theorem. } For the entire range \(d-1\le a\le p\), it is strictly true that
+\[
+                  \Delta^a\mathcal D(V_d)_0<0.
+\tag{2}
+\]
+Consequently the correction matrix is strictly negative definite on the orthogonal complement of all inclusion indicators of order at most \(d-2\). The cases \(d=2,3\) arise in the first two truncations. The argument applies to every \(d\) and leaves out the low-order spaces, where the sign can reverse.
+
+\subsection{Notation and principal identity}
+
+Set \(a_i=n-2i,\ s=z^2,\ s_i=a_i^2,\ j_i=k-i,\ q_i=q-i\). Thus \(s=4t^2\) in the notation of the \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R095/papers/0006/main.pdf}{four-excluded-weights construction}. Define
+\[
+ A_i=U_{j_i}^{(N-i)},\quad B_i=U_{j_i-2}^{(N-i-1)},\quad
+ M_i=\prod_{h=0}^{i-1}(s_h-s),\qquad
+ T_i=B_i+\theta_2(N-i,k-i)A_i \quad(0\le i\le L).
+\]
+\(A_{L+1},M_{L+1}\) is also used. Local \(j_i\ge2\) ensures that all \(T_i\) are well-defined. The extension of Section 1 is written as the expansion of the first-order Krawtchouk basis of the large system
+\[
+ w(x)=\sum_{i=0}^L c_i Q_i(x),\qquad
+ Q_i(x)=\frac{i!}{2^i}U_i^{(N)}(x).
+\]
+By parity, non-zero terms satisfy \(i\equiv L\bmod 2\). We will prove
+\[
+ F_d(N,k)^2-\sum_{i=0}^L
+       \frac{c_i^2}{\binom{n-i}i} M_i T_i^2
+       \ \in\ {\rm span}_{\mathbb R}\{M_j A_j^2:0\le j\le L+1\}.
+\tag{3}
+\]
+
+\subsection{Expressing amplitudes in two formal variables}
+
+In the following, when performing rational operations, \(A_0,B_0\) is used as two independent symbolic variables, and it is finally substituted back into the actual polynomial. Let
+\[
+ P_i=\sum_{\substack{h<k\\h\equiv k\bmod2}}
+       Q_i(N-h)U_h^{(N)}(t).
+\]
+\clearpage
+After multiplying by \(z^2-s_i\), all inner terms are eliminated, resulting in
+\[
+ P_i=\frac{k(k-1)\big(Q_i(r+2)-Q_i(r)\big)A_0+
+                     Q_i(r)(s-s_0)B_0}{s-s_i}.
+\tag{4}
+\]
+For verification and elimination, multiplying by \(z\) has the same effect as \(T\) in the first section. The function \(h\mapsto Q_i(N-h)\) is an eigenvector of the eigenvalue \(a_i\), which can be obtained by flipping a sign. Thus, \(T^2-s_i\) acts on the truncated result, leaving only the \(k\) and \(k-2\) layers, with coefficients \(k(k-1)Q_i(r+2)\) and \(-(q+2)(q+1)Q_i(r)\) respectively. Then, again
+\((s-s_0)B_0=k(k-1)A_0-(q+2)(q+1)U_{k-2}^{(N)}\) is obtained. In particular, \(P_0=B_0\). Take \(F=A_0+\sum c_i P_i\), and when substituted back, it becomes \(F_d\).
+
+For \(A_i,B_i\), use the following rational linear form; denote it as \(i<L+1\). The last term \(B_{L+1}\) does not need to be calculated.
+\[
+ A_{i+1}=\frac{j_i A_i+a_i B_i}{z},\qquad
+ B_{i+1}=\frac{(j_i-1)a_{i+1}A_{i+1}-zq_i B_i}{s-s_{i+1}}.
+\tag{5}
+\]
+These are the adjacent-layer identities of Section~4 of the \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R095/papers/0006/main.pdf}{four-excluded-weights construction} with local length \(a_i\). As rational linear forms in \(z\), those indexed by \(i\) have parity \((-1)^i\). Their squares and products of matching index are therefore rational functions of \(s\).
+
+\subsection{Eliminate poles one by one}
+
+Consider the quadratic form \(R\) on the left side of equation (3). For each \(1\le i\le L\), in a neighborhood of \(s=s_i>0\), take the positive square root branch of \(z\). All forms with indices less than \(i\) are regular, and \(A_i\) is also regular. \(B_i\) has at most a simple pole there, as do all subsequent forms. At the real endpoint \(t=N-i\), set
+\[
+ v_i=(A_0(N-i),B_0(N-i)),\qquad
+ \ell_i=A_0(N-i)B_0-B_0(N-i)A_0 .
+\]
+Evaluation at the endpoint gives the polynomial value. In particular, \(A_i(N-i)=\binom{n-2i}{k-i}>0\) by regularity, so \(v_i\ne0\). All residue forms vanish at \(v_i\), because substitution recovers the polynomial. In two dimensions these linear forms must therefore be multiples of \(\ell_i\).
+
+The determinant of (5) at each step is \(-j_i q_i/(s-s_{i+1})\). By multiplying sequentially and taking residues, and using the value of \(A_i(N-i)\), we obtain
+\[
+ {\rm Res}_{s_i}B_i=
+ \frac{(-1)^i(k)_{\underline i}(q)_{\underline i}}
+ {\binom{n-2i}{k-i}\prod_{h=1}^{i-1}(s_i-s_h)}\ell_i.
+\]
+The residue is the coefficient of the reciprocal of \(s-s_i\). By the dual form of (4) and Krawtchouk
+\(Q_i(r)=\frac{i!}{2^i}\binom n i A_0(N-i)/\binom n k\),
+\[
+ {\rm Res}_{s_i}P_i
+  =\frac{i!}{2^i}\frac{\binom n i}{\binom n k}(s_i-s_0)\ell_i
+  =2^i i!\,{\rm Res}_{s_i} B_i .
+\tag{6}
+\]
+If \(A_0(N-i)=0\), the first step still holds, because the two coefficients of (4) can be rewritten using the same dual formula. Specifically, after rewriting \(Q_i(r+2)\) with \(U_{k-2}^{(N)}(N-i)/\binom n{k-2}\), substitute it into the two-layer expression before (4). The last equality is written as
+\(M_i(s_i)=4^i i!(n-i)_{\underline i}\).
+
+Equation (6) gives \(\operatorname{Res}_{s_i} F=c_i\operatorname{Res}_{s_i}P_i=2^i i!c_i\operatorname{Res}_{s_i}T_i\). Also, \(M_i(s_i)/\binom{n-i}i=(2^i i!)^2\); thus, the second-order poles at both points are eliminated. If \(c_i\ne0\), then by equation (1), orthogonality and dual equations,
+\[
+ F_d(N,k)(N-i)= c_i\frac{i!}{2^i}\,2^{n-2}
+             = 2^i i! c_i\,T_i(N-i).
+\tag{7}
+\]
+In detail, for all layers with correct parity, \(\sum_h\binom n h w(N-h)Q_i(N-h)\) equals twice \(\sum_h\binom n h f_h Q_i(N-h)\). This is because the moment of the residual is zero and \(i\equiv L\bmod2\). The product degree does not exceed \(2L<n\), so the constrained parity sum is also half of the total sum, as can be seen from the interleaved differences of the binomial. Finally, use
+\clearpage
+\(\sum_h\binom n h Q_i(N-h)^2=2^n(i!/2^i)^2\binom n i\)
+and \(T_i(N-i)=2^{n-2i-2}\).
+
+Therefore, the form \(F-2^i i!c_iT_i\) is regular, and the linear form at \(s_i\) eliminates \(v_i\); thus, this form is a multiple of \(\ell_i\). Multiplying the sum of the two forms and accounting for the first-order zero of \(M_i(s)-M_i(s_i)\), the first-order residue can only be a multiple of \(\ell_i^2\). If \(c_i=0\), the related terms do not have poles at all. All square terms with higher indices carry the first-order zero of \(M_j\), and their residues can only be multiples of \(\ell_i^2\).
+
+Now, in the order of \(i=L,L-1,\ldots,1\), subtract an appropriate multiple of \(M_{i+1}A_{i+1}^2\) from \(R\). By (5) and \(A_{i+1}\), a residue of \(a_i\,{\rm Res}_{s_i}B_i/\sqrt{s_i}\ne0\) remains at \(s_i\). Thus, the first-order pole at that point can be exactly eliminated, without introducing poles with larger indices. For smaller indices that will be processed later, the first-order residue of the subtraction term is still only in the corresponding square direction.
+
+The remaining possible poles are at \(z=0\). From (5), we can also obtain
+\[
+ A_{i+2}=\frac{(j_i-1)zA_{i+1}-a_{i+1}q_i B_i}{s-s_{i+1}}.
+\]
+Therefore, the forms with even indices are regular at the origin, while those with odd indices contain at most \(1/z\) terms, and their coefficients are multiples of \(kA_0+nB_0\). First, use (5) to find \(A_1,B_1\), and then use the above formula and the second equation involving (5) to proceed step by step. The entire quadratic form has at most one pole of order \(s=0\); by subtracting an appropriate multiple of \(M_1 A_1^2\), it can be eliminated.
+
+All rational coefficients are bounded at infinity, since (4) is bounded, and \(A_j,B_j\) in (5) is \(O(z^{-j})\). Thus what remains is a constant-coefficient quadratic form. At \(s=s_0\), all \(M_j\) with positive indices are zero, and the \(B_0\) coefficient in \(F\) is \(c_0\). If \(c_0\ne0\), using the formula (7) at \(i=0\), and \(A_0(N)=\binom n k\ne0\), it can be seen that \(F\) as a linear form equals \(c_0T_0\) here. If \(c_0=0\), then \(F\) is merely a multiple of \(A_0\) at this point. Therefore, the remaining quadratic form can only be a multiple of \(A_0^2\), as shown by (3).
+
+\subsection{From square decomposition to strictly negative definiteness}
+
+If the array of the smaller system is \(D'\), multiplying by \(s_0-s\) results in an array that becomes part of the larger system
+\[
+           D_x=x(q-h)D'_{x-1}-h^2D'_x,\qquad h=p-x .
+\tag{8}
+\]
+Omit terms with zero multipliers. First remove the top squared term of the smaller polynomial. Equation (8) is the homogeneous part of (11) in the \href{https://github.com/yangyangguang1991-tech/computation-and-complexity-01/blob/v1.0.0/entries/R095/papers/0006/main.pdf}{four-excluded-weights construction}. The cancellation of the leading term maps arrays of degree at most \(b\) to arrays of degree at most \(b+1\).
+
+After subtracting an appropriate multiple of \(A_0^2\) from each \(M_j A_j^2\) to eliminate the highest degree term, the array becomes a polynomial of degree at most \(j-1\). For \(j=1\), use
+\((n^2-z^2)A_1^2=nH_1-k^2 A_0^2\), where \(H_1\) sums over two subsets with one marked common position. Its array is identically one. For larger \(j\), first eliminate the top layer in the smaller system and then apply (8) and the case \(j=1\) inductively. All these terms in (3), including the terms generated by replacing \(T_i^2\) with \(B_i^2+2\theta_2(N-i,k-i)A_iB_i\), vanish under differences of order \(a\ge L+1\). Together the removed top layers cancel the term \(A_0^2\) in \(F^2\).
+
+Let \(S_a=-\binom pa\Delta^a D_0\). For \(a\ge2\), equation (8) gives
+\[
+ S_a=p\big((n-a)S'_{a-1}-(p-a)S'_a\big).
+\tag{9}
+\]
+By Lemma~4 of the odd-parity truncation, the quantities \(S_a\) for each initial \(B_i^2+2\theta_2 A_iB_i\) array are moments of a positive measure on \((0,1)\) starting at \(a=1\). Every admissible decreasing difference is strictly positive. Set \(\delta S_a=S_a-S_{a+1}\). Applying \(j\) decreasing differences to (9) gives
+\[
+ \delta^j S_a=p\big((n-a)\delta^j S'_{a-1}-(p-a-j)\delta^j S'_a\big)
+ \quad(a+j\le p).
+\]
+\clearpage
+The second term is omitted when its coefficient is zero. Due to \(n>p\), the strict positivity of all valid decreasing differences is preserved; each step up increases the starting index by one. Therefore, the \(i\)th square term contributes a strictly positive \(S_a\) at \(a\ge i+1\), with a multiplier of \(c_i^2/\binom{n-i}i\ge0\). The first term \(c_L>0\) ensures that at least one term is strictly positive. From equation (3), we obtain equation (2). The binomial overlap matrices are Gram matrices of inclusion indicators and the last is the identity. This gives the asserted negative definiteness and completes the proof.
+
+\section{Scope of the conclusions}
+
+These arguments prove nonnegativity of the Fourier coefficients of the amplitudes and the required high-order signs for all boundary parameters. A complete query construction must also establish nonnegativity of the low-order squared edge norms and the incoming coefficients at each correction. The algorithm at \(d=4\) uses local parameters at most three and treats the low orders separately. The general lemma alone establishes neither an algorithm for every \(d\) nor the exclusion of every noncentral pattern.
+
+\section{Verification}
+
+Recomputation use the Python standard library \file{parity_weak.py}, \file{moment_kernel.py} and \file{correction_check.py} Place in the same directory, keep the assertions and execute\par
+\begin{center}\texttt{python -B -I -X utf8 correction\_check.py 24}\end{center}
+The program recovers the true coefficients from the terminal root product and stepwise queries, uses independent extension recurrences to verify Section 1, then uses subset product counting to obtain higher-order differences, and performs layer-by-layer interpolation of the residual of (3). For \(2\le N\le24,\ 2\le d\le N,\ 0\le k\le N\), the program checks 4,876 coefficient groups and 44,850 moment conditions. After restricting to \(k\ge d\), it further checks 2,300 square decompositions and 14,950 strictly negative differences. All values are calculated as integers or rational numbers, and do not participate in the unbounded proof of the two sections.
+
+
+\end{document}

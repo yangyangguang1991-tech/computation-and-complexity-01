@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx,fancyhdr,xcolor}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.90]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},
+ pdftitle={R002. Static greedy sampling on cographs and a four-vertex path},pdfsubject={Computation and Complexity, Vol. 1 · v1.0.0. CC BY 4.0}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.75pt}
+\setlength{\headsep}{8mm}
+\setlength{\footskip}{14mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}\bfseries R002}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Computation and Complexity, Vol. 1 · v1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Yang-Guang Yang \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=8500\brokenpenalty=6500
+\begin{document}
+\relpenalty=140\binoppenalty=180
+{\sffamily\small\bfseries\color{sea}\noindent Classical graph algorithms \hfill Prior result and extensions\par}
+\vspace{7pt}
+{\raggedright\LARGE\bfseries\color{ink}\noindent Static greedy sampling on cographs and a four-vertex path\par}
+\vspace{7pt}
+{\noindent\textbf{Yang-Guang Yang} \enspace {\small\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}}\par}
+{\sffamily\small\noindent First edition \enspace / \enspace v1.0.0\par}
+\medskip
+\begin{abstract}
+Fairfax-Ball already gives uniform sampling on cographs by positive exponential rates. We consider activities, equal rates, substitution of modules and arbitrary positive laws on P4.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} classical graph algorithms, joining two weighted graphs.}\par
+\section{Hypotheses and scope}
+On cographs the target has product activity weights. A general output law must factor across union nodes. The full open simplex claim is specific to P4. The fixed public commit establishes the uniform case.
+\paragraph{Prior work and scope.} Fairfax-Ball gives the exponential-clock construction for uniform sampling on cographs. We distinguish the activity-weighted law and inverse problem on the four-vertex path from that construction.
+\section{Mathematical argument}
+At a disjoint union the two outputs are independent. At a join the first clock selects a child proportional to its total rate, independently of the internal order. Assign those totals proportional to child partition functions. Equal rates work precisely when every child works and the ratios of order to number of maximal independent sets agree at each join.\par For two disjoint edges the two endpoint choices are independent, so their probability matrix has determinant zero. The strictly positive law with diagonal entries \(3/8\) and off-diagonal entries \(1/8\) is therefore impossible. The weighted construction does not realize every joint law on a cograph.
+\paragraph{Joining two weighted graphs.} For a complete join of two nonempty graphs, the first clock selects the side containing the entire output. If the two internal rate sums are A and \(B,\allowbreak\) the probability of choosing the first side is \(A/\allowbreak (A+B).\) Rescaling all rates on a side leaves the internal order law unchanged. Taking the rate sums proportional to the two partition functions gives the required mixture, provided both internal laws are already realized.
+\clearpage
+\section{Evidence and reproducibility}
+Check that multiplying all rates in one child by a common factor changes the chance of choosing it at a join while preserving the law within that child. At a union, verify independence using disjoint sets of clocks.
+\par\noindent The full proofs appear in \texttt{R002.pdf}. For page ranges and editable sources, see \texttt{EVIDENCE.md}. For the scope of each computation, see \texttt{REPRODUCE.md}.
+\smallskip\noindent\textbf{Disclosure.} AI tools assisted the research, translation and verification. Original text and data are licensed under CC BY 4.0. Original code is licensed under MIT.
+\section*{References and comparisons}
+\begingroup\small\raggedright\emergencystretch=5em\relax
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item John Fairfax-Ball. \emph{Uniform sampling on cographs by joins and disjoint unions}. \href{https://github.com/jfairfaxball-348/Inverse-Greedy/blob/147660f8b53ffdd412417ba9282a605c4c31b507/proof/JOIN_COGRAPHS.md}{Repository}.
+\item John Fairfax-Ball. \emph{Uniformising random greedy maximal independent sets on graphs with at most five vertices}. \href{https://arxiv.org/abs/2611.26675}{arXiv:2611.26675}\enspace \href{https://arxiv.org/pdf/2611.26675}{Alternate link}.
+\end{enumerate}\endgroup
+
+\end{document}
